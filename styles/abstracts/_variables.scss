@@ -1,74 +1,116 @@
 // Color system
 
 // scss-docs-start brand-color-variables
-$sky-blue-crayola: #4cd6e9;
-$baby-blue-light: #edfdff;
-$ultramarine-blue: #706df8;
-$ultramine-blue-pale: #e9e9ff;
-$ultramarine-blue-light: #f4f3ff;
+$green-01: #1cb78d;
+$green-02: #55c9a9;
+$green-03: #8ddbc6;
+$green-04: #c6ede3;
+$green-05: #e8f8f4;
+$green-06: #f4fbf9;
+$blue-whale-01: #052c47;
+$blue-whale-02: #446175;
+$blue-whale-03: #8295a3;
+$blue-whale-04: #c1cad1;
+$blue-whale-05: #e6eaed;
 // scss-docs-end brand-color-variables
 
-// scss-docs-start black-color-variables
+// scss-docs-start neutral-color-variables
+$neutral-primary: rgba(27, 27, 27, 0.96);
+$neutral-secondary: #616161;
+$neutral-subtle: #9e9e9e;
+$neutral-input: #d9e0e4;
+$neutral-separator: #f1f3f5;
+$neutral-light: #fafbfb;
 $white: #ffffff;
-$black-10: #e8edf4;
-$black-20: #c0cbdc;
-$black-40: #8a9bb5;
-$black-60: #697383;
-$black-80: #37455a;
-$black: #051631; // black-100
-// scss-docs-end black-color-variables
+// scss-docs-end neutral-color-variables
 
 // scss-docs-start accent-color-variables
-$blue: #26a4ff;
-$blue-pale: #bee4ff;
-$yellow: #ffb836;
-$yellow-pale: #ffe4b1;
-$green: #56cdad;
-$green-pale: #ccf0e6;
-$red: #ff6550;
-$red-pale: #ffd1cb;
+$mantis: #5ebd4e;
+$lime: #bfe359;
+$minion-yellow: #e4de51;
+$raw-sienna: #d98352;
+$carnelian: #d98352;
 // scss-docs-end accent-color-variables
 
+// scss-docs-start info-color-variables
+$info-main: #475bca;
+$info-surface: #f8f8fd;
+$info-border: #c2c8ed;
+$info-hover: #3b4ca8;
+$info-pressed: #242e65;
+// scss-docs-end info-color-variables
+
+// scss-docs-start warning-color-variables
+$warning-main: #eeca32;
+$warning-surface: #eeca32;
+$warning-border: #f9edbb;
+$warning-hover: #c6a82a;
+$warning-pressed: #776519;
+// scss-docs-end warning-color-variables
+
+// scss-docs-start danger-color-variables
+$danger-main: #ca3232;
+$danger-surface: #fff9f9;
+$danger-border: #edbbbb;
+$danger-hover: #a82a2a;
+$danger-pressed: #651919;
+// scss-docs-end danger-color-variables
+
 // scss-docs-start theme-color-variables
-$primary: $ultramarine-blue;
-$secondary: $sky-blue-crayola;
-$success: $green;
-$info: $blue;
-$warning: $yellow;
-$danger: $red;
-$light: $black-10;
-$dark: $black-80;
+$primary: $blue-whale-01;
+$secondary: $blue-whale-02;
+$success: $green-01;
+$info: $info-main;
+$warning: $warning-main;
+$danger: $danger-main;
+$light: $neutral-light;
+$dark: $neutral-primary;
 // scss-docs-end theme-color-variables
 
 // scss-docs-start shadow-color-variables
-$shadow-color: rgba(159, 165, 174, 0.08);
-$shadow-hover-color: rgba(0, 0, 0, 0.08);
-$shadow-featured-hover-color: rgba(112, 109, 248, 0.1);
-$shadow-blue-hover-color: rgba(112, 109, 248, 0.08);
+$shadow-color: rgba(5, 44, 71, 0.08);
 // scss-docs-end shadow-color-variables
 
 // Our custom color
 $custom-colors: (
-  "sky-blue-crayola": $sky-blue-crayola,
-  "baby-blue-light": $baby-blue-light,
-  "ultramarine-blue": $ultramarine-blue,
-  "ultramine-blue-pale": $ultramine-blue-pale,
-  "ultramarine-blue-light": $ultramarine-blue-light,
+  "green-01": $green-01,
+  "green-02": $green-02,
+  "green-03": $green-03,
+  "green-04": $green-04,
+  "green-05": $green-05,
+  "green-06": $green-06,
+  "blue-whale-01": $blue-whale-01,
+  "blue-whale-02": $blue-whale-02,
+  "blue-whale-03": $blue-whale-03,
+  "blue-whale-04": $blue-whale-04,
+  "blue-whale-05": $blue-whale-05,
+  "neutral-primary": $neutral-primary,
+  "neutral-secondary": $neutral-secondary,
+  "neutral-subtle": $neutral-subtle,
+  "neutral-input": $neutral-input,
+  "neutral-separator": $neutral-separator,
+  "neutral-light": $neutral-light,
   "white": $white,
-  "black-10": $black-10,
-  "black-20": $black-20,
-  "black-40": $black-40,
-  "black-60": $black-60,
-  "black-80": $black-80,
-  "black": $black,
-  "blue": $blue,
-  "blue-pale": $blue-pale,
-  "yellow": $yellow,
-  "yellow-pale": $yellow-pale,
-  "green": $green,
-  "green-pale": $green-pale,
-  "red": $red,
-  "red-pale": $red-pale,
+  "mantis": $mantis,
+  "lime": $lime,
+  "minion-yellow": $minion-yellow,
+  "raw-sienna": $raw-sienna,
+  "carnelian": $carnelian,
+  "info-main": $info-main,
+  "info-surface": $info-surface,
+  "info-border": $info-border,
+  "info-hover": $info-hover,
+  "info-pressed": $info-pressed,
+  "warning-main": $warning-main,
+  "warning-surface": $warning-surface,
+  "warning-border": $warning-border,
+  "warning-hover": $warning-hover,
+  "warning-pressed": $warning-pressed,
+  "danger-main": $danger-main,
+  "danger-surface": $danger-surface,
+  "danger-border": $danger-border,
+  "danger-hover": $danger-hover,
+  "danger-pressed": $danger-pressed,
 );
 
 $theme-colors: (
@@ -98,7 +140,9 @@ $min-contrast-ratio: 1.5;
 // scss-docs-start grid-breakpoints
 $grid-breakpoints: (
   xs: 0,
-  xs-1: 480px,
+  xs-1: 320px,
+  xs-2: 375px,
+  xs-3: 480px,
   sm: 576px,
   md: 768px,
   lg: 992px,
@@ -128,8 +172,8 @@ $container-padding-x: toRem(40);
 // Body
 
 // scss-docs-start body-elements
-$body-bg: #fbfeff;
-$body-color: $black-80;
+$body-bg: $white;
+$body-color: $neutral-secondary;
 // scss-docs-end body-elements
 
 // Links
@@ -151,8 +195,8 @@ $paragraph-margin-bottom: 0;
 // Define common padding and border radius sizes and more.
 
 // scss-docs-start border-variables
-$border-color: $black-20;
-$border-color-translucent: rgba($black, 0.175);
+$border-color: $neutral-separator;
+$border-color-translucent: rgba($neutral-primary, 0.175);
 // scss-docs-end border-variables
 
 // scss-docs-start border-radius-variables
@@ -165,10 +209,7 @@ $border-radius-2xl: 25px;
 // scss-docs-end border-radius-variables
 
 // scss-docs-start box-shadow-variables
-$box-shadow: 0px 12px 36px $shadow-color;
-$box-shadow-hover: 0px 16px 28px $shadow-hover-color;
-$box-shadow-featured-hover: 0px 16px 28px $shadow-featured-hover-color;
-$box-shadow-blue-hover: 0px 16px 28px $shadow-blue-hover-color;
+$box-shadow: 0px 12px 44px $shadow-color;
 // scss-docs-end box-shadow-variables
 
 // Typography
@@ -176,54 +217,54 @@ $box-shadow-blue-hover: 0px 16px 28px $shadow-blue-hover-color;
 // scss-docs-start font-variables
 $font-family-base: "General Sans", sans-serif;
 
-$font-size-base: toRem(16);
-$font-size-sm: toRem(14);
-$font-size-lg: toRem(18);
+$font-size-base: toRem(14);
+$font-size-sm: toRem(12);
+$font-size-lg: toRem(16);
 
 $font-weight-normal: 400;
 $font-weight-semibold: 500;
-$font-weight-bold: 700;
+$font-weight-bold: 600;
 $font-weight-base: $font-weight-normal;
 
-$line-height-base: 1.88;
-$line-height-sm: 1.5;
-$line-height-lg: 1.56;
+$line-height-base: 1.5;
+$line-height-sm: 1.2;
+$line-height-lg: 1.8;
 // scss-docs-end font-variables
 
 // scss-docs-start font-sizes
-$h1-font-size: toRem(62);
-$h2-font-size: toRem(50);
-$h3-font-size: toRem(42);
-$h4-font-size: toRem(34);
-$h5-font-size: toRem(26);
-$h6-font-size: toRem(22);
+$h1-font-size: toRem(52);
+$h2-font-size: toRem(44);
+$h3-font-size: toRem(36);
+$h4-font-size: toRem(28);
+$h5-font-size: toRem(22);
+$h6-font-size: toRem(20);
 
-$h1-mobile-font-size: toRem(40);
-$h2-mobile-font-size: toRem(32);
+$h1-mobile-font-size: toRem(44);
+$h2-mobile-font-size: toRem(36);
 $h3-mobile-font-size: toRem(28);
-$h4-mobile-font-size: toRem(24);
+$h4-mobile-font-size: toRem(22);
 $h5-mobile-font-size: toRem(20);
-$h6-mobile-font-size: toRem(16);
+$h6-mobile-font-size: toRem(18);
 
-$h1-line-height: 1.35;
-$h2-line-height: 1.36;
-$h3-line-height: 1.24;
-$h4-line-height: 1.29;
-$h5-line-height: 1.38;
-$h6-line-height: 1.45;
+$h1-line-height: 1.2;
+$h2-line-height: 1.2;
+$h3-line-height: 1.2;
+$h4-line-height: 1.2;
+$h5-line-height: 1.2;
+$h6-line-height: 1.2;
 
-$h1-mobile-line-height: 1.35;
-$h2-mobile-line-height: 1.31;
-$h3-mobile-line-height: 1.29;
-$h4-mobile-line-height: 1.33;
-$h5-mobile-line-height: 1.4;
-$h6-mobile-line-height: 1.38;
+$h1-mobile-line-height: 1.2;
+$h2-mobile-line-height: 1.2;
+$h3-mobile-line-height: 1.2;
+$h4-mobile-line-height: 1.2;
+$h5-mobile-line-height: 1.2;
+$h6-mobile-line-height: 1.2;
 // scss-docs-end font-sizes
 
 // scss-docs-start headings-variables
 $headings-margin-bottom: 0;
-$headings-font-weight: 700;
-$headings-color: $black;
+$headings-font-weight: 600;
+$headings-color: $neutral-primary;
 // scss-docs-end headings-variables
 
 // Buttons + Forms
@@ -231,13 +272,13 @@ $headings-color: $black;
 // Shared variables that are reassigned to `$input-` and `$btn-` specific variables.
 
 // scss-docs-start input-btn-variables
-$input-btn-padding-y: toRem(16);
-$input-btn-padding-x: toRem(32);
+$input-btn-padding-y: toRem(14);
+$input-btn-padding-x: toRem(28);
 $input-btn-font-size: $font-size-base;
 $input-btn-line-height: $line-height-sm;
 
-$input-btn-padding-y-sm: toRem(12);
-$input-btn-padding-x-sm: toRem(32);
+$input-btn-padding-y-sm: toRem(10);
+$input-btn-padding-x-sm: toRem(24);
 $input-btn-font-size-sm: $font-size-sm;
 
 $input-btn-padding-y-lg: toRem(16);
@@ -269,14 +310,14 @@ $btn-border-radius-lg: $border-radius;
 $form-text-margin-top: toRem(6);
 $form-text-font-size: $font-size-sm;
 $form-text-font-weight: $font-weight-base;
-$form-text-color: $black-60;
+$form-text-color: $neutral-secondary;
 // scss-docs-end form-text-variables
 
 // scss-docs-start form-label-variables
 $form-label-margin-bottom: toRem(12);
 $form-label-font-size: $font-size-base;
 $form-label-font-weight: $font-weight-bold;
-$form-label-color: $black;
+$form-label-color: $neutral-secondary;
 // scss-docs-end form-label-variables
 
 // scss-docs-start form-input-variables
@@ -296,8 +337,8 @@ $input-font-size-lg: $font-size-lg;
 
 $input-bg: $body-bg;
 
-$input-color: $black;
-$input-border-color: $black-20;
+$input-color: $neutral-secondary;
+$input-border-color: $neutral-input;
 $input-border-width: 1px;
 $input-box-shadow: null;
 
@@ -306,11 +347,11 @@ $input-border-radius-sm: $border-radius;
 $input-border-radius-lg: $border-radius;
 
 $input-focus-bg: $input-bg;
-$input-focus-border-color: $ultramarine-blue;
+$input-focus-border-color: $blue-whale-01;
 $input-focus-color: $input-color;
 $input-focus-box-shadow: unset;
 
-$input-placeholder-color: $black-40;
+$input-placeholder-color: $neutral-subtle;
 $input-plaintext-color: $body-color;
 
 $input-height: 56px;
@@ -325,8 +366,8 @@ $form-check-margin-bottom: 0;
 $form-check-label-cursor: null;
 
 $form-check-input-bg: $input-bg;
-$form-check-input-border: 1px solid $black-40;
-$form-check-input-border-radius: 2px;
+$form-check-input-border: 1px solid $neutral-input;
+$form-check-input-border-radius: 4px;
 $form-check-radio-border-radius: 50%;
 $form-check-input-focus-border: $input-focus-border-color;
 $form-check-input-focus-box-shadow: unset;
