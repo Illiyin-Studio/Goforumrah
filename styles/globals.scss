@@ -1,13 +1,18 @@
-// Main initialization (DO NOT MODIFY BELOW INCLUDE ORDER)
+// Main style (DO NOT MODIFY BELOW INCLUDE ORDER)
 
-// To avoid any potential issue with character encoding
-@charset 'utf-8';
+// Initialize first
+@import "init";
 
-// Variables, functions, mixins, and other configurations
-@import "abstracts/index";
+// Import all of Bootstrap's CSS
+@import "~bootstrap/scss/bootstrap";
 
-// Bootstrap configuration
-@import "~bootstrap/scss/bootstrap-reboot";
+// Styling for external libraries
+@import "vendors/index";
 
-// Reset file, some typographic rules, and some standard styles for commonly used HTML elements
-@import "base/index";
+// Everything that takes part in laying out the site
+@import "layouts/index";
+
+// It contains all kind of specific modules like a slider, a loader, a widget, and basically anything along those lines
+@import "components/index";
+
+@import "pages/index";
