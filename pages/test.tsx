@@ -1,4 +1,4 @@
-import Default from '@/components/layouts/Default'
+import Default from '@/components/layout'
 import { useDispatch, useSelector } from '@/store/store';
 import { getFlightState, setDeparture } from '@/store/slices/flightSlice';
 

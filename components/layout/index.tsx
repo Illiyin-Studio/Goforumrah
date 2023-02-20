@@ -1,10 +1,10 @@
 import Head from 'next/head'
 import React from 'react'
-import Navbar from '../modules/Navbar'
-import Footer from '../modules/Footer'
+import Navbar from './navbar'
+import Footer from './footer'
 import Script from 'next/script'
 
-const Default = (props) => {
+const Layout = (props) => {
   let { children, footer, title, description, thumbnail } = props
 
   title = title || 'GoForUmrah - Your Umrah Partner'
@@ -41,4 +41,4 @@ const Default = (props) => {
   )
 }
 
-export default Default
+export default Layout
