@@ -4,7 +4,7 @@ import { ReactSVG } from 'react-svg';
 import styles from './footer.module.css'
 
 interface IProps {
-  children?: JSX.Element
+  children?: React.ReactNode
 }
 
 const handleSubscribe = (e: React.FormEvent<HTMLFormElement>) => {

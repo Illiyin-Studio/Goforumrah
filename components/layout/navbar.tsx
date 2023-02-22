@@ -5,7 +5,7 @@ import bellIcon from '@/assets/images/icons/bell_icon.svg';
 import Image from 'next/image';
 
 interface IProps {
-  children?: JSX.Element
+  children?: React.ReactNode
 }
 
 const Navbar = (props: IProps) => {
