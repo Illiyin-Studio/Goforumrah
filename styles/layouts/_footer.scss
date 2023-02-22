@@ -1,0 +1,65 @@
+.footer {
+  padding: toRem(96) 0;
+  background-color: $primary;
+  color: $white;
+
+  & > * {
+    color: $white;
+  }
+
+  a {
+    color: $white;
+  }
+
+  .footer-menu {
+    &__title {
+      margin-bottom: toRem(24);
+      color: $white;
+    }
+    &__links {
+      @include flex(column);
+      gap: toRem(16);
+    }
+  }
+
+  .subscribe-form {
+    @include flex(row, stretch);
+    gap: toRem(8);
+    margin-top: toRem(16);
+  }
+
+  .footer-content-middle {
+    @include flex(row, flex-end, space-between);
+    gap: toRem(48);
+    margin-top: toRem(72);
+  }
+
+  .footer-brand {
+    color: $white;
+    margin-bottom: toRem(16);
+  }
+
+  .socials {
+    @include flex(row, center);
+    gap: toRem(24);
+
+    & > a {
+      @include flex(row, center, center);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: $blue-whale-02;
+      color: $white;
+    }
+  }
+
+  .footer-content-bottom {
+    @include flex(row, center);
+    gap: toRem(48);
+    margin-top: toRem(40);
+
+    > a {
+      font-weight: $font-weight-base;
+    }
+  }
+}
