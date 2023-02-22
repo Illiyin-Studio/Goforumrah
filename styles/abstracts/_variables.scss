@@ -169,6 +169,24 @@ $container-max-widths: (
 
 $container-padding-x: toRem(40);
 
+// Spacing
+//
+// Control the default styling of most Bootstrap elements by modifying these
+// variables. Mostly focused on spacing.
+// You can add more entries to the $spacers map, should you need more variation.
+
+// scss-docs-start spacer-variables-maps
+$spacer: 1rem !default;
+$spacers: (
+  0: 0,
+  1: $spacer * 0.25,
+  2: $spacer * 0.5,
+  3: $spacer,
+  4: $spacer * 1.25,
+  5: $spacer * 3,
+) !default;
+// scss-docs-end spacer-variables-maps
+
 // Body
 
 // scss-docs-start body-elements
@@ -202,10 +220,10 @@ $border-color-translucent: rgba($neutral-primary, 0.175);
 // scss-docs-start border-radius-variables
 $border-radius: 10px;
 $border-radius-xs: 2px;
-$border-radius-sm: 5px;
-$border-radius-lg: 15px;
+$border-radius-sm: 8px;
+$border-radius-lg: 16px;
 $border-radius-xl: 20px;
-$border-radius-2xl: 25px;
+$border-radius-2xl: 24px;
 // scss-docs-end border-radius-variables
 
 // scss-docs-start box-shadow-variables

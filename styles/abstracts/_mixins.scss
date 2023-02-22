@@ -1,13 +1,19 @@
 // Font-face rule with local font file
 // Make sure that you use the right file path within the url() function
-@mixin font-face($font-family-name, $file-name, $font-weight: 400, $font-style: normal) {
+@mixin font-face(
+  $font-family-name,
+  $file-name,
+  $font-weight: 400,
+  $font-style: normal
+) {
   @font-face {
     font-family: "#{$font-family-name}";
     src: url("../../media/fonts/#{$file-name}.eot");
-    src: url("../../media/fonts/#{$file-name}.eot?#iefix") format("embedded-opentype"),
-    url("../../media/fonts/#{$file-name}.woff") format("woff"),
-    url("../../media/fonts/#{$file-name}.ttf") format("truetype"),
-    url("../../media/fonts/#{$file-name}.svg?#webfont") format("svg");
+    src: url("../../media/fonts/#{$file-name}.eot?#iefix")
+        format("embedded-opentype"),
+      url("../../media/fonts/#{$file-name}.woff") format("woff"),
+      url("../../media/fonts/#{$file-name}.ttf") format("truetype"),
+      url("../../media/fonts/#{$file-name}.svg?#webfont") format("svg");
     font-weight: $font-weight;
     font-style: $font-style;
   }
@@ -39,7 +45,14 @@
   -webkit-line-clamp: $line;
 }
 
-@mixin heading-size($font-size, $mobile-font-size, $line-height, $mobile-line-height) {
+// Heading size
+// Responsive heading size for desktop screen and mobile screen (sm)
+@mixin heading-size(
+  $font-size,
+  $mobile-font-size,
+  $line-height,
+  $mobile-line-height
+) {
   font-size: $font-size;
   line-height: $line-height;
 
@@ -47,4 +60,16 @@
     font-size: $mobile-font-size;
     line-height: $mobile-line-height;
   }
+}
+
+// Flex helper
+@mixin flex(
+  $flex_direction: row,
+  $align_items: flex-start,
+  $justify_content: flex-start
+) {
+  display: flex;
+  flex-direction: $flex_direction;
+  align-items: $align_items;
+  justify-content: $justify_content;
 }

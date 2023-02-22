@@ -1,8 +1,41 @@
 .btn {
+  @include flex(row, center, center);
+  gap: toRem(10);
+  padding: toRem(13) toRem(28);
+  text-align: center;
+  font-weight: $font-weight-bold;
+  border-radius: $btn-border-radius;
+  min-height: 48px;
+
+  .btn-icon {
+    width: 20px;
+    height: 20px;
+  }
 }
 
 .btn-sm {
+  @include button-size(
+    toRem(11),
+    toRem(24),
+    $font-size-sm,
+    $btn-border-radius-sm
+  );
+  gap: toRem(8);
+  min-height: 40px;
+
+  .btn-icon {
+    width: 18px;
+    height: 18px;
+  }
 }
 
 .btn-lg {
+  @include button-size(toRem(16), toRem(32), $font-size-lg, $btn-border-radius);
+  gap: toRem(12);
+  min-height: 56px;
+
+  .btn-icon {
+    width: 24px;
+    height: 24px;
+  }
 }

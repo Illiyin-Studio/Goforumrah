@@ -4,7 +4,15 @@ import Navbar from './navbar'
 import Footer from './footer'
 import Script from 'next/script'
 
-const Layout = (props) => {
+interface IProps {
+  children: JSX.Element,
+  title?: string,
+  description?: string,
+  thumbnail?: string,
+  footer?: boolean
+}
+
+const Layout = (props: IProps) => {
   let { children, footer, title, description, thumbnail } = props
 
   title = title || 'GoForUmrah - Your Umrah Partner'
@@ -16,6 +24,7 @@ const Layout = (props) => {
       <Head>
         <title>{title}</title>
         <meta name="description" content={description} />
+        <meta name="viewport" content="width=1440" />
 
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
