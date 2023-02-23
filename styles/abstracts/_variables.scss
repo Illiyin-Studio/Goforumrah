@@ -183,7 +183,10 @@ $spacers: (
   2: $spacer * 0.5,
   3: $spacer,
   4: $spacer * 1.25,
-  5: $spacer * 3,
+  5: $spacer * 1.5,
+  6: $spacer * 2,
+  7: $spacer * 2.5,
+  8: $spacer * 3,
 ) !default;
 // scss-docs-end spacer-variables-maps
 
@@ -235,9 +238,11 @@ $box-shadow: 0px 12px 44px $shadow-color;
 // scss-docs-start font-variables
 $font-family-base: "General Sans", sans-serif;
 
-$font-size-base: toRem(14);
+$font-size-xs: toRem(10);
 $font-size-sm: toRem(12);
+$font-size-base: toRem(14);
 $font-size-lg: toRem(16);
+$font-size-xl: toRem(18);
 
 $font-weight-normal: 400;
 $font-weight-semibold: 500;
@@ -277,6 +282,20 @@ $h3-mobile-line-height: 1.2;
 $h4-mobile-line-height: 1.2;
 $h5-mobile-line-height: 1.2;
 $h6-mobile-line-height: 1.2;
+
+$font-sizes: (
+  1: $h1-font-size,
+  2: $h2-font-size,
+  3: $h3-font-size,
+  4: $h4-font-size,
+  5: $h5-font-size,
+  6: $h6-font-size,
+  xl: $font-size-xl,
+  lg: $font-size-lg,
+  base: $font-size-base,
+  sm: $font-size-sm,
+  xs: $font-size-xs,
+);
 // scss-docs-end font-sizes
 
 // scss-docs-start headings-variables

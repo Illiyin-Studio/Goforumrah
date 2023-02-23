@@ -9,6 +9,9 @@
 
   a {
     color: $white;
+    &:hover {
+      color: shade-color($white, $link-shade-percentage);
+    }
   }
 
   .footer-menu {
@@ -50,6 +53,12 @@
       border-radius: 50%;
       background-color: $blue-whale-02;
       color: $white;
+      &:hover {
+        background-color: shade-color(
+          $blue-whale-02,
+          $btn-hover-bg-shade-amount
+        );
+      }
     }
   }
 

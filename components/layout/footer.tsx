@@ -1,7 +1,6 @@
 import { Icons } from '@/types/enums';
 import React from 'react'
 import { ReactSVG } from 'react-svg';
-import styles from './footer.module.css'
 
 interface IProps {
   children?: React.ReactNode
@@ -71,16 +70,16 @@ const Footer = (props: IProps) => {
           </div>
           <div className="socials">
             <a href="#">
-              <ReactSVG src={Icons.Instagram} />
+              <ReactSVG src={Icons.Instagram} style={{ height: 24, width: 24 }} />
             </a>
             <a href="#">
-              <ReactSVG src={Icons.Facebook} />
+              <ReactSVG src={Icons.Facebook} style={{ height: 24, width: 24 }} />
             </a>
             <a href="#">
-              <ReactSVG src={Icons.Twitter} />
+              <ReactSVG src={Icons.Twitter} style={{ height: 24, width: 24 }} />
             </a>
             <a href="#">
-              <ReactSVG src={Icons.Youtube} />
+              <ReactSVG src={Icons.Youtube} style={{ height: 24, width: 24 }} />
             </a>
           </div>
         </div>
