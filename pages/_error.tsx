@@ -1,6 +1,6 @@
 import Error from 'next/error'
 
-function Page({ statusCode }) {
+const Page = ({ statusCode }) => {
   return <Error statusCode={statusCode || 'Unknown Error'} title={!statusCode && 'An error occurred on client'} withDarkMode={false} />
 }
 
