@@ -1,0 +1,15 @@
+.navbar {
+  &__separator {
+    align-self: stretch;
+    width: 1px;
+    background-color: $blue-whale-03;
+  }
+
+  &__selected-option {
+    @include flex(row, center);
+    gap: toRem(4);
+    font-weight: $font-weight-semibold;
+    color: $white;
+    // cursor: pointer;
+  }
+}
