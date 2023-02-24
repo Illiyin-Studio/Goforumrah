@@ -35,10 +35,8 @@ const Navbar = (props: IProps) => {
             <Link href={'/signup'} className="btn btn-sm btn-success">Register</Link>
           </div>
         </div>
-
       </div>
     </nav>
-
   )
 }
 

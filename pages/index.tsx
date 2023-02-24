@@ -1,96 +1,76 @@
+import React, { useEffect, useState } from 'react'
+import { useRouter } from 'next/router'
+import { Images, Services } from '@/types/enums'
 import Layout from '@/components/layout'
-import { useSession, signIn, signOut } from "next-auth/react"
+import Header from '@/components/pages/home/header'
+import headerCoverHotel from '@/assets/images/home_header_cover_hotel.png'
+import headerCoverFlights from '@/assets/images/home_header_cover_flights.png'
+import headerCoverCarRental from '@/assets/images/home_header_cover_car_rental.png'
+import headerCoverTourPackage from '@/assets/images/home_header_cover_tour_package.png'
+import Image from 'next/image'
 
-export default function Home() {
+interface IProps {
+  query: {
+    search?: Services
+  }
+}
+
+const header = {
+  title: {
+    [Services.Hotel]: 'Find your next stay',
+    [Services.Flights]: 'Find the best flight',
+    [Services.CarRental]: 'Find your best ride',
+    [Services.TourPackage]: 'Find your best Destination',
+  },
+  description: {
+    [Services.Hotel]: 'Search low prices on hotels, homes and much more...',
+    [Services.Flights]: 'Search low prices on hotels, homes and much more...',
+    [Services.CarRental]: 'Search low prices on hotels, homes and much more...',
+    [Services.TourPackage]: 'Search low prices on hotels, homes and much more...',
+  },
+  cover: {
+    [Services.Hotel]: headerCoverHotel,
+    [Services.Flights]: headerCoverFlights,
+    [Services.CarRental]: headerCoverCarRental,
+    [Services.TourPackage]: headerCoverTourPackage,
+  }
+}
+
+const Home = (props: IProps) => {
+  const { query } = props
+  const router = useRouter()
+  const [service, setService] = useState<Services>(query?.search || Services.Hotel)
+
+  const handleServiceChange = (selected: Services) => setService(selected)
+
+  useEffect(() => {
+    router.push({ pathname: '/', query: (service !== Services.Hotel && { search: service }) })
+  }, [service])
+
   return (
-    <>
-      <Layout>
-        <main className="py-5">
-          <div className="container">
-            <div className="row g-3 align-items-end mb-3">
-              <div className="col-auto">
-                <button className="btn btn-lg btn-success">Large Primary Button</button>
-              </div>
-              <div className="col-auto">
-                <button className="btn btn-success">Primary Button</button>
-              </div>
-              <div className="col-auto">
-                <button className="btn btn-sm btn-success">Small Primary Button</button>
-              </div>
-            </div>
-            <div className="row g-3 align-items-end mb-3">
-              <div className="col-auto">
-                <button className="btn btn-lg btn-outline-success">Large Primary Outline Button</button>
-              </div>
-              <div className="col-auto">
-                <button className="btn btn-outline-success">Primary Outline Button</button>
-              </div>
-              <div className="col-auto">
-                <button className="btn btn-sm btn-outline-success">Small Primary Outline Button</button>
-              </div>
-            </div>
-            <div className="row g-3 align-items-end mb-3">
-              <div className="col-auto">
-                <button className="btn btn-lg btn-outline-success text-neutral-primary">Large Primary Outline Button</button>
-              </div>
-              <div className="col-auto">
-                <button className="btn btn-outline-success text-neutral-primary">Primary Outline Button</button>
-              </div>
-              <div className="col-auto">
-                <button className="btn btn-sm btn-outline-success text-neutral-primary">Small Primary Outline Button</button>
-              </div>
-            </div>
-            <div className="row g-3 align-items-end mb-3">
-              <div className="col-auto">
-                <button className="btn btn-lg btn-outline-success text-white">Large Primary Outline Button</button>
-              </div>
-              <div className="col-auto">
-                <button className="btn btn-outline-success text-white">Primary Outline Button</button>
-              </div>
-              <div className="col-auto">
-                <button className="btn btn-sm btn-outline-success text-white">Small Primary Outline Button</button>
-              </div>
-            </div>
-            <div className="row g-3 align-items-end mb-3">
-              <div className="col-auto">
-                <button className="btn btn-lg btn-primary">Large Blue Whale Button</button>
-              </div>
-              <div className="col-auto">
-                <button className="btn btn-primary">Blue Whale Button</button>
-              </div>
-              <div className="col-auto">
-                <button className="btn btn-sm btn-primary">Small Blue Whale Button</button>
-              </div>
-            </div>
-            <div className="row g-3 align-items-end mb-3">
-              <div className="col-auto">
-                <button className="btn btn-lg btn-secondary">Large Grey Button</button>
-              </div>
-              <div className="col-auto">
-                <button className="btn btn-secondary">Grey Button</button>
-              </div>
-              <div className="col-auto">
-                <button className="btn btn-sm btn-secondary">Small Grey Button</button>
-              </div>
-            </div>
-            <div className="row g-3 mb-3">
-              <div className="col-auto">
-                <h1>Heading 1</h1>
-                <h2>Heading 2</h2>
-                <h3>Heading 3</h3>
-                <h4>Heading 4</h4>
-                <h5>Heading 5</h5>
-                <h6>Heading 6</h6>
-                <p className="fs-xl">Paragraph Extra Large</p>
-                <p className="fs-lg">Paragraph Large</p>
-                <p>Paragraph</p>
-                <p className="fs-sm">Paragraph Small</p>
-                <p className="fs-xs">Paragraph Extra Small</p>
-              </div>
-            </div>
-          </div>
-        </main>
-      </Layout>
-    </>
+    <Layout>
+      <main className="homepage">
+        <Header
+          title={header.title[service]}
+          description={header.description[service]}
+          coverImage={(
+            <Image src={header.cover[service]} alt={header.title[service]} width={1440} placeholder="blur" blurDataURL={Images.Placeholder} />  // header.cover[service]
+          )}
+          service={service}
+          onServiceChange={handleServiceChange} />
+
+        <div className="container">
+          test
+        </div>
+      </main>
+    </Layout>
   )
 }
+
+Home.getInitialProps = ({ query }) => {
+  return {
+    query
+  }
+}
+
+export default Home
