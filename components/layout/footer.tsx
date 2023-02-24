@@ -65,7 +65,7 @@ const Footer = (props: IProps) => {
 
         <div className="footer-content-middle">
           <div>
-            <h3 className="footer-brand">GoForUmarah</h3>
+            <h3 className="footer-brand">GoForUmrah</h3>
             <div>© 2022 Umarah LLC All rights reserved.</div>
           </div>
           <div className="socials">
