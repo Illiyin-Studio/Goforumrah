@@ -17,6 +17,10 @@
     outline: none;
     text-transform: capitalize;
 
+    &:not(.active):hover {
+      background-color: shade-color($white, $btn-hover-bg-shade-amount);
+    }
+
     &.active {
       background-color: $primary;
       color: $white;

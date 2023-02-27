@@ -1,7 +1,6 @@
 import React from 'react'
 import Link from 'next/link';
 import logoWithText from '@/assets/images/logo_with_text.svg';
-import bellIcon from '@/assets/images/icons/bell_icon.svg';
 import Image from 'next/image';
 import { ReactSVG } from 'react-svg';
 import { Icons } from '@/types/enums';
@@ -23,7 +22,7 @@ const Navbar = (props: IProps) => {
         <div className="collapse navbar-collapse" id="navbarSupportedContent">
           <div className="ms-auto d-flex gap-5 align-items-center">
             <div className="navbar__selected-option">
-              <div>IDR</div>
+              <div>USD</div>
             </div>
             <div className="navbar__separator"></div>
             <div className="navbar__selected-option">

@@ -1,0 +1,17 @@
+.section-heading {
+  @include flex(column, center);
+  text-align: center;
+  margin-bottom: toRem(48);
+
+  &__title {
+    color: $neutral-primary;
+  }
+
+  &__description {
+    margin-top: toRem(12);
+
+    &--mt-lg {
+      margin-top: toRem(24);
+    }
+  }
+}

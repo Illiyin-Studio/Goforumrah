@@ -1,0 +1,46 @@
+import React from "react"
+import Link from "next/link"
+import { StaticImageData } from "next/image"
+import { Icons } from "@/types/enums"
+import { ReactSVG } from "react-svg"
+import { BlurPlaceholderImage } from "@/components/elements/images"
+
+interface HotelCardProps {
+  image: StaticImageData | string
+  title: string
+  location: string
+  price: {
+    amount: string
+    description: string
+  }
+  linkURL: string
+}
+
+const HotelCard = (props: HotelCardProps) => {
+  const { image, title, location, price, linkURL } = props
+
+  return (
+    <div className="hotel-card">
+      <div className="hotel-card__image">
+        <BlurPlaceholderImage src={image} alt={title} width={512} height={512} />
+      </div>
+      <div className="hotel-card__details">
+        <div>
+          <Link href={linkURL}>
+            <h5 className="hotel-card__title text-neutral-primary">{title}</h5>
+          </Link>
+          <div className="hotel-card__location fs-lg">
+            <ReactSVG className="hotel-card__location-icon" src={Icons.MapPin} />
+            <div className="hotel-card__location-name">{location}</div>
+          </div>
+        </div>
+        <div className="hotel-card__price text-neutral-primary">
+          <div className="fs-xl fw-bold">{price.amount}</div>
+          <div>/ {price.description}</div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default HotelCard

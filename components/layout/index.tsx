@@ -5,10 +5,10 @@ import Footer from './footer'
 import Script from 'next/script'
 
 interface IProps {
-  children: React.ReactNode,
-  title?: string,
-  description?: string,
-  thumbnail?: string,
+  children: React.ReactNode
+  title?: string
+  description?: string
+  thumbnail?: string
   footer?: boolean
 }
 

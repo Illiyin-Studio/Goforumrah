@@ -1,8 +1,13 @@
 body {
 }
 
+section {
+  padding-top: toRem(48);
+  padding-bottom: toRem(48);
+}
+
 a {
-  font-weight: $font-weight-semibold;
+  font-weight: $font-weight-bold;
 }
 
 h1 {

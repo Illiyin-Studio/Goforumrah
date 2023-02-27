@@ -1,53 +1,19 @@
-h1 {
-  @include heading-size(
-    $h1-font-size,
-    $h1-mobile-font-size,
-    $line-height-sm,
-    $line-height-sm
-  );
+.fs-xl {
+  line-height: $line-height-font-xl;
 }
 
-h2 {
-  @include heading-size(
-    $h2-font-size,
-    $h2-mobile-font-size,
-    $line-height-sm,
-    $line-height-sm
-  );
+.fs-lg {
+  line-height: $line-height-font-lg;
 }
 
-h3 {
-  @include heading-size(
-    $h3-font-size,
-    $h3-mobile-font-size,
-    $line-height-sm,
-    $line-height-sm
-  );
+.fs-base {
+  line-height: $line-height-font-base;
 }
 
-h4 {
-  @include heading-size(
-    $h4-font-size,
-    $h4-mobile-font-size,
-    $line-height-sm,
-    $line-height-sm
-  );
+.fs-sm {
+  line-height: $line-height-font-sm;
 }
 
-h5 {
-  @include heading-size(
-    $h5-font-size,
-    $h5-mobile-font-size,
-    $line-height-sm,
-    $line-height-sm
-  );
-}
-
-h6 {
-  @include heading-size(
-    $h6-font-size,
-    $h6-mobile-font-size,
-    $line-height-sm,
-    $line-height-sm
-  );
+.fs-xs {
+  line-height: $line-height-font-xs;
 }

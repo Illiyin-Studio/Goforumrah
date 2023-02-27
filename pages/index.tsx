@@ -1,13 +1,19 @@
 import React, { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
-import { Images, Services } from '@/types/enums'
+import { StaticImageData } from 'next/image'
+import { Icons, Images, Services } from '@/types/enums'
+import { BlurPlaceholderImage } from '@/components/elements/images'
 import Layout from '@/components/layout'
 import Header from '@/components/pages/home/header'
-import headerCoverHotel from '@/assets/images/home_header_cover_hotel.png'
+import BannerInfo from '@/components/pages/home/bannerInfo'
+import PlanTripCategory from '@/components/pages/home/planTrip'
+import ArticleCard from '@/components/articleCard'
+import headerCoverHotel from '@/assets/images/home_header_cover_hotelx8.png'
 import headerCoverFlights from '@/assets/images/home_header_cover_flights.png'
 import headerCoverCarRental from '@/assets/images/home_header_cover_car_rental.png'
 import headerCoverTourPackage from '@/assets/images/home_header_cover_tour_package.png'
-import Image from 'next/image'
+import planTripDummyLocation from '@/assets/images/plan_trip_dummy_location.png'
+import HotelCard from '@/components/hotelCard'
 
 interface IProps {
   query: {
@@ -15,34 +21,43 @@ interface IProps {
   }
 }
 
-const header = {
-  title: {
-    [Services.Hotel]: 'Find your next stay',
-    [Services.Flights]: 'Find the best flight',
-    [Services.CarRental]: 'Find your best ride',
-    [Services.TourPackage]: 'Find your best Destination',
+const header: {
+  [service: string]: {
+    title: string
+    description?: string
+    cover: StaticImageData
+  }
+} = {
+  [Services.Hotel]: {
+    title: 'Find your next stay',
+    description: 'Search low prices on hotels, homes and much more...',
+    cover: headerCoverHotel
   },
-  description: {
-    [Services.Hotel]: 'Search low prices on hotels, homes and much more...',
-    [Services.Flights]: 'Search low prices on hotels, homes and much more...',
-    [Services.CarRental]: 'Search low prices on hotels, homes and much more...',
-    [Services.TourPackage]: 'Search low prices on hotels, homes and much more...',
+  [Services.Flights]: {
+    title: 'Find the best flight',
+    description: 'Search low prices on hotels, homes and much more...',
+    cover: headerCoverFlights
   },
-  cover: {
-    [Services.Hotel]: headerCoverHotel,
-    [Services.Flights]: headerCoverFlights,
-    [Services.CarRental]: headerCoverCarRental,
-    [Services.TourPackage]: headerCoverTourPackage,
+  [Services.CarRental]: {
+    title: 'Find your best ride',
+    description: 'Search low prices on hotels, homes and much more...',
+    cover: headerCoverCarRental
+  },
+  [Services.TourPackage]: {
+    title: 'Find your best Destination',
+    description: 'Search low prices on hotels, homes and much more...',
+    cover: headerCoverTourPackage
   }
 }
 
 const Home = (props: IProps) => {
-  const { query } = props
   const router = useRouter()
-  const [service, setService] = useState<Services>(query?.search || Services.Hotel)
+  const { query } = props
+  const { search } = query
 
+  const isSearchForService = Object.values(Services).includes(search)
+  const [service, setService] = useState<Services>(isSearchForService ? search : Services.Hotel)
   const handleServiceChange = (selected: Services) => setService(selected)
-
   useEffect(() => {
     router.push({ pathname: '/', query: (service !== Services.Hotel && { search: service }) })
   }, [service])
@@ -51,17 +66,28 @@ const Home = (props: IProps) => {
     <Layout>
       <main className="homepage">
         <Header
-          title={header.title[service]}
-          description={header.description[service]}
-          coverImage={(
-            <Image src={header.cover[service]} alt={header.title[service]} width={1440} placeholder="blur" blurDataURL={Images.Placeholder} />  // header.cover[service]
-          )}
+          title={header[service].title}
+          description={header[service]?.description}
+          coverImage={(<BlurPlaceholderImage src={header[service].cover} alt={header[service].title} />)}
           service={service}
           onServiceChange={handleServiceChange} />
 
-        <div className="container">
-          test
-        </div>
+        <BannerSection service={service} />
+
+        <PlanTripSection service={service} />
+
+        <TrendingCitiesSection service={service} />
+        <AirlinePartnerSection service={service} />
+
+        <PopularCardBrandsSection service={service} />
+        <PopularDestinationsSection service={service} />
+
+        <PopularTourPackage service={service} />
+
+        <HotelRecommendationSection service={service} />
+
+        <InspirationTripSection />
+
       </main>
     </Layout>
   )
@@ -72,5 +98,274 @@ Home.getInitialProps = ({ query }) => {
     query
   }
 }
+
+
+const BannerSection = (props: { service: Services }) => {
+  const bannerInfo: {
+    [service: string]: {
+      title: string
+      description: string
+      icon: string
+      linkText: string
+      linkURL: string
+    }
+  } = {
+    [Services.Hotel]: {
+      title: 'Keep calm with health protocol',
+      description: 'Get the advice you need. Check the latest COVID-19 restrictions before you travel.',
+      icon: Icons.FaceMask,
+      linkText: 'Learn More',
+      linkURL: '#'
+    },
+    [Services.CarRental]: {
+      title: 'Clean cars. Flexible bookings. Socially distant rental counters.',
+      description: 'We’re working with our partners to keep you safe and in the driving seat.',
+      icon: Icons.Car,
+      linkText: 'Learn More',
+      linkURL: '#'
+    }
+  }
+
+  const hasBannerInfoSection = Object.keys(bannerInfo).includes(props.service)
+
+  return hasBannerInfoSection && (
+    <section>
+      <div className="container">
+        <BannerInfo {...bannerInfo[props.service]} />
+      </div>
+    </section>
+  )
+}
+
+const PlanTripSection = (props: { service: Services }) => {
+  const hasPlanTripSection = [Services.Hotel, Services.TourPackage].includes(props.service)
+
+  return hasPlanTripSection && (
+    <section>
+      <div className="container">
+        <div className="section-heading">
+          <h3 className="section-heading__title">Plan your perfect trip</h3>
+          <div className="section-heading__description">Search Flights, Hotels & Car Hire to our most popular destinations.</div>
+        </div>
+        <div className="homepage__plan-trip row row-cols-6 gx-4 gy-5">
+          <div className="col">
+            <PlanTripCategory image={Images.Placeholder} title="Al-Ḥawiyah" description="120 accommodations" />
+          </div>
+          <div className="col">
+            <PlanTripCategory image={Images.Placeholder} title="Al-Hudā" description="132 accommodations" />
+          </div>
+          <div className="col">
+            <PlanTripCategory image={Images.Placeholder} title="Ju'rānah" description="145 accommodations" />
+          </div>
+          <div className="col">
+            <PlanTripCategory image={Images.Placeholder} title="Makkah" description="40 accommodations" />
+          </div>
+          <div className="col">
+            <PlanTripCategory image={Images.Placeholder} title="Mastūrah" description="26 accommodations" />
+          </div>
+          <div className="col">
+            <PlanTripCategory image={Images.Placeholder} title="Rābigh" description="73 accommodations" />
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const TrendingCitiesSection = (props: { service: Services }) => {
+  const hasTrendingCitiesSection = [Services.Flights].includes(props.service)
+
+  return hasTrendingCitiesSection && (
+    <section>
+      <div className="container">
+        <div className="section-heading">
+          <h3 className="section-heading__title">Trending cities</h3>
+          <div className="section-heading__description">Book flights to a destination popular with travelers from Indonesia</div>
+        </div>
+        <div className="homepage__trending-cities row row-cols-6 gx-4 gy-5">
+          <div className="col">
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const AirlinePartnerSection = (props: { service: Services }) => {
+  const hasAirlinePartnerSection = [Services.Flights].includes(props.service)
+
+  return hasAirlinePartnerSection && (
+    <section>
+      <div className="container">
+        <div className="section-heading">
+          <h3 className="section-heading__title">Our airline partners</h3>
+          <div className="section-heading__description">With various partner airlines, we are ready to fly you anywhere.</div>
+        </div>
+        <div className="homepage__trending-cities row row-cols-6 gx-4 gy-5">
+          <div className="col">
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const PopularCardBrandsSection = (props: { service: Services }) => {
+  const hasPopularCardBrandsSection = [Services.CarRental].includes(props.service)
+
+  return hasPopularCardBrandsSection && (
+    <section>
+      <div className="container">
+        <div className="section-heading">
+          <h3 className="section-heading__title">Popular car hire brands</h3>
+          <div className="section-heading__description">With various partner airlines, we are ready to fly you anywhere.</div>
+        </div>
+        <div className="homepage__trending-cities row row-cols-6 gx-4 gy-5">
+          <div className="col">
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const PopularDestinationsSection = (props: { service: Services }) => {
+  const hasPopularDestinationsSection = [Services.CarRental].includes(props.service)
+
+  return hasPopularDestinationsSection && (
+    <section>
+      <div className="container">
+        <div className="section-heading">
+          <h3 className="section-heading__title">Popular destinations for book transfers</h3>
+          <div className="section-heading__description">Know your destination like your own city.</div>
+        </div>
+        <div className="homepage__trending-cities row row-cols-6 gx-4 gy-5">
+          <div className="col">
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const PopularTourPackage = (props: { service: Services }) => {
+  const hasPopularTourPackage = [Services.TourPackage].includes(props.service)
+
+  return hasPopularTourPackage && (
+    <section>
+      <div className="container">
+        <div className="section-heading">
+          <h3 className="section-heading__title">Popular Tour Package</h3>
+          <div className="section-heading__description">With various partner airlines, we are ready to fly you anywhere.</div>
+        </div>
+        <div className="homepage__trending-cities row row-cols-6 gx-4 gy-5">
+          <div className="col">
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const HotelRecommendationSection = (props: { service: Services }) => {
+  const hasHotelRecommendationSection = [Services.Hotel, Services.Flights].includes(props.service)
+  const tabs = {
+    'Al-Ḥawiyah': [
+      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Karim Hotel Riyadh', location: 'Prince Mugrin Ibn Abdulaziz, An Nuzhah District, 24446 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+    ],
+    'Al-Hudā': [
+      { image: Images.Placeholder, title: 'Karim Hotel Riyadh', location: 'Prince Mugrin Ibn Abdulaziz, An Nuzhah District, 24446 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Karim Hotel Riyadh', location: 'Prince Mugrin Ibn Abdulaziz, An Nuzhah District, 24446 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Karim Hotel Riyadh', location: 'Prince Mugrin Ibn Abdulaziz, An Nuzhah District, 24446 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+    ],
+    'Ju\'rānah': [
+      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+    ],
+    'Makkah': [
+      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+    ],
+    'Mastūrah': [
+      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+    ]
+  }
+  const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
+
+  return hasHotelRecommendationSection && (
+    <section>
+      <div className="container">
+        <div className="section-heading">
+          <h3 className="section-heading__title">Featured hotels recommended for you</h3>
+          <div className="section-heading__description section-heading__description--mt-lg align-self-stretch">
+            <div className="homepage__hotels-tabs-menu">
+              {Object.keys(tabs).map((tab, index) => (
+                <button
+                  key={index}
+                  className={`btn ${tab === selectedTab ? 'active' : ''}`}
+                  onClick={() => setSelectedTab(tab)}>
+                  {tab}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className="homepage__hotels row row-cols-4 gx-4 gy-5">
+          {tabs[selectedTab].map((hotel, index) => (
+            <div key={index} className="col">
+              <HotelCard {...hotel} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const InspirationTripSection = () => {
+  return (
+    <section>
+      <div className="container">
+        <div className="section-heading">
+          <h3 className="section-heading__title">Get inspiration for your next trip</h3>
+          <div className="section-heading__description">Know your destination like your own city.</div>
+        </div>
+        <div className="homepage__inspiration-trip row gx-4 gy-5">
+          <div className="col-6">
+            <ArticleCard
+              image={Images.Placeholder}
+              title="7 unique stays for your next Arabican holiday"
+              description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+              linkURL="#" />
+          </div>
+          <div className="col-3">
+            <ArticleCard
+              image={Images.Placeholder}
+              title="The 9 most beautiful cities for autumn travel"
+              linkURL="#" />
+          </div>
+          <div className="col-3">
+            <ArticleCard
+              image={Images.Placeholder}
+              title="The top 10 places to celebrate Islamic New year"
+              linkURL="#" />
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 
 export default Home
