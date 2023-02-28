@@ -1,5 +1,6 @@
 export enum Icons {
   Bell = "/images/icons/bell_icon.svg",
+  Calendar = "/images/icons/calendar_icon.svg",
   Car = "/images/icons/car_icon.svg",
   Facebook = "/images/icons/facebook_icon.svg",
   FaceMask = "/images/icons/face_mask_icon.svg",
@@ -9,8 +10,10 @@ export enum Icons {
   Hotel = "/images/icons/hotel_icon.svg",
   Instagram = "/images/icons/instagram_icon.svg",
   MapPin = "/images/icons/map_pin_icon.svg",
+  MapPinOutline = "/images/icons/map_pin_outline_icon.svg",
   SunHorizon = "/images/icons/sun_horizon_icon.svg",
   Twitter = "/images/icons/twitter_icon.svg",
+  Users = "/images/icons/users_icon.svg",
   Youtube = "/images/icons/youtube_icon.svg",
 }
 
