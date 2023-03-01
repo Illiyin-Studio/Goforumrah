@@ -1,0 +1,120 @@
+.signup-business {
+  position: relative;
+  max-width: 100%;
+
+  p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: $neutral-secondary;
+  }
+
+  &__left{
+    background-color: $white;
+    z-index: 5;
+    position: relative;
+  }
+
+  &__left-content {
+    padding: 6rem 4.5rem 13.75rem 0;
+  }
+
+  &__left-heading {
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: $neutral-primary;
+    margin-bottom: .75rem;
+  }
+
+  &__left-subheading {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: $neutral-secondary;
+    margin-bottom: 2rem;
+  }
+
+  &__form {
+    padding-bottom: 2.25rem;
+    border-bottom: 1px solid $neutral-separator;
+    margin-bottom: 2rem;
+  }
+
+  &__form-label {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: $neutral-secondary;
+    margin-bottom: .5rem;
+  }
+
+  &__form-control {
+    background-color: $neutral-light;
+    margin-bottom: 1.5rem;
+  }
+
+  &__form-submit {
+    width: 100%;
+    background-color: $green-01;
+    padding: 0.8125rem 1rem;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: $white;
+    
+    &:hover {
+      background-color: $green-02;
+      color: $white;
+    }
+  }
+
+  &__form-button {
+    border: 2px solid $green-01;
+    padding: 0.8125rem 1rem;
+    font-size: 14px;
+    font-weight: 600;
+    color: $neutral-primary;
+    margin-bottom: 1.5rem;
+    
+    &:hover {
+      color: $neutral-primary;
+      border-color: $green-01;
+      background-color: $neutral-light;
+    }
+  }
+
+  &__left-content &__left-info {
+    text-align: center;
+
+    a {
+      color: $green-01;
+      
+      &:hover {
+        text-decoration: underline;
+        color: $green-01;
+        cursor: pointer;
+      }
+    }
+  }
+
+  &__left-footer {
+    margin-bottom: 2rem;
+    
+    p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: $neutral-subtle;
+      display: block;
+    }
+  }
+  
+  &__image {
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 3;
+  }
+}
