@@ -2,7 +2,6 @@ import React from "react"
 import Link from "next/link"
 import { StaticImageData } from "next/image"
 import { Icons } from "@/types/enums"
-import { ReactSVG } from "react-svg"
 import { BlurPlaceholderImage } from "@/components/elements/images"
 import SVGIcon from "./elements/icons"
 
@@ -27,7 +26,7 @@ const HotelCard = (props: HotelCardProps) => {
       </div>
       <div className="hotel-card__details">
         <div>
-          <Link href={linkURL}>
+          <Link href={linkURL} className="stretched-link">
             <h5 className="hotel-card__title text-neutral-primary">{title}</h5>
           </Link>
           <div className="hotel-card__location fs-lg">

@@ -2,6 +2,7 @@
 @import "../init";
 
 .homepage {
+
   // Header section
   &__header {
     position: relative;
@@ -18,7 +19,7 @@
     top: 0;
     left: 0;
 
-    & > img {
+    &>img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -36,11 +37,9 @@
   }
 
   &__header-bg-overlay-shadow {
-    background: linear-gradient(
-      180deg,
-      rgba(5, 44, 71, 0) 0%,
-      rgba(5, 44, 71, 0.6) 68.75%
-    );
+    background: linear-gradient(180deg,
+        rgba(5, 44, 71, 0) 0%,
+        rgba(5, 44, 71, 0.6) 68.75%);
     position: absolute;
     width: 100%;
     height: 56%;
@@ -141,7 +140,7 @@
       bottom: 0;
     }
 
-    & > * {
+    &>* {
       border-radius: 0;
       border: none;
       outline: none;
@@ -160,6 +159,28 @@
         color: $green-01;
         border-bottom: 2px solid $green-01;
       }
+    }
+  }
+
+  // Inspiration trip section
+  &__inspiration-trip {
+    &>*:first-child {
+      .article-card {
+        &__title {
+          @include text-shorten(1);
+        }
+      }
+    }
+  }
+
+  &__inspiration-trip-cta {
+    margin-top: toRem(48);
+    @include flex(row, center, center);
+
+    a {
+      @extend .fs-lg;
+      @include flex(row, center);
+      gap: toRem(10);
     }
   }
 
@@ -182,7 +203,7 @@
         width: 100%;
         height: 100%;
 
-        & > img {
+        &>img {
           width: 100%;
           height: 100%;
           object-fit: cover;
@@ -197,12 +218,10 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background: linear-gradient(
-          180deg,
-          rgba(5, 44, 71, 0) 0%,
-          rgba(5, 44, 71, 0.4) 49.02%,
-          rgba(5, 44, 71, 0.8) 100%
-        );
+        background: linear-gradient(180deg,
+            rgba(5, 44, 71, 0) 0%,
+            rgba(5, 44, 71, 0.4) 49.02%,
+            rgba(5, 44, 71, 0.8) 100%);
       }
 
       &__details {
@@ -228,24 +247,22 @@
     }
   }
 
-  // Airline partners
-  &__airline-partners {
-    .airline-partner {
-      width: 100%;
-      height: 100%;
-      @include flex(row, center, center);
-      background-color: $white;
-      padding: toRem(24);
-      border-radius: $border-radius-lg;
-      border: 1.5px solid $neutral-input;
+  // Card brand - Airline and Book Transfer
+  .card-brand {
+    width: 100%;
+    height: 100%;
+    @include flex(row, center, center);
+    background-color: $white;
+    padding: toRem(24);
+    border-radius: $border-radius-lg;
+    border: 1.5px solid $neutral-input;
 
-      & > img {
-        max-width: 100%;
-        height: auto;
-        max-height: 56px;
-        object-fit: contain;
-        object-position: center;
-      }
+    &>img {
+      max-width: 100%;
+      height: auto;
+      max-height: 56px;
+      object-fit: contain;
+      object-position: center;
     }
   }
 }
