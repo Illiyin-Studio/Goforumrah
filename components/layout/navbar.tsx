@@ -2,8 +2,8 @@ import React from 'react'
 import Link from 'next/link';
 import logoWithText from '@/assets/images/logo_with_text.svg';
 import Image from 'next/image';
-import { ReactSVG } from 'react-svg';
 import { Icons } from '@/types/enums';
+import SVGIcon from '@/components/elements/icons';
 
 interface IProps {
   children?: React.ReactNode
@@ -26,7 +26,7 @@ const Navbar = (props: IProps) => {
             </div>
             <div className="navbar__separator"></div>
             <div className="navbar__selected-option">
-              <ReactSVG src={Icons.Globe} style={{ height: 24, width: 24 }} />
+              <SVGIcon src={Icons.Globe} height={24} width={24} />
               <div>En</div>
             </div>
             <div className="navbar__separator"></div>

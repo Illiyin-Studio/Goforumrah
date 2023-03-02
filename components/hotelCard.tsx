@@ -4,6 +4,7 @@ import { StaticImageData } from "next/image"
 import { Icons } from "@/types/enums"
 import { ReactSVG } from "react-svg"
 import { BlurPlaceholderImage } from "@/components/elements/images"
+import SVGIcon from "./elements/icons"
 
 interface HotelCardProps {
   image: StaticImageData | string
@@ -30,7 +31,7 @@ const HotelCard = (props: HotelCardProps) => {
             <h5 className="hotel-card__title text-neutral-primary">{title}</h5>
           </Link>
           <div className="hotel-card__location fs-lg">
-            <ReactSVG className="hotel-card__location-icon" src={Icons.MapPin} />
+            <SVGIcon className="hotel-card__location-icon" src={Icons.MapPin} width={24} height={24} />
             <div className="hotel-card__location-name">{location}</div>
           </div>
         </div>

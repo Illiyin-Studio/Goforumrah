@@ -12,8 +12,16 @@ import headerCoverHotel from '@/assets/images/home_header_cover_hotelx8.png'
 import headerCoverFlights from '@/assets/images/home_header_cover_flights.png'
 import headerCoverCarRental from '@/assets/images/home_header_cover_car_rental.png'
 import headerCoverTourPackage from '@/assets/images/home_header_cover_tour_package.png'
-import planTripDummyLocation from '@/assets/images/plan_trip_dummy_location.png'
 import HotelCard from '@/components/hotelCard'
+import SVGIcon from '@/components/elements/icons'
+import airlinePartner1 from '@/assets/images/airline_partner_emirates.png'
+import airlinePartner2 from '@/assets/images/airline_partner_ia.png'
+import airlinePartner3 from '@/assets/images/airline_partner_etihad.png'
+import airlinePartner4 from '@/assets/images/airline_partner_qatar_airways.png'
+import airlinePartner5 from '@/assets/images/airline_partner_flydubai.png'
+import airlinePartner6 from '@/assets/images/airline_partner_garuda.png'
+import airlinePartner7 from '@/assets/images/airline_partner_malaysia_airlines.png'
+import airlinePartner8 from '@/assets/images/airline_partner_singapore_airlines.png'
 
 interface IProps {
   query: {
@@ -79,7 +87,7 @@ const Home = (props: IProps) => {
         <TrendingCitiesSection service={service} />
         <AirlinePartnerSection service={service} />
 
-        <PopularCardBrandsSection service={service} />
+        <PopularCarBrandsSection service={service} />
         <PopularDestinationsSection service={service} />
 
         <PopularTourPackage service={service} />
@@ -182,8 +190,51 @@ const TrendingCitiesSection = (props: { service: Services }) => {
           <h3 className="section-heading__title">Trending cities</h3>
           <div className="section-heading__description">Book flights to a destination popular with travelers from Indonesia</div>
         </div>
-        <div className="homepage__trending-cities row row-cols-6 gx-4 gy-5">
+        <div className="homepage__trending-cities row row-cols-3 g-4">
           <div className="col">
+            <div className="card-trending-city">
+              <div className="card-trending-city__bg-image">
+                <BlurPlaceholderImage src={Images.Placeholder} alt="Trending City" width={450} height={250} />
+              </div>
+              <div className="card-trending-city__bg-overlay" />
+              <div className="card-trending-city__details">
+                <h5 className="card-trending-city__title">Madinah</h5>
+                <div className="card-trending-city__description">
+                  <SVGIcon src={Icons.Flight} width={24} height={24} />
+                  <div>Flights from Jakarta</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="col">
+            <div className="card-trending-city">
+              <div className="card-trending-city__bg-image">
+                <BlurPlaceholderImage src={Images.Placeholder} alt="Trending City" width={450} height={250} />
+              </div>
+              <div className="card-trending-city__bg-overlay" />
+              <div className="card-trending-city__details">
+                <h5 className="card-trending-city__title">Makkah</h5>
+                <div className="card-trending-city__description">
+                  <SVGIcon src={Icons.Flight} width={24} height={24} />
+                  <div>Flights from Jakarta</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="col">
+            <div className="card-trending-city">
+              <div className="card-trending-city__bg-image">
+                <BlurPlaceholderImage src={Images.Placeholder} alt="Trending City" width={450} height={250} />
+              </div>
+              <div className="card-trending-city__bg-overlay" />
+              <div className="card-trending-city__details">
+                <h5 className="card-trending-city__title">Jeddah</h5>
+                <div className="card-trending-city__description">
+                  <SVGIcon src={Icons.Flight} width={24} height={24} />
+                  <div>Flights from Jakarta</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -201,8 +252,46 @@ const AirlinePartnerSection = (props: { service: Services }) => {
           <h3 className="section-heading__title">Our airline partners</h3>
           <div className="section-heading__description">With various partner airlines, we are ready to fly you anywhere.</div>
         </div>
-        <div className="homepage__trending-cities row row-cols-6 gx-4 gy-5">
+        <div className="homepage__airline-partners row row-cols-4 g-4">
           <div className="col">
+            <div className="airline-partner">
+              <BlurPlaceholderImage src={airlinePartner1} alt="Emirates" width={80} height={56} />
+            </div>
+          </div>
+          <div className="col">
+            <div className="airline-partner">
+              <BlurPlaceholderImage src={airlinePartner2} alt="Island Airlines" width={180} height={56} />
+            </div>
+          </div>
+          <div className="col">
+            <div className="airline-partner">
+              <BlurPlaceholderImage src={airlinePartner3} alt="Etihad" width={158} height={56} />
+            </div>
+          </div>
+          <div className="col">
+            <div className="airline-partner">
+              <BlurPlaceholderImage src={airlinePartner4} alt="Qatar Airways" width={160} height={48} />
+            </div>
+          </div>
+          <div className="col">
+            <div className="airline-partner">
+              <BlurPlaceholderImage src={airlinePartner5} alt="FlyDubai" width={151} height={32} />
+            </div>
+          </div>
+          <div className="col">
+            <div className="airline-partner">
+              <BlurPlaceholderImage src={airlinePartner6} alt="Garuda Indonesia" width={90} height={56} />
+            </div>
+          </div>
+          <div className="col">
+            <div className="airline-partner">
+              <BlurPlaceholderImage src={airlinePartner7} alt="Malaysia Airlines" width={162} height={40} />
+            </div>
+          </div>
+          <div className="col">
+            <div className="airline-partner">
+              <BlurPlaceholderImage src={airlinePartner8} alt="Singapore Airlines" width={131} height={48} />
+            </div>
           </div>
         </div>
       </div>
@@ -210,10 +299,10 @@ const AirlinePartnerSection = (props: { service: Services }) => {
   )
 }
 
-const PopularCardBrandsSection = (props: { service: Services }) => {
-  const hasPopularCardBrandsSection = [Services.CarRental].includes(props.service)
+const PopularCarBrandsSection = (props: { service: Services }) => {
+  const hasPopularCarBrandsSection = [Services.CarRental].includes(props.service)
 
-  return hasPopularCardBrandsSection && (
+  return hasPopularCarBrandsSection && (
     <section>
       <div className="container">
         <div className="section-heading">

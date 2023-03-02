@@ -1,4 +1,7 @@
 export enum Icons {
+  AirplaneLanding = "/images/icons/airplane_landing_icon.svg",
+  AirplaneTakeOff = "/images/icons/airplane_takeoff_icon.svg",
+  ArrowLeftRight = "/images/icons/arrow_left_right_icon.svg",
   Bell = "/images/icons/bell_icon.svg",
   Calendar = "/images/icons/calendar_icon.svg",
   Car = "/images/icons/car_icon.svg",

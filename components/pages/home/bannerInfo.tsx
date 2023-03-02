@@ -1,6 +1,6 @@
-import Link from 'next/link'
 import React from 'react'
-import { ReactSVG } from 'react-svg'
+import Link from 'next/link'
+import SVGIcon from '@/components/elements/icons'
 
 interface IProps {
   title: string
@@ -17,7 +17,7 @@ const BannerInfo = (props: IProps) => {
     <div className="homepage__banner" >
       <div className="col-auto">
         <div className="icon">
-          <ReactSVG src={icon} style={{ width: 24, height: 24 }} />
+          <SVGIcon src={icon} width={24} height={24} />
         </div>
       </div>
       <div className="col">

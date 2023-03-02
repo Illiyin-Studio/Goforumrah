@@ -1,0 +1,50 @@
+.search-bar {
+  @include flex(row, stretch);
+  gap: toRem(16);
+  padding: toRem(12);
+  background-color: $white;
+  border: 1px solid $neutral-input;
+  border-radius: $border-radius-pill;
+  box-shadow: 0px 12px 44px rgba(5, 44, 71, 0.05);
+  height: 86px;
+
+  &__item {
+    flex: 0 0 auto;
+    width: auto;
+
+    &--grow {
+      flex: 1 1 auto;
+    }
+  }
+
+  &__field {
+    height: 100%;
+    @include flex(row, center);
+    gap: toRem(12);
+    padding-right: toRem(20);
+    padding-left: toRem(20);
+    font-size: $font-size-lg;
+    color: $neutral-subtle;
+    cursor: pointer;
+  }
+
+  &__field-bullet {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: $neutral-separator;
+  }
+
+  &__separator {
+    align-self: stretch;
+    flex: 0 0 auto;
+    width: 1px;
+    background-color: $neutral-separator;
+  }
+
+  &__search-button {
+    height: 100%;
+    padding-right: toRem(40);
+    padding-left: toRem(40);
+  }
+}
