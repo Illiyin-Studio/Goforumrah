@@ -41,6 +41,20 @@ export const HotelSearchBar = () => {
 export const FlightSearchBar = () => {
   return (
     <div className="search-bar">
+      <div className="search-bar__radio-fields">
+        <div className="form-check">
+          <input defaultChecked={true} className="form-check-input" type="radio" name="flight-search-type" id="flight-search-round-trip" />
+          <label className="form-check-label" htmlFor="flight-search-round-trip">
+            Round-trip
+          </label>
+        </div>
+        <div className="form-check">
+          <input className="form-check-input" type="radio" name="flight-search-type" id="flight-search-one-way" />
+          <label className="form-check-label" htmlFor="flight-search-one-way">
+            One-way
+          </label>
+        </div>
+      </div>
       <div className="search-bar__item search-bar__item--grow">
         <div className="search-bar__field">
           <SVGIcon src={Icons.AirplaneLanding} width={20} height={20} />
@@ -82,9 +96,23 @@ export const FlightSearchBar = () => {
   )
 }
 
-export const CarRentalSearchBar = () => {
+export const BookTransferSearchBar = () => {
   return (
     <div className="search-bar">
+      <div className="search-bar__radio-fields">
+        <div className="form-check">
+          <input defaultChecked={true} className="form-check-input" type="radio" name="book-transfer-type" id="book-transfer-same-location" />
+          <label className="form-check-label" htmlFor="book-transfer-same-location">
+            Return to same location
+          </label>
+        </div>
+        <div className="form-check">
+          <input className="form-check-input" type="radio" name="book-transfer-type" id="book-transfer-different-location" />
+          <label className="form-check-label" htmlFor="book-transfer-different-location">
+            Return to different location
+          </label>
+        </div>
+      </div>
       <div className="search-bar__item search-bar__item--grow">
         <div className="search-bar__field">
           <SVGIcon src={Icons.MapPinOutline} width={20} height={20} />
@@ -117,7 +145,7 @@ export const TourPackageSearchBar = () => {
     <div className="search-bar">
       <div className="search-bar__item search-bar__item--grow">
         <div className="search-bar__field">
-          <SVGIcon src={Icons.SunHorizon} width={20} height={20} />
+          <SVGIcon src={Icons.MapPinOutline} width={20} height={20} />
           <div>Where are you going?</div>
         </div>
       </div>
@@ -136,7 +164,7 @@ export const TourPackageSearchBar = () => {
         </div>
       </div>
       <div className="search-bar__item">
-        <button className="btn btn-success rounded-pill search-bar__search-button">Search Car</button>
+        <button className="btn btn-success rounded-pill search-bar__search-button">Search Tour</button>
       </div>
     </div>
   )

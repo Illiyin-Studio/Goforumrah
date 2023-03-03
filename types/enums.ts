@@ -28,6 +28,6 @@ export enum Images {
 export enum Services {
   Hotel = 'hotel',
   Flights = 'flights',
-  CarRental = 'car-rental',
+  BookTransfer = 'book-transfer',
   TourPackage = 'tour-package'
 }

@@ -27,14 +27,14 @@ const HotelCard = (props: HotelCardProps) => {
       <div className="hotel-card__details">
         <div>
           <Link href={linkURL} className="stretched-link">
-            <h5 className="hotel-card__title text-neutral-primary">{title}</h5>
+            <h5 className="hotel-card__title">{title}</h5>
           </Link>
           <div className="hotel-card__location fs-lg">
             <SVGIcon className="hotel-card__location-icon" src={Icons.MapPin} width={24} height={24} />
             <div className="hotel-card__location-name">{location}</div>
           </div>
         </div>
-        <div className="hotel-card__price text-neutral-primary">
+        <div className="hotel-card__price">
           <div className="fs-xl fw-bold">{price.amount}</div>
           <div>/ {price.description}</div>
         </div>

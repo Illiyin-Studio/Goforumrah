@@ -28,6 +28,7 @@ import carBrand3 from '@/assets/images/car_brand_honda.png'
 import carBrand4 from '@/assets/images/car_brand_bmw.png'
 import DestinationCard from '@/components/destinationCard'
 import Link from 'next/link'
+import TourCard from '@/components/tourCard'
 
 interface IProps {
   query: {
@@ -52,7 +53,7 @@ const header: {
     description: 'Search low prices on hotels, homes and much more...',
     cover: headerCoverFlights
   },
-  [Services.CarRental]: {
+  [Services.BookTransfer]: {
     title: 'Find your best ride',
     description: 'Search low prices on hotels, homes and much more...',
     cover: headerCoverCarRental
@@ -131,7 +132,7 @@ const BannerSection = (props: { service: Services }) => {
       linkText: 'Learn More',
       linkURL: '#'
     },
-    [Services.CarRental]: {
+    [Services.BookTransfer]: {
       title: 'Clean cars. Flexible bookings. Socially distant rental counters.',
       description: 'We’re working with our partners to keep you safe and in the driving seat.',
       icon: Icons.Car,
@@ -306,7 +307,7 @@ const AirlinePartnerSection = (props: { service: Services }) => {
 }
 
 const PopularCarBrandsSection = (props: { service: Services }) => {
-  const hasPopularCarBrandsSection = [Services.CarRental].includes(props.service)
+  const hasPopularCarBrandsSection = [Services.BookTransfer].includes(props.service)
 
   return hasPopularCarBrandsSection && (
     <section>
@@ -343,7 +344,7 @@ const PopularCarBrandsSection = (props: { service: Services }) => {
 }
 
 const PopularDestinationsSection = (props: { service: Services }) => {
-  const hasPopularDestinationsSection = [Services.CarRental].includes(props.service)
+  const hasPopularDestinationsSection = [Services.BookTransfer].includes(props.service)
   const destinations = [
     { image: Images.Placeholder, title: 'Makkah', price: { amount: '$ 50.00', description: 'day' }, linkURL: '#' },
     { image: Images.Placeholder, title: 'Madinah', price: { amount: '$ 56.00', description: 'day' }, linkURL: '#' },
@@ -372,6 +373,20 @@ const PopularDestinationsSection = (props: { service: Services }) => {
 
 const PopularTourPackage = (props: { service: Services }) => {
   const hasPopularTourPackage = [Services.TourPackage].includes(props.service)
+  const tours = [
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: 'Luxry Saudi Arabia Explore Riyahd, Al Ula and Jeddah', duration: '8 Days', price: '$ 1230', linkURL: '#' },
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: 'December Umrah Package', duration: '14 Days', price: '$ 1230', linkURL: '#' },
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: '4 Days Riyadh Heritage Tour Package', duration: '4 Days', price: '$ 1230', linkURL: '#' },
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: 'Riyadh Historical Tour', duration: '6-7 Days', price: '$ 1230', linkURL: '#' },
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: 'Luxry Saudi Arabia Explore Riyahd, Al Ula and Jeddah', duration: '8 Days', price: '$ 1230', linkURL: '#' },
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: 'December Umrah Package', duration: '14 Days', price: '$ 1230', linkURL: '#' },
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: '4 Days Riyadh Heritage Tour Package', duration: '4 Days', price: '$ 1230', linkURL: '#' },
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: 'Riyadh Historical Tour', duration: '6-7 Days', price: '$ 1230', linkURL: '#' },
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: 'Luxry Saudi Arabia Explore Riyahd, Al Ula and Jeddah', duration: '8 Days', price: '$ 1230', linkURL: '#' },
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: 'December Umrah Package', duration: '14 Days', price: '$ 1230', linkURL: '#' },
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: '4 Days Riyadh Heritage Tour Package', duration: '4 Days', price: '$ 1230', linkURL: '#' },
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: 'Riyadh Historical Tour', duration: '6-7 Days', price: '$ 1230', linkURL: '#' },
+  ]
 
   return hasPopularTourPackage && (
     <section>
@@ -380,9 +395,12 @@ const PopularTourPackage = (props: { service: Services }) => {
           <h3 className="section-heading__title">Popular Tour Package</h3>
           <div className="section-heading__description">With various partner airlines, we are ready to fly you anywhere.</div>
         </div>
-        <div className="homepage__trending-cities row row-cols-6 gx-4 gy-5">
-          <div className="col">
-          </div>
+        <div className="homepage__tours row row-cols-4 g-4 ">
+          {tours.map((tour, index) => (
+            <div key={index} className="col">
+              <TourCard {...tour} />
+            </div>
+          ))}
         </div>
       </div>
     </section>

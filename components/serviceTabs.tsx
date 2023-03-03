@@ -10,7 +10,7 @@ interface IProps {
 const icons = {
   [Services.Hotel]: Icons.Hotel,
   [Services.Flights]: Icons.Flight,
-  [Services.CarRental]: Icons.Car,
+  [Services.BookTransfer]: Icons.Car,
   [Services.TourPackage]: Icons.SunHorizon,
 }
 

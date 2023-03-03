@@ -10,7 +10,7 @@
   aspect-ratio: 1/1;
   margin-bottom: toRem(24);
 
-  &>img {
+  & > img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -38,6 +38,7 @@
 
   &__title {
     @include text-truncate();
+    color: $neutral-primary;
   }
 
   &__location {
@@ -60,6 +61,7 @@
     @include flex(row, flex-end);
     @include text-truncate();
     gap: toRem(4);
+    color: $neutral-primary;
   }
 }
 
@@ -70,6 +72,10 @@
     @extend %card-image;
     aspect-ratio: unset;
     height: 248px;
+
+    @include media-breakpoint-only(lg) {
+      height: 224px;
+    }
   }
 
   &__details {
@@ -106,5 +112,58 @@
     @include flex(row, flex-end);
     @include text-truncate();
     gap: toRem(4);
+  }
+}
+
+.tour-card {
+  @extend %card;
+
+  &__image {
+    @extend %card-image;
+  }
+
+  &__details {
+    @extend %card-details;
+    gap: toRem(24);
+  }
+
+  &__location {
+    @include flex(row, center);
+    gap: toRem(4);
+    margin-bottom: toRem(8);
+  }
+
+  &__location-icon {
+    flex: none;
+    color: $green-01;
+  }
+
+  &__location-name {
+    flex: 1;
+    @include text-truncate();
+    color: $neutral-subtle;
+  }
+
+  &__title {
+    @include text-shorten(2);
+    color: $neutral-primary;
+  }
+
+  &__bottom-content {
+    @include flex(row, center, space-between);
+    gap: toRem(8);
+  }
+
+  &__duration {
+    @include flex(row, center);
+    gap: toRem(4);
+    color: $neutral-subtle;
+    font-weight: $font-weight-semibold;
+  }
+
+  &__price {
+    @include flex(row, center);
+    gap: toRem(8);
+    color: $neutral-primary;
   }
 }

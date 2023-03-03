@@ -1,7 +1,7 @@
 import React from 'react'
 import ServiceTabs from '@/components/serviceTabs'
 import { Services } from '@/types/enums'
-import { CarRentalSearchBar, FlightSearchBar, HotelSearchBar, TourPackageSearchBar } from './searchBar'
+import { HotelSearchBar, FlightSearchBar, BookTransferSearchBar, TourPackageSearchBar } from './searchBar'
 
 interface IProps {
   title: string
@@ -15,7 +15,7 @@ const Header = (props: IProps) => {
   const { title, description, coverImage, service, onServiceChange } = props
 
   return (
-    <header className="homepage__header" >
+    <header className="homepage__header">
       <div className="homepage__header-bg">
         {coverImage}  {/* <Image src={cover} alt={title} width={1440} placeholder="blur" blurDataURL={Images.Placeholder} /> */}
         <div className="homepage__header-bg-overlay-shadow" />
@@ -42,7 +42,7 @@ const SearchBar = (props: { service: Services }) => {
   const searchBars = {
     [Services.Hotel]: <HotelSearchBar />,
     [Services.Flights]: <FlightSearchBar />,
-    [Services.CarRental]: <CarRentalSearchBar />,
+    [Services.BookTransfer]: <BookTransferSearchBar />,
     [Services.TourPackage]: <TourPackageSearchBar />
   }
 

@@ -24,7 +24,7 @@ const Layout = (props: IProps) => {
       <Head>
         <title>{title}</title>
         <meta name="description" content={description} />
-        <meta name="viewport" content="width=1440" />
+        <meta id="meta-vp" name="viewport" content="width=device-width" />
 
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
@@ -44,8 +44,6 @@ const Layout = (props: IProps) => {
       {children}
 
       {footer !== false && <Footer />}
-
-      <Script src='' />
     </>
   )
 }
