@@ -1,4 +1,4 @@
-import SVGIcon from '@/components/elements/icons'
+import SVGIcon from "@/components/elements/icons"
 import { Icons } from '@/types/enums'
 import React from 'react'
 

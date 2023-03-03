@@ -3,7 +3,7 @@ import Link from "next/link"
 import { StaticImageData } from "next/image"
 import { Icons } from "@/types/enums"
 import { BlurPlaceholderImage } from "@/components/elements/images"
-import SVGIcon from "./elements/icons"
+import SVGIcon from "@/components/elements/icons"
 
 interface TourCardProps {
   image: StaticImageData | string
@@ -34,7 +34,7 @@ const TourCard = (props: TourCardProps) => {
         </div>
         <div className="tour-card__bottom-content">
           <div className="tour-card__duration">
-            <SVGIcon src={Icons.Globe} width={20} height={20} />
+            <SVGIcon src={Icons.CircleTimeIcon} width={20} height={20} />
             <div>{duration}</div>
           </div>
           <div className="tour-card__price">

@@ -6,6 +6,7 @@ export enum Icons {
   Bell = "/images/icons/bell_icon.svg",
   Calendar = "/images/icons/calendar_icon.svg",
   Car = "/images/icons/car_icon.svg",
+  CircleTimeIcon = "/images/icons/circle_time_icon.svg",
   Facebook = "/images/icons/facebook_icon.svg",
   FaceMask = "/images/icons/face_mask_icon.svg",
   Flight = "/images/icons/flight_icon.svg",

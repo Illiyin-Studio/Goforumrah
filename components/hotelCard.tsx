@@ -3,7 +3,7 @@ import Link from "next/link"
 import { StaticImageData } from "next/image"
 import { Icons } from "@/types/enums"
 import { BlurPlaceholderImage } from "@/components/elements/images"
-import SVGIcon from "./elements/icons"
+import SVGIcon from "@/components/elements/icons"
 
 interface HotelCardProps {
   image: StaticImageData | string
