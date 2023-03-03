@@ -3,9 +3,20 @@
   max-width: 100%;
 
   p {
-    font-size: 14px;
-    line-height: 1.5;
+    @extend .fs-base;
     color: $neutral-secondary;
+  }
+
+  &__nav {
+    margin-bottom: 2rem;
+  }
+
+  &__nav-link {
+    @extend .fs-xl;
+    font-weight: 600;
+    color: $neutral-primary;
+    display: flex;
+    align-items: center;
   }
 
   &__left{
@@ -16,6 +27,15 @@
 
   &__left-content {
     padding: 6rem 4.5rem 13.75rem 0;
+
+    @include media-breakpoint-down(xl) {
+      padding-right: 3rem;
+    }
+
+    @include media-breakpoint-down(lg) {
+      padding-left: 3rem;
+      padding-right: 3rem;
+    }
   }
 
   &__left-heading {
@@ -27,9 +47,8 @@
   }
 
   &__left-subheading {
-    font-size: 16px;
+    @extend .fs-lg;
     font-weight: 400;
-    line-height: 1.5;
     color: $neutral-secondary;
     margin-bottom: 2rem;
   }
@@ -41,9 +60,8 @@
   }
 
   &__form-label {
-    font-size: 14px;
+    @extend .fs-base;
     font-weight: 500;
-    line-height: 1.5;
     color: $neutral-secondary;
     margin-bottom: .5rem;
   }
@@ -51,15 +69,19 @@
   &__form-control {
     background-color: $neutral-light;
     margin-bottom: 1.5rem;
+    font-weight: 400;
+
+    &::placeholder, &::-moz-placeholder {
+      font-weight: 400;
+    }
   }
 
   &__form-submit {
+    @extend .fs-base;
     width: 100%;
     background-color: $green-01;
     padding: 0.8125rem 1rem;
-    font-size: 14px;
     font-weight: 600;
-    line-height: 1.5;
     color: $white;
     
     &:hover {
@@ -69,9 +91,9 @@
   }
 
   &__form-button {
+    @extend .fs-base;
     border: 2px solid $green-01;
     padding: 0.8125rem 1rem;
-    font-size: 14px;
     font-weight: 600;
     color: $neutral-primary;
     margin-bottom: 1.5rem;
@@ -81,6 +103,62 @@
       border-color: $green-01;
       background-color: $neutral-light;
     }
+  }
+
+  &__form-dropdown {
+    padding: .3125rem .8rem;
+    background-color: $neutral-light;
+    border: 1px solid $neutral-input;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    
+    .dropdown-toggle {
+      background-color: $neutral-light;
+      padding: .3125rem .8rem;
+      min-height: auto;
+      border: none;
+      color: $neutral-subtle;
+      @extend .fs-base;
+      font-weight: 400;
+      border-right: 1px solid $neutral-input;
+      
+      &:hover, &:focus, &:visited {
+        color: $neutral-subtle;
+        background-color: $neutral-light;
+      }
+
+      &::after {
+        border: none;
+        content: url(../../../assets/images/arrow_down.svg);
+      }
+    }
+    
+    .form-control {
+      background-color: $neutral-light;
+      border: none;
+      padding: .3125rem .8rem;
+      color: $neutral-subtle;
+      @extend .fs-base;
+      font-weight: 400;
+    }
+  }
+
+  &__form-alert {
+    display: flex;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    background-color: $info-surface;
+    border-radius: 6px;
+    border-left: 6px solid $info-main;
+    margin-bottom: 1.5rem;
+
+    p {
+      @extend .fs-sm;
+    }
+  }
+
+  &__form-alert-image {
+    margin-right: 1rem;
   }
 
   &__left-content &__left-info {
@@ -99,10 +177,13 @@
 
   &__left-footer {
     margin-bottom: 2rem;
+
+    @include media-breakpoint-down(lg) {
+      text-align: center;
+    }
     
     p {
-      font-size: 14px;
-      line-height: 1.5;
+      @extend .fs-base;
       color: $neutral-subtle;
       display: block;
     }
@@ -116,5 +197,9 @@
     top: 0;
     right: 0;
     z-index: 3;
+
+    @include media-breakpoint-down(lg) {
+      display: none;
+    }
   }
 }

@@ -9,7 +9,7 @@ const Signup = () => {
       <div className="signup-business">
         <div className='container signup-business__container'>
           <div className='row'>
-            <div className='col-xl-offset-6 col-xl-6 col-lg-5 col-lg-offset-7 signup-business__left'>
+            <div className='col-lg-6 col-lg-offset-6 col-md-12 signup-business__left'>
               <div className='signup-business__left-content'>
                 <h1 className='signup-business__left-heading'>Create your partner account</h1>
                 <p className='signup-business__left-subheading'>Create an account to list and manage your property.</p>
