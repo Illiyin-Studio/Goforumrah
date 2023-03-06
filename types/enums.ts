@@ -1,7 +1,12 @@
 export enum Icons {
+  AirplaneLanding = "/images/icons/airplane_landing_icon.svg",
+  AirplaneTakeOff = "/images/icons/airplane_takeoff_icon.svg",
+  ArrowCircleRight = "/images/icons/arrow_circle_right_icon.svg",
+  ArrowLeftRight = "/images/icons/arrow_left_right_icon.svg",
   Bell = "/images/icons/bell_icon.svg",
   Calendar = "/images/icons/calendar_icon.svg",
   Car = "/images/icons/car_icon.svg",
+  CircleTimeIcon = "/images/icons/circle_time_icon.svg",
   Facebook = "/images/icons/facebook_icon.svg",
   FaceMask = "/images/icons/face_mask_icon.svg",
   Flight = "/images/icons/flight_icon.svg",
@@ -24,6 +29,6 @@ export enum Images {
 export enum Services {
   Hotel = 'hotel',
   Flights = 'flights',
-  CarRental = 'car-rental',
+  BookTransfer = 'book-transfer',
   TourPackage = 'tour-package'
 }

@@ -415,7 +415,10 @@ $form-check-radio-border-radius: 50%;
 $form-check-input-focus-border: $input-focus-border-color;
 $form-check-input-focus-box-shadow: unset;
 
-$form-check-radio-checked-bg-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'><circle r='2' fill='#{$primary}'/></svg>") !default;
+$form-check-input-checked-color: $white;
+$form-check-input-checked-bg-color: $green-01;
+$form-check-input-checked-border-color: $green-01;
+$form-check-radio-checked-bg-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'><circle r='2' fill='#{$green-01}'/></svg>") !default;
 // scss-docs-end form-check-variables
 
 // Badges
