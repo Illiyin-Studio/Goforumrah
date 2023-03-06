@@ -1,19 +1,24 @@
 import React, { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { StaticImageData } from 'next/image'
 import { Icons, Images, Services } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
+import SVGIcon from '@/components/elements/icons'
 import Layout from '@/components/layout'
+import Navbar from '@/components/layout/navbar'
+import Footer from '@/components/layout/footer'
 import Header from '@/components/pages/home/header'
 import BannerInfo from '@/components/pages/home/bannerInfo'
 import PlanTripCategory from '@/components/pages/home/planTrip'
 import ArticleCard from '@/components/articleCard'
+import HotelCard from '@/components/hotelCard'
+import DestinationCard from '@/components/destinationCard'
+import TourCard from '@/components/tourCard'
 import headerCoverHotel from '@/assets/images/home_header_cover_hotelx8.png'
 import headerCoverFlights from '@/assets/images/home_header_cover_flights.png'
 import headerCoverCarRental from '@/assets/images/home_header_cover_car_rental.png'
 import headerCoverTourPackage from '@/assets/images/home_header_cover_tour_package.png'
-import HotelCard from '@/components/hotelCard'
-import SVGIcon from '@/components/elements/icons'
 import airlinePartner1 from '@/assets/images/airline_partner_emirates.png'
 import airlinePartner2 from '@/assets/images/airline_partner_ia.png'
 import airlinePartner3 from '@/assets/images/airline_partner_etihad.png'
@@ -26,9 +31,6 @@ import carBrand1 from '@/assets/images/car_brand_toyota.png'
 import carBrand2 from '@/assets/images/car_brand_nissan.png'
 import carBrand3 from '@/assets/images/car_brand_honda.png'
 import carBrand4 from '@/assets/images/car_brand_bmw.png'
-import DestinationCard from '@/components/destinationCard'
-import Link from 'next/link'
-import TourCard from '@/components/tourCard'
 
 interface IProps {
   query: {
@@ -79,6 +81,8 @@ const Home = (props: IProps) => {
 
   return (
     <Layout>
+      <Navbar showCurrency={true} />
+
       <main className="homepage">
         <Header
           title={header[service].title}
@@ -102,8 +106,9 @@ const Home = (props: IProps) => {
         <HotelRecommendationSection service={service} />
 
         <InspirationTripSection />
-
       </main>
+
+      <Footer />
     </Layout>
   )
 }

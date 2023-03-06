@@ -1,6 +1,8 @@
-import { Icons } from '@/types/enums';
 import React from 'react'
+import Image from 'next/image';
+import { Icons } from '@/types/enums';
 import SVGIcon from '@/components/elements/icons';
+import logoText from '@/assets/images/logo_text.svg';
 
 interface IProps {
   children?: React.ReactNode
@@ -65,7 +67,9 @@ const Footer = (props: IProps) => {
 
         <div className="footer-content-middle">
           <div>
-            <h3 className="footer-brand">GoForUmrah</h3>
+            <div className="footer-brand">
+              <Image src={logoText} alt="GoForUmrah" height={40} />
+            </div>
             <div>© 2022 Umarah LLC All rights reserved.</div>
           </div>
           <div className="socials">

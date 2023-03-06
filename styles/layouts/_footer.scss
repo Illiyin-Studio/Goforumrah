@@ -9,6 +9,7 @@
 
   a {
     color: $white;
+
     &:hover {
       color: shade-color($white, $link-shade-percentage);
     }
@@ -22,6 +23,10 @@
     &__links {
       @include flex(column);
       gap: toRem(16);
+
+      > a {
+        font-weight: $font-weight-semibold;
+      }
     }
   }
 
@@ -40,6 +45,11 @@
   .footer-brand {
     color: $white;
     margin-bottom: toRem(16);
+
+    img {
+      height: toRem(40);
+      width: auto;
+    }
   }
 
   .socials {
