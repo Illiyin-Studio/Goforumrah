@@ -34,6 +34,10 @@
     &--grow {
       flex: 1 1 auto;
     }
+
+    .dropdown {
+      height: 100%;
+    }
   }
 
   &__field {

@@ -1,16 +1,25 @@
-import SVGIcon from "@/components/elements/icons"
+import React, { useState } from 'react'
 import { Icons } from '@/types/enums'
-import React from 'react'
+import DropdownMenu from "@/components/elements/dropdownMenu"
+import SVGIcon from "@/components/elements/icons"
 
 export const HotelSearchBar = () => {
+  const [showlocationDropdown, setShowLocationDropdown] = useState<boolean>(false)
+  const [location, setLocation] = useState<string>('')
+
   return (
     <div className="search-bar">
       <div className="search-bar__item search-bar__item--grow">
         <div className="search-bar__field">
           <SVGIcon src={Icons.Hotel} width={20} height={20} />
+          <input type="text" value={location} placeholder="Where are you going?" />
           <div>Where are you going?</div>
         </div>
       </div>
+      <DropdownMenu show={showlocationDropdown} setShow={setShowLocationDropdown}>
+        <div>test</div>
+        <div>test</div>
+      </DropdownMenu>
       <div className="search-bar__separator"></div>
       <div className="search-bar__item">
         <div className="search-bar__field">
