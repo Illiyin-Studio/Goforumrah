@@ -1,19 +1,36 @@
 import React, { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { StaticImageData } from 'next/image'
 import { Icons, Images, Services } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
+import SVGIcon from '@/components/elements/icons'
 import Layout from '@/components/layout'
+import Navbar from '@/components/layout/navbar'
+import Footer from '@/components/layout/footer'
 import Header from '@/components/pages/home/header'
 import BannerInfo from '@/components/pages/home/bannerInfo'
 import PlanTripCategory from '@/components/pages/home/planTrip'
 import ArticleCard from '@/components/articleCard'
+import HotelCard from '@/components/hotelCard'
+import DestinationCard from '@/components/destinationCard'
+import TourCard from '@/components/tourCard'
 import headerCoverHotel from '@/assets/images/home_header_cover_hotelx8.png'
 import headerCoverFlights from '@/assets/images/home_header_cover_flights.png'
 import headerCoverCarRental from '@/assets/images/home_header_cover_car_rental.png'
 import headerCoverTourPackage from '@/assets/images/home_header_cover_tour_package.png'
-import planTripDummyLocation from '@/assets/images/plan_trip_dummy_location.png'
-import HotelCard from '@/components/hotelCard'
+import airlinePartner1 from '@/assets/images/airline_partner_emirates.png'
+import airlinePartner2 from '@/assets/images/airline_partner_ia.png'
+import airlinePartner3 from '@/assets/images/airline_partner_etihad.png'
+import airlinePartner4 from '@/assets/images/airline_partner_qatar_airways.png'
+import airlinePartner5 from '@/assets/images/airline_partner_flydubai.png'
+import airlinePartner6 from '@/assets/images/airline_partner_garuda.png'
+import airlinePartner7 from '@/assets/images/airline_partner_malaysia_airlines.png'
+import airlinePartner8 from '@/assets/images/airline_partner_singapore_airlines.png'
+import carBrand1 from '@/assets/images/car_brand_toyota.png'
+import carBrand2 from '@/assets/images/car_brand_nissan.png'
+import carBrand3 from '@/assets/images/car_brand_honda.png'
+import carBrand4 from '@/assets/images/car_brand_bmw.png'
 
 interface IProps {
   query: {
@@ -38,7 +55,7 @@ const header: {
     description: 'Search low prices on hotels, homes and much more...',
     cover: headerCoverFlights
   },
-  [Services.CarRental]: {
+  [Services.BookTransfer]: {
     title: 'Find your best ride',
     description: 'Search low prices on hotels, homes and much more...',
     cover: headerCoverCarRental
@@ -64,6 +81,8 @@ const Home = (props: IProps) => {
 
   return (
     <Layout>
+      <Navbar showCurrency={true} />
+
       <main className="homepage">
         <Header
           title={header[service].title}
@@ -79,7 +98,7 @@ const Home = (props: IProps) => {
         <TrendingCitiesSection service={service} />
         <AirlinePartnerSection service={service} />
 
-        <PopularCardBrandsSection service={service} />
+        <PopularCarBrandsSection service={service} />
         <PopularDestinationsSection service={service} />
 
         <PopularTourPackage service={service} />
@@ -87,8 +106,9 @@ const Home = (props: IProps) => {
         <HotelRecommendationSection service={service} />
 
         <InspirationTripSection />
-
       </main>
+
+      <Footer />
     </Layout>
   )
 }
@@ -117,7 +137,7 @@ const BannerSection = (props: { service: Services }) => {
       linkText: 'Learn More',
       linkURL: '#'
     },
-    [Services.CarRental]: {
+    [Services.BookTransfer]: {
       title: 'Clean cars. Flexible bookings. Socially distant rental counters.',
       description: 'We’re working with our partners to keep you safe and in the driving seat.',
       icon: Icons.Car,
@@ -182,8 +202,51 @@ const TrendingCitiesSection = (props: { service: Services }) => {
           <h3 className="section-heading__title">Trending cities</h3>
           <div className="section-heading__description">Book flights to a destination popular with travelers from Indonesia</div>
         </div>
-        <div className="homepage__trending-cities row row-cols-6 gx-4 gy-5">
+        <div className="homepage__trending-cities row row-cols-3 g-4">
           <div className="col">
+            <div className="card-trending-city">
+              <div className="card-trending-city__bg-image">
+                <BlurPlaceholderImage src={Images.Placeholder} alt="Trending City" width={450} height={250} />
+              </div>
+              <div className="card-trending-city__bg-overlay" />
+              <div className="card-trending-city__details">
+                <h5 className="card-trending-city__title">Madinah</h5>
+                <div className="card-trending-city__description">
+                  <SVGIcon src={Icons.Flight} width={24} height={24} />
+                  <div>Flights from Jakarta</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="col">
+            <div className="card-trending-city">
+              <div className="card-trending-city__bg-image">
+                <BlurPlaceholderImage src={Images.Placeholder} alt="Trending City" width={450} height={250} />
+              </div>
+              <div className="card-trending-city__bg-overlay" />
+              <div className="card-trending-city__details">
+                <h5 className="card-trending-city__title">Makkah</h5>
+                <div className="card-trending-city__description">
+                  <SVGIcon src={Icons.Flight} width={24} height={24} />
+                  <div>Flights from Jakarta</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="col">
+            <div className="card-trending-city">
+              <div className="card-trending-city__bg-image">
+                <BlurPlaceholderImage src={Images.Placeholder} alt="Trending City" width={450} height={250} />
+              </div>
+              <div className="card-trending-city__bg-overlay" />
+              <div className="card-trending-city__details">
+                <h5 className="card-trending-city__title">Jeddah</h5>
+                <div className="card-trending-city__description">
+                  <SVGIcon src={Icons.Flight} width={24} height={24} />
+                  <div>Flights from Jakarta</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -201,8 +264,46 @@ const AirlinePartnerSection = (props: { service: Services }) => {
           <h3 className="section-heading__title">Our airline partners</h3>
           <div className="section-heading__description">With various partner airlines, we are ready to fly you anywhere.</div>
         </div>
-        <div className="homepage__trending-cities row row-cols-6 gx-4 gy-5">
+        <div className="row row-cols-4 g-4">
           <div className="col">
+            <div className="card-brand">
+              <BlurPlaceholderImage src={airlinePartner1} alt="Emirates" width={80} height={56} />
+            </div>
+          </div>
+          <div className="col">
+            <div className="card-brand">
+              <BlurPlaceholderImage src={airlinePartner2} alt="Island Airlines" width={180} height={56} />
+            </div>
+          </div>
+          <div className="col">
+            <div className="card-brand">
+              <BlurPlaceholderImage src={airlinePartner3} alt="Etihad" width={158} height={56} />
+            </div>
+          </div>
+          <div className="col">
+            <div className="card-brand">
+              <BlurPlaceholderImage src={airlinePartner4} alt="Qatar Airways" width={160} height={48} />
+            </div>
+          </div>
+          <div className="col">
+            <div className="card-brand">
+              <BlurPlaceholderImage src={airlinePartner5} alt="FlyDubai" width={151} height={32} />
+            </div>
+          </div>
+          <div className="col">
+            <div className="card-brand">
+              <BlurPlaceholderImage src={airlinePartner6} alt="Garuda Indonesia" width={90} height={56} />
+            </div>
+          </div>
+          <div className="col">
+            <div className="card-brand">
+              <BlurPlaceholderImage src={airlinePartner7} alt="Malaysia Airlines" width={162} height={40} />
+            </div>
+          </div>
+          <div className="col">
+            <div className="card-brand">
+              <BlurPlaceholderImage src={airlinePartner8} alt="Singapore Airlines" width={131} height={48} />
+            </div>
           </div>
         </div>
       </div>
@@ -210,18 +311,36 @@ const AirlinePartnerSection = (props: { service: Services }) => {
   )
 }
 
-const PopularCardBrandsSection = (props: { service: Services }) => {
-  const hasPopularCardBrandsSection = [Services.CarRental].includes(props.service)
+const PopularCarBrandsSection = (props: { service: Services }) => {
+  const hasPopularCarBrandsSection = [Services.BookTransfer].includes(props.service)
 
-  return hasPopularCardBrandsSection && (
+  return hasPopularCarBrandsSection && (
     <section>
       <div className="container">
         <div className="section-heading">
           <h3 className="section-heading__title">Popular car hire brands</h3>
           <div className="section-heading__description">With various partner airlines, we are ready to fly you anywhere.</div>
         </div>
-        <div className="homepage__trending-cities row row-cols-6 gx-4 gy-5">
+        <div className="row row-cols-4 g-4">
           <div className="col">
+            <div className="card-brand">
+              <BlurPlaceholderImage src={carBrand1} alt="Toyota" width={78} height={56} />
+            </div>
+          </div>
+          <div className="col">
+            <div className="card-brand">
+              <BlurPlaceholderImage src={carBrand2} alt="Nissan" width={56} height={56} />
+            </div>
+          </div>
+          <div className="col">
+            <div className="card-brand">
+              <BlurPlaceholderImage src={carBrand3} alt="Honda" width={84} height={56} />
+            </div>
+          </div>
+          <div className="col">
+            <div className="card-brand">
+              <BlurPlaceholderImage src={carBrand4} alt="BMW" width={56} height={48} />
+            </div>
           </div>
         </div>
       </div>
@@ -230,7 +349,13 @@ const PopularCardBrandsSection = (props: { service: Services }) => {
 }
 
 const PopularDestinationsSection = (props: { service: Services }) => {
-  const hasPopularDestinationsSection = [Services.CarRental].includes(props.service)
+  const hasPopularDestinationsSection = [Services.BookTransfer].includes(props.service)
+  const destinations = [
+    { image: Images.Placeholder, title: 'Makkah', price: { amount: '$ 50.00', description: 'day' }, linkURL: '#' },
+    { image: Images.Placeholder, title: 'Madinah', price: { amount: '$ 56.00', description: 'day' }, linkURL: '#' },
+    { image: Images.Placeholder, title: 'Jeddah', price: { amount: '$ 72.00', description: 'day' }, linkURL: '#' },
+    { image: Images.Placeholder, title: 'Riyadh', price: { amount: '$ 72.00', description: 'day' }, linkURL: '#' },
+  ]
 
   return hasPopularDestinationsSection && (
     <section>
@@ -239,9 +364,12 @@ const PopularDestinationsSection = (props: { service: Services }) => {
           <h3 className="section-heading__title">Popular destinations for book transfers</h3>
           <div className="section-heading__description">Know your destination like your own city.</div>
         </div>
-        <div className="homepage__trending-cities row row-cols-6 gx-4 gy-5">
-          <div className="col">
-          </div>
+        <div className="row row-cols-4 g-4">
+          {destinations.map((destination, index) => (
+            <div key={index} className="col">
+              <DestinationCard {...destination} />
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -250,6 +378,20 @@ const PopularDestinationsSection = (props: { service: Services }) => {
 
 const PopularTourPackage = (props: { service: Services }) => {
   const hasPopularTourPackage = [Services.TourPackage].includes(props.service)
+  const tours = [
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: 'Luxry Saudi Arabia Explore Riyahd, Al Ula and Jeddah', duration: '8 Days', price: '$ 1230', linkURL: '#' },
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: 'December Umrah Package', duration: '14 Days', price: '$ 1230', linkURL: '#' },
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: '4 Days Riyadh Heritage Tour Package', duration: '4 Days', price: '$ 1230', linkURL: '#' },
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: 'Riyadh Historical Tour', duration: '6-7 Days', price: '$ 1230', linkURL: '#' },
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: 'Luxry Saudi Arabia Explore Riyahd, Al Ula and Jeddah', duration: '8 Days', price: '$ 1230', linkURL: '#' },
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: 'December Umrah Package', duration: '14 Days', price: '$ 1230', linkURL: '#' },
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: '4 Days Riyadh Heritage Tour Package', duration: '4 Days', price: '$ 1230', linkURL: '#' },
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: 'Riyadh Historical Tour', duration: '6-7 Days', price: '$ 1230', linkURL: '#' },
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: 'Luxry Saudi Arabia Explore Riyahd, Al Ula and Jeddah', duration: '8 Days', price: '$ 1230', linkURL: '#' },
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: 'December Umrah Package', duration: '14 Days', price: '$ 1230', linkURL: '#' },
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: '4 Days Riyadh Heritage Tour Package', duration: '4 Days', price: '$ 1230', linkURL: '#' },
+    { image: Images.Placeholder, location: 'Riyadh, Saudi Arabia', title: 'Riyadh Historical Tour', duration: '6-7 Days', price: '$ 1230', linkURL: '#' },
+  ]
 
   return hasPopularTourPackage && (
     <section>
@@ -258,9 +400,12 @@ const PopularTourPackage = (props: { service: Services }) => {
           <h3 className="section-heading__title">Popular Tour Package</h3>
           <div className="section-heading__description">With various partner airlines, we are ready to fly you anywhere.</div>
         </div>
-        <div className="homepage__trending-cities row row-cols-6 gx-4 gy-5">
-          <div className="col">
-          </div>
+        <div className="homepage__tours row row-cols-4 g-4 ">
+          {tours.map((tour, index) => (
+            <div key={index} className="col">
+              <TourCard {...tour} />
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -271,34 +416,34 @@ const HotelRecommendationSection = (props: { service: Services }) => {
   const hasHotelRecommendationSection = [Services.Hotel, Services.Flights].includes(props.service)
   const tabs = {
     'Al-Ḥawiyah': [
-      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
-      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
-      { image: Images.Placeholder, title: 'Karim Hotel Riyadh', location: 'Prince Mugrin Ibn Abdulaziz, An Nuzhah District, 24446 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
-      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Karim Hotel Riyadh', location: 'Prince Mugrin Ibn Abdulaziz, An Nuzhah District, 24446 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
     ],
     'Al-Hudā': [
-      { image: Images.Placeholder, title: 'Karim Hotel Riyadh', location: 'Prince Mugrin Ibn Abdulaziz, An Nuzhah District, 24446 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
-      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
-      { image: Images.Placeholder, title: 'Karim Hotel Riyadh', location: 'Prince Mugrin Ibn Abdulaziz, An Nuzhah District, 24446 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
-      { image: Images.Placeholder, title: 'Karim Hotel Riyadh', location: 'Prince Mugrin Ibn Abdulaziz, An Nuzhah District, 24446 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Karim Hotel Riyadh', location: 'Prince Mugrin Ibn Abdulaziz, An Nuzhah District, 24446 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Karim Hotel Riyadh', location: 'Prince Mugrin Ibn Abdulaziz, An Nuzhah District, 24446 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Karim Hotel Riyadh', location: 'Prince Mugrin Ibn Abdulaziz, An Nuzhah District, 24446 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
     ],
     'Ju\'rānah': [
-      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
-      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
-      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
-      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
     ],
     'Makkah': [
-      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
-      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
-      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
-      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
     ],
     'Mastūrah': [
-      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
-      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
-      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
-      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.000', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
+      { image: Images.Placeholder, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
     ]
   }
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
@@ -321,7 +466,7 @@ const HotelRecommendationSection = (props: { service: Services }) => {
             </div>
           </div>
         </div>
-        <div className="homepage__hotels row row-cols-4 gx-4 gy-5">
+        <div className="homepage__hotels row row-cols-4 g-4">
           {tabs[selectedTab].map((hotel, index) => (
             <div key={index} className="col">
               <HotelCard {...hotel} />
@@ -361,6 +506,12 @@ const InspirationTripSection = () => {
               title="The top 10 places to celebrate Islamic New year"
               linkURL="#" />
           </div>
+        </div>
+        <div className="homepage__inspiration-trip-cta">
+          <Link href="#" className="link-green-01">
+            <div>Read all blogs</div>
+            <SVGIcon src={Icons.ArrowCircleRight} width={24} height={24} />
+          </Link>
         </div>
       </div>
     </section>

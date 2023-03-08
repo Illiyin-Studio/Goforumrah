@@ -1,6 +1,8 @@
-import { Icons } from '@/types/enums';
 import React from 'react'
-import { ReactSVG } from 'react-svg';
+import Image from 'next/image';
+import { Icons } from '@/types/enums';
+import SVGIcon from '@/components/elements/icons';
+import logoText from '@/assets/images/logo_text.svg';
 
 interface IProps {
   children?: React.ReactNode
@@ -65,21 +67,23 @@ const Footer = (props: IProps) => {
 
         <div className="footer-content-middle">
           <div>
-            <h3 className="footer-brand">GoForUmrah</h3>
+            <div className="footer-brand">
+              <Image src={logoText} alt="GoForUmrah" height={40} />
+            </div>
             <div>© 2022 Umarah LLC All rights reserved.</div>
           </div>
           <div className="socials">
             <a href="#">
-              <ReactSVG src={Icons.Instagram} style={{ height: 24, width: 24 }} />
+              <SVGIcon src={Icons.Instagram} width={24} height={24} />
             </a>
             <a href="#">
-              <ReactSVG src={Icons.Facebook} style={{ height: 24, width: 24 }} />
+              <SVGIcon src={Icons.Facebook} width={24} height={24} />
             </a>
             <a href="#">
-              <ReactSVG src={Icons.Twitter} style={{ height: 24, width: 24 }} />
+              <SVGIcon src={Icons.Twitter} width={24} height={24} />
             </a>
             <a href="#">
-              <ReactSVG src={Icons.Youtube} style={{ height: 24, width: 24 }} />
+              <SVGIcon src={Icons.Youtube} width={24} height={24} />
             </a>
           </div>
         </div>

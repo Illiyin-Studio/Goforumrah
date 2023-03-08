@@ -10,7 +10,7 @@ interface IProps {
 const icons = {
   [Services.Hotel]: Icons.Hotel,
   [Services.Flights]: Icons.Flight,
-  [Services.CarRental]: Icons.Car,
+  [Services.BookTransfer]: Icons.Car,
   [Services.TourPackage]: Icons.SunHorizon,
 }
 
@@ -20,7 +20,7 @@ const ServiceTabs = (props: IProps) => {
   return (
     <div className="service-tabs" >
       {(Object.keys(Services) as Array<keyof typeof Services>).map((key) => (
-        <button key={key} onClick={() => onChange(Services[key])} type="button" className={`btn service-tabs__button ${selected === Services[key] ? 'active' : ''}`}>
+        <button key={key} onClick={() => Services[key] !== selected && onChange(Services[key])} type="button" className={`btn service-tabs__button ${selected === Services[key] ? 'active' : ''}`}>
           <ReactSVG src={icons[Services[key]]} style={{ height: 24, width: 24 }} />
           <div>{Services[key].replaceAll('-', ' ')}</div>
         </button>

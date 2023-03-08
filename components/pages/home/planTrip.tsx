@@ -14,8 +14,8 @@ const PlanTripCategory = (props: PlanTripCategoryProps) => {
     <div className="plan-trip">
       <BlurPlaceholderImage className="plan-trip__image" src={image} alt={title} width={256} height={256} />
       <div className="plan-trip__details">
-        <div className="fs-xl fw-bold text-neutral-primary">{title}</div>
-        <div>{description}</div>
+        <div className="plan-trip__title">{title}</div>
+        <div className="plan-trip__description">{description}</div>
       </div>
     </div>
   )

@@ -13,3 +13,15 @@
     // cursor: pointer;
   }
 }
+
+.navbar-brand {
+  img {
+    height: 26px;
+    width: auto;
+  }
+}
+
+.navbar-services {
+  margin-right: toRem(40);
+  margin-left: toRem(40);
+}
