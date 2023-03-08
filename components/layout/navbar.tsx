@@ -1,37 +1,76 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Link from 'next/link';
-import logoWithText from '@/assets/images/logo_with_text.svg';
+import logoText from '@/assets/images/logo_text.svg';
 import Image from 'next/image';
-import { Icons } from '@/types/enums';
+import { Icons, Services } from '@/types/enums';
+import ServiceTabs from '@/components/serviceTabs';
 import SVGIcon from '@/components/elements/icons';
+import { useRouter } from 'next/router';
 
 interface IProps {
   children?: React.ReactNode
+  selectedServiceTab?: Services
+  showCurrency?: Boolean
+  showHelp?: Boolean
+  hideAuthButtons?: Boolean
 }
 
 const Navbar = (props: IProps) => {
+  const router = useRouter()
+  const { selectedServiceTab, showCurrency, showHelp, hideAuthButtons } = props
+  const [loggedIn, setLoggedIn] = useState(false)
+
   return (
     <nav className="navbar navbar-expand-lg">
       <div className="container container--navbar">
         <Link className="navbar-brand" href="/">
-          <Image src={logoWithText} alt="GoForUmrah" />
+          <Image src={logoText} alt="GoForUmrah" height={26} />
         </Link>
+
+        {selectedServiceTab && (
+          <div className="navbar-services">
+            <ServiceTabs selected={selectedServiceTab} onChange={(selected) => router.push('/search/' + selected)} />
+          </div>
+        )}
+
         <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
           <span className="navbar-toggler-icon" />
         </button>
+
         <div className="collapse navbar-collapse" id="navbarSupportedContent">
           <div className="ms-auto d-flex gap-5 align-items-center">
-            <div className="navbar__selected-option">
-              <div>USD</div>
-            </div>
-            <div className="navbar__separator"></div>
+            {showCurrency && (
+              <>
+                <div className="navbar__selected-option">
+                  <div>USD</div>
+                </div>
+                <div className="navbar__separator"></div>
+              </>
+            )}
+
             <div className="navbar__selected-option">
               <SVGIcon src={Icons.Globe} height={24} width={24} />
               <div>En</div>
             </div>
-            <div className="navbar__separator"></div>
-            <Link href={'/signin'} className="btn btn-sm btn-outline-success text-white">Login</Link>
-            <Link href={'/signup'} className="btn btn-sm btn-success">Register</Link>
+
+            {(showHelp && !loggedIn) && (
+              <>
+                <div className="navbar__separator"></div>
+                <Link href={'#'} className="btn btn-sm btn-outline-success text-white">Help</Link>
+              </>
+            )}
+
+            {(!loggedIn && !hideAuthButtons) && (
+              <>
+                <div className="navbar__separator"></div>
+                <Link href={'/signin'} className="btn btn-sm btn-outline-success text-white">Login</Link>
+                <Link href={'/signup'} className="btn btn-sm btn-success">Register</Link>
+              </>
+            )}
+
+            {loggedIn && (
+              <></>
+            )}
           </div>
         </div>
       </div>
