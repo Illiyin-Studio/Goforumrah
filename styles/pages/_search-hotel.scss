@@ -1,0 +1,226 @@
+// Initialize first
+@import "../init";
+
+.search-hotel{
+  background-color: $neutral-light;
+
+  &__wrapper{
+    display: flex;
+    align-items: flex-start;
+    gap: toRem(32);
+    padding-bottom: toRem(104);
+    padding-top: toRem(32);
+  }
+
+  &__sidemenu{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+
+    &-map{
+      position: relative;
+      border-radius: toRem(16);
+
+      &-button{
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      &-overlay{
+        background-color: #041D2F;
+        opacity: .4;
+        border-radius: toRem(16);
+        position: absolute;
+        left: 0%;
+        right: 0%;
+        top: 0%;
+        bottom: 0%;
+      }
+    }
+
+    &-filter{
+      background-color: $white;
+      display: flex;
+      flex-direction: column;
+      gap: toRem(48);
+      padding: toRem(24);
+      border-radius: toRem(16);
+
+      &-block{
+        display: flex;
+        flex-direction: column;
+        gap: toRem(20);
+      }
+
+      &-head{
+        display: flex;
+        justify-content: space-between;
+        gap: toRem(8);
+        font-weight: 600;
+        font-size: $font-size-lg;
+        color: $neutral-primary;
+        @extend .fs-lg
+      }
+
+      &-item{
+        display: flex;
+        align-items: center;
+        gap: toRem(16);
+        cur
+
+        .form-check-label{
+          font-size: $font-size-base;
+          font-weight: 600;
+          color: $neutral-secondary;
+          @extend .fs-base
+        }
+        .form-check-label, .form-check-input{
+          cursor: pointer;
+        }
+        .form-check-input:checked ~ .form-check-label{
+          color: $neutral-secondary;
+        }
+      }
+    }
+  }
+
+  &__content{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);    
+    width: 100%;
+
+    &-header{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      &-title{
+        font-size: $font-size-lg;
+        font-weight: $font-weight-base;
+        color: $neutral-primary;
+        @extend .fs-lg
+      }
+    }
+
+    &-list{
+      display: flex;
+      flex-direction: column;
+      gap: toRem(16);      
+    }
+  }
+
+  &__hotel{
+    position: relative;
+    display: flex;    
+    background-color: $white;
+    border-radius: toRem(16);
+    border: 1px solid $neutral-input;
+
+    &-image{
+      position: relative;
+
+      &-src{
+        border-top-left-radius: toRem(16);
+        border-bottom-left-radius: toRem(16);        
+        height: 100%;
+        object-fit: cover;
+        object-position: center;        
+      }
+
+      &-favorite{
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: toRem(10);
+        top: toRem(16);
+        left: toRem(16);
+        border-radius: toRem(100);
+        background: $white;
+        cursor: pointer;
+      }
+    }
+
+    &-content{
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: toRem(16);
+      padding: toRem(24);
+      width: 100%;
+
+      &__header{
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: toRem(12);        
+        
+        &-row{
+          display: flex;
+          align-items: center;
+          gap: toRem(8);
+        }
+
+        &-chips{
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: toRem(3) toRem(16);
+          background: $blue-whale-01;
+          color: $white;
+          border-radius: toRem(32);
+        }
+
+        &--name{
+          color: $neutral-primary;
+        }
+        &--location{
+          font-size: $font-size-lg;
+          color: $neutral-secondary;
+          @extend .fs-lg
+        }
+        &--pin{          
+          color: $green-01;          
+        }
+        &--overall{
+          font-size: $font-size-lg;
+          color: $neutral-primary;
+          @extend .fs-lg
+        }
+      }
+
+      &__facilities{
+        display: flex;
+        align-items: center;
+        gap: toRem(12);
+        flex-wrap: wrap;
+
+        &-item{
+          display: flex;
+          align-items: center;
+          gap: toRem(8);
+          font-size: $font-size-base;
+          color: $neutral-subtle;
+          @extend .fs-base
+        }
+      }
+      
+      &__price{
+        width: 100%;
+        display: flex;
+        justify-content: flex-end;
+        align-items: baseline;
+        gap: toRem(4);
+        color: $neutral-primary;
+        
+        &-duration{
+          font-size: $font-size-base;
+          font-weight: $font-weight-normal;
+          @extend .fs-base
+        }
+      }
+    }
+  }
+}
