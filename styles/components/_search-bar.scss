@@ -9,6 +9,16 @@
   box-shadow: 0px 12px 44px rgba(5, 44, 71, 0.05);
   height: 86px;
 
+  &--variant {
+    gap: toRem(32);
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    height: auto;
+  }
+
   &__radio-fields {
     background-color: $white;
     position: absolute;
@@ -46,6 +56,11 @@
     }
   }
 
+  &__item-title {
+    color: $neutral-subtle;
+    margin-bottom: toRem(12);
+  }
+
   &__field {
     height: 100%;
     @include flex(row, center);
@@ -56,6 +71,11 @@
     color: $neutral-subtle;
     overflow: hidden;
     min-width: 0;
+
+    &--variant {
+      height: auto;
+      padding: 0;
+    }
 
     & > * {
       @include text-truncate();
@@ -101,6 +121,29 @@
     height: 100%;
     padding-right: toRem(40);
     padding-left: toRem(40);
+  }
+
+  &__date-split {
+    @include flex(row, center);
+    gap: toRem(40);
+  }
+
+  &__date-night-indicator {
+    @include flex(column, center);
+    text-align: center;
+    @extend .fs-sm;
+    color: $neutral-subtle;
+
+    & > *:first-child {
+      @include flex(row, center);
+      gap: toRem(2);
+    }
+
+    .react-svg {
+      color: $neutral-primary;
+      width: 16px;
+      height: 16px;
+    }
   }
 
   &__location-dropdown {

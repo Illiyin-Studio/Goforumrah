@@ -13,7 +13,13 @@ interface Passenger {
   room: number
 }
 
-export const HotelSearchBar = () => {
+interface HotelSearchBarProps {
+  useVariant?: boolean
+}
+
+export const HotelSearchBar = (props: HotelSearchBarProps) => {
+  const { useVariant } = props
+
   const [showLocationDropdown, setShowLocationDropdown] = useState<boolean>(false)
   const [location, setLocation] = useState<string>('')
   const handleClickLocationOption = (location: string) => {
@@ -24,7 +30,7 @@ export const HotelSearchBar = () => {
   const [showDateDropdown, setShowDateDropdown] = useState<boolean>(false)
   const [dateRange, setDateRange] = useState<Range>({
     startDate: new Date(),
-    endDate: new Date(),
+    endDate: moment().add(1, 'day').toDate(),
     key: 'selection',
   })
   const isDateRangeHasChanged = dateRange.startDate.getTime() !== dateRange.endDate.getTime()
@@ -39,9 +45,12 @@ export const HotelSearchBar = () => {
 
 
   return (
-    <div className="search-bar">
+    <div className={`search-bar ${useVariant ? 'search-bar--variant' : ''}`}>
       <div className={`search-bar__item search-bar__item--grow ${showLocationDropdown ? 'search-bar__item--active' : ''}`}>
-        <div className={`search-bar__field ${location ? 'has-value' : ''}`}>
+        {useVariant && (
+          <div className="search-bar__item-title">Destination</div>
+        )}
+        <div className={`search-bar__field ${location ? 'has-value' : ''} ${useVariant ? 'search-bar__field--variant' : ''}`}>
           <SVGIcon src={Icons.Hotel} width={20} height={20} />
           <input
             type="text"
@@ -83,12 +92,41 @@ export const HotelSearchBar = () => {
       </div>
       <div className="search-bar__separator"></div>
       <div className={`search-bar__item ${showDateDropdown ? 'search-bar__item--active' : ''}`}>
-        <div onClick={() => setShowDateDropdown(true)} className={`search-bar__field ${isDateRangeHasChanged ? 'has-value' : ''}`} style={{ cursor: 'pointer' }}>
-          <SVGIcon src={Icons.Calendar} width={20} height={20} />
-          <div>{isDateRangeHasChanged ? moment(dateRange.startDate).format('ddd, MMM DD') : 'Check in'}</div>
-          <div>-</div>
-          <div>{isDateRangeHasChanged ? moment(dateRange.endDate).format('ddd, MMM DD') : 'Check out'}</div>
-        </div>
+        {useVariant && (
+          <div className="search-bar__date-split">
+            <div>
+              <div className="search-bar__item-title">Check In</div>
+              <div onClick={() => setShowDateDropdown(true)} className={`search-bar__field ${isDateRangeHasChanged ? 'has-value' : ''} ${useVariant ? 'search-bar__field--variant' : ''}`} style={{ cursor: 'pointer' }}>
+                <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                <div>{isDateRangeHasChanged ? moment(dateRange.startDate).format('MMM DD') : 'Check in'}</div>
+              </div>
+            </div>
+            <div className="search-bar__date-night-indicator">
+              <div>
+                <SVGIcon src={Icons.SunHorizon} width={16} height={16} />
+                <div>{isDateRangeHasChanged ? moment(dateRange.endDate).diff(moment(dateRange.startDate), 'days') : '-'}</div>
+              </div>
+              <div>Night</div>
+            </div>
+            <div>
+              <div className="search-bar__item-title">Check Out</div>
+              <div onClick={() => setShowDateDropdown(true)} className={`search-bar__field ${isDateRangeHasChanged ? 'has-value' : ''} ${useVariant ? 'search-bar__field--variant' : ''}`} style={{ cursor: 'pointer' }}>
+                <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                <div>{isDateRangeHasChanged ? moment(dateRange.endDate).format('MMM DD') : 'Check in'}</div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {!useVariant && (
+          <div onClick={() => setShowDateDropdown(true)} className={`search-bar__field ${isDateRangeHasChanged ? 'has-value' : ''} ${useVariant ? 'search-bar__field--variant' : ''}`} style={{ cursor: 'pointer' }}>
+            <SVGIcon src={Icons.Calendar} width={20} height={20} />
+            <div>{isDateRangeHasChanged ? moment(dateRange.startDate).format('ddd, MMM DD') : 'Check in'}</div>
+            <div>-</div>
+            <div>{isDateRangeHasChanged ? moment(dateRange.endDate).format('ddd, MMM DD') : 'Check out'}</div>
+          </div>
+        )}
+
         <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
           <DateRange
             months={2}
@@ -100,7 +138,10 @@ export const HotelSearchBar = () => {
       </div>
       <div className="search-bar__separator"></div>
       <div className={`search-bar__item ${showPassengerDropdown ? 'search-bar__item--active' : ''}`}>
-        <div onClick={() => setShowPassengerDropdown(true)} className={`search-bar__field ${passengerHasChanged ? 'has-value' : ''}`} style={{ cursor: 'pointer' }}>
+        {useVariant && (
+          <div className="search-bar__item-title">Room & Guest</div>
+        )}
+        <div onClick={() => setShowPassengerDropdown(true)} className={`search-bar__field ${passengerHasChanged ? 'has-value' : ''} ${useVariant ? 'search-bar__field--variant' : ''}`} style={{ cursor: 'pointer' }}>
           <SVGIcon src={Icons.Users} width={20} height={20} />
           <div>{passenger.adult} adult</div>
           <div className="search-bar__field-bullet" />
@@ -165,7 +206,7 @@ export const HotelSearchBar = () => {
         </DropdownMenu>
       </div>
       <div className="search-bar__item">
-        <button className="btn btn-success rounded-pill search-bar__search-button">Search Hotel</button>
+        <button className="btn btn-success rounded-pill search-bar__search-button">Change Search</button>
       </div>
     </div>
   )

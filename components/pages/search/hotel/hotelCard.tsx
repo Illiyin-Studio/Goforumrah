@@ -36,11 +36,11 @@ const HotelCard = (props: HotelCardProps) => {
             <div className="search-hotel__hotel-content__header--location">{location}</div>
           </div>
           <div className="search-hotel__hotel-content__header-row">
-            <SVGIcon src={Icons.StarsFill} width={24} height={24} />
-            <SVGIcon src={Icons.StarsFill} width={24} height={24} />
-            <SVGIcon src={Icons.StarsFill} width={24} height={24} />
-            <SVGIcon src={Icons.StarsFill} width={24} height={24} />
-            <SVGIcon src={Icons.StarsFill} width={24} height={24} />
+            <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
+            <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
+            <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
+            <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
+            <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
           </div>
           <div className="search-hotel__hotel-content__header-row">
             <div className="search-hotel__hotel-content__header-chips">4.9</div>

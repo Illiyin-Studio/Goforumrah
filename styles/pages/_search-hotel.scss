@@ -1,10 +1,71 @@
 // Initialize first
 @import "../init";
 
-.search-hotel{
+.search-hotel {
   background-color: $neutral-light;
 
-  &__wrapper{
+  // Header Form
+  &__header-form {
+    background-color: $white;
+    border-bottom: 1px solid $neutral-separator;
+    padding: toRem(20) 0;
+  }
+
+  &__header-form-inner-wrapper {
+    @include flex(row, center);
+    gap: toRem(32);
+  }
+
+  // Header Filters
+  &__filters {
+    background-color: $white;
+    border-bottom: 1px solid $neutral-separator;
+    padding: toRem(16) 0;
+  }
+
+  &__filters-inner-wrapper {
+    @include flex(row, center);
+    gap: toRem(48);
+  }
+
+  &__filters-title {
+    @extend .fs-lg;
+    @extend .fw-bold;
+    color: $neutral-primary;
+  }
+
+  &__filters-content {
+    @include flex(row, center, flex-start, wrap);
+    gap: toRem(24);
+  }
+
+  &__filter-dropdown {
+    position: relative;
+  }
+
+  &__filter-dropdown-toggle {
+    @include flex(row, center, center);
+    padding: toRem(8) toRem(24);
+    border-radius: $border-radius-pill;
+    border: 1px solid $neutral-input;
+    @extend .fw-semibold;
+    color: $neutral-primary;
+
+    .react-svg {
+      color: $neutral-subtle;
+
+      &:not(.dropdown-toggle-arrow) {
+        margin-right: toRem(8);
+      }
+    }
+
+    .dropdown-toggle-arrow {
+      margin-left: toRem(12);
+    }
+  }
+
+  // Layout Wrapper
+  &__wrapper {
     display: flex;
     align-items: flex-start;
     gap: toRem(32);
@@ -12,24 +73,25 @@
     padding-top: toRem(32);
   }
 
-  &__sidemenu{
+  // Sidebar
+  &__sidemenu {
     display: flex;
     flex-direction: column;
     gap: toRem(24);
 
-    &-map{
+    &-map {
       position: relative;
       border-radius: toRem(16);
 
-      &-button{
+      &-button {
         position: absolute;
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
       }
-      &-overlay{
-        background-color: #041D2F;
-        opacity: .4;
+      &-overlay {
+        background-color: #041d2f;
+        opacity: 0.4;
         border-radius: toRem(16);
         position: absolute;
         left: 0%;
@@ -39,7 +101,7 @@
       }
     }
 
-    &-filter{
+    &-filter {
       background-color: $white;
       display: flex;
       flex-direction: column;
@@ -47,89 +109,89 @@
       padding: toRem(24);
       border-radius: toRem(16);
 
-      &-block{
+      &-block {
         display: flex;
         flex-direction: column;
         gap: toRem(20);
       }
 
-      &-head{
+      &-head {
         display: flex;
         justify-content: space-between;
         gap: toRem(8);
         font-weight: 600;
         font-size: $font-size-lg;
         color: $neutral-primary;
-        @extend .fs-lg
+        @extend .fs-lg;
       }
 
-      &-item{
+      &-item {
         display: flex;
         align-items: center;
         gap: toRem(16);
-        cur
-
-        .form-check-label{
+        cur .form-check-label {
           font-size: $font-size-base;
           font-weight: 600;
           color: $neutral-secondary;
-          @extend .fs-base
+          @extend .fs-base;
         }
-        .form-check-label, .form-check-input{
+        .form-check-label,
+        .form-check-input {
           cursor: pointer;
         }
-        .form-check-input:checked ~ .form-check-label{
+        .form-check-input:checked ~ .form-check-label {
           color: $neutral-secondary;
         }
       }
     }
   }
 
-  &__content{
+  // Content
+  &__content {
     display: flex;
     flex-direction: column;
-    gap: toRem(24);    
+    gap: toRem(24);
     width: 100%;
 
-    &-header{
+    &-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
 
-      &-title{
+      &-title {
         font-size: $font-size-lg;
         font-weight: $font-weight-base;
         color: $neutral-primary;
-        @extend .fs-lg
+        @extend .fs-lg;
       }
     }
 
-    &-list{
+    &-list {
       display: flex;
       flex-direction: column;
-      gap: toRem(16);      
+      gap: toRem(16);
     }
   }
 
-  &__hotel{
+  &__hotel {
     position: relative;
-    display: flex;    
+    display: flex;
     background-color: $white;
     border-radius: toRem(16);
     border: 1px solid $neutral-input;
 
-    &-image{
+    &-image {
       position: relative;
 
-      &-src{
+      &-src {
         border-top-left-radius: toRem(16);
-        border-bottom-left-radius: toRem(16);        
+        border-bottom-left-radius: toRem(16);
         height: 100%;
         object-fit: cover;
-        object-position: center;        
+        object-position: center;
       }
 
-      &-favorite{
+      &-favorite {
         position: absolute;
         display: flex;
         align-items: center;
@@ -143,7 +205,7 @@
       }
     }
 
-    &-content{
+    &-content {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -151,19 +213,19 @@
       padding: toRem(24);
       width: 100%;
 
-      &__header{
+      &__header {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: toRem(12);        
-        
-        &-row{
+        gap: toRem(12);
+
+        &-row {
           display: flex;
           align-items: center;
           gap: toRem(8);
         }
 
-        &-chips{
+        &-chips {
           display: flex;
           align-items: center;
           justify-content: center;
@@ -173,52 +235,52 @@
           border-radius: toRem(32);
         }
 
-        &--name{
+        &--name {
           color: $neutral-primary;
         }
-        &--location{
+        &--location {
           font-size: $font-size-lg;
           color: $neutral-secondary;
-          @extend .fs-lg
+          @extend .fs-lg;
         }
-        &--pin{          
-          color: $green-01;          
+        &--pin {
+          color: $green-01;
         }
-        &--overall{
+        &--overall {
           font-size: $font-size-lg;
           color: $neutral-primary;
-          @extend .fs-lg
+          @extend .fs-lg;
         }
       }
 
-      &__facilities{
+      &__facilities {
         display: flex;
         align-items: center;
         gap: toRem(12);
         flex-wrap: wrap;
 
-        &-item{
+        &-item {
           display: flex;
           align-items: center;
           gap: toRem(8);
           font-size: $font-size-base;
           color: $neutral-subtle;
-          @extend .fs-base
+          @extend .fs-base;
         }
       }
-      
-      &__price{
+
+      &__price {
         width: 100%;
         display: flex;
         justify-content: flex-end;
         align-items: baseline;
         gap: toRem(4);
         color: $neutral-primary;
-        
-        &-duration{
+
+        &-duration {
           font-size: $font-size-base;
           font-weight: $font-weight-normal;
-          @extend .fs-base
+          @extend .fs-base;
         }
       }
     }

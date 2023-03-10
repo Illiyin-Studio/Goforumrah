@@ -4,13 +4,16 @@ import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
 import HotelCard from '@/components/pages/search/hotel/hotelCard'
 import sidemenuMapImage from '@/assets/images/sidemenu_maps.png'
+import { HotelSearchBar } from '../../home/searchBar'
 
 const SearchHotel = () => {
   return (
     <main className="search-hotel">
+      <SearchForm />
+      <Filters />
       <div className="container">
         <div className="search-hotel__wrapper">
-          <SidebarFilter />
+          <Sidebar />
           <div className="search-hotel__content">
             <div className="search-hotel__content-header">
               <div className="search-hotel__content-header-title">Showing 500+ best accomodation with best deals</div>
@@ -23,7 +26,66 @@ const SearchHotel = () => {
   )
 }
 
-const SidebarFilter = () => {
+const SearchForm = () => {
+  return (
+    <div className="search-hotel__header-form">
+      <div className="container">
+        <HotelSearchBar useVariant={true} />
+      </div>
+    </div>
+  )
+}
+
+const Filters = () => {
+  return (
+    <div className="search-hotel__filters">
+      <div className="container">
+        <div className="search-hotel__filters-inner-wrapper">
+          <div className="search-hotel__filters-title">Filters</div>
+          <div className="search-hotel__filters-content">
+            <div className="search-hotel__filter-dropdown">
+              <div className="search-hotel__filter-dropdown-toggle">
+                <SVGIcon src={Icons.PriceTag} width={20} height={20} />
+                <div>Price</div>
+                <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+              </div>
+            </div>
+            <div className="search-hotel__filter-dropdown">
+              <div className="search-hotel__filter-dropdown-toggle">
+                <SVGIcon src={Icons.Star} width={20} height={20} />
+                <div>Star Rating</div>
+                <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+              </div>
+            </div>
+            <div className="search-hotel__filter-dropdown">
+              <div className="search-hotel__filter-dropdown-toggle">
+                <SVGIcon src={Icons.MapPin} width={20} height={20} />
+                <div>Region</div>
+                <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+              </div>
+            </div>
+            <div className="search-hotel__filter-dropdown">
+              <div className="search-hotel__filter-dropdown-toggle">
+                <SVGIcon src={Icons.ThumbsUp} width={20} height={20} />
+                <div>Review</div>
+                <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+              </div>
+            </div>
+            <div className="search-hotel__filter-dropdown">
+              <div className="search-hotel__filter-dropdown-toggle">
+                <SVGIcon src={Icons.Sliders} width={20} height={20} />
+                <div>More Filter</div>
+                <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const Sidebar = () => {
   return (
     <div className="search-hotel__sidemenu">
       <div className="search-hotel__sidemenu-map">
