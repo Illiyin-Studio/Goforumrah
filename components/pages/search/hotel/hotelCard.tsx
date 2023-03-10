@@ -4,7 +4,7 @@ import { Icons } from '@/types/enums'
 import { BlurPlaceholderImage } from "@/components/elements/images"
 import SVGIcon from '@/components/elements/icons'
 
-interface HotelCardListProps {
+interface HotelCardProps {
   image: StaticImageData | string,
   name: string,
   linkURL: string,
@@ -15,7 +15,7 @@ interface HotelCardListProps {
   },
 }
 
-const HotelCardList = (props: HotelCardListProps) => {
+const HotelCard = (props: HotelCardProps) => {
   const { image, name, linkURL, location, price } = props
 
   return (
@@ -71,4 +71,4 @@ const HotelCardList = (props: HotelCardListProps) => {
   )
 }
 
-export default HotelCardList
+export default HotelCard
