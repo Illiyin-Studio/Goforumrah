@@ -1,0 +1,56 @@
+.custom-dropdown-menu {
+  position: absolute;
+  z-index: $zindex-dropdown;
+  top: 100%;
+  left: 0;
+  margin-top: toRem(20);
+  background-color: $white;
+  border-radius: $border-radius-lg;
+  box-shadow: 0px 12px 44px rgba(5, 44, 71, 0.08);
+
+  &__header {
+    padding: toRem(20) toRem(20) toRem(8);
+  }
+
+  &__title {
+    @extend .fs-xl;
+    @extend .fw-bold;
+    color: $neutral-primary;
+  }
+
+  &__options {
+    @include flex(column, stretch);
+  }
+
+  &__option {
+    padding: toRem(16) toRem(20);
+    @include flex(row, center);
+    gap: toRem(12);
+    color: $neutral-primary;
+
+    &:not(&--readonly) {
+      cursor: pointer;
+
+      &:hover {
+        background-color: $neutral-separator;
+      }
+    }
+
+    &:not(:last-child):not(&--readonly) {
+      border-bottom: 1px solid $neutral-separator;
+    }
+  }
+
+  &__option-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  &__option-title {
+    @extend .fw-semibold;
+  }
+
+  &__option-description {
+    @extend .fs-sm;
+  }
+}

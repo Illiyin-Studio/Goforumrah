@@ -6,9 +6,7 @@ interface IProps {
   setShow: React.Dispatch<React.SetStateAction<boolean>>
 }
 
-const DropdownMenu = (props: IProps) => {
-  const { children, show, setShow } = props
-
+const DropdownMenu = ({ children, show, setShow, className, ...props }: IProps & React.HTMLAttributes<HTMLDivElement>) => {
   const wrapperRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -23,7 +21,9 @@ const DropdownMenu = (props: IProps) => {
   }, [wrapperRef])
 
   return show && (
-    <div ref={wrapperRef} className="dropdown-menu">DropdownMenu</div>
+    <div ref={wrapperRef} {...{ ...props, className: (className || '') + ' custom-dropdown-menu' }}>
+      {children}
+    </div>
   )
 }
 

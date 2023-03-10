@@ -16,6 +16,8 @@ export enum Icons {
   Instagram = "/images/icons/instagram_icon.svg",
   MapPin = "/images/icons/map_pin_icon.svg",
   MapPinOutline = "/images/icons/map_pin_outline_icon.svg",
+  Minus = "/images/icons/minus_icon.svg",
+  Plus = "/images/icons/plus_icon.svg",
   SunHorizon = "/images/icons/sun_horizon_icon.svg",
   Twitter = "/images/icons/twitter_icon.svg",
   Users = "/images/icons/users_icon.svg",
