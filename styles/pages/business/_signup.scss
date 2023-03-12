@@ -216,4 +216,40 @@
       display: none;
     }
   }
+
+  &__password-group {
+    position: relative;
+  }
+
+  &__pass-icon {
+    position: absolute;
+    right: 14px;
+    top: 10px;
+    background-color: $neutral-light;
+    padding-left: .25rem;
+    padding-right: .25rem;
+  }
+
+  // Verify Account
+  &__verify-box {
+    width: 100%;
+    max-width: 640px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    align-content: center;
+    text-align: center;
+  }
+  &__verify-icon {
+    margin-bottom: 1.5rem;
+  }
+  &__verify-title {
+    margin-bottom: .75rem;
+  }
+  &__verify-caption {
+    margin-bottom: 2.5rem;
+  }
 }

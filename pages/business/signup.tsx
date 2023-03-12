@@ -4,6 +4,7 @@ import { Icons } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import Layout from '@/components/layout'
 import businessImage from '@/assets/images/business_login_img.jpg'
+import passIcon from '@/assets/images/icon_eye_pass.svg'
 import Navbar from '@/components/layout/navbar'
 import SVGIcon from '@/components/elements/icons'
 
@@ -101,7 +102,15 @@ const Signup = () => {
                   {activeStep === 'password' && (
                     <>
                       <label className="form-label signup-business__form-label">Password</label>
-                      <input type="password" placeholder="Enter your password" className="form-control signup-business__form-control" />
+                      <div className="signup-business__password-group">
+                        <input type="password" placeholder="Enter your password" className="form-control signup-business__form-control" />
+                        <BlurPlaceholderImage className='signup-business__pass-icon' alt='image' src={passIcon} width={26} height={26} />
+                      </div>
+                      <label className="form-label signup-business__form-label">Confirm Password</label>
+                      <div className="signup-business__password-group">
+                        <input type="password" placeholder="Enter your confirm password" className="form-control signup-business__form-control" />
+                        <BlurPlaceholderImage className='signup-business__pass-icon' alt='image' src={passIcon} width={26} height={26} />
+                      </div>
                     </>
                   )}
 
