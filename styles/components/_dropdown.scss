@@ -8,8 +8,22 @@
   border-radius: $border-radius-lg;
   box-shadow: 0px 12px 44px rgba(5, 44, 71, 0.08);
 
+  &--right {
+    right: 0;
+    left: auto;
+  }
+
   &__header {
+    @include flex(row, center, space-between);
     padding: toRem(20) toRem(20) toRem(8);
+  }
+
+  &__body {
+    padding: toRem(8) toRem(20) toRem(20);
+  }
+
+  &__footer {
+    padding: toRem(24);
   }
 
   &__title {
@@ -20,6 +34,8 @@
 
   &__options {
     @include flex(column, stretch);
+    max-height: 356px;
+    overflow-y: auto;
   }
 
   &__option {
@@ -39,6 +55,10 @@
     &:not(:last-child):not(&--readonly) {
       border-bottom: 1px solid $neutral-separator;
     }
+
+    &--border:not(:last-child) {
+      border-bottom: 1px solid $neutral-separator;
+    }
   }
 
   &__option-icon {
@@ -52,5 +72,31 @@
 
   &__option-description {
     @extend .fs-sm;
+  }
+}
+
+.custom-dropdown {
+  position: relative;
+}
+
+.custom-dropdown-toggle {
+  @include flex(row, center, center);
+  padding: toRem(8) toRem(24);
+  border-radius: $border-radius-pill;
+  border: 1px solid $neutral-input;
+  @extend .fw-semibold;
+  color: $neutral-primary;
+  cursor: pointer;
+
+  .react-svg {
+    color: $neutral-subtle;
+
+    &:not(.dropdown-toggle-arrow) {
+      margin-right: toRem(8);
+    }
+  }
+
+  .dropdown-toggle-arrow {
+    margin-left: toRem(12);
   }
 }
