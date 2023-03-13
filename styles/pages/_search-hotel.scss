@@ -285,4 +285,8 @@
       }
     }
   }
+
+  &__pagination {
+    @include flex(row, center, center);
+  }
 }

@@ -1,10 +1,11 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Icons, Images } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
 import HotelCard from '@/components/pages/search/hotel/hotelCard'
 import sidemenuMapImage from '@/assets/images/sidemenu_maps.png'
 import { HotelSearchBar } from '../../home/searchBar'
+import DropdownMenu from '@/components/elements/dropdownMenu'
 
 const SearchHotel = () => {
   return (
@@ -17,8 +18,29 @@ const SearchHotel = () => {
           <div className="search-hotel__content">
             <div className="search-hotel__content-header">
               <div className="search-hotel__content-header-title">Showing 500+ best accomodation with best deals</div>
+              <div className="custom-dropdown">
+                <div className="custom-dropdown-toggle">
+                  <div>Show Price : Per Room Per Night</div>
+                  <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+                </div>
+              </div>
             </div>
             <HotelList />
+            <div className="search-hotel__pagination">
+              <div className="pagination">
+                <button type="button" className="pagination__button pagination__button--arrow">
+                  <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
+                </button>
+                <button type="button" className="pagination__button active">1</button>
+                <button type="button" className="pagination__button">2</button>
+                <button type="button" className="pagination__button">3</button>
+                <button type="button" className="pagination__button">...</button>
+                <button type="button" className="pagination__button">12</button>
+                <button type="button" className="pagination__button pagination__button--arrow">
+                  <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -37,42 +59,54 @@ const SearchForm = () => {
 }
 
 const Filters = () => {
+  const [showPriceDropdown, setShowPriceDropdown] = useState<boolean>(false)
+  const [showRatingDropdown, setShowRatingDropdown] = useState<boolean>(false)
+  const [showRegionDropdown, setShowRegionDropdown] = useState<boolean>(false)
+  const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
+
   return (
     <div className="search-hotel__filters">
       <div className="container">
         <div className="search-hotel__filters-inner-wrapper">
           <div className="search-hotel__filters-title">Filters</div>
           <div className="search-hotel__filters-content">
-            <div className="search-hotel__filter-dropdown">
-              <div className="search-hotel__filter-dropdown-toggle">
+            <div className="custom-dropdown">
+              <div onClick={() => setShowPriceDropdown(true)} className="custom-dropdown-toggle">
                 <SVGIcon src={Icons.PriceTag} width={20} height={20} />
                 <div>Price</div>
                 <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
               </div>
+              <DropdownMenu show={showPriceDropdown} setShow={setShowPriceDropdown} className="search-hotel__filter-dropdown-menu" style={{ marginTop: 8, width: 396 }}>
+                <div className="custom-dropdown-menu__header">
+                  <div className="custom-dropdown-menu__title">Price Range</div>
+                  <div className="link-green-01 fw-bold">Reset</div>
+                </div>
+                test
+              </DropdownMenu>
             </div>
-            <div className="search-hotel__filter-dropdown">
-              <div className="search-hotel__filter-dropdown-toggle">
+            <div className="custom-dropdown">
+              <div className="custom-dropdown-toggle">
                 <SVGIcon src={Icons.Star} width={20} height={20} />
                 <div>Star Rating</div>
                 <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
               </div>
             </div>
-            <div className="search-hotel__filter-dropdown">
-              <div className="search-hotel__filter-dropdown-toggle">
+            <div className="custom-dropdown">
+              <div className="custom-dropdown-toggle">
                 <SVGIcon src={Icons.MapPin} width={20} height={20} />
                 <div>Region</div>
                 <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
               </div>
             </div>
-            <div className="search-hotel__filter-dropdown">
-              <div className="search-hotel__filter-dropdown-toggle">
+            <div className="custom-dropdown">
+              <div className="custom-dropdown-toggle">
                 <SVGIcon src={Icons.ThumbsUp} width={20} height={20} />
                 <div>Review</div>
                 <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
               </div>
             </div>
-            <div className="search-hotel__filter-dropdown">
-              <div className="search-hotel__filter-dropdown-toggle">
+            <div className="custom-dropdown">
+              <div className="custom-dropdown-toggle">
                 <SVGIcon src={Icons.Sliders} width={20} height={20} />
                 <div>More Filter</div>
                 <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />

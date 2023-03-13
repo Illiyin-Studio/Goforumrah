@@ -6,6 +6,7 @@ import { DateRange, Calendar, Range } from 'react-date-range';
 import 'react-date-range/dist/styles.css';
 import 'react-date-range/dist/theme/default.css';
 import moment from 'moment';
+import Link from 'next/link';
 
 interface Passenger {
   adult: number
@@ -30,7 +31,8 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
   const [showDateDropdown, setShowDateDropdown] = useState<boolean>(false)
   const [dateRange, setDateRange] = useState<Range>({
     startDate: new Date(),
-    endDate: moment().add(1, 'day').toDate(),
+    endDate: new Date(),
+    // endDate: moment().add(1, 'day').toDate(),
     key: 'selection',
   })
   const isDateRangeHasChanged = dateRange.startDate.getTime() !== dateRange.endDate.getTime()
@@ -206,7 +208,11 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
         </DropdownMenu>
       </div>
       <div className="search-bar__item">
-        <button className="btn btn-success rounded-pill search-bar__search-button">Change Search</button>
+        {useVariant ? (
+          <button className="btn btn-success rounded-pill search-bar__search-button">Change Search</button>
+        ) : (
+          <Link href="/search/hotel" className="btn btn-success rounded-pill search-bar__search-button">Search Hotel</Link>
+        )}
       </div>
     </div>
   )
