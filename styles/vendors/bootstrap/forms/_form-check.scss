@@ -21,7 +21,7 @@
       background-size: 125%;
       background-position: center;
     }
-    & ~ .form-check-label {
+    &[type="radio"] ~ .form-check-label {
       color: $green-01;
     }
   }
