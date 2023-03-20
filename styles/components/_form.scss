@@ -1,0 +1,38 @@
+input {
+  width: 100%;
+  appearance: none;
+  border: none;
+  outline: none;
+  background: $neutral-light;
+  border: toRem(1) solid $neutral-input;  
+  border-radius: toRem(10);
+  font-size: $font-size-base;
+  font-weight: $font-weight-base;
+  @extend .fs-base;
+}
+
+select{  
+  position: relative;
+  appearance: none;
+  border: none;
+  outline: none;
+  background: $neutral-light;
+  border: toRem(1) solid $neutral-input;
+  padding: toRem(13) toRem(16);
+  padding-right: toRem(32);
+  border-radius: toRem(10);
+  font-size: $font-size-base;
+  font-weight: $font-weight-base;
+  @extend .fs-base;
+  background-image: url("../../public/images/icons/arrow_down.svg");
+  background-repeat: no-repeat;
+  background-position: calc(100% - 16px) center;
+  background-size: toRem(20);
+}
+
+label{
+  font-size: $font-size-base;
+  font-weight: $font-weight-base;
+  color: $neutral-secondary;
+  @extend .fs-base;
+}
