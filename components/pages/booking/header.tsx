@@ -19,11 +19,11 @@ const BookingHeader = (props: IProps) => {
             <h4>Complete your booking</h4>
           </a>
           <div className="booking-hotel__header-stepper">
-            <div className={`booking-hotel__header-stepper-item ${props.current === 'details' ? 'current' : ''}`}>
+            <div className={`booking-hotel__header-stepper-item ${props.current === 'details' ? 'current' : 'done'}`}>
               <div className="booking-hotel__header-stepper-number">1</div>
               Booking Details
             </div>
-            <div className={`booking-hotel__header-stepper-item ${props.current === 'payment' ? 'current' : ''}`}>
+            <div className={`booking-hotel__header-stepper-item ${props.current === 'payment' ? 'current' : (props.current === 'confirmation' ? 'done' : '')}`}>
               <div className="booking-hotel__header-stepper-number">2</div>
               Payment Details
             </div>
