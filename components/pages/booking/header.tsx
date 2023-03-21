@@ -4,6 +4,7 @@ import SVGIcon from '@/components/elements/icons'
 
 interface IProps {
   current: 'details' | 'payment' | 'confirmation'
+  handlePreviousStep: () => void
 }
 
 const BookingHeader = (props: IProps) => {

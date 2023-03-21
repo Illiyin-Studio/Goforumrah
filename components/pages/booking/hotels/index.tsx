@@ -20,7 +20,11 @@ const BookingHotel = () => {
     }
 
     const nextStep = nextSteps[activeStep]
-    nextStep && setActiveStep(nextStep)
+
+    if (!nextStep) return
+
+    setActiveStep(nextStep)
+    window.scrollTo({ top: 0, behavior: 'auto' })
   }
 
   const handlePreviousStep = () => {
@@ -30,12 +34,16 @@ const BookingHotel = () => {
     }
 
     const previousStep = previousSteps[activeStep]
-    previousStep && setActiveStep(previousStep)
+
+    if (!previousStep) return
+
+    setActiveStep(previousStep)
+    window.scrollTo({ top: 0, behavior: 'auto' })
   }
 
   return (
     <main className="booking-hotel">
-      <BookingHeader current={activeStep} />
+      <BookingHeader current={activeStep} handlePreviousStep={handlePreviousStep} />
       {activeStep === 'details' && <BookingDetails handleNextStep={handleNextStep} />}
       {activeStep === 'payment' && <BookingPayment handleNextStep={handleNextStep} />}
       {activeStep === 'confirmation' && <BookingConfirmation />}
