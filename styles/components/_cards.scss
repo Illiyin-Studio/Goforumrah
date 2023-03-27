@@ -167,3 +167,34 @@
     color: $neutral-primary;
   }
 }
+
+.hotel-category-card {
+  margin-bottom: 1.5rem;
+
+  &__box {
+    @extend %card;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 1.25rem;
+    border-radius: 12px;
+    border: 1.5px solid $neutral-input;
+  }
+
+  &__thumbnail {
+    width: 72px;
+    height: 72px;
+    border-radius: 100%;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+  }
+
+  &__thumbnail-image {
+    margin-bottom: .5rem;
+  }
+  
+  &__caption {
+    @extend .fs-sm;
+    color: $neutral-secondary;
+  }
+}

@@ -52,7 +52,9 @@
 
   // Back Page
   &__nav {
-    // margin-bottom: 2rem;
+    @include media-breakpoint-down(md) {
+      margin-bottom: 2rem;
+    }
   }
 
   &__nav-link {
@@ -85,6 +87,40 @@
   &__select-category-title {
     margin-bottom: 2rem;
     @include flex(row, center);
+  }
+
+  &__button-list {
+    text-align: right;
+    margin-top: 1.5rem;
+  }
+
+  &__button-list-item {
+    @extend .fs-lg;
+    font-weight: 600;
+    border-radius: 10px;
+    border: 1.5px solid $green-01;
+    padding: 1rem 2rem;
+    color: $neutral-primary;
+
+    &:first-child {
+      margin-right: 1.5rem;
+    }
+
+    &--outline {
+      background-color: $white;
+
+      &:hover {
+        background-color: $neutral-light;
+      }
+    }
+    &--fill {
+      color: $white;
+      background-color: $green-01;
+      
+      &:hover {
+        background-color: $green-02;
+      }
+    }
   }
 
 }
