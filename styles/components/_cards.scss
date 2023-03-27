@@ -178,7 +178,11 @@
     text-align: center;
     padding: 1.25rem;
     border-radius: 12px;
-    border: 1.5px solid $neutral-input;
+    border: 2px solid $neutral-input;
+
+    &:hover {
+      border-color: $green-01;
+    }
   }
 
   &__thumbnail {
