@@ -1,33 +1,30 @@
 import React from 'react'
+import { Services } from '@/types/enums'
 import { getEnumAsArray } from '@/lib/enumsHelper'
 import Layout from '@/components/layout'
 import Navbar from '@/components/layout/navbar'
 import Footer from '@/components/layout/footer'
-import BookingDetails from '@/components/pages/booking/details'
-import BookingConfirmation from '@/components/pages/booking/confirmation'
-import BookingPayment from '@/components/pages/booking/payment'
+import BookingHotel from '@/components/pages/booking/hotels'
+import BookingFlights from '@/components/pages/booking/hotels'
+import BookingBookTransfer from '@/components/pages/booking/hotels'
+import BookingTourPackage from '@/components/pages/booking/hotels'
 
 interface IProps {
-  service: Steps
-}
-
-enum Steps {
-  Details = 'details',
-  Confirmation = 'confirmation',
-  Payment = 'payment'  
+  service: Services
 }
 
 const Booking = (props: IProps) => {
   const { service } = props
   const pages = {
-    [Steps.Details]: <BookingDetails />,
-    [Steps.Payment]: <BookingPayment />,
-    [Steps.Confirmation]: <BookingConfirmation />,    
+    [Services.Hotel]: <BookingHotel />,
+    [Services.Flights]: <BookingFlights />,
+    [Services.BookTransfer]: <BookingBookTransfer />,
+    [Services.TourPackage]: <BookingTourPackage />,
   }
 
   return (
     <Layout>
-      <Navbar showCurrency={true} />
+      <Navbar showCurrency={true} selectedServiceTab={service} />
       {pages[service]}
       <Footer />
     </Layout>
@@ -36,7 +33,7 @@ const Booking = (props: IProps) => {
 
 export async function getStaticPaths() {
   return {
-    paths: getEnumAsArray(Steps).map((key) => ({ params: { service: Steps[key] } })),
+    paths: getEnumAsArray(Services).map((key) => ({ params: { service: Services[key] } })),
     fallback: false
   }
 }

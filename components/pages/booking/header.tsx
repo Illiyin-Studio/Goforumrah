@@ -2,8 +2,13 @@ import React, { useState } from 'react'
 import { Icons } from '@/types/enums'
 import SVGIcon from '@/components/elements/icons'
 
-const HotelBookingHeader = () => {
-  return(
+interface IProps {
+  current: 'details' | 'payment' | 'confirmation'
+  handlePreviousStep: () => void
+}
+
+const BookingHeader = (props: IProps) => {
+  return (
     <div className="booking-hotel__header">
       <div className="container">
         <div className="booking-hotel__header-wrapper">
@@ -14,15 +19,15 @@ const HotelBookingHeader = () => {
             <h4>Complete your booking</h4>
           </a>
           <div className="booking-hotel__header-stepper">
-            <div className="booking-hotel__header-stepper-item current">
+            <div className={`booking-hotel__header-stepper-item ${props.current === 'details' ? 'current' : 'done'}`}>
               <div className="booking-hotel__header-stepper-number">1</div>
               Booking Details
             </div>
-            <div className="booking-hotel__header-stepper-item">
+            <div className={`booking-hotel__header-stepper-item ${props.current === 'payment' ? 'current' : (props.current === 'confirmation' ? 'done' : '')}`}>
               <div className="booking-hotel__header-stepper-number">2</div>
               Payment Details
             </div>
-            <div className="booking-hotel__header-stepper-item">
+            <div className={`booking-hotel__header-stepper-item ${props.current === 'confirmation' ? 'current' : ''}`}>
               <div className="booking-hotel__header-stepper-number">3</div>
               Completed
             </div>
@@ -33,4 +38,4 @@ const HotelBookingHeader = () => {
   )
 }
 
-export default HotelBookingHeader
+export default BookingHeader

@@ -6,6 +6,7 @@ import HotelCard from '@/components/pages/search/hotel/hotelCard'
 import sidemenuMapImage from '@/assets/images/sidemenu_maps.png'
 import { HotelSearchBar } from '../../home/searchBar'
 import DropdownMenu from '@/components/elements/dropdownMenu'
+import RangeSlider from '@/components/elements/rangeSlider'
 
 const SearchHotel = () => {
   return (
@@ -90,6 +91,9 @@ const Filters = () => {
                     <div>
                       <input type="text" className="form-control" placeholder="Max Price" value={'$1000'} />
                     </div>
+                  </div>
+                  <div className="mt-2 pt-1 px-2">
+                    <RangeSlider domain={[0, 1000]} values={[0, 1000]} step={1} />
                   </div>
                 </div>
               </DropdownMenu>
