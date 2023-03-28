@@ -1,5 +1,6 @@
 .hotel-dashboard {
   min-height: calc(100vh - 80px);
+  background-color: $neutral-light;
 
   &--remove-height {
     min-height: inherit;
@@ -92,6 +93,9 @@
   &__button-list {
     text-align: right;
     margin-top: 1.5rem;
+    border-radius: 16px;
+    background-color: $white;
+    padding: 1.5rem;
   }
 
   &__button-list-item {
