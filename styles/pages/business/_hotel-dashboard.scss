@@ -1,23 +1,101 @@
 .hotel-dashboard {
   min-height: calc(100vh - 80px);
-  background-color: $neutral-light;
+
+  &--grey-background {
+    background-color: $neutral-light;
+  }
 
   &--remove-height {
     min-height: inherit;
   }
 
-  // Verify Account
-  &__empty-box {
-    width: 100%;
-    max-width: 640px;
-    padding-left: 10px;
-    padding-right: 10px;
-    margin-left: auto;
-    margin-right: auto;
+  &--vertical-center {
     display: flex;
     align-items: center;
     align-content: center;
+  }
+
+  // Buttons
+  &__button {
+    @extend .fs-base;
+    width: 100%;
+    font-weight: 600;
+    padding: 0.8125rem 1rem;
+    border-radius: 8px;
+
+    &--fill-green {
+      background-color: $green-01;
+      color: $white;
+
+      &:hover {
+        background-color: $green-02;
+        color: $white;
+      }
+    }
+
+    &--empty {
+      max-width: 535px;
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  &__button-list {
+    text-align: right;
+    margin-top: 1.5rem;
+    border-radius: 16px;
+    background-color: $white;
+    padding: 1.5rem;
+  }
+
+  &__button-list-item {
+    @extend .fs-lg;
+    font-weight: 600;
+    border-radius: 10px;
+    border: 1.5px solid $green-01;
+    padding: 1rem 2rem;
+    color: $neutral-primary;
+
+    &:first-child {
+      margin-right: 1.5rem;
+    }
+
+    &--outline {
+      background-color: $white;
+
+      &:hover {
+        background-color: $neutral-light;
+      }
+    }
+    &--fill {
+      color: $white;
+      background-color: $green-01;
+      
+      &:hover {
+        background-color: $green-02;
+      }
+    }
+  }
+
+  // Empty
+  &__empty-box {
+    width: 100%;
+    max-width: 995px;
+    padding: 5rem .625rem;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-content: center;
     text-align: center;
+    border-radius: 12px;
+    border: 1px solid $neutral-separator;
+
+    @include media-breakpoint-down(md) {
+      padding: 2rem;
+    }
   }
 
   &__empty-icon {
@@ -34,20 +112,6 @@
     strong {
       font-weight: 600;
       color: $blue-whale-01;
-    }
-  }
-
-  &__green-button {
-    @extend .fs-base;
-    width: 100%;
-    background-color: $green-01;
-    padding: 0.8125rem 1rem;
-    font-weight: 600;
-    color: $white;
-
-    &:hover {
-      background-color: $green-02;
-      color: $white;
     }
   }
 
@@ -89,42 +153,4 @@
     margin-bottom: 2rem;
     @include flex(row, center);
   }
-
-  &__button-list {
-    text-align: right;
-    margin-top: 1.5rem;
-    border-radius: 16px;
-    background-color: $white;
-    padding: 1.5rem;
-  }
-
-  &__button-list-item {
-    @extend .fs-lg;
-    font-weight: 600;
-    border-radius: 10px;
-    border: 1.5px solid $green-01;
-    padding: 1rem 2rem;
-    color: $neutral-primary;
-
-    &:first-child {
-      margin-right: 1.5rem;
-    }
-
-    &--outline {
-      background-color: $white;
-
-      &:hover {
-        background-color: $neutral-light;
-      }
-    }
-    &--fill {
-      color: $white;
-      background-color: $green-01;
-      
-      &:hover {
-        background-color: $green-02;
-      }
-    }
-  }
-
 }

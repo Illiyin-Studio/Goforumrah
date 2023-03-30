@@ -36,3 +36,145 @@ label{
   color: $neutral-secondary;
   @extend .fs-base;
 }
+
+// Label
+.goform-label {
+  @extend .fs-base;
+  font-weight: 500;
+  color: $neutral-secondary;
+}
+
+// Group
+.goform-group {
+  margin-bottom: 1.5rem;
+}
+
+// Alert
+.goform-alert {
+  display: flex;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  background-color: $info-surface;
+  border-radius: 6px;
+  border-left: 6px solid $info-main;
+
+  p {
+    @extend .fs-sm;
+  }
+}
+
+.goform-alert-image {
+  margin-right: 1rem;
+}
+
+// Fields
+.goform-input {
+  background-color: $neutral-light;
+  font-weight: 400;
+
+  &::placeholder,
+  &::-moz-placeholder {
+    font-weight: 400;
+    color: $neutral-subtle;
+  }
+}
+
+.goform-input-help {
+  margin-top: .5rem;
+}
+
+.goform-select {
+  position: relative;
+  appearance: none;
+  border: none;
+  outline: none;
+  background: $neutral-light;
+  border: toRem(1) solid $neutral-input;
+  padding: toRem(13) toRem(16);
+  padding-right: toRem(32);
+  border-radius: toRem(10);
+  font-size: $font-size-base;
+  font-weight: $font-weight-base;
+  @extend .fs-base;
+  background-image: url("../../public/images/icons/arrow_down.svg");
+  background-repeat: no-repeat;
+  background-position: calc(100% - 16px) center;
+  background-size: toRem(20);
+
+  &:focus {
+    box-shadow: none;
+  }
+}
+
+.goform-dropdown-phone {
+  background-color: $neutral-light;
+  border: 1px solid $neutral-input;
+  padding: 0.3125rem 0.8rem;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+
+  > :not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
+    margin-left: 0;
+  }
+
+  .dropdown-toggle {
+    @extend .fs-base;
+    background-color: $neutral-light;
+    padding: 0.3125rem 0.8rem;
+    min-height: auto;
+    border: none;
+    color: $neutral-subtle;
+    font-weight: 400;
+    border-right: 1px solid $neutral-input;
+
+    &:hover,
+    &:focus,
+    &:visited {
+      color: $neutral-subtle;
+      background-color: $neutral-light;
+    }
+
+    &::after {
+      border: none;
+      content: url(../../assets/images/arrow_down.svg);
+    }
+  }
+
+  .form-control {
+    background-color: $neutral-light;
+    border: none;
+    padding: 0.3125rem 0.8rem;
+    color: $neutral-subtle;
+    @extend .fs-base;
+    font-weight: 400;
+  }
+}
+
+// Buttons
+.goform-button {
+  @extend .fs-base;
+  padding: 0.8125rem 1rem;
+  font-weight: 600;
+  border: 2px solid transparent;
+
+  &--fill-green {
+    background-color: $green-01;
+    color: $white;
+
+    &:hover {
+      background-color: $green-02;
+      color: $white;
+    }
+  }
+
+  &--outline-green {
+    border-color: $green-01;
+    color: $neutral-primary;
+
+    &:hover {
+      color: $neutral-primary;
+      border-color: $green-01;
+      background-color: $neutral-light;
+    }
+  }
+}

@@ -14,7 +14,7 @@ const CheckInbox = () => {
               We just emailed instructions and a reset password link to <strong>f***********@g*****.com.</strong> <br />
               It might take a few minutes to arrive.
             </p>
-            <a href="#" className="btn signup-business__form-submit">Open your email</a>
+            <a href="#" className="btn goform-button goform-button--fill-green signup-business__form-submit">Open your email</a>
           </div>
         </div>
       </div>

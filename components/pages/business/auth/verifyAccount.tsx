@@ -14,7 +14,7 @@ const VerifyAccount = () => {
               We sent you an email with a verification link to <strong>fahmiauliyarohman@gmail.com</strong>.
               To confirm your account please follow the link in the email we just sent.
             </p>
-            <a href="#" className="btn signup-business__form-submit">Open your email</a>
+            <a href="#" className="btn goform-button goform-button--fill-green signup-business__form-submit">Open your email</a>
           </div>
         </div>
       </div>

@@ -58,16 +58,16 @@ const Signin = () => {
                 <form className='signup-business__form'>
                   {activeStep === 'email' && (
                     <>
-                      <label htmlFor="emailAddress" className="form-label signup-business__form-label">Email address</label>
-                      <input type="email" placeholder="Enter your email address" className="form-control signup-business__form-control" id="emailAddress" aria-describedby="emailHelp" />
+                      <label htmlFor="emailAddress" className="form-label goform-label signup-business__form-label">Email address</label>
+                      <input type="email" placeholder="Enter your email address" className="form-control goform-input signup-business__form-control" id="emailAddress" aria-describedby="emailHelp" />
                     </>
                   )}
 
                   {activeStep === 'password' && (
                     <>
-                      <label className="form-label signup-business__form-label">Password</label>
+                      <label className="form-label goform-label signup-business__form-label">Password</label>
                       <div className="signup-business__password-group">
-                        <input type="password" placeholder="Enter your password" className="form-control signup-business__form-control" />
+                        <input type="password" placeholder="Enter your password" className="form-control goform-input signup-business__form-control" />
                         <BlurPlaceholderImage className='signup-business__pass-icon' alt='image' src={passIcon} width={26} height={26} />
                       </div>
                       <p className='signup-business__single-link'><Link href='/business/forgot-password'>Forgot Password?</Link></p>
@@ -75,15 +75,15 @@ const Signin = () => {
                   )}
 
                   {activeStep !== 'password' && (
-                    <button onClick={handleNextStep} type="button" className="btn signup-business__form-submit" >Continue</button>
+                    <button onClick={handleNextStep} type="button" className="btn goform-button goform-button--fill-green signup-business__form-submit" >Continue</button>
                   )}
 
                   {activeStep === 'password' && (
-                    <button type="submit" className="btn signup-business__form-submit">Login</button>
+                    <button type="submit" className="btn goform-button goform-button--fill-green signup-business__form-submit">Login</button>
                   )}
                 </form>
                 {activeStep === 'email' && (
-                  <Link href='/business/signup' className='btn signup-business__form-button'>Create your partner account</Link>
+                  <Link href='/business/signup' className='btn goform-button goform-button--outline-green signup-business__form-button'>Create your partner account</Link>
                 )}
                 <p className='signup-business__left-info'>By signing in or creating an account, you agree with our <a>Terms & conditions</a> and <a>Privacy statement</a></p>
               </div>

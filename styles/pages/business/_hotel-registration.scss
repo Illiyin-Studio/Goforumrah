@@ -1,0 +1,90 @@
+.hotel-registration {
+  background-color: $neutral-light;
+  
+  &__step {
+    background-color: $white;
+    border-bottom: 1px solid $neutral-separator;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+  
+  &__step-list {
+    list-style-type: none;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding-inline-start: 0;
+    margin-bottom: 0;
+  }
+
+  &__step-list-item {
+    @extend .fs-base;
+    padding: .5rem 1rem;
+    border-left: 1px solid $neutral-input;
+
+    &:not(:last-child) {
+      margin-right: 0;
+    }
+
+    &--active {
+      border-left: 2px solid $green-01;
+    }
+  }
+
+  &__step-number {
+    @extend .fs-base;
+    font-weight: 600;
+    width: 24px;
+    height: 24px;
+    display: inline-block;
+    border: 1px solid $neutral-input;
+    border-radius: 100%;
+    text-align: center;
+    margin-right: .5rem;
+    color: $neutral-primary;
+
+    &--active {
+      border: 1px solid $green-01;
+      color: $green-01;
+    }
+  }
+
+  &__content-container {
+    max-width: 793px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  &__content-title {
+    margin-bottom: 2rem;
+  }
+
+  &__content-title-heading {
+    margin-bottom: .625rem;
+    color: $neutral-primary;
+  }
+
+  &__content-title-caption {
+    @extend .fs-lg;
+  }
+
+  &__content-alert {
+    margin-bottom: 2rem;
+  }
+
+  &__content-form {
+    padding: 1.5rem;
+    border-radius: 16px;
+    background-color: $white;
+    margin-bottom: 1.5rem;
+  }
+
+  &__content-form-title {
+    @extend .fs-lg;
+    font-weight: 600;
+    color: $neutral-primary;
+    margin-bottom: 1.5rem;
+  }
+}

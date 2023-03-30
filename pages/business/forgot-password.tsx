@@ -28,9 +28,9 @@ const Forgotpass = () => {
                   <h1 className='signup-business__left-heading'>Forgot your password ?</h1>
                   <p className='signup-business__left-subheading'>Confirm your username and we'll send you a link to reset your password.</p>
                   <form className='signup-business__form' onSubmit={handleFormSubmission}>
-                    <label htmlFor="exampleFirstName" className="form-label signup-business__form-label">Email Address</label>
-                    <input type="email" placeholder='Enter your email address' className="form-control signup-business__form-control" id="exampleFirstName" aria-describedby="firstnameHelp" />
-                    <button type="submit" className="btn signup-business__form-submit" id="submitForm">Continue</button>
+                    <label htmlFor="exampleFirstName" className="form-label goform-label signup-business__form-label">Email Address</label>
+                    <input type="email" placeholder='Enter your email address' className="form-control goform-input signup-business__form-control" id="exampleFirstName" aria-describedby="firstnameHelp" />
+                    <button type="submit" className="btn goform-button goform-button--fill-green signup-business__form-submit" id="submitForm">Continue</button>
                   </form>
                   <p className='signup-business__left-info'>By signing in or creating an account, you agree with our <a>Terms & conditions</a> and <a>Privacy statement</a></p>
                 </div>

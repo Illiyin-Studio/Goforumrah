@@ -77,7 +77,7 @@ const Signup = () => {
                     {activeStep !== 'email' && (
                       <div className='signup-business__nav'>
                         <a onClick={handlePreviousStep} type="button" className='signup-business__nav-link'>
-                          <SVGIcon src={Icons.ArrowLeft} width={24} height={24} className="signup-business__form-alert-image" />
+                          <SVGIcon src={Icons.ArrowLeft} width={24} height={24} className="signup-business__nav-image" />
                           Back
                         </a>
                       </div>
@@ -87,21 +87,21 @@ const Signup = () => {
                     <form className='signup-business__form' onSubmit={handleFormSubmission}>
                       {activeStep === 'email' && (
                         <>
-                          <label htmlFor="emailAddress" className="form-label signup-business__form-label">Email address</label>
-                          <input type="email" placeholder="Enter your email address" className="form-control signup-business__form-control" id="emailAddress" aria-describedby="emailHelp" />
+                          <label htmlFor="emailAddress" className="form-label goform-label signup-business__form-label">Email address</label>
+                          <input type="email" placeholder="Enter your email address" className="form-control goform-input signup-business__form-control" id="emailAddress" aria-describedby="emailHelp" />
                         </>
                       )}
 
                       {activeStep === 'contact' && (
                         <>
-                          <label htmlFor="exampleFirstName" className="form-label signup-business__form-label">First name</label>
-                          <input type="text" placeholder='Enter your first name' className="form-control signup-business__form-control" id="exampleFirstName" aria-describedby="firstnameHelp" />
-                          <label htmlFor="exampleLastName" className="form-label signup-business__form-label">Last name</label>
-                          <input type="text" placeholder='Enter your last name' className="form-control signup-business__form-control" id="exampleLastName" aria-describedby="lastnameHelp" />
-                          <label htmlFor="userName" className="form-label signup-business__form-label">Username</label>
-                          <input type="text" placeholder='Enter your username' className="form-control signup-business__form-control" id="exampleLastName" aria-describedby="lastnameHelp" />
-                          <label htmlFor="userName" className="form-label signup-business__form-label">Phone number</label>
-                          <div className="input-group signup-business__form-dropdown">
+                          <label htmlFor="exampleFirstName" className="form-label goform-label signup-business__form-label">First name</label>
+                          <input type="text" placeholder='Enter your first name' className="form-control goform-input signup-business__form-control" id="exampleFirstName" aria-describedby="firstnameHelp" />
+                          <label htmlFor="exampleLastName" className="form-label goform-label signup-business__form-label">Last name</label>
+                          <input type="text" placeholder='Enter your last name' className="form-control goform-input signup-business__form-control" id="exampleLastName" aria-describedby="lastnameHelp" />
+                          <label htmlFor="userName" className="form-label goform-label signup-business__form-label">Username</label>
+                          <input type="text" placeholder='Enter your username' className="form-control goform-input signup-business__form-control" id="exampleLastName" aria-describedby="lastnameHelp" />
+                          <label htmlFor="userName" className="form-label goform-label signup-business__form-label">Phone number</label>
+                          <div className="input-group goform-dropdown-phone signup-business__form-dropdown">
                             <button className="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">+966</button>
                             <ul className="dropdown-menu">
                               <li><a className="dropdown-item" href="#">+974</a></li>
@@ -109,8 +109,8 @@ const Signup = () => {
                             </ul>
                             <input type="text" placeholder='(888) 888-8888' className="form-control" aria-label="Phone Number" />
                           </div>
-                          <div className='signup-business__form-alert'>
-                            <BlurPlaceholderImage className='signup-business__form-alert-image' alt='image' src={businessInfo} width={28} height={28} />
+                          <div className='goform-alert signup-business__form-alert'>
+                            <BlurPlaceholderImage className='goform-alert-image signup-business__form-alert-image' alt='image' src={businessInfo} width={28} height={28} />
                             <p>We'll text a two-factor authentication code to this number when you sign in.</p>
                           </div>
                         </>
@@ -118,29 +118,29 @@ const Signup = () => {
 
                       {activeStep === 'password' && (
                         <>
-                          <label className="form-label signup-business__form-label">Password</label>
+                          <label className="form-label goform-label signup-business__form-label">Password</label>
                           <div className="signup-business__password-group">
-                            <input type="password" placeholder="Enter your password" className="form-control signup-business__form-control" />
+                            <input type="password" placeholder="Enter your password" className="form-control goform-input signup-business__form-control" />
                             <BlurPlaceholderImage className='signup-business__pass-icon' alt='image' src={passIcon} width={26} height={26} />
                           </div>
-                          <label className="form-label signup-business__form-label">Confirm Password</label>
+                          <label className="form-label goform-label signup-business__form-label">Confirm Password</label>
                           <div className="signup-business__password-group">
-                            <input type="password" placeholder="Enter your confirm password" className="form-control signup-business__form-control" />
+                            <input type="password" placeholder="Enter your confirm password" className="form-control goform-input signup-business__form-control" />
                             <BlurPlaceholderImage className='signup-business__pass-icon' alt='image' src={passIcon} width={26} height={26} />
                           </div>
                         </>
                       )}
 
                       {activeStep !== 'password' && (
-                        <button onClick={handleNextStep} type="button" className="btn signup-business__form-submit" >Continue</button>
+                        <button onClick={handleNextStep} type="button" className="btn goform-button goform-button--fill-green signup-business__form-submit" >Continue</button>
                       )}
 
                       {activeStep === 'password' && (
-                        <button type="submit" className="btn signup-business__form-submit">Create account</button>
+                        <button type="submit" className="btn goform-button goform-button--fill-green signup-business__form-submit">Create account</button>
                       )}
                     </form>
                     {activeStep === 'email' && (
-                      <Link href='/business/signin' className='btn signup-business__form-button'>Login</Link>
+                      <Link href='/business/signin' className='btn goform-button goform-button--outline-green signup-business__form-button'>Login</Link>
                     )}
                     <p className='signup-business__left-info'>By signing in or creating an account, you agree with our <a>Terms & conditions</a> and <a>Privacy statement</a></p>
                   </div>
