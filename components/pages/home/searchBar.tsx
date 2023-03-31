@@ -512,7 +512,7 @@ export const BookTransferSearchBar = () => {
         </div>
       </div>
       <div className="search-bar__item">
-        <button className="btn btn-success rounded-pill search-bar__search-button">Search Car</button>
+      <Link href="/search/book-transfer" className="btn btn-success rounded-pill search-bar__search-button">Search Car</Link>
       </div>
     </div>
   )
