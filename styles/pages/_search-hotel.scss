@@ -78,21 +78,23 @@
     display: flex;
     flex-direction: column;
     gap: toRem(24);
+    flex: 0 0 auto;
+    width: 25%;
   }
 
-  &__sidemenu-map{
+  &__sidemenu-map {
     position: relative;
     border-radius: toRem(16);
   }
 
-  &__sidemenu-map-button{
+  &__sidemenu-map-button {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
   }
 
-  &__sidemenu-map-overlay{
+  &__sidemenu-map-overlay {
     background-color: #041d2f;
     opacity: 0.4;
     border-radius: toRem(16);
@@ -103,7 +105,7 @@
     bottom: 0%;
   }
 
-  &__sidemenu-filter{
+  &__sidemenu-filter {
     background-color: $white;
     display: flex;
     flex-direction: column;
@@ -112,13 +114,13 @@
     border-radius: toRem(16);
   }
 
-  &__sidemenu-filter-block{
+  &__sidemenu-filter-block {
     display: flex;
     flex-direction: column;
     gap: toRem(20);
   }
 
-  &__sidemenu-filter-head{
+  &__sidemenu-filter-head {
     display: flex;
     justify-content: space-between;
     gap: toRem(8);
@@ -128,21 +130,24 @@
     @extend .fs-lg;
   }
 
-  &__sidemenu-filter-item{
+  &__sidemenu-filter-item {
     display: flex;
     align-items: center;
     gap: toRem(16);
+
     cur .form-check-label {
       font-size: $font-size-base;
       font-weight: 600;
       color: $neutral-secondary;
       @extend .fs-base;
     }
+
     .form-check-label,
     .form-check-input {
       cursor: pointer;
     }
-    .form-check-input:checked ~ .form-check-label {
+
+    .form-check-input:checked~.form-check-label {
       color: $neutral-secondary;
     }
   }
@@ -239,14 +244,17 @@
         &--name {
           color: $neutral-primary;
         }
+
         &--location {
           font-size: $font-size-lg;
           color: $neutral-secondary;
           @extend .fs-lg;
         }
+
         &--pin {
           color: $green-01;
         }
+
         &--overall {
           font-size: $font-size-lg;
           color: $neutral-primary;

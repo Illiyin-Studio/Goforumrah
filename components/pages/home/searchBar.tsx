@@ -403,11 +403,15 @@ export const FlightSearchBar = () => {
       </div>
       <div className="search-bar__item search-bar__item--grow">
         <div className="search-bar__field">
-          <SVGIcon src={Icons.AirplaneLanding} width={20} height={20} />
-          <div>Where from?</div>
-          <div style={{ marginInline: 16 }}>
-            <SVGIcon src={Icons.ArrowLeftRight} width={20} height={20} />
-          </div>
+          {!isOneWay && (
+            <>
+              <SVGIcon src={Icons.AirplaneLanding} width={20} height={20} />
+              <div>Where from?</div>
+              <div style={{ marginInline: 16 }}>
+                <SVGIcon src={Icons.ArrowLeftRight} width={20} height={20} />
+              </div>
+            </>
+          )}
           <SVGIcon src={Icons.AirplaneTakeOff} width={20} height={20} />
           <div>Where to?</div>
         </div>
@@ -468,7 +472,8 @@ export const FlightSearchBar = () => {
         </div>
       </div>
       <div className="search-bar__item">
-        <button className="btn btn-success rounded-pill search-bar__search-button">Search Flight</button>
+        {/* <button className="btn btn-success rounded-pill search-bar__search-button">Search Flight</button> */}
+        <Link href="/search/flights" className="btn btn-success rounded-pill search-bar__search-button">Search Flight</Link>
       </div>
     </div>
   )
