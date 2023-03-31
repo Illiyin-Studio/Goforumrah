@@ -1,35 +1,35 @@
 // Initialize first
 @import "../init";
 
-.booking-hotel{
-  background-color: $neutral-light;    
+.booking-hotel {
+  background-color: $neutral-light;
 
-  &__header{    
+  &__header {
     padding: toRem(24) 0;
     background: $white;
 
-    &-wrapper{
+    &-wrapper {
       display: flex;
       justify-content: space-between;
-      gap: toRem(120);      
+      gap: toRem(120);
     }
 
-    &-title{
+    &-title {
       display: flex;
       align-items: center;
       gap: toRem(24);
       color: $neutral-primary;
 
-      &-button{
+      &-button {
         color: $green-01;
-      }      
+      }
     }
 
-    &-stepper{
+    &-stepper {
       display: flex;
       flex-grow: 1;
 
-      &-item{
+      &-item {
         display: flex;
         align-items: center;
         flex-grow: 1;
@@ -38,26 +38,26 @@
         border-left: toRem(1) solid $neutral-input;
         font-size: $font-size-base;
         @extend .fs-base;
-        color: $neutral-secondary;        
+        color: $neutral-secondary;
 
-        &.current{
+        &.current {
           border-left: toRem(2) solid $green-01;
           background: $neutral-light;
           font-weight: $font-weight-bold;
 
-          .booking-hotel__header-stepper-number{
+          .booking-hotel__header-stepper-number {
             color: $green-01;
             border-color: $green-01;
             background: $white;
           }
         }
 
-        &.done{
+        &.done {
           border-left: toRem(2) solid $blue-whale-01;
           color: $blue-whale-01;
           font-weight: $font-weight-semibold;
 
-          .booking-hotel__header-stepper-number{
+          .booking-hotel__header-stepper-number {
             color: $white;
             border-color: $blue-whale-01;
             background: $blue-whale-01;
@@ -65,7 +65,7 @@
         }
       }
 
-      &-number{
+      &-number {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -79,17 +79,17 @@
         @extend .fs-base
       }
     }
-  }  
+  }
 
-  &__wrapper{
+  &__wrapper {
     display: flex;
     align-items: flex-start;
-    gap: toRem(20);    
+    gap: toRem(20);
     padding-top: toRem(40);
     padding-bottom: toRem(80);
   }
 
-  &__summary{
+  &__summary {
     display: flex;
     flex-direction: column;
     gap: toRem(24);
@@ -100,44 +100,47 @@
     min-width: toRem(360);
     white-space: nowrap;
 
-    &-title{
+    &-title {
       font-size: $font-size-xl;
       font-weight: $font-weight-bold;
       @extend .fs-xl;
     }
 
-    &-preview{
+    &-preview {
       display: flex;
       align-items: center;
       gap: toRem(16);
 
-      &-image{
+      &-image {
         border-radius: toRem(10);
       }
 
-      &-content{
+      &-content {
         display: flex;
         flex-direction: column;
         gap: toRem(8);
-        
-        &-title{
+
+        &-title {
           font-size: $font-size-base;
           font-weight: $font-weight-bold;
           @extend .fs-base;
         }
-        &-desc{
+
+        &-desc {
           font-size: $font-size-base;
           font-weight: $font-weight-normal;
           @extend .fs-base;
         }
-        &-box{
+
+        &-box {
           display: flex;
           align-items: center;
           gap: toRem(12);
           font-size: $font-size-sm;
           @extend .fs-sm;
         }
-        &-dot{
+
+        &-dot {
           width: toRem(5);
           height: toRem(5);
           background: $neutral-separator;
@@ -146,58 +149,59 @@
       }
     }
 
-    &-separator{
+    &-separator {
       height: toRem(1);
       width: 100%;
-      background-color: $neutral-separator;      
+      background-color: $neutral-separator;
     }
 
-    &-time{
+    &-time {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: toRem(8);
-      
-      &-type{
+
+      &-type {
         display: flex;
-        align-items: center;        
+        align-items: center;
         gap: toRem(8);
         font-size: $font-size-base;
         @extend .fs-base;
       }
-      
-      &-date{
+
+      &-date {
         font-size: $font-size-base;
         font-weight: $font-weight-semibold;
         @extend .fs-base;
       }
     }
 
-    &-total{
+    &-total {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: toRem(8);
 
-      &-title{
+      &-title {
         font-size: $font-size-base;
         font-weight: $font-weight-bold;
         @extend .fs-base;
       }
 
-      &-price{
+      &-price {
         display: flex;
         align-items: flex-end;
         flex-direction: column;
         gap: toRem(4);
 
-        &--text{
+        &--text {
           font-size: $h5-font-size;
           font-weight: $font-weight-bold;
           line-height: $h5-line-height;
         }
-        &--link{
-          font-size: $font-size-base;   
+
+        &--link {
+          font-size: $font-size-base;
           font-weight: $font-weight-base;
           @extend .fs-base;
         }
@@ -205,13 +209,14 @@
     }
   }
 
-  &__inner{
+  &__inner {
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: toRem(20);
   }
 
-  &__card{
+  &__card {
     display: flex;
     flex-direction: column;
     padding: toRem(24);
@@ -220,13 +225,13 @@
     background: $white;
     border-radius: toRem(16);
 
-    &-header{
+    &-header {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       gap: toRem(12);
 
-      &-toggle{
+      &-toggle {
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -236,7 +241,7 @@
         color: $neutral-primary;
         @extend .fs-xl;
 
-        &--optional{
+        &--optional {
           font-size: $font-size-sm;
           font-weight: $font-weight-normal;
           color: $neutral-secondary;
@@ -245,51 +250,54 @@
       }
     }
 
-    &-row{
+    &-row {
       display: flex;
       justify-content: space-between;
       gap: toRem(20);
-    }    
-    &-title{
+    }
+
+    &-title {
       font-size: $font-size-xl;
       font-weight: $font-weight-bold;
       color: $neutral-primary;
       @extend .fs-xl
-    }    
-    &-desc{
+    }
+
+    &-desc {
       font-size: $font-size-base;
       font-weight: $font-weight-normal;
       color: $neutral-primary;
       @extend .fs-base;
-    }    
-    &-icon{
+    }
+
+    &-icon {
       display: flex;
       gap: toRem(8);
     }
   }
 
-  &__contact{
+  &__contact {
     display: flex;
     flex-direction: column;
     gap: toRem(16);
 
-    input{
+    input {
       padding: toRem(13) toRem(16);
     }
 
-    &-block{
+    &-block {
       display: flex;
       flex-direction: column;
       align-items: stretch;
       gap: toRem(8);
     }
 
-    &-row{
+    &-row {
       display: flex;
       gap: toRem(24);
     }
 
-    &-combobox{
+    &-combobox {
       display: flex;
       align-items: center;
       width: 100%;
@@ -297,17 +305,18 @@
       border: toRem(1) solid $neutral-input;
       border-radius: toRem(10);
 
-      &-separator{
+      &-separator {
         height: toRem(32);
         border-left: toRem(1) solid $neutral-input;
       }
 
-      select, input{
-        border: none;        
+      select,
+      input {
+        border: none;
       }
     }
 
-    &-banner{
+    &-banner {
       display: flex;
       align-items: center;
       gap: toRem(16);
@@ -315,7 +324,7 @@
       border: toRem(1) solid $neutral-separator;
       border-radius: toRem(12);
 
-      &-icon{
+      &-icon {
         display: flex;
         align-items: center;
         padding: toRem(12);
@@ -323,30 +332,31 @@
         border-radius: toRem(50);
       }
 
-      &-text{
+      &-text {
         font-size: $font-size-base;
         color: $neutral-primary;
       }
-      &-link{
+
+      &-link {
         color: $green-01;
       }
     }
   }
 
-  &__guest{
+  &__guest {
     display: flex;
     flex-direction: column;
     gap: toRem(16);
 
-    input{
+    input {
       padding: toRem(13) toRem(16);
     }
 
-    &-toggle{
+    &-toggle {
       display: flex;
       gap: toRem(24);
-      
-      input[type="checkbox"] {        
+
+      input[type="checkbox"] {
         padding: 0;
         border: 0;
         position: relative;
@@ -359,7 +369,7 @@
         border-radius: 2rem;
         cursor: pointer;
 
-        &::before{
+        &::before {
           content: "";
           width: 16px;
           height: 16px;
@@ -371,51 +381,52 @@
           transition: 0.5s;
         }
 
-        &:checked{
+        &:checked {
           background: $green-01;
-          
-          &::before{
-            transform: translateX(108%);            
+
+          &::before {
+            transform: translateX(108%);
           }
         }
-      }            
+      }
     }
-    
-    &-block{
+
+    &-block {
       display: flex;
       flex-direction: column;
       align-items: stretch;
       gap: toRem(8);
     }
 
-    &-row{
+    &-row {
       display: flex;
       gap: toRem(24);
     }
   }
 
-  &__special{
+  &__special {
     display: flex;
-    flex-direction: column;    
+    flex-direction: column;
     gap: toRem(24);
 
-    &-question{
+    &-question {
       display: flex;
       flex-direction: column;
       gap: toRem(16);
 
-      &-title{
+      &-title {
         font-size: $font-size-base;
         font-weight: $font-weight-semibold;
         color: $neutral-primary;
         @extend .fs-base;
       }
 
-      &-row{
+      &-row {
         display: flex;
-        gap: toRem(24);        
+        gap: toRem(24);
       }
-      &-block{
+
+      &-block {
         display: flex;
         align-items: center;
         gap: toRem(16);
@@ -423,12 +434,12 @@
       }
     }
 
-    &-separator{
+    &-separator {
       width: 100%;
       border-top: toRem(1) solid $neutral-separator;
     }
 
-    &-toggle{
+    &-toggle {
       display: flex;
       gap: toRem(8);
       align-items: center;
@@ -438,42 +449,44 @@
       @extend .fs-base;
     }
 
-    &-inner{
+    &-inner {
       display: flex;
-      flex-direction: column;    
+      flex-direction: column;
       gap: toRem(24);
     }
   }
 
-  &__additional{
+  &__additional {
     display: flex;
-    flex-direction: column;    
+    flex-direction: column;
     gap: toRem(24);
 
-    &-question{
+    &-question {
       display: flex;
       flex-direction: column;
       gap: toRem(16);
 
-      &-title{
+      &-title {
         font-size: $font-size-base;
         font-weight: $font-weight-semibold;
         color: $neutral-primary;
         @extend .fs-base;
       }
 
-      &-row{
+      &-row {
         display: flex;
-        gap: toRem(24);        
+        gap: toRem(24);
       }
-      &-block{
+
+      &-block {
         display: flex;
         align-items: center;
         gap: toRem(16);
         min-width: toRem(271);
       }
     }
-    &-banner{
+
+    &-banner {
       display: flex;
       align-items: center;
       gap: toRem(16);
@@ -481,7 +494,7 @@
       border: toRem(1) solid $neutral-separator;
       border-radius: toRem(12);
 
-      &-icon{
+      &-icon {
         display: flex;
         align-items: center;
         padding: toRem(12);
@@ -489,21 +502,22 @@
         border-radius: toRem(50);
       }
 
-      &-text{
+      &-text {
         font-size: $font-size-base;
         color: $neutral-primary;
       }
-      &-link{
+
+      &-link {
         margin-left: auto;
         display: flex;
         gap: toRem(10);
         align-items: center;
         color: $green-01;
       }
-    }    
+    }
   }
 
-  &__aggreement{
+  &__aggreement {
     display: flex;
     align-items: center;
     gap: toRem(14);
@@ -511,35 +525,35 @@
     font-weight: $font-weight-normal;
     color: $neutral-primary;
 
-    &-link{
+    &-link {
       font-weight: $font-weight-semibold;
       color: $green-01;
     }
   }
 
-  &__timer{
+  &__timer {
     background: $blue-whale-05;
     padding: toRem(24) 0;
 
-    &-wrapper{
+    &-wrapper {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: toRem(16);
       font-size: $font-size-base;
       font-weight: $font-weight-base;
-      color: $neutral-primary;      
+      color: $neutral-primary;
       @extend .fs-base;
     }
 
-    &-countdown{
+    &-countdown {
       display: flex;
       align-items: center;
       gap: toRem(16);
       color: $blue-whale-01;
     }
 
-    &-number{
+    &-number {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -554,31 +568,32 @@
     }
   }
 
-  &__payment{
+  &__payment {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: toRem(16);
 
-    input{
+    input {
       padding: toRem(13) toRem(16);
     }
 
-    &-block{
+    &-block {
       display: flex;
       flex-direction: column;
       align-items: stretch;
       gap: toRem(8);
     }
 
-    &-row{
+    &-row {
       display: flex;
       gap: toRem(24);
-    }    
+    }
 
-    &-input{
-      position: relative;      
-      &--icon{
+    &-input {
+      position: relative;
+
+      &--icon {
         position: absolute;
         right: toRem(16);
         top: 50%;
@@ -588,7 +603,7 @@
     }
   }
 
-  &__confirmation{
+  &__confirmation {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -599,87 +614,93 @@
     margin-top: toRem(40);
     margin-bottom: toRem(80);
 
-    &-top{
+    &-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: toRem(32);      
-      
-      &-header{
+      gap: toRem(32);
+
+      &-header {
         display: flex;
         flex-direction: column;
-        align-items: flex-start;        
-        gap: toRem(32);        
+        align-items: flex-start;
+        gap: toRem(32);
       }
-      &-image{
+
+      &-image {
         display: flex;
         align-items: center;
         justify-content: center;
         padding: toRem(12);
-        background: $success-surface;      
-        border-radius: toRem(120);          
+        background: $success-surface;
+        border-radius: toRem(120);
       }
-      &-title{
+
+      &-title {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         gap: toRem(8);
         color: $neutral-primary;
 
-        &--name{
+        &--name {
           font-size: $font-size-xl;
           font-weight: $font-weight-semibold;
           color: $neutral-secondary;
           @extend .fs-xl;
-        }        
+        }
       }
-      &-buttons{
+
+      &-buttons {
         display: flex;
-        gap: toRem(12);        
+        gap: toRem(12);
       }
     }
 
-    &-separator{
+    &-separator {
       border-top: toRem(1) solid $neutral-separator;
     }
 
-    &-details{
+    &-details {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: toRem(64);      
+      gap: toRem(64);
     }
-    &-content{
+
+    &-content {
       display: flex;
       flex-direction: column;
       gap: toRem(24);
       max-width: toRem(608);
 
-      &__title{
+      &__title {
         display: flex;
         flex-direction: column;
         gap: toRem(12);
         color: $neutral-primary;
 
-        &-location{
+        &-location {
           display: flex;
           align-items: center;
           gap: toRem(8);
           color: $green-01;
 
-          &-text{
+          &-text {
             font-size: $font-size-lg;
             color: $neutral-secondary;
             @extend .fs-lg;
           }
         }
-        &-rating{
+
+        &-rating {
           display: flex;
           gap: toRem(8);
           color: $warning-main;
         }
       }
-      &__details{
+
+      &__details {
         display: flex;
         flex-direction: column;
         gap: toRem(16);
@@ -687,18 +708,20 @@
         font-weight: $font-weight-base;
         color: $neutral-secondary;
 
-        &-row{
+        &-row {
           display: flex;
           align-items: center;
           gap: toRem(12);
         }
-        &-dot{
+
+        &-dot {
           width: toRem(5);
           height: toRem(5);
           background-color: $neutral-input;
           border-radius: toRem(100);
         }
-        &-schedule{
+
+        &-schedule {
           display: flex;
           align-items: center;
           justify-content: space-between;
@@ -706,7 +729,7 @@
           font-weight: $font-weight-semibold;
           color: $neutral-primary;
 
-          &-type{
+          &-type {
             display: flex;
             align-items: center;
             gap: toRem(8);
@@ -715,36 +738,41 @@
           }
         }
       }
-      &__info{
+
+      &__info {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         gap: toRem(16);
 
-        &-rows{
+        &-rows {
           display: flex;
           align-items: flex-start;
           gap: toRem(8);
           color: $neutral-secondary;
         }
-        &-icons{
-          color: $success-main;          
+
+        &-icons {
+          color: $success-main;
         }
-        &-text{
+
+        &-text {
           font-size: $font-size-base;
           font-weight: $font-weight-base;
           color: $neutral-secondary;
           @extend .fs-base;
 
-          &--highlighted{
+          &--highlighted {
             font-weight: $font-weight-bold;
             color: $blue-whale-01;
           }
-          &--handler{
+
+          &--handler {
             font-weight: $font-weight-semibold;
             color: $neutral-primary;
           }
-          &--link{
+
+          &--link {
             color: $green-01;
             font-weight: $font-weight-bold;
           }
@@ -753,12 +781,12 @@
     }
   }
 
-  &__footer{
+  &__footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    
-    &-total{
+
+    &-total {
       display: flex;
       align-items: flex-start;
       gap: toRem(16);
@@ -768,16 +796,16 @@
       @extend .fs-base;
     }
 
-    &-price{
+    &-price {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: toRem(4);      
+      gap: toRem(4);
     }
 
-    &-details{
+    &-details {
       font-weight: $font-weight-base;
     }
-  }  
-  
+  }
+
 }
