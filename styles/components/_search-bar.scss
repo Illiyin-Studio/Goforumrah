@@ -19,6 +19,10 @@
     height: auto;
   }
 
+  &--single{
+    justify-content: space-between;
+  }
+
   &__radio-fields {
     background-color: $white;
     position: absolute;
@@ -61,6 +65,12 @@
     margin-bottom: toRem(12);
   }
 
+  &__item-content{
+    display: flex;
+    gap: toRem(12);
+    align-items: center;
+  }
+
   &__field {
     height: 100%;
     @include flex(row, center);
@@ -89,6 +99,10 @@
       input {
         @extend .fw-semibold;
       }
+    }
+
+    &--transfer{
+      max-width: toRem(124);
     }
   }
 
@@ -144,6 +158,10 @@
       width: 16px;
       height: 16px;
     }
+  }
+
+  &__date-icon{
+    color: $green-01;
   }
 
   &__location-dropdown {
