@@ -47,6 +47,10 @@
     &--active {
       border-left: 2px solid $green-01;
     }
+
+    &--visited {
+      border-left: 2px solid $blue-whale-01;
+    }
   }
 
   &__step-number {
@@ -68,6 +72,12 @@
     &--active {
       border: 1px solid $green-01;
       color: $green-01;
+    }
+
+    &--visited {
+      border-color: $blue-whale-01;
+      background-color: $blue-whale-01;
+      color: $white;
     }
   }
 

@@ -14,8 +14,8 @@ const roomPricing = () => {
             <div className='row'>
               <div className='col'>
                 <ul className="hotel-registration__step-list">
-                  <li className="hotel-registration__step-list-item">
-                    <span className='hotel-registration__step-number'>1</span> Basic info
+                  <li className="hotel-registration__step-list-item hotel-registration__step-list-item--visited">
+                    <span className='hotel-registration__step-number hotel-registration__step-number--visited'>1</span> Basic info
                   </li>
                   <li className="hotel-registration__step-list-item hotel-registration__step-list-item--active">
                     <span className='hotel-registration__step-number hotel-registration__step-number--active'>2</span> Layout
