@@ -30,7 +30,7 @@ const HotelDetails = () => {
         <HotelTopNav />
         <div className="container">
           <div className="hotel-details__header">
-            <HotelBreadCrumb/>
+            <HotelBreadCrumb />
             <div className="hotel-details__header-filter">
               <HotelSearchBar useVariant={true} />
             </div>
@@ -53,9 +53,8 @@ const HotelDetails = () => {
   )
 }
 
-const HotelTopNav = () =>
-{
-  return(
+const HotelTopNav = () => {
+  return (
     <div className="container hotel-details__nav">
       <button className="hotel-details__nav-item active">Overview</button>
       <button className="hotel-details__nav-item">Location</button>
@@ -63,7 +62,7 @@ const HotelTopNav = () =>
       <button className="hotel-details__nav-item">Facilities</button>
       <button className="hotel-details__nav-item">Reviews</button>
       <button className="hotel-details__nav-item">More Information</button>
-    </div>    
+    </div>
   )
 }
 
@@ -79,8 +78,8 @@ const HotelBreadCrumb = () => {
   )
 }
 
-const HotelDetailsImagery = () =>{
-  return(
+const HotelDetailsImagery = () => {
+  return (
     <div className="hotel-details__imagery">
       <BlurPlaceholderImage src={hotelImagery1} alt="Trending City" width={644} height={468} />
       <div className="hotel-details__imagery-src">
@@ -93,17 +92,17 @@ const HotelDetailsImagery = () =>{
   )
 }
 
-const HotelDetailsSummary = () =>{
-  return(
+const HotelDetailsSummary = () => {
+  return (
     <div className="hotel-details__summary">
       <div className="hotel-details__summary-left">
         <h3>Sheraton Makkah Jabal Al Kaaba Hotel</h3>
         <div className="hotel-details__summary-left-stars">
-            <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
-            <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
-            <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
-            <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
-            <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
+          <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
+          <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
+          <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
+          <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
+          <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
         </div>
         <div className="hotel-details__summary-left-location">
           <SVGIcon src={Icons.MapPin} width={24} height={24} className="" />
@@ -124,32 +123,32 @@ const HotelDetailsSummary = () =>{
   )
 }
 
-const HotelDetailsDescription = () =>{
-  return(
+const HotelDetailsDescription = () => {
+  return (
     <div className="hotel-details__desc">
       <div className="hotel-details__desc-left">
         <p className="hotel-details__desc-left-title">Description</p>
         <p className="hotel-details__desc-left-description">
-        Ideally located in the prime touristic area of Ajyad, ZamZam Pullman Makkah Hotel promises a relaxing and wonderful visit. 
-        Featuring a complete list of amenities, guests will find their stay at the property a comfortable one. 24-hour room service, 
-        free ... <span className="hotel-details__desc-left-description--button">Read more</span>
+          Ideally located in the prime touristic area of Ajyad, ZamZam Pullman Makkah Hotel promises a relaxing and wonderful visit.
+          Featuring a complete list of amenities, guests will find their stay at the property a comfortable one. 24-hour room service,
+          free ... <span className="hotel-details__desc-left-description--button">Read more</span>
         </p>
       </div>
       <div className="hotel-details__desc-right">
         <p className="hotel-details__desc-right-title">Facilities</p>
         <div className="hotel-details__desc-facilities">
           <div className="hotel-details__desc-facilities-item">
-            <SVGIcon src={Icons.CircleTimeIcon} width={20} height={20} />
+            <SVGIcon src={Icons.CircleTime} width={20} height={20} />
             <p>24-hour Front Desk</p>
-          </div>          
+          </div>
           <div className="hotel-details__desc-facilities-item">
             <SVGIcon src={Icons.FacilitiesRestauran} width={20} height={20} />
             <p>Free Breakfast</p>
-          </div>          
+          </div>
           <div className="hotel-details__desc-facilities-item">
             <SVGIcon src={Icons.FacilitiesWifi} width={20} height={20} />
             <p>Free Wifi</p>
-          </div>          
+          </div>
           <button className="hotel-details__desc-facilities-more btn btn-lg btn-outline-success text-neutral-primary">See more fasilities</button>
         </div>
       </div>
@@ -157,8 +156,8 @@ const HotelDetailsDescription = () =>{
   )
 }
 
-const HotelDetailsReviews = () =>{
-  return(
+const HotelDetailsReviews = () => {
+  return (
     <div className="hotel-details__reviews">
       <div className="hotel-details__reviews-header">
         <p className="">Reviews</p>
@@ -178,7 +177,7 @@ const HotelDetailsReviews = () =>{
             <div className="hotel-details__reviews-review-customer">
               <p>Cody Fisher</p>
               <div className="hotel-details__reviews-review-customer--location">
-              <SVGIcon src={Icons.countryFlagIndonesia} width={16} height={16} />
+                <SVGIcon src={Icons.countryFlagIndonesia} width={16} height={16} />
                 <p>Jakarta, Indonesia</p>
               </div>
             </div>
@@ -194,7 +193,7 @@ const HotelDetailsReviews = () =>{
             <div className="hotel-details__reviews-review-customer">
               <p>Robert Fox</p>
               <div className="hotel-details__reviews-review-customer--location">
-              <SVGIcon src={Icons.countryFlagIndonesia} width={16} height={16} />
+                <SVGIcon src={Icons.countryFlagIndonesia} width={16} height={16} />
                 <p>Jakarta, Indonesia</p>
               </div>
             </div>
@@ -210,7 +209,7 @@ const HotelDetailsReviews = () =>{
             <div className="hotel-details__reviews-review-customer">
               <p>Ronald Richards</p>
               <div className="hotel-details__reviews-review-customer--location">
-              <SVGIcon src={Icons.countryFlagIndonesia} width={16} height={16} />
+                <SVGIcon src={Icons.countryFlagIndonesia} width={16} height={16} />
                 <p>Jakarta, Indonesia</p>
               </div>
             </div>
@@ -221,8 +220,8 @@ const HotelDetailsReviews = () =>{
   )
 }
 
-const HotelDetailsLocation = () =>{
-  return(
+const HotelDetailsLocation = () => {
+  return (
     <div className="hotel-details__location">
       <h4>Location</h4>
       <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d237685.0692940347!2d39.70646057504093!3d21.43595714304669!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c21b4ced818775%3A0x98ab2469cf70c9ce!2sMekkah%20Arab%20Saudi!5e0!3m2!1sid!2sid!4v1679911288419!5m2!1sid!2sid" width="1200" height="330" loading="lazy"></iframe>
@@ -239,8 +238,8 @@ const HotelDetailsLocation = () =>{
   )
 }
 
-const HotelDetailsRoom = () =>{
-  return(
+const HotelDetailsRoom = () => {
+  return (
     <div className="hotel-details__room">
       <h4>Room</h4>
       <div className="hotel-details__room-wrapper">
@@ -271,7 +270,7 @@ const HotelDetailsRoom = () =>{
                     <div className="hotel-details__room-detail-facilities__item">
                       <SVGIcon src={Icons.FacilitiesWifi} width={20} height={20} />
                       <p>Free Wifi</p>
-                    </div>                    
+                    </div>
                   </div>
                 </div>
                 <div className="hotel-details__room-detail-content--separator"></div>
@@ -319,7 +318,7 @@ const HotelDetailsRoom = () =>{
                     <div className="hotel-details__room-detail-facilities__item">
                       <SVGIcon src={Icons.FacilitiesWifi} width={20} height={20} />
                       <p>Free Wifi</p>
-                    </div>                    
+                    </div>
                   </div>
                 </div>
                 <div className="hotel-details__room-detail-content--separator"></div>
@@ -381,7 +380,7 @@ const HotelDetailsRoom = () =>{
                     <div className="hotel-details__room-detail-facilities__item">
                       <SVGIcon src={Icons.FacilitiesWifi} width={20} height={20} />
                       <p>Free Wifi</p>
-                    </div>                    
+                    </div>
                   </div>
                 </div>
                 <div className="hotel-details__room-detail-content--separator"></div>
@@ -429,7 +428,7 @@ const HotelDetailsRoom = () =>{
                     <div className="hotel-details__room-detail-facilities__item">
                       <SVGIcon src={Icons.FacilitiesWifi} width={20} height={20} />
                       <p>Free Wifi</p>
-                    </div>                    
+                    </div>
                   </div>
                 </div>
                 <div className="hotel-details__room-detail-content--separator"></div>
@@ -470,8 +469,8 @@ const HotelDetailsRoom = () =>{
   )
 }
 
-const HotelDetailsFacility = () =>{
-  return(
+const HotelDetailsFacility = () => {
+  return (
     <div className="hotel-details__facility">
       <h4>Amenities and Facilities</h4>
       <div className="hotel-details__facility-wrapper">
@@ -645,8 +644,8 @@ const HotelDetailsFacility = () =>{
   )
 }
 
-const HotelDetailsGuestReview = () =>{  
-  return(
+const HotelDetailsGuestReview = () => {
+  return (
     <div className="hotel-details__guest">
       <h4>Guest Reviews</h4>
       <div className="hotel-details__guest-header">
@@ -654,7 +653,7 @@ const HotelDetailsGuestReview = () =>{
           <div className="hotel-details__guest-header-chips">4.9</div>
           <p className="hotel-details__guest-header-overall">Good</p>
           <div className="hotel-details__guest-header-dots"></div>
-          <p>255 reviews</p>          
+          <p>255 reviews</p>
         </div>
         <select className="hotel-details__guest-header-filter" name="filterSort" id="filterSort">
           <option value="highestRating">Sort : Highest Rating</option>
@@ -662,58 +661,58 @@ const HotelDetailsGuestReview = () =>{
           <option value="popularRating">Sort : Popular Rating</option>
         </select>
       </div>
-      <div className="hotel-details__guest-wrapper"> 
-        <div className="hotel-details__guest-summary"> 
-          <div className="hotel-details__guest-summary-item"> 
+      <div className="hotel-details__guest-wrapper">
+        <div className="hotel-details__guest-summary">
+          <div className="hotel-details__guest-summary-item">
             <p>Location</p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{width: "92%"}}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "92%" }}></div>
               </div>
               <p>4,6</p>
             </div>
           </div>
-          <div className="hotel-details__guest-summary-item"> 
+          <div className="hotel-details__guest-summary-item">
             <p>Staff</p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{width: "96%"}}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "96%" }}></div>
               </div>
               <p>4,8</p>
             </div>
           </div>
-          <div className="hotel-details__guest-summary-item"> 
+          <div className="hotel-details__guest-summary-item">
             <p>Cleanliness</p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{width: "98%"}}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "98%" }}></div>
               </div>
               <p>4,9</p>
             </div>
           </div>
-          <div className="hotel-details__guest-summary-item"> 
+          <div className="hotel-details__guest-summary-item">
             <p>Comfort</p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{width: "90%"}}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "90%" }}></div>
               </div>
               <p>4,5</p>
             </div>
           </div>
-          <div className="hotel-details__guest-summary-item"> 
+          <div className="hotel-details__guest-summary-item">
             <p>Value for money </p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{width: "88%"}}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "88%" }}></div>
               </div>
               <p>4,6</p>
             </div>
           </div>
-          <div className="hotel-details__guest-summary-item"> 
+          <div className="hotel-details__guest-summary-item">
             <p>Facilities </p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{width: "98%"}}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "98%" }}></div>
               </div>
               <p>4,9</p>
             </div>
@@ -722,7 +721,7 @@ const HotelDetailsGuestReview = () =>{
         <div className="hotel-details__guest-content">
           <div className="hotel-details__guest-review">
             <div className="hotel-details__guest-review-guest">
-              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />              
+              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
               <div className="hotel-details__guest-review-guest--bio">
                 <p className="hotel-details__guest-review-guest--name">Jerome Bell</p>
                 <div className="hotel-details__guest-review-guest--location">
@@ -742,7 +741,7 @@ const HotelDetailsGuestReview = () =>{
           </div>
           <div className="hotel-details__guest-review">
             <div className="hotel-details__guest-review-guest">
-              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />              
+              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
               <div className="hotel-details__guest-review-guest--bio">
                 <p className="hotel-details__guest-review-guest--name">Jerome Bell</p>
                 <div className="hotel-details__guest-review-guest--location">
@@ -762,7 +761,7 @@ const HotelDetailsGuestReview = () =>{
           </div>
           <div className="hotel-details__guest-review">
             <div className="hotel-details__guest-review-guest">
-              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />              
+              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
               <div className="hotel-details__guest-review-guest--bio">
                 <p className="hotel-details__guest-review-guest--name">Jerome Bell</p>
                 <div className="hotel-details__guest-review-guest--location">
@@ -782,7 +781,7 @@ const HotelDetailsGuestReview = () =>{
           </div>
           <div className="hotel-details__guest-review">
             <div className="hotel-details__guest-review-guest">
-              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />              
+              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
               <div className="hotel-details__guest-review-guest--bio">
                 <p className="hotel-details__guest-review-guest--name">Jerome Bell</p>
                 <div className="hotel-details__guest-review-guest--location">
@@ -802,7 +801,7 @@ const HotelDetailsGuestReview = () =>{
           </div>
           <div className="hotel-details__guest-review">
             <div className="hotel-details__guest-review-guest">
-              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />              
+              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
               <div className="hotel-details__guest-review-guest--bio">
                 <p className="hotel-details__guest-review-guest--name">Jerome Bell</p>
                 <div className="hotel-details__guest-review-guest--location">
@@ -835,14 +834,14 @@ const HotelDetailsGuestReview = () =>{
               </button>
             </div>
           </div>
-        </div>        
+        </div>
       </div>
     </div>
   )
 }
 
-const HotelDetailsMoreInformation = () =>{  
-  return(
+const HotelDetailsMoreInformation = () => {
+  return (
     <div className="hotel-details__information">
       <h4>Guest Reviews</h4>
       <div className="hotel-details__information-wrapper">
@@ -851,12 +850,12 @@ const HotelDetailsMoreInformation = () =>{
           <div className="hotel-details__information-content-details">
             <div className="hotel-details__information-content-clock">
               <div className="hotel-details__information-content-item">
-                <SVGIcon src={Icons.CircleTimeIcon} width={20} height={20} />
+                <SVGIcon src={Icons.CircleTime} width={20} height={20} />
                 <p>Check-in Time : </p>
                 <p className="hotel-details__information-content-item--time">2 PM</p>
               </div>
               <div className="hotel-details__information-content-item">
-                <SVGIcon src={Icons.CircleTimeIcon} width={20} height={20} />
+                <SVGIcon src={Icons.CircleTime} width={20} height={20} />
                 <p>Check-out Time : </p>
                 <p className="hotel-details__information-content-item--time">4 PM</p>
               </div>
@@ -869,7 +868,7 @@ const HotelDetailsMoreInformation = () =>{
         </div>
         <div className="hotel-details__information-content">
           <p className="hotel-details__information-content-title">Policy</p>
-          <div className="hotel-details__information-content-details">            
+          <div className="hotel-details__information-content-details">
             <div className="hotel-details__information-content-desc">
               <div><div className="hotel-details__information-content-desc--dots"></div></div>
               <p>Guests are required to show a photo identification and credit card upon check-in</p>
@@ -878,19 +877,19 @@ const HotelDetailsMoreInformation = () =>{
         </div>
         <div className="hotel-details__information-content">
           <p className="hotel-details__information-content-title">Policy</p>
-          <div className="hotel-details__information-content-details">            
+          <div className="hotel-details__information-content-details">
             <div className="hotel-details__information-content-desc">
               <div>
                 <div className="hotel-details__information-content-desc--dots"></div>
               </div>
               <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
-                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure 
-                dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non 
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure
+                dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
                 proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
             </div>
           </div>
-        </div>        
+        </div>
         <div className="hotel-details__information-content">
           <p className="hotel-details__information-content-title">FAQs</p>
           <div className="hotel-details__information-content-details">
@@ -899,11 +898,11 @@ const HotelDetailsMoreInformation = () =>{
               <p>What is the address of ZamZam Pullman Makkah Hotel?</p>
               <SVGIcon src={Icons.Plus} className="hotel-details__information-content-desc--icon" width={20} height={20} />
             </a>
-            <div className="hotel-details__information-content-desc collapse" id="informationFAQ1">              
+            <div className="hotel-details__information-content-desc collapse" id="informationFAQ1">
               <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
-                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure 
-                dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non 
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure
+                dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
                 proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
               </p>
             </div>
@@ -912,11 +911,11 @@ const HotelDetailsMoreInformation = () =>{
               <p>What are the standard check-in & check-out times of ZamZam Pullman Makkah Hotel?</p>
               <SVGIcon src={Icons.Plus} className="hotel-details__information-content-desc--icon" width={20} height={20} />
             </a>
-            <div className="hotel-details__information-content-desc collapse" id="informationFAQ2">              
+            <div className="hotel-details__information-content-desc collapse" id="informationFAQ2">
               <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
-                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure 
-                dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non 
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure
+                dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
                 proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
               </p>
             </div>
@@ -925,15 +924,15 @@ const HotelDetailsMoreInformation = () =>{
               <p>What are the facilities available in ZamZam Pullman Makkah Hotel?</p>
               <SVGIcon src={Icons.Plus} className="hotel-details__information-content-desc--icon" width={20} height={20} />
             </a>
-            <div className="hotel-details__information-content-desc collapse" id="informationFAQ3">              
+            <div className="hotel-details__information-content-desc collapse" id="informationFAQ3">
               <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
-                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure 
-                dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non 
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure
+                dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
                 proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
               </p>
             </div>
-          </div>            
+          </div>
         </div>
         <Link href="#" className="hotel-details__information-link">Show more information</Link>
       </div>
