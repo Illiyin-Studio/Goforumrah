@@ -56,14 +56,14 @@ const BookingConfirmation = () => {
               </div>
               <div className="booking-hotel__confirmation-content__details-schedule">
                 <div className="booking-hotel__confirmation-content__details-schedule-type">
-                  <SVGIcon src={Icons.CircleTimeIcon} width={20} height={20} />
+                  <SVGIcon src={Icons.CircleTime} width={20} height={20} />
                   <p>Check-in Time : </p>
                 </div>
                 <p>Thu, 29 Sept 2022</p>
               </div>
               <div className="booking-hotel__confirmation-content__details-schedule">
                 <div className="booking-hotel__confirmation-content__details-schedule-type">
-                  <SVGIcon src={Icons.CircleTimeIcon} width={20} height={20} />
+                  <SVGIcon src={Icons.CircleTime} width={20} height={20} />
                   <p>Check-out Time : </p>
                 </div>
                 <p>Thu, 1 Oct 2022</p>

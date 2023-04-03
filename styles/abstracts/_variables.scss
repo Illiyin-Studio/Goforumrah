@@ -174,7 +174,6 @@ $container-max-widths: (
 // scss-docs-end container-max-widths
 
 // Container padding
-
 $container-padding-x: toRem(40);
 
 // Spacing
@@ -439,3 +438,35 @@ $badge-padding-y: toRem(6);
 $badge-padding-x: toRem(8);
 $badge-border-radius: $border-radius-sm;
 // scss-docs-end badge-variables
+
+// Modals
+
+// scss-docs-start modal-variables
+$modal-inner-padding: toRem(32);
+
+$modal-dialog-margin-y-sm-up: toRem(120);
+
+$modal-content-bg: $white;
+$modal-content-border-radius: toRem(12);
+
+$modal-backdrop-bg: #041d2f;
+$modal-backdrop-opacity: 0.4;
+
+$modal-sm: 300px;
+$modal-md: 500px;
+$modal-lg: 930px;
+$modal-xl: 1140px;
+// scss-docs-end modal-variables
+
+// Close
+
+// scss-docs-start close-variables
+$btn-close-width: toRem(20);
+$btn-close-padding-x: 0;
+$btn-close-color: $danger-main;
+$btn-close-bg: url("data:image/svg+xml,<svg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M10.0008 10L14.3699 14.3692M5.63159 14.3692L10.0008 10L5.63159 14.3692ZM14.3699 5.63086L9.99992 10L14.3699 5.63086ZM9.99992 10L5.63159 5.63086L9.99992 10Z' stroke='#{$btn-close-color}' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+$btn-close-focus-shadow: null;
+// scss-docs-end close-variables
+
+// Negative margin
+$enable-negative-margins: true;

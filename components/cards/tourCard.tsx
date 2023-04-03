@@ -34,7 +34,7 @@ const TourCard = (props: TourCardProps) => {
         </div>
         <div className="tour-card__bottom-content">
           <div className="tour-card__duration">
-            <SVGIcon src={Icons.CircleTimeIcon} width={20} height={20} />
+            <SVGIcon src={Icons.CircleTime} width={20} height={20} />
             <div>{duration}</div>
           </div>
           <div className="tour-card__price">

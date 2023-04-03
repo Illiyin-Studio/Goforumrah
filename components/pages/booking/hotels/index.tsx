@@ -42,7 +42,7 @@ const BookingHotel = () => {
   }
 
   return (
-    <main className="booking-hotel">
+    <main className="booking-hotel booking-flight">
       <BookingHeader current={activeStep} handlePreviousStep={handlePreviousStep} />
       {activeStep === 'details' && <BookingDetails handleNextStep={handleNextStep} />}
       {activeStep === 'payment' && <BookingPayment handleNextStep={handleNextStep} />}
