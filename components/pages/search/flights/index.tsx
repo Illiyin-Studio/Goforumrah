@@ -136,8 +136,10 @@ const Sidebar = () => {
           <div id="transitDurationFilterCollapse" className="collapse show search-hotel__sidemenu-filter-block">
             <div className="text-neutral-subtle">Duration per-transit : <span className="text-neutral-secondary fw-semibold">6h - 11h</span></div>
             <div className="pt-2">
-              <RangeSlider domain={[0, 23]} values={[6, 11]} step={1} />
-              <div className="mt-n1 d-flex align-items-center justify-content-between">
+              <div className="px-2">
+                <RangeSlider domain={[0, 23]} values={[6, 11]} step={1} />
+              </div>
+              <div className="d-flex align-items-center justify-content-between">
                 <div className="text-neutral-subtle">0h</div>
                 <div className="text-neutral-subtle">23h</div>
               </div>
