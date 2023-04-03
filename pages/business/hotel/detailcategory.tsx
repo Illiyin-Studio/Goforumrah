@@ -9,8 +9,7 @@ const detailCategory = () => {
   return (
     <Layout>
       <Navbar showHelp={false}  hideAuthButtons={true} />
-      <div className='hotel-dashboard hotel-dashboard--remove-height hotel-dashboard__select-category'>
-
+      <div className='hotel-dashboard hotel-dashboard--grey-background hotel-dashboard__select-category'>
         <div className='hotel-dashboard__select-category-title'>
           <div className='container'>
             <div className='row align-items-center'>
@@ -61,8 +60,8 @@ const detailCategory = () => {
             <div className='row'>
               <div className='col-12'>
                 <div className='hotel-dashboard__button-list'>
-                  <button className='button hotel-dashboard__button-list-item hotel-dashboard__button-list-item--outline'>Cancel</button>
-                  <button className='button hotel-dashboard__button-list-item hotel-dashboard__button-list-item--fill'>Continue</button>
+                  <button className='button goform-button goform-button--outline-green hotel-dashboard__button-list-item'>Cancel</button>
+                  <button className='button goform-button goform-button--fill-green hotel-dashboard__button-list-item'>Continue</button>
                 </div>
               </div>
             </div>

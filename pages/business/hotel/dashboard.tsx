@@ -18,7 +18,7 @@ const Dashboard = () => {
                 <p className='hotel-dashboard__empty-caption'>
                   There are still no properties listed, you can enter them below and share your properties
                 </p>
-                <a href="#" className="btn hotel-dashboard__button hotel-dashboard__button--empty hotel-dashboard__button--fill-green">List your property</a>
+                <a href="#" className="btn goform-button goform-button--fill-green hotel-dashboard__empty-button">List your property</a>
               </div>
             </div>
           </div>

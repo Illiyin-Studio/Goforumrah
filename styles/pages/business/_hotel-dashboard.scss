@@ -16,31 +16,6 @@
   }
 
   // Buttons
-  &__button {
-    @extend .fs-base;
-    width: 100%;
-    font-weight: 600;
-    padding: 0.8125rem 1rem;
-    border-radius: 8px;
-
-    &--fill-green {
-      background-color: $green-01;
-      color: $white;
-
-      &:hover {
-        background-color: $green-02;
-        color: $white;
-      }
-    }
-
-    &--empty {
-      max-width: 535px;
-      width: 100%;
-      margin-left: auto;
-      margin-right: auto;
-    }
-  }
-
   &__button-list {
     text-align: right;
     margin-top: 1.5rem;
@@ -51,29 +26,19 @@
 
   &__button-list-item {
     @extend .fs-lg;
-    font-weight: 600;
-    border-radius: 10px;
-    border: 1.5px solid $green-01;
     padding: 1rem 2rem;
-    color: $neutral-primary;
+
+    @include media-breakpoint-down(xs-3) {
+      display: block;
+      width: 100%;
+    }
 
     &:first-child {
       margin-right: 1.5rem;
-    }
 
-    &--outline {
-      background-color: $white;
-
-      &:hover {
-        background-color: $neutral-light;
-      }
-    }
-    &--fill {
-      color: $white;
-      background-color: $green-01;
-      
-      &:hover {
-        background-color: $green-02;
+      @include media-breakpoint-down(xs-3) {
+        margin-right: 0;
+        margin-bottom: 1rem;
       }
     }
   }
@@ -113,6 +78,15 @@
       font-weight: 600;
       color: $blue-whale-01;
     }
+  }
+
+  &__empty-button {
+    padding: 0.8125rem 1rem;
+    border-radius: 8px;
+    max-width: 535px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   // Back Page

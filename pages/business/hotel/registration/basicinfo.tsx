@@ -7,10 +7,10 @@ import alertInfo from '@/assets/images/alert_info.svg'
 const basicInfo = () => {
   return (
     <Layout>
-      <Navbar showHelp={false}  hideAuthButtons={true} />
+      <Navbar showHelp={false} hideAuthButtons={true} />
       <div className='hotel-registration'>
         <div className='hotel-registration__step'>
-          <div className='container'>
+          <div className='container hotel-registration__step-container'>
             <div className='row'>
               <div className='col'>
                 <ul className="hotel-registration__step-list">
@@ -40,6 +40,7 @@ const basicInfo = () => {
             </div>
           </div>
         </div>
+        
         <div className='container'>
           <div className='row'>
             <div className='col'>
@@ -56,12 +57,12 @@ const basicInfo = () => {
                   <div className='hotel-registration__content-form'>
                     <p className='hotel-registration__content-form-title'>Property Name</p>
                     <div className='goform-group'>
-                      <label htmlFor="propertyName" className="form-label goform-label signup-business__form-label">Property Name</label>
+                      <label htmlFor="propertyName" className="form-label goform-label">Property Name</label>
                       <input type="text" placeholder='Enter your property name' className="form-control goform-input" id="propertyName" aria-describedby="propertyNameHelp" />
                       <p className='form-text goform-input-help'>Guests will see this name when they search for a place to stay.</p>
                     </div>
                     <div className='goform-group'>
-                      <label htmlFor="propertyName" className="form-label goform-label signup-business__form-label">Star Rating</label>
+                      <label htmlFor="propertyName" className="form-label goform-label">Star Rating</label>
                       <select className="form-select goform-select" aria-label="star rating select">
                         <option value={0}>N/A</option>
                         <option value={1}>1</option>
@@ -70,8 +71,93 @@ const basicInfo = () => {
                         <option value={4}>4</option>
                         <option value={5}>5</option>
                       </select>
-
                     </div>
+                  </div>
+                  
+                  <div className='hotel-registration__content-form'>
+                    <p className='hotel-registration__content-form-title'>Contact Details</p>
+                    <div className='goform-group'>
+                      <label htmlFor="contactName" className="form-label goform-label">Contact Name</label>
+                      <input type="text" placeholder='Enter your Contact name' className="form-control goform-input" id="contactName" aria-describedby="contactNameHelp" />
+                      <p className='form-text goform-input-help'>Contact number (so we can assist with your registration when needed)</p>
+                    </div>
+                    <div className='goform-group row'>
+                      <div className='col-xl-6 col-lg-6'>
+                        <label htmlFor="phoneNumber" className="form-label goform-label">Phone Number</label>
+                        <div className="input-group goform-dropdown-phone">
+                          <button className="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">+966</button>
+                          <ul className="dropdown-menu">
+                            <li><a className="dropdown-item" href="#">+974</a></li>
+                            <li><a className="dropdown-item" href="#">+971</a></li>
+                          </ul>
+                          <input type="text" placeholder='(888) 888-8888' className="form-control" aria-label="Phone Number" />
+                        </div>
+                      </div>
+                      <div className='col-xl-6 col-lg-6'>
+                        <label htmlFor="phoneNumber2" className="form-label goform-label">Alternative Phone Number <span className='goform-label__caption'>(optional)</span></label>
+                        <div className="input-group goform-dropdown-phone">
+                          <button className="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">+966</button>
+                          <ul className="dropdown-menu">
+                            <li><a className="dropdown-item" href="#">+974</a></li>
+                            <li><a className="dropdown-item" href="#">+971</a></li>
+                          </ul>
+                          <input type="text" placeholder='(888) 888-8888' className="form-control" aria-label="Phone Number 2" />
+                        </div>
+                      </div>
+                    </div>
+                    <div className='goform-group row'>
+                      <div className='col-xl-6 col-xl-offset-6 col-lg-6'>
+                        <label htmlFor="contactName" className="form-label goform-label goform-label--text-bold">Do you own multiple hotels, or are you part of a property management company or group?</label>
+                        <div className="form-check form-check-inline">
+                          <input className="form-check-input" type="radio" name="hotelregRadioOptions" id="hotelregRadio1" defaultValue="yes" />
+                          <label className="form-check-label" htmlFor="hotelregRadio1">Yes</label>
+                        </div>
+                        <div className="form-check form-check-inline">
+                          <input className="form-check-input" type="radio" name="hotelregRadioOptions" id="hotelregRadio2" defaultValue="no" />
+                          <label className="form-check-label" htmlFor="hotelregRadio2">No</label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className='hotel-registration__content-form'>
+                    <p className='hotel-registration__content-form-title'>Property Location</p>
+                    <div className='goform-group'>
+                      <label htmlFor="streetAddress" className="form-label goform-label">Street Address</label>
+                      <input type="text" placeholder='Enter street address' className="form-control goform-input" id="streetAddress" aria-describedby="streetAddressHelp" />
+                    </div>
+                    <div className='goform-group'>
+                      <label htmlFor="streetAddress" className="form-label goform-label">Street Address 2</label>
+                      <input type="text" placeholder='Enter street address 2' className="form-control goform-input" id="streetAddress" aria-describedby="streetAddressHelp" />
+                    </div>
+                    <div className='goform-group'>
+                      <label htmlFor="streetAddress" className="form-label goform-label">Country/Region</label>
+                      <select className="form-select goform-select" aria-label="star rating select">
+                        <option value={0}>----</option>
+                        <option value={1}>Argentina</option>
+                        <option value={2}>Bangladesh</option>
+                        <option value={3}>Chile</option>
+                        <option value={4}>Denmark</option>
+                        <option value={5}>England</option>
+                        <option value={6}>Finland</option>
+                        <option value={7}>Saudi Arabia</option>
+                        <option value={8}>Indonesia</option>
+                      </select>
+                    </div>
+                    <div className='goform-group row'>
+                      <div className='col-xl-6 col-lg-6'>
+                        <label htmlFor="city" className="form-label goform-label">City</label>
+                        <input type="text" placeholder='E.g district 12' className="form-control goform-input" id="city" aria-describedby="cityHelp" />
+                      </div>
+                      <div className='col-xl-6 col-lg-6'>
+                        <label htmlFor="zipcode" className="form-label goform-label">Zipcode</label>
+                        <input type="text" placeholder='XXXXXXXX' className="form-control goform-input" id="zipcode" aria-describedby="zipcodeHelp" />
+                      </div>
+                    </div>
+                  </div>
+                  <div className='hotel-registration__button-list'>
+                    <button className='button goform-button goform-button--outline-green goform-button--large-text hotel-registration__button-list-item'>Cancel</button>
+                    <button className='button goform-button goform-button--fill-green goform-button--large-text hotel-registration__button-list-item'>Continue</button>
                   </div>
                 </form>
               </div>
