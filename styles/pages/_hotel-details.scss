@@ -281,13 +281,14 @@
 
       &-image{
         object-fit: cover;
+        min-width: toRem(71);
       }
 
       &-desc{
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: toRem(8);
+        gap: toRem(8);        
       }
 
       &-tag{
