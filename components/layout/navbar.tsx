@@ -6,6 +6,7 @@ import { Icons, Services } from '@/types/enums';
 import ServiceTabs from '@/components/serviceTabs';
 import SVGIcon from '@/components/elements/icons';
 import { useRouter } from 'next/router';
+import CreateAccountModal from '../modals/createAccount';
 
 interface IProps {
   children?: React.ReactNode
@@ -64,7 +65,8 @@ const Navbar = (props: IProps) => {
               <>
                 <div className="navbar__separator"></div>
                 <Link href={'/signin'} className="btn btn-sm btn-outline-success text-white">Login</Link>
-                <Link href={'/signup'} className="btn btn-sm btn-success">Register</Link>
+                <button type="button" className="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#create-account-modal">Register</button>
+                <CreateAccountModal />
               </>
             )}
 
