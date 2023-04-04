@@ -19,6 +19,7 @@ export enum Icons {
   CircleTime = "/images/icons/circle_time_icon.svg",
   countryFlagIndonesia = "/images/icons/country_flag_indonesia.svg",
   DownRight = "/images/icons/down_right_icon.svg",
+  Eye = "/images/icons/eye_icon.svg",
   Compas = "/images/icons/compas_icon.svg",
   Door = "/images/icons/door_icon.svg",
   Facebook = "/images/icons/facebook_icon.svg",
