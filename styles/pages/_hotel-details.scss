@@ -62,6 +62,44 @@
     padding-top: toRem(32);    
   }
 
+  &__brand{
+    display: flex;
+    align-items: center;
+    gap: toRem(16);
+    margin-bottom: toRem(24);
+
+    &-logo{
+      object-fit: cover;
+      border-radius: toRem(100);
+    }
+
+    &-content{
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: toRem(4);
+    }
+
+    &-rating{
+      display: flex;
+      align-items: center;
+      gap: toRem(4);
+    }
+
+    &-chips{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: toRem(3) toRem(16);
+      background-color: $blue-whale-01;
+      border-radius: toRem(32);
+      font-size: $font-size-base;
+      font-weight: $font-weight-semibold;
+      color: $white;
+      @extend .fs-base;
+    }
+  }
+
   &__imagery{
     display: flex;
     gap: toRem(8);
@@ -79,6 +117,75 @@
     gap: toRem(40);
     padding: toRem(40) 0;
     align-items: flex-start;
+    
+    &-main{
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    &-item{
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: toRem(40) 0;
+      gap: toRem(16);
+      border-bottom: toRem(1) solid $neutral-separator;
+
+      &:last-child{
+        border: 0;
+      }
+
+      &-title{
+        font-size: $font-size-xl;
+        font-weight: $font-weight-bold;
+        color: $neutral-primary;
+        @extend .fs-xl;
+      }
+
+      &--row{
+        flex-direction: row;
+        gap: toRem(40);
+      }
+
+      &--borderless{
+        border: none;
+      }
+    }
+
+    &-benefit{
+      display: flex;
+      align-items: flex-start;
+      gap: toRem(12);
+
+      &-title{
+        font-size: $font-size-xl;
+        color: $neutral-primary;
+        font-weight: $font-weight-bold;
+        margin-bottom: toRem(4);
+        @extend .fs-xl;
+      }
+      &-subtitle{
+        font-size: $font-size-xl;
+        color: $neutral-secondary;
+        font-weight: $font-weight-base;
+        @extend .fs-xl;
+      }
+    }
+
+    &-disclaimer{
+      display: flex;
+      align-items: flex-start;
+      gap: toRem(12);
+      font-size: $font-size-lg;
+      font-weight: $font-weight-base;
+      color: $neutral-primary;
+      @extend .fs-lg;
+
+      &-icon{
+        color: $success-main;
+      }
+    }
 
     &-left{
       display: flex;
@@ -91,6 +198,19 @@
         gap: toRem(12);
       }
       &-location{
+        display: flex;
+        align-items: center;
+        gap: toRem(12);
+
+        &--dots{
+          width: toRem(5);
+          height: toRem(5);
+          background: $neutral-input;
+          border-radius: toRem(100);
+        }
+      }
+      
+      &-details{
         display: flex;
         align-items: center;
         gap: toRem(8);
@@ -121,6 +241,213 @@
           font-size: $font-size-lg;
           color: $neutral-primary;
           @extend .fs-lg;
+        }
+      }
+    }
+  }
+
+  &__sidecontent{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(20);
+    max-width: toRem(360);
+
+    &-details{
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: toRem(24);
+      padding: toRem(24);
+      background: $white;
+      border: toRem(1) solid $neutral-separator;
+      border-radius: toRem(16);
+
+      &-title{
+        font-size: $font-size-xl;
+        font-weight: $font-weight-bold;
+        color: $neutral-primary;
+        @extend .fs-xl;
+      }
+
+      &-separtor{
+        border-top: toRem(1) solid $neutral-separator;
+      }
+    }
+
+    &-booking{
+      display: flex;
+      align-items: flex-start;
+      gap: toRem(16);
+
+      &-image{
+        object-fit: cover;
+      }
+
+      &-desc{
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: toRem(8);
+      }
+
+      &-tag{
+        font-size: $font-size-sm;
+        font-weight: $font-size-base;
+        color: $neutral-subtle;
+        @extend .fs-sm;
+      }
+
+      &-name{
+        font-size: $font-size-base;
+        font-weight: $font-weight-bold;
+        color: $neutral-primary;
+        @extend .fs-base;
+      }
+
+      &-date{
+        display: flex;
+        align-items: center;
+        gap: toRem(12);
+        font-size: $font-family-base;
+        font-weight: $font-weight-base;
+        color: $neutral-secondary;
+        @extend .fs-base;
+
+        &--dots{
+          width: toRem(5);
+          height: toRem(5);
+          background: $neutral-input;
+          border-radius: toRem(100);
+        }
+      }
+    }
+
+    &-price{
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: toRem(8);
+
+      &-title{
+        font-size: $font-size-base;
+        font-weight: $font-weight-bold;
+        color: $neutral-primary;
+        @extend .fs-base;
+      }
+
+      &-column{
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: toRem(4);
+      }
+
+      &-link{
+        font-size: $font-size-base;
+        font-weight: $font-weight-base;
+        color: $neutral-primary;
+      }
+    }
+
+    &-flag{
+      display: flex;
+      align-items: flex-start;
+      padding: toRem(16) toRem(20);
+      gap: toRem(16);
+      background: $info-surface;
+      border-left: toRem(6) solid $info-main;
+      border-radius: toRem(6);
+
+      &-content{
+        display: flex;
+        flex-direction: column;
+        gap: toRem(8);
+      }
+
+      &-header{
+        font-size: $font-size-xl;
+        font-weight: $font-weight-bold;
+        color: $neutral-primary;
+        @extend .fs-xl;
+      }
+      &-text{
+        font-size: $font-size-sm;
+        font-weight: $font-weight-base;
+        color: $neutral-subtle;
+        @extend .fs-sm;
+      }
+    }
+  }
+
+  &__similar{
+    display: flex;
+    flex-direction: column;
+    padding: toRem(40) 0;
+    gap: toRem(32);
+    
+    &-list{
+      display: flex;
+      gap: toRem(20);
+    }
+
+    &-card{
+      display: flex;
+      flex-direction: column;      
+      gap: toRem(24);
+
+      &-image{
+        object-fit: cover;
+        border-radius: toRem(16);
+      }
+
+      &-content{
+        display: flex;
+        flex-direction: column;      
+        gap: toRem(16);
+      }
+
+      &-text{
+        display: flex;
+        flex-direction: column;      
+        gap: toRem(12);
+      }
+
+      &-title{
+        font-size: $font-size-xl;
+        font-weight: $font-weight-bold;
+        color: $neutral-primary;
+        @extend .fs-xl;
+      }
+
+      &-location{
+        display: flex;
+        gap: toRem(8);
+        font-size: $font-size-lg;
+        font-weight: $font-weight-base;
+        color: $neutral-subtle;
+        @extend .fs-lg;
+
+        &--icon{
+          color: $green-01;
+        }
+      }
+
+      &-price{
+        display: flex;
+        align-items: baseline;
+        gap: toRem(4);
+
+        &--total{
+          font-size: $font-size-xl;
+          font-weight: $font-weight-bold;
+          color: $neutral-primary;
+          @extend .fs-xl;
+        }
+        &--range{
+          font-size: $font-size-base;
+          font-weight: $font-weight-base;
+          color: $neutral-primary;
+          @extend .fs-base;
         }
       }
     }
@@ -189,6 +516,10 @@
         font-weight: $font-weight-normal;
         color: $neutral-primary;
         @extend .fs-sm;
+
+        &--grow{
+          flex: 1 1 0;
+        }
       }
 
       &-more{
@@ -717,8 +1048,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: toRem(16);
-      margin-bottom: toRem(40);
+      gap: toRem(16);      
     }
 
     &-review{
@@ -872,6 +1202,20 @@
         &--icon{
           margin-left: auto;
         }
+
+        b{
+          font-weight: $font-weight-bold;
+        }
+
+        ul{
+          margin: 0;
+        }
+      }
+
+      &-list{
+        display: flex;
+        flex-direction: column;
+        gap: toRem(16);
       }
 
       &-item{
