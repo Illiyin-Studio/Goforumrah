@@ -3,6 +3,7 @@ export enum Icons {
   AirplaneLanding = "/images/icons/airplane_landing_icon.svg",
   AirplaneLine = "/images/icons/airplane_line_icon.svg",
   AirplaneTakeOff = "/images/icons/airplane_takeoff_icon.svg",
+  AirConditioner = "/images/icons/aircondition_icon.svg",
   ArrowCircleRight = "/images/icons/arrow_circle_right_icon.svg",
   ArrowLeftRight = "/images/icons/arrow_left_right_icon.svg",
   ArrowDown = "/images/icons/arrow_down.svg",
@@ -18,6 +19,8 @@ export enum Icons {
   CircleTime = "/images/icons/circle_time_icon.svg",
   countryFlagIndonesia = "/images/icons/country_flag_indonesia.svg",
   DownRight = "/images/icons/down_right_icon.svg",
+  Compas = "/images/icons/compas_icon.svg",
+  Door = "/images/icons/door_icon.svg",
   Facebook = "/images/icons/facebook_icon.svg",
   FaceMask = "/images/icons/face_mask_icon.svg",
   FacilitiesDimension = "/images/icons/facilities_dimension_icon.svg",
@@ -29,6 +32,7 @@ export enum Icons {
   Globe = "/images/icons/globe_icon.svg",
   Heart = "/images/icons/heart_icon.svg",
   Hotel = "/images/icons/hotel_icon.svg",
+  Help = "/images/icons/help_icon.svg",
   Instagram = "/images/icons/instagram_icon.svg",
   Lamp = "/images/icons/lamp_icon.svg",
   Mail = "/images/icons/mail_icon.svg",
@@ -45,8 +49,12 @@ export enum Icons {
   PaymentDci = "/images/icons/payment_dci_icon.svg",
   PaymentJcb = "/images/icons/payment_jcb_icon.svg",
   PaymentDiscover = "/images/icons/payment_discover_icon.svg",
+<<<<<<< HEAD
   Search = "/images/icons/search_icon.svg",
   Setting = "/images/icons/setting_icon.svg",
+=======
+  Seats = "/images/icons/seats_icon.svg",
+>>>>>>> feat/car-details
   Sliders = "/images/icons/sliders_icon.svg",
   SquaresFor = "/images/icons/squares_for_icon.svg",
   Star = "/images/icons/star_icon.svg",
