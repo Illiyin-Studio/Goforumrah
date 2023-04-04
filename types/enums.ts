@@ -49,12 +49,9 @@ export enum Icons {
   PaymentDci = "/images/icons/payment_dci_icon.svg",
   PaymentJcb = "/images/icons/payment_jcb_icon.svg",
   PaymentDiscover = "/images/icons/payment_discover_icon.svg",
-<<<<<<< HEAD
   Search = "/images/icons/search_icon.svg",
   Setting = "/images/icons/setting_icon.svg",
-=======
   Seats = "/images/icons/seats_icon.svg",
->>>>>>> feat/car-details
   Sliders = "/images/icons/sliders_icon.svg",
   SquaresFor = "/images/icons/squares_for_icon.svg",
   Star = "/images/icons/star_icon.svg",
