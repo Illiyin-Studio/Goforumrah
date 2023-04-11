@@ -7,6 +7,7 @@ import ServiceTabs from '@/components/serviceTabs';
 import SVGIcon from '@/components/elements/icons';
 import { useRouter } from 'next/router';
 import CreateAccountModal from '../modals/createAccount';
+import LoginModal from '../modals/login';
 
 interface IProps {
   children?: React.ReactNode
@@ -64,8 +65,9 @@ const Navbar = (props: IProps) => {
             {(!loggedIn && !hideAuthButtons) && (
               <>
                 <div className="navbar__separator"></div>
-                <Link href={'/signin'} className="btn btn-sm btn-outline-success text-white">Login</Link>
+                <button type="button" className="btn btn-sm btn-outline-success text-white" data-bs-toggle="modal" data-bs-target="#login-modal">Login</button>
                 <button type="button" className="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#create-account-modal">Register</button>
+                <LoginModal />
                 <CreateAccountModal />
               </>
             )}

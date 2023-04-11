@@ -8,7 +8,8 @@
   border-radius: $btn-border-radius;
   min-height: 48px;
 
-  .btn-icon {
+  .btn-icon,
+  .react-svg {
     width: 20px;
     height: 20px;
   }
@@ -24,7 +25,8 @@
   gap: toRem(8);
   min-height: 40px;
 
-  .btn-icon {
+  .btn-icon,
+  .react-svg {
     width: 18px;
     height: 18px;
   }
@@ -35,7 +37,8 @@
   gap: toRem(12);
   min-height: 56px;
 
-  .btn-icon {
+  .btn-icon,
+  .react-svg {
     width: 24px;
     height: 24px;
   }
