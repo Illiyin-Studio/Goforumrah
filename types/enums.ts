@@ -46,6 +46,7 @@ export enum Icons {
   Star = "/images/icons/star_icon.svg",
   Suitcase = "/images/icons/suitcase_icon.svg",
   SunHorizon = "/images/icons/sun_horizon_icon.svg",
+  Trash = "/images/icons/trash_icon.svg",
   ThumbsUp = "/images/icons/thumbs_up_icon.svg",
   Twitter = "/images/icons/twitter_icon.svg",
   Upload = "/images/icons/upload_icon.svg",

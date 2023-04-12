@@ -191,4 +191,38 @@ label{
       background-color: $neutral-light;
     }
   }
+
+  &--outline-red {
+    background-color: $danger-surface;
+    border-color: $danger-main;
+    color: $danger-main;
+
+    &:hover {
+      color: $danger-main;
+      border-color: $danger-main;
+      background-color: $danger-border;
+    }
+  }
+}
+
+// Selections
+.goform-selection {
+  position: relative;
+  padding-left: 0;
+  
+  &.form-check &__input {
+    position: absolute;
+    margin-left: 0;
+    left: 24px;
+  }
+
+  &__label {
+    border: 1px solid $neutral-input;
+    border-radius: 12px;
+    padding: 1rem 1.5rem 1rem 3.5rem;
+  }
+  
+  &__input:checked + &__label {
+    border-color: $green-01;
+  }
 }
