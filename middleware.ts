@@ -9,11 +9,12 @@ export default withAuth(
   callbacks: {
     authorized({ req, token }) {
       // `/admin` requires admin role
-      if (req.nextUrl.pathname === '/admin') {
-        return token?.userRole === 'admin'
-      }
+      // if (req.nextUrl.pathname === '/admin') {
+      //   return token?.userRole === 'admin'
+      // }
 
-      return !!token
+      // return !!token
+      return true
     },
   },
 })
