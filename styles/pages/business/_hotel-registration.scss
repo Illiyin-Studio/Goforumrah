@@ -120,6 +120,36 @@
     margin-bottom: 1.5rem;
   }
 
+  &__content-inner {
+    padding: 1.5rem;
+    border: 1px solid $neutral-separator;
+    border-radius: 12px;
+  }
+
+  &__content-inner-title {
+    @extend .fs-lg;
+    font-weight: 500;
+    color: $neutral-primary;
+    margin-bottom: 1.5rem;
+  }
+  
+  &__content-inside {
+    padding: 1rem 1.5rem;
+    border: 1px solid $neutral-separator;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__content-inside-header {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid $neutral-separator;
+    margin-bottom: 1rem;
+  }
+
   // Layout & Pricing
   &__layout-title {
     @include media-breakpoint-down(xs-3) {
@@ -206,8 +236,23 @@
   &__facilities-checkbox-label {
     width: 100%;
   }
-  
   // End of Facilities
+
+  // Amenities
+  &__amenities-radio {
+    margin-bottom: .875rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__amenities-radio-help {
+    color: $neutral-secondary;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  // End of Amenities
 
   &__layout-item-label {
     font-weight: 400;
