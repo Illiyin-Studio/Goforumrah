@@ -80,6 +80,61 @@ label{
   margin-right: 1rem;
 }
 
+// Tips
+.goform-tips {
+  border: 1px solid $green-03;
+  background-color: $green-06;
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+
+  @include media-breakpoint-down(sm) {
+    flex-direction: column;
+    text-align: center;  
+    padding: 1rem;
+  }
+
+  &__icon {
+    padding: .75rem;
+    background-color: $green-05;
+    border-radius: 100%;
+    margin-right: 1.25rem;
+
+    @include media-breakpoint-down(sm) {
+      margin-bottom: 1rem;
+      margin-right: 0;
+    }
+  }
+
+  &__text {
+    margin-right: 1.25rem;
+
+    @include media-breakpoint-down(sm) {
+      margin-right: 0;
+    }
+  }
+
+  &__text-title {
+    @extend .fs-xl;
+    margin-bottom: .5rem;
+  }
+
+  &__text-caption {
+    @extend .fs-lg;
+
+    @include media-breakpoint-down(sm) {
+      margin-bottom: 1rem;
+    }
+  }
+
+  &__text-link {
+    @extend .fs-xl;
+    color: $green-01;
+    white-space: nowrap;
+  }
+}
+
 // Fields
 .goform-input {
   background-color: $neutral-light;
@@ -224,5 +279,42 @@ label{
   
   &__input:checked + &__label {
     border-color: $green-01;
+  }
+}
+
+// Drag File Upload
+.goform-drag-upload {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='30' ry='30' stroke='%231CB78DFF' stroke-width='4' stroke-dasharray='6%2c 14' stroke-dashoffset='6' stroke-linecap='square'/%3e%3c/svg%3e");
+  border-radius: 30px;
+  margin-bottom: 1.5rem;
+
+  @include media-breakpoint-down(sm) {
+    padding: 1rem;
+  }
+
+  &__title {
+    @extend .fs-lg;
+    font-weight: 600;
+    color: $neutral-primary;
+    margin-bottom: .5rem;
+  }
+
+  &__caption {
+    @extend .fs-base;
+    margin-bottom: 1rem;
+  }
+
+  &__button {
+    display: flex;
+  }
+
+  &__button-icon {
+    margin-right: .625rem;
   }
 }

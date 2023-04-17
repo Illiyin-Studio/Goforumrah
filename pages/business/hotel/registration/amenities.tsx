@@ -20,11 +20,11 @@ const amenities = () => {
                   <li className="hotel-registration__step-list-item hotel-registration__step-list-item--visited">
                     <span className='hotel-registration__step-number hotel-registration__step-number--visited'>2</span> Layout
                   </li>
-                  <li className="hotel-registration__step-list-item hotel-registration__step-list-item--active">
-                    <span className='hotel-registration__step-number hotel-registration__step-number--active'>3</span> Facilities
+                  <li className="hotel-registration__step-list-item hotel-registration__step-list-item--visited">
+                    <span className='hotel-registration__step-number hotel-registration__step-number--visited'>3</span> Facilities
                   </li>
-                  <li className="hotel-registration__step-list-item">
-                    <span className='hotel-registration__step-number'>4</span> Amenities
+                  <li className="hotel-registration__step-list-item hotel-registration__step-list-item--active">
+                    <span className='hotel-registration__step-number hotel-registration__step-number--active'>4</span> Amenities
                   </li>
                   <li className="hotel-registration__step-list-item">
                     <span className='hotel-registration__step-number'>5</span> Photos
