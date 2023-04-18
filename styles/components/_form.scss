@@ -318,3 +318,76 @@ label{
     margin-right: .625rem;
   }
 }
+
+.goform-switches {
+  position: relative;
+}
+.goform-switches__check {
+  position: absolute;
+  left: -9999px;
+  counter-increment: switchCounter;
+
+  &::before {
+    content: counter(switchCounter);
+    position: absolute;
+    top: 50%;
+    left: -30px;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    font-weight: bold;
+    color: $white;
+  }
+}
+.goform-switches label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.goform-switches span:last-child {
+  position: relative;
+  width: 48px;
+  height: 24px;
+  border-radius: 15px;
+  background-color: $green-01;
+  transition: all 0.3s;
+}
+.goform-switches span:last-child::before,
+.goform-switches span:last-child::after {
+  content: "";
+  position: absolute;
+}
+.goform-switches span:last-child::before {
+  left: 3px;
+  top: 1.2px;
+  width: 20px;
+  height: 20px;
+  background-color: $white;
+  border-radius: 50%;
+  z-index: 1;
+  transition: transform 0.3s;
+  color: $white;
+}
+.goform-switches span:last-child::after {
+  top: 50%;
+  right: 8px;
+  width: 12px;
+  height: 12px;
+  transform: translateY(-50%);
+  background: url(../../public/images/icons/close_icon.svg);
+  color: $white;
+  background-size: 12px 12px;
+}
+.goform-switches [type="checkbox"]:checked + label span:last-child {
+  background-color: $green-01;
+}
+.goform-switches [type="checkbox"]:checked + label span:last-child::before {
+  transform: translateX(24px);
+}
+.goform-switches [type="checkbox"]:checked + label span:last-child::after {
+  width: 14px;
+  height: 14px;
+  left: 8px;
+  background-image: url(../../public/images/icons/check_white_icon.svg);
+  color: $white;
+  background-size: 14px 14px;
+}
