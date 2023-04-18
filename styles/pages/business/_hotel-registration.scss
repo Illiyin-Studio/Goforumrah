@@ -111,6 +111,11 @@
     border-radius: 16px;
     background-color: $white;
     margin-bottom: 1.5rem;
+
+    &--row {
+      display: flex;
+      flex-direction: row;
+    }
   }
 
   &__content-form-title {
@@ -118,6 +123,23 @@
     font-weight: 600;
     color: $neutral-primary;
     margin-bottom: 1.5rem;
+  }
+
+  &__content-slice {
+    display: flex;
+    flex-direction: row;
+    margin-left: -.625rem;
+    margin-right: -.625rem;
+
+    @include media-breakpoint-down(xs) {
+      flex-direction: column;
+    }
+  }
+
+  &__content-slice-col {
+    padding-left: .625rem;
+    padding-right: .625rem;
+    flex: 0 0 50%;
   }
 
   &__content-inner {
@@ -253,6 +275,37 @@
     margin-bottom: 1rem;
   }
   // End of Amenities
+
+  // Policies
+  &__poli-form-title {
+    @extend .fs-xl;
+    font-weight: 600;
+    color: $neutral-primary;
+    margin-bottom: .5rem;
+  }
+
+  &__poli-switch {
+    & span:last-child::before {
+      top: 2px;
+    }
+  }
+
+  &__poli-left-col {
+    margin-right: 1.5rem;
+  }
+
+  &__poli-child-title {
+    @extend .fs-xl;
+    font-weight: 600;
+    color: $neutral-primary;
+    margin-bottom: 1rem;
+  }
+
+  &__poli-child-label {
+    display: block;
+  }
+
+  // End of Policies
 
   &__layout-item-label {
     font-weight: 400;
