@@ -1,0 +1,455 @@
+.cancelation{
+  &__breadcrumb{
+    display: flex;
+    gap: toRem(16);
+    padding-top: toRem(24);
+    font-size: $font-size-base;
+    color: $green-01;
+    font-weight: $font-weight-base;
+    
+    &--link{
+      font-weight: $font-weight-semibold;
+      color: $green-01;
+    }
+    &--current{
+      color: $neutral-subtle;
+    }
+  }
+
+  &__list{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(20);
+  }
+
+  &__card{
+    display: flex;
+    flex-direction: column;    
+    padding: toRem(24);
+    gap: toRem(24);
+    background: $white;
+    border-radius: toRem(16);
+    &--row{
+      flex-direction: row;
+    }
+  }
+
+  &__card-title{
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $neutral-primary;
+  }
+
+  &__card-separator{
+    border-top: toRem(1) solid $neutral-separator;
+    margin: 0;
+  }
+
+  &__utterance{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: toRem(32);
+  }
+
+  &__utterance-icon{
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: toRem(12);
+    background: $success-surface;
+    border-radius: toRem(120);
+  }
+
+  &__utterance-text{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: toRem(16);
+  }
+
+  &__utterance-subtitle{
+    font-size: $font-size-xl;
+    font-weight: $font-weight-base;
+    color: $neutral-secondary;
+  }
+
+  &__utterance-action{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(32);
+  }
+
+  &__ticket{
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: toRem(20);
+    gap: toRem(16);
+    background: $white;
+    border: toRem(1) solid $neutral-input;
+    border-radius: toRem(12);
+  }
+
+  &__ticket-icon{
+    color: $green-01;
+  }
+  &__ticket-text{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(4);
+    margin-right: auto;
+  }
+  &__ticket-name{
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $neutral-primary;
+  }
+  &__ticket-desc{
+    font-size: $font-size-sm;
+    font-weight: $font-weight-base;
+    color: $neutral-secondary;
+  }
+
+  &__payment{
+    display: flex;
+    flex-direction: column;        
+    gap: toRem(32);        
+  }
+
+  &__payment-flight{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: toRem(32);
+  }
+
+  &__payment-flight-destination{
+    display: flex;
+    align-items: center;
+    gap: toRem(16);
+  }
+  &__payment-flight-icon{
+    display: flex;
+    align-items: center;
+    gap: toRem(4);
+  }
+  &__payment-flight-order{
+    font-size: $font-size-lg;
+    font-weight: $font-weight-base;
+    color: $neutral-secondary;
+  }
+
+  &__payment-total{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: toRem(32);
+  }
+
+  &__payment-total-text{
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $neutral-primary;
+  }
+  &__payment-link{
+    color: $green-01;
+    margin: 0 auto;
+  }
+
+  &__flight{
+    display: flex;
+    flex-direction: column;    
+    padding: toRem(24);
+    gap: toRem(24);
+    background: $white;
+    border: toRem(1) solid $neutral-separator;
+    border-radius: toRem(12);
+  }
+  &__flight-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $neutral-primary;
+  }
+  &__flight-summary{
+    display: flex;    
+    align-items: center;    
+    gap: 24px;
+  }
+  &__flight-summary-logo{
+    display: flex;
+    align-items: center;
+    padding: toRem(12) toRem(24);
+    border: toRem(1) solid $neutral-separator;
+    border-radius: toRem(8);
+  }
+  &__flight-summary-content{
+    display: flex;    
+    align-items: center;
+    gap: toRem(16);
+  }
+  &__flight-summary-schedule{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: toRem(8);
+    color: $neutral-primary;
+
+    &--sub{
+      font-size: $font-size-xl;
+      font-weight: $font-weight-base;
+    }
+  }
+  &__flight-summary-duration{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: toRem(8);
+
+    &--text{
+      font-size: $font-size-base;
+      font-weight: $font-weight-base;
+      color: $neutral-secondary;
+    }
+    &--icon{
+      display: flex;
+      align-items: center;
+      gap: toRem(4);
+      color: $neutral-primary;
+    }
+  }
+
+  &__flight-inner{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(32);
+  }
+  &__flight-details{
+    display: flex;
+    align-items: flex-start;
+    gap: toRem(32);
+  }
+  &__flight-details-title{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: toRem(8);
+    &--time{
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $neutral-primary;
+    }
+    &--date{
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $neutral-secondary;
+    }
+  }
+  &__flight-details-content{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(16);
+    flex: 1 1 0;
+  }
+  &__flight-details-airport{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: toRem(4);
+    &--name{
+      font-size: $font-size-base;
+      font-weight: $font-weight-bold;
+      color: $neutral-primary;
+    }
+    &--terminal{
+      font-size: $font-size-base;
+      font-weight: $font-weight-base;
+      color: $neutral-secondary;
+    }
+  }
+  &__flight-details-amenities{
+    display: flex;
+    align-items: center;
+    gap: toRem(12);
+
+    &--item{
+      display: flex;
+      gap: toRem(8);
+      font-size: $font-size-sm;
+      font-weight: $font-weight-base;
+      color: $neutral-primary;
+    }
+  }
+  &__flight-details-plane{
+    display: flex;
+    align-items: flex-start;
+    gap: toRem(8);
+    &--type{
+      font-size: $font-size-base;
+      font-weight: $font-weight-semibold;
+      color: $neutral-primary;
+    }
+    &--class{
+      font-size: $font-size-sm;
+      font-weight: $font-weight-base;
+      color: $neutral-primary;
+    }
+  }
+  &__flight-details-logo{
+    display: flex;
+    align-items: center;
+    padding: toRem(6) toRem(18);
+    border: toRem(1) solid $neutral-separator;
+    border-radius: toRem(8);
+  }
+  &__flight-details-layover{
+    display: flex;
+    padding-left: toRem(105);
+    gap: toRem(8);
+    font-size: $font-size-sm;
+    font-weight: $font-weight-base;
+    color: $neutral-secondary;
+  }
+
+  &__flight-passenger-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: toRem(20);
+    color: $neutral-primary;
+  }
+  &__flight-passenger-desc{
+    display: flex;
+    align-items: center;
+    gap: toRem(20);    
+
+    &--number{
+      font-size: $font-size-base;
+      font-weight: $font-weight-semibold;
+      color: $neutral-secondary;
+    }
+    &--icon{
+      display: flex;
+      align-items: center;
+      padding: toRem(10);
+    }
+    &--button{
+      padding: toRem(3) toRem(16);
+      background: $info-surface;
+      border-radius: toRem(32);
+    }
+    &--name{
+      font-size: $font-size-base;
+      font-weight: $font-weight-semibold;
+      color: $neutral-primary;
+    }
+  }
+  &__flight-passenger-detail{
+    display: flex;
+    align-items: flex-start;
+    gap: toRem(32);
+  }
+  &__flight-passenger-benefit{
+    display: flex;
+    align-items: flex-start;
+    gap: toRem(8);
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $neutral-primary;
+
+    &--text{
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: toRem(4);
+    }    
+    &--desc{
+      font-size: $font-size-sm;
+      font-weight: $font-weight-base;
+      color: $neutral-secondary;
+    }
+  }
+
+  &__flight-information{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: toRem(16);
+    font-size: $font-size-base;
+    font-weight: $font-weight-base;
+    color: $neutral-secondary;
+  }
+
+  &__flight-manage{
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: toRem(16) toRem(20);
+    gap: toRem(16);
+    background: $white;
+    border-bottom: toRem(1) solid $neutral-separator;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $neutral-primary;
+
+    &--cancel{
+      color: $danger-main;
+    }
+  }
+
+  &__flight-manage-icon{
+    color: $green-01;
+  }
+  &__flight-manage-arrow{
+    color: $neutral-input;
+    margin-left: auto;
+  }
+
+  &__flight-help{
+    display: flex;
+    gap: toRem(16);
+  }
+
+  &__flight-help-card{
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: toRem(16) toRem(20);
+    gap: toRem(10);
+    background: $white;
+    border: toRem(1) solid $neutral-input;
+    border-radius: toRem(12);
+    flex: 1 1 0;
+  }
+
+  &__flight-help-icon{
+    color: $green-01;
+  }
+
+  &__flight-help-text{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: toRem(4);
+  }
+
+  &__flight-help-title{
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $neutral-primary;
+  }
+  &__flight-help-subtitle{
+    font-size: $font-size-sm;
+    font-weight: $font-weight-base;
+    color: $neutral-secondary;
+  }
+  &__flight-help-arrow{
+    color: $neutral-input;
+    margin: auto;
+    margin-right: 0;
+  }
+  
+}
