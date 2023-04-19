@@ -20,8 +20,10 @@
     display: flex;
     flex-direction: column;
     gap: toRem(20);
+    flex-grow: 1;
   }
 
+  // Card Section
   &__card{
     display: flex;
     flex-direction: column;    
@@ -33,25 +35,39 @@
       flex-direction: row;
     }
   }
-
+  &__card-header{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(8);
+    align-items: flex-start;
+  }
   &__card-title{
     font-size: $font-size-xl;
     font-weight: $font-weight-bold;
     color: $neutral-primary;
   }
-
+  &__card-subtitle{
+    font-size: $font-size-lg;
+    font-weight: $font-weight-base;
+    color: $neutral-primary;
+  }
   &__card-separator{
     border-top: toRem(1) solid $neutral-separator;
     margin: 0;
   }
+  &__card-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.5rem;
+}
 
+  // Utterance Section
   &__utterance{
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: toRem(32);
   }
-
   &__utterance-icon{
     display: flex;
     flex-direction: row;
@@ -60,26 +76,24 @@
     background: $success-surface;
     border-radius: toRem(120);
   }
-
   &__utterance-text{
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: toRem(16);
   }
-
   &__utterance-subtitle{
     font-size: $font-size-xl;
     font-weight: $font-weight-base;
     color: $neutral-secondary;
   }
-
   &__utterance-action{
     display: flex;
     flex-direction: column;
     gap: toRem(32);
   }
 
+  // Ticket Section
   &__ticket{
     display: flex;
     flex-direction: row;
@@ -90,7 +104,6 @@
     border: toRem(1) solid $neutral-input;
     border-radius: toRem(12);
   }
-
   &__ticket-icon{
     color: $green-01;
   }
@@ -111,19 +124,18 @@
     color: $neutral-secondary;
   }
 
+  // Payment Section
   &__payment{
     display: flex;
     flex-direction: column;        
     gap: toRem(32);        
   }
-
   &__payment-flight{
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: toRem(32);
   }
-
   &__payment-flight-destination{
     display: flex;
     align-items: center;
@@ -139,14 +151,12 @@
     font-weight: $font-weight-base;
     color: $neutral-secondary;
   }
-
   &__payment-total{
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: toRem(32);
   }
-
   &__payment-total-text{
     font-size: $font-size-xl;
     font-weight: $font-weight-semibold;
@@ -157,6 +167,7 @@
     margin: 0 auto;
   }
 
+  // Flight Section
   &__flight{
     display: flex;
     flex-direction: column;    
@@ -221,7 +232,6 @@
       color: $neutral-primary;
     }
   }
-
   &__flight-inner{
     display: flex;
     flex-direction: column;
@@ -313,7 +323,6 @@
     font-weight: $font-weight-base;
     color: $neutral-secondary;
   }
-
   &__flight-passenger-header{
     display: flex;
     justify-content: space-between;
@@ -372,7 +381,6 @@
       color: $neutral-secondary;
     }
   }
-
   &__flight-information{
     display: flex;
     flex-direction: column;
@@ -382,7 +390,6 @@
     font-weight: $font-weight-base;
     color: $neutral-secondary;
   }
-
   &__flight-manage{
     display: flex;
     flex-direction: row;
@@ -399,7 +406,6 @@
       color: $danger-main;
     }
   }
-
   &__flight-manage-icon{
     color: $green-01;
   }
@@ -407,12 +413,10 @@
     color: $neutral-input;
     margin-left: auto;
   }
-
   &__flight-help{
     display: flex;
     gap: toRem(16);
   }
-
   &__flight-help-card{
     display: flex;
     flex-direction: row;
@@ -424,18 +428,15 @@
     border-radius: toRem(12);
     flex: 1 1 0;
   }
-
   &__flight-help-icon{
     color: $green-01;
   }
-
   &__flight-help-text{
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: toRem(4);
   }
-
   &__flight-help-title{
     font-size: $font-size-base;
     font-weight: $font-weight-semibold;
@@ -450,6 +451,183 @@
     color: $neutral-input;
     margin: auto;
     margin-right: 0;
+  }  
+
+  // Reason Section  
+  &__reason-option{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: toRem(16);
+    gap: toRem(16);
+    border-bottom: toRem(1) solid $neutral-separator;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;        
+    cursor: pointer;
   }
-  
+  &__reason-input{
+    position: relative;
+    top: unset;
+    transform: unset;
+  }  
+
+  // Terms Section
+  &__terms{
+    display: flex;
+    flex-direction: column;        
+    padding: toRem(24);
+    gap: toRem(24);
+    border: toRem(1) solid $neutral-separator;
+    border-radius: toRem(12);
+  }
+  &__terms-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: toRem(16);
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $neutral-primary;
+  }
+  &__terms-content{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+    align-items: flex-start;
+  }
+  &__terms-logo{
+    object-fit: cover;
+  }
+  &__terms-text{
+    font-size: $font-size-base;
+    font-weight: $font-weight-base;
+    color: $neutral-secondary;
+  }
+
+  // Confirm Section
+  &__confirm-preview{
+    display: flex;
+    flex-direction: column;    
+    gap: toRem(12);
+  }
+  &__confirm-preview-title{
+    font-size: $font-size-base;
+    font-weight: $font-weight-base;
+    color: $neutral-subtle;
+  }
+  &__confirm-preview-image{
+    padding: toRem(14) toRem(41);
+    border: toRem(1) solid $neutral-separator;
+    border-radius: toRem(12);
+  }
+  &__confirm-preview-text{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: toRem(8);
+    flex: 1 1 0;
+  }
+  &__confirm-preview-name{
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $neutral-primary;
+  }
+  &__confirm-preview-detail{
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $neutral-secondary;
+  }
+  &__confirm-preview-information{
+    display: flex;
+    align-items: center;
+    gap: toRem(12);
+    font-size: $font-size-sm;
+    font-weight: $font-weight-base;
+    color: $neutral-secondary;
+  }  
+  &__confirm-preview-button{
+    display: flex;
+    align-items: center;
+    padding: toRem(3) toRem(16);
+    gap: toRem(8);
+    background: $success-surface;
+    border: toRem(1) solid $success-main;
+    border-radius: toRem(32);
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $success-main;
+  }
+  &__confirm-preview-dot{
+    width: toRem(5);
+    height: toRem(5);
+    background: $neutral-separator;
+    border-radius: toRem(100);
+  }
+  &__confirm-bill{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: toRem(8);
+
+    &--text{
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $neutral-secondary;
+    }
+    &--bold{
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      color: $neutral-primary;
+    }
+  }
+  &__confirm-wrapper{
+    display: flex;
+    align-items: center;
+    gap: toRem(16);
+  }
+
+  // Modal
+  &__modal{
+    margin: auto;
+    top: 50%;
+    max-width: toRem(604);
+    transform: translateY(-50%) !important;
+  }
+  &__modal-body{
+    border: none;
+    border-radius: toRem(16);
+    padding: toRem(24);
+    gap: toRem(40);
+  }
+  &__modal-content{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: toRem(32) toRem(24) 0;
+    gap: toRem(32);
+  }
+  &__modal-image{
+    padding: toRem(12);
+    background: rgba($danger-main, .1);
+    border-radius: toRem(120);
+  }
+  &__modal-text{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(16);
+    text-align: center;
+  }
+  &__modal-desc{
+    font-size: $font-size-lg;
+    font-weight: $font-weight-base;
+    color: $neutral-secondary;
+  }
+  &__modal-footer{
+    display: flex;
+    gap: toRem(20);
+  }
+  &__modal-button{
+    flex: 1 1 0;
+  }
 }

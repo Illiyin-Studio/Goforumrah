@@ -21,6 +21,7 @@ export enum Icons {
   Check = "/images/icons/check_icon.svg",
   CheckRounded = "/images/icons/check_rounded_icon.svg",
   CircleTime = "/images/icons/circle_time_icon.svg",
+  CircleCancel = "/images/icons/circle_cancel_icon.svg",
   countryFlagIndonesia = "/images/icons/country_flag_indonesia.svg",
   DownRight = "/images/icons/down_right_icon.svg",
   Eye = "/images/icons/eye_icon.svg",

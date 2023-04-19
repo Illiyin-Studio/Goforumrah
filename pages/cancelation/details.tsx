@@ -477,20 +477,3 @@ const FlightHelp = () => {
     </div>
   )
 }
-
-const ManageList = () => {
-  const manages = [
-    { flightCard: true, image: Images.Placeholder, orderId:'123456789', name: {from: 'Jakarta', to:'Jeddah'}, status:{checkin: true}, tenant: 'Emirates airlines', desc: { date: 'Sun, 27 Oct 2022', time: '16.30', people:'1 Adult' }, linkURL: '#'},
-    { hotelCard: true, image: Images.Placeholder, orderId:'123456789', name: {name: 'Sheraton Makkah Jabal Al Kaaba'}, status:{confirm: true}, location: 'Hotel in Ayjad, Makkah', desc: { date: 'Sun, 27 Oct 2022', people: '2 Guest', duration:'2 Guest' }, linkURL: '#'},
-    { transferCard: true, image: Images.Placeholder, orderId:'123456789', name: {name: 'Mercedez-Benz E-Class Estate'}, status:{checkin: true}, tenant: 'Green Motion Rental', desc: { date: 'Sun, 27 Oct 2022', vehicle: '1 Car', duration:'1 day' }, linkURL: '#'},
-    
-  ]
-
-  return (
-    <div className="search-hotel__content-list">
-      {manages.map((manages, index) => (
-        <ManageCardList {...manages} key={index} />
-      ))}
-    </div>
-  )
-}
