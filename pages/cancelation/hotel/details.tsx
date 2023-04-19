@@ -43,12 +43,12 @@ const BookingHeader = () => {
     <div className="booking-hotel__header">
       <div className="container">
         <div className="booking-hotel__header-wrapper">
-          <a href="/" className="booking-hotel__header-title">
+          <Link href="/" className="booking-hotel__header-title">
             <div className="booking-hotel__header-title-button">
               <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
             </div>
             <h4>Complete your booking</h4>
-          </a>
+          </Link>
         </div>
       </div>
     </div>
@@ -122,7 +122,7 @@ const Utterance = () => {
         </div>  
         <div className="cancelation__utterance-subtitile">
           <p className="cancelation__utterance-subtitile">Thanks Michael</p>
-          <h4>Your booking in Jakarta to Jeddah is confirmed</h4>
+          <h4>Your booking in Sheraton Makkah Jabal Al Kaaba Hotel is confirmed </h4>
         </div>
       </div>
       <div className="cancelation__utterance-action">        
@@ -169,12 +169,7 @@ const Payment = () => {
       <div className="cancelation__payment">
         <div className="cancelation__payment-flight">
           <div className="cancelation__payment-flight-destination">
-            <h4>Jakarta</h4>
-            <div className="cancelation__payment-flight-icon">
-              <SVGIcon src={Icons.AirplaneLineMedium} width={165} height={8} />              
-              <SVGIcon src={Icons.Airplane} width={16} height={16} />
-            </div>
-            <h4>Jeddah</h4>
+            <h4>Sheraton Makkah Jabal Al Kaaba Hotel</h4>            
           </div>
           <p className="cancelation__payment-flight">Order ID : 123456789</p>
         </div>
@@ -192,12 +187,12 @@ const Payment = () => {
 const FlightDetail = () => {
   return(
     <div className="cancelation__card">
-      <p className="cancelation__card-title">Flight details</p>
+      <p className="cancelation__card-title">Booking details</p>
       <div className="cancelation__flight">
-        <a className="cancelation__flight-header " data-bs-toggle="collapse" href="#cancelationFlight" role="button" aria-expanded="false" aria-controls="cancelationFlight">          
+        <Link className="cancelation__flight-header " data-bs-toggle="collapse" href="#cancelationFlight" role="button" aria-expanded="false" aria-controls="cancelationFlight">          
           <p>Multiple airlines</p>
           <SVGIcon src={Icons.ArrowDown} className="" width={20} height={20} />
-        </a>
+        </Link>
         <div className="cancelation__flight-summary">
           <div className="cancelation__flight-summary-logo">
             <BlurPlaceholderImage className="" src={airlineEmiratesAirways} alt="Flight Logo" width={69} height={48} />            
@@ -259,127 +254,12 @@ const FlightDetail = () => {
                 <p className="cancelation__flight-details-plane--class">Economy</p>
               </div>
             </div>
-          </div>
-          <div className="cancelation__flight-details">
-            <div className="cancelation__flight-details-title">
-              <p className="cancelation__flight-details-title--time">22:55</p>
-              <p className="cancelation__flight-details-title--date">5 Oct</p>
-            </div>
-            <div className="cancelation__flight-details-content">
-              <div className="cancelation__flight-details-airport">
-                <p className="cancelation__flight-details-airport--name">Abu Dhabi International Apt (AUH)</p>
-                <p className="cancelation__flight-details-airport--terminal">Terminal 1 </p>
-              </div>
-              <hr className="cancelation__card-separator"/>
-              <div className="cancelation__flight-details-amenities">
-                <div className="cancelation__flight-details-amenities--item">
-                  <SVGIcon src={Icons.Suitcase} width={20} height={20} />
-                  <p>Baggage: 35 kg, without cabin</p>
-                </div>
-                <div className="cancelation__flight-details-amenities--item">
-                  <SVGIcon src={Icons.ForkKnife} width={20} height={20} />
-                  <p>Meals</p>
-                </div>
-                <div className="cancelation__flight-details-amenities--item">
-                  <SVGIcon src={Icons.WifiHigh} width={20} height={20} />
-                  <p>Free Wifi</p>
-                </div>
-                <div className="cancelation__flight-details-amenities--item">3+</div>
-              </div>
-            </div>
-            <div className="cancelation__flight-details-plane">
-              <div className="cancelation__flight-details-logo">
-                <BlurPlaceholderImage className="" src={airlineEmiratesAirways} alt="Flight Logo" width={35} height={24} />            
-              </div>
-              <div>
-                <p className="cancelation__flight-details-plane--type">EY-475</p>
-                <p className="cancelation__flight-details-plane--class">Economy</p>
-              </div>
-            </div>
-          </div>
-          <div className="cancelation__flight-details-layover">
-            <SVGIcon src={Icons.CircleTime} width={20} height={20} />
-            <p>Layover 6h 25m</p>
-          </div>
-          <div className="cancelation__flight-details">
-            <div className="cancelation__flight-details-title">
-              <p className="cancelation__flight-details-title--time">01:30</p>
-              <p className="cancelation__flight-details-title--date">6 Oct</p>
-            </div>
-            <div className="cancelation__flight-details-content">
-              <div className="cancelation__flight-details-airport">
-                <p className="cancelation__flight-details-airport--name">Abu Dhabi International Apt (AUH)</p>
-                <p className="cancelation__flight-details-airport--terminal">Terminal 3 </p>
-              </div>
-              <hr className="cancelation__card-separator"/>
-              <div className="cancelation__flight-details-amenities">
-                <div className="cancelation__flight-details-amenities--item">
-                  <SVGIcon src={Icons.Suitcase} width={20} height={20} />
-                  <p>Baggage: 35 kg, without cabin</p>
-                </div>
-                <div className="cancelation__flight-details-amenities--item">
-                  <SVGIcon src={Icons.ForkKnife} width={20} height={20} />
-                  <p>Meals</p>
-                </div>
-                <div className="cancelation__flight-details-amenities--item">
-                  <SVGIcon src={Icons.WifiHigh} width={20} height={20} />
-                  <p>Free Wifi</p>
-                </div>
-                <div className="cancelation__flight-details-amenities--item">3+</div>
-              </div>
-            </div>
-            <div className="cancelation__flight-details-plane">
-              <div className="cancelation__flight-details-logo">
-                <BlurPlaceholderImage className="" src={airlineEmiratesAirways} alt="Flight Logo" width={35} height={24} />            
-              </div>
-              <div>
-                <p className="cancelation__flight-details-plane--type">EY-475</p>
-                <p className="cancelation__flight-details-plane--class">Economy</p>
-              </div>
-            </div>
-          </div>
-          <div className="cancelation__flight-details">
-            <div className="cancelation__flight-details-title">
-              <p className="cancelation__flight-details-title--time">01:30</p>
-              <p className="cancelation__flight-details-title--date">6 Oct</p>
-            </div>
-            <div className="cancelation__flight-details-content">
-              <div className="cancelation__flight-details-airport">
-                <p className="cancelation__flight-details-airport--name">Jeddah (JED)</p>
-                <p className="cancelation__flight-details-airport--terminal">Terminal 1 </p>
-              </div>
-              <hr className="cancelation__card-separator"/>
-              <div className="cancelation__flight-details-amenities">
-                <div className="cancelation__flight-details-amenities--item">
-                  <SVGIcon src={Icons.Suitcase} width={20} height={20} />
-                  <p>Baggage: 35 kg, without cabin</p>
-                </div>
-                <div className="cancelation__flight-details-amenities--item">
-                  <SVGIcon src={Icons.ForkKnife} width={20} height={20} />
-                  <p>Meals</p>
-                </div>
-                <div className="cancelation__flight-details-amenities--item">
-                  <SVGIcon src={Icons.WifiHigh} width={20} height={20} />
-                  <p>Free Wifi</p>
-                </div>
-                <div className="cancelation__flight-details-amenities--item">3+</div>
-              </div>
-            </div>
-            <div className="cancelation__flight-details-plane">
-              <div className="cancelation__flight-details-logo">
-                <BlurPlaceholderImage className="" src={airlineEmiratesAirways} alt="Flight Logo" width={35} height={24} />            
-              </div>
-              <div>
-                <p className="cancelation__flight-details-plane--type">EY-475</p>
-                <p className="cancelation__flight-details-plane--class">Economy</p>
-              </div>
-            </div>
-          </div>
+          </div>                    
         </div>
       </div>
       <div className="cancelation__flight">
         <p className="cancelation__flight-header">Passenger</p>
-        <a className="cancelation__flight-passenger-header" data-bs-toggle="collapse" href="#cancelationPassenger" role="button" aria-expanded="false" aria-controls="cancelationPassenger">          
+        <Link className="cancelation__flight-passenger-header" data-bs-toggle="collapse" href="#cancelationPassenger" role="button" aria-expanded="false" aria-controls="cancelationPassenger">          
           <div className="cancelation__flight-passenger-desc">
             <p className="cancelation__flight-passenger-desc--number">1.</p>
             <div className="cancelation__flight-passenger-desc--icon">
@@ -389,7 +269,7 @@ const FlightDetail = () => {
             <button className="btn btn-sm btn-outline-info cancelation__flight-passenger-desc--button">Book Now</button>
           </div>
           <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
-        </a>
+        </Link>
         <hr className="cancelation__card-separator"/>
         <div className="cancelation__flight-passenger-detail" id="cancelationPassenger">
           <div className="cancelation__flight-passenger-benefit">
@@ -474,23 +354,6 @@ const FlightHelp = () => {
           <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-help-arrow" width={24} height={24} />
         </Link>
       </div>
-    </div>
-  )
-}
-
-const ManageList = () => {
-  const manages = [
-    { flightCard: true, image: Images.Placeholder, orderId:'123456789', name: {from: 'Jakarta', to:'Jeddah'}, status:{checkin: true}, tenant: 'Emirates airlines', desc: { date: 'Sun, 27 Oct 2022', time: '16.30', people:'1 Adult' }, linkURL: '#'},
-    { hotelCard: true, image: Images.Placeholder, orderId:'123456789', name: {name: 'Sheraton Makkah Jabal Al Kaaba'}, status:{confirm: true}, location: 'Hotel in Ayjad, Makkah', desc: { date: 'Sun, 27 Oct 2022', people: '2 Guest', duration:'2 Guest' }, linkURL: '#'},
-    { transferCard: true, image: Images.Placeholder, orderId:'123456789', name: {name: 'Mercedez-Benz E-Class Estate'}, status:{checkin: true}, tenant: 'Green Motion Rental', desc: { date: 'Sun, 27 Oct 2022', vehicle: '1 Car', duration:'1 day' }, linkURL: '#'},
-    
-  ]
-
-  return (
-    <div className="search-hotel__content-list">
-      {manages.map((manages, index) => (
-        <ManageCardList {...manages} key={index} />
-      ))}
     </div>
   )
 }
