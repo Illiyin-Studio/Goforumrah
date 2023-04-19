@@ -38,12 +38,12 @@ const BookingHeader = () => {
     <div className="booking-hotel__header">
       <div className="container">
         <div className="booking-hotel__header-wrapper">
-          <a href="/" className="booking-hotel__header-title">
+          <Link href="/" className="booking-hotel__header-title">
             <div className="booking-hotel__header-title-button">
               <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
             </div>
             <h4>Complete your booking</h4>
-          </a>
+          </Link>
         </div>
       </div>
     </div>
@@ -118,10 +118,10 @@ const Reason = () => {
       <form action="#" className="cancelation__card cancelation__reason">
         <p className="cancelation__card-title">Refund terms and conditions</p>
         <div className="cancelation__terms">
-          <a className="cancelation__terms-header" data-bs-toggle="collapse" href="#termsAndCondition" role="button" aria-expanded="false" aria-controls="termsAndCondition">
+          <Link className="cancelation__terms-header" data-bs-toggle="collapse" href="#termsAndCondition" role="button" aria-expanded="false" aria-controls="termsAndCondition">
             <p>Airline terms and conditions</p>
             <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
-          </a>
+          </Link>
           <div className="cancelation__terms-content collapse show" id="termsAndCondition">
             <div className="cancelation__terms-logo">
               <BlurPlaceholderImage  src={airlineEmiratesAirways} alt="Flight Logo" width={62} height={42} />
@@ -132,10 +132,10 @@ const Reason = () => {
           </div>          
         </div>
         <div className="cancelation__terms">
-          <a className="cancelation__terms-header" data-bs-toggle="collapse" href="#termsSecurity" role="button" aria-expanded="false" aria-controls="termsSecurity">
+          <Link className="cancelation__terms-header" data-bs-toggle="collapse" href="#termsSecurity" role="button" aria-expanded="false" aria-controls="termsSecurity">
             <p>Security</p>
             <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
-          </a>
+          </Link>
           <div className="cancelation__terms-content collapse show" id="termsSecurity">            
             <p className="cancelation__terms-text">
               Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.

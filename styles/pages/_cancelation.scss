@@ -630,4 +630,191 @@
   &__modal-button{
     flex: 1 1 0;
   }
+
+  
+
+  &__confirmation {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: toRem(24);
+    gap: toRem(32);
+    background: $white;
+    border-radius: toRem(16);
+    margin-top: toRem(40);
+    margin-bottom: toRem(80);
+
+    &-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: toRem(32);
+
+      &-header {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: toRem(32);
+      }
+
+      &-image {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: toRem(12);
+        background: $success-surface;
+        border-radius: toRem(120);
+      }
+
+      &-title {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: toRem(8);
+        color: $neutral-primary;
+
+        &--name {
+          font-size: $font-size-xl;
+          font-weight: $font-weight-semibold;
+          color: $neutral-secondary;
+          @extend .fs-xl;
+        }
+      }
+
+      &-buttons {
+        display: flex;
+        gap: toRem(12);
+      }
+
+      &-tag{
+        display: flex;
+        align-items: center;
+        padding: toRem(3) toRem(16);
+        gap: toRem(8);
+        background: $success-surface;
+        border: toRem(1) solid $success-main;
+        border-radius: toRem(32);
+        font-size: $font-size-base;
+        font-weight: $font-weight-semibold;
+        color: $success-main;
+      }
+    }
+
+    &-separator {
+      border-top: toRem(1) solid $neutral-separator;
+    }
+
+    &-details {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: toRem(64);
+    }
+
+    &-content {
+      display: flex;
+      flex-direction: column;
+      gap: toRem(24);
+      max-width: toRem(608);
+
+      &__title {
+        display: flex;
+        flex-direction: column;
+        gap: toRem(12);
+        color: $neutral-primary;        
+
+        &-brand{
+          display: flex;
+          align-items: center;
+          gap: toRem(8);
+          font-size: $font-size-lg;
+          color: $neutral-primary;
+          @extend .fs-lg;
+
+          &-image{
+            border-radius: toRem(100);
+          }
+        }
+      }      
+
+      &__info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: toRem(16);
+
+        &-rows {
+          display: flex;
+          align-items: flex-start;
+          gap: toRem(8);
+          color: $neutral-secondary;
+        }
+
+        &-icon {
+          color: $success-main;
+        }
+
+        &-text {
+          font-size: $font-size-base;
+          font-weight: $font-weight-base;
+          color: $neutral-secondary;
+          @extend .fs-base;
+
+          &--highlighted {
+            font-weight: $font-weight-bold;
+            color: $blue-whale-01;
+          }
+
+          &--handler {
+            font-weight: $font-weight-bold;
+            color: $neutral-primary;
+          }
+
+          &--link {
+            color: $green-01;
+            font-weight: $font-weight-semibold;
+          }
+        }
+      }
+    }    
+  }
+  &__confirmation-item {
+    @include flex(row);
+    gap: toRem(24);
+  }
+
+  &__confirmation-item-brand {
+    padding: toRem(9) toRem(28);
+    @include flex(column, center, center);
+    border: 1px solid $neutral-separator;
+    border-radius: toRem(4);
+    width: 112px;
+    height: 56px;
+    margin-bottom: toRem(8);
+
+    img {
+      width: 100%;
+      height: auto;
+      max-height: 100%;
+    }
+  }
+
+  &__confirmation-item-title {
+    color: $neutral-primary;
+  }
+
+  &__confirmation-item-details {
+    @include flex(row, center);
+    gap: toRem(12);
+    @extend .fs-lg;
+    color: $neutral-secondary;
+    margin-top: toRem(12);
+  }
+
+  &__confirmation-item-details-bullet {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: $neutral-separator;
+  }
 }

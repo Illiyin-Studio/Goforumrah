@@ -35,12 +35,12 @@ const BookingHeader = () => {
     <div className="booking-hotel__header">
       <div className="container">
         <div className="booking-hotel__header-wrapper">
-          <a href="/" className="booking-hotel__header-title">
+          <Link href="/" className="booking-hotel__header-title">
             <div className="booking-hotel__header-title-button">
               <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
             </div>
             <h4>Back</h4>
-          </a>
+          </Link>
         </div>
       </div>
     </div>
@@ -101,18 +101,19 @@ const Confirm = () => {
 const Done = () => {
   return(
     <>
-      <div className="booking-hotel__confirmation">
-        <div className="booking-hotel__confirmation-top">
-          <div className="booking-hotel__confirmation-top-header">
-            <div className="booking-hotel__confirmation-top-image">
+      <div className="cancelation__confirmation">
+        <div className="cancelation__confirmation-top">
+          <div className="cancelation__confirmation-top-header">
+            <div className="cancelation__confirmation-top-image">
               <SVGIcon src={Icons.CheckRounded} width={48} height={48} />
             </div>
-            <div className="booking-hotel__confirmation-top-title">
+            <div className="cancelation__confirmation-top-title">
+              <div className="cancelation__confirmation-top-tag">Free cancellation</div>
               <h4>Your Flight Cancellation was successful</h4>
-              <p className="booking-hotel__confirmation-top-title--name">For information regarding refunds, we will immediately inform you via your email</p>
+              <p className="cancelation__confirmation-top-title--name">For information regarding refunds, we will immediately inform you via your email</p>
             </div>
           </div>
-          <div className="booking-hotel__confirmation-top-buttons">
+          <div className="cancelation__confirmation-top-buttons">
             <button className="btn btn-lg btn-outline-success">              
               <span>Find another flight</span>
             </button>
@@ -121,49 +122,49 @@ const Done = () => {
             </button>
           </div>
         </div>
-        <div className="booking-hotel__confirmation-separator"></div>
-        <div className="booking-flight__confirmation-item">
-          <div className="booking-flight__confirmation-item-brand">
-            <BlurPlaceholderImage src={Images.Placeholder} alt="Qatar Airways" width={104} height={56} />
+        <div className="cancelation__confirmation-separator"></div>        
+        <div className="cancelation__confirmation-item">
+          <div className="cancelation__confirmation-item-brand">
+            <BlurPlaceholderImage src={airlineEmiratesAirways} alt="Qatar Airways" width={104} height={56} />
           </div>
           <div>
-            <h5 className="booking-flight__confirmation-item-title">Jeddah (JED) - Jakarta (JKTC) </h5>
-            <div className="booking-flight__confirmation-item-details">
-              <div>Fri, 12 Oct 22</div>
-              <div className="booking-flight__confirmation-item-details-bullet" />
-              <div>14:50</div>
-            </div>
-          </div>
-        </div>
-        <div className="booking-flight__confirmation-item">
-          <div className="booking-flight__confirmation-item-brand">
-            <BlurPlaceholderImage src={Images.Placeholder} alt="Qatar Airways" width={104} height={56} />
-          </div>
-          <div>
-            <h5 className="booking-flight__confirmation-item-title">Jeddah (JED) - Jakarta (JKTC)</h5>
-            <div className="booking-flight__confirmation-item-details">
+            <h5 className="cancelation__confirmation-item-title">Jakarta (JKTC) - Jeddah (JED)</h5>
+            <div className="cancelation__confirmation-item-details">
               <div>Fri, 10 Oct 22</div>
-              <div className="booking-flight__confirmation-item-details-bullet" />
+              <div className="cancelation__confirmation-item-details-bullet" />
               <div>14:50</div>
             </div>
           </div>
-        </div>        
-        <div className="booking-hotel__confirmation-separator"></div>
-        <div className="booking-hotel__confirmation-details">
-          <div className="booking-hotel__confirmation-content">
-            <div className="booking-hotel__confirmation-content__info">
-              <div className="booking-hotel__confirmation-content__info-rows">
-                <SVGIcon className="booking-hotel__confirmation-content__info-icon" src={Icons.Check} width={20} height={20} />
-                <div className="booking-hotel__confirmation-content__info-text">
+        </div>     
+        <div className="cancelation__confirmation-item">
+          <div className="cancelation__confirmation-item-brand">
+            <BlurPlaceholderImage src={airlineEmiratesAirways} alt="Qatar Airways" width={104} height={56} />
+          </div>
+          <div>
+            <h5 className="cancelation__confirmation-item-title">Jeddah (JED) - Jakarta (JKTC) </h5>
+            <div className="cancelation__confirmation-item-details">
+              <div>Fri, 12 Oct 22</div>
+              <div className="cancelation__confirmation-item-details-bullet" />
+              <div>14:50</div>
+            </div>
+          </div>
+        </div>   
+        <div className="cancelation__confirmation-separator"></div>
+        <div className="cancelation__confirmation-details">
+          <div className="cancelation__confirmation-content">
+            <div className="cancelation__confirmation-content__info">
+              <div className="cancelation__confirmation-content__info-rows">
+                <SVGIcon className="cancelation__confirmation-content__info-icon" src={Icons.Check} width={20} height={20} />
+                <div className="cancelation__confirmation-content__info-text">
                   We’ve sent your confirmation email to
-                  <span className="booking-hotel__confirmation-content__info-text--highlighted"> johnmaulana@gmail.com.</span>
-                  <a href="#" className="booking-hotel__confirmation-content__info-text--link"> Change email</a>
+                  <span className="cancelation__confirmation-content__info-text--highlighted"> johnmaulana@gmail.com.</span>
+                  <Link href="#" className="cancelation__confirmation-content__info-text--link"> Change email</Link>
                 </div>
               </div>
-              <div className="booking-hotel__confirmation-content__info-rows">
-                <SVGIcon className="booking-hotel__confirmation-content__info-icon" src={Icons.Check} width={20} height={20} />
-                <div className="booking-hotel__confirmation-content__info-text">
-                  You can <span className="booking-hotel__confirmation-content__info-text--highlighted">modify or cancel</span> your booking until check-in.
+              <div className="cancelation__confirmation-content__info-rows">
+                <SVGIcon className="cancelation__confirmation-content__info-icon" src={Icons.Check} width={20} height={20} />
+                <div className="cancelation__confirmation-content__info-text">
+                  <span className="cancelation__confirmation-content__info-text--highlighted">Your booking was succesfully cancelled -</span> You don’t have to do anything else!
                 </div>
               </div>
             </div>

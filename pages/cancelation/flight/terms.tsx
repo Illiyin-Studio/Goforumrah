@@ -38,12 +38,12 @@ const BookingHeader = () => {
     <div className="booking-hotel__header">
       <div className="container">
         <div className="booking-hotel__header-wrapper">
-          <a href="/" className="booking-hotel__header-title">
+          <Link href="/" className="booking-hotel__header-title">
             <div className="booking-hotel__header-title-button">
               <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
             </div>
             <h4>Complete your booking</h4>
-          </a>
+          </Link>
         </div>
       </div>
     </div>
@@ -57,7 +57,9 @@ const BreadCrumb = () => {
       <p>/</p>      
       <Link className="cancelation__breadcrumb--link" href="#">Sheraton Makkah Jabal Al Kaaba Hotel</Link>
       <p>/</p>      
-      <p className="cancelation__breadcrumb--current">Cancel</p>
+      <Link className="cancelation__breadcrumb--link" href="#">Cancel booking</Link>
+      <p>/</p>      
+      <p className="cancelation__breadcrumb--current">Terms & condition</p>
     </div>
   )
 }
@@ -114,34 +116,37 @@ const Reason = () => {
   return(
     <>
       <form action="#" className="cancelation__card cancelation__reason">
-        <div className="cancelation__card-header">
-          <h5>Reason for cancelling</h5>
-          <p className="cancelation__card-subtitle">We can find alternative solution if you need to make changes to your booking</p>
+        <p className="cancelation__card-title">Refund terms and conditions</p>
+        <div className="cancelation__terms">
+          <Link className="cancelation__terms-header" data-bs-toggle="collapse" href="#termsAndCondition" role="button" aria-expanded="false" aria-controls="termsAndCondition">
+            <p>Airline terms and conditions</p>
+            <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
+          </Link>
+          <div className="cancelation__terms-content collapse show" id="termsAndCondition">
+            <div className="cancelation__terms-logo">
+              <BlurPlaceholderImage  src={airlineEmiratesAirways} alt="Flight Logo" width={62} height={42} />
+            </div>
+            <p className="cancelation__terms-text">
+            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
+            </p>
+          </div>          
         </div>
-        <div>
-          <label className="cancelation__reason-option form-check" htmlFor="cancelReasonFlight">
-            <p className="form-check-label">Airlines changing flight schedules</p>
-            <input type="radio" name="cancelReason" id="cancelReasonFlight" className="form-check-input cancelation__reason-input" defaultChecked />
-          </label>
-          <label className="cancelation__reason-option form-check" htmlFor="cancelReasonVirus">
-            <p className="form-check-label">Due to the Corona virus pandemic</p>
-            <input type="radio" name="cancelReason" id="cancelReasonVirus" className="form-check-input cancelation__reason-input" />
-          </label>
-          <label className="cancelation__reason-option form-check" htmlFor="cancelReasonAccidental">
-            <p className="form-check-label">Accidentally placed an order</p>
-            <input type="radio" name="cancelReason" id="cancelReasonAccidental" className="form-check-input cancelation__reason-input" />
-          </label>
-          <label className="cancelation__reason-option form-check" htmlFor="cancelReasonDate">
-            <p className="form-check-label">Wrong date</p>
-            <input type="radio" name="cancelReason" id="cancelReasonDate" className="form-check-input cancelation__reason-input" />
-          </label>
-          <label className="cancelation__reason-option form-check" htmlFor="cancelReasonPersonal">
-            <p className="form-check-label">Personal reasons</p>
-            <input type="radio" name="cancelReason" id="cancelReasonPersonal" className="form-check-input cancelation__reason-input" />
-          </label>
+        <div className="cancelation__terms">
+          <Link className="cancelation__terms-header" data-bs-toggle="collapse" href="#termsSecurity" role="button" aria-expanded="false" aria-controls="termsSecurity">
+            <p>Security</p>
+            <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
+          </Link>
+          <div className="cancelation__terms-content collapse show" id="termsSecurity">            
+            <p className="cancelation__terms-text">
+              Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
+            </p>
+          </div>          
+        </div>
+        <div className="form-check">
+          <input type="checkbox" id="agreeTermsCondition" className="form-check-input" />
+          <label htmlFor="agreeTermsCondition" className="form-check-label">Yes, I agree to the terms and conditions</label>
         </div>
         <div className="cancelation__card-footer">
-          <button className="btn btn-lg btn-outline-success">Keep this booking</button>
           <button className="btn btn-lg btn-success">Continue</button>
         </div>
       </form>

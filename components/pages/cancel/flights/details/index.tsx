@@ -38,12 +38,12 @@ const BookingHeader = () => {
     <div className="booking-hotel__header">
       <div className="container">
         <div className="booking-hotel__header-wrapper">
-          <a href="/" className="booking-hotel__header-title">
+          <Link href="/" className="booking-hotel__header-title">
             <div className="booking-hotel__header-title-button">
               <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
             </div>
             <h4>Complete your booking</h4>
-          </a>
+          </Link>
         </div>
       </div>
     </div>
