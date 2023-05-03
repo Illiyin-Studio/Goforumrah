@@ -41,14 +41,13 @@ const ComingSoon = () => {
     try {
       setIsLoading(true)
 
-      const response = await fetch('http://45.77.247.110:2207/api/email-subscriptions/store', {
+      const response = await fetch('https://api.goforumrah.com/api/email-subscriptions/store', {
         method: 'post',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           email
         })
       })
-
     } catch (error) {
       // Catch the error here
       console.error(error);
