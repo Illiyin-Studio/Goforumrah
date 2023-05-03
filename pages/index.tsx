@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image';
 import { Icons, Images } from '@/types/enums'
@@ -14,7 +14,7 @@ export default function Home() {
         <ComingSoon />
       </div>
       <ComingSoonFooter />
-    </div>    
+    </div>
   )
 }
 
@@ -27,6 +27,47 @@ const ComingSoonHeader = () => {
 }
 
 const ComingSoon = () => {
+  const [email, setEmail] = useState<string>('')
+  const [isSuccess, setIsSuccess] = useState<boolean>(false)
+  const [isLoading, setIsLoading] = useState<boolean>(false)
+
+  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    e.stopPropagation()
+
+    if (!email) return
+    if (isLoading || isSuccess) return
+
+    try {
+      setIsLoading(true)
+
+      const response = await fetch('http://45.77.247.110:2207/api/email-subscriptions/store', {
+        method: 'post',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email
+        })
+      })
+
+    } catch (error) {
+      // Catch the error here
+      console.error(error);
+    } finally {
+      setEmail('')
+      setIsLoading(false)
+      setIsSuccess(true)
+    }
+  }
+
+  useEffect(() => {
+    if (isSuccess) {
+      setTimeout(() => {
+        setIsSuccess(!isSuccess)
+      }, 2000);
+    }
+  }, [isSuccess])
+
+
   return (
     <div className="coming__content">
       <div className="coming__top">
@@ -34,15 +75,18 @@ const ComingSoon = () => {
           <SVGIcon src={Icons.SandClock} height={60} width={60} />
         </div>
         <h1>We’re Launching Soon</h1>
-        <p className="coming__top-subtitle">We’re currently  still working on this. Subcribe our Newsletter to get update when it will be live.</p>
+        <p className="coming__top-subtitle">Streamlining the Umrah industry through a Tech Platform, revolutionizing a $350B sector.</p>
       </div>
-      <form action="#" className="coming__form">
+      <form className="coming__form" onSubmit={handleFormSubmit}>
         <div className="coming__form-group">
           <label htmlFor="emailAddress">Email Address</label>
-          <input className="coming__form-input" type="email" name="emailAddress" id="emailAddress" placeholder="Enter your email address" />
+          <input value={email} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.currentTarget.value)} className="coming__form-input" type="email" name="emailAddress" id="emailAddress" placeholder="Enter your email address" />
         </div>
-        <button className="btn btn-success">Subscribe</button>
+        <button className="btn btn-success">{!isLoading ? 'Subscribe' : 'Please Wait...'}</button>
       </form>
+      {isSuccess && (
+        <div className="badge text-bg-success py-2 fs-base">Thank you for subscribing! We have received your email.</div>
+      )}
     </div>
   )
 }
