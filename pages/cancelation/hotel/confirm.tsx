@@ -7,7 +7,7 @@ import Footer from '@/components/layout/footer'
 import { BlurPlaceholderImage } from "@/components/elements/images"
 import SVGIcon from '@/components/elements/icons'
 import ManageCardList from '@/components/pages/manage/manageCard'
-import airlineEmiratesAirways from '@/assets/images/airline_partner_emirates.png'
+import sheratonHotel from '@/assets/images/hotel_details_imagery_1.png'
 
 
 export default function Home() {
@@ -124,23 +124,23 @@ const Confirm = () => {
           <p className="cancelation__card-subtitle">You are about to cancel your entire booking . Please review the details belom before cancelling</p>
         </div>
         <div className="cancelation__confirm-preview">
-          <p className="cancelation__confirm-title">Flight Preview</p>
+          <p className="cancelation__confirm-title">Hotel preview</p>
           <div className="cancelation__confirm-wrapper">
-            <div className="cancelation__confirm-preview-image">
-              <BlurPlaceholderImage  src={airlineEmiratesAirways} alt="Flight Logo" width={76} height={54} />
+            <div className="cancelation__confirm-preview-image cancelation__confirm-preview-image--hotel">
+              <BlurPlaceholderImage  src={sheratonHotel} alt="Flight Logo" width={92} height={92} />
             </div>
             <div className="cancelation__confirm-preview-text">
-              <p className="cancelation__confirm-preview-name">Jakarta to Jeddah</p>
-              <p className="cancelation__confirm-preview-detail">4 Transit</p>
+              <p className="cancelation__confirm-preview-name">Sheraton Makkah Jabal Al Kaaba Hotel</p>
+              <p className="cancelation__confirm-preview-detail">1x Twin Room (Standard)</p>
               <div className="cancelation__confirm-preview-information">
                 <div className="cancelation__confirm-preview-information">
                   <SVGIcon src={Icons.Sun} width={20} height={20} />
-                  <p>2 Day 16 hours</p>
+                  <p>1 Day</p>
                 </div>
                 <div className="cancelation__confirm-preview-dot"></div>
                 <div className="cancelation__confirm-preview-information">
                   <SVGIcon src={Icons.Users} width={20} height={20} />
-                  <p>1 Adult</p>
+                  <p>2 guest</p>
                 </div>
               </div>
             </div>

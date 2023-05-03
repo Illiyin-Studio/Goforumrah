@@ -6,8 +6,7 @@ import Navbar from '@/components/layout/navbar'
 import Footer from '@/components/layout/footer'
 import { BlurPlaceholderImage } from "@/components/elements/images"
 import SVGIcon from '@/components/elements/icons'
-import airlineEmiratesAirways from '@/assets/images/airline_partner_emirates.png'
-import airlineQatarAirways from '@/assets/images/airline_partner_qatar_airways.png'
+import sheratonHotel from '@/assets/images/hotel_details_imagery_1.png'
 
 export default function Home() {
   return (
@@ -47,57 +46,6 @@ const BookingHeader = () => {
   )
 }
 
-const Confirm = () => {
-  return(
-    <>
-      <form action="#" className="cancelation__card cancelation__reason">
-        <div className="cancelation__card-header">
-          <h5>Confirm cancellation</h5>
-          <p className="cancelation__card-subtitle">You are about to cancel your entire booking . Please review the details belom before cancelling</p>
-        </div>
-        <div className="cancelation__confirm-preview">
-          <p className="cancelation__confirm-title">Flight Preview</p>
-          <div className="cancelation__confirm-wrapper">
-            <div className="cancelation__confirm-preview-image">
-              <BlurPlaceholderImage  src={airlineEmiratesAirways} alt="Flight Logo" width={76} height={54} />
-            </div>
-            <div className="cancelation__confirm-preview-text">
-              <p className="cancelation__confirm-preview-name">Jakarta to Jeddah</p>
-              <p className="cancelation__confirm-preview-detail">4 Transit</p>
-              <div className="cancelation__confirm-preview-information">
-                <div className="cancelation__confirm-preview-information">
-                  <SVGIcon src={Icons.Sun} width={20} height={20} />
-                  <p>2 Day 16 hours</p>
-                </div>
-                <div className="cancelation__confirm-preview-dot"></div>
-                <div className="cancelation__confirm-preview-information">
-                  <SVGIcon src={Icons.Users} width={20} height={20} />
-                  <p>1 Adult</p>
-                </div>
-              </div>
-            </div>
-            <button className="cancelation__confirm-preview-button">Free cancellation</button>            
-          </div>
-        </div>
-        <div className="cancelation__confirm-bill cancelation__confirm-bill--text">
-          <p>Your booking</p>
-          <p>$ 1127.00</p>
-        </div>
-        <div className="cancelation__confirm-bill cancelation__confirm-bill--text">
-          <p>Cancellation fee</p>
-          <p>$ 0</p>
-        </div>
-        <div className="cancelation__confirm-bill cancelation__confirm-bill--bold">
-          <p>You will be charged</p>
-          <p>$ 0</p>
-        </div>
-        <div className="cancelation__card-footer">
-          <button className="btn btn-lg btn-success" data-bs-toggle="modal" data-bs-target="#confirmationModal">Continue</button>
-        </div>
-      </form>
-    </>
-  )
-}
 const Done = () => {
   return(
     <>
@@ -109,13 +57,13 @@ const Done = () => {
             </div>
             <div className="cancelation__confirmation-top-title">
               <div className="cancelation__confirmation-top-tag">Free cancellation</div>
-              <h4>Your Flight Cancellation was successful</h4>
+              <h4>Your Hotel Cancellation was successful</h4>
               <p className="cancelation__confirmation-top-title--name">For information regarding refunds, we will immediately inform you via your email</p>
             </div>
           </div>
           <div className="cancelation__confirmation-top-buttons">
             <button className="btn btn-lg btn-outline-success">              
-              <span>Find another flight</span>
+              <span>Find another hotel</span>
             </button>
             <button className="btn btn-lg btn-success">
               <span>Back to home</span>
@@ -123,32 +71,26 @@ const Done = () => {
           </div>
         </div>
         <div className="cancelation__confirmation-separator"></div>        
-        <div className="cancelation__confirmation-item">
-          <div className="cancelation__confirmation-item-brand">
-            <BlurPlaceholderImage src={airlineEmiratesAirways} alt="Qatar Airways" width={104} height={56} />
+        <div className="cancelation__confirmation-wrapper">
+          <div className="cancelation__confirmation-preview-image cancelation__confirmation-preview-image--hotel">
+            <BlurPlaceholderImage  src={sheratonHotel} alt="Flight Logo" width={92} height={92} />
           </div>
-          <div>
-            <h5 className="cancelation__confirmation-item-title">Jakarta (JKTC) - Jeddah (JED)</h5>
-            <div className="cancelation__confirmation-item-details">
-              <div>Fri, 10 Oct 22</div>
-              <div className="cancelation__confirmation-item-details-bullet" />
-              <div>14:50</div>
+          <div className="cancelation__confirmation-preview-text">
+            <p className="cancelation__confirmation-preview-name">Sheraton Makkah Jabal Al Kaaba Hotel</p>
+            <p className="cancelation__confirmation-preview-detail">1x Twin Room (Standard)</p>
+            <div className="cancelation__confirmation-preview-information">
+              <div className="cancelation__confirmation-preview-information">
+                <SVGIcon src={Icons.Sun} width={20} height={20} />
+                <p>1 Day</p>
+              </div>
+              <div className="cancelation__confirmation-preview-dot"></div>
+              <div className="cancelation__confirmation-preview-information">
+                <SVGIcon src={Icons.Users} width={20} height={20} />
+                <p>2 guest</p>
+              </div>
             </div>
           </div>
-        </div>     
-        <div className="cancelation__confirmation-item">
-          <div className="cancelation__confirmation-item-brand">
-            <BlurPlaceholderImage src={airlineEmiratesAirways} alt="Qatar Airways" width={104} height={56} />
-          </div>
-          <div>
-            <h5 className="cancelation__confirmation-item-title">Jeddah (JED) - Jakarta (JKTC) </h5>
-            <div className="cancelation__confirmation-item-details">
-              <div>Fri, 12 Oct 22</div>
-              <div className="cancelation__confirmation-item-details-bullet" />
-              <div>14:50</div>
-            </div>
-          </div>
-        </div>   
+        </div>
         <div className="cancelation__confirmation-separator"></div>
         <div className="cancelation__confirmation-details">
           <div className="cancelation__confirmation-content">

@@ -8,6 +8,8 @@ import { BlurPlaceholderImage } from "@/components/elements/images"
 import SVGIcon from '@/components/elements/icons'
 import ManageCardList from '@/components/pages/manage/manageCard'
 import airlineEmiratesAirways from '@/assets/images/airline_partner_emirates.png'
+import sheratonHotel from '@/assets/images/hotel_details_imagery_1.png'
+import locationMapImage from '@/assets/images/sidemenu_maps.png'
 
 
 export default function Home() {
@@ -152,10 +154,10 @@ const TicketCombo = () => {
         <button className="btn btn-lg btn-outline-success">Book Now</button>
       </div>      
       <div className="cancelation__ticket ">  
-        <SVGIcon className="cancelation__ticket-icon" src={Icons.Hotel} width={24} height={24} />        
+        <SVGIcon className="cancelation__ticket-icon" src={Icons.Flight} width={24} height={24} />        
         <div className="cancelation__ticket-text">
-          <p className="cancelation__ticket-name">Book a hotel</p>
-          <h4 className="cancelation__ticket-desc">Book your hotel and enjoy your trip, get 15% discount on booking now</h4>
+          <p className="cancelation__ticket-name">Book a flight</p>
+          <h4 className="cancelation__ticket-desc">Compare a thausands of flight , all with no hidden fees</h4>
         </div>
         <button className="btn btn-lg btn-outline-success">Book Now</button>
       </div>      
@@ -188,105 +190,118 @@ const FlightDetail = () => {
   return(
     <div className="cancelation__card">
       <p className="cancelation__card-title">Booking details</p>
-      <div className="cancelation__flight">
-        <Link className="cancelation__flight-header " data-bs-toggle="collapse" href="#cancelationFlight" role="button" aria-expanded="false" aria-controls="cancelationFlight">          
-          <p>Multiple airlines</p>
-          <SVGIcon src={Icons.ArrowDown} className="" width={20} height={20} />
-        </Link>
-        <div className="cancelation__flight-summary">
-          <div className="cancelation__flight-summary-logo">
-            <BlurPlaceholderImage className="" src={airlineEmiratesAirways} alt="Flight Logo" width={69} height={48} />            
+      <div className="cancelation__hotel">
+        <div className="cancelation__hotel-summary">
+          <BlurPlaceholderImage className="cancelation__hotel-summary-image" src={sheratonHotel} alt="Hotel Preview" width={120} height={100} />                        
+          <div className="cancelation__hotel-summary-text">
+            <p className="cancelation__hotel-summary-name">Sheraton Makkah Jabal Al Kaaba Hotel</p>
+            <p className="cancelation__hotel-summary-desc">Twin Room (Standard)</p>
           </div>
-          <div className="cancelation__flight-summary-content">
-            <div className="cancelation__flight-summary-schedule">
-              <h4>16.30</h4>
-              <p className="cancelation__flight-summaryschedule--sub">SUB</p>
-            </div>
-            <div className="cancelation__flight-summary-duration">
-              <p className='cancelation__flight-summary-duration--text'>2 Days 12 Hours</p>
-              <div className='cancelation__flight-summary-duration--icon'>
-                <SVGIcon src={Icons.AirplaneLineLong} width={347} height={8} />              
-                <SVGIcon src={Icons.Airplane} width={16} height={16} />
-              </div>
-              <p className='cancelation__flight-summary-duration--text'>2 Transit</p>
-            </div>
-            <div className="cancelation__flight-summaryschedule">
-              <h4>17.30</h4>
-              <p className="cancelation__flight-summaryschedule--sub">JED</p>
-            </div>
+          <div className="cancelation__hotel-summary-confirmation">
+            <p className="cancelation__hotel-summary-id">ID confirm :</p>
+            <p className="cancelation__hotel-summary-number">5167623623</p>
           </div>          
         </div>
-        <hr className="cancelation__card-separator"/>
-        <div className="cancelation__flight-inner" id="cancelationFlight">
-          <div className="cancelation__flight-details">
-            <div className="cancelation__flight-details-title">
-              <p className="cancelation__flight-details-title--time">17:10</p>
-              <p className="cancelation__flight-details-title--date">5 Oct</p>
+        <div className="cancelation__hotel-date">
+          <div className="cancelation__hotel-regis">
+            <div className="cancelation__hotel-regis-imagery">
+              <SVGIcon src={Icons.Calendar} className="" width={20} height={20} />
             </div>
-            <div className="cancelation__flight-details-content">
-              <div className="cancelation__flight-details-airport">
-                <p className="cancelation__flight-details-airport--name">Soekarno Hatta (CGK)</p>
-                <p className="cancelation__flight-details-airport--terminal">Terminal 3 International</p>
+            <div>
+              <p className="cancelation__hotel-regis-title">Check-in</p>
+              <div className="cancelation__hotel-regis-content">
+                <p className="cancelation__hotel-regis-date">Sept 28, 2022</p>
+                <p className="cancelation__hotel-regis-time">(06:00) - (21:00)</p>
               </div>
-              <hr className="cancelation__card-separator"/>
-              <div className="cancelation__flight-details-amenities">
-                <div className="cancelation__flight-details-amenities--item">
-                  <SVGIcon src={Icons.Suitcase} width={20} height={20} />
-                  <p>Baggage: 35 kg, without cabin</p>
-                </div>
-                <div className="cancelation__flight-details-amenities--item">
-                  <SVGIcon src={Icons.ForkKnife} width={20} height={20} />
-                  <p>Meals</p>
-                </div>
-                <div className="cancelation__flight-details-amenities--item">
-                  <SVGIcon src={Icons.WifiHigh} width={20} height={20} />
-                  <p>Free Wifi</p>
-                </div>
-                <div className="cancelation__flight-details-amenities--item">3+</div>
-              </div>
-            </div>
-            <div className="cancelation__flight-details-plane">
-              <div className="cancelation__flight-details-logo">
-                <BlurPlaceholderImage className="" src={airlineEmiratesAirways} alt="Flight Logo" width={35} height={24} />            
-              </div>
-              <div>
-                <p className="cancelation__flight-details-plane--type">GA-980</p>
-                <p className="cancelation__flight-details-plane--class">Economy</p>
-              </div>
-            </div>
-          </div>                    
-        </div>
-      </div>
-      <div className="cancelation__flight">
-        <p className="cancelation__flight-header">Passenger</p>
-        <Link className="cancelation__flight-passenger-header" data-bs-toggle="collapse" href="#cancelationPassenger" role="button" aria-expanded="false" aria-controls="cancelationPassenger">          
-          <div className="cancelation__flight-passenger-desc">
-            <p className="cancelation__flight-passenger-desc--number">1.</p>
-            <div className="cancelation__flight-passenger-desc--icon">
-              <SVGIcon src={Icons.User} width={20} height={20} />          
-            </div>
-            <p className="cancelation__flight-passenger-desc--name">Mr  Jonathan</p>
-            <button className="btn btn-sm btn-outline-info cancelation__flight-passenger-desc--button">Book Now</button>
-          </div>
-          <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
-        </Link>
-        <hr className="cancelation__card-separator"/>
-        <div className="cancelation__flight-passenger-detail" id="cancelationPassenger">
-          <div className="cancelation__flight-passenger-benefit">
-            <SVGIcon src={Icons.Suitcase} width={20} height={20} />
-            <div className="cancelation__flight-passenger-benefit--text">
-              <p>Baggage : 35 kg</p>
-              <p className="cancelation__flight-passenger-benefit--desc"> Without cabin</p>
             </div>
           </div>
-          <div className="cancelation__flight-passenger-benefit">
-            <SVGIcon src={Icons.Protection} width={20} height={20} />
-            <div className="cancelation__flight-passenger-benefit--text">
-              <p>Extra protection</p>
+          <div className="cancelation__hotel-regis">
+            <div className="cancelation__hotel-regis-imagery">
+              <SVGIcon src={Icons.Calendar} className="" width={20} height={20} />
+            </div>
+            <div>
+              <p className="cancelation__hotel-regis-title">Check-out</p>
+              <div className="cancelation__hotel-regis-content">
+                <p className="cancelation__hotel-regis-date">Sept 29, 2022</p>
+                <p className="cancelation__hotel-regis-time">(06:00) - (21:00)</p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+        <hr className="cancelation__card-separator"/>
+        <div className="cancelation__hotel-detail">
+          <div className="cancelation__hotel-detail-item">
+            <p className="cancelation__hotel-detail-title">Guest details</p>
+            <div className="cancelation__hotel-detail-content">
+              <SVGIcon src={Icons.User} className="" width={20} height={20} />
+              <p>Mr. Michael</p>
+            </div>
+          </div>
+          <div className="cancelation__hotel-detail-item">
+            <p className="cancelation__hotel-detail-title">Duration</p>
+            <div className="cancelation__hotel-detail-content">
+              <SVGIcon src={Icons.Sun} className="" width={20} height={20} />
+              <p>1 day</p>
+            </div>
+          </div>
+          <div className="cancelation__hotel-detail-item">
+            <p className="cancelation__hotel-detail-title">Room</p>
+            <div className="cancelation__hotel-detail-content">
+              <SVGIcon src={Icons.Calendar} className="" width={20} height={20} />
+              <p>1 Room</p>
+            </div>
+          </div>
+          <div className="cancelation__hotel-detail-item">
+            <p className="cancelation__hotel-detail-title">Guest</p>
+            <div className="cancelation__hotel-detail-content">
+              <SVGIcon src={Icons.Users} className="" width={20} height={20} />
+              <p>2 guest</p>
+            </div>
+          </div>
+        </div>
+        <div className="cancelation__hotel-location">
+          <p className="cancelation__hotel-location-title">Location</p>
+          <div className="cancelation__hotel-location-detail">
+            <div className="cancelation__hotel-location-map">
+              <BlurPlaceholderImage src={locationMapImage} alt="Trending City" width={240} height={117} />
+              <div className="cancelation__hotel-location-overlay"></div>
+              <button className="cancelation__hotel-location-button btn btn-sm btn-success">
+                <SVGIcon src={Icons.Upload} width={20} height={20} />
+                Upload
+              </button>
+            </div>
+            <div className="cancelation__hotel-location-text">
+              <p className="cancelation__hotel-location-name">King Abdulaziz International Airport - Jeddah</p>
+              <div className="cancelation__hotel-location-pin">
+                <SVGIcon src={Icons.MapPinOutline} width={20} height={20} />
+                <p>318, Federal circle, JFK Airport, USA 11432</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="cancelation__hotel-facility">
+          <p className="cancelation__hotel-facility">Facility</p>
+          <div className="cancelation__hotel-facility-list">
+            <div className="cancelation__hotel-facility-item">
+              <SVGIcon src={Icons.CircleTime} width={20} height={20} />
+              <p>4 Seats</p>
+            </div>
+            <div className="cancelation__hotel-facility-item">
+              <SVGIcon src={Icons.WifiHigh} width={20} height={20} />
+              <p>4 Doors</p>
+            </div>
+            <div className="cancelation__hotel-facility-item">
+              <SVGIcon src={Icons.AirConditioner} width={20} height={20} />
+              <p>Manual</p>
+            </div>
+            <div className="cancelation__hotel-facility-item">
+              <SVGIcon src={Icons.Barbel} width={20} height={20} />
+              <p>Air Conditioning</p>
+            </div>
+            <button className="cancelation__hotel-facility-button btn btn-lg btn-outline-success text-neutral-primary">See more fasilities</button>
+          </div>
+        </div>
+      </div>      
       <div className="cancelation__flight">
         <div className="cancelation__flight-information">
           <p className="cancelation__flight-header">Additional Information</p>
