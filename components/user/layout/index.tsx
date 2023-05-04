@@ -15,7 +15,7 @@ const Layout = (props: IProps) => {
       <div className="container">
         <div className="user-layout">
           <Sidebar />
-          <div className="user-layout__content">
+          <div className="user-layout-content">
             {props.children}
           </div>
         </div>
