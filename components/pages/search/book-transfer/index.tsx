@@ -266,7 +266,7 @@ const Sidebar = () => {
           </div>
         </div>        
         <div className="search-transfer__sidemenu-filter-divider"></div>
-        <Link href={"#"} className="search-transfer__sidemenu-filter-button">Clear filters</Link>
+        <Link href="#" className="search-transfer__sidemenu-filter-button">Clear filters</Link>
       </div>
     </div>
   )

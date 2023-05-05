@@ -552,3 +552,27 @@ export const TourPackageSearchBar = () => {
     </div>
   )
 }
+
+
+export const BlogPageSearchBar = () => {
+  return (
+    <div className="search-bar">
+      <div className="search-bar__item search-bar__item--grow">
+        <div className="search-bar__field">
+          <SVGIcon src={Icons.Search} width={20} height={20} />
+          <div>Search your articles</div>
+        </div>
+      </div>      
+      <div className="search-bar__separator"></div>
+      <div className="search-bar__item">
+        <div className="search-bar__field">
+          <SVGIcon src={Icons.Filter} width={20} height={20} />
+          <div>Filter</div>
+        </div>
+      </div>
+      <div className="search-bar__item">
+        <button className="btn btn-success rounded-pill search-bar__search-button">Search Article</button>
+      </div>
+    </div>
+  )
+}

@@ -39,6 +39,7 @@ export enum Icons {
   FacilitiesMoney = "/images/icons/facilities_money_icon.svg",
   FacilitiesRestauran = "/images/icons/facilities_restaurant_icon.svg",
   FacilitiesWifi = "/images/icons/facilities_wifi_icon.svg",
+  Filter = "/images/icons/filter_icon.svg",
   Flight = "/images/icons/flight_icon.svg",
   ForkKnife = "/images/icons/fork_knife_icon.svg",
   GasPump = "/images/icons/icon_gaspump.svg",
