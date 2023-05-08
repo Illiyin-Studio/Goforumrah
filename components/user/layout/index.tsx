@@ -5,6 +5,7 @@ import Sidebar from './sidebar'
 
 interface IProps {
   children: React.ReactNode
+  activeMenu?: string
 }
 
 const Layout = (props: IProps) => {
@@ -14,7 +15,7 @@ const Layout = (props: IProps) => {
       <Breadcrumb />
       <div className="container">
         <div className="user-layout">
-          <Sidebar />
+          <Sidebar activeMenu={props.activeMenu} />
           <div className="user-layout-content">
             {props.children}
           </div>

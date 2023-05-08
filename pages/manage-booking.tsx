@@ -1,6 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
-import { Icons, Images } from '@/types/enums'
+import { Icons, Images, Services } from '@/types/enums'
 import Layout from '@/components/layout'
 import Navbar from '@/components/layout/navbar'
 import Footer from '@/components/layout/footer'
@@ -106,10 +106,9 @@ const MenuBar = () => {
 
 const ManageList = () => {
   const manages = [
-    { flightCard: true, image: Images.Placeholder, orderId:'123456789', name: {from: 'Jakarta', to:'Jeddah'}, status:{checkin: true}, tenant: 'Emirates airlines', desc: { date: 'Sun, 27 Oct 2022', time: '16.30', people:'1 Adult' }, linkURL: '#'},
-    { hotelCard: true, image: Images.Placeholder, orderId:'123456789', name: {name: 'Sheraton Makkah Jabal Al Kaaba'}, status:{confirm: true}, location: 'Hotel in Ayjad, Makkah', desc: { date: 'Sun, 27 Oct 2022', people: '2 Guest', duration:'2 Guest' }, linkURL: '#'},
-    { transferCard: true, image: Images.Placeholder, orderId:'123456789', name: {name: 'Mercedez-Benz E-Class Estate'}, status:{checkin: true}, tenant: 'Green Motion Rental', desc: { date: 'Sun, 27 Oct 2022', vehicle: '1 Car', duration:'1 day' }, linkURL: '#'},
-    
+    { type: Services.Flights, image: Images.Placeholder, orderId: '123456789', name: { from: 'Jakarta', to: 'Jeddah' }, status: 'check-in', tenant: 'Emirates airlines', desc: { date: 'Sun, 27 Oct 2022', time: '16.30', people: '1 Adult' }, linkURL: '#' },
+    { type: Services.Hotel, image: Images.Placeholder, orderId: '123456789', name: { name: 'Sheraton Makkah Jabal Al Kaaba' }, status: 'confirm', location: 'Hotel in Ayjad, Makkah', desc: { date: 'Sun, 27 Oct 2022', people: '2 Guest', duration: '2 Guest' }, linkURL: '#' },
+    { type: Services.BookTransfer, image: Images.Placeholder, orderId: '123456789', name: { name: 'Mercedez-Benz E-Class Estate' }, status: 'check-in', tenant: 'Green Motion Rental', desc: { date: 'Sun, 27 Oct 2022', vehicle: '1 Car', duration: '1 day' }, linkURL: '#' }
   ]
 
   return (
