@@ -148,9 +148,12 @@ const roomPricing = () => {
                       <input type="number" placeholder='00' className="form-control" aria-label="Phone Number 2" />
                     </div>
                   </div>
-                  <div className='hotel-registration__button-list'>
-                    <button className='button goform-button goform-button--outline-green goform-button--large-text hotel-registration__button-list-item'>Cancel</button>
-                    <button className='button goform-button goform-button--fill-green goform-button--large-text hotel-registration__button-list-item'>Continue</button>
+                  <div className='hotel-registration__button-list hotel-registration__button-list--draft'>
+                    <a href='#' className='hotel-registration__button-draft'>Save as draft</a>
+                    <div className='hotel-registration__button-list-group'>
+                      <button className='button goform-button goform-button--outline-green goform-button--large-text hotel-registration__button-list-item'>Cancel</button>
+                      <button className='button goform-button goform-button--fill-green goform-button--large-text hotel-registration__button-list-item'>Continue</button>
+                    </div>
                   </div>
                 </form>
               </div>
