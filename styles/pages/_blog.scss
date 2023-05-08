@@ -205,3 +205,115 @@
     bottom: 0;
   }
 }
+
+.blog-detail{
+
+  &__wrapper{
+    display: flex;
+    flex-direction: column;
+    max-width: toRem(794);
+    margin: 0 auto;
+  }
+  &__breadcrumb{
+    display: flex;
+    gap: toRem(16);    
+    font-size: $font-size-base;
+    color: $green-01;
+    font-weight: $font-weight-base;
+    
+    &--link{
+      font-weight: $font-weight-semibold;
+      color: $green-01;
+    }
+    &--current{
+      color: $neutral-subtle;
+    }
+  }
+  &__thumbnail{
+    border-radius: toRem(12);
+    object-fit: cover;
+  }
+  &__header{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: toRem(24);
+    padding: toRem(40) 0;
+  }
+  &__header-text{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: toRem(8);
+  }
+  &__header-title{
+    color: $neutral-primary;
+  }
+  &__header-date{
+    font-size: $font-size-sm;
+    font-weight: $font-size-base;
+    color: $neutral-primary;
+  }
+  &__header-social{
+    display: flex;
+    gap: toRem(16);
+  }
+  &__header-social-item{
+    display: flex;
+    align-items: center;
+    padding: toRem(11);
+    color: $neutral-primary;
+    background-color: $green-06;
+    border: toRem(1.5) solid transparent;
+    border-radius: toRem(8);
+    transition: all .2s;
+    cursor: pointer;
+
+    &:hover{
+      background-color: $white;
+      border-color: $green-01;
+    }
+  }
+  &__paragraph{
+    font-size: $font-size-lg;
+    font-weight: $font-weight-base;
+    color: $neutral-primary;
+    padding-bottom: toRem(40);
+    border-bottom: toRem(1) solid $neutral-separator;
+  }
+  &__box{
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    padding: toRem(40) 0;
+    gap: toRem(24);
+
+    &--row{
+      flex-direction: row;
+    }
+  }
+  &__box-image{
+    border-radius: toRem(12);
+    object-fit: cover;
+  }
+  &__box-content{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: toRem(12);
+  }
+  &__box-title{
+    color: $neutral-primary;
+  }
+  &__box-desc{
+    font-size: $font-size-lg;
+    font-weight: $font-weight-base;    
+    color: $neutral-primary;
+  }
+  &__box-quote{
+    font-size: $font-size-lg;
+    font-weight: $font-weight-base;
+    font-style: italic;
+    color: $neutral-subtle;
+  }  
+}

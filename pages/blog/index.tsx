@@ -32,19 +32,13 @@ const Home = () => {
       <main className="blog">        
         <BlogHero />
         <BlogShowcase />
-        <HotelRecommendationSection />    
+        <ExploreCategories />    
         <BlogCta />    
       </main>
 
       <Footer />
     </Layout>
   )
-}
-
-Home.getInitialProps = ({ query }) => {
-  return {
-    query
-  }
 }
 
 const BlogHero = () => {
@@ -117,7 +111,7 @@ const BlogShowcase = () => {
   )
 }
 
-const HotelRecommendationSection = () => {  
+const ExploreCategories = () => {  
   const tabs = {
     'All': [
       { image: exploreCategories1, title: 'A massive guide to travel in Saudi Arabia', linkURL: '#' },
