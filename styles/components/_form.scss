@@ -271,6 +271,11 @@ label{
     left: 24px;
   }
 
+  &.form-check &__input-terms {
+    left: 8px;
+    top: 14px;
+  }
+
   &__label {
     border: 1px solid $neutral-input;
     border-radius: 12px;
