@@ -1,22 +1,20 @@
 import { StaticImageData } from "next/image"
 import Link from "next/link"
-import { Icons, Images } from '@/types/enums'
+import { Icons, Images, Services } from '@/types/enums'
 import { BlurPlaceholderImage } from "@/components/elements/images"
 import SVGIcon from '@/components/elements/icons'
 
 interface ManageCardProps {
-  flightCard?: Boolean,
-  hotelCard?: Boolean,
-  transferCard?: Boolean,
+  type: Services,
   image: StaticImageData | string,
   name: {
     from?: string,
     to?: string,
     name?: string,
-  },  
+  },
   tenant?: string,
-  location?: string,  
-  desc:{
+  location?: string,
+  desc: {
     date?: string,
     time?: string,
     people?: string,
@@ -24,15 +22,12 @@ interface ManageCardProps {
     duration?: string,
   },
   orderId: string,
-  status: {
-    checkin?: Boolean,
-    confirm?: Boolean,
-  },
-  linkURL: string,  
+  status: string,
+  linkURL: string,
 }
 
 const ManageCard = (props: ManageCardProps) => {
-  const { flightCard, hotelCard, transferCard, image, tenant, name, linkURL, location, desc, orderId, status } = props
+  const { type, image, tenant, name, linkURL, location, desc, orderId, status } = props
 
   return (
     <div className="manage__card">
@@ -40,7 +35,7 @@ const ManageCard = (props: ManageCardProps) => {
       <div className="manage__card-content">
         <div className="manage__card-header">
           <div className="manage__card-header-type">
-            {flightCard && (
+            {type === Services.Flights && (
               <>
                 <div className="manage__card-header-type--icon">
                   <SVGIcon src={Icons.AirplaneTakeOff} width={20} height={20} />
@@ -48,7 +43,7 @@ const ManageCard = (props: ManageCardProps) => {
                 <p>Flight</p>
               </>
             )}
-            {hotelCard && (
+            {type === Services.Hotel && (
               <>
                 <div className="manage__card-header-type--icon">
                   <SVGIcon src={Icons.Hotel} width={20} height={20} />
@@ -56,7 +51,7 @@ const ManageCard = (props: ManageCardProps) => {
                 <p>Hotels</p>
               </>
             )}
-            {transferCard && (
+            {type === Services.BookTransfer && (
               <>
                 <div className="manage__card-header-type--icon">
                   <SVGIcon src={Icons.Car} width={20} height={20} />
@@ -69,7 +64,7 @@ const ManageCard = (props: ManageCardProps) => {
         </div>
         <div className="manage__card-separator"></div>
         <div className="manage__card-title">
-          {flightCard && (
+          {type === Services.Flights && (
             <>
               <div className="manage__card-title-name">
                 <h5>{name.from}</h5>
@@ -81,97 +76,100 @@ const ManageCard = (props: ManageCardProps) => {
               </div>
             </>
           )}
-          {hotelCard && (
+          {type === Services.Hotel && (
             <>
               <h5 className="manage__card-title-name">{name.name}</h5>
             </>
           )}
-          {transferCard && (
+          {type === Services.BookTransfer && (
             <>
               <h5 className="manage__card-title-name">{name.name}</h5>
             </>
           )}
 
-          {status.checkin && (          
-            <div className="manage__card-status manage__card-status--checkin">Check-in</div>          
-          )}        
-          {status.confirm && (          
-            <div className="manage__card-status manage__card-status--confirm">Confirm</div>          
-          )}        
+          {status === 'check-in' && (
+            <div className="manage__card-status manage__card-status--checkin">Check-in</div>
+          )}
+          {status === 'confirm' && (
+            <div className="manage__card-status manage__card-status--confirm">Confirm</div>
+          )}
+          {status === 'completed' && (
+            <div className="manage__card-status manage__card-status--checkin">Completed</div>
+          )}
         </div>
         <div className="manage__card-desc">
-            <div className="manage__card-desc-content">
-              {flightCard && (
-                <>
-                  <div className="manage__card-desc-tenant">
-                    <BlurPlaceholderImage alt="Tenant Logo" className="manage__card-desc-tenant--icon" src={Images.Placeholder} width={24} height={24} />
-                    <p>{tenant}</p>
+          <div className="manage__card-desc-content">
+            {type === Services.Flights && (
+              <>
+                <div className="manage__card-desc-tenant">
+                  <BlurPlaceholderImage alt="Tenant Logo" className="manage__card-desc-tenant--icon" src={Images.Placeholder} width={24} height={24} />
+                  <p>{tenant}</p>
+                </div>
+                <div className="manage__card-desc-detail">
+                  <div className="manage__card-desc-item">
+                    <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                    <p>{desc.date}</p>
                   </div>
-                  <div className="manage__card-desc-detail">
-                    <div className="manage__card-desc-item">
-                      <SVGIcon src={Icons.Calendar} width={20} height={20} />
-                      <p>{desc.date}</p>
-                    </div>
-                    <div className="manage__card-desc-item">
-                      <SVGIcon src={Icons.CircleTime} width={20} height={20} />
-                      <p>{desc.time}</p>
-                    </div>
-                    <div className="manage__card-desc-item">
-                      <SVGIcon src={Icons.User} width={20} height={20} />
-                      <p>{desc.people}</p>
-                    </div>
-                  </div>            
-                </>
-              )}
-              {hotelCard && (
-                <>
-                  <div className="manage__card-desc-location">
-                    <SVGIcon className="manage__card-desc-location--icon" src={Icons.MapPinOutline} width={24} height={24} />
-                    <p>{location}</p>
+                  <div className="manage__card-desc-item">
+                    <SVGIcon src={Icons.CircleTime} width={20} height={20} />
+                    <p>{desc.time}</p>
                   </div>
-                  <div className="manage__card-desc-detail">
-                    <div className="manage__card-desc-item">
-                      <SVGIcon src={Icons.Calendar} width={20} height={20} />
-                      <p>{desc.date}</p>
-                    </div>
-                    <div className="manage__card-desc-item">
-                      <SVGIcon src={Icons.User} width={20} height={20} />
-                      <p>{desc.people}</p>
-                    </div>
-                    <div className="manage__card-desc-item">
-                      <SVGIcon src={Icons.Sun} width={20} height={20} />
-                      <p>{desc.duration}</p>
-                    </div>
-                  </div>            
-                </>
-              )}
-              {transferCard && (
-                <>
-                  <div className="manage__card-desc-tenant">
-                    <BlurPlaceholderImage alt="Tenant Logo" className="manage__card-desc-tenant--icon" src={Images.Placeholder} width={24} height={24} />
-                    <p>{tenant}</p>
+                  <div className="manage__card-desc-item">
+                    <SVGIcon src={Icons.User} width={20} height={20} />
+                    <p>{desc.people}</p>
                   </div>
-                  <div className="manage__card-desc-detail">
-                    <div className="manage__card-desc-item">
-                      <SVGIcon src={Icons.Calendar} width={20} height={20} />
-                      <p>{desc.date}</p>
-                    </div>
-                    <div className="manage__card-desc-item">
-                      <SVGIcon src={Icons.Car} width={20} height={20} />
-                      <p>{desc.vehicle}</p>
-                    </div>
-                    <div className="manage__card-desc-item">
-                      <SVGIcon src={Icons.Sun} width={20} height={20} />
-                      <p>{desc.duration}</p>
-                    </div>
-                  </div>            
-                </>
-              )}
-            </div>
-            <Link className="manage__card-desc-link" href="#">See details</Link>
+                </div>
+              </>
+            )}
+            {type === Services.Hotel && (
+              <>
+                <div className="manage__card-desc-location">
+                  <SVGIcon className="manage__card-desc-location--icon" src={Icons.MapPinOutline} width={24} height={24} />
+                  <p>{location}</p>
+                </div>
+                <div className="manage__card-desc-detail">
+                  <div className="manage__card-desc-item">
+                    <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                    <p>{desc.date}</p>
+                  </div>
+                  <div className="manage__card-desc-item">
+                    <SVGIcon src={Icons.User} width={20} height={20} />
+                    <p>{desc.people}</p>
+                  </div>
+                  <div className="manage__card-desc-item">
+                    <SVGIcon src={Icons.Sun} width={20} height={20} />
+                    <p>{desc.duration}</p>
+                  </div>
+                </div>
+              </>
+            )}
+            {type === Services.BookTransfer && (
+              <>
+                <div className="manage__card-desc-tenant">
+                  <BlurPlaceholderImage alt="Tenant Logo" className="manage__card-desc-tenant--icon" src={Images.Placeholder} width={24} height={24} />
+                  <p>{tenant}</p>
+                </div>
+                <div className="manage__card-desc-detail">
+                  <div className="manage__card-desc-item">
+                    <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                    <p>{desc.date}</p>
+                  </div>
+                  <div className="manage__card-desc-item">
+                    <SVGIcon src={Icons.Car} width={20} height={20} />
+                    <p>{desc.vehicle}</p>
+                  </div>
+                  <div className="manage__card-desc-item">
+                    <SVGIcon src={Icons.Sun} width={20} height={20} />
+                    <p>{desc.duration}</p>
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+          <Link className="manage__card-desc-link" href={`/user/booking/${type}/test?status=${status}`}>See details</Link>
         </div>
       </div>
-    </div>    
+    </div>
   )
 }
 export default ManageCard
