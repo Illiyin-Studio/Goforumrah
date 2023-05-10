@@ -1,22 +1,23 @@
-.cancelation{
-  &__breadcrumb{
+.cancelation {
+  &__breadcrumb {
     display: flex;
     gap: toRem(16);
     padding-top: toRem(24);
     font-size: $font-size-base;
     color: $green-01;
     font-weight: $font-weight-base;
-    
-    &--link{
+
+    &--link {
       font-weight: $font-weight-semibold;
       color: $green-01;
     }
-    &--current{
+
+    &--current {
       color: $neutral-subtle;
     }
   }
 
-  &__list{
+  &__list {
     display: flex;
     flex-direction: column;
     gap: toRem(20);
@@ -24,51 +25,58 @@
   }
 
   // Card Section
-  &__card{
+  &__card {
     display: flex;
-    flex-direction: column;    
+    flex-direction: column;
     padding: toRem(24);
     gap: toRem(24);
     background: $white;
     border-radius: toRem(16);
-    &--row{
+
+    &--row {
       flex-direction: row;
     }
   }
-  &__card-header{
+
+  &__card-header {
     display: flex;
     flex-direction: column;
     gap: toRem(8);
     align-items: flex-start;
   }
-  &__card-title{
+
+  &__card-title {
     font-size: $font-size-xl;
     font-weight: $font-weight-bold;
     color: $neutral-primary;
   }
-  &__card-subtitle{
+
+  &__card-subtitle {
     font-size: $font-size-lg;
     font-weight: $font-weight-base;
     color: $neutral-primary;
   }
-  &__card-separator{
+
+  &__card-separator {
     border-top: toRem(1) solid $neutral-separator;
     margin: 0;
   }
+
   &__card-footer {
     display: flex;
     justify-content: flex-end;
     gap: 1.5rem;
-}
+  }
 
   // Utterance Section
-  &__utterance{
+  &__utterance {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: toRem(32);
   }
-  &__utterance-icon{
+
+  &__utterance-icon {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
@@ -76,25 +84,28 @@
     background: $success-surface;
     border-radius: toRem(120);
   }
-  &__utterance-text{
+
+  &__utterance-text {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: toRem(16);
   }
-  &__utterance-subtitle{
+
+  &__utterance-subtitle {
     font-size: $font-size-xl;
     font-weight: $font-weight-base;
     color: $neutral-secondary;
   }
-  &__utterance-action{
+
+  &__utterance-action {
     display: flex;
     flex-direction: column;
     gap: toRem(32);
   }
 
   // Ticket Section
-  &__ticket{
+  &__ticket {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
@@ -104,80 +115,92 @@
     border: toRem(1) solid $neutral-input;
     border-radius: toRem(12);
   }
-  &__ticket-icon{
+
+  &__ticket-icon {
     color: $green-01;
   }
-  &__ticket-text{
+
+  &__ticket-text {
     display: flex;
     flex-direction: column;
     gap: toRem(4);
     margin-right: auto;
   }
-  &__ticket-name{
+
+  &__ticket-name {
     font-size: $font-size-lg;
     font-weight: $font-weight-semibold;
     color: $neutral-primary;
   }
-  &__ticket-desc{
+
+  &__ticket-desc {
     font-size: $font-size-sm;
     font-weight: $font-weight-base;
     color: $neutral-secondary;
   }
 
   // Payment Section
-  &__payment{
+  &__payment {
     display: flex;
-    flex-direction: column;        
-    gap: toRem(32);        
+    flex-direction: column;
+    gap: toRem(32);
   }
-  &__payment-flight{
+
+  &__payment-flight {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: toRem(32);
   }
-  &__payment-flight-destination{
+
+  &__payment-flight-destination {
     display: flex;
     align-items: center;
     gap: toRem(16);
   }
-  &__payment-flight-icon{
+
+  &__payment-flight-icon {
     display: flex;
     align-items: center;
     gap: toRem(4);
   }
-  &__payment-flight-order{
+
+  &__payment-flight-order {
     font-size: $font-size-lg;
     font-weight: $font-weight-base;
     color: $neutral-secondary;
   }
-  &__payment-total{
+
+  &__payment-total {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: toRem(32);
   }
-  &__payment-total-text{
+
+  &__payment-total-text {
     font-size: $font-size-xl;
     font-weight: $font-weight-semibold;
     color: $neutral-primary;
   }
-  &__payment-link{
+
+  &__payment-link {
     color: $green-01;
     margin: 0 auto;
   }
 
   // Flight Section
-  &__flight{
+  &__flight {
     display: flex;
-    flex-direction: column;    
+    flex-direction: column;
     padding: toRem(24);
     gap: toRem(24);
     background: $white;
     border: toRem(1) solid $neutral-separator;
     border-radius: toRem(12);
   }
-  &__flight-header{
+
+  &__flight-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -185,107 +208,123 @@
     font-weight: $font-weight-bold;
     color: $neutral-primary;
   }
-  &__flight-summary{
-    display: flex;    
-    align-items: center;    
+
+  &__flight-summary {
+    display: flex;
+    align-items: center;
     gap: 24px;
   }
-  &__flight-summary-logo{
+
+  &__flight-summary-logo {
     display: flex;
     align-items: center;
     padding: toRem(12) toRem(24);
     border: toRem(1) solid $neutral-separator;
     border-radius: toRem(8);
   }
-  &__flight-summary-content{
-    display: flex;    
+
+  &__flight-summary-content {
+    display: flex;
     align-items: center;
     gap: toRem(16);
   }
-  &__flight-summary-schedule{
+
+  &__flight-summary-schedule {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: toRem(8);
     color: $neutral-primary;
 
-    &--sub{
+    &--sub {
       font-size: $font-size-xl;
       font-weight: $font-weight-base;
     }
   }
-  &__flight-summary-duration{
+
+  &__flight-summary-duration {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: toRem(8);
 
-    &--text{
+    &--text {
       font-size: $font-size-base;
       font-weight: $font-weight-base;
       color: $neutral-secondary;
     }
-    &--icon{
+
+    &--icon {
       display: flex;
       align-items: center;
       gap: toRem(4);
       color: $neutral-primary;
     }
   }
-  &__flight-inner{
+
+  &__flight-inner {
     display: flex;
     flex-direction: column;
     gap: toRem(32);
   }
-  &__flight-details{
+
+  &__flight-details {
     display: flex;
     align-items: flex-start;
     gap: toRem(32);
   }
-  &__flight-details-title{
+
+  &__flight-details-title {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: toRem(8);
-    &--time{
+
+    &--time {
       font-size: $font-size-xl;
       font-weight: $font-weight-bold;
       color: $neutral-primary;
     }
-    &--date{
+
+    &--date {
       font-size: $font-size-lg;
       font-weight: $font-weight-semibold;
       color: $neutral-secondary;
     }
   }
-  &__flight-details-content{
+
+  &__flight-details-content {
     display: flex;
     flex-direction: column;
     gap: toRem(16);
     flex: 1 1 0;
   }
-  &__flight-details-airport{
+
+  &__flight-details-airport {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: toRem(4);
-    &--name{
+
+    &--name {
       font-size: $font-size-base;
       font-weight: $font-weight-bold;
       color: $neutral-primary;
     }
-    &--terminal{
+
+    &--terminal {
       font-size: $font-size-base;
       font-weight: $font-weight-base;
       color: $neutral-secondary;
     }
   }
-  &__flight-details-amenities{
+
+  &__flight-details-amenities {
     display: flex;
     align-items: center;
     gap: toRem(12);
 
-    &--item{
+    &--item {
       display: flex;
       gap: toRem(8);
       font-size: $font-size-sm;
@@ -293,29 +332,34 @@
       color: $neutral-primary;
     }
   }
-  &__flight-details-plane{
+
+  &__flight-details-plane {
     display: flex;
     align-items: flex-start;
     gap: toRem(8);
-    &--type{
+
+    &--type {
       font-size: $font-size-base;
       font-weight: $font-weight-semibold;
       color: $neutral-primary;
     }
-    &--class{
+
+    &--class {
       font-size: $font-size-sm;
       font-weight: $font-weight-base;
       color: $neutral-primary;
     }
   }
-  &__flight-details-logo{
+
+  &__flight-details-logo {
     display: flex;
     align-items: center;
     padding: toRem(6) toRem(18);
     border: toRem(1) solid $neutral-separator;
     border-radius: toRem(8);
   }
-  &__flight-details-layover{
+
+  &__flight-details-layover {
     display: flex;
     padding-left: toRem(105);
     gap: toRem(8);
@@ -323,45 +367,52 @@
     font-weight: $font-weight-base;
     color: $neutral-secondary;
   }
-  &__flight-passenger-header{
+
+  &__flight-passenger-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: toRem(20);
     color: $neutral-primary;
   }
-  &__flight-passenger-desc{
+
+  &__flight-passenger-desc {
     display: flex;
     align-items: center;
-    gap: toRem(20);    
+    gap: toRem(20);
 
-    &--number{
+    &--number {
       font-size: $font-size-base;
       font-weight: $font-weight-semibold;
       color: $neutral-secondary;
     }
-    &--icon{
+
+    &--icon {
       display: flex;
       align-items: center;
       padding: toRem(10);
     }
-    &--button{
+
+    &--button {
       padding: toRem(3) toRem(16);
       background: $info-surface;
       border-radius: toRem(32);
     }
-    &--name{
+
+    &--name {
       font-size: $font-size-base;
       font-weight: $font-weight-semibold;
       color: $neutral-primary;
     }
   }
-  &__flight-passenger-detail{
+
+  &__flight-passenger-detail {
     display: flex;
     align-items: flex-start;
     gap: toRem(32);
   }
-  &__flight-passenger-benefit{
+
+  &__flight-passenger-benefit {
     display: flex;
     align-items: flex-start;
     gap: toRem(8);
@@ -369,19 +420,21 @@
     font-weight: $font-weight-semibold;
     color: $neutral-primary;
 
-    &--text{
+    &--text {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       gap: toRem(4);
-    }    
-    &--desc{
+    }
+
+    &--desc {
       font-size: $font-size-sm;
       font-weight: $font-weight-base;
       color: $neutral-secondary;
     }
   }
-  &__flight-information{
+
+  &__flight-information {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -390,7 +443,8 @@
     font-weight: $font-weight-base;
     color: $neutral-secondary;
   }
-  &__flight-manage{
+
+  &__flight-manage {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
@@ -402,22 +456,26 @@
     font-weight: $font-weight-semibold;
     color: $neutral-primary;
 
-    &--cancel{
+    &--cancel {
       color: $danger-main;
     }
   }
-  &__flight-manage-icon{
+
+  &__flight-manage-icon {
     color: $green-01;
   }
-  &__flight-manage-arrow{
+
+  &__flight-manage-arrow {
     color: $neutral-input;
     margin-left: auto;
   }
-  &__flight-help{
+
+  &__flight-help {
     display: flex;
     gap: toRem(16);
   }
-  &__flight-help-card{
+
+  &__flight-help-card {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
@@ -428,136 +486,160 @@
     border-radius: toRem(12);
     flex: 1 1 0;
   }
-  &__flight-help-icon{
+
+  &__flight-help-icon {
     color: $green-01;
   }
-  &__flight-help-text{
+
+  &__flight-help-text {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: toRem(4);
   }
-  &__flight-help-title{
+
+  &__flight-help-title {
     font-size: $font-size-base;
     font-weight: $font-weight-semibold;
     color: $neutral-primary;
   }
-  &__flight-help-subtitle{
+
+  &__flight-help-subtitle {
     font-size: $font-size-sm;
     font-weight: $font-weight-base;
     color: $neutral-secondary;
   }
-  &__flight-help-arrow{
+
+  &__flight-help-arrow {
     color: $neutral-input;
     margin: auto;
     margin-right: 0;
-  }  
+  }
 
   // Hotel Section
-  &__hotel{
+  &__hotel {
     display: flex;
-    flex-direction: column;    
+    flex-direction: column;
     padding: toRem(24);
     gap: toRem(24);
     background: $white;
     border: toRem(1) solid $neutral-separator;
     border-radius: toRem(12);
   }
-  &__hotel-summary{
+
+  &__hotel-summary {
     display: flex;
     gap: toRem(16);
   }
-  &__hotel-summary-image{
+
+  &__hotel-summary-image {
     object-fit: cover;
     border-radius: toRem(6);
   }
-  &__hotel-summary-text{
+
+  &__hotel-summary-text {
     display: flex;
     flex-direction: column;
     gap: toRem(12);
     flex: 1 1 0;
   }
-  &__hotel-summary-name{
+
+  &__hotel-summary-name {
     font-size: $font-size-xl;
     font-weight: $font-weight-semibold;
     color: $neutral-primary;
   }
-  &__hotel-summary-desc{
+
+  &__hotel-summary-desc {
     font-size: $font-size-xl;
     font-weight: $font-weight-base;
     color: $neutral-secondary;
   }
-  &__hotel-summary-confirmation{
+
+  &__hotel-summary-confirmation {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: toRem(4);  
+    gap: toRem(4);
   }
-  &__hotel-summary-id{
+
+  &__hotel-summary-id {
     font-size: $font-size-lg;
     font-weight: $font-weight-base;
     color: $neutral-secondary;
   }
-  &__hotel-summary-number{
+
+  &__hotel-summary-number {
     font-size: $font-size-xl;
     font-weight: $font-weight-semibold;
     color: $neutral-primary;
     line-height: $line-height-sm;
   }
-  &__hotel-date{
+
+  &__hotel-date {
     display: flex;
     align-items: flex-start;
     gap: toRem(24);
   }
-  &__hotel-regis{
+
+  &__hotel-regis {
     display: flex;
     align-items: flex-start;
     gap: toRem(12);
     flex: 1 1 0;
   }
-  &__hotel-regis-imagery{
+
+  &__hotel-regis-imagery {
     padding: toRem(10);
     border: toRem(1) solid $neutral-separator;
     border-radius: toRem(6);
   }
-  &__hotel-regis-title{
+
+  &__hotel-regis-title {
     font-size: $font-size-base;
     font-weight: $font-weight-base;
-    color: $neutral-subtle;    
+    color: $neutral-subtle;
   }
-  &__hotel-regis-content{
+
+  &__hotel-regis-content {
     display: flex;
     align-items: center;
     padding-top: toRem(12);
-    gap: toRem(12);        
+    gap: toRem(12);
   }
-  &__hotel-regis-date{
+
+  &__hotel-regis-date {
     font-size: $font-size-lg;
     font-weight: $font-weight-semibold;
-    color: $neutral-primary;    
+    color: $neutral-primary;
   }
-  &__hotel-regis-time{
+
+  &__hotel-regis-time {
     font-size: $font-size-lg;
     font-weight: $font-weight-base;
-    color: $neutral-secondary;    
+    color: $neutral-secondary;
   }
-  &__hotel-detail{
+
+  &__hotel-detail {
     display: flex;
     align-items: flex-start;
     gap: toRem(24);
   }
-  &__hotel-detail-item{
+
+  &__hotel-detail-item {
     display: flex;
-    flex-direction: column;    
+    flex-direction: column;
     gap: toRem(12);
     flex: 1 1 0;
   }
-  &__hotel-detail-title{
+
+  &__hotel-detail-title {
     font-size: $font-size-base;
     font-weight: $font-weight-base;
-    color: $neutral-subtle;    
+    color: $neutral-subtle;
   }
-  &__hotel-detail-content{
+
+  &__hotel-detail-content {
     display: flex;
     align-items: center;
     gap: toRem(12);
@@ -566,33 +648,38 @@
     color: $neutral-primary;
   }
 
-  &__hotel-location{
+  &__hotel-location {
     display: flex;
     flex-direction: column;
     gap: toRem(12);
   }
-  &__hotel-location-title{
+
+  &__hotel-location-title {
     font-size: $font-size-base;
     font-weight: $font-weight-base;
     color: $neutral-subtle;
   }
-  &__hotel-location-detail{
+
+  &__hotel-location-detail {
     display: flex;
     align-items: center;
     gap: toRem(16);
   }
-  &__hotel-location-text{
+
+  &__hotel-location-text {
     display: flex;
     align-items: flex-start;
     flex-direction: column;
     gap: toRem(8);
   }
-  &__hotel-location-name{
+
+  &__hotel-location-name {
     font-size: $font-size-lg;
     font-weight: $font-weight-semibold;
     color: $neutral-primary;
   }
-  &__hotel-location-pin{
+
+  &__hotel-location-pin {
     display: flex;
     align-items: center;
     gap: toRem(4);
@@ -600,16 +687,19 @@
     font-weight: $font-weight-base;
     color: $neutral-secondary;
   }
+
   &__hotel-location-map {
     position: relative;
     border-radius: toRem(16);
   }
+
   &__hotel-location-button {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
   }
+
   &__hotel-location-overlay {
     background-color: #041d2f;
     opacity: 0.4;
@@ -620,21 +710,25 @@
     top: 0%;
     bottom: 0%;
   }
-  &__hotel-facility{
+
+  &__hotel-facility {
     display: flex;
     flex-direction: column;
     gap: toRem(12);
   }
-  &__hotel-facility-title{
+
+  &__hotel-facility-title {
     font-size: $font-size-base;
     font-weight: $font-weight-base;
     color: $neutral-subtle;
   }
-  &__hotel-facility-list{
+
+  &__hotel-facility-list {
     display: flex;
     gap: toRem(12);
   }
-  &__hotel-facility-item{
+
+  &__hotel-facility-item {
     display: flex;
     align-items: flex-start;
     flex-direction: column;
@@ -647,42 +741,48 @@
     font-weight: $font-weight-base;
     color: $neutral-primary;
   }
-  &__hotel-facility-button{
+
+  &__hotel-facility-button {
     white-space: pre-wrap;
     padding: toRem(12) toRem(24);
     max-width: toRem(124);
   }
 
   // Car Section
-  &__car{
+  &__car {
     display: flex;
-    flex-direction: column;    
+    flex-direction: column;
     padding: toRem(24);
     gap: toRem(24);
     background: $white;
     border: toRem(1) solid $neutral-separator;
     border-radius: toRem(12);
   }
-  &__car-summary{
+
+  &__car-summary {
     display: flex;
     gap: toRem(16);
   }
-  &__car-summary-image{
+
+  &__car-summary-image {
     object-fit: cover;
     border-radius: toRem(6);
   }
-  &__car-summary-text{
+
+  &__car-summary-text {
     display: flex;
     flex-direction: column;
     gap: toRem(12);
     flex: 1 1 0;
   }
-  &__car-summary-name{
+
+  &__car-summary-name {
     font-size: $font-size-xl;
     font-weight: $font-weight-semibold;
     color: $neutral-primary;
   }
-  &__car-summary-brand{
+
+  &__car-summary-brand {
     display: flex;
     align-items: center;
     gap: toRem(8);
@@ -690,87 +790,103 @@
     font-weight: $font-weight-base;
     color: $neutral-primary;
   }
-  &__car-summary-brand--image{
+
+  &__car-summary-brand--image {
     border: toRem(1) solid $neutral-separator;
     border-radius: toRem(100);
   }
-  &__car-summary-confirmation{
+
+  &__car-summary-confirmation {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: toRem(4);  
+    gap: toRem(4);
   }
-  &__car-summary-id{
+
+  &__car-summary-id {
     font-size: $font-size-lg;
     font-weight: $font-weight-base;
     color: $neutral-secondary;
   }
-  &__car-summary-number{
+
+  &__car-summary-number {
     font-size: $font-size-xl;
     font-weight: $font-weight-semibold;
     color: $neutral-primary;
     line-height: $line-height-sm;
   }
-  &__car-date{
+
+  &__car-date {
     display: flex;
     align-items: flex-start;
     gap: toRem(24);
   }
-  &__car-regis{
+
+  &__car-regis {
     display: flex;
     align-items: flex-start;
     gap: toRem(12);
     flex: 1 1 0;
   }
-  &__car-regis-imagery{
+
+  &__car-regis-imagery {
     padding: toRem(10);
     border: toRem(1) solid $neutral-separator;
     border-radius: toRem(6);
   }
-  &__car-regis-title{
+
+  &__car-regis-title {
     font-size: $font-size-base;
     font-weight: $font-weight-base;
-    color: $neutral-subtle;    
+    color: $neutral-subtle;
   }
-  &__car-regis-content{
+
+  &__car-regis-content {
     display: flex;
     align-items: center;
     padding-top: toRem(12);
-    gap: toRem(12);        
+    gap: toRem(12);
   }
-  &__car-regis-date{
+
+  &__car-regis-date {
     font-size: $font-size-lg;
     font-weight: $font-weight-semibold;
-    color: $neutral-primary;    
+    color: $neutral-primary;
   }
-  &__car-regis-time{
+
+  &__car-regis-time {
     font-size: $font-size-lg;
     font-weight: $font-weight-base;
-    color: $neutral-secondary;    
+    color: $neutral-secondary;
   }
-  &__car-regis-desc{
+
+  &__car-regis-desc {
     padding-top: toRem(8);
     font-size: $font-size-sm;
     font-weight: $font-weight-base;
-    color: $neutral-primary;    
+    color: $neutral-primary;
   }
-  &__car-detail{
+
+  &__car-detail {
     display: flex;
     align-items: flex-start;
     gap: toRem(24);
   }
-  &__car-detail-item{
+
+  &__car-detail-item {
     display: flex;
-    flex-direction: column;    
+    flex-direction: column;
     gap: toRem(12);
     flex: 1 1 0;
   }
-  &__car-detail-title{
+
+  &__car-detail-title {
     font-size: $font-size-base;
     font-weight: $font-weight-base;
-    color: $neutral-subtle;    
+    color: $neutral-subtle;
   }
-  &__car-detail-content{
+
+  &__car-detail-content {
     display: flex;
     align-items: center;
     gap: toRem(12);
@@ -779,34 +895,39 @@
     color: $neutral-primary;
   }
 
-  &__car-location{
+  &__car-location {
     display: flex;
     flex-direction: column;
     gap: toRem(12);
   }
-  &__car-location-title{
+
+  &__car-location-title {
     font-size: $font-size-base;
     font-weight: $font-weight-base;
     color: $neutral-subtle;
   }
-  &__car-location-detail{
+
+  &__car-location-detail {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: toRem(16);
   }
-  &__car-location-text{
+
+  &__car-location-text {
     display: flex;
     align-items: flex-start;
     flex-direction: column;
     gap: toRem(8);
   }
-  &__car-location-name{
+
+  &__car-location-name {
     font-size: $font-size-lg;
     font-weight: $font-weight-semibold;
     color: $neutral-primary;
   }
-  &__car-location-pin{
+
+  &__car-location-pin {
     display: flex;
     align-items: center;
     gap: toRem(4);
@@ -814,16 +935,19 @@
     font-weight: $font-weight-base;
     color: $neutral-secondary;
   }
+
   &__car-location-map {
     position: relative;
     border-radius: toRem(16);
   }
+
   &__car-location-button {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
   }
+
   &__car-location-overlay {
     background-color: #041d2f;
     opacity: 0.4;
@@ -834,21 +958,25 @@
     top: 0%;
     bottom: 0%;
   }
-  &__car-facility{
+
+  &__car-facility {
     display: flex;
     flex-direction: column;
     gap: toRem(12);
   }
-  &__car-facility-title{
+
+  &__car-facility-title {
     font-size: $font-size-base;
     font-weight: $font-weight-base;
     color: $neutral-subtle;
   }
-  &__car-facility-list{
+
+  &__car-facility-list {
     display: flex;
     gap: toRem(12);
   }
-  &__car-facility-item{
+
+  &__car-facility-item {
     display: flex;
     align-items: flex-start;
     flex-direction: column;
@@ -861,14 +989,15 @@
     font-weight: $font-weight-base;
     color: $neutral-primary;
   }
-  &__car-facility-button{
+
+  &__car-facility-button {
     white-space: pre-wrap;
     padding: toRem(12) toRem(24);
     max-width: toRem(124);
   }
 
   // Reason Section  
-  &__reason-option{
+  &__reason-option {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -877,25 +1006,27 @@
     gap: toRem(16);
     border-bottom: toRem(1) solid $neutral-separator;
     font-size: $font-size-base;
-    font-weight: $font-weight-semibold;        
+    font-weight: $font-weight-semibold;
     cursor: pointer;
   }
-  &__reason-input{
+
+  &__reason-input {
     position: relative;
     top: unset;
     transform: unset;
-  }  
+  }
 
   // Terms Section
-  &__terms{
+  &__terms {
     display: flex;
-    flex-direction: column;        
+    flex-direction: column;
     padding: toRem(24);
     gap: toRem(24);
     border: toRem(1) solid $neutral-separator;
     border-radius: toRem(12);
   }
-  &__terms-header{
+
+  &__terms-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -904,75 +1035,88 @@
     font-weight: $font-weight-bold;
     color: $neutral-primary;
   }
-  &__terms-content{
+
+  &__terms-content {
     display: flex;
     flex-direction: column;
     gap: toRem(24);
     align-items: flex-start;
   }
-  &__terms-logo{
+
+  &__terms-logo {
     object-fit: cover;
   }
-  &__terms-text{
+
+  &__terms-text {
     font-size: $font-size-base;
     font-weight: $font-weight-base;
     color: $neutral-secondary;
   }
 
   // Confirm Section
-  &__confirm-preview{
+  &__confirm-preview {
     display: flex;
-    flex-direction: column;    
+    flex-direction: column;
     gap: toRem(12);
   }
-  &__confirm-preview-title{
+
+  &__confirm-preview-title {
     font-size: $font-size-base;
     font-weight: $font-weight-base;
     color: $neutral-subtle;
   }
-  &__confirm-preview-image{
+
+  &__confirm-preview-image {
     padding: toRem(14) toRem(41);
     border: toRem(1) solid $neutral-separator;
     border-radius: toRem(12);
-    &--hotel{
-    padding: toRem(4) toRem(14);
+
+    &--hotel {
+      padding: toRem(4) toRem(14);
     }
   }
-  &__confirm-preview-text{
+
+  &__confirm-preview-text {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: toRem(8);
     flex: 1 1 0;
   }
-  &__confirm-preview-name{
+
+  &__confirm-preview-name {
     font-size: $font-size-xl;
     font-weight: $font-weight-bold;
     color: $neutral-primary;
   }
-  &__confirm-preview-detail{
+
+  &__confirm-preview-detail {
     font-size: $font-size-lg;
     font-weight: $font-weight-semibold;
     color: $neutral-secondary;
   }
-  &__confirm-preview-brand{
+
+  &__confirm-preview-brand {
     display: flex;
     align-items: center;
     gap: toRem(8);
   }
-  &__confirm-preview-logo{
+
+  &__confirm-preview-logo {
     border: toRem(1) solid $neutral-separator;
     border-radius: toRem(100);
   }
-  &__confirm-preview-information{
+
+  &__confirm-preview-information {
     display: flex;
     align-items: center;
     gap: toRem(12);
     font-size: $font-size-sm;
     font-weight: $font-weight-base;
     color: $neutral-secondary;
-  }  
-  &__confirm-preview-button{
+  }
+
+  &__confirm-preview-button {
     display: flex;
     align-items: center;
     padding: toRem(3) toRem(16);
@@ -984,76 +1128,87 @@
     font-weight: $font-weight-semibold;
     color: $success-main;
   }
-  &__confirm-preview-dot{
+
+  &__confirm-preview-dot {
     width: toRem(5);
     height: toRem(5);
     background: $neutral-separator;
     border-radius: toRem(100);
   }
-  &__confirm-bill{
+
+  &__confirm-bill {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: toRem(8);
 
-    &--text{
+    &--text {
       font-size: $font-size-lg;
       font-weight: $font-weight-semibold;
       color: $neutral-secondary;
     }
-    &--bold{
+
+    &--bold {
       font-size: $font-size-lg;
       font-weight: $font-weight-bold;
       color: $neutral-primary;
     }
   }
-  &__confirm-wrapper{
+
+  &__confirm-wrapper {
     display: flex;
     align-items: center;
     gap: toRem(16);
   }
 
   // Modal
-  &__modal{
+  &__modal {
     margin: auto;
     top: 50%;
     max-width: toRem(604);
     transform: translateY(-50%) !important;
   }
-  &__modal-body{
+
+  &__modal-body {
     border: none;
     border-radius: toRem(16);
     padding: toRem(24);
     gap: toRem(40);
   }
-  &__modal-content{
+
+  &__modal-content {
     display: flex;
     flex-direction: column;
     align-items: center;
     padding: toRem(32) toRem(24) 0;
     gap: toRem(32);
   }
-  &__modal-image{
+
+  &__modal-image {
     padding: toRem(12);
     background: rgba($danger-main, .1);
     border-radius: toRem(120);
   }
-  &__modal-text{
+
+  &__modal-text {
     display: flex;
     flex-direction: column;
     gap: toRem(16);
     text-align: center;
   }
-  &__modal-desc{
+
+  &__modal-desc {
     font-size: $font-size-lg;
     font-weight: $font-weight-base;
     color: $neutral-secondary;
   }
-  &__modal-footer{
+
+  &__modal-footer {
     display: flex;
     gap: toRem(20);
   }
-  &__modal-button{
+
+  &__modal-button {
     flex: 1 1 0;
   }
 
@@ -1111,7 +1266,7 @@
         gap: toRem(12);
       }
 
-      &-tag{
+      &-tag {
         display: flex;
         align-items: center;
         padding: toRem(3) toRem(16);
@@ -1146,9 +1301,9 @@
         display: flex;
         flex-direction: column;
         gap: toRem(12);
-        color: $neutral-primary;        
+        color: $neutral-primary;
 
-        &-brand{
+        &-brand {
           display: flex;
           align-items: center;
           gap: toRem(8);
@@ -1156,11 +1311,11 @@
           color: $neutral-primary;
           @extend .fs-lg;
 
-          &-image{
+          &-image {
             border-radius: toRem(100);
           }
         }
-      }      
+      }
 
       &__info {
         display: flex;
@@ -1201,60 +1356,71 @@
           }
         }
       }
-    }    
+    }
   }
+
   &__confirmation-item {
     @include flex(row);
     gap: toRem(24);
   }
-  &__confirmation-preview-title{
+
+  &__confirmation-preview-title {
     font-size: $font-size-base;
     font-weight: $font-weight-base;
     color: $neutral-subtle;
   }
-  &__confirmation-preview-image{
+
+  &__confirmation-preview-image {
     padding: toRem(14) toRem(41);
     border: toRem(1) solid $neutral-separator;
     border-radius: toRem(12);
-    &--hotel{
-    padding: toRem(4) toRem(14);
+
+    &--hotel {
+      padding: toRem(4) toRem(14);
     }
   }
-  &__confirmation-preview-text{
+
+  &__confirmation-preview-text {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: toRem(8);
     flex: 1 1 0;
   }
-  &__confirmation-preview-name{
+
+  &__confirmation-preview-name {
     font-size: $font-size-xl;
     font-weight: $font-weight-bold;
     color: $neutral-primary;
   }
-  &__confirmation-preview-detail{
+
+  &__confirmation-preview-detail {
     font-size: $font-size-lg;
     font-weight: $font-weight-semibold;
     color: $neutral-secondary;
   }
-  &__confirmation-preview-brand{
+
+  &__confirmation-preview-brand {
     display: flex;
     align-items: center;
     gap: toRem(8);
   }
-  &__confirmation-preview-logo{
+
+  &__confirmation-preview-logo {
     border: toRem(1) solid $neutral-separator;
     border-radius: toRem(100);
   }
-  &__confirmation-preview-information{
+
+  &__confirmation-preview-information {
     display: flex;
     align-items: center;
     gap: toRem(12);
     font-size: $font-size-sm;
     font-weight: $font-weight-base;
     color: $neutral-secondary;
-  }  
-  &__confirmation-preview-button{
+  }
+
+  &__confirmation-preview-button {
     display: flex;
     align-items: center;
     padding: toRem(3) toRem(16);
@@ -1266,34 +1432,39 @@
     font-weight: $font-weight-semibold;
     color: $success-main;
   }
-  &__confirmation-preview-dot{
+
+  &__confirmation-preview-dot {
     width: toRem(5);
     height: toRem(5);
     background: $neutral-separator;
     border-radius: toRem(100);
   }
-  &__confirmation-bill{
+
+  &__confirmation-bill {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: toRem(8);
 
-    &--text{
+    &--text {
       font-size: $font-size-lg;
       font-weight: $font-weight-semibold;
       color: $neutral-secondary;
     }
-    &--bold{
+
+    &--bold {
       font-size: $font-size-lg;
       font-weight: $font-weight-bold;
       color: $neutral-primary;
     }
   }
-  &__confirmation-wrapper{
+
+  &__confirmation-wrapper {
     display: flex;
     align-items: center;
     gap: toRem(16);
   }
+
   &__confirmation-item-brand {
     padding: toRem(9) toRem(28);
     @include flex(column, center, center);
@@ -1309,9 +1480,11 @@
       max-height: 100%;
     }
   }
+
   &__confirmation-item-title {
     color: $neutral-primary;
   }
+
   &__confirmation-item-details {
     @include flex(row, center);
     gap: toRem(12);
@@ -1319,6 +1492,7 @@
     color: $neutral-secondary;
     margin-top: toRem(12);
   }
+
   &__confirmation-item-details-bullet {
     width: 5px;
     height: 5px;

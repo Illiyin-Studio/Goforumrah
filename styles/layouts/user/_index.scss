@@ -1,0 +1,19 @@
+@import "header";
+@import "sidebar";
+
+.user-layout {
+  width: 100%;
+  @include flex(row, stretch);
+  gap: toRem(24);
+
+  .user-layout-sidebar {
+    flex: 0 0 auto;
+    width: 326px;
+    padding: toRem(24);
+  }
+
+  .user-layout-content {
+    flex: 1;
+    padding-bottom: toRem(80);
+  }
+}
