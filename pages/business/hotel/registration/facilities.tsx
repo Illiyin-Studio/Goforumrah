@@ -3,6 +3,7 @@ import React from 'react'
 import Navbar from '@/components/layout/navbar'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import alertInfo from '@/assets/images/alert_info.svg'
+import Link from 'next/link'
 
 const facilities = () => {
   return (
@@ -15,13 +16,19 @@ const facilities = () => {
               <div className='col'>
                 <ul className="hotel-registration__step-list">
                   <li className="hotel-registration__step-list-item hotel-registration__step-list-item--visited">
-                    <span className='hotel-registration__step-number hotel-registration__step-number--visited'>1</span> Basic info
+                    <Link href='/business/hotel/registration/basicinfo/'>
+                      <span className='hotel-registration__step-number hotel-registration__step-number--visited'>1</span> Basic info
+                    </Link>
                   </li>
                   <li className="hotel-registration__step-list-item hotel-registration__step-list-item--visited">
-                    <span className='hotel-registration__step-number hotel-registration__step-number--visited'>2</span> Layout
+                    <Link href='/business/hotel/registration/layoutpricing/'>
+                      <span className='hotel-registration__step-number hotel-registration__step-number--visited'>2</span> Layout
+                    </Link>
                   </li>
                   <li className="hotel-registration__step-list-item hotel-registration__step-list-item--active">
-                    <span className='hotel-registration__step-number hotel-registration__step-number--active'>3</span> Facilities
+                    <Link href='/business/hotel/registration/facilities/'>
+                      <span className='hotel-registration__step-number hotel-registration__step-number--active'>3</span> Facilities
+                    </Link>
                   </li>
                   <li className="hotel-registration__step-list-item">
                     <span className='hotel-registration__step-number'>4</span> Amenities
@@ -224,7 +231,7 @@ const facilities = () => {
                     <a href='#' className='hotel-registration__button-draft'>Save as draft</a>
                     <div className='hotel-registration__button-list-group'>
                       <button className='button goform-button goform-button--outline-green goform-button--large-text hotel-registration__button-list-item'>Cancel</button>
-                      <button className='button goform-button goform-button--fill-green goform-button--large-text hotel-registration__button-list-item'>Continue</button>
+                      <Link href='/business/hotel/registration/amenities/' className='button goform-button goform-button--fill-green goform-button--large-text hotel-registration__button-list-item'>Continue</Link>
                     </div>
                   </div>
                 </form>

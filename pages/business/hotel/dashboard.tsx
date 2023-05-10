@@ -3,6 +3,7 @@ import React from 'react'
 import Navbar from '@/components/layout/navbar'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import hotelImage from '@/assets/images/icon_hotel.svg'
+import Link from 'next/link'
 
 const Dashboard = () => {
   return (
@@ -18,7 +19,7 @@ const Dashboard = () => {
                 <p className='hotel-dashboard__empty-caption'>
                   There are still no properties listed, you can enter them below and share your properties
                 </p>
-                <a href="#" className="btn goform-button goform-button--fill-green hotel-dashboard__empty-button">List your property</a>
+                <Link href="/business/hotel/selectcategory/" className="btn goform-button goform-button--fill-green hotel-dashboard__empty-button">List your property</Link>
               </div>
             </div>
           </div>
