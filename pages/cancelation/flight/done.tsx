@@ -114,9 +114,9 @@ const Done = () => {
             </div>
           </div>
           <div className="cancelation__confirmation-top-buttons">
-            <button className="btn btn-lg btn-outline-success">              
+            <Link href="/search/flights/" className="btn btn-lg btn-outline-success">              
               <span>Find another flight</span>
-            </button>
+            </Link>
             <button className="btn btn-lg btn-success">
               <span>Back to home</span>
             </button>

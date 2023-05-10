@@ -83,7 +83,7 @@ const LoginModal = () => {
                         </div>
                       </div>
                       <div className="login-modal__cta-link">
-                        <a type="button" onClick={() => router.push('/business/signin')} data-bs-dismiss="modal" className="link link-green-01">I’m a Travel Agency</a>
+                        <a type="button" data-bs-dismiss="modal" className="link link-green-01">I’m a Travel Agency</a>
                       </div>
                       <div className="login-modal__or-divider">or use one of these options</div>
                       <div className="login-modal__login-options">

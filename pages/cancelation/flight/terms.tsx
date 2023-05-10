@@ -147,7 +147,7 @@ const Reason = () => {
           <label htmlFor="agreeTermsCondition" className="form-check-label">Yes, I agree to the terms and conditions</label>
         </div>
         <div className="cancelation__card-footer">
-          <button className="btn btn-lg btn-success">Continue</button>
+          <Link href="/cancelation/flight/confirm/" className="btn btn-lg btn-success">Continue</Link>
         </div>
       </form>
     </>

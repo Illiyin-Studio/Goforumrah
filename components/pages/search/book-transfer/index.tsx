@@ -86,15 +86,15 @@ const CarType = () => {
 
 const CarList = () => {
   const types = [
-    { image: carListImage, name: 'Mercedez-Benz E-Class Estate', location: 'Jeddah - King Abdulaziz International Airport', price: '$100.00'},    
-    { image: carListImage, name: 'Mercedez-Benz E-Class Estate', location: 'Jeddah - King Abdulaziz International Airport', price: '$100.00'},    
-    { image: carListImage, name: 'Mercedez-Benz E-Class Estate', location: 'Jeddah - King Abdulaziz International Airport', price: '$100.00'},    
-    { image: carListImage, name: 'Mercedez-Benz E-Class Estate', location: 'Jeddah - King Abdulaziz International Airport', price: '$100.00'},    
-    { image: carListImage, name: 'Mercedez-Benz E-Class Estate', location: 'Jeddah - King Abdulaziz International Airport', price: '$100.00'},    
-    { image: carListImage, name: 'Mercedez-Benz E-Class Estate', location: 'Jeddah - King Abdulaziz International Airport', price: '$100.00'},    
-    { image: carListImage, name: 'Mercedez-Benz E-Class Estate', location: 'Jeddah - King Abdulaziz International Airport', price: '$100.00'},    
-    { image: carListImage, name: 'Mercedez-Benz E-Class Estate', location: 'Jeddah - King Abdulaziz International Airport', price: '$100.00'},    
-    { image: carListImage, name: 'Mercedez-Benz E-Class Estate', location: 'Jeddah - King Abdulaziz International Airport', price: '$100.00'},    
+    { image: carListImage, name: 'Mercedez-Benz E-Class Estate', location: 'Jeddah - King Abdulaziz International Airport', price: '$100.00', linkURL: '/booking/book-transfer/'},    
+    { image: carListImage, name: 'Mercedez-Benz E-Class Estate', location: 'Jeddah - King Abdulaziz International Airport', price: '$100.00', linkURL: '/booking/book-transfer/'},    
+    { image: carListImage, name: 'Mercedez-Benz E-Class Estate', location: 'Jeddah - King Abdulaziz International Airport', price: '$100.00', linkURL: '/booking/book-transfer/'},    
+    { image: carListImage, name: 'Mercedez-Benz E-Class Estate', location: 'Jeddah - King Abdulaziz International Airport', price: '$100.00', linkURL: '/booking/book-transfer/'},    
+    { image: carListImage, name: 'Mercedez-Benz E-Class Estate', location: 'Jeddah - King Abdulaziz International Airport', price: '$100.00', linkURL: '/booking/book-transfer/'},    
+    { image: carListImage, name: 'Mercedez-Benz E-Class Estate', location: 'Jeddah - King Abdulaziz International Airport', price: '$100.00', linkURL: '/booking/book-transfer/'},    
+    { image: carListImage, name: 'Mercedez-Benz E-Class Estate', location: 'Jeddah - King Abdulaziz International Airport', price: '$100.00', linkURL: '/booking/book-transfer/'},    
+    { image: carListImage, name: 'Mercedez-Benz E-Class Estate', location: 'Jeddah - King Abdulaziz International Airport', price: '$100.00', linkURL: '/booking/book-transfer/'},    
+    { image: carListImage, name: 'Mercedez-Benz E-Class Estate', location: 'Jeddah - King Abdulaziz International Airport', price: '$100.00', linkURL: '/booking/book-transfer/'},    
   ]
 
   return (
