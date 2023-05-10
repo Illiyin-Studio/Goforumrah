@@ -517,19 +517,19 @@ const InspirationTripSection = () => {
               image={featuredBlog1}
               title="7 unique stays for your next Arabican holiday"
               description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-              linkURL="#" />
+              linkURL="/blog/" />
           </div>
           <div className="col-3">
             <ArticleCard
               image={featuredBlog2}
               title="The 9 most beautiful cities for autumn travel"
-              linkURL="#" />
+              linkURL="/blog/" />
           </div>
           <div className="col-3">
             <ArticleCard
               image={featuredBlog3}
               title="The top 10 places to celebrate Islamic New year"
-              linkURL="#" />
+              linkURL="/blog/" />
           </div>
         </div>
         <div className="homepage__inspiration-trip-cta">
