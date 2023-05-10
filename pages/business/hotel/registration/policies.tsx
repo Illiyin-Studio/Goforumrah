@@ -5,6 +5,7 @@ import { BlurPlaceholderImage } from '@/components/elements/images'
 import alertInfo from '@/assets/images/alert_info.svg'
 import SVGIcon from '@/components/elements/icons'
 import { Icons } from '@/types/enums'
+import Link from 'next/link'
 
 const policies = () => {
   return (
@@ -17,22 +18,34 @@ const policies = () => {
               <div className='col'>
                 <ul className="hotel-registration__step-list">
                   <li className="hotel-registration__step-list-item hotel-registration__step-list-item--visited">
-                    <span className='hotel-registration__step-number hotel-registration__step-number--visited'>1</span> Basic info
+                    <Link href='/business/hotel/registration/basicinfo/'>
+                      <span className='hotel-registration__step-number hotel-registration__step-number--visited'>1</span> Basic info
+                    </Link>
                   </li>
                   <li className="hotel-registration__step-list-item hotel-registration__step-list-item--visited">
-                    <span className='hotel-registration__step-number hotel-registration__step-number--visited'>2</span> Layout
+                    <Link href='/business/hotel/registration/layoutpricing/'>
+                      <span className='hotel-registration__step-number hotel-registration__step-number--visited'>2</span> Layout
+                    </Link>
                   </li>
                   <li className="hotel-registration__step-list-item hotel-registration__step-list-item--visited">
-                    <span className='hotel-registration__step-number hotel-registration__step-number--visited'>3</span> Facilities
+                    <Link href='/business/hotel/registration/facilities/'>
+                      <span className='hotel-registration__step-number hotel-registration__step-number--visited'>3</span> Facilities
+                    </Link>
                   </li>
                   <li className="hotel-registration__step-list-item hotel-registration__step-list-item--visited">
-                    <span className='hotel-registration__step-number hotel-registration__step-number--visited'>4</span> Amenities
+                    <Link href='/business/hotel/registration/amenities/'>
+                      <span className='hotel-registration__step-number hotel-registration__step-number--visited'>4</span> Amenities
+                    </Link>
                   </li>
                   <li className="hotel-registration__step-list-item hotel-registration__step-list-item--visited">
-                    <span className='hotel-registration__step-number hotel-registration__step-number--visited'>5</span> Photos
+                    <Link href='/business/hotel/registration/photos/'>
+                      <span className='hotel-registration__step-number hotel-registration__step-number--visited'>5</span> Photos
+                    </Link>
                   </li>
                   <li className="hotel-registration__step-list-item hotel-registration__step-list-item--active">
-                    <span className='hotel-registration__step-number hotel-registration__step-number--active'>6</span> Policies
+                    <Link href='/business/hotel/registration/policies/'>
+                      <span className='hotel-registration__step-number hotel-registration__step-number--active'>6</span> Policies
+                    </Link>
                   </li>
                   <li className="hotel-registration__step-list-item">
                     <span className='hotel-registration__step-number'>7</span> Payment
