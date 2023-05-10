@@ -44,12 +44,24 @@
       flex-wrap: nowrap;
     }
 
-    &--active {
-      border-left: 2px solid $green-01;
+    a {
+      font-weight: 400;
     }
 
+    &--active {
+      border-left: 2px solid $green-01;
+      
+      a {
+        font-weight: 600;
+      }
+    }
+    
     &--visited {
       border-left: 2px solid $blue-whale-01;
+      
+      a {
+        font-weight: 600;
+      }
     }
   }
 
