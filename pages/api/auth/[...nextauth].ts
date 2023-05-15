@@ -4,6 +4,8 @@ import GoogleProvider from 'next-auth/providers/google'
 import FacebookProvider from 'next-auth/providers/facebook'
 // import EmailProvider from 'next-auth/providers/email'
 
+const BASE_URL = process.env.NEXT_PUBLIC_API_DOMAIN
+
 // For more information on each option (and a full list of options) go to
 // https://next-auth.js.org/configuration/options
 export const authOptions: NextAuthOptions = {
@@ -23,24 +25,18 @@ export const authOptions: NextAuthOptions = {
         password: { label: 'Password', type: 'password' }
       },
       async authorize(credentials, req) {
-        // You need to provide your own logic here that takes the credentials
-        // submitted and returns either a object representing a user or value
-        // that is false/null if the credentials are invalid.
-        // e.g. return { id: 1, name: 'J Smith', email: 'jsmith@example.com' }
-        // You can also use the `req` object to obtain additional parameters
-        // (i.e., the request IP address)
-        const res = await fetch('/loginendpoint', {
+        const res = await fetch(BASE_URL + '/customer/store', {
           method: 'POST',
           body: JSON.stringify(credentials),
           headers: { 'Content-Type': 'application/json' }
         })
-        const user = await res.json()
 
-        // If no error and we have user data, return it
-        if (res.ok && user) {
-          return user
+        const data = await res.json()
+
+        if (res.ok && data) {
+          return data
         }
-        // Return null if user data could not be retrieved
+
         return null
       },
     }),
@@ -49,7 +45,7 @@ export const authOptions: NextAuthOptions = {
       name: 'Signup',
       type: 'credentials',
       credentials: {
-        username: { label: 'Username', type: 'text', placeholder: 'jsmith' },
+        username: { label: 'Username', type: 'text' },
         password: { label: 'Password', type: 'password' }
       },
       async authorize(credentials, req) {

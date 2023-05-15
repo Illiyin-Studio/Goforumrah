@@ -55,6 +55,7 @@ import popularTour1 from '@/assets/images/popular_tour_package_1.png'
 import popularTour2 from '@/assets/images/popular_tour_package_2.png'
 import popularTour3 from '@/assets/images/popular_tour_package_3.png'
 import popularTour4 from '@/assets/images/popular_tour_package_4.png'
+import { getCsrfToken } from 'next-auth/react'
 
 interface IProps {
   query: {
@@ -73,7 +74,7 @@ const header: {
     title: 'Find your next stay',
     description: 'Search low prices on hotels, homes and much more...',
     cover: headerCoverHotel,
-    
+
   },
   [Services.Flights]: {
     title: 'Find the best flight',
@@ -93,6 +94,8 @@ const header: {
 }
 
 const Home = (props: IProps) => {
+  console.log(props);
+
   const router = useRouter()
   const { query } = props
   const { search } = query
@@ -542,6 +545,5 @@ const InspirationTripSection = () => {
     </section>
   )
 }
-
 
 export default Home

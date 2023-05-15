@@ -1,3 +1,4 @@
+import { useSession } from 'next-auth/react'
 import { useState, useEffect } from 'react'
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_DOMAIN
@@ -5,29 +6,39 @@ const BASE_URL = process.env.NEXT_PUBLIC_API_DOMAIN
 const useFetch = (endpoint: RequestInfo | URL, option?: RequestInit) => {
   const [data, setData] = useState<{ data: any, error: Boolean }>({ data: null, error: false })
   const [loading, setLoading] = useState<Boolean>(false)
+  const headers: HeadersInit = { 'Content-Type': 'application/json' }
 
   useEffect(() => {
-    (async () => {
-      setLoading(true)
+    const abortController = new AbortController()
+    const signal = abortController.signal
 
-      try {
-        const response = await fetch(BASE_URL + endpoint, option || {})
-        if (response.status !== 200) throw new Error(response.statusText || `Error while fetching with ${response.status} code`)
+      ; (async () => {
+        try {
+          setLoading(true)
 
-        // TODO: Just general helper, update it when the API is ready
-        const data = await response.json()
+          const response = await fetch(BASE_URL + endpoint, { ...(option || {}), ...headers })
+          if (response.status !== 200) throw new Error(response.statusText || `Error while fetching with ${response.status} code`)
 
-        // const json = await response.json()
-        // const { status, data, message } = json
-        // if (!status) throw new Error(message)
+          const { data, success, status_code } = await response.json()
+          if (status_code !== 200) throw new Error(`Error while fetching with ${response.status} status code`)
 
-        setData((prevState) => ({ ...prevState, data }))
-      } catch (error) {
-        setData((prevState) => ({ ...prevState, error: typeof error === 'string' ? error || 'Unknown error' : (error.code || error.message || 'Unknown error') }))
-      } finally {
-        setLoading(false)
-      }
-    })()
+          if (!signal.aborted) {
+            setData((prevState) => ({ ...prevState, data }))
+          }
+        } catch (error) {
+          if (!signal.aborted) {
+            setData((prevState) => ({ ...prevState, error: true, data: typeof error === 'string' ? error || 'Unknown error' : (error.code || error.message || 'Unknown error') }))
+          }
+        } finally {
+          if (!signal.aborted) {
+            setLoading(false)
+          }
+        }
+      })()
+
+    return () => {
+      abortController.abort()
+    }
   }, [])
 
   return { data, loading }
