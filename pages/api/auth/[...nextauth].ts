@@ -17,21 +17,23 @@ export const authOptions: NextAuthOptions = {
        }),
     */
     CredentialsProvider({
-      id: 'login',
-      name: 'Login',
+      id: 'credentials',
+      name: 'Credentials',
       type: 'credentials',
       credentials: {
-        username: { label: 'Username', type: 'text', placeholder: 'jsmith' },
+        email: { label: 'Email Address', type: 'email' },
         password: { label: 'Password', type: 'password' }
       },
       async authorize(credentials, req) {
-        const res = await fetch(BASE_URL + '/customer/store', {
+        const res = await fetch(BASE_URL + '/customer/login', {
           method: 'POST',
           body: JSON.stringify(credentials),
           headers: { 'Content-Type': 'application/json' }
         })
 
-        const data = await res.json()
+        const { data, errors } = await res.json()
+
+        if (errors) throw errors
 
         if (res.ok && data) {
           return data
@@ -77,20 +79,20 @@ export const authOptions: NextAuthOptions = {
   ],
   callbacks: {
     async jwt({ token, user, account, profile, isNewUser }) {
-      if (['google', 'facebook'].includes(account.provider)) {
-        const res = await fetch('/loginendpoint', {
-          method: 'POST',
-          body: JSON.stringify({ userId: account.userId }),
-          headers: { 'Content-Type': 'application/json' }
-        })
-        const { token: serverJWT } = await res.json()
-        token.serverJWT = serverJWT
-      }
+      console.log(user, account);
+
+      // if (['google', 'facebook'].includes(account.provider)) {
+      //   const res = await fetch('/loginendpoint', {
+      //     method: 'POST',
+      //     body: JSON.stringify({ userId: account.userId }),
+      //     headers: { 'Content-Type': 'application/json' }
+      //   })
+      //   const { token: serverJWT } = await res.json()
+      //   token.serverJWT = serverJWT
+      // }
 
       if (user) {
-        if (account?.accessToken) {
-          token.accessToken = account.accessToken
-        }
+        token.accessToken = user.token
       }
 
       return token

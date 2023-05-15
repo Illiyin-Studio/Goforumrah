@@ -5,7 +5,7 @@ declare module "next-auth" {
    * The shape of the returned object in the OAuth providers' profile callback, available in the jwt and session callbacks, or the second parameter of the session callback, when using a database.
    */
   interface User {
-    access_token?: string
+    token?: string
   }
 
   /**
