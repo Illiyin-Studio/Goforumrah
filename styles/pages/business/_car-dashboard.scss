@@ -55,6 +55,12 @@
     }
 
     &__step-card{
+      
+      // @include media-breakpoint-down(sm){
+      //   display: flex;
+      //   gap: toRem(24);
+      // }
+      
 
       &--link{
         cursor: pointer;
@@ -78,6 +84,7 @@
         padding: toRem(24);
         border: 1px solid $neutral-input;
         border-radius: toRem(16);
+        margin-bottom: toRem(24);
       }
 
       &--title{
