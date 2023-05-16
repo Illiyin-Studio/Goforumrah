@@ -1,12 +1,16 @@
 import React, { useState } from 'react'
 import SVGIcon from '../elements/icons'
 import { Icons } from '@/types/enums'
+import { getCsrfToken } from 'next-auth/react'
+import useFetch from '@/hooks/useFetch'
+import { useForm } from 'react-hook-form'
 
 type wizardStep = 'email' | 'password'
 
-const CreateAccountModal = () => {
+const CreateAccountModal = ({ csrfToken }) => {
   const [activeStep, setActiveStep] = useState<wizardStep>('email')
   const [isSignupSuccess, setIsSignupSuccess] = useState<boolean>(false)
+  const { register, handleSubmit, formState: { errors, isLoading } } = useForm()
 
   const handleNextStep = () => {
     const nextSteps = {
@@ -42,7 +46,7 @@ const CreateAccountModal = () => {
             <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close" />
           </div>
           <div className="modal-body">
-            <form action="" onSubmit={handleFormSubmission}>
+            <form onSubmit={handleSubmit(handleFormSubmission)}>
               {isSignupSuccess ? (
                 <div className="create-account-modal__success">
                   <div className="create-account-modal__success-icon">
@@ -66,11 +70,11 @@ const CreateAccountModal = () => {
                       <div className="create-account-modal__form">
                         <div>
                           <label className="form-label">Agency Name</label>
-                          <input type="text" placeholder="Enter your agency name" className="form-control" />
+                          <input {...register('agencyName', { required: true })} type="text" placeholder="Enter your agency name" className="form-control" />
                         </div>
                         <div>
                           <label className="form-label">Email Address</label>
-                          <input type="email" placeholder="Enter your email here" className="form-control" />
+                          <input {...register('emailAddress', { required: true })} type="email" placeholder="Enter your email here" className="form-control" />
                         </div>
                         <div>
                           <label className="form-label">Phone Number</label>
@@ -137,6 +141,17 @@ const PasswordField = (props: PasswordFieldProps) => {
       <input type={open ? 'text' : 'password'} placeholder={props.placeholder} /* value={props.value} onChange={props.onChange} */ className="form-control" />
     </div>
   )
+}
+
+export async function getServerSideProps(context) {
+  const csrfToken = await getCsrfToken(context)
+  console.log(csrfToken);
+
+  return {
+    props: {
+      csrfToken: await getCsrfToken(context),
+    },
+  };
 }
 
 export default CreateAccountModal

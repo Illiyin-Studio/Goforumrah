@@ -1,36 +1,80 @@
+import { getSession, useSession } from 'next-auth/react'
 import { useState, useEffect } from 'react'
+import axios from 'axios'
+import https from 'https'
+
+const httpsAgent = new https.Agent({
+  rejectUnauthorized: false,
+})
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_DOMAIN
+const AXIOS_CONFIG = {
+  httpsAgent
+}
 
-const useFetch = (endpoint: RequestInfo | URL, option?: RequestInit) => {
-  const [data, setData] = useState<{ data: any, error: Boolean }>({ data: null, error: false })
+const useFetch = (url: string, method: string, payload?: any, authorized?: boolean) => {
+  const [data, setData] = useState<any>(null)
+  const [error, setError] = useState<string>('')
+  const [ok, setOK] = useState<boolean>(false)
   const [loading, setLoading] = useState<Boolean>(false)
 
   useEffect(() => {
-    (async () => {
-      setLoading(true)
+    setOK(!!error)
+  }, [error])
 
-      try {
-        const response = await fetch(BASE_URL + endpoint, option || {})
-        if (response.status !== 200) throw new Error(response.statusText || `Error while fetching with ${response.status} code`)
+  useEffect(() => {
+    const abortController = new AbortController()
+    const signal = abortController.signal
 
-        // TODO: Just general helper, update it when the API is ready
-        const data = await response.json()
+      ; (async () => {
+        try {
+          setLoading(true)
 
-        // const json = await response.json()
-        // const { status, data, message } = json
-        // if (!status) throw new Error(message)
+          const authorization = authorized && await getSession()
 
-        setData((prevState) => ({ ...prevState, data }))
-      } catch (error) {
-        setData((prevState) => ({ ...prevState, error: typeof error === 'string' ? error || 'Unknown error' : (error.code || error.message || 'Unknown error') }))
-      } finally {
-        setLoading(false)
-      }
-    })()
-  }, [])
+          const response = await axios({
+            ...AXIOS_CONFIG,
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': authorization && authorization?.user?.accessToken
+            },
+            url: BASE_URL + url,
+            method,
+            data: payload
+          }).then((response) => {
+            return {
+              status: response.status,
+              data: response.data
+            }
+          }).catch((error) => {
+            return {
+              status: error.status,
+              data: error.response
+            }
+          })
 
-  return { data, loading }
+          const { data } = response
+
+          if (!signal.aborted) {
+            setData((prevState) => ({ ...prevState, data }))
+          }
+        } catch (error) {
+          if (!signal.aborted) {
+            setError(typeof error === 'string' ? error || 'Unknown error' : (error?.code || error?.message || 'Unknown error'))
+          }
+        } finally {
+          if (!signal.aborted) {
+            setLoading(false)
+          }
+        }
+      })()
+
+    return () => {
+      abortController.abort()
+    }
+  }, [url, method, payload, authorized])
+
+  return { error, ok, data, loading }
 }
 
 export default useFetch

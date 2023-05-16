@@ -3,6 +3,8 @@ import SVGIcon from '../elements/icons'
 import { Icons } from '@/types/enums'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
+import { useForm } from 'react-hook-form'
+import { signIn, useSession } from 'next-auth/react'
 
 type wizardStep = 'email' | 'password' | 'forgot' | 'emailAgent' | 'passwordAgent'
 
@@ -11,14 +13,18 @@ const LoginModal = () => {
   const [activeStep, setActiveStep] = useState<wizardStep>('email')
   const [isSigninSuccess, setIsSigninSuccess] = useState<boolean>(false)
   const [isTravelAgent, setIsTravelAgent] = useState<boolean>(false)
+  const { register, handleSubmit, reset, formState, getValues, getFieldState } = useForm()
 
   const handleNextStep = () => {
     const nextSteps = {
       'email': 'password'
     }
 
+    const { invalid } = getFieldState('email')
+    const { email } = getValues()
+
     const nextStep = nextSteps[activeStep]
-    nextStep && setActiveStep(nextStep)
+    if (nextStep && email && !invalid) setActiveStep(nextStep)
   }
   const handleNextStepAgent = () => {
     const nextSteps = {
@@ -43,10 +49,16 @@ const LoginModal = () => {
     previousStep && setActiveStep(previousStep)
   }
 
-  const handleFormSubmission = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
+  const handleLogin = async (values) => {
+    const { error, ok, status } = await signIn('credentials', {
+      ...values,
+      redirect: false
+    })
 
-    setIsSigninSuccess(true)
+    if (ok && status == 200) {
+      reset()
+      setIsSigninSuccess(true)
+    }
   }
 
   return (
@@ -57,7 +69,7 @@ const LoginModal = () => {
             <div className="flex-grow-1 text-center text-neutral-primary fs-lg fw-bold">
               {activeStep === 'email' && 'Sign in or create an account'}
               {activeStep === 'emailAgent' && 'Sign in or create an account'}
-            </div>            
+            </div>
             <button
               type="button"
               onClick={() => setTimeout(() => {
@@ -66,7 +78,7 @@ const LoginModal = () => {
               className="btn-close" data-bs-dismiss="modal" aria-label="Close" />
           </div>
           <div className="modal-body">
-            <form action="" onSubmit={handleFormSubmission}>
+            <form onSubmit={handleSubmit(handleLogin)}>
               {isSigninSuccess ? (
                 <div className="login-modal__success">
                   <div className="login-modal__success-icon">
@@ -74,7 +86,7 @@ const LoginModal = () => {
                   </div>
                   <div>
                     <h4 className="login-modal__title">Check your inbox</h4>
-                    <div className="login-modal__subtitle">We've just emailed a verification link to <span className="fw-bold">john.doe@gmail.com</span>. Once it arrives, it will be valid for 10 minutes.</div>
+                    <div className="login-modal__subtitle">We've just emailed a verification link to <span className="fw-bold">{(getValues()).email}</span>. Once it arrives, it will be valid for 10 minutes.</div>
                   </div>
                   <div className="align-self-stretch d-flex flex-column align-items-stretch">
                     <button type="button" onClick={() => {
@@ -93,7 +105,7 @@ const LoginModal = () => {
                       <div className="login-modal__form">
                         <div>
                           <label className="form-label">Email Address</label>
-                          <input type="email" placeholder="Enter your email here" className="form-control" />
+                          <input {...register('email', { required: true })} type="email" placeholder="Enter your email here" className="form-control" />
                         </div>
                         <div className="d-flex flex-column align-items-stretch">
                           <button type="button" onClick={handleNextStep} className="btn btn-success">Continue</button>
@@ -156,12 +168,12 @@ const LoginModal = () => {
                   {activeStep === 'password' && (
                     <>
                       <h4 className="login-modal__title">Enter your password</h4>
-                      <div className="login-modal__subtitle">Please enter your GoForUmrah.com password for <span className="fw-bold">john.doe@gmail.com</span>.</div>
+                      <div className="login-modal__subtitle">Please enter your GoForUmrah.com password for <span className="fw-bold">{(getValues()).email}</span>.</div>
 
                       <div className="login-modal__form">
                         <div>
                           <label className="form-label">Password</label>
-                          <PasswordField value={''} onChange={() => { }} placeholder="Enter your password" />
+                          <PasswordField value={''} onChange={() => { }} placeholder="Enter your password" register={register('password', { required: true })} />
                         </div>
                         <div className="d-flex flex-column align-items-stretch">
                           <button type="submit" className="btn btn-success">Log In</button>
@@ -175,7 +187,7 @@ const LoginModal = () => {
                         <a type="button" onClick={() => setActiveStep('forgot')} className="link link-green-01">Forgotten your password?</a>
                       </div>
                     </>
-                  )}                  
+                  )}
                   {activeStep === 'forgot' && (
                     <>
                       <h4 className="login-modal__title">Forgotten your password?</h4>
@@ -207,6 +219,7 @@ interface PasswordFieldProps {
   value: any
   onChange: () => void
   placeholder: string
+  register: any
 }
 
 const PasswordField = (props: PasswordFieldProps) => {
@@ -217,7 +230,7 @@ const PasswordField = (props: PasswordFieldProps) => {
       <div onClick={() => setOpen(prevState => !prevState)} className="form-control-icon">
         <SVGIcon src={open ? Icons.Eye /* Icons.EyeSlash */ : Icons.Eye} width={20} height={20} />
       </div>
-      <input type={open ? 'text' : 'password'} placeholder={props.placeholder} /* value={props.value} onChange={props.onChange} */ className="form-control" />
+      <input {...props.register} type={open ? 'text' : 'password'} placeholder={props.placeholder} /* value={props.value} onChange={props.onChange} */ className="form-control" />
     </div>
   )
 }
