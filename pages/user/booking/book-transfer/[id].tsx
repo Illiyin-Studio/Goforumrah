@@ -56,7 +56,7 @@ const Utterance = (props: UtteranceProps) => {
         </div>
         <div className="cancelation__utterance-subtitile">
           <p className="cancelation__utterance-subtitile">Thanks Michael</p>
-          <h4>Your booking in Sheraton Makkah Jabal Al Kaaba Hotel is confirmed </h4>
+          <h4>Your booking in Mercedez-Benz E-Class Estate is confirmed </h4>
         </div>
       </div>
       {!props.isStatusCompleted && (
