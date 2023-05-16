@@ -62,7 +62,7 @@ const payment = () => {
               </div>
             </div>
           </div>
-
+          
           <div className='container'>
             <div className='row'>
               <div className='col'>
@@ -203,7 +203,6 @@ const payment = () => {
         </div>
       </Layout>
     )
-
 }
     
 export default payment

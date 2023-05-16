@@ -99,6 +99,10 @@
     margin-right: auto;
     padding-top: 2.5rem;
     padding-bottom: 2.5rem;
+
+    &__registration-done{
+      max-width: toRem(1200);
+    }
   }
 
   &__content-title {
@@ -108,6 +112,10 @@
   &__content-title-heading {
     margin-bottom: .625rem;
     color: $neutral-primary;
+
+    @include media-breakpoint-down(xs-2){
+      text-align: center
+    }
   }
 
   &__content-title-caption {
@@ -390,11 +398,146 @@
     &:first-child{
       margin-bottom: toRem(24);
     }
-    
+
   }
-  
 
   // End of Payment
+
+  // Registration done
+
+  &__content-registration-done{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: toRem(12);
+
+    &:nth-child(2){
+      @include media-breakpoint-down(xs-3){
+        padding: toRem(24) 0 !important;
+      }
+    }
+    
+
+    p{
+      text-align: center;
+    }
+  }
+
+  // Step progress bar
+
+  &__stepper-wrapper {
+    margin-top: toRem(24);
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+  &__stepper-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+
+  
+    @media (max-width: 768px) {
+      font-size: 12px;
+    }
+  }
+
+  &__step-content-active{
+    @include media-breakpoint-down(lg){
+      display: flex !important;
+    }
+  }
+
+  &__step-content{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(12);
+
+    @include media-breakpoint-down(lg){
+      display: none;
+    }
+  }
+
+  &__step-title,
+  &__step-paragraph{
+    text-align: center;
+  }
+  
+  &__stepper-item::before {
+    position: absolute;
+    content: "";
+    border-bottom: 2px solid $neutral-input;
+    width: 100%;
+    top: 20px;
+    left: -50%;
+    z-index: 2;
+  }
+  
+  &__stepper-item::after {
+    position: absolute;
+    content: "";
+    border-bottom: 2px solid $neutral-input;
+    width: 100%;
+    top: 20px;
+    left: 50%;
+    z-index: 2;
+  }
+
+  &__step-counter-active,
+  &__step-counter-done{
+    border: none !important;
+  }
+
+  &__step-counter{
+
+    &__img{
+      width: 100%;
+    }
+  }
+  
+  &__stepper-item &__step-counter {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: toRem(48);
+    height: toRem(48);
+    border-radius: 50%;
+    background: $neutral-light;
+    margin-bottom: toRem(24);
+    border: 2px solid $neutral-input;
+
+    @include media-breakpoint-down(xs-3){
+      // width: toRem(32);
+      // height: toRem(32);
+    }
+  }
+  
+  &__stepper-item.completed::after {
+    position: absolute;
+    content: "";
+    border-bottom: 2px dashed $blue-whale-01 !important;
+    width: 100%;
+    top: 20px;
+    left: 50%;
+    z-index: 3;
+  }
+  
+  &__stepper-item:first-child::before {
+    content: none;
+  }
+
+  &__stepper-item:last-child::after {
+    content: none;
+  }
+
+  // End of step progress bar
+
+  // End of Registration done
 
   &__layout-item-label {
     font-weight: 400;
