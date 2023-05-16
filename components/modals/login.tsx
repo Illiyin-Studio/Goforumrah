@@ -41,8 +41,6 @@ const LoginModal = () => {
       redirect: false
     })
 
-    console.log(error, status);
-
     if (ok && status == 200) {
       reset()
       setIsSigninSuccess(true)

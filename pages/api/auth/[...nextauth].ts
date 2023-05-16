@@ -57,8 +57,6 @@ export const authOptions: NextAuthOptions = {
   ],
   callbacks: {
     async jwt({ token, user, account, profile, isNewUser }) {
-      console.log(user, account);
-
       // if (['google', 'facebook'].includes(account.provider)) {
       //   const res = await fetch('/loginendpoint', {
       //     method: 'POST',
