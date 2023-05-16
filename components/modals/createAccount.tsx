@@ -7,7 +7,7 @@ import { useForm } from 'react-hook-form'
 
 type wizardStep = 'email' | 'password'
 
-const CreateAccountModal = ({ csrfToken }) => {
+const CreateAccountModal = () => {
   const [activeStep, setActiveStep] = useState<wizardStep>('email')
   const [isSignupSuccess, setIsSignupSuccess] = useState<boolean>(false)
   const { register, handleSubmit, formState: { errors, isLoading } } = useForm()
