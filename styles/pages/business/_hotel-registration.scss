@@ -319,6 +319,83 @@
 
   // End of Policies
 
+  // Payment
+
+  &__payment-checkbox {
+    width: 100%;
+    margin-bottom: 1.5rem;
+  }
+
+  &__payment-checkbox-label {
+    width: 100%;
+    display: flex;
+    gap: toRem(16);
+    align-items: center;
+  }
+
+  &__payment-option-font{
+    color: $neutral-primary;
+  }
+
+  &__payment-option-image{
+    width: 20%;
+    flex-shrink: 0;
+    flex-grow: 0;
+    flex-basis: auto;
+  }
+
+  &__content-comm-payment{
+    display: flex;
+    gap: toRem(48);
+    align-items: flex-start;
+    margin-bottom: toRem(24);
+
+    @include media-breakpoint-down(md){
+      gap: toRem(24);
+    }
+
+    @include media-breakpoint-down(xs-3) {
+      gap: toRem(16);
+      flex-direction: column;
+      margin-bottom: toRem(16);
+    }
+
+    &__left{
+      width: 62.7%;
+      color: $neutral-primary;
+
+      @include media-breakpoint-down(xs-3){
+        width: 100%;
+      }
+    }
+
+    &__right{
+      border: 1px solid $success-main;
+      border-radius: 32px;
+      padding: toRem(3) toRem(16);
+      color: $success-main;
+      background: $success-surface;
+      flex-grow: 0;
+      flex-shrink: 0;
+    }
+  }
+
+  &__payment-comm-label{
+    color: $neutral-secondary;
+  }
+
+  &__payment-terms{
+    padding-left: 2.5rem;
+
+    &:first-child{
+      margin-bottom: toRem(24);
+    }
+    
+  }
+  
+
+  // End of Payment
+
   &__layout-item-label {
     font-weight: 400;
   }
@@ -343,6 +420,12 @@
     border-radius: 16px;
     background-color: $white;
     padding: 1.5rem;
+
+    &--payment{
+      justify-content: flex-end;
+      display: flex;
+      align-items: center;
+    }
 
     &--draft {
       display: flex;
