@@ -25,48 +25,26 @@ export const authOptions: NextAuthOptions = {
         password: { label: 'Password', type: 'password' }
       },
       async authorize(credentials, req) {
-        const res = await fetch(BASE_URL + '/customer/login', {
-          method: 'POST',
-          body: JSON.stringify(credentials),
-          headers: { 'Content-Type': 'application/json' }
-        })
+        try {
+          const res = await fetch(BASE_URL + '/customer/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(credentials),
+          })
 
-        const { data, errors } = await res.json()
+          const { data, errors } = await res.json()
 
-        if (errors) throw errors
+          if (errors) throw errors
 
-        if (res.ok && data) {
-          return data
+          if (res.ok && data) {
+            return data
+          }
+
+          throw 'User not found'
+        } catch (error) {
+          throw new Error(error)
         }
-
-        return null
       },
-    }),
-    CredentialsProvider({
-      id: 'signup',
-      name: 'Signup',
-      type: 'credentials',
-      credentials: {
-        username: { label: 'Username', type: 'text' },
-        password: { label: 'Password', type: 'password' }
-      },
-      async authorize(credentials, req) {
-        // Add logic here to look up the user from the credentials supplied
-        const user = { id: '1', name: 'J Smith', email: 'jsmith@example.com' }
-        // const user = {
-        //   name: 'test',
-        //   access_token: 'test', // <-- retrive JWT token from Drupal response
-        // }
-        if (user) {
-          // Any object returned will be saved in `user` property of the JWT
-          return user
-        } else {
-          // If you return null then an error will be displayed advising the user to check their details.
-          return null
-
-          // You can also Reject this callback with an Error thus the user will be sent to the error page with the error message as a query parameter
-        }
-      }
     }),
     GoogleProvider({
       clientId: process.env.GOOGLE_ID,
@@ -98,7 +76,7 @@ export const authOptions: NextAuthOptions = {
       return token
     },
     async session({ session, token }) {
-      return { ...session, token }
+      return { user: { ...session.user, accessToken: token.accessToken }, expires: session.expires }
     },
     // async redirect({ url, baseUrl }) {
     //   if (url === '/user') {
@@ -108,12 +86,14 @@ export const authOptions: NextAuthOptions = {
     // }
   },
   pages: {
-    signIn: '/signin',
-    signOut: '/signout',
-    // error: '/auth/error', // Error code passed in query string as ?error=
-    // verifyRequest: '/auth/verify-request', // (used for check email message)
+    signIn: '/', // /signin
+    signOut: '/', // /signout
+    error: '/', // /auth/error Error code passed in query string as ?error=
+    verifyRequest: '/', // /auth/verify-request (used for check email message)
     // newUser: '/?new-user=true' // New users will be directed here on first sign in (leave the property out if not of interest)
-  }
+  },
+  debug: true,
+  secret: process.env.NEXTAUTH_SECRET
 }
 
 export default NextAuth(authOptions)

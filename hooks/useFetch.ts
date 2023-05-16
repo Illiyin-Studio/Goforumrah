@@ -6,6 +6,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_API_DOMAIN
 const useFetch = (endpoint: RequestInfo | URL, option?: RequestInit) => {
   const [data, setData] = useState<{ data: any, error: Boolean }>({ data: null, error: false })
   const [loading, setLoading] = useState<Boolean>(false)
+  const { data: { user }, status } = useSession()
   const headers: HeadersInit = { 'Content-Type': 'application/json' }
 
   useEffect(() => {

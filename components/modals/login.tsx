@@ -4,7 +4,7 @@ import { Icons } from '@/types/enums'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { useForm } from 'react-hook-form'
-import { signIn } from 'next-auth/react'
+import { signIn, useSession } from 'next-auth/react'
 
 type wizardStep = 'email' | 'password' | 'forgot'
 
@@ -12,7 +12,7 @@ const LoginModal = () => {
   const router = useRouter()
   const [activeStep, setActiveStep] = useState<wizardStep>('email')
   const [isSigninSuccess, setIsSigninSuccess] = useState<boolean>(false)
-  const { register, handleSubmit, formState: { errors, isLoading, isValid }, getValues, getFieldState } = useForm()
+  const { register, handleSubmit, reset, formState, getValues, getFieldState } = useForm()
 
   const handleNextStep = () => {
     const nextSteps = {
@@ -36,17 +36,17 @@ const LoginModal = () => {
   }
 
   const handleLogin = async (values) => {
-    if (!isValid) return
-
-    const result = await signIn('credentials', {
+    const { error, ok, status } = await signIn('credentials', {
       ...values,
       redirect: false
     })
 
-    console.log(result);
+    console.log(error, status);
 
-
-    // setIsSigninSuccess(true)
+    if (ok && status == 200) {
+      reset()
+      setIsSigninSuccess(true)
+    }
   }
 
   return (
