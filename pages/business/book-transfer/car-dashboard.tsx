@@ -36,7 +36,9 @@ const carDashboard = () => {
                             <BlurPlaceholderImage className='' alt='image' src={iconCompany} width={40} height={40} />
                             <p className='car-dashboard__step-card--title'>Add Company Details</p>
                           </div>    
-                          <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
+                          <a href="company-details">
+                            <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
+                          </a>
                         </div>
                       </div>
                       <div className='col-xl-4 col-lg-4 col-md-6 col-sm-6'>
@@ -45,7 +47,9 @@ const carDashboard = () => {
                             <BlurPlaceholderImage className='' alt='image' src={iconMap} width={40} height={40} />
                             <p className='car-dashboard__step-card--title'>Add location</p>
                           </div>
-                          <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
+                          <a href="#">
+                            <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
+                          </a>
                         </div>
                       </div>
                       <div className='col-xl-4 col-lg-4 col-md-12 col-sm-6'>
@@ -54,7 +58,9 @@ const carDashboard = () => {
                             <BlurPlaceholderImage className='' alt='image' src={iconCar} width={40} height={40} />
                             <p className='car-dashboard__step-card--title'>Add fleet</p>
                           </div>
-                          <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
+                          <a href="#">
+                            <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
+                          </a>            
                         </div>
                       </div>
                     </div>

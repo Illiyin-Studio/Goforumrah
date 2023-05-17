@@ -113,7 +113,7 @@ const companyDetails = () => {
           </div>
           <div className='company-detail__button-list-group row'>
               <a href="#" className='col-xl-6'>
-                <button type='button' className='button goform-button goform-button--outline-green goform-button--large-text company-detail__button-list-item'>Save & Close</button>
+                <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Save & Close</button>
               </a>
               <a href="#" className='col-xl-6'>
                 <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item'>Yes, Complete step</button>

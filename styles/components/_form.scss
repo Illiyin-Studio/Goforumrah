@@ -283,6 +283,16 @@ label{
     }
   }
 
+  &--outline-grey{
+    border-color: $neutral-input;
+    color: $neutral-primary;
+    background-color: $neutral-light;
+
+      &:hover {
+        background-color: $white;
+      }
+  }
+
   &--outline-red {
     background-color: $danger-surface;
     border-color: $danger-main;
