@@ -21,7 +21,7 @@ const carDashboard = () => {
                 <form>
                   <div className='car-dashboard__content-form car-dashboard__content-form--column'>
                     <BlurPlaceholderImage className='' alt='image' src={iconCheck} width={72} height={72} />
-                    <h3 className='car-dashboard__content-title-heading'>Where you control your prices, allocation and reservation</h3>
+                      
                     <div className="car-dashboard__content-title">
                       <p className='car-dashboard__content-title-caption'>Hello. It’s great that you’re here. This is your Dashboard where all the action takes place</p>
                       <p className='car-dashboard__content-title-caption'>Right now through, let’s get you set up. Follow the prompt on the right and you’re on your way to being live on <a className='car-dashboard__content-link' href="#">GoForUmrah.com</a></p>
@@ -48,7 +48,7 @@ const carDashboard = () => {
                           <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
                         </div>
                       </div>
-                      <div className='col-xl-4 col-lg-4 col-md-6 col-sm-6'>
+                      <div className='col-xl-4 col-lg-4 col-md-12 col-sm-6'>
                         <div className="car-dashboard__step-card--page">
                           <div className="car-dashboard__step-card--left">
                             <BlurPlaceholderImage className='' alt='image' src={iconCar} width={40} height={40} />

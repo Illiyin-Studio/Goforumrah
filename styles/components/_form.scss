@@ -74,6 +74,17 @@ label{
   p {
     @extend .fs-sm;
   }
+
+  &__company{
+    display: flex;
+    padding: toRem(16) toRem(20);
+    gap: toRem(12);
+    background-color: $info-surface;
+    border-radius: 6px;
+    border-left: 6px solid $info-main;
+    height: fit-content;
+    margin-bottom: toRem(24);
+  }
 }
 
 .goform-alert-image {
@@ -97,6 +108,11 @@ label{
 
   &__content-left{
     display: flex;
+
+    @include media-breakpoint-down (lg){
+      flex-direction: column;
+    }
+    
     @include media-breakpoint-down(sm){
       flex-direction: column;
       align-items: center;
