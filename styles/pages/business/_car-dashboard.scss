@@ -85,12 +85,24 @@
         border: 1px solid $neutral-input;
         border-radius: toRem(16);
         margin-bottom: toRem(24);
+
+        @include media-breakpoint-down(xl){
+          padding: toRem(24) toRem(8);
+        }
+
+        @include media-breakpoint-down(lg){
+          padding: toRem(24);
+        }
       }
 
       &--title{
         font-weight: 600;
         font-size: $font-size-xl;
         color: $neutral-primary;
+
+        @include media-breakpoint-down(xl){
+          font-size: $font-size-lg;
+        }
       }
 
     }

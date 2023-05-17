@@ -30,7 +30,7 @@ const carDashboard = () => {
                   <div className='car-dashboard__content-form car-dashboard__content-form'>
                     <h3 className='car-dashboard__content-title-heading'>First let’s sort the basics</h3>
                     <div className="car-dashboard__step-card row">
-                      <div className='col-xl-4 col-lg-4 col-md-6 col-sm-6'>
+                      <div className='col-xl-4 col-lg-4 col-md-12 col-sm-12'>
                         <div className="car-dashboard__step-card--page">
                           <div className="car-dashboard__step-card--left">
                             <BlurPlaceholderImage className='' alt='image' src={iconCompany} width={40} height={40} />
@@ -41,7 +41,7 @@ const carDashboard = () => {
                           </a>
                         </div>
                       </div>
-                      <div className='col-xl-4 col-lg-4 col-md-6 col-sm-6'>
+                      <div className='col-xl-4 col-lg-4 col-md-12 col-sm-12'>
                         <div className="car-dashboard__step-card--page">
                           <div className="car-dashboard__step-card--left">
                             <BlurPlaceholderImage className='' alt='image' src={iconMap} width={40} height={40} />
@@ -52,7 +52,7 @@ const carDashboard = () => {
                           </a>
                         </div>
                       </div>
-                      <div className='col-xl-4 col-lg-4 col-md-12 col-sm-6'>
+                      <div className='col-xl-4 col-lg-4 col-md-12 col-sm-12'>
                         <div className="car-dashboard__step-card--page">
                           <div className="car-dashboard__step-card--left">
                             <BlurPlaceholderImage className='' alt='image' src={iconCar} width={40} height={40} />
