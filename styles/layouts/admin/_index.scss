@@ -9,6 +9,7 @@
     margin-left: 236px;
     padding: toRem(24);
     min-height: calc(100vh - 92px);
+    background-color: $neutral-light;
 
     & > .container {
       padding-right: 0;

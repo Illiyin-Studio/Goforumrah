@@ -4,6 +4,7 @@ import Navbar from '@/components/layout/navbar'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import categoryBack from '@/assets/images/arrow_left_green.svg'
 import hotelImage from '@/assets/images/hotel_category.png'
+import Link from 'next/link'
 
 const selectCategory = () => {
   return (
@@ -188,7 +189,7 @@ const selectCategory = () => {
               <div className='col-12'>
                 <div className='hotel-dashboard__button-list'>
                   <button className='button goform-button goform-button--outline-green hotel-dashboard__button-list-item'>Cancel</button>
-                  <button className='button goform-button goform-button--fill-green hotel-dashboard__button-list-item'>Continue</button>
+                  <Link href='/business/hotel/detailcategory/' className='button goform-button goform-button--fill-green hotel-dashboard__button-list-item'>Continue</Link>
                 </div>
               </div>
             </div>

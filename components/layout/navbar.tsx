@@ -4,11 +4,12 @@ import logoText from '@/assets/images/logo_text.svg';
 import Image from 'next/image';
 import { Icons, Services } from '@/types/enums';
 import ServiceTabs from '@/components/serviceTabs';
+import DropdownMenu from '../elements/dropdownMenu';
 import SVGIcon from '@/components/elements/icons';
 import { useRouter } from 'next/router';
 import CreateAccountModal from '../modals/createAccount';
 import LoginModal from '../modals/login';
-import { useSession } from 'next-auth/react';
+import { signOut, useSession } from 'next-auth/react';
 
 interface IProps {
   children?: React.ReactNode
@@ -16,15 +17,18 @@ interface IProps {
   showCurrency?: Boolean
   showHelp?: Boolean
   hideAuthButtons?: Boolean
+  loggedIn?: Boolean
 }
+
 
 const Navbar = (props: IProps) => {
   const router = useRouter()
-  const { selectedServiceTab, showCurrency, showHelp, hideAuthButtons } = props
-  const [loggedIn, setLoggedIn] = useState(false)
   const { data, status } = useSession()
   const isAuthenticated = status !== 'loading' && status === 'authenticated'
   const isNotAuthenticated = status !== 'loading' && status === 'unauthenticated'
+  const { selectedServiceTab, showCurrency, showHelp, hideAuthButtons, loggedIn } = props
+  // const [loggedIn, setLoggedIn] = useState(false)
+  const [showRatingDropdown, setShowRatingDropdown] = useState<boolean>(false)
 
   return (
     <nav className="navbar navbar-expand-lg">
@@ -45,7 +49,7 @@ const Navbar = (props: IProps) => {
 
         <div className="collapse navbar-collapse" id="navbarSupportedContent">
           <div className="ms-auto d-flex gap-5 align-items-center">
-            {isAuthenticated && (
+            {(showCurrency && isAuthenticated) && (
               <>
                 <div className="navbar__selected-option">
                   <div>USD</div>
@@ -77,15 +81,51 @@ const Navbar = (props: IProps) => {
             {isAuthenticated && (
               <>
                 <div className="navbar__separator"></div>
-                <div className="navbar__selected-option">
+                <Link className="navbar__selected-option" href="#">
                   <SVGIcon src={Icons.Heart} height={24} width={24} />
-                </div>
-                <div className="navbar__selected-option">
-                  <SVGIcon src={Icons.Bell} height={24} width={24} />
-                </div>
-                <Link href={'/user'} className="navbar__account-profile">
-                  <SVGIcon src={Icons.AvatarUser} height={32} width={32} />
                 </Link>
+                <Link className="navbar__selected-option" href="#">
+                  <SVGIcon src={Icons.Bell} height={24} width={24} />
+                </Link>
+                <div className="custom-dropdown">
+                  <div onClick={() => setShowRatingDropdown(true)} className="navbar__user">
+                    <SVGIcon src={Icons.User} className="navbar__user-icon" height={20} width={20} />
+                  </div>
+                  <DropdownMenu show={showRatingDropdown} setShow={setShowRatingDropdown} className="navbar__dropdown" style={{ marginTop: 28, width: 396 }}>
+                    <div className="navbar__dropdown-profile">
+                      <div className="navbar__dropdown-avatar">
+                        <SVGIcon src={Icons.User} width={20} height={20} />
+                      </div>
+                      <div className="navbar__dropdown-text">
+                        <p className="navbar__dropdown-text-name">Abdurrahman</p>
+                        <p className="navbar__dropdown-text-email">Abdurrahman@gmail.com</p>
+                      </div>
+                      <Link className="navbar__dropdown-edit" href="#">
+                        <SVGIcon src={Icons.Pencil} height={20} width={20} />
+                      </Link>
+                    </div>
+                    <Link href="/manage-booking" className="navbar__dropdown-menu-link">
+                      <SVGIcon src={Icons.Box} width={20} height={20} />
+                      <p>My booking</p>
+                      <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="navbar__dropdown-menu-link--arrow" />
+                    </Link>
+                    <Link href="#" className="navbar__dropdown-menu-link">
+                      <SVGIcon src={Icons.StarOutline} width={20} height={20} />
+                      <p>My review</p>
+                      <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="navbar__dropdown-menu-link--arrow" />
+                    </Link>
+                    <Link href="/manage-account" className="navbar__dropdown-menu-link">
+                      <SVGIcon src={Icons.Setting} width={20} height={20} />
+                      <p>Account setting</p>
+                      <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="navbar__dropdown-menu-link--arrow" />
+                    </Link>
+                    <a type="button" onClick={() => signOut({ redirect: true, callbackUrl: '/' })} className="navbar__dropdown-menu-link">
+                      <SVGIcon src={Icons.Logout} width={20} height={20} />
+                      <p>Logout</p>
+                      <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="navbar__dropdown-menu-link--arrow" />
+                    </a>
+                  </DropdownMenu>
+                </div>
               </>
             )}
 

@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { StaticImageData } from "next/image"
 import { Icons } from '@/types/enums'
 import { BlurPlaceholderImage } from "@/components/elements/images"
@@ -7,11 +8,12 @@ interface carTransferCardProps {
   image: StaticImageData | string,
   name: string,  
   location: string,
-  price: string
+  price: string,
+  linkURL: string,
 }
 
 const carTransferCard = (props: carTransferCardProps) => {
-  const { image, name, location, price } = props
+  const { image, name, location, price, linkURL } = props
 
   return (
     <div className="search-transfer__car">
@@ -47,7 +49,7 @@ const carTransferCard = (props: carTransferCardProps) => {
             <h6>{price}</h6>
             <p className="search-transfer__car-price-range">/day</p>
           </div>
-          <button className="btn btn-sm btn-success">Select</button>
+          <Link href={linkURL} className="btn btn-sm btn-success">Select</Link>
         </div>
       </div>            
     </div>

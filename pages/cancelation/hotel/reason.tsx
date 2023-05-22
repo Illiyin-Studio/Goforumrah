@@ -142,7 +142,7 @@ const Reason = () => {
         </div>
         <div className="cancelation__card-footer">
           <button className="btn btn-lg btn-outline-success">Keep this booking</button>
-          <button className="btn btn-lg btn-success">Continue</button>
+          <Link href="/cancelation/hotel/confirm/" className="btn btn-lg btn-success">Continue</Link>
         </div>
       </form>
     </>

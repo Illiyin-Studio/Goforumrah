@@ -291,7 +291,7 @@ const HotelDetailsRoom = () => {
                   <p className="hotel-details__room-detail-split__price-type">/ night</p>
                 </div>
                 <div className="hotel-details__room-detail-split__action">
-                  <button className="btn btn-success">Book this Room</button>
+                  <Link href='/booking/hotel/' className="btn btn-success">Book this Room</Link>
                   <Link href="#" className="hotel-details__room-detail-split__action-link">See room details</Link>
                 </div>
               </div>

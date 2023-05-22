@@ -1,9 +1,11 @@
 import React, { useState } from 'react'
+import Link from 'next/link'
 import { Icons } from '@/types/enums'
 import SVGIcon from '@/components/elements/icons'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import RangeSlider from '@/components/elements/rangeSlider'
 import airlineQatarAirways from '@/assets/images/airline_partner_qatar_airways.png'
+import { useRouter } from 'next/router'
 
 const SearchFlights = () => {
   return (
@@ -330,6 +332,7 @@ const FlightCard = () => {
 
 const FlightDetails = () => {
   const [activeTab, setActiveTab] = useState<'flight-details' | 'price-details' | 'other-information'>('flight-details')
+  const router = useRouter()
 
   return (
     <div className="modal flight-details-modal fade" id="flight-details-modal" aria-hidden="true" tabIndex={-1}>
@@ -625,7 +628,7 @@ const FlightDetails = () => {
                 <div className="price__description">Includes taxes and charges</div>
               </div>
             </div>
-            <button type="button" className="btn btn-success">Select Flight</button>
+            <a onClick={() => router.push('/booking/flights/')} type="button" className="btn btn-success" data-bs-dismiss='modal'>Select Flight</a>
           </div>
         </div>
       </div>

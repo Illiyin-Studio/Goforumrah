@@ -70,12 +70,10 @@
     font-weight: $font-weight-base;
     color: $white;    
   }
-
   &__menu-list{
     display: flex;
     flex-direction: column;
-  }
-  
+  }  
   &__menu-item{
     display: flex;
     flex-direction: row;
@@ -92,6 +90,10 @@
       background: $neutral-light;
       font-weight: $font-weight-bold;
       color: $blue-whale-01;
+
+      .manage__menu-item--icon{
+        color: $green-01;
+      }
     }
     
     &--arrow{

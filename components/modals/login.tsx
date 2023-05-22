@@ -124,6 +124,43 @@ const LoginModal = () => {
                       <div className="d-flex flex-column align-items-stretch">
                         <button type="button" onClick={handleNextStep} className="btn btn-success">Continue</button>
                       </div>
+                      <div className="login-modal__cta-link">
+                        <a type="button" onClick={() => setActiveStep('emailAgent')} className="link link-green-01">I’m a Travel Agency</a>
+                      </div>
+                      <div className="login-modal__or-divider">or use one of these options</div>
+                      <div className="login-modal__login-options">
+                        <button type="button" className="btn btn-outline-neutral-primary">
+                          <SVGIcon src={Icons.GoogleColored} width={20} height={20} />
+                          <span>Continue with Google</span>
+                        </button>
+                        <button type="button" className="btn btn-outline-neutral-primary">
+                          <SVGIcon src={Icons.FacebookColored} width={20} height={20} />
+                          <span>Continue with Facebook</span>
+                        </button>
+                        <button type="button" className="btn btn-outline-neutral-primary">
+                          <SVGIcon src={Icons.Phone} width={20} height={20} />
+                          <span>Continue with Phone Number</span>
+                        </button>
+                      </div>
+                    </div>
+                  </>
+                )}
+                {activeStep === 'emailAgent' && (
+                  <>
+                    <h4 className="login-modal__title">Welcome to <span className="text-green-01">GoForUmrah Agent</span></h4>
+                    <div className="login-modal__subtitle">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.</div>
+
+                    <div className="login-modal__form">
+                      <div>
+                        <label className="form-label">Email Address</label>
+                        <input type="email" placeholder="Enter your email here" className="form-control" />
+                      </div>
+                      <div className="d-flex flex-column align-items-stretch">
+                        <button type="button" onClick={handleNextStepAgent} className="btn btn-success">Continue</button>
+                      </div>
+                    </div>
+                    <div className="login-modal__cta-link">
+                      <a type="button" onClick={() => setActiveStep('email')} className="link link-green-01">I’m a Customer</a>
                     </div>
                     <div className="login-modal__cta-link">
                       <a type="button" onClick={() => setActiveStep('emailAgent')} className="link link-green-01">I’m a Travel Agency</a>
@@ -226,7 +263,7 @@ const LoginModal = () => {
           </div>
         </div>
       </div>
-    </div >
+    </div>
   )
 }
 
