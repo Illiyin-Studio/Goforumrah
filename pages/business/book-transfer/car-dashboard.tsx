@@ -7,6 +7,7 @@ import iconCompany from 'assets/images/icon_company-detail.svg'
 import iconMap from 'assets/images/icon_map_pin.svg'
 import iconCar from 'assets/images/icon_car.svg'
 import iconRight from 'assets/images/icon_right.svg'
+import Link from "next/link"
 
 
 const carDashboard = () => {
@@ -36,9 +37,9 @@ const carDashboard = () => {
                             <BlurPlaceholderImage className='' alt='image' src={iconCompany} width={40} height={40} />
                             <p className='car-dashboard__step-card--title'>Add Company Details</p>
                           </div>    
-                          <a href="company-details">
+                          <Link href="/business/book-transfer/company-details/">
                             <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
-                          </a>
+                          </Link>
                         </div>
                       </div>
                       <div className='col-xl-4 col-lg-4 col-md-12 col-sm-12'>
@@ -47,9 +48,9 @@ const carDashboard = () => {
                             <BlurPlaceholderImage className='' alt='image' src={iconMap} width={40} height={40} />
                             <p className='car-dashboard__step-card--title'>Add location</p>
                           </div>
-                          <a href="#">
+                          <Link href="#">
                             <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
-                          </a>
+                          </Link>
                         </div>
                       </div>
                       <div className='col-xl-4 col-lg-4 col-md-12 col-sm-12'>
@@ -58,9 +59,9 @@ const carDashboard = () => {
                             <BlurPlaceholderImage className='' alt='image' src={iconCar} width={40} height={40} />
                             <p className='car-dashboard__step-card--title'>Add fleet</p>
                           </div>
-                          <a href="#">
+                          <Link href="#">
                             <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
-                          </a>            
+                          </Link>            
                         </div>
                       </div>
                     </div>
