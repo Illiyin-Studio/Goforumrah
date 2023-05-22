@@ -114,7 +114,7 @@ const ManageList = () => {
           <p className="manage-account__box-desc">Securely add or remove payment method</p>
         </div>
       </Link>
-      <Link href="/account/securtity" className="manage-account__box">
+      <Link href="/account/security" className="manage-account__box">
         <SVGIcon src={Icons.ShieldCheck} className="manage-account__box-icon" width={32} height={32} />
         <div className="manage-account__box-text">
           <p className="manage-account__box-title">Security settings</p>
