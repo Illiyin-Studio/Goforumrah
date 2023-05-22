@@ -104,8 +104,7 @@ const ManageContent = () => {
         </div>
       </div>      
         {(selectedTab === 'News letter and news') && (       
-          <>
-            
+          <>            
             <div className="manage-account__card">
               <div className="manage-account__tab-content">
                 <div className="manage-account__tab-header">
