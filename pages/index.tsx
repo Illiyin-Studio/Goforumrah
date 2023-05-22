@@ -105,7 +105,7 @@ const Home = (props: IProps) => {
   const handleServiceChange = (selected: Services) => setService(selected)
   useEffect(() => {
     router.push({ pathname: '/', query: (service !== Services.Hotel && { search: service }) })
-  }, [router, service])
+  }, [service])
 
   return (
     <Layout>
