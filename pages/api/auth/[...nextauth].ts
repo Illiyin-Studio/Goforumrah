@@ -90,6 +90,9 @@ export const authOptions: NextAuthOptions = {
     verifyRequest: '/', // /auth/verify-request (used for check email message)
     // newUser: '/?new-user=true' // New users will be directed here on first sign in (leave the property out if not of interest)
   },
+  session: {
+    maxAge: 60 * 60 * 24
+  },
   debug: true,
   secret: process.env.NEXTAUTH_SECRET
 }

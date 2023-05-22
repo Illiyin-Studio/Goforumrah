@@ -24,6 +24,7 @@ const AXIOS_CONFIG = {
 type CallAPIReturn = {
   status: number
   data: any
+  ok: boolean
 }
 
 export const callAPI = async (url: string, method: string, data?: any, authorized?: boolean): Promise<CallAPIReturn> => {
@@ -43,12 +44,14 @@ export const callAPI = async (url: string, method: string, data?: any, authorize
   }).then((response) => {
     return {
       status: response.status,
-      data: response.data
+      data: response.data,
+      ok: true
     }
   }).catch((error) => {
     return {
       status: error.status,
-      data: error.response
+      data: error.response,
+      ok: false
     }
   })
 }

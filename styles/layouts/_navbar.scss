@@ -12,6 +12,11 @@
     color: $white;
     // cursor: pointer;
   }
+
+  &__right-menu {
+    @include flex(row, center);
+    gap: toRem(24);
+  }
 }
 
 .navbar-brand {

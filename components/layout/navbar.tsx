@@ -8,6 +8,7 @@ import SVGIcon from '@/components/elements/icons';
 import { useRouter } from 'next/router';
 import CreateAccountModal from '../modals/createAccount';
 import LoginModal from '../modals/login';
+import { useSession } from 'next-auth/react';
 
 interface IProps {
   children?: React.ReactNode
@@ -21,6 +22,9 @@ const Navbar = (props: IProps) => {
   const router = useRouter()
   const { selectedServiceTab, showCurrency, showHelp, hideAuthButtons } = props
   const [loggedIn, setLoggedIn] = useState(false)
+  const { data, status } = useSession()
+  const isAuthenticated = status !== 'loading' && status === 'authenticated'
+  const isNotAuthenticated = status !== 'loading' && status === 'unauthenticated'
 
   return (
     <nav className="navbar navbar-expand-lg">
@@ -41,7 +45,7 @@ const Navbar = (props: IProps) => {
 
         <div className="collapse navbar-collapse" id="navbarSupportedContent">
           <div className="ms-auto d-flex gap-5 align-items-center">
-            {showCurrency && (
+            {isAuthenticated && (
               <>
                 <div className="navbar__selected-option">
                   <div>USD</div>
@@ -55,26 +59,38 @@ const Navbar = (props: IProps) => {
               <div>En</div>
             </div>
 
-            {(showHelp && !loggedIn) && (
+            {(showHelp && isNotAuthenticated) && (
               <>
                 <div className="navbar__separator"></div>
                 <Link href={'#'} className="btn btn-sm btn-outline-success text-white">Help</Link>
               </>
             )}
 
-            {(!loggedIn && !hideAuthButtons) && (
+            {isNotAuthenticated && (
               <>
                 <div className="navbar__separator"></div>
                 <button type="button" className="btn btn-sm btn-outline-success text-white" data-bs-toggle="modal" data-bs-target="#login-modal">Login</button>
                 <button type="button" className="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#create-account-modal">Register</button>
-                <LoginModal />
-                <CreateAccountModal />
               </>
             )}
 
-            {loggedIn && (
-              <></>
+            {isAuthenticated && (
+              <>
+                <div className="navbar__separator"></div>
+                <div className="navbar__selected-option">
+                  <SVGIcon src={Icons.Heart} height={24} width={24} />
+                </div>
+                <div className="navbar__selected-option">
+                  <SVGIcon src={Icons.Bell} height={24} width={24} />
+                </div>
+                <Link href={'/user'} className="navbar__account-profile">
+                  <SVGIcon src={Icons.AvatarUser} height={32} width={32} />
+                </Link>
+              </>
             )}
+
+            <LoginModal />
+            <CreateAccountModal />
           </div>
         </div>
       </div>
