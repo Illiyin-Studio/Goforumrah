@@ -56,6 +56,35 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
+    async signIn({ user, account, profile, email, credentials }) {
+      console.log({ test: 'tesstt', user, account, profile, email, credentials });
+      if (account?.provider === "google") {
+        console.log('aaaagoogle');
+        console.log({ user, account, profile, email, credentials });
+
+        try {
+          const res = await fetch(BASE_URL + '/customer/social-login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: user.email, social_ids: user.id }),
+          })
+
+          const { data, errors } = await res.json()
+
+          if (errors) throw errors
+
+          // if (res.ok && data) {
+          //   return data
+          // }
+
+          throw 'User not found'
+        } catch (error) {
+          return false
+        }
+      }
+
+      return true
+    },
     async jwt({ token, user, account, profile, isNewUser }) {
       // if (['google', 'facebook'].includes(account.provider)) {
       //   const res = await fetch('/loginendpoint', {
@@ -93,7 +122,7 @@ export const authOptions: NextAuthOptions = {
   session: {
     maxAge: 60 * 60 * 24
   },
-  debug: true,
+  debug: process.env.NODE_ENV !== 'production',
   secret: process.env.NEXTAUTH_SECRET
 }
 
