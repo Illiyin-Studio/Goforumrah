@@ -43,9 +43,9 @@ export const callAPI = async (url: string, method: string, data?: any, authorize
     method,
     data
   }).then((response) => {
-    const { data: { data, errors }, status } = response
+    const { data: { data, errors, status_code }, status } = response
 
-    if (errors) throw { status, message: errors }
+    if (errors) throw { status: status_code || status, message: errors }
 
     return {
       status,

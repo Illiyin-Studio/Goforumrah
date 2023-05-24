@@ -205,7 +205,7 @@ const LoginModal = () => {
                         <SVGIcon src={Icons.GoogleColored} width={20} height={20} />
                         <span>Continue with Google</span>
                       </button>
-                      <button type="button" className="btn btn-outline-neutral-primary">
+                      <button type="button" onClick={() => signIn('facebook')} className="btn btn-outline-neutral-primary">
                         <SVGIcon src={Icons.FacebookColored} width={20} height={20} />
                         <span>Continue with Facebook</span>
                       </button>

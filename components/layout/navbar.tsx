@@ -97,8 +97,8 @@ const Navbar = (props: IProps) => {
                         <SVGIcon src={Icons.User} width={20} height={20} />
                       </div>
                       <div className="navbar__dropdown-text">
-                        <p className="navbar__dropdown-text-name">Abdurrahman</p>
-                        <p className="navbar__dropdown-text-email">Abdurrahman@gmail.com</p>
+                        <p className="navbar__dropdown-text-name">{data?.user.name}</p>
+                        <p className="navbar__dropdown-text-email">{data?.user.email}</p>
                       </div>
                       <Link className="navbar__dropdown-edit" href="#">
                         <SVGIcon src={Icons.Pencil} height={20} width={20} />

@@ -63,7 +63,7 @@ const CreateAccountModal = () => {
 
       const { ok, error } = await callAPI('/customer/store', 'POST', payload)
 
-      if (ok) {
+      if (ok && !error) {
         reset()
         setIsSignupSuccess(true)
       } else {
