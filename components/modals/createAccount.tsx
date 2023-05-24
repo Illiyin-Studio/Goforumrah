@@ -22,7 +22,6 @@ const schema = yup.object().shape({
 
 const CreateAccountModal = () => {
   const [currentStep, setCurrentStep] = useState<wizardStep>('email')
-  const [activeStep, setActiveStep] = useState<wizardStep>('email')
   const [isSignupSuccess, setIsSignupSuccess] = useState<boolean>(false)
   const [error, setError] = useState<string>()
   const modalRef = useRef<HTMLDivElement>(null)
@@ -34,12 +33,12 @@ const CreateAccountModal = () => {
   const onSubmit = async (values) => {
     setError('')
 
-    if (currentStep === 'email' && ((!isValid && !errors.email && !values.email) || (isValid))) {
+    if (currentStep === 'email' && ((!isValid && !errors.name && !values.name && !errors.email && !values.email) || (isValid))) {
       clearErrors(['password', 'forgotEmail'])
       return setCurrentStep('password')
     }
 
-    if (currentStep === 'password' && ((!isValid && !errors.password && !values.password) || (isValid))) {
+    if (currentStep === 'password' && ((!isValid && !errors.password && !values.password && !errors.confirmPassword && !values.confirmPassword) || (isValid))) {
       clearErrors(['email', 'forgotEmail'])
 
       const { email, password, phone } = getValues()
