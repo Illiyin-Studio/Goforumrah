@@ -7,12 +7,17 @@ import * as yup from 'yup'
 import { callAPI } from '@/lib/axiosHelper'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { RFHInput } from '../forms/fields'
+import { getCountries, getCountryCallingCode } from 'react-phone-number-input/input'
+import { CountryCode } from 'libphonenumber-js/types'
+import countryLabels from 'react-phone-number-input/locale/en.json'
+import PhoneInput from 'react-phone-number-input/input'
 
 type wizardStep = 'email' | 'password'
 
 const schema = yup.object().shape({
   name: yup.string().required('Agency name is required'),
   email: yup.string().email('Wrong email format').required('Email address is required'),
+  phone: yup.string().required('Phone number is required'),
   password: yup.string().required('Password is required').matches(
     /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{10,})/,
     'Use a minimum of 10 characters, including uppercase letters, lowercase letters and numbers'
@@ -20,9 +25,13 @@ const schema = yup.object().shape({
   confirmPassword: yup.string().oneOf([yup.ref('password'), null], 'Passwords must match')
 })
 
+const defaultPhoneCountry = 'US'
+
 const CreateAccountModal = () => {
   const [currentStep, setCurrentStep] = useState<wizardStep>('email')
   const [isSignupSuccess, setIsSignupSuccess] = useState<boolean>(false)
+  const [phoneCountry, setPhoneCountry] = useState<string>()
+  const [phone, setPhone] = useState<string>()
   const [error, setError] = useState<string>()
   const modalRef = useRef<HTMLDivElement>(null)
 
@@ -141,13 +150,31 @@ const CreateAccountModal = () => {
                       </div>
                       <div>
                         <label className="form-label">Phone Number</label>
-                        <div className="input-group goform-dropdown-phone">
-                          <button className="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">+966</button>
-                          <ul className="dropdown-menu">
-                            <li><a className="dropdown-item" href="#">+974</a></li>
-                            <li><a className="dropdown-item" href="#">+971</a></li>
-                          </ul>
-                          <input {...register('phone', { required: true })} type="text" placeholder='(888) 888-8888' className="form-control" aria-label="Phone Number" />
+                        {/* <PhoneInputWithCountrySelect
+                          placeholder="(888) 888-8888"
+                          value={phone}
+
+                          onChange={setPhone} /> */}
+                        <div className="PhoneInput form-control-wrapper">
+                          <div className={`form-control-field ${errors.phone ? 'form-control-field--error' : ''}`}>
+                            <div className="PhoneInputCountry">
+                              <select
+                                value={phoneCountry}
+                                onChange={event => setPhoneCountry(event.target.value || null)}
+                                name="phone-code">
+                                {getCountries().map((country) => (
+                                  <option key={country} value={country}>
+                                    {countryLabels[country]} +{getCountryCallingCode(country)}
+                                  </option>
+                                ))}
+                              </select>
+                              <div className={`PhoneInputSelectedValue ${phoneCountry ? 'HasValue' : ''}`}>+{getCountryCallingCode((phoneCountry || defaultPhoneCountry) as CountryCode)}</div>
+                            </div>
+                            <PhoneInput international={true} country={(phoneCountry || defaultPhoneCountry) as CountryCode} value={phone} onChange={setPhone} register={register('phone')} placeholder="(888) 888-8888" />
+                          </div>
+                          {errors.phone && (
+                            <div className="form-control-message form-control-message--error">{errors.phone?.message.toString()}</div>
+                          )}
                         </div>
                       </div>
                     </>
