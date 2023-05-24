@@ -24,7 +24,7 @@ const LoginModal = () => {
   const [error, setError] = useState<string>()
   const modalRef = useRef<HTMLDivElement>(null)
 
-  const { register, handleSubmit, reset, formState: { errors, isValid }, getValues, getFieldState, clearErrors } = useForm({ resolver: yupResolver(schema) })
+  const { register, handleSubmit, reset, formState: { errors, isValid }, getValues, clearErrors } = useForm({ resolver: yupResolver(schema) })
 
   // Submit and validate whether is valid or invalid
   // We will need more logic because of step method & grouped form
@@ -40,8 +40,6 @@ const LoginModal = () => {
       clearErrors(['email', 'forgotEmail'])
 
       const { email, password } = getValues()
-      console.log({ email, password });
-
       const { error, ok, status } = await signIn('credentials', {
         email,
         password,

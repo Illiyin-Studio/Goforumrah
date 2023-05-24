@@ -57,11 +57,7 @@ export const authOptions: NextAuthOptions = {
   ],
   callbacks: {
     async signIn({ user, account, profile, email, credentials }) {
-      console.log({ test: 'tesstt', user, account, profile, email, credentials });
       if (account?.provider === "google") {
-        console.log('aaaagoogle');
-        console.log({ user, account, profile, email, credentials });
-
         try {
           const res = await fetch(BASE_URL + '/customer/social-login', {
             method: 'POST',
@@ -73,11 +69,11 @@ export const authOptions: NextAuthOptions = {
 
           if (errors) throw errors
 
-          // if (res.ok && data) {
-          //   return data
-          // }
+          if (res.ok && data) {
+            return true
+          }
 
-          throw 'User not found'
+          throw 'Unknown error'
         } catch (error) {
           return false
         }
@@ -103,6 +99,8 @@ export const authOptions: NextAuthOptions = {
       return token
     },
     async session({ session, token }) {
+
+      console.log({ token, session });
       return { user: { ...session.user, accessToken: token.accessToken }, expires: session.expires }
     },
     // async redirect({ url, baseUrl }) {

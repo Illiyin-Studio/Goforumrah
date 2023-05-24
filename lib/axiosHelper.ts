@@ -25,6 +25,7 @@ type CallAPIReturn = {
   status: number
   data: any
   ok: boolean
+  error: string
 }
 
 export const callAPI = async (url: string, method: string, data?: any, authorized?: boolean): Promise<CallAPIReturn> => {
@@ -42,16 +43,22 @@ export const callAPI = async (url: string, method: string, data?: any, authorize
     method,
     data
   }).then((response) => {
+    const { data: { data, errors }, status } = response
+
+    if (errors) throw { status, message: errors }
+
     return {
-      status: response.status,
-      data: response.data,
-      ok: true
+      status,
+      data,
+      ok: true,
+      error: null
     }
   }).catch((error) => {
     return {
-      status: error.status,
-      data: error.response,
-      ok: false
+      status: error.status || 'Unknown status',
+      data: null,
+      ok: false,
+      error: typeof error === 'string' ? error || 'Unknown error' : (error?.message.toString() || error?.response.toString() || error?.status.toString() || 'Unknown error')
     }
   })
 }
