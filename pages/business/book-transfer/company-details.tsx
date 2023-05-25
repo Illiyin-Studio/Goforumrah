@@ -10,17 +10,17 @@ const companyDetails = () => {
   return (
     <Layout>
 			<Navbar showHelp={false}  hideAuthButtons={true}/>
-      <div className="company-detail">
-        <header>
-          <div className="company-detail__header">
-            <div className="container company-detail__content-header">
+      <header>
+          <div className="car-dashboard__header">
+            <div className="container car-dashboard__content-header">
               <a href="#">
               <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
               </a>
-              <h4 className='company-detail__content-title-heading'>Add your company details</h4>
+              <h4 className='car-dashboard__content-title-heading'>Add your company details</h4>
             </div>
           </div>     
         </header>
+      <div className="company-detail">
         <div className="container">
         <div className="row">
           <div className="col">

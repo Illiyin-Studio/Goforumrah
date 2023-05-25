@@ -1,6 +1,23 @@
 .car-dashboard{
     background-color: $neutral-light;
 
+    &__header{
+      border-bottom: 1px solid $neutral-separator;
+      background-color: $white;
+      width: 100%;
+  }
+
+  &__content-header{
+      display: flex;
+      gap: toRem(24);
+      align-items: center;
+      padding: toRem(24) toRem(24);
+  }
+
+  &__content-title-heading{
+    margin-bottom: 0 !important;
+  }
+
     &__content-container {
         max-width: toRem(1120);
         margin: 0 auto;

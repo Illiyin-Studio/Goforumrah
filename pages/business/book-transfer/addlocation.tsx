@@ -11,17 +11,17 @@ const AddLocation = () => {
   return (
     <Layout>
 			<Navbar showHelp={false}  hideAuthButtons={true}/>
+        <header>
+          <div className="car-dashboard__header">
+            <div className="container car-dashboard__content-header">
+              <a href="#">
+              <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
+              </a>
+              <h4 className='car-dashboard__content-title-heading'>Add your location</h4>
+            </div>
+          </div>     
+        </header>
         <div className="add-location">
-          <header>
-            <div className="add-location__header">
-              <div className="container add-location__content-header">
-                <a href="#">
-                <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
-                </a>
-                <h4 className='add-location__content-title-heading'>Add your location</h4>
-              </div>
-            </div>     
-          </header>
           <div className="container">
           <div className="row">
             <div className="col">
