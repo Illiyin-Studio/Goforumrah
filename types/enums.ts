@@ -12,6 +12,7 @@ export enum Icons {
   ArrowLeft = "/images/icons/arrow_left_icon.svg",
   ArrowRight = "/images/icons/arrow_right_icon.svg",
   Automatic = "/images/icons/automatic_icon.svg",
+  AvatarUser = "/images/icons/avatar_user_icon.svg",
   Barbel = "/images/icons/barbel_icon.svg",
   Bed = "/images/icons/bed_icon.svg",
   Bell = "/images/icons/bell_icon.svg",

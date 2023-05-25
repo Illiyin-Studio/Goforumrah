@@ -13,35 +13,37 @@
     // cursor: pointer;
   }
 
-  &__user{
+  &__user {
     padding: toRem(6);
     max-width: toRem(32);
     border-radius: toRem(100);
     background: $neutral-light;
     cursor: pointer;
   }
-  
-  &__user-icon{
+
+  &__user-icon {
     color: $neutral-secondary;
   }
 
-  &__dropdown{
+  &__dropdown {
     border-radius: toRem(8) !important;
     left: auto !important;
     right: 0;
     max-width: toRem(289);
     padding: toRem(8);
   }
-  &__dropdown-profile{
+
+  &__dropdown-profile {
     display: flex;
     align-items: flex-start;
     gap: toRem(8);
     padding: toRem(24) toRem(16) toRem(20);
     background: $blue-whale-01;
     border-radius: toRem(12);
-  }  
-  &__dropdown-avatar{
-    display: flex;    
+  }
+
+  &__dropdown-avatar {
+    display: flex;
     align-items: center;
     padding: toRem(10);
     gap: toRem(10);
@@ -50,27 +52,32 @@
     color: $white;
     margin-right: toRem(8);
   }
-  &__dropdown-text{
-    display: flex;    
+
+  &__dropdown-text {
+    display: flex;
     align-items: flex-start;
-    flex-direction: column;    
-    gap: toRem(4);    
+    flex-direction: column;
+    gap: toRem(4);
   }
-  &__dropdown-text-name{
+
+  &__dropdown-text-name {
     font-size: $font-size-xl;
     font-weight: $font-weight-semibold;
     color: $white;
   }
-  &__dropdown-text-email{
+
+  &__dropdown-text-email {
     font-size: $font-size-sm;
     font-weight: $font-weight-base;
-    color: $white;    
+    color: $white;
   }
-  &__dropdown-edit{
+
+  &__dropdown-edit {
     margin-left: auto;
     color: $white;
   }
-  &__dropdown-menu-link{
+
+  &__dropdown-menu-link {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -81,19 +88,20 @@
     font-size: $font-size-lg;
     font-weight: $font-weight-base;
     color: $neutral-secondary;
-    
-    &:hover{
+
+    &:hover {
       background: $neutral-light;
       font-weight: $font-weight-semibold;
       color: $blue-whale-01;
     }
-    &.active{
+
+    &.active {
       background: $neutral-light;
       font-weight: $font-weight-bold;
       color: $blue-whale-01;
     }
-    
-    &--arrow{
+
+    &--arrow {
       color: $neutral-input;
       margin-left: auto;
     }
