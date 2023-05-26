@@ -14,7 +14,7 @@ export default function PartnerHotel() {
 
   return (
     <Layout>
-      <Navbar showCurrency={true} lightMode={true} />
+      <Navbar showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
 
       <div className="container">      
 
@@ -26,8 +26,14 @@ export default function PartnerHotel() {
 const PartnerHotelDetailHeader = () => {
   return (
     <div className="container">
-      <div className="">
+      <div className="admin-partner__detail-header">
+        <Link href="#" className="admin-partner__detail-header-back">
+          <SVGIcon src={Icons.ArrowLeft} className="admin-partner__detail-header-back--icon" width={20} height={20}/>
+          <h4 className="">Hotel Details</h4>
+        </Link>
+        <div className="admin-partner__detail-header-buttons">
 
+        </div>
       </div>
     </div>
   )

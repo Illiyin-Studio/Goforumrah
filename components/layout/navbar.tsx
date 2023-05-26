@@ -17,6 +17,8 @@ interface IProps {
   selectedServiceTab?: Services
   showCurrency?: Boolean
   showHelp?: Boolean
+  showSearch?: Boolean
+  showNotification?: Boolean
   hideAuthButtons?: Boolean
   loggedIn?: Boolean
   lightMode?: Boolean
@@ -28,7 +30,7 @@ const Navbar = (props: IProps) => {
   const { data, status } = useSession()
   const isAuthenticated = status !== 'loading' && status === 'authenticated'
   const isNotAuthenticated = status !== 'loading' && status === 'unauthenticated'
-  const { selectedServiceTab, showCurrency, showHelp, hideAuthButtons, loggedIn, lightMode } = props
+  const { selectedServiceTab, showCurrency, showHelp, showSearch, showNotification, hideAuthButtons, loggedIn, lightMode } = props
   // const [loggedIn, setLoggedIn] = useState(false)
   const [showRatingDropdown, setShowRatingDropdown] = useState<boolean>(false)
 
@@ -44,6 +46,11 @@ const Navbar = (props: IProps) => {
           )}
         </Link>
 
+        {showSearch && (
+          <div className="navbar-services">
+            <ServiceTabs selected={selectedServiceTab} onChange={(selected) => router.push('/search/' + selected)} />
+          </div>
+        )}
         {selectedServiceTab && (
           <div className="navbar-services">
             <ServiceTabs selected={selectedServiceTab} onChange={(selected) => router.push('/search/' + selected)} />
@@ -70,6 +77,14 @@ const Navbar = (props: IProps) => {
               <div>En</div>
             </div>
 
+            {(showNotification && isNotAuthenticated) && (
+              <>
+                <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>                
+                <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark': ''}`}>
+                  <SVGIcon src={Icons.Bell} height={24} width={24} />                  
+                </div>
+              </>
+            )}
             {(showHelp && isNotAuthenticated) && (
               <>
                 <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>
