@@ -56,15 +56,55 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
+    async signIn({ user, account, profile, email, credentials }) {
+      // TODO: Login to API when social login success (temporarely disabled)
+      // if (account?.provider === 'google' || account?.provider === 'facebook') {
+      //   try {
+      //     const res = await fetch(BASE_URL + '/customer/social-login', {
+      //       method: 'POST',
+      //       headers: { 'Content-Type': 'application/json' },
+      //       body: JSON.stringify({ email: user.email, social_ids: user.id }),
+      //     })
+
+      //     const { data, errors } = await res.json()
+
+      //     if (errors) throw errors
+
+      //     if (res.ok && data) {
+      //       return true
+      //     }
+
+      //     throw 'Unknown error'
+      //   } catch (error) {
+      //     return false
+      //   }
+      // }
+
+      return true
+    },
     async jwt({ token, user, account, profile, isNewUser }) {
-      // if (['google', 'facebook'].includes(account.provider)) {
-      //   const res = await fetch('/loginendpoint', {
-      //     method: 'POST',
-      //     body: JSON.stringify({ userId: account.userId }),
-      //     headers: { 'Content-Type': 'application/json' }
-      //   })
-      //   const { token: serverJWT } = await res.json()
-      //   token.serverJWT = serverJWT
+      // TODO: Retrieve access token when social login success
+      // if (account?.provider === 'google' || account?.provider === 'facebook') {
+      //   try {
+      //     const res = await fetch(BASE_URL + '/customer/social-login', {
+      //       method: 'POST',
+      //       headers: { 'Content-Type': 'application/json' },
+      //       body: JSON.stringify({ email: user.email, social_ids: user.id }),
+      //     })
+
+      //     const { data, errors } = await res.json()
+
+      //     if (errors) throw errors
+
+      //     if (res.ok && data) {
+      //      token.accessToken=data?.token
+      //     }
+
+      //     throw 'Unknown error'
+      //   } catch (error) {
+      //     console.error(error)
+
+      //   }
       // }
 
       if (user) {
@@ -74,6 +114,7 @@ export const authOptions: NextAuthOptions = {
       return token
     },
     async session({ session, token }) {
+      // console.log({ token, session });
       return { user: { ...session.user, accessToken: token.accessToken }, expires: session.expires }
     },
     // async redirect({ url, baseUrl }) {
@@ -90,7 +131,10 @@ export const authOptions: NextAuthOptions = {
     verifyRequest: '/', // /auth/verify-request (used for check email message)
     // newUser: '/?new-user=true' // New users will be directed here on first sign in (leave the property out if not of interest)
   },
-  debug: true,
+  session: {
+    maxAge: 60 * 60 * 24
+  },
+  debug: process.env.NODE_ENV !== 'production',
   secret: process.env.NEXTAUTH_SECRET
 }
 

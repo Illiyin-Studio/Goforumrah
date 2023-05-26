@@ -4,14 +4,14 @@ input {
   border: none;
   outline: none;
   background: $neutral-light;
-  border: toRem(1) solid $neutral-input;  
+  border: toRem(1) solid $neutral-input;
   border-radius: toRem(10);
   font-size: $font-size-base;
   font-weight: $font-weight-base;
   @extend .fs-base;
 }
 
-select{  
+select {
   position: relative;
   appearance: none;
   border: none;
@@ -30,7 +30,7 @@ select{
   background-size: toRem(20);
 }
 
-label{
+label {
   font-size: $font-size-base;
   font-weight: $font-weight-base;
   color: $neutral-secondary;
@@ -75,7 +75,7 @@ label{
     @extend .fs-sm;
   }
 
-  &__company{
+  &__company {
     display: flex;
     padding: toRem(16) toRem(20);
     gap: toRem(12);
@@ -102,25 +102,25 @@ label{
 
   @include media-breakpoint-down(sm) {
     flex-direction: column;
-    text-align: center;  
+    text-align: center;
     padding: 1rem;
   }
 
-  &__content-left{
+  &__content-left {
     display: flex;
 
-    @include media-breakpoint-down (lg){
+    @include media-breakpoint-down (lg) {
       flex-direction: column;
     }
-    
-    @include media-breakpoint-down(sm){
+
+    @include media-breakpoint-down(sm) {
       flex-direction: column;
       align-items: center;
     }
   }
 
-  &__icon-property{
-    @include media-breakpoint-down(lg){
+  &__icon-property {
+    @include media-breakpoint-down(lg) {
       height: fit-content;
       width: fit-content;
     }
@@ -166,7 +166,7 @@ label{
     white-space: nowrap;
   }
 
-  &__properties{
+  &__properties {
     justify-content: space-between;
   }
 }
@@ -283,14 +283,14 @@ label{
     }
   }
 
-  &--outline-grey{
+  &--outline-grey {
     border-color: $neutral-input;
     color: $neutral-primary;
     background-color: $neutral-light;
 
-      &:hover {
-        background-color: $white;
-      }
+    &:hover {
+      background-color: $white;
+    }
   }
 
   &--outline-red {
@@ -310,7 +310,7 @@ label{
 .goform-selection {
   position: relative;
   padding-left: 0;
-  
+
   &.form-check &__input {
     position: absolute;
     margin-left: 0;
@@ -327,8 +327,8 @@ label{
     border-radius: 12px;
     padding: 1rem 1.5rem 1rem 3.5rem;
   }
-  
-  &__input:checked + &__label {
+
+  &__input:checked+&__label {
     border-color: $green-01;
   }
 }
@@ -373,6 +373,7 @@ label{
 .goform-switches {
   position: relative;
 }
+
 .goform-switches__check {
   position: absolute;
   left: -9999px;
@@ -389,11 +390,13 @@ label{
     color: $white;
   }
 }
+
 .goform-switches label {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
+
 .goform-switches span:last-child {
   position: relative;
   width: 48px;
@@ -402,11 +405,13 @@ label{
   background-color: $green-01;
   transition: all 0.3s;
 }
+
 .goform-switches span:last-child::before,
 .goform-switches span:last-child::after {
   content: "";
   position: absolute;
 }
+
 .goform-switches span:last-child::before {
   left: 3px;
   top: 1.2px;
@@ -418,6 +423,7 @@ label{
   transition: transform 0.3s;
   color: $white;
 }
+
 .goform-switches span:last-child::after {
   top: 50%;
   right: 8px;
@@ -428,17 +434,97 @@ label{
   color: $white;
   background-size: 12px 12px;
 }
-.goform-switches [type="checkbox"]:checked + label span:last-child {
+
+.goform-switches [type="checkbox"]:checked+label span:last-child {
   background-color: $green-01;
 }
-.goform-switches [type="checkbox"]:checked + label span:last-child::before {
+
+.goform-switches [type="checkbox"]:checked+label span:last-child::before {
   transform: translateX(24px);
 }
-.goform-switches [type="checkbox"]:checked + label span:last-child::after {
+
+.goform-switches [type="checkbox"]:checked+label span:last-child::after {
   width: 14px;
   height: 14px;
   left: 8px;
   background-image: url(../../public/images/icons/check_white_icon.svg);
   color: $white;
   background-size: 14px 14px;
+}
+
+
+// Phone input style overrides  - react-phone-number-input
+.PhoneInput {
+  position: relative;
+
+  .PhoneInputCountry {
+    position: absolute;
+    width: toRem(64);
+    max-height: 100%;
+    z-index: 1;
+    top: toRem(8);
+    bottom: toRem(8);
+    left: toRem(16);
+
+    select {
+      appearance: none;
+      width: 100%;
+      height: 100%;
+      padding: 0 toRem(12) 0 toRem(16);
+      border-radius: 0;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      text-indent: 1px;
+      text-overflow: '';
+      opacity: 0;
+
+      &::-ms-expand {
+        display: none;
+      }
+    }
+
+    .PhoneInputSelectedValue {
+      position: absolute;
+      width: 100%;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      user-select: none;
+      pointer-events: none;
+      @extend .fs-base;
+      @extend .fw-semibold;
+      color: $neutral-subtle;
+      border-right: 1px solid $neutral-input;
+
+      &.HasValue {
+        color: $neutral-primary;
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        right: toRem(12);
+        transform: translateY(-50%);
+        width: 20px;
+        height: 20px;
+        background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16.25 7.5L10 13.75L3.75 7.5' stroke='%239E9E9E' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+    }
+
+    .PhoneInputCountryIcon {
+      display: none !important;
+    }
+  }
+
+  input {
+    @extend .form-control;
+    padding-left: toRem(92);
+  }
 }

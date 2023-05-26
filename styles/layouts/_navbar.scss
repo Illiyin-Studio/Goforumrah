@@ -24,35 +24,37 @@
     }
   }
 
-  &__user{
+  &__user {
     padding: toRem(6);
     max-width: toRem(32);
     border-radius: toRem(100);
     background: $neutral-light;
     cursor: pointer;
   }
-  
-  &__user-icon{
+
+  &__user-icon {
     color: $neutral-secondary;
   }
 
-  &__dropdown{
+  &__dropdown {
     border-radius: toRem(8) !important;
     left: auto !important;
     right: 0;
     max-width: toRem(289);
     padding: toRem(8);
   }
-  &__dropdown-profile{
+
+  &__dropdown-profile {
     display: flex;
     align-items: flex-start;
     gap: toRem(8);
     padding: toRem(24) toRem(16) toRem(20);
     background: $blue-whale-01;
     border-radius: toRem(12);
-  }  
-  &__dropdown-avatar{
-    display: flex;    
+  }
+
+  &__dropdown-avatar {
+    display: flex;
     align-items: center;
     padding: toRem(10);
     gap: toRem(10);
@@ -61,27 +63,32 @@
     color: $white;
     margin-right: toRem(8);
   }
-  &__dropdown-text{
-    display: flex;    
+
+  &__dropdown-text {
+    display: flex;
     align-items: flex-start;
-    flex-direction: column;    
-    gap: toRem(4);    
+    flex-direction: column;
+    gap: toRem(4);
   }
-  &__dropdown-text-name{
+
+  &__dropdown-text-name {
     font-size: $font-size-xl;
     font-weight: $font-weight-semibold;
     color: $white;
   }
-  &__dropdown-text-email{
+
+  &__dropdown-text-email {
     font-size: $font-size-sm;
     font-weight: $font-weight-base;
-    color: $white;    
+    color: $white;
   }
-  &__dropdown-edit{
+
+  &__dropdown-edit {
     margin-left: auto;
     color: $white;
   }
-  &__dropdown-menu-link{
+
+  &__dropdown-menu-link {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -92,19 +99,20 @@
     font-size: $font-size-lg;
     font-weight: $font-weight-base;
     color: $neutral-secondary;
-    
-    &:hover{
+
+    &:hover {
       background: $neutral-light;
       font-weight: $font-weight-semibold;
       color: $blue-whale-01;
     }
-    &.active{
+
+    &.active {
       background: $neutral-light;
       font-weight: $font-weight-bold;
       color: $blue-whale-01;
     }
-    
-    &--arrow{
+
+    &--arrow {
       color: $neutral-input;
       margin-left: auto;
     }
@@ -121,114 +129,4 @@
 .navbar-services {
   margin-right: toRem(40);
   margin-left: toRem(40);
-}
-
-.dashboard-navbar{
-  height: 92px;
-  position: fixed;
-  z-index: $zindex-fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  background-color: $white;
-  border-bottom: 1px solid $neutral-separator;  
-  padding: toRem(8) toRem(24) 0;
-
-  &__wrapper{
-    @include flex(row, center, space-between);
-    height: 100%;
-  }
-
-  &__title {
-    color: $neutral-primary;
-  }
-
-  &__right-content {
-    @include flex(row, center);
-    gap: toRem(32);
-  }
-
-  &__search {
-    position: relative;
-
-    input {
-      height: 40px;
-      width: 320px;
-      padding-left: toRem(46);
-    }
-
-    .react-svg {
-      width: 20px;
-      height: 20px;
-      color: $neutral-subtle;
-      position: absolute;
-      left: toRem(16);
-      top: 50%;
-      transform: translateY(-50%);
-    }
-  }
-
-  &__notification {
-    position: relative;
-  }
-
-  &__notification-toggle {
-    position: relative;
-    width: 24px;
-    height: 24px;
-    color: $primary;
-    cursor: pointer;
-
-    &--has-dot {
-      &::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        right: toRem(2);
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background-color: $danger-main;
-        border: 2px solid $white;
-      }
-    }
-  }
-
-  &__user {
-    position: relative;
-  }
-
-  &__user-toggle {
-    position: relative;
-    @include flex(row, center);
-    gap: toRem(12);
-    cursor: pointer;
-  }
-
-  &__user-image {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: center;
-  }
-
-  &__user-name {
-    @extend .fs-base;
-    @extend .fw-bold;
-    color: $neutral-primary;
-    white-space: nowrap;
-  }
-
-  &__user-title {
-    @extend .fs-xs;
-    color: $neutral-primary;
-    margin-top: toRem(2);
-    white-space: nowrap;
-  }
-
-  &__user-arrow {
-    width: 20px;
-    height: 20px;
-  }
 }
