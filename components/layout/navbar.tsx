@@ -71,7 +71,7 @@ const Navbar = (props: IProps) => {
                 <div className="navbar__separator"></div>
                 <button type="button" className="btn btn-sm btn-outline-success text-white" data-bs-toggle="modal" data-bs-target="#login-modal">Login</button>
                 <button type="button" className="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#create-account-modal">Register</button>
-                <LoginModal />
+                <LoginModal/>
                 <CreateAccountModal />
               </>
             )}

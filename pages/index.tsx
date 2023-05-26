@@ -341,7 +341,7 @@ const AirlinePartnerSection = (props: { service: Services }) => {
 
 const PopularCarBrandsSection = (props: { service: Services }) => {
   const hasPopularCarBrandsSection = [Services.BookTransfer].includes(props.service)
-
+  
   return hasPopularCarBrandsSection && (
     <section>
       <div className="container">
