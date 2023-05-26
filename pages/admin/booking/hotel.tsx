@@ -49,7 +49,7 @@ export default function BookingHotel() {
       { id: '08', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '19 / 06 / 22', total: '3 Room', status: '2' },
     ]
   }
-  const [selectedTab, setSelectedTab] = useState<String>(Object.keys(tabs)[0])
+  const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
   return (
     <Layout>

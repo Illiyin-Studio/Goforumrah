@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import Link from 'next/link';
 import logoText from '@/assets/images/logo_text.svg';
+import logoTextDark from '@/assets/images/logo_text_dark.svg';
 import Image from 'next/image';
 import { Icons, Services } from '@/types/enums';
 import ServiceTabs from '@/components/serviceTabs';
@@ -17,20 +18,26 @@ interface IProps {
   showHelp?: Boolean
   hideAuthButtons?: Boolean
   loggedIn?: Boolean
+  lightMode?: Boolean
 }
 
 
 const Navbar = (props: IProps) => {
   const router = useRouter()
-  const { selectedServiceTab, showCurrency, showHelp, hideAuthButtons, loggedIn } = props
+  const { selectedServiceTab, showCurrency, showHelp, hideAuthButtons, loggedIn, lightMode } = props
   // const [loggedIn, setLoggedIn] = useState(false)
   const [showRatingDropdown, setShowRatingDropdown] = useState<boolean>(false)
 
   return (
-    <nav className="navbar navbar-expand-lg">
+    <nav className={`navbar navbar-expand-lg ${lightMode ? 'navbar--light' : ''}`}>
       <div className="container container--navbar">
         <Link className="navbar-brand" href="/">
-          <Image src={logoText} alt="GoForUmrah" height={26} />
+          {lightMode && (
+            <Image src={logoTextDark} alt="GoForUmrah" height={26} />
+          )}
+          {!lightMode && (            
+            <Image src={logoText} alt="GoForUmrah" height={26} />
+          )}
         </Link>
 
         {selectedServiceTab && (
@@ -47,28 +54,28 @@ const Navbar = (props: IProps) => {
           <div className="ms-auto d-flex gap-5 align-items-center">
             {showCurrency && (
               <>
-                <div className="navbar__selected-option">
+                <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark': ''}`}>
                   <div>USD</div>
                 </div>
-                <div className="navbar__separator"></div>
+                <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>
               </>
             )}
 
-            <div className="navbar__selected-option">
+            <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark': ''}`}>
               <SVGIcon src={Icons.Globe} height={24} width={24} />
               <div>En</div>
             </div>
 
             {(showHelp && !loggedIn) && (
               <>
-                <div className="navbar__separator"></div>
+                <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>
                 <Link href={'#'} className="btn btn-sm btn-outline-success text-white">Help</Link>
               </>
             )}
 
             {(!loggedIn && !hideAuthButtons) && (
               <>
-                <div className="navbar__separator"></div>
+                <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>
                 <button type="button" className="btn btn-sm btn-outline-success text-white" data-bs-toggle="modal" data-bs-target="#login-modal">Login</button>
                 <button type="button" className="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#create-account-modal">Register</button>
                 <LoginModal />
@@ -78,11 +85,11 @@ const Navbar = (props: IProps) => {
 
             {loggedIn && (
               <>
-                <div className="navbar__separator"></div>
-                <Link className="navbar__selected-option" href="#">
+                <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>
+                <Link className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark': ''}`} href="#">
                   <SVGIcon src={Icons.Heart} height={24} width={24} />
                 </Link>
-                <Link className="navbar__selected-option" href="#">
+                <Link className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark': ''}`} href="#">
                   <SVGIcon src={Icons.Bell} height={24} width={24} />
                 </Link>                
                 <div className="custom-dropdown">

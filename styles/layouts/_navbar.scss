@@ -1,8 +1,15 @@
 .navbar {
+  &--light{
+    background: $white;    
+    border-bottom: toRem(1) solid $neutral-separator;
+  }
   &__separator {
     align-self: stretch;
     width: 1px;
     background-color: $blue-whale-03;
+    &--dark{
+      background-color: $neutral-separator;
+    }
   }
 
   &__selected-option {
@@ -11,6 +18,10 @@
     font-weight: $font-weight-semibold;
     color: $white;
     // cursor: pointer;
+
+    &--dark{
+      color: $neutral-primary;
+    }
   }
 
   &__user{
@@ -110,4 +121,114 @@
 .navbar-services {
   margin-right: toRem(40);
   margin-left: toRem(40);
+}
+
+.dashboard-navbar{
+  height: 92px;
+  position: fixed;
+  z-index: $zindex-fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: $white;
+  border-bottom: 1px solid $neutral-separator;  
+  padding: toRem(8) toRem(24) 0;
+
+  &__wrapper{
+    @include flex(row, center, space-between);
+    height: 100%;
+  }
+
+  &__title {
+    color: $neutral-primary;
+  }
+
+  &__right-content {
+    @include flex(row, center);
+    gap: toRem(32);
+  }
+
+  &__search {
+    position: relative;
+
+    input {
+      height: 40px;
+      width: 320px;
+      padding-left: toRem(46);
+    }
+
+    .react-svg {
+      width: 20px;
+      height: 20px;
+      color: $neutral-subtle;
+      position: absolute;
+      left: toRem(16);
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+
+  &__notification {
+    position: relative;
+  }
+
+  &__notification-toggle {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    color: $primary;
+    cursor: pointer;
+
+    &--has-dot {
+      &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: toRem(2);
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: $danger-main;
+        border: 2px solid $white;
+      }
+    }
+  }
+
+  &__user {
+    position: relative;
+  }
+
+  &__user-toggle {
+    position: relative;
+    @include flex(row, center);
+    gap: toRem(12);
+    cursor: pointer;
+  }
+
+  &__user-image {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  &__user-name {
+    @extend .fs-base;
+    @extend .fw-bold;
+    color: $neutral-primary;
+    white-space: nowrap;
+  }
+
+  &__user-title {
+    @extend .fs-xs;
+    color: $neutral-primary;
+    margin-top: toRem(2);
+    white-space: nowrap;
+  }
+
+  &__user-arrow {
+    width: 20px;
+    height: 20px;
+  }
 }
