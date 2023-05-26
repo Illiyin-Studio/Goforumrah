@@ -38,9 +38,12 @@
         align-items: center;
     }
 
+   
+
     &__button-caption{
         color: $green-01;
         @extend .fs-lg;
         font-weight: 600;
-    }
+        transition: all .2s ease;
+    }   
 }

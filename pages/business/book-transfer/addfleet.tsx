@@ -7,7 +7,7 @@ import iconInfo from 'assets/images/alert_info.svg'
 import iconPlus from 'assets/images/icon_plus_soft.svg'
 import iconCheck from 'assets/images/icon_check_soft.svg'
 
-const AddLocation = () => {
+const addFleet = () => {
   return (
     <Layout>
 			<Navbar showHelp={false}  hideAuthButtons={true}/>
@@ -17,7 +17,7 @@ const AddLocation = () => {
             <a href="#">
               <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
             </a>
-            <h4 className='car-dashboard__content-title-heading'>Add car</h4>
+            <h4 className='car-dashboard__content-title-heading'>Add your car</h4>
           </div>
         </div>     
       </header>
@@ -43,7 +43,7 @@ const AddLocation = () => {
                       </div>
                     </div>
                     <div className="add-location__content-form col-xl-8 col-lg-8 col-md-8 col-sm-12">
-                      <p className="add-location__content-title">Your location</p>
+                      <p className="add-location__content-title">Add car</p>
                       <div className='goform-group row'>
                         <div className='col-xl-4 col-lg-4 col-md-4 col-sm-4 company-detail__content-label'>
                           <label htmlFor="propertyName" className="form-label goform-label">Fuel type : </label>
@@ -141,4 +141,4 @@ const AddLocation = () => {
   )
 }
 
-export default AddLocation
+export default addFleet
