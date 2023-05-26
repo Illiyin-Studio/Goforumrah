@@ -1,26 +1,11 @@
-import { getSession, useSession } from 'next-auth/react'
 import { useState, useEffect } from 'react'
-import axios from 'axios'
-import https from 'https'
+import { callAPI } from '@/lib/axiosHelper'
 
-const httpsAgent = new https.Agent({
-  rejectUnauthorized: false,
-})
-
-const BASE_URL = process.env.NEXT_PUBLIC_API_DOMAIN
-const AXIOS_CONFIG = {
-  httpsAgent
-}
-
-const useFetch = (url: string, method: string, payload?: any, authorized?: boolean) => {
+const useFetch = (url: string, method: string, payload?: any, authorized?: boolean): { loading: boolean, data: any, ok: boolean, error: string } => {
   const [data, setData] = useState<any>(null)
   const [error, setError] = useState<string>('')
   const [ok, setOK] = useState<boolean>(false)
-  const [loading, setLoading] = useState<Boolean>(false)
-
-  useEffect(() => {
-    setOK(!!error)
-  }, [error])
+  const [loading, setLoading] = useState<boolean>(false)
 
   useEffect(() => {
     const abortController = new AbortController()
@@ -30,37 +15,18 @@ const useFetch = (url: string, method: string, payload?: any, authorized?: boole
         try {
           setLoading(true)
 
-          const authorization = authorized && await getSession()
+          const { status, data, ok, error } = await callAPI(url, method, payload, authorized)
 
-          const response = await axios({
-            ...AXIOS_CONFIG,
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': authorization && authorization?.user?.accessToken
-            },
-            url: BASE_URL + url,
-            method,
-            data: payload
-          }).then((response) => {
-            return {
-              status: response.status,
-              data: response.data
-            }
-          }).catch((error) => {
-            return {
-              status: error.status,
-              data: error.response
-            }
-          })
-
-          const { data } = response
+          if (error) throw error
 
           if (!signal.aborted) {
-            setData((prevState) => ({ ...prevState, data }))
+            setData(data)
+            setOK(true)
           }
         } catch (error) {
           if (!signal.aborted) {
-            setError(typeof error === 'string' ? error || 'Unknown error' : (error?.code || error?.message || 'Unknown error'))
+            setError(typeof error === 'string' ? error || 'Unknown error' : (error?.message.toString() || error?.response.toString() || error?.status.toString() || 'Unknown error'))
+            setOK(false)
           }
         } finally {
           if (!signal.aborted) {

@@ -1,5 +1,6 @@
 import SVGIcon from '@/components/elements/icons'
 import { Icons } from '@/types/enums'
+import { signOut } from 'next-auth/react'
 import Link from 'next/link'
 import React from 'react'
 
@@ -44,11 +45,11 @@ const Sidebar = (props: IProps) => {
           <span>Help</span>
           <SVGIcon className="menu__link-arrow-icon" src={Icons.ArrowRight} width={16} height={16} />
         </Link>
-        <Link href={'#'} className="menu__link">
+        <div onClick={() => signOut({ redirect: true, callbackUrl: '/' })} className="menu__link" style={{ cursor: 'pointer' }}>
           <SVGIcon className="menu__link-icon" src={Icons.Logout} width={20} height={20} />
           <span>Logout</span>
           <SVGIcon className="menu__link-arrow-icon" src={Icons.ArrowRight} width={16} height={16} />
-        </Link>
+        </div>
       </div>
     </div>
   )
