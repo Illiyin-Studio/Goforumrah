@@ -28,7 +28,7 @@ export default function Home() {
             </div>
           </div>
         </main>
-        <ConfirmModal />
+        <ConfirmModal/>
         <Footer />
       </Layout>
     </>
