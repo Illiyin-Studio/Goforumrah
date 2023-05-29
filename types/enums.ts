@@ -47,7 +47,7 @@ export enum Icons {
   GasPump = "/images/icons/icon_gaspump.svg",
   Globe = "/images/icons/globe_icon.svg",
   GoogleColored = "/images/icons/google_colored_icon.svg",
-  Group = "/images/icons/group_icon.svg",  
+  Group = "/images/icons/group_icon.svg",
   Heart = "/images/icons/heart_icon.svg",
   Hotel = "/images/icons/hotel_icon.svg",
   Help = "/images/icons/help_icon.svg",
@@ -109,4 +109,11 @@ export enum Services {
   Flights = 'flights',
   BookTransfer = 'book-transfer',
   TourPackage = 'tour-package'
+}
+
+export enum CabinClasses {
+  Economy = 'Economy',
+  PremiumEconomy = 'Premium Economy',
+  Business = 'Business',
+  First = 'First',
 }
