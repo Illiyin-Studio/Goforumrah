@@ -177,6 +177,66 @@
   }
   
   &__detail{
-    
+    background: $neutral-light;
+    padding: toRem(40) 0;
+  }
+  &__detail-header{
+    background: $white;
+    border-bottom: toRem(1) solid $neutral-separator;
+  }
+  &__detail-header-row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: toRem(20) 0;    
+  }
+  &__detail-header-back{
+    display: flex;
+    align-items: center;
+    gap: toRem(24);
+
+    &--icon{
+      color: $green-01;
+    }
+  }
+  &__detail-header-buttons{
+    display: flex;
+    gap: toRem(24);
+  }
+
+  &__detail-content{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+    padding: toRem(24);
+    background: $white;
+    border-radius: toRem(16);
+  }
+  &__detail-content__header{
+    display: flex;
+    align-items: flex-start;
+    gap: toRem(24);
+  }
+  &__detail-content__header-text{
+    display: flex;
+    align-items: flex-start;
+    gap: toRem(8);
+  }
+  &__detail-content__header-text--subtitle{
+    font-size: $font-size-xl;
+    font-weight: $font-weight-base;
+    color: $neutral-primary;
+  }
+  &__detail-content__header-chips{    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: toRem(3) toRem(16);
+    background-color: $warning-main;
+    border-radius: toRem(32);
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $white;
+    @extend .fs-base;   
   }
 }
