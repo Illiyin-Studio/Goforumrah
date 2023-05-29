@@ -219,8 +219,9 @@
   }
   &__detail-content__header-text{
     display: flex;
+    flex-direction: column;
     align-items: flex-start;
-    gap: toRem(8);
+    gap: toRem(8);    
   }
   &__detail-content__header-text--subtitle{
     font-size: $font-size-xl;
@@ -238,5 +239,68 @@
     font-weight: $font-weight-semibold;
     color: $white;
     @extend .fs-base;   
+  }
+  &__detail-content__tab{
+    justify-content: flex-start;
+
+    & > * {
+      flex-grow: 0;
+      flex-shrink: 1;
+    }
+  }
+  &__admin-partner__detail-content__tab-content{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+  }
+
+  &__modal {
+    margin: auto;
+    top: 50%;
+    max-width: toRem(604);
+    transform: translateY(-50%) !important;
+  }
+
+  &__modal-body {
+    border: none;
+    border-radius: toRem(16);
+    padding: toRem(24);
+    gap: toRem(40);
+  }
+
+  &__modal-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: toRem(32) toRem(24) 0;
+    gap: toRem(32);
+  }
+
+  &__modal-image {
+    padding: toRem(12);
+    background: rgba($success-surface, .1);
+    border-radius: toRem(120);
+  }
+
+  &__modal-text {
+    display: flex;
+    flex-direction: column;
+    gap: toRem(16);
+    text-align: center;
+  }
+
+  &__modal-desc {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-base;
+    color: $neutral-secondary;
+  }
+
+  &__modal-footer {
+    display: flex;
+    gap: toRem(20);
+  }
+
+  &__modal-button {
+    flex: 1 1 0;
   }
 }
