@@ -4,7 +4,7 @@ import SVGIcon from '../elements/icons'
 import { Icons } from '@/types/enums'
 
 interface RFHInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
-  register: UseFormRegisterReturn
+  register?: UseFormRegisterReturn
   error?: string
   success?: string
 }
