@@ -19,16 +19,14 @@ const carFinishing = () => {
                 <form>
                   <div className='car-finishing__content-form car-finishing__content-form--column-center'>
                     <BlurPlaceholderImage className='' alt='image' src={iconCheck} width={72} height={72} />  
-                    <h3 className="car-finishing__content-title-heading">
-                    Congratulation !
-                    </h3>
+                    <h3 className="car-finishing__content-title-heading">Congratulation !</h3>
                     <p className='car-finishing__content-caption car-finishing__content-caption--center'>Your registration has been received. Right now, let's get ready. Follow the instructions on the right and you're on your way to going live on GoForUmrah.com</p>
                   </div>
                   <div className="car-finishing__banner">
                     <div className="car-finishing__content-banner">
                       <div className="car-finishing__banner-content">
                         <BlurPlaceholderImage className='' alt='image' src={iconBuild} width={56} height={56}/>
-                        <div className="car-finishing__content-text">
+                        <div className="car-finishing__content-text--banner">
                           <h5 className="car-finishing__content-title">Allocate you fleet</h5>
                           <p className="car-finishing__content-caption">Decide how many cars you want to allocate in this website</p>
                         </div>
@@ -43,7 +41,7 @@ const carFinishing = () => {
                     <div className="car-finishing__content-banner">
                       <div className="car-finishing__banner-content">
                         <BlurPlaceholderImage className='' alt='image' src={iconBuild} width={56} height={56}/>
-                        <div className="car-finishing__content-text">
+                        <div className="car-finishing__content-text--banner">
                           <h5 className="car-finishing__content-title">Getting your pricing</h5>
                           <p className="car-finishing__content-caption">Now you can set you pricing - this is might be adding length of keep discount or adding seasonal price</p>
                         </div>
@@ -58,7 +56,7 @@ const carFinishing = () => {
                     <div className="car-finishing__content-banner">
                       <div className="car-finishing__banner-content">
                         <BlurPlaceholderImage className='' alt='image' src={iconScale} width={56} height={56}/>
-                        <div className="car-finishing__content-text">
+                        <div className="car-finishing__content-text--banner">
                           <h5 className="car-finishing__content-title">Set your policies</h5>
                           <p className="car-finishing__content-caption">Please upload all document supporting your registration. Below you can see the status of each document</p>
                         </div>

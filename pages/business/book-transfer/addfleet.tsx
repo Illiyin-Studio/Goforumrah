@@ -28,17 +28,19 @@ const addFleet = () => {
               <div className='add-fleet__content-container'>
                 <form>
                   <div className="row">
-                    <div className="goform-alert__box col-xl-4 col-lg-4 col-md-4 col-sm-12">
-                      <BlurPlaceholderImage className='' alt='image' src={iconInfo} width={28} height={28} />
-                      <div className="add-location__content-flag-form">
-                        <p className="add-location__content-title add-location__content-title--alert-info">This is important</p>
-                        <div className="add-location__content-flag-desc">
-                          <p className='add-location__content-caption'>
-                          This is where you can list the cars you’d like to make available on Marketplace.
-                          </p>
-                          <p className='add-location__content-caption'>
-                          We use industry standard ACRISS codes to classify cars. The four letters reflect the size and features of each car group. You can find out more about what each code means at the <a href="#">ACRISS</a> website
-                          </p>
+                    <div className="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                      <div className="goform-alert__box">
+                        <BlurPlaceholderImage className='' alt='image' src={iconInfo} width={28} height={28} />
+                        <div className="add-location__content-flag-form">
+                          <p className="add-location__content-title add-location__content-title--alert-info">This is important</p>
+                          <div className="add-location__content-flag-desc">
+                            <p className='add-location__content-caption'>
+                            This is where you can list the cars you’d like to make available on Marketplace.
+                            </p>
+                            <p className='add-location__content-caption'>
+                            We use industry standard ACRISS codes to classify cars. The four letters reflect the size and features of each car group. You can find out more about what each code means at the <a href="#">ACRISS</a> website
+                            </p>
+                          </div>
                         </div>
                       </div>
                     </div>

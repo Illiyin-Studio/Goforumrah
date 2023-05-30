@@ -14,10 +14,6 @@ background-color: $neutral-light;
         padding: toRem(24) toRem(24);
     }
 
-    &__content-title-heading{
-        margin-bottom: 0 !important;
-    }
-
     &__content-container {
         max-width: toRem(1120);
         margin: 0 auto;
@@ -55,7 +51,7 @@ background-color: $neutral-light;
     }
     
     &__content-title-heading {
-    margin-bottom: toRem(24);
+    margin-bottom: 0;
     color: $neutral-primary;
     text-align: center;
     
@@ -66,11 +62,22 @@ background-color: $neutral-light;
 
     &__content-caption {
         @extend .fs-lg;
-        max-width: toRem(960);
-        width: 100%;
+
+        &--bold{
+            font-weight: 500;
+            color: $neutral-primary;
+        }
 
         &--center{
             text-align: center;
+        }
+    }
+
+    .content-text{
+
+        &--banner{
+            max-width: toRem(960);
+            width: 100%;
         }
     }
 
@@ -125,6 +132,123 @@ background-color: $neutral-light;
 
         @include media-breakpoint-down(xl){
             width: max-content;
+        }
+    }
+
+    // allocate fleet
+
+    &__fleet{
+        padding: toRem(12) 0;
+        border-bottom: 1px solid $neutral-separator;
+        display: flex;
+        align-items: center;
+
+        @include media-breakpoint-down(sm){
+            gap: toRem(16);
+        }
+    }
+
+    &__fleet-content{
+        display: flex;
+        gap: toRem(12);
+    }
+
+    &__content-label{
+        padding-right: 0;
+    }
+
+    &__fleet-text{
+        display: flex;
+        flex-direction: column;
+        gap: toRem(4);
+    }
+
+    &__fleet-info{
+        display: flex;
+        gap: toRem(8);
+        align-items: center;
+
+        @include media-breakpoint-down(lg){
+            flex-direction: column;
+            gap: toRem(2);
+            align-items: flex-start;
+        }
+
+        @include media-breakpoint-down(sm){
+            flex-direction: row;
+            gap: toRem(8);
+        }
+
+        &--left,
+        &--right{
+            display: flex;
+            gap: toRem(8);
+            align-items: center;
+        }
+    }
+
+    &__fleet-img{
+        border-radius: 8px;
+    }
+
+    &__fleet-caption{
+        color: $neutral-primary;
+        font-weight: 400;
+    }
+
+    &__fleet-elipse{
+        width: toRem(6);
+        height: toRem(6);
+        background-color: #d9d9d9;
+        border-radius: 50%;
+
+        @include media-breakpoint-down(lg){
+            display: none;
+        }
+
+        @include media-breakpoint-down(sm){
+            display: block;
+        }
+
+        &--tablet{
+            width: toRem(6);
+            height: toRem(6);
+            background-color: #d9d9d9;
+            border-radius: 50%;
+            display: none;
+            
+            @include media-breakpoint-down(lg){
+                display: block;
+            }
+
+            @include media-breakpoint-down(sm){
+                display: none;
+            }
+        }
+    }
+
+    //pricing 
+
+    &__pricing-content{
+        display: flex;
+        gap: toRem(13);
+        padding: toRem(10) toRem(16);
+
+        @include media-breakpoint-down(xl){
+            padding: 0 toRem(12.8);
+        }
+    }
+
+    &__pricing-text{
+        font-weight: 400;
+        color: $neutral-subtle;
+    }
+
+    &__pricing-wrapper{
+        display: flex;
+
+        @include media-breakpoint-down(xl){
+            gap: toRem(12);
         }
     }
 }

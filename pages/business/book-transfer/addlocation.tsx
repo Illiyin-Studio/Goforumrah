@@ -28,14 +28,16 @@ const AddLocation = () => {
               <div className='add-location__content-container'>
                 <form>
                   <div className="row">
-                    <div className="goform-alert__box col-xl-4 col-lg-4 col-md-4 col-sm-12">
-                      <BlurPlaceholderImage className='' alt='image' src={iconInfo} width={28} height={28} />
-                      <div className="add-location__content-flag-form">
-                        <p className="add-location__content-title add-location__content-title--alert-info">This is important</p>
-                        <div className="add-location__content-flag-desc">
-                          <p className='add-location__content-caption'>
-                          This is where you can tell us about your 1 location(s). Top tip - when you choose a name for each location, use the name your customers are likely to use when searching for cars in your area.
-                          </p>
+                    <div className="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                      <div className="goform-alert__box">
+                        <BlurPlaceholderImage className='' alt='image' src={iconInfo} width={28} height={28} />
+                        <div className="add-location__content-flag-form">
+                          <p className="add-location__content-title add-location__content-title--alert-info">This is important</p>
+                          <div className="add-location__content-flag-desc">
+                            <p className='add-location__content-caption'>
+                            This is where you can tell us about your 1 location(s). Top tip - when you choose a name for each location, use the name your customers are likely to use when searching for cars in your area.
+                            </p>
+                          </div>
                         </div>
                       </div>
                     </div>
