@@ -6,6 +6,7 @@ import iconCheck from 'assets/images/icon_check_soft.svg'
 import iconBuild from 'assets/images/icon_build.svg'
 import iconScale from 'assets/images/icon_scale.svg'
 import iconRight from 'assets/images/arrow-circle-right.svg'
+import Link from 'next/link';
 
 const carFinishing = () => {
   return (
@@ -32,7 +33,7 @@ const carFinishing = () => {
                         </div>
                       </div>
                       <button className='add-fleet__button-car'>
-                        <p className="car-finishing__button-caption">Setup Allocate</p>
+                        <Link href={'/business/book-transfer/allocatefleet/'} className="car-finishing__button-caption">Setup Allocate</Link>
                         <BlurPlaceholderImage className='' alt='image' src={iconRight} width={24} height={24} />
                       </button>
                     </div> 
@@ -47,7 +48,7 @@ const carFinishing = () => {
                         </div>
                       </div>
                       <button className='add-fleet__button-car'>
-                        <p className="car-finishing__button-caption">Setup pricing</p>
+                        <Link href={'/business/book-transfer/gettingpricing/'} className="car-finishing__button-caption">Setup pricing</Link>
                         <BlurPlaceholderImage className='' alt='image' src={iconRight} width={24} height={24} />
                       </button>
                     </div> 

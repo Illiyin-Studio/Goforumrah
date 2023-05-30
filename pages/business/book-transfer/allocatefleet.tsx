@@ -6,6 +6,7 @@ import iconCheck from 'assets/images/icon_check_soft.svg'
 import arrowLeft from 'assets/images/arrow_left_green.svg'
 import iconInfo from 'assets/images/alert_info.svg'
 import carImage from 'assets/images/car_details_image_2.png'
+import Link from 'next/link';
 
 const allocateFleet = () => {
   return (
@@ -14,9 +15,9 @@ const allocateFleet = () => {
       <header>
         <div className="car-dashboard__header">
           <div className="container car-dashboard__content-header">
-            <a href="#">
+            <Link href={"/business/book-transfer/car-finishing/"}>
             <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
-            </a>
+            </Link>
             <h4 className='car-dashboard__content-title-heading'>Allocate your fleet</h4>
           </div>
         </div>     
