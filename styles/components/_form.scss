@@ -62,6 +62,13 @@ label {
   }
 }
 
+// Plus
+
+.goform-plus{
+  border: none;
+  background-color: $white;
+}
+
 // Alert
 .goform-alert {
   display: flex;
@@ -75,7 +82,8 @@ label {
     @extend .fs-sm;
   }
 
-  &__company {
+  &__company,
+  &__box{
     display: flex;
     padding: toRem(16) toRem(20);
     gap: toRem(12);
@@ -175,6 +183,10 @@ label {
 .goform-input {
   background-color: $neutral-light;
   font-weight: 400;
+
+  &__desc{
+    padding-bottom: toRem(124);
+  }
 
   &::placeholder,
   &::-moz-placeholder {
@@ -394,7 +406,7 @@ label {
 .goform-switches label {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  // justify-content: space-between;
 }
 
 .goform-switches span:last-child {

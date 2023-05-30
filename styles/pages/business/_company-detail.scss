@@ -2,19 +2,6 @@
 .company-detail{
     background-color: $neutral-light;
 
-    &__header{
-        border-bottom: 1px solid $neutral-separator;
-        background-color: $white;
-        width: 100%;
-    }
-
-    &__content-header{
-        display: flex;
-        gap: toRem(24);
-        align-items: center;
-        padding: toRem(24) toRem(24);
-    }
-
     &__content-container {
         max-width: toRem(1120);
         margin: 0 auto;
@@ -104,21 +91,20 @@
     }
 
     &__button-list-group {
-        @include media-breakpoint-down(xs-3) {
-          display: block;
-          width: 100%;
-        }
+        display: flex;
       }
     
-      &__button-list-item {
-        @extend .fs-lg;
-        padding: 1rem 2rem;
-        width: 100%;
-    
-        @include media-breakpoint-down(xs-3) {
-          display: block;
-          width: 100%;
-        }
+    &__button-list-item {
+    padding: 1rem 1rem;
+    width: 100%;
+
+    &--form{
+        padding: 1rem 0.2rem;
+    }
+
+    @include media-breakpoint-down(sm) {
+        margin-bottom: toRem(16);
+    }
     }
 
     &__popup{
@@ -142,14 +128,13 @@
     &__popup:target &__popup-form {
         opacity: 1;
         transform: translate(-50%, -50%) scale(1);
-        overflow-y: hidden;
     }
 
     &__popup-form {
         position: absolute;
         top: 50%;
         left: 50%;
-        width: 41.9%;
+        max-width: 100%;
         background-color: $white;
         border-radius: 16px;
         display: flex;
@@ -167,6 +152,11 @@
         flex-direction: column;
         align-items: center;
         gap: toRem(32);
+
+        @include media-breakpoint-down(sm){
+            padding: toRem(4) toRem(12);
+            gap: toRem(12);
+        }
     }
 
 }

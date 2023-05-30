@@ -10,24 +10,24 @@ const companyDetails = () => {
   return (
     <Layout>
 			<Navbar showHelp={false}  hideAuthButtons={true}/>
-      <div className="company-detail">
-        <header>
-          <div className="company-detail__header">
-            <div className="container company-detail__content-header">
+      <header>
+          <div className="car-dashboard__header">
+            <div className="container car-dashboard__content-header">
               <a href="#">
               <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
               </a>
-              <h4 className='company-detail__content-title-heading'>Add your company details</h4>
+              <h4 className='car-dashboard__content-title-heading'>Add your company details</h4>
             </div>
           </div>     
         </header>
+      <div className="company-detail">
         <div className="container">
         <div className="row">
           <div className="col">
             <div className='company-detail__content-container'>
               <form>
                 <div className="row">
-                  <div className="goform-alert__company company-detail__content-alert col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                  <div className="goform-alert__box company-detail__content-alert col-xl-4 col-lg-4 col-md-4 col-sm-12">
                     <BlurPlaceholderImage className='' alt='image' src={iconInfo} width={28} height={28} />
                     <div className="company-detail__content-flag-form">
                       <p className="company-detail__content-title company-detail__content-title--alert-info">This is important</p>
@@ -75,7 +75,7 @@ const companyDetails = () => {
                         <select className="form-select goform-select" aria-label="star rating select">
                           <option value={0}>Choose language</option>
                           <option value={1}>English</option>
-                          <option value={2}>English</option>
+                          <option value={2}>arabic</option>
                         </select>
                       </div>
                       <div className='col-xl-6 col-lg-6 col-md-8 col-sm-6 company-detail__content-label'>
@@ -106,17 +106,17 @@ const companyDetails = () => {
         <div className="company-detail__popup-form">
           <div className="company-detail__popup-form-content">
           <BlurPlaceholderImage className='' alt='image' src={iconCheck} width={72} height={72} />
-            <div className="compant-detail__popup-content">
+            <div className="company-detail__popup-content">
               <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">Mark this step as complete?</h3>
               <p className="company-detail__content-caption--popup">Once marked as complete you will not be able to update the information until your registration is complete and your account is live.</p>
             </div>
           </div>
           <div className='company-detail__button-list-group row'>
-              <a href="#" className='col-xl-6'>
+              <a href="#" className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
                 <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Save & Close</button>
               </a>
-              <a href="#" className='col-xl-6'>
-                <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item'>Yes, Complete step</button>
+              <a href="#" className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+                <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Yes, Complete step</button>
               </a>
             </div>
         </div>
