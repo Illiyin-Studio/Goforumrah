@@ -189,7 +189,7 @@ const AuthModal = () => {
 
 
   return (
-    <div ref={modalRef} className="modal login-modal create-account-modal fade" id="login-modal" aria-hidden="true" tabIndex={-1}>
+    <div ref={modalRef} className="modal login-modal create-account-modal fade" id="auth-modal" aria-hidden="true" tabIndex={-1}>
       <div className="modal-dialog modal-md">
         <div className="modal-content">
           <div className="modal-header">
@@ -239,7 +239,7 @@ const AuthModal = () => {
                 </div>
                 <div>
                   <h4 className="login-modal__title">Check your inbox</h4>
-                  <div className="login-modal__subtitle">We've just emailed a verification link to <span className="fw-bold">{(getValues())?.email}</span>. Once it arrives, it will be valid for 10 minutes.</div>
+                  <div className="login-modal__subtitle">We've just emailed instructions and a reset password link to <span className="fw-bold">{(getValues())?.email}</span>. It might take a few minutes to arrive.</div>
                 </div>
                 <div className="align-self-stretch d-flex flex-column align-items-stretch">
                   <button type="button" onClick={() => {
@@ -266,7 +266,7 @@ const AuthModal = () => {
                   {currentStep === 'email' && 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.'}
                   {currentStep === 'password' && <>Please enter your GoForUmrah.com password for <span className="fw-bold">{(getValues()).email}</span>.</>}
                   {currentStep === 'forgot' && 'No problem! We\'ll send you a link to reset it. Please enter the email address you use to sign in to GoForUmrah.com.'}
-                  {currentStep === 'signupEmail' && 'Fill in the following data to register as a travel agent.'}
+                  {currentStep === 'signupEmail' && `Fill in the following data to register${isTravelAgent && ' as a travel agent'}.`}
                   {currentStep === 'signupPassword' && 'Use a minimum of 10 characters, including uppercase letters, lowercase letters and numbers.'}
                 </div>
 

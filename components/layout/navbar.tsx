@@ -94,8 +94,8 @@ const Navbar = (props: IProps) => {
             {isNotAuthenticated && (
               <>
                 <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>
-                <button type="button" className="btn btn-sm btn-outline-success text-white" data-bs-toggle="modal" data-bs-target="#login-modal">Login</button>
-                <button type="button" className="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#create-account-modal">Register</button>
+                <button type="button" className="btn btn-sm btn-outline-success text-white" data-bs-toggle="modal" data-bs-target="#auth-modal">Login</button>
+                <button type="button" className="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#auth-modal">Register</button>
               </>
             )}
 
