@@ -18,6 +18,8 @@ interface HotelSearchBarProps {
   useVariant?: boolean
 }
 
+
+
 export const HotelSearchBar = (props: HotelSearchBarProps) => {
   const { useVariant } = props
 
@@ -547,7 +549,7 @@ export const TourPackageSearchBar = () => {
         </div>
       </div>
       <div className="search-bar__item">
-        <button className="btn btn-success rounded-pill search-bar__search-button">Search Tour</button>
+      <Link href="/search/tour-package" className="btn btn-success rounded-pill search-bar__search-button">Search Tour</Link>
       </div>
     </div>
   )
