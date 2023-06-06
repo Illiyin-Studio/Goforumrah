@@ -1,10 +1,7 @@
 import Layout from "@/components/layout"
-import Header from "@/components/admin/layout/header"
-import DashboadNavbar from "@/components/layout/dashboardNavbar"
 import Navbar from "@/components/layout/navbar"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useRouter } from "next/router"
-import DropdownMenu from "@/components/elements/dropdownMenu"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
 import Link from "next/link"
@@ -21,17 +18,23 @@ import reviewerProfile3 from '@/assets/images/reviewer_profile_3.png'
 import BannerInfo from '@/components/pages/home/bannerInfo'
 
 
-export default function PartnerHotel() {  
-  // const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
-  const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
+const PartnerHotelDetail = (props) => {  
+  const [isStatusApprove, setisStatusApprove] = useState(true)
+  const router = useRouter()
+
+  useEffect(() => {
+    if (router.query?.status) {      
+      setisStatusApprove(router.query.status === 'approve')
+    }
+  }, [router.query?.status])
 
   return (
     <Layout>
       <Navbar showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
-      <PartnerHotelDetailHeader />
+      <PartnerHotelDetailHeader isStatusApprove={isStatusApprove} />
       <div className="admin-partner__detail">      
         <div className="container">
-          <PartnerHotelDetailContent />
+          <PartnerHotelDetailContent isStatusApprove={isStatusApprove} />
         </div>
       </div>
       <ConfirmModal />
@@ -39,7 +42,11 @@ export default function PartnerHotel() {
   )
 }
 
-const PartnerHotelDetailHeader = () => {
+interface HotelApprovedProps {
+  isStatusApprove?: boolean
+}
+
+const PartnerHotelDetailHeader = (props: HotelApprovedProps) => {
   return (
     <div className="admin-partner__detail-header">
       <div className="container">
@@ -48,17 +55,19 @@ const PartnerHotelDetailHeader = () => {
             <SVGIcon src={Icons.ArrowLeft} className="admin-partner__detail-header-back--icon" width={20} height={20}/>
             <h4 className="">Hotel Details</h4>
           </Link>
+          {!props.isStatusApprove && (
           <div className="admin-partner__detail-header-buttons">
             <button type="button" className="btn btn-sm btn-danger" >Reject</button>
             <button type="button" className="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#confirmationModal" >Approve</button>
           </div>
+          )}
         </div>
       </div>
     </div>
   )
 }
 
-const PartnerHotelDetailContent = () => {
+const PartnerHotelDetailContent = (props: HotelApprovedProps) => {
   const tabs = {
     'Overview': '',
     'Booking': '',
@@ -70,6 +79,7 @@ const PartnerHotelDetailContent = () => {
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
   return(
     <div className="admin-partner__detail-content">
+      {!props.isStatusApprove && (
       <div className="admin-partner__detail-content__header">
         <div className="admin-partner__detail-content__header-text">
           <h4>Sheraton Makkah Hotel</h4>
@@ -77,6 +87,21 @@ const PartnerHotelDetailContent = () => {
         </div>
         <div className="admin-partner__detail-content__header-chips">Waiting Review</div>
       </div>
+      )}
+      {props.isStatusApprove && (
+      <div className="admin-partner__detail-content__header">
+        <div className="admin-partner__detail-content__header-text">
+          <h4>Sheraton Makkah Hotel</h4>
+          <p className="admin-partner__detail-content__header-text--subtitle">#1291029122</p>
+        </div>
+        <div className="admin-partner__detail-content__header-divider"></div>
+        <Link href="/hotel-details" className="admin-partner__detail-content__header-link">See property</Link>
+        <Link href="/admin/partner/hotel/edit" className="btn btn-sm btn-outline-success admin-partner__detail-content__header-button">
+          Edit
+          <SVGIcon src={Icons.Pencil} width={20} height={20} className="" />                
+        </Link>
+      </div>
+      )}  
       <div className="admin-partner__header-tab-menu admin-partner__detail-content__tab">
         {Object.keys(tabs).map((tab, index) => (
           <button
@@ -916,3 +941,20 @@ const ConfirmModal = () => {
     </>
   )
 }
+
+export async function getStaticPaths() {
+  return {
+    paths: [{ params: { id: 'details' } }],
+    fallback: false
+  }
+}
+
+export async function getStaticProps(context) {
+  return {
+    props: {
+      id: context.params.id
+    },
+  }
+}
+
+export default PartnerHotelDetail
