@@ -240,6 +240,17 @@
     color: $white;
     @extend .fs-base;   
   }
+  &__detail-content__header-divider{
+    border-left: toRem(1) solid $neutral-separator;
+    height: toRem(34);
+  }
+  &__detail-content__header-link{
+    font-size: $font-size-xl;
+    color: $green-01;
+  }
+  &__detail-content__header-button{
+    margin-left: auto;
+  }
   &__detail-content__tab{
     justify-content: flex-start;
 
@@ -302,5 +313,270 @@
 
   &__modal-button {
     flex: 1 1 0;
+  }
+
+  &__edit{
+    display: flex;
+    flex-direction: column;    
+    padding: toRem(24);
+    gap: toRem(48);
+    border-radius: toRem(16);
+    background: $white;    
+  }
+  &__edit-headline{
+    display: flex;
+    align-items: flex-start;
+    gap: toRem(24);    
+  }
+  &__edit-headline-text{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: toRem(8);
+  }
+  &__edit-headline-name{
+    color: $neutral-primary;
+  }
+  &__edit-headline-id{
+    font-size: $font-size-xl;
+    font-weight: $font-weight-base;
+    color: $neutral-primary;
+  }
+  &__edit-headline-buttons{
+    display: flex;        
+    gap: toRem(16);
+    margin-left: auto;
+  }
+  &__edit-type{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+    border-bottom: toRem(1) solid $neutral-separator;
+  }
+  &__edit-type__header{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  &__edit-type__header-title{
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $neutral-primary;
+  }
+  &__edit-type__wrapper{
+    display: flex;
+    align-items: center;
+    gap: toRem(20);
+  }
+  &__edit-type__card{
+    display: flex;    
+    gap: toRem(20);
+    align-items: flex-start;
+    flex: 1 1 0;
+  }
+  &__edit-type__card-icon{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: toRem(12);
+    border-radius: toRem(100);
+    color: $green-01;
+    background: $green-06;
+  }
+  &__edit-type__card-content{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(8);
+  }
+  &__edit-type__card-title{
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $neutral-primary;
+  }
+  &__edit-type__card-desc{
+    font-size: $font-size-base;
+    font-weight: $font-weight-base;
+    color: $neutral-primary;
+  }
+
+  &__edit-detail{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: toRem(16);
+  }
+  &__edit-detail__title{
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $neutral-primary;
+  }
+  &__edit-detail__content{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: toRem(32);
+  }
+  &__edit-detail__item{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: toRem(24);
+  }
+  &__edit-detail__item-icon{
+    padding: toRem(10);
+    border-radius: toRem(100);
+    background-color: $green-06;
+  }
+  &__edit-detail__item-content{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(8);
+    align-items: flex-start;
+  }
+  &__edit-detail__item-content__title{
+    color: $neutral-primary;
+  }
+  &__edit-detail__item-content__desc{
+    font-size: $font-size-sm;
+    font-weight: $font-weight-base;
+    color: $neutral-secondary;
+  }  
+
+  &__edit-detail__item-button{
+    margin-top: auto;
+    max-height: toRem(40);
+    width: 100%;
+  }
+
+  &__basic{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+  }
+  &__basic-headline{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: toRem(12);
+  }
+  &__basic-headline__title{
+    color: $neutral-primary;
+  }
+  &__basic-headline__desc{
+    font-size: $font-size-lg;
+    font-weight: $font-weight-base;
+    color: $neutral-secondary;
+  }
+  &__basic-card{
+    display: flex;
+    flex-direction: column;    
+    gap: toRem(24);
+    padding: toRem(24);
+    background: $white;
+    border-radius: toRem(16);
+  }
+  &__basic-card__title{
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $neutral-primary;
+  }
+  &__basic-card__field{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: toRem(24);
+
+    label{
+      span{
+        color: $neutral-subtle;
+      }
+    }
+
+    &--third{
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  &__basic-card__block{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(8);
+    flex: 1 1 0;    
+  }
+  &__basic-card__input{
+    padding: toRem(13) toRem(16);
+  }
+  &__basic-card__footer{
+    font-size: $font-size-sm;
+    font-weight: $font-weight-base;
+    color: $neutral-secondary;
+  }
+  &__basic-card__multiple{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-direction: column;
+    gap: toRem(20);
+  }
+  &__basic-card__multiple-label{
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $neutral-primary;
+    max-width: toRem(401);
+  }
+  &__basic-card__multiple-row{
+    display: flex;
+    gap: toRem(24);
+  }
+  &__basic-card__multiple-radio{
+    display: flex;
+    gap: toRem(12);
+  }
+  &__basic-card__contact {
+    display: flex;
+    flex-direction: column;
+    gap: toRem(16);        
+
+    &-combobox {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      background: $neutral-light;
+      border: toRem(1) solid $neutral-input;
+      border-radius: toRem(10);
+
+      &-separator {
+        height: toRem(32);
+        border-left: toRem(1) solid $neutral-input;
+      }
+
+      select,
+      input {
+        border: none;
+      }
+    }
+
+    &-banner {
+      display: flex;
+      align-items: center;
+      gap: toRem(16);
+      padding: toRem(16);
+      border: toRem(1) solid $neutral-separator;
+      border-radius: toRem(12);
+
+      &-icon {
+        display: flex;
+        align-items: center;
+        padding: toRem(12);
+        border: toRem(1) solid $neutral-separator;
+        border-radius: toRem(50);
+      }
+
+      &-text {
+        font-size: $font-size-base;
+        color: $neutral-primary;
+      }
+
+      &-link {
+        color: $green-01;
+      }
+    }
   }
 }
