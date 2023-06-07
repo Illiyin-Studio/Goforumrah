@@ -27,7 +27,7 @@ const fieldShapes = {
     /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{10,})/,
     'Use a minimum of 10 characters, including uppercase letters, lowercase letters and numbers'
   ),
-  signupConfirmPassword: yup.string().oneOf([yup.ref('password'), null], 'Passwords must match')
+  signupConfirmPassword: yup.string().oneOf([yup.ref('signupPassword'), null], 'Passwords must match')
 }
 
 const schema = yup.object().shape(fieldShapes)
@@ -45,7 +45,7 @@ const AuthModal = () => {
   const [error, setError] = useState<string>()
   const modalRef = useRef<HTMLDivElement>(null)
 
-  const { register, handleSubmit, reset, formState: { errors, isValid }, getValues, clearErrors, setError: setFieldError } = useForm({ resolver: yupResolver(schema) })
+  const { register, handleSubmit, reset, formState: { errors, isValid }, getValues, setValue, clearErrors, setError: setFieldError } = useForm({ resolver: yupResolver(schema) })
 
   // Submit and validate whether is valid or invalid
   // We will need more logic because of step method & grouped form
@@ -56,23 +56,21 @@ const AuthModal = () => {
     if (currentStep === 'email' && ((!isValid && !errors.email && !values.email) || (isValid))) {
       clearErrors(Object.keys(fieldShapes).filter(field => !['email'].includes(field)))
 
-      // TODO: Hit the API to check email is exists or not 
-      // const { email } = getValues()
-      // const payload = {
-      //   email
-      // }
+      const { email } = getValues()
+      const payload = {
+        email
+      }
 
-      // const { data, ok, error } = await callAPI('/customer/check-email', 'POST', payload)
+      const { ok, status, error } = await callAPI(`/${isTravelAgent ? 'agent' : 'customer'}/check-account`, 'POST', payload)
 
-      // if (ok && data && !error) {
-      //   const isExists = data?.exists
-      //   setCurrentStep(isExists ? 'password' : 'signupEmail')
-      // } else {
-      //   setError(error || 'Unknown error')
-      // }
-
-      setCurrentStep('password')
-      // setCurrentStep('signupEmail')
+      if (ok) {
+        setCurrentStep('password')
+      } else if (status == 400) {
+        setValue('signupEmail', email)
+        setCurrentStep('signupEmail')
+      } else {
+        setError(error || 'Unknown error')
+      }
 
       return
     }
@@ -104,8 +102,14 @@ const AuthModal = () => {
 
       if (!phone?.length) return setFieldError('signupPhone', { message: 'Phone number is required', type: 'required' })
 
-      if ((!isValid && !errors.signupName && !values.signupName && !errors.signupEmail && !values.signupEmail) || (isValid)) {
-        return setCurrentStep('signupPassword')
+      if (isTravelAgent) {
+        if ((!isValid && !errors.signupAgencyName && !values.signupAgencyName && !errors.signupEmail && !values.signupEmail) || (isValid)) {
+          return setCurrentStep('signupPassword')
+        }
+      } else {
+        if ((!isValid && !errors.signupName && !values.signupName && !errors.signupEmail && !values.signupEmail) || (isValid)) {
+          return setCurrentStep('signupPassword')
+        }
       }
     }
 
@@ -113,18 +117,19 @@ const AuthModal = () => {
     if (currentStep === 'signupPassword' && ((!isValid && !errors.signupPassword && !values.signupPassword && !errors.signupConfirmPassword && !values.signupConfirmPassword) || (isValid))) {
       clearErrors(Object.keys(fieldShapes).filter(field => !['signupPassword', 'signupConfirmPassword'].includes(field)))
 
-      const { signupName: name, signupEmail: email, signupPassword: password, signupPhone: phone } = getValues()
+      const { signupName: name, signupAgencyName: agencyName, signupEmail: email, signupPassword: password } = getValues()
       const payload = {
         type_login: 1,
         social_ids: null,
+        agency_name: isTravelAgent ? agencyName : name,
         email,
         password,
-        phone: '+' + getCountryCallingCode((phoneCountry || defaultPhoneCountry) as CountryCode) + phone,
+        phone,
         status: null,
         soft_delete: 0
       }
 
-      const { ok, error } = await callAPI('/customer/store', 'POST', payload)
+      const { ok, error } = await callAPI(`/${isTravelAgent ? 'agent' : 'customer'}/store`, 'POST', payload)
 
       if (ok && !error) {
         reset()
@@ -145,7 +150,7 @@ const AuthModal = () => {
         email
       }
 
-      const { ok, error } = await callAPI('/customer/forgot-password/request', 'POST', payload)
+      const { ok, error } = await callAPI(`/${isTravelAgent ? 'agent' : 'customer'}/forgot-password/request`, 'POST', payload)
 
       if (ok && !error) {
         reset()
@@ -186,6 +191,11 @@ const AuthModal = () => {
       modal.removeEventListener('hidden.bs.modal', onModalHidden);
     }
   }, [])
+
+  // Connect phone number to form field
+  // useEffect(() => {
+  //   setValue('signupPhone', phone)
+  // }, [phone])
 
 
   return (

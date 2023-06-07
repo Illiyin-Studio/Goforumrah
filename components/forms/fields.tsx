@@ -15,7 +15,7 @@ export const RFHInput = ({ register, error, success, ...props }: RFHInputProps) 
 
   return (
     <div className="form-control-wrapper">
-      <div className={`form-control-field ${error ? 'form-control-field--error' : (success ? 'form-control-field--success' : '')}`}>
+      <div className={`form-control-field ${isPasswordField ? 'form-control-field--has-icon' : ''} ${error ? 'form-control-field--error' : (success ? 'form-control-field--success' : '')}`}>
         <input {...props} {...register} type={isPasswordField ? (open ? 'text' : 'password') : props?.type} className="form-control" />
 
         {isPasswordField && (
