@@ -2,6 +2,7 @@ import Layout from '@/components/layout'
 import React from 'react'
 import Navbar from '@/components/layout/navbar'
 import { BlurPlaceholderImage } from '@/components/elements/images'
+import Link from 'next/link';
 import arrowLeft from 'assets/images/arrow_left_green.svg'
 import iconInfo from 'assets/images/alert_info.svg'
 import iconPlus from 'assets/images/icon_plus_soft.svg'
@@ -14,9 +15,9 @@ const addFleet = () => {
       <header>
         <div className="car-dashboard__header">
           <div className="container car-dashboard__content-header">
-            <a href="#">
+            <Link href={"/business/book-transfer/car-dashboard/"}>
               <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
-            </a>
+            </Link>
             <h4 className='car-dashboard__content-title-heading'>Add your car</h4>
           </div>
         </div>     

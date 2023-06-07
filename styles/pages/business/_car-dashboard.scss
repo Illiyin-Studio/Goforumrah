@@ -117,6 +117,10 @@
         @include media-breakpoint-down(lg){
           padding: toRem(24);
         }
+
+        @include media-breakpoint-down(xs-2){
+          padding: toRem(24) toRem(8);
+        }
       }
 
       &--title{

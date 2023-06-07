@@ -63,7 +63,7 @@ const carFinishing = () => {
                         </div>
                       </div>
                       <button className='add-fleet__button-car'>
-                        <p className="car-finishing__button-caption">Upload document</p>
+                      <Link href={'/business/book-transfer/setpolicies/'} className="car-finishing__button-caption">Upload document</Link>
                         <BlurPlaceholderImage className='' alt='image' src={iconRight} width={24} height={24} />
                       </button>
                     </div> 

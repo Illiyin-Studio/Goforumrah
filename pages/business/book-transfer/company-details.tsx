@@ -5,6 +5,7 @@ import { BlurPlaceholderImage } from '@/components/elements/images'
 import arrowLeft from 'assets/images/arrow_left_green.svg'
 import iconInfo from 'assets/images/alert_info.svg'
 import iconCheck from 'assets/images/icon_check_soft.svg'
+import Link from 'next/link';
 
 const companyDetails = () => {
   return (
@@ -13,9 +14,9 @@ const companyDetails = () => {
       <header>
         <div className="car-dashboard__header">
           <div className="container car-dashboard__content-header">
-            <a href="#">
-            <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
-            </a>
+            <Link href={"/business/book-transfer/car-dashboard/"}>
+              <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
+            </Link>
             <h4 className='car-dashboard__content-title-heading'>Add your company details</h4>
           </div>
         </div>     
