@@ -132,6 +132,103 @@
           font-size: $font-size-lg;
         }
       }
+    }
 
+    // Car Dashboard User
+
+    &__content-user{
+      display: flex;
+      justify-content: space-between;
+      flex-direction: row;
+    }
+
+    &__user-title{
+      display: flex;
+      gap: toRem(16);
+    }
+
+    &__content-button{
+      color: $neutral-primary;
+      font-weight: 600;
+
+      &--green{
+        color: $green-01;
+      }
+
+    }
+
+    &__user-title{
+      color: $black;
+      @extend .fs-xl;
+      font-weight: 600;
+      margin-bottom: toRem(16);
+    }
+
+    &__feedback-card{
+      border: 1px solid $neutral-input;
+      border-radius: 12px;
+      padding: toRem(16);
+      margin-bottom: toRem(24);
+    }
+
+    &__card-content{
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    &__content-wrapper{
+      display: flex;
+      gap: toRem(10);
+      margin-bottom: toRem(8);
+    }
+
+    &__feedback-rating{
+      display: flex;
+      gap: toRem(4);
+    }
+
+    &__rating-active{
+      color: $blue-whale-01;
+      font-weight: 600;
+    }
+
+    &__rating-default{
+      color: $blue-whale-03;
+      @extend .fs-sm;
+      font-weight: 400;
+    }
+
+    &__user-caption{
+      color: $neutral-subtle;
+      @extend .fs-sm;
+      font-weight: 400;
+    }
+
+    &__card-menu{
+      border: 1px solid $neutral-input;
+      border-radius: 12px;
+      padding: toRem(12) toRem(16);
+
+      &:not(:last-child){
+        margin-bottom: toRem(12);
+      }
+    }
+  
+    &__card-content{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    &__card-menu--left{
+      display: flex;
+      gap: toRem(8);
+      align-items: center;
+    }
+
+    &__card-menu-title{
+      font-weight: 600;
+      color: $neutral-primary;
     }
 }

@@ -19,8 +19,10 @@ export enum Icons {
   Box = "/images/icons/box_icon.svg",
   Calendar = "/images/icons/calendar_icon.svg",
   Car = "/images/icons/car_icon.svg",
+  CarFilled = "/images/icons/icon_car.svg",
   Cancel = "/images/icons/cancel_icon.svg",
   Check = "/images/icons/check_icon.svg",
+  ChartPie = "/images/icons/chart_pie.svg",
   CheckWhite = "/images/icons/check_white_icon.svg",
   CheckRounded = "/images/icons/check_rounded_icon.svg",
   CircleTime = "/images/icons/circle_time_icon.svg",
@@ -85,9 +87,11 @@ export enum Icons {
   Upload = "/images/icons/upload_icon.svg",
   User = "/images/icons/user_icon.svg",
   Users = "/images/icons/users_icon.svg",
+  UserThree = "/images/icons/user_three.svg",
   Warning = "/images/icons/warning_icon.svg",
   WifiHigh = "/images/icons/wifi_high_icon.svg",
   Youtube = "/images/icons/youtube_icon.svg",
+  DashoardUserIcon = "/images/icons/dashboard_user_icon.svg",
 }
 
 export enum Images {
