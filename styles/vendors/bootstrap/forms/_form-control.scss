@@ -86,6 +86,7 @@
 
 .form-control-message {
   @extend .fs-sm;
+  color: $neutral-subtle;
   margin-top: toRem(4);
 
   &--error {

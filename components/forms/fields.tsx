@@ -7,9 +7,10 @@ interface RFHInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   register?: UseFormRegisterReturn
   error?: string
   success?: string
+  info?: string
 }
 
-export const RFHInput = ({ register, error, success, ...props }: RFHInputProps) => {
+export const RFHInput = ({ register, error, success, info, ...props }: RFHInputProps) => {
   const [open, setOpen] = useState<boolean>(false)
   const isPasswordField = props?.type === 'password'
 
@@ -27,9 +28,11 @@ export const RFHInput = ({ register, error, success, ...props }: RFHInputProps) 
 
       {error ? (
         <div className="form-control-message form-control-message--error">{error}</div>
-      ) : (success && (
+      ) : (success ? (
         <div className="form-control-message form-control-message--success">{success}</div>
-      ))}
+      ) : (info && (
+        <div className="form-control-message">{info}</div>
+      )))}
     </div>
   )
 }

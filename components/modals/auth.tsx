@@ -12,13 +12,16 @@ import { getCountries, getCountryCallingCode } from 'react-phone-number-input/in
 import { CountryCode } from 'libphonenumber-js/types'
 import countryLabels from 'react-phone-number-input/locale/en.json'
 import PhoneInput from 'react-phone-number-input/input'
+import moment from 'moment'
 
-type wizardStep = 'email' | 'password' | 'forgot' | 'signupEmail' | 'signupPassword'
+type wizardStep = 'email' | 'password' | 'forgot' | 'signupEmail' | 'signupPassword' | 'signinPhone' | 'signinPhoneCode'
 
 const fieldShapes = {
   email: yup.string().email('Wrong email format').required('Email address is required'),
   password: yup.string().required('Password is required'),
   forgotEmail: yup.string().email('Wrong email format').required('Email address is required'),
+  signinPhone: yup.string().required('Phone number is required'),
+  signinPhoneCode: yup.string().required('Verification Code is required'),
   signupName: yup.string().required('Full name is required'),
   signupAgencyName: yup.string().required('Agency name is required'),
   signupEmail: yup.string().email('Wrong email format').required('Email address is required'),
@@ -41,11 +44,52 @@ const AuthModal = () => {
   const [isForgotSuccess, setIsForgotSuccess] = useState<boolean>(false)
   const [isSignupSuccess, setIsSignupSuccess] = useState<boolean>(false)
   const [phoneCountry, setPhoneCountry] = useState<string>()
+  const [signinPhone, setSigninPhone] = useState<string>()
   const [phone, setPhone] = useState<string>()
   const [error, setError] = useState<string>()
+  const [phoneCodeCountdown, setPhoneCodeCountdown] = useState<number>(0)
   const modalRef = useRef<HTMLDivElement>(null)
 
+  let intervalCountdown = null
+
   const { register, handleSubmit, reset, formState: { errors, isValid }, getValues, setValue, clearErrors, setError: setFieldError } = useForm({ resolver: yupResolver(schema) })
+
+  const startCountdown = () => {
+    let waitingTime = 300 // in second
+
+    setPhoneCodeCountdown(waitingTime)
+
+    clearInterval(intervalCountdown)
+    intervalCountdown = setInterval(() => {
+      setPhoneCodeCountdown(waitingTime--)
+    }, 1000)
+  }
+
+  useEffect(() => {
+    if (phoneCodeCountdown <= 0) {
+      clearInterval(intervalCountdown)
+    }
+  }, [phoneCodeCountdown, intervalCountdown])
+
+  const resendCode = async () => {
+    setError('')
+    clearErrors(Object.keys(fieldShapes))
+
+    return startCountdown()
+    if (!signinPhone?.length) return setFieldError('signinPhoneCode', { message: 'Phone number is required', type: 'required' })
+
+    const payload = {
+      phone: signinPhone
+    }
+
+    const { ok, error } = await callAPI(`/${isTravelAgent ? 'agent' : 'customer'}/phone-login-request`, 'POST', payload)
+
+    if (ok && !error) {
+      setPhoneCodeCountdown(300)
+    } else {
+      setFieldError('signinPhoneCode', { message: error || 'Unknown error' })
+    }
+  }
 
   // Submit and validate whether is valid or invalid
   // We will need more logic because of step method & grouped form
@@ -75,7 +119,7 @@ const AuthModal = () => {
       return
     }
 
-    // Signin Handler
+    // Signin email Handler
     if (currentStep === 'password' && ((!isValid && !errors.password && !values.password) || (isValid))) {
       clearErrors(Object.keys(fieldShapes).filter(field => !['password'].includes(field)))
 
@@ -89,6 +133,52 @@ const AuthModal = () => {
       if (ok && status == 200) {
         reset()
         setIsSigninSuccess(true)
+      } else {
+        setError(error || 'Unknown error')
+      }
+
+      return
+    }
+
+    // Signin phone handler
+    if (currentStep === 'signinPhone') {
+      clearErrors(Object.keys(fieldShapes))
+
+      if (!signinPhone?.length) return setFieldError('signinPhone', { message: 'Phone number is required', type: 'required' })
+
+      startCountdown()
+      setCurrentStep('signinPhoneCode')
+      return
+      const payload = {
+        phone: signinPhone
+      }
+
+      const { ok, error } = await callAPI(`/${isTravelAgent ? 'agent' : 'customer'}/phone-login-request`, 'POST', payload)
+
+      if (ok && !error) {
+        startCountdown()
+        setCurrentStep('signinPhoneCode')
+      } else {
+        setError(error || 'Unknown error')
+      }
+
+      return
+    }
+
+    // Signin phone verification handler
+    if (currentStep === 'signinPhoneCode' && ((!isValid && !errors.signinPhoneCode && !values.signinPhoneCode) || (isValid))) {
+      clearErrors(Object.keys(fieldShapes).filter(field => !['signinPhoneCode'].includes(field)))
+
+      const { signinPhoneCode } = getValues()
+      const payload = {
+        phone: signinPhone,
+        code: signinPhoneCode
+      }
+
+      const { ok, error } = await callAPI(`/${isTravelAgent ? 'agent' : 'customer'}/phone-login-verify`, 'POST', payload)
+
+      if (ok && !error) {
+        setCurrentStep('signinPhoneCode')
       } else {
         setError(error || 'Unknown error')
       }
@@ -204,7 +294,7 @@ const AuthModal = () => {
         <div className="modal-content">
           <div className="modal-header">
             <div className="flex-grow-1 text-center text-neutral-primary fs-lg fw-bold">
-              {currentStep === 'email' && 'Sign in or create an account'}
+              {(currentStep === 'email' || currentStep === 'signinPhone') && 'Sign in or create an account'}
             </div>
             <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close" />
           </div>
@@ -268,13 +358,17 @@ const AuthModal = () => {
                 <h4 className="login-modal__title">
                   {currentStep === 'email' && <>Welcome to <span className="text-green-01">GoForUmrah {isTravelAgent && 'Agent'}</span></>}
                   {currentStep === 'password' && 'Enter your password'}
+                  {currentStep === 'signinPhone' && <>Welcome to <span className="text-green-01">GoForUmrah {isTravelAgent && 'Agent'}</span></>}
+                  {currentStep === 'signinPhoneCode' && 'Verification code'}
                   {currentStep === 'forgot' && 'Forgotten your password?'}
                   {currentStep === 'signupEmail' && 'Create account'}
                   {currentStep === 'signupPassword' && 'Create password'}
                 </h4>
                 <div className="login-modal__subtitle">
-                  {currentStep === 'email' && 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.'}
+                  {currentStep === 'email' && 'Enter your details to get sign in to your account'}
                   {currentStep === 'password' && <>Please enter your GoForUmrah.com password for <span className="fw-bold">{(getValues()).email}</span>.</>}
+                  {currentStep === 'signinPhone' && 'Enter your details to get sign in to your account'}
+                  {currentStep === 'signinPhoneCode' && 'If we recognize the phone number you enter, you\'ll receive a code via text message.'}
                   {currentStep === 'forgot' && 'No problem! We\'ll send you a link to reset it. Please enter the email address you use to sign in to GoForUmrah.com.'}
                   {currentStep === 'signupEmail' && `Fill in the following data to register${isTravelAgent && ' as a travel agent'}.`}
                   {currentStep === 'signupPassword' && 'Use a minimum of 10 characters, including uppercase letters, lowercase letters and numbers.'}
@@ -292,6 +386,40 @@ const AuthModal = () => {
                     <div>
                       <label className="form-label">Password</label>
                       <RFHInput register={register('password')} type="password" placeholder="Enter your password" error={errors.password?.message.toString()} />
+                    </div>
+                  )}
+
+                  {currentStep === 'signinPhone' && (
+                    <div>
+                      <label className="form-label">Phone Number</label>
+                      <div className="PhoneInput form-control-wrapper">
+                        <div className={`form-control-field ${errors.signinPhone ? 'form-control-field--error' : ''}`}>
+                          <div className="PhoneInputCountry">
+                            <select
+                              value={phoneCountry}
+                              onChange={event => setPhoneCountry(event.target.value || null)}
+                              name="phone-code">
+                              {getCountries().map((country) => (
+                                <option key={country} value={country}>
+                                  {countryLabels[country]} +{getCountryCallingCode(country)}
+                                </option>
+                              ))}
+                            </select>
+                            <div className={`PhoneInputSelectedValue ${phoneCountry ? 'HasValue' : ''}`}>+{getCountryCallingCode((phoneCountry || defaultPhoneCountry) as CountryCode)}</div>
+                          </div>
+                          <PhoneInput international={true} country={(phoneCountry || defaultPhoneCountry) as CountryCode} value={signinPhone} onChange={setSigninPhone} placeholder="(888) 888-8888" />
+                        </div>
+                        {errors.signinPhone && (
+                          <div className="form-control-message form-control-message--error">{errors.signinPhone?.message.toString()}</div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {currentStep === 'signinPhoneCode' && (
+                    <div>
+                      <label className="form-label">Verification Code</label>
+                      <RFHInput register={register('signinPhoneCode')} type="text" placeholder="Enter verification code" error={errors.signinPhoneCode?.message.toString()} />
                     </div>
                   )}
 
@@ -372,23 +500,25 @@ const AuthModal = () => {
                       className="btn btn-success">
                       {currentStep === 'email' && 'Continue with Email'}
                       {currentStep === 'password' && 'Log In'}
+                      {currentStep === 'signinPhone' && 'Continue with Phone Number'}
+                      {currentStep === 'signinPhoneCode' && 'Submit'}
                       {currentStep === 'signupEmail' && 'Continue'}
                       {currentStep === 'signupPassword' && 'Create Account'}
                       {currentStep === 'forgot' && 'Send reset link'}
                     </button>
                   </div>
 
-                  {currentStep === 'email' && (
+                  {(currentStep === 'email' || currentStep === 'signinPhone') && (
                     <div className="login-modal__cta-link">
                       <a type="button" onClick={() => setIsTravelAgent(!isTravelAgent)} className="link link-green-01">I'm a {isTravelAgent ? 'Customer' : 'Travel Agency'}</a>
                     </div>
                   )}
 
-                  {(currentStep === 'email' || currentStep === 'password') && (
+                  {(currentStep === 'email' || currentStep === 'signinPhone' || currentStep === 'password') && (
                     <div className="login-modal__or-divider">or use one of these options</div>
                   )}
 
-                  {currentStep === 'email' && (
+                  {(currentStep === 'email' || currentStep === 'signinPhone') && (
                     <div className="login-modal__login-options">
                       <button type="button" onClick={() => signIn('google')} className="btn btn-outline-neutral-primary">
                         <SVGIcon src={Icons.GoogleColored} width={20} height={20} />
@@ -398,11 +528,31 @@ const AuthModal = () => {
                         <SVGIcon src={Icons.FacebookColored} width={20} height={20} />
                         <span>Continue with Facebook</span>
                       </button>
-                      <button type="button" className="btn btn-outline-neutral-primary">
-                        <SVGIcon src={Icons.Phone} width={20} height={20} />
-                        <span>Continue with Phone Number</span>
-                      </button>
+                      {currentStep === 'email' && (
+                        <button onClick={() => setCurrentStep('signinPhone')} type="button" className="btn btn-outline-neutral-primary">
+                          <SVGIcon src={Icons.Phone} width={20} height={20} />
+                          <span>Continue with Phone Number</span>
+                        </button>
+                      )}
+                      {currentStep === 'signinPhone' && (
+                        <button onClick={() => setCurrentStep('email')} type="button" className="btn btn-outline-neutral-primary">
+                          <SVGIcon src={Icons.Mail} width={20} height={20} />
+                          <span>Continue with Email Address</span>
+                        </button>
+                      )}
                     </div>
+                  )}
+
+                  {currentStep === 'signinPhoneCode' && (
+                    <>
+                      {phoneCodeCountdown > 0 ? (
+                        <div className="login-modal__cta-link login-modal__cta-link--info">Wait {moment.duration(phoneCodeCountdown, 'seconds').minutes()} minutes {moment.duration(phoneCodeCountdown, 'seconds').seconds()} seconds before requesting a new code</div>
+                      ) : (
+                        <div className="login-modal__cta-link">
+                          <a type="button" onClick={async () => await resendCode()} className="link link-green-01">Request new code</a>
+                        </div>
+                      )}
+                    </>
                   )}
 
                   {currentStep === 'password' && (
