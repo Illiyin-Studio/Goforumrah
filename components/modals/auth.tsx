@@ -49,33 +49,38 @@ const AuthModal = () => {
   const [error, setError] = useState<string>()
   const [phoneCodeCountdown, setPhoneCodeCountdown] = useState<number>(0)
   const modalRef = useRef<HTMLDivElement>(null)
-
-  let intervalCountdown = null
+  const intervalIDRef = React.useRef(null)
 
   const { register, handleSubmit, reset, formState: { errors, isValid }, getValues, setValue, clearErrors, setError: setFieldError } = useForm({ resolver: yupResolver(schema) })
 
-  const startCountdown = () => {
-    let waitingTime = 300 // in second
+  const stopTimer = React.useCallback(() => {
+    clearInterval(intervalIDRef.current)
+    intervalIDRef.current = null
+  }, [])
 
+  const startTimer = React.useCallback(() => {
+    let waitingTime = 300
+
+    stopTimer()
     setPhoneCodeCountdown(waitingTime)
 
-    clearInterval(intervalCountdown)
-    intervalCountdown = setInterval(() => {
-      setPhoneCodeCountdown(waitingTime--)
-    }, 1000)
-  }
+    intervalIDRef.current = setInterval(() => {
+      let time = waitingTime--
+      setPhoneCodeCountdown(time)
 
-  useEffect(() => {
-    if (phoneCodeCountdown <= 0) {
-      clearInterval(intervalCountdown)
-    }
-  }, [phoneCodeCountdown, intervalCountdown])
+      if (time <= 0) stopTimer()
+    }, 1000)
+  }, [])
+
+  React.useEffect(() => {
+    return () => clearInterval(intervalIDRef.current) // to clean up on unmount
+  }, [])
 
   const resendCode = async () => {
     setError('')
     clearErrors(Object.keys(fieldShapes))
 
-    return startCountdown()
+    // return startTimer()
     if (!signinPhone?.length) return setFieldError('signinPhoneCode', { message: 'Phone number is required', type: 'required' })
 
     const payload = {
@@ -85,7 +90,7 @@ const AuthModal = () => {
     const { ok, error } = await callAPI(`/${isTravelAgent ? 'agent' : 'customer'}/phone-login-request`, 'POST', payload)
 
     if (ok && !error) {
-      setPhoneCodeCountdown(300)
+      startTimer()
     } else {
       setFieldError('signinPhoneCode', { message: error || 'Unknown error' })
     }
@@ -125,6 +130,7 @@ const AuthModal = () => {
 
       const { email, password } = getValues()
       const { error, ok, status } = await signIn('credentials', {
+        role: isTravelAgent ? 'agent' : 'customer',
         email,
         password,
         redirect: false
@@ -146,9 +152,9 @@ const AuthModal = () => {
 
       if (!signinPhone?.length) return setFieldError('signinPhone', { message: 'Phone number is required', type: 'required' })
 
-      startCountdown()
-      setCurrentStep('signinPhoneCode')
-      return
+      // startTimer()
+      // setCurrentStep('signinPhoneCode')
+      // return
       const payload = {
         phone: signinPhone
       }
@@ -156,7 +162,7 @@ const AuthModal = () => {
       const { ok, error } = await callAPI(`/${isTravelAgent ? 'agent' : 'customer'}/phone-login-request`, 'POST', payload)
 
       if (ok && !error) {
-        startCountdown()
+        startTimer()
         setCurrentStep('signinPhoneCode')
       } else {
         setError(error || 'Unknown error')
@@ -170,15 +176,17 @@ const AuthModal = () => {
       clearErrors(Object.keys(fieldShapes).filter(field => !['signinPhoneCode'].includes(field)))
 
       const { signinPhoneCode } = getValues()
-      const payload = {
+
+      const { error, ok, status } = await signIn('credentials', {
+        role: isTravelAgent ? 'agent' : 'customer',
         phone: signinPhone,
-        code: signinPhoneCode
-      }
+        code: signinPhoneCode,
+        redirect: false
+      })
 
-      const { ok, error } = await callAPI(`/${isTravelAgent ? 'agent' : 'customer'}/phone-login-verify`, 'POST', payload)
-
-      if (ok && !error) {
-        setCurrentStep('signinPhoneCode')
+      if (ok && status == 200) {
+        reset()
+        setIsSigninSuccess(true)
       } else {
         setError(error || 'Unknown error')
       }
@@ -260,6 +268,8 @@ const AuthModal = () => {
     const modal = modalRef.current
 
     const onModalShow = () => {
+      clearErrors(Object.keys(fieldShapes))
+      setError('')
       setCurrentStep('email')
       setIsSigninSuccess(false)
       setIsSignupSuccess(false)
@@ -267,6 +277,8 @@ const AuthModal = () => {
     }
 
     const onModalHidden = () => {
+      clearErrors(Object.keys(fieldShapes))
+      setError('')
       setCurrentStep('email')
       setIsSigninSuccess(false)
       setIsSignupSuccess(false)
