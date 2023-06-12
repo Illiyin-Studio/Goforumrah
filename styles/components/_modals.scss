@@ -8,14 +8,13 @@
     border: none;
     padding-bottom: 0;
 
-    & > *:first-child:not(:last-child) {
+    &>*:first-child:not(:last-child) {
       padding-left: toRem(36);
     }
   }
 
   .btn-close {
-    background: transparent $btn-close-bg-neutral-primary center/1.25rem auto
-      no-repeat;
+    background: transparent $btn-close-bg-neutral-primary center/1.25rem auto no-repeat;
   }
 
   .form-control-wrapper {
@@ -31,7 +30,7 @@
     transform: translateY(-50%);
     cursor: pointer;
 
-    & ~ .form-control {
+    &~.form-control {
       padding-right: toRem(52);
     }
   }
@@ -47,7 +46,7 @@
   &__form {
     margin-top: toRem(32);
 
-    & > *:not(:last-child) {
+    &>*:not(:last-child) {
       margin-bottom: toRem(24);
     }
 
@@ -67,6 +66,11 @@
     @include flex(column, center);
     text-align: center;
     margin-top: toRem(32);
+
+    &--info {
+      @extend .fs-base;
+      color: $neutral-primary;
+    }
   }
 
   &__or-divider {
