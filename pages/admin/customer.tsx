@@ -9,6 +9,13 @@ import Link from "next/link"
 export default function Customer() {
   const users = [
     { id: '01', name: 'Brooklyn Simmons', phone:'+966 11123 4567', email: 'Devonlane@gmail.com', location: 'Makkah, Saudi Arab', join: '12 / 06 / 22', linkURL: '#' },    
+    { id: '02', name: 'Savannah Nguyen', phone:'+966 11123 4567', email: 'Bessiecooper@gmail.com', location: 'Makkah, Saudi Arab', join: '10 / 06 / 22', linkURL: '#' },    
+    { id: '03', name: 'Eleanor Pena', phone:'+966 11123 4567', email: 'Ralph123@gmail.com', location: 'Makkah, Saudi Arab', join: '7 / 06 / 22', linkURL: '#' },    
+    { id: '04', name: 'Kathryn Murphy', phone:'+966 11123 4567', email: 'Codyfish@gmail.com', location: 'Makkah, Saudi Arab', join: '2 / 06 / 22', linkURL: '#' },    
+    { id: '05', name: 'Annette Black', phone:'+966 11123 4567', email: 'Arlene123@gmail.com', location: 'Makkah, Saudi Arab', join: '1 / 06 / 22', linkURL: '#' },    
+    { id: '06', name: 'Jane Cooper', phone:'+966 11123 4567', email: 'Esther_how@gmail.com', location: 'Makkah, Saudi Arab', join: '29 / 05 / 22', linkURL: '#' },    
+    { id: '07', name: 'Ralph Edwards', phone:'+966 11123 4567', email: 'Esther_how@gmail.com', location: 'Makkah, Saudi Arab', join: '27 / 05 / 22', linkURL: '#' },    
+    { id: '08', name: 'Courtney Henry', phone:'+966 11123 4567', email: 'Esther_how@gmail.com', location: 'Makkah, Saudi Arab', join: '23 / 05 / 22', linkURL: '#' },    
   ]
 
   const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false)
@@ -86,11 +93,11 @@ const CustomerSummary = () => {
     <div className="admin-customer__summary">
       <div className="admin-customer__summary-box">
         <div className="admin-customer__summary-row">
-          <p className="admin-customer__summary-header-text">Total Partner</p>
-          <SVGIcon src={Icons.Hotel} width={20} height={20} className="admin-customer__summary-header-icon" />
+          <p className="admin-customer__summary-header-text">Total Customer </p>
+          <SVGIcon src={Icons.Group} width={20} height={20} className="admin-customer__summary-header-icon" />
         </div>
         <div className="admin-customer__summary-row">
-          <p className="admin-customer__summary-content-value">100 Partner</p>
+          <p className="admin-customer__summary-content-value">100 Customer</p>
           <div className="admin-customer__summary-content-recap admin-customer__summary-content-recap--success">
             <p className="admin-customer__summary-content-recap--text">20%</p>
             <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-customer__summary-header-icon" />
@@ -104,7 +111,7 @@ const CustomerSummary = () => {
           <SVGIcon src={Icons.Money} width={20} height={20} className="admin-customer__summary-header-icon" />
         </div>
         <div className="admin-customer__summary-row">
-          <p className="admin-customer__summary-content-value">$ 100</p>
+          <p className="admin-customer__summary-content-value">$ 200</p>
           <div className="admin-customer__summary-content-recap admin-customer__summary-content-recap--success">
             <p className="admin-customer__summary-content-recap--text">20%</p>
             <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-customer__summary-header-icon" />
@@ -114,8 +121,8 @@ const CustomerSummary = () => {
       </div>
       <div className="admin-customer__summary-box">
         <div className="admin-customer__summary-row">
-          <p className="admin-customer__summary-header-text">Total Booking</p>
-          <SVGIcon src={Icons.ChartBar} width={20} height={20} className="admin-customer__summary-header-icon" />
+          <p className="admin-customer__summary-header-text">Active Customer</p>
+          <SVGIcon src={Icons.Reservation} width={20} height={20} className="admin-customer__summary-header-icon" />
         </div>
         <div className="admin-customer__summary-row">
           <p className="admin-customer__summary-content-value">200 Transaction</p>
@@ -178,10 +185,10 @@ const CustomerList = (props: CustomerListProps) => {
           </div>
           <DropdownMenu show={showActionDropdown} setShow={setShowActionDropdown} className="admin-customer__header-dropdown-menu" style={{ marginTop: 8, marginLeft: -80, width: 180 }}>                    
             <div className="custom-dropdown-menu__options">
-              <Link href="/admin/partner/hotel/details?status=review" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
+              <Link href="/admin/customer-details" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
                 View Details
               </Link>
-              <Link href="/admin/partner/hotel/details?status=approve" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
+              <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
                 Edit
               </Link>                      
               <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
