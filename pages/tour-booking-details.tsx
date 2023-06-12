@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Icons, Images } from '@/types/enums'
 import SVGIcon from '@/components/elements/icons'
 import { BlurPlaceholderImage } from '@/components/elements/images'
+import Link from 'next/link'
 
 const TourDetailBookingSummary = () => {
   return (
@@ -27,13 +28,13 @@ const TourDetailBookingSummary = () => {
             <div className="tour-booking-details__ticket-wrapper">
               <div className="tour-booking-details__ticket-adult">Adult (Age 1-80)</div>
               <div className="tour-booking-details__ticket-amount">
-                <a href="#" className="tour-booking-details__ticket-amount-btn-gray">
+                <Link href="#" className="tour-booking-details__ticket-amount-btn-gray">
                   <SVGIcon src={Icons.Minus} width={16} height={16} />
-                </a>
+                </Link>
                 <div className="tour-booking-details__ticket-amount">1</div>
-                <a href="#" className="tour-booking-details__ticket-amount-btn-green">
+                <Link href="#" className="tour-booking-details__ticket-amount-btn-green">
                   <SVGIcon src={Icons.Plus} width={16} height={16} />
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -44,7 +45,7 @@ const TourDetailBookingSummary = () => {
             <div className="tour-booking-details__summary-total-price--text">$ 305.00</div>
           </div>
           </div>
-          <a href="/booking/tour-package" className="btn btn-success tour-booking-details__summary-button">Book</a>
+          <Link href="/booking/tour-package" className="btn btn-success tour-booking-details__summary-button">Book</Link>
     </div>
   )
 }
