@@ -2,22 +2,23 @@ import Layout from '@/components/layout'
 import React from 'react'
 import Navbar from '@/components/layout/navbar'
 import { BlurPlaceholderImage } from '@/components/elements/images'
+import Link from 'next/link';
 import arrowLeft from 'assets/images/arrow_left_green.svg'
 import iconInfo from 'assets/images/alert_info.svg'
 import iconPlus from 'assets/images/icon_plus_soft.svg'
 import iconCheck from 'assets/images/icon_check_soft.svg'
 
-const AddLocation = () => {
+const addFleet = () => {
   return (
     <Layout>
 			<Navbar showHelp={false}  hideAuthButtons={true}/>
       <header>
         <div className="car-dashboard__header">
           <div className="container car-dashboard__content-header">
-            <a href="#">
+            <Link href={"/business/book-transfer/car-dashboard/"}>
               <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
-            </a>
-            <h4 className='car-dashboard__content-title-heading'>Add car</h4>
+            </Link>
+            <h4 className='car-dashboard__content-title-heading'>Add your car</h4>
           </div>
         </div>     
       </header>
@@ -28,22 +29,24 @@ const AddLocation = () => {
               <div className='add-fleet__content-container'>
                 <form>
                   <div className="row">
-                    <div className="goform-alert__box col-xl-4 col-lg-4 col-md-4 col-sm-12">
-                      <BlurPlaceholderImage className='' alt='image' src={iconInfo} width={28} height={28} />
-                      <div className="add-location__content-flag-form">
-                        <p className="add-location__content-title add-location__content-title--alert-info">This is important</p>
-                        <div className="add-location__content-flag-desc">
-                          <p className='add-location__content-caption'>
-                          This is where you can list the cars you’d like to make available on Marketplace.
-                          </p>
-                          <p className='add-location__content-caption'>
-                          We use industry standard ACRISS codes to classify cars. The four letters reflect the size and features of each car group. You can find out more about what each code means at the <a href="#">ACRISS</a> website
-                          </p>
+                    <div className="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                      <div className="goform-alert__box">
+                        <BlurPlaceholderImage className='' alt='image' src={iconInfo} width={28} height={28} />
+                        <div className="add-location__content-flag-form">
+                          <p className="add-location__content-title add-location__content-title--alert-info">This is important</p>
+                          <div className="add-location__content-flag-desc">
+                            <p className='add-location__content-caption'>
+                            This is where you can list the cars you’d like to make available on Marketplace.
+                            </p>
+                            <p className='add-location__content-caption'>
+                            We use industry standard ACRISS codes to classify cars. The four letters reflect the size and features of each car group. You can find out more about what each code means at the <a href="#">ACRISS</a> website
+                            </p>
+                          </div>
                         </div>
                       </div>
                     </div>
                     <div className="add-location__content-form col-xl-8 col-lg-8 col-md-8 col-sm-12">
-                      <p className="add-location__content-title">Your location</p>
+                      <p className="add-location__content-title">Add car</p>
                       <div className='goform-group row'>
                         <div className='col-xl-4 col-lg-4 col-md-4 col-sm-4 company-detail__content-label'>
                           <label htmlFor="propertyName" className="form-label goform-label">Fuel type : </label>
@@ -141,4 +144,4 @@ const AddLocation = () => {
   )
 }
 
-export default AddLocation
+export default addFleet

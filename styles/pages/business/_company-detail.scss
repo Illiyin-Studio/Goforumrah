@@ -98,13 +98,13 @@
     padding: 1rem 1rem;
     width: 100%;
 
-    &--form{
-        padding: 1rem 0.2rem;
-    }
+        &--form{
+            padding: 1rem 0.2rem;
+        }
 
-    @include media-breakpoint-down(sm) {
-        margin-bottom: toRem(16);
-    }
+        @include media-breakpoint-down(sm) {
+            margin-bottom: toRem(16);
+        }
     }
 
     &__popup{

@@ -7,7 +7,7 @@ import Footer from '@/components/layout/footer'
 import BookingHotel from '@/components/pages/booking/hotels'
 import BookingFlights from '@/components/pages/booking/flights'
 import BookingBookTransfer from '@/components/pages/booking/book-transfer'
-import BookingTourPackage from '@/components/pages/booking/hotels'
+import BookingTourPackage from '@/components/pages/booking/tour'
 
 interface IProps {
   service: Services

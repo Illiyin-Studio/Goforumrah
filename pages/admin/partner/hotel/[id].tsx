@@ -12,9 +12,6 @@ import hotelImagery2 from '@/assets/images/hotel_details_imagery_2.png'
 import hotelImagery3 from '@/assets/images/hotel_details_imagery_3.png'
 import hotelImagery4 from '@/assets/images/hotel_details_imagery_4.png'
 import hotelImagery5 from '@/assets/images/hotel_details_imagery_5.png'
-import reviewerProfile1 from '@/assets/images/reviewer_profile_1.png'
-import reviewerProfile2 from '@/assets/images/reviewer_profile_2.png'
-import reviewerProfile3 from '@/assets/images/reviewer_profile_3.png'
 import BannerInfo from '@/components/pages/home/bannerInfo'
 
 

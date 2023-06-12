@@ -306,7 +306,7 @@ const AuthModal = () => {
         <div className="modal-content">
           <div className="modal-header">
             <div className="flex-grow-1 text-center text-neutral-primary fs-lg fw-bold">
-              {(currentStep === 'email' || currentStep === 'signinPhone') && 'Sign in or create an account'}
+              {((currentStep === 'email' || currentStep === 'signinPhone') && (!isSigninSuccess && !isSignupSuccess && !isForgotSuccess)) && 'Sign in or create an account'}
             </div>
             <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close" />
           </div>
@@ -365,7 +365,7 @@ const AuthModal = () => {
             )}
 
             {/* Main form */}
-            {(!isSigninSuccess && !isForgotSuccess) && (
+            {(!isSigninSuccess && !isSignupSuccess && !isForgotSuccess) && (
               <form onSubmit={handleSubmit(onSubmit, onSubmit)}>
                 <h4 className="login-modal__title">
                   {currentStep === 'email' && <>Welcome to <span className="text-green-01">GoForUmrah {isTravelAgent && 'Agent'}</span></>}
@@ -581,7 +581,7 @@ const AuthModal = () => {
               </form>
             )}
 
-            {!isSigninSuccess && (
+            {(!isSigninSuccess && !isSignupSuccess && !isForgotSuccess) && (
               <div className="login-modal__footer">By signing in or creating an account, you agree with our <a href="#">Terms & conditions</a> and <a href="#">Privacy statement</a></div>
             )}
           </div>

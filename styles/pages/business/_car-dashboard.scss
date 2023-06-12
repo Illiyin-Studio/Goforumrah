@@ -39,7 +39,14 @@
         &--column {
             display: flex;
             flex-direction: column;
-            align-items: center;
+            gap: toRem(24);
+        }
+
+        &--column-center {
+          display: flex;
+          flex-direction: column;
+          gap: toRem(24);
+          align-items: center;
         }
     }
 
@@ -109,6 +116,10 @@
 
         @include media-breakpoint-down(lg){
           padding: toRem(24);
+        }
+
+        @include media-breakpoint-down(xs-2){
+          padding: toRem(24) toRem(8);
         }
       }
 
