@@ -222,6 +222,20 @@ label {
   }
 }
 
+.goform-dollar{
+  @extend .fs-base;
+  background-color: $neutral-light;
+  padding: 0.3125rem 0.8rem 0.3215rem 0.2rem;
+  min-height: auto;
+  border: none;
+  color: $neutral-subtle;
+  font-weight: 400;
+  border-right: 1px solid $neutral-input;
+}
+
+
+
+
 .goform-dropdown-phone {
   background-color: $neutral-light;
   border: 1px solid $neutral-input;

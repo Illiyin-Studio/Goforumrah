@@ -5,21 +5,22 @@ import { BlurPlaceholderImage } from '@/components/elements/images'
 import arrowLeft from 'assets/images/arrow_left_green.svg'
 import iconInfo from 'assets/images/alert_info.svg'
 import iconCheck from 'assets/images/icon_check_soft.svg'
+import Link from 'next/link';
 
 const companyDetails = () => {
   return (
     <Layout>
 			<Navbar showHelp={false}  hideAuthButtons={true}/>
       <header>
-          <div className="car-dashboard__header">
-            <div className="container car-dashboard__content-header">
-              <a href="#">
+        <div className="car-dashboard__header">
+          <div className="container car-dashboard__content-header">
+            <Link href={"/business/book-transfer/car-dashboard/"}>
               <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
-              </a>
-              <h4 className='car-dashboard__content-title-heading'>Add your company details</h4>
-            </div>
-          </div>     
-        </header>
+            </Link>
+            <h4 className='car-dashboard__content-title-heading'>Add your company details</h4>
+          </div>
+        </div>     
+      </header>
       <div className="company-detail">
         <div className="container">
         <div className="row">
@@ -27,22 +28,24 @@ const companyDetails = () => {
             <div className='company-detail__content-container'>
               <form>
                 <div className="row">
-                  <div className="goform-alert__box company-detail__content-alert col-xl-4 col-lg-4 col-md-4 col-sm-12">
-                    <BlurPlaceholderImage className='' alt='image' src={iconInfo} width={28} height={28} />
-                    <div className="company-detail__content-flag-form">
-                      <p className="company-detail__content-title company-detail__content-title--alert-info">This is important</p>
-                      <div className="company-detail__content-flag-desc">
-                        <p className='company-detail__content-caption'>
-                        We check all our suppliers are reputable businesses. Details you give us here will be used for us to verify your identity and, later, be used to populate documents we send you (or prepare on your behalf so you can send us).
-                        </p>
-                        <p className='company-detail__content-caption'>
-                        Please, make sure it is completed correctly and fully. Once completed you will NOT be able to change this information.
-                        </p>
+                  <div className="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                    <div className="goform-alert__box company-detail__content-alert">
+                      <BlurPlaceholderImage className='' alt='image' src={iconInfo} width={28} height={28} />
+                      <div className="company-detail__content-flag-form">
+                        <p className="company-detail__content-title company-detail__content-title--alert-info">This is important</p>
+                        <div className="company-detail__content-flag-desc">
+                          <p className='company-detail__content-caption'>
+                          We check all our suppliers are reputable businesses. Details you give us here will be used for us to verify your identity and, later, be used to populate documents we send you (or prepare on your behalf so you can send us).
+                          </p>
+                          <p className='company-detail__content-caption'>
+                          Please, make sure it is completed correctly and fully. Once completed you will NOT be able to change this information.
+                          </p>
+                        </div>
                       </div>
                     </div>
                   </div>
                   <div className="company-detail__content-form col-xl-8 col-lg-8 col-md-8 col-sm-12">
-                    <p className="company-detail__content-title company-detail__content-title">Company Details</p>
+                    <p className="company-detail__content-title">Company Details</p>
                     <div className='goform-group row'>
                       <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 company-detail__content-label'>
                         <label htmlFor="smookingPolicy" className="form-label goform-label">Company name</label>
