@@ -76,7 +76,7 @@ const BlogShowcase = () => {
                 <h3 className="blog__showcase-main-title">Three Festivals to Experience in Saudi Arabia</h3>
                 <p className="blog__showcase-main-subtitle">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               </div>
-              <Link className="blog__showcase-main-button" href="#">Read more</Link>
+              <Link className="blog__showcase-main-button" href="/blog/detail/">Read more</Link>
             </div>
           </div>
           <div className="blog__showcase-list row gx-4 gy-5">
@@ -84,25 +84,25 @@ const BlogShowcase = () => {
               <ArticleCard
                 image={featuredBlog2}
                 title="8 things to know before visiting Saudi Arabia"              
-                linkURL="#" />
+                linkURL="/blog/detail/" />
             </div>
             <div className="col-3">
               <ArticleCard
                 image={featuredBlog3}
                 title="Things To Do In Madinah! "
-                linkURL="#" />
+                linkURL="/blog/detail/" />
             </div>
             <div className="col-3">
               <ArticleCard
                 image={featuredBlog4}
                 title="The top 10 places to celebrate Islamic New year"
-                linkURL="#" />
+                linkURL="/blog/detail/" />
             </div>
             <div className="col-3">
               <ArticleCard
                 image={featuredBlog5}
                 title="Makkah 2023 Top Things to Do"
-                linkURL="#" />
+                linkURL="/blog/detail/" />
             </div>
           </div>
         </div>
@@ -114,54 +114,54 @@ const BlogShowcase = () => {
 const ExploreCategories = () => {  
   const tabs = {
     'All': [
-      { image: exploreCategories1, title: 'A massive guide to travel in Saudi Arabia', linkURL: '#' },
-      { image: exploreCategories2, title: 'Things to do in Riyadh in 3 Days', linkURL: '#' },
-      { image: exploreCategories3, title: 'The 9 most beautiful cities for autumn travel', linkURL: '#' },
-      { image: exploreCategories4, title: 'The top 10 places to celebrate Islamic New year', linkURL: '#' },
-      { image: exploreCategories5, title: 'Experience Riyadh Season', linkURL: '#' },
-      { image: exploreCategories6, title: 'The most beautiful things in this world', linkURL: '#' },
-      { image: exploreCategories7, title: '11 places to visit in Makkah During Umrah', linkURL: '#' },
-      { image: exploreCategories8, title: 'Things To Do In Madinah! ', linkURL: '#' },
+      { image: exploreCategories1, title: 'A massive guide to travel in Saudi Arabia', linkURL: '/blog/detail/' },
+      { image: exploreCategories2, title: 'Things to do in Riyadh in 3 Days', linkURL: '/blog/detail/' },
+      { image: exploreCategories3, title: 'The 9 most beautiful cities for autumn travel', linkURL: '/blog/detail/' },
+      { image: exploreCategories4, title: 'The top 10 places to celebrate Islamic New year', linkURL: '/blog/detail/' },
+      { image: exploreCategories5, title: 'Experience Riyadh Season', linkURL: '/blog/detail/' },
+      { image: exploreCategories6, title: 'The most beautiful things in this world', linkURL: '/blog/detail/' },
+      { image: exploreCategories7, title: '11 places to visit in Makkah During Umrah', linkURL: '/blog/detail/' },
+      { image: exploreCategories8, title: 'Things To Do In Madinah! ', linkURL: '/blog/detail/' },
     ],
     'Travel Tips': [
-      { image: exploreCategories4, title: 'The top 10 places to celebrate Islamic New year', linkURL: '#' },
-      { image: exploreCategories1, title: 'A massive guide to travel in Saudi Arabia', linkURL: '#' },
-      { image: exploreCategories6, title: 'The most beautiful things in this world', linkURL: '#' },
-      { image: exploreCategories2, title: 'Things to do in Riyadh in 3 Days', linkURL: '#' },
-      { image: exploreCategories8, title: 'Things To Do In Madinah! ', linkURL: '#' },
-      { image: exploreCategories3, title: 'The 9 most beautiful cities for autumn travel', linkURL: '#' },
-      { image: exploreCategories5, title: 'Experience Riyadh Season', linkURL: '#' },
-      { image: exploreCategories7, title: '11 places to visit in Makkah During Umrah', linkURL: '#' },
+      { image: exploreCategories4, title: 'The top 10 places to celebrate Islamic New year', linkURL: '/blog/detail/' },
+      { image: exploreCategories1, title: 'A massive guide to travel in Saudi Arabia', linkURL: '/blog/detail/' },
+      { image: exploreCategories6, title: 'The most beautiful things in this world', linkURL: '/blog/detail/' },
+      { image: exploreCategories2, title: 'Things to do in Riyadh in 3 Days', linkURL: '/blog/detail/' },
+      { image: exploreCategories8, title: 'Things To Do In Madinah! ', linkURL: '/blog/detail/' },
+      { image: exploreCategories3, title: 'The 9 most beautiful cities for autumn travel', linkURL: '/blog/detail/' },
+      { image: exploreCategories5, title: 'Experience Riyadh Season', linkURL: '/blog/detail/' },
+      { image: exploreCategories7, title: '11 places to visit in Makkah During Umrah', linkURL: '/blog/detail/' },
     ],
     'Destination': [
-      { image: exploreCategories8, title: 'Things To Do In Madinah! ', linkURL: '#' },
-      { image: exploreCategories2, title: 'Things to do in Riyadh in 3 Days', linkURL: '#' },
-      { image: exploreCategories4, title: 'The top 10 places to celebrate Islamic New year', linkURL: '#' },
-      { image: exploreCategories3, title: 'The 9 most beautiful cities for autumn travel', linkURL: '#' },
-      { image: exploreCategories5, title: 'Experience Riyadh Season', linkURL: '#' },
-      { image: exploreCategories6, title: 'The most beautiful things in this world', linkURL: '#' },
-      { image: exploreCategories7, title: '11 places to visit in Makkah During Umrah', linkURL: '#' },
-      { image: exploreCategories1, title: 'A massive guide to travel in Saudi Arabia', linkURL: '#' },
+      { image: exploreCategories8, title: 'Things To Do In Madinah! ', linkURL: '/blog/detail/' },
+      { image: exploreCategories2, title: 'Things to do in Riyadh in 3 Days', linkURL: '/blog/detail/' },
+      { image: exploreCategories4, title: 'The top 10 places to celebrate Islamic New year', linkURL: '/blog/detail/' },
+      { image: exploreCategories3, title: 'The 9 most beautiful cities for autumn travel', linkURL: '/blog/detail/' },
+      { image: exploreCategories5, title: 'Experience Riyadh Season', linkURL: '/blog/detail/' },
+      { image: exploreCategories6, title: 'The most beautiful things in this world', linkURL: '/blog/detail/' },
+      { image: exploreCategories7, title: '11 places to visit in Makkah During Umrah', linkURL: '/blog/detail/' },
+      { image: exploreCategories1, title: 'A massive guide to travel in Saudi Arabia', linkURL: '/blog/detail/' },
     ],
     'Festival': [
-      { image: exploreCategories7, title: '11 places to visit in Makkah During Umrah', linkURL: '#' },
-      { image: exploreCategories8, title: 'Things To Do In Madinah! ', linkURL: '#' },
-      { image: exploreCategories3, title: 'The 9 most beautiful cities for autumn travel', linkURL: '#' },
-      { image: exploreCategories6, title: 'The most beautiful things in this world', linkURL: '#' },
-      { image: exploreCategories2, title: 'Things to do in Riyadh in 3 Days', linkURL: '#' },
-      { image: exploreCategories4, title: 'The top 10 places to celebrate Islamic New year', linkURL: '#' },
-      { image: exploreCategories1, title: 'A massive guide to travel in Saudi Arabia', linkURL: '#' },
-      { image: exploreCategories5, title: 'Experience Riyadh Season', linkURL: '#' },
+      { image: exploreCategories7, title: '11 places to visit in Makkah During Umrah', linkURL: '/blog/detail/' },
+      { image: exploreCategories8, title: 'Things To Do In Madinah! ', linkURL: '/blog/detail/' },
+      { image: exploreCategories3, title: 'The 9 most beautiful cities for autumn travel', linkURL: '/blog/detail/' },
+      { image: exploreCategories6, title: 'The most beautiful things in this world', linkURL: '/blog/detail/' },
+      { image: exploreCategories2, title: 'Things to do in Riyadh in 3 Days', linkURL: '/blog/detail/' },
+      { image: exploreCategories4, title: 'The top 10 places to celebrate Islamic New year', linkURL: '/blog/detail/' },
+      { image: exploreCategories1, title: 'A massive guide to travel in Saudi Arabia', linkURL: '/blog/detail/' },
+      { image: exploreCategories5, title: 'Experience Riyadh Season', linkURL: '/blog/detail/' },
     ],
     'Family Travel': [
-      { image: exploreCategories3, title: 'The 9 most beautiful cities for autumn travel', linkURL: '#' },
-      { image: exploreCategories4, title: 'The top 10 places to celebrate Islamic New year', linkURL: '#' },
-      { image: exploreCategories8, title: 'Things To Do In Madinah! ', linkURL: '#' },
-      { image: exploreCategories7, title: '11 places to visit in Makkah During Umrah', linkURL: '#' },
-      { image: exploreCategories6, title: 'The most beautiful things in this world', linkURL: '#' },
-      { image: exploreCategories1, title: 'A massive guide to travel in Saudi Arabia', linkURL: '#' },
-      { image: exploreCategories5, title: 'Experience Riyadh Season', linkURL: '#' },
-      { image: exploreCategories2, title: 'Things to do in Riyadh in 3 Days', linkURL: '#' },
+      { image: exploreCategories3, title: 'The 9 most beautiful cities for autumn travel', linkURL: '/blog/detail/' },
+      { image: exploreCategories4, title: 'The top 10 places to celebrate Islamic New year', linkURL: '/blog/detail/' },
+      { image: exploreCategories8, title: 'Things To Do In Madinah! ', linkURL: '/blog/detail/' },
+      { image: exploreCategories7, title: '11 places to visit in Makkah During Umrah', linkURL: '/blog/detail/' },
+      { image: exploreCategories6, title: 'The most beautiful things in this world', linkURL: '/blog/detail/' },
+      { image: exploreCategories1, title: 'A massive guide to travel in Saudi Arabia', linkURL: '/blog/detail/' },
+      { image: exploreCategories5, title: 'Experience Riyadh Season', linkURL: '/blog/detail/' },
+      { image: exploreCategories2, title: 'Things to do in Riyadh in 3 Days', linkURL: '/blog/detail/' },
     ]
   }
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])

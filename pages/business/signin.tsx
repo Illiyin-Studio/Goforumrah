@@ -79,7 +79,7 @@ const Signin = () => {
                   )}
 
                   {activeStep === 'password' && (
-                    <button type="submit" className="btn goform-button goform-button--fill-green signup-business__form-submit">Login</button>
+                    <Link href='/business/hotel/dashboard/' className="btn goform-button goform-button--fill-green signup-business__form-submit">Login</Link>
                   )}
                 </form>
                 {activeStep === 'email' && (

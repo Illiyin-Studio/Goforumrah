@@ -262,7 +262,7 @@ const FlightManage = () => {
           <p>Change your room</p>
           <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
         </Link>
-        <Link href="#" className="cancelation__flight-manage cancelation__flight-manage--cancel">
+        <Link href="/cancelation/car/reason" className="cancelation__flight-manage cancelation__flight-manage--cancel">
           <SVGIcon src={Icons.Cancel} width={24} height={24} />
           <p>Cancel booking</p>
           <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />

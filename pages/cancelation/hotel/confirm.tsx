@@ -8,6 +8,7 @@ import { BlurPlaceholderImage } from "@/components/elements/images"
 import SVGIcon from '@/components/elements/icons'
 import ManageCardList from '@/components/pages/manage/manageCard'
 import sheratonHotel from '@/assets/images/hotel_details_imagery_1.png'
+import { useRouter } from 'next/router'
 
 
 export default function Home() {
@@ -27,7 +28,7 @@ export default function Home() {
             </div>
           </div>
         </main>
-        <ConfirmModal />
+        <ConfirmModal/>
         <Footer />
       </Layout>
     </>
@@ -160,13 +161,15 @@ const Confirm = () => {
           <p>$ 0</p>
         </div>
         <div className="cancelation__card-footer">
-          <button className="btn btn-lg btn-success" data-bs-toggle="modal" data-bs-target="#confirmationModal">Continue</button>
+          <button type='button' className="btn btn-lg btn-success" data-bs-toggle="modal" data-bs-target="#confirmationModal">Continue</button>
         </div>
       </form>
     </>
   )
 }
 const ConfirmModal = () => {
+  const router = useRouter()
+
   return(
     <>
       <div className="modal fade" id="confirmationModal" tabIndex={-1} aria-labelledby="confirmationModalLabel" aria-hidden="true">
@@ -183,7 +186,7 @@ const ConfirmModal = () => {
             </div>
             <div className="cancelation__modal-footer">
               <button data-bs-dismiss="modal" className="btn btn-lg btn-outline-secondary cancelation__modal-button">Cancel</button>
-              <button className="btn btn-lg btn-success cancelation__modal-button">Request to cancel</button>
+              <a type='button' onClick={() => router.push('/cancelation/hotel/done/')} className="btn btn-lg btn-success cancelation__modal-button" data-bs-dismiss="modal">Request to cancel</a>
             </div>            
           </div>
         </div>

@@ -55,6 +55,9 @@ import popularTour1 from '@/assets/images/popular_tour_package_1.png'
 import popularTour2 from '@/assets/images/popular_tour_package_2.png'
 import popularTour3 from '@/assets/images/popular_tour_package_3.png'
 import popularTour4 from '@/assets/images/popular_tour_package_4.png'
+import { getCsrfToken } from 'next-auth/react'
+import { callAPI } from '@/lib/axiosHelper'
+import useFetch from '@/hooks/useFetch'
 
 interface IProps {
   query: {
@@ -73,7 +76,7 @@ const header: {
     title: 'Find your next stay',
     description: 'Search low prices on hotels, homes and much more...',
     cover: headerCoverHotel,
-    
+
   },
   [Services.Flights]: {
     title: 'Find the best flight',
@@ -338,7 +341,7 @@ const AirlinePartnerSection = (props: { service: Services }) => {
 
 const PopularCarBrandsSection = (props: { service: Services }) => {
   const hasPopularCarBrandsSection = [Services.BookTransfer].includes(props.service)
-
+  
   return hasPopularCarBrandsSection && (
     <section>
       <div className="container">
@@ -517,19 +520,19 @@ const InspirationTripSection = () => {
               image={featuredBlog1}
               title="7 unique stays for your next Arabican holiday"
               description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-              linkURL="#" />
+              linkURL="/blog/" />
           </div>
           <div className="col-3">
             <ArticleCard
               image={featuredBlog2}
               title="The 9 most beautiful cities for autumn travel"
-              linkURL="#" />
+              linkURL="/blog/" />
           </div>
           <div className="col-3">
             <ArticleCard
               image={featuredBlog3}
               title="The top 10 places to celebrate Islamic New year"
-              linkURL="#" />
+              linkURL="/blog/" />
           </div>
         </div>
         <div className="homepage__inspiration-trip-cta">
@@ -542,6 +545,5 @@ const InspirationTripSection = () => {
     </section>
   )
 }
-
 
 export default Home

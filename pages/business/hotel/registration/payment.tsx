@@ -10,6 +10,7 @@ import payment5 from '@/assets/images/hotel_payment_image_5.svg'
 import payment6 from '@/assets/images/hotel_payment_image_6.svg'
 import payment7 from '@/assets/images/hotel_payment_image_7.svg'
 import payment8 from '@/assets/images/hotel_payment_image_8.svg'
+import Link from 'next/link'
 
 const payment = () => {
     return (
@@ -22,25 +23,39 @@ const payment = () => {
                   <div className='col'>
                     <ul className="hotel-registration__step-list">
                     <li className="hotel-registration__step-list-item hotel-registration__step-list-item--visited">
+                      <Link href='/business/hotel/registration/basicinfo/'>
                         <span className='hotel-registration__step-number hotel-registration__step-number--visited'>1</span> Basic info
+                      </Link>
                     </li>
                     <li className="hotel-registration__step-list-item hotel-registration__step-list-item--visited">
+                      <Link href='/business/hotel/registration/layoutpricing/'>
                         <span className='hotel-registration__step-number hotel-registration__step-number--visited'>2</span> Layout
+                      </Link>
                     </li>
                     <li className="hotel-registration__step-list-item hotel-registration__step-list-item--visited">
+                      <Link href='/business/hotel/registration/facilities/'>
                         <span className='hotel-registration__step-number hotel-registration__step-number--visited'>3</span> Facilities
+                      </Link>
                     </li>
                     <li className="hotel-registration__step-list-item hotel-registration__step-list-item--visited">
+                      <Link href='/business/hotel/registration/amenities/'>
                         <span className='hotel-registration__step-number hotel-registration__step-number--visited'>4</span> Amenities
+                      </Link>
                     </li>
                     <li className="hotel-registration__step-list-item hotel-registration__step-list-item--visited">
+                      <Link href='/business/hotel/registration/photos/'>
                         <span className='hotel-registration__step-number hotel-registration__step-number--visited'>5</span> Photos
+                      </Link>
                     </li>
                     <li className="hotel-registration__step-list-item hotel-registration__step-list-item--visited">
+                      <Link href='/business/hotel/registration/policies/'>
                         <span className='hotel-registration__step-number hotel-registration__step-number--visited'>6</span> Policies
+                      </Link>
                     </li>
                     <li className="hotel-registration__step-list-item hotel-registration__step-list-item--active">
+                      <Link href='/business/hotel/registration/payment/'>
                         <span className='hotel-registration__step-number hotel-registration__step-number--active'>7</span> Payment
+                      </Link>
                     </li>
                     </ul>
                 </div>

@@ -74,7 +74,7 @@ const MenuBar = () => {
           <p>My account</p>
           <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="manage__menu-item--arrow" />
         </Link>
-        <Link href="#" className="manage__menu-item active">
+        <Link href="/manage-booking" className="manage__menu-item active">
           <SVGIcon src={Icons.Box} width={20} height={20} />
           <p>My booking</p>
           <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="manage__menu-item--arrow" />
@@ -84,7 +84,7 @@ const MenuBar = () => {
           <p>My review</p>
           <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="manage__menu-item--arrow" />
         </Link>
-        <Link href="#" className="manage__menu-item">
+        <Link href="/manage-account" className="manage__menu-item">
           <SVGIcon src={Icons.Setting} width={20} height={20} />
           <p>Account setting</p>
           <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="manage__menu-item--arrow" />

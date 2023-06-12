@@ -1,36 +1,46 @@
 import { useState, useEffect } from 'react'
+import { callAPI } from '@/lib/axiosHelper'
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_DOMAIN
-
-const useFetch = (endpoint: RequestInfo | URL, option?: RequestInit) => {
-  const [data, setData] = useState<{ data: any, error: Boolean }>({ data: null, error: false })
-  const [loading, setLoading] = useState<Boolean>(false)
+const useFetch = (url: string, method: string, payload?: any, authorized?: boolean): { loading: boolean, data: any, ok: boolean, error: string } => {
+  const [data, setData] = useState<any>(null)
+  const [error, setError] = useState<string>('')
+  const [ok, setOK] = useState<boolean>(false)
+  const [loading, setLoading] = useState<boolean>(false)
 
   useEffect(() => {
-    (async () => {
-      setLoading(true)
+    const abortController = new AbortController()
+    const signal = abortController.signal
 
-      try {
-        const response = await fetch(BASE_URL + endpoint, option || {})
-        if (response.status !== 200) throw new Error(response.statusText || `Error while fetching with ${response.status} code`)
+      ; (async () => {
+        try {
+          setLoading(true)
 
-        // TODO: Just general helper, update it when the API is ready
-        const data = await response.json()
+          const { status, data, ok, error } = await callAPI(url, method, payload, authorized)
 
-        // const json = await response.json()
-        // const { status, data, message } = json
-        // if (!status) throw new Error(message)
+          if (error) throw error
 
-        setData((prevState) => ({ ...prevState, data }))
-      } catch (error) {
-        setData((prevState) => ({ ...prevState, error: typeof error === 'string' ? error || 'Unknown error' : (error.code || error.message || 'Unknown error') }))
-      } finally {
-        setLoading(false)
-      }
-    })()
-  }, [])
+          if (!signal.aborted) {
+            setData(data)
+            setOK(true)
+          }
+        } catch (error) {
+          if (!signal.aborted) {
+            setError(typeof error === 'string' ? error || 'Unknown error' : (error?.message.toString() || error?.response.toString() || error?.status.toString() || 'Unknown error'))
+            setOK(false)
+          }
+        } finally {
+          if (!signal.aborted) {
+            setLoading(false)
+          }
+        }
+      })()
 
-  return { data, loading }
+    return () => {
+      abortController.abort()
+    }
+  }, [url, method, payload, authorized])
+
+  return { error, ok, data, loading }
 }
 
 export default useFetch

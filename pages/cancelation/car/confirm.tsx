@@ -7,6 +7,7 @@ import Footer from '@/components/layout/footer'
 import { BlurPlaceholderImage } from "@/components/elements/images"
 import SVGIcon from '@/components/elements/icons'
 import carMarcedesBenz from '@/assets/images/search_transfer_car_image.png'
+import { useRouter } from 'next/router'
 
 
 export default function Home() {
@@ -169,6 +170,8 @@ const Confirm = () => {
   )
 }
 const ConfirmModal = () => {
+  const router = useRouter()
+
   return(
     <>
       <div className="modal fade" id="confirmationModal" tabIndex={-1} aria-labelledby="confirmationModalLabel" aria-hidden="true">
@@ -185,7 +188,7 @@ const ConfirmModal = () => {
             </div>
             <div className="cancelation__modal-footer">
               <button data-bs-dismiss="modal" className="btn btn-lg btn-outline-secondary cancelation__modal-button">Cancel</button>
-              <button className="btn btn-lg btn-success cancelation__modal-button">Request to cancel</button>
+              <a type='button' onClick={() => router.push('/cancelation/car/done/')} className="btn btn-lg btn-success cancelation__modal-button" data-bs-dismiss="modal">Request to cancel</a>
             </div>            
           </div>
         </div>

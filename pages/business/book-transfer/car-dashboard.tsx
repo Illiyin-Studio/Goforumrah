@@ -7,7 +7,7 @@ import iconCompany from 'assets/images/icon_company-detail.svg'
 import iconMap from 'assets/images/icon_map_pin.svg'
 import iconCar from 'assets/images/icon_car.svg'
 import iconRight from 'assets/images/icon_right.svg'
-import Link from 'next/link';
+import Link from "next/link"
 
 
 const carDashboard = () => {
@@ -37,7 +37,7 @@ const carDashboard = () => {
                             <BlurPlaceholderImage className='' alt='image' src={iconCompany} width={40} height={40} />
                             <p className='car-dashboard__step-card--title'>Add Company Details</p>
                           </div>    
-                          <Link href={"/business/book-transfer/company-details/"}>
+                          <Link href="/business/book-transfer/company-details/">
                             <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
                           </Link>
                         </div>
