@@ -188,35 +188,28 @@ const BannerSection = (props: { service: Services }) => {
 const PlanTripSection = (props: { service: Services }) => {
   const hasPlanTripSection = [Services.Hotel, Services.TourPackage].includes(props.service)
 
+  const { error, ok, data, loading } = useFetch('/homepage/perfect-trip', 'GET')
+
   return hasPlanTripSection && (
-    <section>
-      <div className="container">
-        <div className="section-heading">
-          <h3 className="section-heading__title">Plan your perfect trip</h3>
-          <div className="section-heading__description">Search Flights, Hotels & Car Hire to our most popular destinations.</div>
-        </div>
-        <div className="homepage__plan-trip row row-cols-6 gx-4 gy-5">
-          <div className="col">
-            <PlanTripCategory image={planTrip1} title="Al-Ḥawiyah" description="120 accommodations" />
+    <>
+      {(data && !loading) && (
+        <section>
+          <div className="container">
+            <div className="section-heading">
+              <h3 className="section-heading__title">Plan your perfect trip</h3>
+              <div className="section-heading__description">Search Flights, Hotels & Car Hire to our most popular destinations.</div>
+            </div>
+            <div className="homepage__plan-trip row row-cols-6 gx-4 gy-5">
+              {data.map(({ icon, city, accomodation }, index) => (
+                <div className="col" key={`plan-trip-${index}`}>
+                  <PlanTripCategory image={icon} title={city} description={`${accomodation || 0} accommodations`} />
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="col">
-            <PlanTripCategory image={planTrip2} title="Al-Hudā" description="132 accommodations" />
-          </div>
-          <div className="col">
-            <PlanTripCategory image={planTrip3} title="Ju'rānah" description="145 accommodations" />
-          </div>
-          <div className="col">
-            <PlanTripCategory image={planTrip4} title="Makkah" description="40 accommodations" />
-          </div>
-          <div className="col">
-            <PlanTripCategory image={planTrip5} title="Mastūrah" description="26 accommodations" />
-          </div>
-          <div className="col">
-            <PlanTripCategory image={planTrip6} title="Rābigh" description="73 accommodations" />
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
+      )}
+    </>
   )
 }
 
@@ -341,7 +334,7 @@ const AirlinePartnerSection = (props: { service: Services }) => {
 
 const PopularCarBrandsSection = (props: { service: Services }) => {
   const hasPopularCarBrandsSection = [Services.BookTransfer].includes(props.service)
-  
+
   return hasPopularCarBrandsSection && (
     <section>
       <div className="container">
@@ -442,67 +435,57 @@ const PopularTourPackage = (props: { service: Services }) => {
 
 const HotelRecommendationSection = (props: { service: Services }) => {
   const hasHotelRecommendationSection = [Services.Hotel, Services.Flights].includes(props.service)
-  const tabs = {
-    'Al-Ḥawiyah': [
-      { image: featuredHotelimg1, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-      { image: featuredHotelimg2, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-      { image: featuredHotelimg3, title: 'Karim Hotel Riyadh', location: 'Prince Mugrin Ibn Abdulaziz, An Nuzhah District, 24446 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-      { image: featuredHotelimg4, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-    ],
-    'Al-Hudā': [
-      { image: featuredHotelimg1, title: 'Karim Hotel Riyadh', location: 'Prince Mugrin Ibn Abdulaziz, An Nuzhah District, 24446 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-      { image: featuredHotelimg2, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-      { image: featuredHotelimg3, title: 'Karim Hotel Riyadh', location: 'Prince Mugrin Ibn Abdulaziz, An Nuzhah District, 24446 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-      { image: featuredHotelimg4, title: 'Karim Hotel Riyadh', location: 'Prince Mugrin Ibn Abdulaziz, An Nuzhah District, 24446 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-    ],
-    'Ju\'rānah': [
-      { image: featuredHotelimg1, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-      { image: featuredHotelimg2, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-      { image: featuredHotelimg3, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-      { image: featuredHotelimg4, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-    ],
-    'Makkah': [
-      { image: featuredHotelimg1, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-      { image: featuredHotelimg3, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-      { image: featuredHotelimg2, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-      { image: featuredHotelimg4, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-    ],
-    'Mastūrah': [
-      { image: featuredHotelimg1, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-      { image: featuredHotelimg3, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-      { image: featuredHotelimg4, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-      { image: featuredHotelimg2, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-    ]
-  }
-  const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
+  const [tabs, setTabs] = useState<{ [city: string]: [{ id_hotel, property_name, star_rating, street_address, street_address2, photo, price_per_night }] }>({})
+  const [selectedTab, setSelectedTab] = useState<string>()
+  const { error, ok, data, loading } = useFetch('/homepage/featured-hotels', 'GET')
+
+  useEffect(() => {
+    if (!loading && data && ok) {
+      const tabs = {}
+
+      data.length && data.map(({ city, hotels }) => {
+        tabs[city] = hotels
+      })
+
+      setTabs(tabs)
+      setSelectedTab(Object.keys(tabs)[0])
+    }
+  }, [loading, data, ok])
+
 
   return hasHotelRecommendationSection && (
-    <section>
-      <div className="container">
-        <div className="section-heading">
-          <h3 className="section-heading__title">Featured hotels recommended for you</h3>
-          <div className="section-heading__description section-heading__description--mt-lg align-self-stretch">
-            <div className="homepage__hotels-tabs-menu">
-              {Object.keys(tabs).map((tab, index) => (
-                <button
-                  key={index}
-                  className={`btn ${tab === selectedTab ? 'active' : ''}`}
-                  onClick={() => setSelectedTab(tab)}>
-                  {tab}
-                </button>
-              ))}
+    <>
+      {(Object.keys(tabs).length && !loading) && (
+        <section>
+          <div className="container">
+            <div className="section-heading">
+              <h3 className="section-heading__title">Featured hotels recommended for you</h3>
+              <div className="section-heading__description section-heading__description--mt-lg align-self-stretch">
+                <div className="homepage__hotels-tabs-menu">
+                  {Object.keys(tabs).map((tab, index) => (
+                    <button
+                      key={index}
+                      className={`btn ${tab === selectedTab ? 'active' : ''}`}
+                      onClick={() => setSelectedTab(tab)}>
+                      {tab}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="homepage__hotels row row-cols-4 g-4">
+              {tabs[selectedTab].length ? tabs[selectedTab].map(({ id_hotel, property_name, photo, street_address, price_per_night }) => (
+                <div key={`featured-hotel-${id_hotel}`} className="col">
+                  <HotelCard title={property_name} image={photo} location={street_address} price={{ amount: `$ ${price_per_night}`, description: 'night' }} linkURL="" />
+                </div>
+              )) : (
+                <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>We're sorry, but we couldn't find any featured hotels on this tab. It seems that there are no hotels currently available for this section.</div>
+              )}
             </div>
           </div>
-        </div>
-        <div className="homepage__hotels row row-cols-4 g-4">
-          {tabs[selectedTab].map((hotel, index) => (
-            <div key={index} className="col">
-              <HotelCard {...hotel} />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+        </section>
+      )}
+    </>
   )
 }
 
