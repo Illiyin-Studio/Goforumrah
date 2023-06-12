@@ -2,7 +2,7 @@
   position: relative;
 
   &--error {
-    &::after {
+    &:not(.form-control-field--has-icon)::after {
       content: '';
       position: absolute;
       top: 50%;
@@ -22,7 +22,7 @@
     }
 
     .form-control-icon {
-      display: none !important;
+      color: $danger-main;
     }
   }
 
@@ -86,6 +86,7 @@
 
 .form-control-message {
   @extend .fs-sm;
+  color: $neutral-subtle;
   margin-top: toRem(4);
 
   &--error {
