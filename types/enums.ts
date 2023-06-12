@@ -29,6 +29,7 @@ export enum Icons {
   CloseIcon = "/images/icons/close_icon.svg",
   CircleCancel = "/images/icons/circle_cancel_icon.svg",
   CircleCheckLarge = "/images/icons/circle_check_large_icon.svg",
+  CircleErrorLarge = "/images/icons/circle_error_large_icon.svg",
   countryFlagIndonesia = "/images/icons/country_flag_indonesia.svg",
   Compas = "/images/icons/compas_icon.svg",
   DownRight = "/images/icons/down_right_icon.svg",
