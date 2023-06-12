@@ -799,8 +799,7 @@ export const TourPackageSearchBar = () => {
         </DropdownMenu>
       </div>
       <div className="search-bar__item">
-        <button className="btn btn-success rounded-pill search-bar__search-button">Search Tour</button>
-      </div>
+        <Link href="/search/tour-package" className="btn btn-success rounded-pill search-bar__search-button">Search Tour</Link></div>
     </div>
   )
 }
