@@ -25,18 +25,22 @@ export const options = {
     }
   },
   responsive: true,
+  scales: {
+    x: {
+      grid: {
+        display: false
+      }
+    },
+    y:{
+      ticks: {
+        stepSize: 100
+      }
+    }
+  },
   plugins: {
     legend: { display: false },
     title: { display: false },
-    tooltip: { enabled: false },
-    scales: {      
-      x: {
-          gridLines: {
-              drawOnChartArea: false,
-              display: false
-          }   
-      }
-    }
+    tooltip: { enabled: false },    
   }
 };
 
