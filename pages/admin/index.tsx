@@ -25,20 +25,6 @@ export const options = {
     }
   },
   responsive: true,
-<<<<<<< HEAD
-  plugins: {
-    legend: { display: false },
-    title: { display: false },
-    tooltip: { enabled: false },
-    scales: {      
-      x: {
-          gridLines: {
-              drawOnChartArea: false,
-              display: false
-          }   
-      }
-    }
-=======
   scales: {
     x: {
       grid: {
@@ -55,7 +41,6 @@ export const options = {
     legend: { display: false },
     title: { display: false },
     tooltip: { enabled: false },    
->>>>>>> 833cdfa2d968e8f7017e22014f1cb251d101386a
   }
 };
 
