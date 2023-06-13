@@ -30,6 +30,11 @@ export const RFHInput = ({ register, error, success, ...props }: RFHInputProps) 
       ) : (success && (
         <div className="form-control-message form-control-message--success">{success}</div>
       ))}
+      ) : (success ? (
+        <div className="form-control-message form-control-message--success">{success}</div>
+      ) : (info && (
+        <div className="form-control-message">{info}</div>
+      )))}
     </div>
   )
 }

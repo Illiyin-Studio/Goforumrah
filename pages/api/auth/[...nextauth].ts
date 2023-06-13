@@ -21,15 +21,35 @@ export const authOptions: NextAuthOptions = {
       name: 'Credentials',
       type: 'credentials',
       credentials: {
+<<<<<<< HEAD
+=======
+        role: { label: 'User Type', type: 'text' },
+        type: { label: 'Login Type', type: 'text' },
+        phone: { label: 'Phone Number', type: 'text' },
+        code: { label: 'Verification Code', type: 'text' },
+>>>>>>> 833cdfa2d968e8f7017e22014f1cb251d101386a
         email: { label: 'Email Address', type: 'email' },
         password: { label: 'Password', type: 'password' }
       },
       async authorize(credentials, req) {
         try {
+<<<<<<< HEAD
           const res = await fetch(BASE_URL + '/customer/login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(credentials),
+=======
+          const res = await fetch(`${BASE_URL}/${credentials.role === 'agent' ? 'agent' : 'customer'}/${credentials.type === 'phone' ? 'phone-login-verify' : 'login'}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(credentials.type === 'phone' ? {
+              phone: credentials.phone,
+              code: credentials.code
+            } : {
+              email: credentials.email,
+              password: credentials.password
+            }),
+>>>>>>> 833cdfa2d968e8f7017e22014f1cb251d101386a
           })
 
           const { data, errors } = await res.json()

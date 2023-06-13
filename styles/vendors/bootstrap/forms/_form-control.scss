@@ -2,7 +2,11 @@
   position: relative;
 
   &--error {
+<<<<<<< HEAD
     &::after {
+=======
+    &:not(.form-control-field--has-icon)::after {
+>>>>>>> 833cdfa2d968e8f7017e22014f1cb251d101386a
       content: '';
       position: absolute;
       top: 50%;
@@ -22,7 +26,11 @@
     }
 
     .form-control-icon {
+<<<<<<< HEAD
       display: none !important;
+=======
+      color: $danger-main;
+>>>>>>> 833cdfa2d968e8f7017e22014f1cb251d101386a
     }
   }
 
@@ -86,6 +94,10 @@
 
 .form-control-message {
   @extend .fs-sm;
+<<<<<<< HEAD
+=======
+  color: $neutral-subtle;
+>>>>>>> 833cdfa2d968e8f7017e22014f1cb251d101386a
   margin-top: toRem(4);
 
   &--error {

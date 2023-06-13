@@ -69,7 +69,11 @@ export default function BookingHotel() {
                   ))}
                 </div>
                 <div className="admin-booking__header-separator"></div>
+<<<<<<< HEAD
                 <div className="custom-droh5pdown">
+=======
+                <div className="custom-dropdown">
+>>>>>>> 833cdfa2d968e8f7017e22014f1cb251d101386a
                   <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
                     <SVGIcon src={Icons.Filter} width={20} height={20} />
                     <div style={{ whiteSpace: "nowrap" }}>This Month</div>
