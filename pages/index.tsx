@@ -199,7 +199,7 @@ const PlanTripSection = (props: { service: Services }) => {
               <h3 className="section-heading__title">Plan your perfect trip</h3>
               <div className="section-heading__description">Search Flights, Hotels & Car Hire to our most popular destinations.</div>
             </div>
-            <div className="homepage__plan-trip row row-cols-6 gx-4 gy-5">
+            <div className="homepage__plan-trip row row-cols-6 justify-content-center gx-4 gy-5">
               {data.map(({ icon, city, accomodation }, index) => (
                 <div className="col" key={`plan-trip-${index}`}>
                   <PlanTripCategory image={icon} title={city} description={`${accomodation || 0} accommodations`} />
@@ -278,94 +278,74 @@ const TrendingCitiesSection = (props: { service: Services }) => {
 const AirlinePartnerSection = (props: { service: Services }) => {
   const hasAirlinePartnerSection = [Services.Flights].includes(props.service)
 
+  const [airlines, setAirlines] = useState<{ id_airline_partners, name_partner, icon }[]>([])
+  const { error, ok, data, loading } = useFetch('/homepage/airline-partners', 'GET')
+
+  useEffect(() => {
+    if (!loading && data && ok) {
+      setAirlines(data)
+    }
+  }, [loading, data, ok])
+
   return hasAirlinePartnerSection && (
-    <section>
-      <div className="container">
-        <div className="section-heading">
-          <h3 className="section-heading__title">Our airline partners</h3>
-          <div className="section-heading__description">With various partner airlines, we are ready to fly you anywhere.</div>
-        </div>
-        <div className="row row-cols-4 g-4">
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={airlinePartner1} alt="Emirates" width={80} height={56} />
+    <>
+      {(airlines?.length && !loading) && (
+        <section>
+          <div className="container">
+            <div className="section-heading">
+              <h3 className="section-heading__title">Our airline partners</h3>
+              <div className="section-heading__description">With various partner airlines, we are ready to fly you anywhere.</div>
+            </div>
+            <div className="row row-cols-4 g-4">
+              {airlines.map(({ id_airline_partners, name_partner, icon }, index) => (
+                <div className="col" key={`airline-${id_airline_partners}`}>
+                  <div className="card-brand">
+                    <BlurPlaceholderImage src={icon} alt={name_partner} width={80} height={56} />
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={airlinePartner2} alt="Island Airlines" width={180} height={56} />
-            </div>
-          </div>
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={airlinePartner3} alt="Etihad" width={158} height={56} />
-            </div>
-          </div>
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={airlinePartner4} alt="Qatar Airways" width={160} height={48} />
-            </div>
-          </div>
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={airlinePartner5} alt="FlyDubai" width={151} height={32} />
-            </div>
-          </div>
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={airlinePartner6} alt="Garuda Indonesia" width={90} height={56} />
-            </div>
-          </div>
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={airlinePartner7} alt="Malaysia Airlines" width={162} height={40} />
-            </div>
-          </div>
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={airlinePartner8} alt="Singapore Airlines" width={131} height={48} />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
+      )}
+    </>
   )
 }
 
 const PopularCarBrandsSection = (props: { service: Services }) => {
   const hasPopularCarBrandsSection = [Services.BookTransfer].includes(props.service)
 
+  const [brands, setBrands] = useState<{ id_car_brands, name_brand, icon }[]>([])
+  const { error, ok, data, loading } = useFetch('/homepage/car-brands', 'GET')
+
+  useEffect(() => {
+    if (!loading && data && ok) {
+      setBrands(data)
+    }
+  }, [loading, data, ok])
+
   return hasPopularCarBrandsSection && (
-    <section>
-      <div className="container">
-        <div className="section-heading">
-          <h3 className="section-heading__title">Popular car hire brands</h3>
-          <div className="section-heading__description">With various partner airlines, we are ready to fly you anywhere.</div>
-        </div>
-        <div className="row row-cols-4 g-4">
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={carBrand1} alt="Toyota" width={78} height={56} />
+    <>
+      {(brands?.length && !loading) && (
+        <section>
+          <div className="container">
+            <div className="section-heading">
+              <h3 className="section-heading__title">Popular car hire brands</h3>
+              <div className="section-heading__description">With various partner airlines, we are ready to fly you anywhere.</div>
+            </div>
+            <div className="row row-cols-4 g-4">
+              {brands.map(({ id_car_brands, name_brand, icon }, index) => (
+                <div className="col" key={`car-brand-${id_car_brands}`}>
+                  <div className="card-brand">
+                    <BlurPlaceholderImage src={icon} alt={name_brand} width={78} height={56} />
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={carBrand2} alt="Nissan" width={56} height={56} />
-            </div>
-          </div>
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={carBrand3} alt="Honda" width={84} height={56} />
-            </div>
-          </div>
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={carBrand4} alt="BMW" width={56} height={48} />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
+      )}
+    </>
   )
 }
 
@@ -455,7 +435,7 @@ const HotelRecommendationSection = (props: { service: Services }) => {
 
   return hasHotelRecommendationSection && (
     <>
-      {(Object.keys(tabs).length && !loading) && (
+      {(Object.keys(tabs)?.length && !loading) && (
         <section>
           <div className="container">
             <div className="section-heading">
@@ -474,12 +454,12 @@ const HotelRecommendationSection = (props: { service: Services }) => {
               </div>
             </div>
             <div className="homepage__hotels row row-cols-4 g-4">
-              {tabs[selectedTab].length ? tabs[selectedTab].map(({ id_hotel, property_name, photo, street_address, price_per_night }) => (
+              {tabs[selectedTab].length ? tabs[selectedTab].filter((_, index) => index < 4).map(({ id_hotel, property_name, photo, street_address, price_per_night }) => (
                 <div key={`featured-hotel-${id_hotel}`} className="col">
-                  <HotelCard title={property_name} image={photo} location={street_address} price={{ amount: `$ ${price_per_night}`, description: 'night' }} linkURL="" />
+                  <HotelCard title={property_name} image={photo} location={street_address} price={{ amount: `$ ${price_per_night}`, description: 'night' }} linkURL={`/hotel/${id_hotel}`} />
                 </div>
               )) : (
-                <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>We're sorry, but we couldn't find any featured hotels on this tab. It seems that there are no hotels currently available for this section.</div>
+                <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>We're sorry, but we couldn't find any featured hotels on {selectedTab}. It seems that there are no hotels currently available.</div>
               )}
             </div>
           </div>
@@ -490,42 +470,45 @@ const HotelRecommendationSection = (props: { service: Services }) => {
 }
 
 const InspirationTripSection = () => {
+  const [blogs, setBlogs] = useState<{ id_blog, id_blog_category, title, title_icon, datetime, content, featured, soft_delete, created_at, updated_at }[]>([])
+  const { error, ok, data, loading } = useFetch('/homepage/blogs', 'GET')
+
+  useEffect(() => {
+    if (!loading && data && ok) {
+      setBlogs(data)
+    }
+  }, [loading, data, ok])
+
   return (
-    <section>
-      <div className="container">
-        <div className="section-heading">
-          <h3 className="section-heading__title">Get inspiration for your next trip</h3>
-          <div className="section-heading__description">Know your destination like your own city.</div>
-        </div>
-        <div className="homepage__inspiration-trip row gx-4 gy-5">
-          <div className="col-6">
-            <ArticleCard
-              image={featuredBlog1}
-              title="7 unique stays for your next Arabican holiday"
-              description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-              linkURL="/blog/" />
+    <>
+      {(blogs?.length && !loading) && (
+        <section>
+          <div className="container">
+            <div className="section-heading">
+              <h3 className="section-heading__title">Get inspiration for your next trip</h3>
+              <div className="section-heading__description">Know your destination like your own city.</div>
+            </div>
+            <div className="homepage__inspiration-trip row gx-4 gy-5">
+              {blogs.filter((_, index) => index < 3).map(({ id_blog, title, title_icon, content }, index) => (
+                <div className={`${index % 3 === 0 ? 'col-6' : 'col-3'}`} key={`featured-blog-${id_blog}`}>
+                  <ArticleCard
+                    image={title_icon}
+                    title={title}
+                    description={content}
+                    linkURL={`/blog/${id_blog}`} />
+                </div>
+              ))}
+            </div>
+            <div className="homepage__inspiration-trip-cta">
+              <Link href="#" className="link-green-01">
+                <div>Read all blogs</div>
+                <SVGIcon src={Icons.ArrowCircleRight} width={24} height={24} />
+              </Link>
+            </div>
           </div>
-          <div className="col-3">
-            <ArticleCard
-              image={featuredBlog2}
-              title="The 9 most beautiful cities for autumn travel"
-              linkURL="/blog/" />
-          </div>
-          <div className="col-3">
-            <ArticleCard
-              image={featuredBlog3}
-              title="The top 10 places to celebrate Islamic New year"
-              linkURL="/blog/" />
-          </div>
-        </div>
-        <div className="homepage__inspiration-trip-cta">
-          <Link href="#" className="link-green-01">
-            <div>Read all blogs</div>
-            <SVGIcon src={Icons.ArrowCircleRight} width={24} height={24} />
-          </Link>
-        </div>
-      </div>
-    </section>
+        </section>
+      )}
+    </>
   )
 }
 
