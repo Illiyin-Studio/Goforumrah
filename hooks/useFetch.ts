@@ -5,7 +5,7 @@ const useFetch = (url: string, method: string, payload?: any, authorized?: boole
   const [data, setData] = useState<any>(null)
   const [error, setError] = useState<string>('')
   const [ok, setOK] = useState<boolean>(false)
-  const [loading, setLoading] = useState<boolean>(false)
+  const [loading, setLoading] = useState<boolean>(true)
 
   useEffect(() => {
     const abortController = new AbortController()
