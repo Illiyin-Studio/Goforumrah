@@ -113,8 +113,8 @@
     margin: 0 auto;
 
     &--paid{background: $success-main;}
-    &--waiting{background: $warning-main;}
     &--canceled{background: $danger-main;}
+    &--waiting{background: $warning-main;}
   }
   &__table-link{
     color: $green-01;
