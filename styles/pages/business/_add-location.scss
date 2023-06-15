@@ -263,4 +263,75 @@
         }
     }
 
+    // Management
+
+    &__management-name{
+        display: flex;
+        gap: toRem(20);
+        align-items: center;
+        border-bottom: none;
+    }
+
+    &__info-approval{
+        padding: 0 toRem(8);
+        border: 1px solid $warning-main;
+        border-radius: 30px;
+        color: $warning-main;
+        background-color: $danger-surface;
+        @extend .fs-xs;
+        font-weight: 600;
+    }
+
+    &__management-address{
+        display: flex;
+        align-items: center;
+        gap: toRem(8);
+    }
+
+    &__button-review{
+        padding: toRem(12) toRem(24);
+        border: 1.5px solid $green-01;
+        border-radius: 8px;
+        background-color: $white;
+        color: $neutral-primary;
+        @extend .fs-sm;
+        font-weight: 600;
+    }
+
+    &__content-tabel{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: toRem(20);
+
+        @include media-breakpoint-down(xs-3){
+            align-items: flex-start;
+            flex-direction: column;
+            gap: toRem(12);
+        }
+    }
+
+    &__tabel-text{
+        color: $neutral-subtle;
+        @extend .fs-lg;
+        font-weight: 500;
+
+        span{
+            color: $neutral-primary !important;
+            font-weight: 600 !important;
+        }
+    }
+
+    &__tabel-button{
+        padding: toRem(12) toRem(28);
+        background-color: $green-01;
+        color: $white;
+        border-radius: 10px;
+        border: none;
+        font-weight: 600;
+    }
+
+    &__content-action{
+        padding-left: toRem(30);
+    }
 }

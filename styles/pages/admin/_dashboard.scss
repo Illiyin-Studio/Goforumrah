@@ -278,6 +278,10 @@
       font-size: $font-size-base;
       font-weight: $font-weight-semibold;
       color: $neutral-primary;
+
+      @include media-breakpoint-down(lg){
+        white-space: nowrap;
+      }
     }
   }
   &__data-list--center{
