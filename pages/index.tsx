@@ -188,35 +188,28 @@ const BannerSection = (props: { service: Services }) => {
 const PlanTripSection = (props: { service: Services }) => {
   const hasPlanTripSection = [Services.Hotel, Services.TourPackage].includes(props.service)
 
+  const { error, ok, data, loading } = useFetch('/homepage/perfect-trip', 'GET')
+
   return hasPlanTripSection && (
-    <section>
-      <div className="container">
-        <div className="section-heading">
-          <h3 className="section-heading__title">Plan your perfect trip</h3>
-          <div className="section-heading__description">Search Flights, Hotels & Car Hire to our most popular destinations.</div>
-        </div>
-        <div className="homepage__plan-trip row row-cols-6 gx-4 gy-5">
-          <div className="col">
-            <PlanTripCategory image={planTrip1} title="Al-Ḥawiyah" description="120 accommodations" />
+    <>
+      {(data && !loading) && (
+        <section>
+          <div className="container">
+            <div className="section-heading">
+              <h3 className="section-heading__title">Plan your perfect trip</h3>
+              <div className="section-heading__description">Search Flights, Hotels & Car Hire to our most popular destinations.</div>
+            </div>
+            <div className="homepage__plan-trip row row-cols-6 justify-content-center gx-4 gy-5">
+              {data.map(({ icon, city, accomodation }, index) => (
+                <div className="col" key={`plan-trip-${index}`}>
+                  <PlanTripCategory image={icon} title={city} description={`${accomodation || 0} accommodations`} />
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="col">
-            <PlanTripCategory image={planTrip2} title="Al-Hudā" description="132 accommodations" />
-          </div>
-          <div className="col">
-            <PlanTripCategory image={planTrip3} title="Ju'rānah" description="145 accommodations" />
-          </div>
-          <div className="col">
-            <PlanTripCategory image={planTrip4} title="Makkah" description="40 accommodations" />
-          </div>
-          <div className="col">
-            <PlanTripCategory image={planTrip5} title="Mastūrah" description="26 accommodations" />
-          </div>
-          <div className="col">
-            <PlanTripCategory image={planTrip6} title="Rābigh" description="73 accommodations" />
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
+      )}
+    </>
   )
 }
 
@@ -285,94 +278,74 @@ const TrendingCitiesSection = (props: { service: Services }) => {
 const AirlinePartnerSection = (props: { service: Services }) => {
   const hasAirlinePartnerSection = [Services.Flights].includes(props.service)
 
+  const [airlines, setAirlines] = useState<{ id_airline_partners, name_partner, icon }[]>([])
+  const { error, ok, data, loading } = useFetch('/homepage/airline-partners', 'GET')
+
+  useEffect(() => {
+    if (!loading && data && ok) {
+      setAirlines(data)
+    }
+  }, [loading, data, ok])
+
   return hasAirlinePartnerSection && (
-    <section>
-      <div className="container">
-        <div className="section-heading">
-          <h3 className="section-heading__title">Our airline partners</h3>
-          <div className="section-heading__description">With various partner airlines, we are ready to fly you anywhere.</div>
-        </div>
-        <div className="row row-cols-4 g-4">
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={airlinePartner1} alt="Emirates" width={80} height={56} />
+    <>
+      {(airlines?.length && !loading) && (
+        <section>
+          <div className="container">
+            <div className="section-heading">
+              <h3 className="section-heading__title">Our airline partners</h3>
+              <div className="section-heading__description">With various partner airlines, we are ready to fly you anywhere.</div>
+            </div>
+            <div className="row row-cols-4 g-4">
+              {airlines.map(({ id_airline_partners, name_partner, icon }, index) => (
+                <div className="col" key={`airline-${id_airline_partners}`}>
+                  <div className="card-brand">
+                    <BlurPlaceholderImage src={icon} alt={name_partner} width={80} height={56} />
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={airlinePartner2} alt="Island Airlines" width={180} height={56} />
-            </div>
-          </div>
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={airlinePartner3} alt="Etihad" width={158} height={56} />
-            </div>
-          </div>
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={airlinePartner4} alt="Qatar Airways" width={160} height={48} />
-            </div>
-          </div>
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={airlinePartner5} alt="FlyDubai" width={151} height={32} />
-            </div>
-          </div>
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={airlinePartner6} alt="Garuda Indonesia" width={90} height={56} />
-            </div>
-          </div>
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={airlinePartner7} alt="Malaysia Airlines" width={162} height={40} />
-            </div>
-          </div>
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={airlinePartner8} alt="Singapore Airlines" width={131} height={48} />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
+      )}
+    </>
   )
 }
 
 const PopularCarBrandsSection = (props: { service: Services }) => {
   const hasPopularCarBrandsSection = [Services.BookTransfer].includes(props.service)
-  
+
+  const [brands, setBrands] = useState<{ id_car_brands, name_brand, icon }[]>([])
+  const { error, ok, data, loading } = useFetch('/homepage/car-brands', 'GET')
+
+  useEffect(() => {
+    if (!loading && data && ok) {
+      setBrands(data)
+    }
+  }, [loading, data, ok])
+
   return hasPopularCarBrandsSection && (
-    <section>
-      <div className="container">
-        <div className="section-heading">
-          <h3 className="section-heading__title">Popular car hire brands</h3>
-          <div className="section-heading__description">With various partner airlines, we are ready to fly you anywhere.</div>
-        </div>
-        <div className="row row-cols-4 g-4">
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={carBrand1} alt="Toyota" width={78} height={56} />
+    <>
+      {(brands?.length && !loading) && (
+        <section>
+          <div className="container">
+            <div className="section-heading">
+              <h3 className="section-heading__title">Popular car hire brands</h3>
+              <div className="section-heading__description">With various partner airlines, we are ready to fly you anywhere.</div>
+            </div>
+            <div className="row row-cols-4 g-4">
+              {brands.map(({ id_car_brands, name_brand, icon }, index) => (
+                <div className="col" key={`car-brand-${id_car_brands}`}>
+                  <div className="card-brand">
+                    <BlurPlaceholderImage src={icon} alt={name_brand} width={78} height={56} />
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={carBrand2} alt="Nissan" width={56} height={56} />
-            </div>
-          </div>
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={carBrand3} alt="Honda" width={84} height={56} />
-            </div>
-          </div>
-          <div className="col">
-            <div className="card-brand">
-              <BlurPlaceholderImage src={carBrand4} alt="BMW" width={56} height={48} />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
+      )}
+    </>
   )
 }
 
@@ -442,107 +415,100 @@ const PopularTourPackage = (props: { service: Services }) => {
 
 const HotelRecommendationSection = (props: { service: Services }) => {
   const hasHotelRecommendationSection = [Services.Hotel, Services.Flights].includes(props.service)
-  const tabs = {
-    'Al-Ḥawiyah': [
-      { image: featuredHotelimg1, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '/hotel-details' },
-      { image: featuredHotelimg2, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '/hotel-details' },
-      { image: featuredHotelimg3, title: 'Karim Hotel Riyadh', location: 'Prince Mugrin Ibn Abdulaziz, An Nuzhah District, 24446 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '/hotel-details' },
-      { image: featuredHotelimg4, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '/hotel-details' },
-    ],
-    'Al-Hudā': [
-      { image: featuredHotelimg1, title: 'Karim Hotel Riyadh', location: 'Prince Mugrin Ibn Abdulaziz, An Nuzhah District, 24446 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '/hotel-details' },
-      { image: featuredHotelimg2, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '/hotel-details' },
-      { image: featuredHotelimg3, title: 'Karim Hotel Riyadh', location: 'Prince Mugrin Ibn Abdulaziz, An Nuzhah District, 24446 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '/hotel-details' },
-      { image: featuredHotelimg4, title: 'Karim Hotel Riyadh', location: 'Prince Mugrin Ibn Abdulaziz, An Nuzhah District, 24446 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '/hotel-details' },
-    ],
-    'Ju\'rānah': [
-      { image: featuredHotelimg1, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '/hotel-details' },
-      { image: featuredHotelimg2, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '/hotel-details' },
-      { image: featuredHotelimg3, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '/hotel-details' },
-      { image: featuredHotelimg4, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '/hotel-details' },
-    ],
-    'Makkah': [
-      { image: featuredHotelimg1, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '/hotel-details' },
-      { image: featuredHotelimg3, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '/hotel-details' },
-      { image: featuredHotelimg2, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '/hotel-details' },
-      { image: featuredHotelimg4, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '/hotel-details' },
-    ],
-    'Mastūrah': [
-      { image: featuredHotelimg1, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '/hotel-details' },
-      { image: featuredHotelimg3, title: 'Golden Dune Hotel & Suite', location: 'Saud Al Uthman Saud al uthman Road, 14253 Riyadh, Saudi Arabia', price: { amount: '$ 350.00', description: 'night' }, linkURL: '/hotel-details' },
-      { image: featuredHotelimg4, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '/hotel-details' },
-      { image: featuredHotelimg2, title: 'Aloft Dhahran Hotel', location: 'King Saud Branch Road Crossing 21st Street، Dhahran Saudi Arabia, Al Olayya, 11621 Al Khobar', price: { amount: '$ 350.00', description: 'night' }, linkURL: '/hotel-details' },
-    ]
-  }
-  const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
+  const [tabs, setTabs] = useState<{ [city: string]: [{ id_hotel, property_name, star_rating, street_address, street_address2, photo, price_per_night }] }>({})
+  const [selectedTab, setSelectedTab] = useState<string>()
+  const { error, ok, data, loading } = useFetch('/homepage/featured-hotels', 'GET')
+
+  useEffect(() => {
+    if (!loading && data && ok) {
+      const tabs = {}
+
+      data.length && data.map(({ city, hotels }) => {
+        tabs[city] = hotels
+      })
+
+      setTabs(tabs)
+      setSelectedTab(Object.keys(tabs)[0])
+    }
+  }, [loading, data, ok])
+
 
   return hasHotelRecommendationSection && (
-    <section>
-      <div className="container">
-        <div className="section-heading">
-          <h3 className="section-heading__title">Featured hotels recommended for you</h3>
-          <div className="section-heading__description section-heading__description--mt-lg align-self-stretch">
-            <div className="homepage__hotels-tabs-menu">
-              {Object.keys(tabs).map((tab, index) => (
-                <button
-                  key={index}
-                  className={`btn ${tab === selectedTab ? 'active' : ''}`}
-                  onClick={() => setSelectedTab(tab)}>
-                  {tab}
-                </button>
-              ))}
+    <>
+      {(Object.keys(tabs)?.length && !loading) && (
+        <section>
+          <div className="container">
+            <div className="section-heading">
+              <h3 className="section-heading__title">Featured hotels recommended for you</h3>
+              <div className="section-heading__description section-heading__description--mt-lg align-self-stretch">
+                <div className="homepage__hotels-tabs-menu">
+                  {Object.keys(tabs).map((tab, index) => (
+                    <button
+                      key={index}
+                      className={`btn ${tab === selectedTab ? 'active' : ''}`}
+                      onClick={() => setSelectedTab(tab)}>
+                      {tab}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="homepage__hotels row row-cols-4 g-4">
+              {tabs[selectedTab].length ? tabs[selectedTab].filter((_, index) => index < 4).map(({ id_hotel, property_name, photo, street_address, price_per_night }) => (
+                <div key={`featured-hotel-${id_hotel}`} className="col">
+                  <HotelCard title={property_name} image={photo} location={street_address} price={{ amount: `$ ${price_per_night}`, description: 'night' }} linkURL={`/hotel-details`} />
+                </div>
+              )) : (
+                <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>We're sorry, but we couldn't find any featured hotels on {selectedTab}. It seems that there are no hotels currently available.</div>
+              )}
             </div>
           </div>
-        </div>
-        <div className="homepage__hotels row row-cols-4 g-4">
-          {tabs[selectedTab].map((hotel, index) => (
-            <div key={index} className="col">
-              <HotelCard {...hotel} />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+        </section>
+      )}
+    </>
   )
 }
 
 const InspirationTripSection = () => {
+  const [blogs, setBlogs] = useState<{ id_blog, id_blog_category, title, title_icon, datetime, content, featured, soft_delete, created_at, updated_at }[]>([])
+  const { error, ok, data, loading } = useFetch('/homepage/blogs', 'GET')
+
+  useEffect(() => {
+    if (!loading && data && ok) {
+      setBlogs(data)
+    }
+  }, [loading, data, ok])
+
   return (
-    <section>
-      <div className="container">
-        <div className="section-heading">
-          <h3 className="section-heading__title">Get inspiration for your next trip</h3>
-          <div className="section-heading__description">Know your destination like your own city.</div>
-        </div>
-        <div className="homepage__inspiration-trip row gx-4 gy-5">
-          <div className="col-6">
-            <ArticleCard
-              image={featuredBlog1}
-              title="7 unique stays for your next Arabican holiday"
-              description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-              linkURL="/blog/" />
+    <>
+      {(blogs?.length && !loading) && (
+        <section>
+          <div className="container">
+            <div className="section-heading">
+              <h3 className="section-heading__title">Get inspiration for your next trip</h3>
+              <div className="section-heading__description">Know your destination like your own city.</div>
+            </div>
+            <div className="homepage__inspiration-trip row gx-4 gy-5">
+              {blogs.filter((_, index) => index < 3).map(({ id_blog, title, title_icon, content }, index) => (
+                <div className={`${index % 3 === 0 ? 'col-6' : 'col-3'}`} key={`featured-blog-${id_blog}`}>
+                  <ArticleCard
+                    image={title_icon}
+                    title={title}
+                    description={content}
+                    linkURL={`/blog/detail`} />
+                </div>
+              ))}
+            </div>
+            <div className="homepage__inspiration-trip-cta">
+              <Link href="/blog" className="link-green-01">
+                <div>Read all blogs</div>
+                <SVGIcon src={Icons.ArrowCircleRight} width={24} height={24} />
+              </Link>
+            </div>
           </div>
-          <div className="col-3">
-            <ArticleCard
-              image={featuredBlog2}
-              title="The 9 most beautiful cities for autumn travel"
-              linkURL="/blog/" />
-          </div>
-          <div className="col-3">
-            <ArticleCard
-              image={featuredBlog3}
-              title="The top 10 places to celebrate Islamic New year"
-              linkURL="/blog/" />
-          </div>
-        </div>
-        <div className="homepage__inspiration-trip-cta">
-          <Link href="/blog" className="link-green-01">
-            <div>Read all blogs</div>
-            <SVGIcon src={Icons.ArrowCircleRight} width={24} height={24} />
-          </Link>
-        </div>
-      </div>
-    </section>
+        </section>
+      )}
+    </>
   )
 }
 
