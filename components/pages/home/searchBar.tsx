@@ -8,6 +8,7 @@ import 'react-date-range/dist/theme/default.css';
 import moment from 'moment';
 import Link from 'next/link';
 import { getEnumAsArray } from '@/lib/enumsHelper';
+import { callAPI } from '@/lib/axiosHelper';
 
 interface HotelPassenger {
   adult: number
@@ -34,12 +35,12 @@ interface HotelSearchBarProps {
 // Start:: Home Page Search Bar & Each Service Header Search Bar
 export const HotelSearchBar = (props: HotelSearchBarProps) => {
   const { useVariant } = props
-
-  const [showLocationDropdown, setShowLocationDropdown] = useState<boolean>(false)
-  const [location, setLocation] = useState<string>('')
-  const handleClickLocationOption = (location: string) => {
-    setLocation(location)
-    setShowLocationDropdown(false)
+  const [search, setSearch] = useState<string>('')
+  const [showSearchDropdown, setShowSearchDropdown] = useState<boolean>(false)
+  const [hotels, setHotels] = useState<any[]>([])
+  const handleClickHotelOption = (search: string) => {
+    setSearch(search)
+    setShowSearchDropdown(false)
   }
 
   const [showDateDropdown, setShowDateDropdown] = useState<boolean>(false)
@@ -59,51 +60,83 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
     setPassengerHasChanged(true)
   }
 
+  useEffect(() => {
+    const delayDebounceFn = setTimeout(async () => {
+      const payload = {
+        autocomplete: search,
+        limit: 5
+      }
+
+      const { ok, data } = await callAPI('/hotel/show', 'POST', payload)
+
+      if (ok && data) {
+        setHotels(data)
+      }
+    }, 2000)
+
+    return () => clearTimeout(delayDebounceFn)
+  }, [search])
 
   return (
     <div className={`search-bar ${useVariant ? 'search-bar--variant' : ''}`}>
-      <div className={`search-bar__item search-bar__item--grow ${showLocationDropdown ? 'search-bar__item--active' : ''}`}>
+      <div className={`search-bar__item search-bar__item--grow ${showSearchDropdown ? 'search-bar__item--active' : ''}`}>
         {useVariant && (
           <div className="search-bar__item-title">Destination</div>
         )}
-        <div className={`search-bar__field ${location ? 'has-value' : ''} ${useVariant ? 'search-bar__field--variant' : ''}`}>
+        <div className={`search-bar__field ${search ? 'has-value' : ''} ${useVariant ? 'search-bar__field--variant' : ''}`}>
           <SVGIcon src={Icons.Hotel} width={20} height={20} />
           <input
             type="text"
-            value={location}
-            onChange={(e) => setLocation(e.currentTarget.value)}
-            onFocus={() => setShowLocationDropdown(true)}
-            onClick={() => setShowLocationDropdown(true)}
+            value={search}
+            onChange={(e) => setSearch(e.currentTarget.value)}
+            onFocus={() => setShowSearchDropdown(true)}
+            onClick={() => setShowSearchDropdown(true)}
             className="search-bar__input"
             placeholder="Where are you going?" />
         </div>
-        <DropdownMenu show={showLocationDropdown} setShow={setShowLocationDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
-          <div className="custom-dropdown-menu__header">
-            <div className="custom-dropdown-menu__title">Popular Destination</div>
-          </div>
-          <div className="custom-dropdown-menu__options">
-            <div onClick={() => { handleClickLocationOption('Jeddah, Saudi Arabia') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Hotel} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Jeddah, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Jeddah</div>
-              </div>
+        <DropdownMenu show={showSearchDropdown} setShow={setShowSearchDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
+          {search ? (
+            <div className="custom-dropdown-menu__options">
+              {hotels.map((hotel, index) => (
+                <div key={`search-hotel-${index}`} onClick={() => { handleClickHotelOption(hotel?.property_name) }} className="custom-dropdown-menu__option">
+                  <SVGIcon src={Icons.Hotel} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                  <div>
+                    <div className="custom-dropdown-menu__option-title">{hotel?.property_name}</div>
+                    <div className="custom-dropdown-menu__option-description">{hotel?.city}, {hotel?.country}</div>
+                  </div>
+                </div>
+              ))}
             </div>
-            <div onClick={() => { handleClickLocationOption('Madinah, Saudi Arabia') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Hotel} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Madinah, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Madinah</div>
+          ) : (
+            <>
+              <div className="custom-dropdown-menu__header">
+                <div className="custom-dropdown-menu__title">Popular Hotels</div>
               </div>
-            </div>
-            <div onClick={() => { handleClickLocationOption('Riyadh, Saudi Arabia') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Hotel} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Riyadh, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Riyadh</div>
+              <div className="custom-dropdown-menu__options">
+                <div onClick={() => { handleClickHotelOption('Sheraton Makkah Jabal Al Kaaba Hotel') }} className="custom-dropdown-menu__option">
+                  <SVGIcon src={Icons.Hotel} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                  <div>
+                    <div className="custom-dropdown-menu__option-title">Sheraton Makkah Jabal Al Kaaba Hotel</div>
+                    <div className="custom-dropdown-menu__option-description">Jeddah, Saudi Arabia</div>
+                  </div>
+                </div>
+                <div onClick={() => { handleClickHotelOption('Karim Hotel Riyadh') }} className="custom-dropdown-menu__option">
+                  <SVGIcon src={Icons.Hotel} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                  <div>
+                    <div className="custom-dropdown-menu__option-title">Karim Hotel Riyadh</div>
+                    <div className="custom-dropdown-menu__option-description">Madinah, Saudi Arabia</div>
+                  </div>
+                </div>
+                <div onClick={() => { handleClickHotelOption('Aloft Dhahran Hotel') }} className="custom-dropdown-menu__option">
+                  <SVGIcon src={Icons.Hotel} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                  <div>
+                    <div className="custom-dropdown-menu__option-title">Aloft Dhahran Hotel</div>
+                    <div className="custom-dropdown-menu__option-description">Riyadh, Saudi Arabia</div>
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
+            </>
+          )}
         </DropdownMenu>
       </div>
       <div className="search-bar__separator"></div>
