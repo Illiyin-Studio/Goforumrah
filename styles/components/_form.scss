@@ -320,9 +320,9 @@ label {
   }
 
   &--outline-red {
-    background-color: $danger-surface;
+    background-color: $white;
     border-color: $danger-main;
-    color: $danger-main;
+    color: $neutral-primary;
 
     &:hover {
       color: $danger-main;

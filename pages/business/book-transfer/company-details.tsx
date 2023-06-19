@@ -94,7 +94,7 @@ const companyDetails = () => {
                   <div className="col-xl-4 col-lg-4 col-md-4 col-sm-12"></div>
                   <div className='company-detail__button-list company-detail__button-list--payment col-xl-8 col-lg-8 col-md-8 col-sm-12'>
                     <div className='company-detail__button-list-group'>
-                      <a href="#popup">
+                      <a href={"#popup"}>
                         <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item'>Complete registration</button>
                       </a>
                     </div>
@@ -115,12 +115,12 @@ const companyDetails = () => {
             </div>
           </div>
           <div className='company-detail__button-list-group row'>
-              <a href="#" className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+              <a href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
                 <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Save & Close</button>
               </a>
-              <a href="#" className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+              <Link href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
                 <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Yes, Complete step</button>
-              </a>
+              </Link>
             </div>
         </div>
       </div>

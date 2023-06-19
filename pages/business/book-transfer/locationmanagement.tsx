@@ -3,24 +3,18 @@ import React from 'react'
 import Navbar from '@/components/layout/navbar'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import arrowLeft from 'assets/images/arrow_left_green.svg'
-import DropdownMenu from "@/components/elements/dropdownMenu"
-import { useState } from "react"
 import Link from 'next/link';
 import SVGIcon from '@/components/elements/icons'
 import { Icons, Images, Services } from '@/types/enums'
-import iconCompany from 'assets/images/icon_company-detail.svg'
-import iconMap from 'assets/images/icon_map_pin.svg'
-import iconCar from 'assets/images/icon_car.svg'
-import iconRight from 'assets/images/icon_right.svg'
 
 export default function LocationManagement() {
   return (
     <Layout>
-        <div className="car-dashboard">
+        <div className="add-location">
           <Navbar showHelp={false}  hideAuthButtons={true}/>
           <HeaderLocation />
           <div className="container">
-            <div className='car-dashboard__content-container'>
+            <div className='add-location__content-container'>
               <ContentManagement />
               <TableLocation />
             </div>
