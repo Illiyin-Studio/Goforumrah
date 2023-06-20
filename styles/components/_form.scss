@@ -193,6 +193,12 @@ label {
     font-weight: 400;
     color: $neutral-subtle;
   }
+
+  &__opening{
+    @include media-breakpoint-down(md){
+      min-width: toRem(180);
+    }
+  }
 }
 
 .goform-input-help {
@@ -297,6 +303,15 @@ label {
     }
   }
 
+  &--fill-red{
+    background-color: $danger-main;
+    color: $white;
+
+    &:hover{
+      background-color: $danger-hover;
+    }
+  }
+
   &--outline-green {
     background-color: $white;
     border-color: $green-01;
@@ -332,6 +347,14 @@ label {
   }
 }
 
+// icon close
+
+.goform-close{
+  padding: toRem(12);
+  border-radius: 120px;
+  background-color: #FFF9F9;
+}
+
 // live 
 .goform-live{
   background-color: $white;
@@ -352,6 +375,10 @@ label {
     &:hover{
       background-color: $white !important;
     }
+
+    @include media-breakpoint-down(xs-2){
+      gap: 0 !important;
+    }
   }
 
   &:hover{
@@ -360,13 +387,23 @@ label {
 }
 
 //Notification
-
 .goform_notification{
   background-color: #f8f8fd;
   border: 1px solid $info-border;
   border-radius: 12px;
   padding: toRem(30) toRem(24);
   margin-bottom: toRem(20);
+}
+
+// Save Button
+.goform-save{
+  background-color: $green-01;
+  padding: toRem(12) toRem(28);
+  border-radius: 10px;
+  color: $white;
+  border: none;
+  height: fit-content;
+  font-weight: 600;
 }
 
 // Selections

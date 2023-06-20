@@ -259,6 +259,11 @@
     padding: toRem(20);
     background: $white;
     border-radius: toRem(12);
+
+    &--opening{
+      max-width: toRem(992);
+      margin: 0 auto;
+    }
   }
   &__data-table{
     border: none;

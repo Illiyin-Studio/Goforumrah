@@ -9,9 +9,21 @@
 
   &__content-header{
       display: flex;
-      gap: toRem(24);
       align-items: center;
       padding: toRem(24) toRem(24);
+      gap: toRem(24);
+
+      &--time{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+  }
+
+  &__header-left{
+    display: flex;
+    gap: toRem(24);
+    align-items: center;
   }
 
   &__content-title-heading{
@@ -181,6 +193,12 @@
       border-radius: 12px;
       padding: toRem(16);
       margin-bottom: toRem(24);
+
+      &--left{
+        @include media-breakpoint-down(xs-2){
+          width: min-content;
+        }
+      }
     }
 
     &__card-content{
@@ -242,6 +260,10 @@
     &__card-menu-title{
       font-weight: 600;
       color: $neutral-primary;
+
+      @include media-breakpoint-down(xs-2){
+        width: min-content;
+      }
     }
 
     &__content-wrappers{
@@ -278,6 +300,20 @@
         border: none;
         padding: 0;
         gap: toRem(12);
+      }
+
+      @include media-breakpoint-down(xs-2){
+        flex-direction: column-reverse;
+      }
+    }
+
+    &__input-search{
+      @include media-breakpoint-down(md){
+        width: 100% !important;
+      }
+
+      @include media-breakpoint-down(xs-1){
+        width: 100%;
       }
     }
 
@@ -317,5 +353,28 @@
       color: $neutral-secondary;
       @extend .fs-lg;
       font-weight: 400;
+    }
+
+    //opening time
+
+    &__time-table{
+      max-width: toRem(180);
+    }
+
+    &__radio{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      padding: toRem(33) toRem(53);
+
+      @include media-breakpoint-down(lg){
+        padding: toRem(33) toRem(32);
+      }
+    }
+
+    &__title-radio{
+      display: flex;
+      justify-content: center;
     }
 }

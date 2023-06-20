@@ -30,7 +30,7 @@ const HeaderLocation = () => {
     <header>
       <div className="car-dashboard__header">
         <div className="container car-dashboard__content-header">
-          <Link href={"#"}>
+          <Link href={"/business/book-transfer/car-dashboard-user/"}>
             <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
           </Link>
           <h4 className='car-dashboard__content-title-heading'>Location Management</h4>
@@ -93,18 +93,18 @@ const Popup = () => {
     <div className="company-detail__popup" id='popup'>
         <div className="company-detail__popup-form">
           <div className="company-detail__popup-form-content">
-          <BlurPlaceholderImage className='' alt='image' src={iconCheck} width={72} height={72} />
+          <SVGIcon src={Icons.CircleCancel} width={72} height={72} color="#FFF9F9" className='goform-close'/>
             <div className="company-detail__popup-content">
-              <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">Mark this step as complete?</h3>
-              <p className="company-detail__content-caption--popup">Once marked as complete you will not be able to update the information until your registration is complete and your account is live.</p>
+              <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">Delete this location</h3>
+              <p className="company-detail__content-caption--popup">As soon as you hit ‘Delete’ it will dissapear from marketplace and from your account</p>
             </div>
           </div>
           <div className='company-detail__button-list-group row'>
             <a href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-              <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Save & Close</button>
+              <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Cancel</button>
             </a>
             <Link href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-              <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Yes, Complete step</button>
+              <button type='button' className='button goform-button goform-button--fill-red goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Delete</button>
             </Link>
           </div>
         </div>

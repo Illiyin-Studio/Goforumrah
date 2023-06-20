@@ -138,7 +138,7 @@ const CarDashboardUser = () => {
                   <div className="car-dashboard__card-content">
                     <div className="car-dashboard__card-menu--left">
                       <SVGIcon src={Icons.UserThree} width={20} height={20} color="#1CB78D"/>
-                      <p className="car-dashboard__card-menu-title">My Fleet</p>
+                      <p className="car-dashboard__card-menu-title">User Management</p>
                     </div>
                     <button className="goform-live goform-live--borderless">
                       <p className="car-dashboard__content-button car-dashboard__content-button--green">See all</p>
@@ -150,7 +150,7 @@ const CarDashboardUser = () => {
                   <div className="car-dashboard__card-content">
                     <div className="car-dashboard__card-menu--left">
                       <SVGIcon src={Icons.ChartPie} width={20} height={20} color="#1CB78D"/>
-                      <p className="car-dashboard__card-menu-title">My Fleet</p>
+                      <p className="car-dashboard__card-menu-title">Allocation</p>
                     </div>
                     <button className="goform-live goform-live--borderless">
                       <p className="car-dashboard__content-button car-dashboard__content-button--green">See all</p>
@@ -195,7 +195,7 @@ const DashboardTable = () => {
       <h5 className="car-dashboard__content-title">Recent Order</h5>
       <div className="car-dashboard__content-wrappers">
         <div className="admin-customer__header-search">
-          <input type="text" className="form-control" placeholder="Search" />
+          <input type="text" className="form-control car-dashboard__input-search" placeholder="Search" />
           <SVGIcon src={Icons.Search} width={20} height={20}/>
         </div>
         <div className="car-dashboard__content-filter">
