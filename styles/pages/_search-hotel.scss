@@ -81,19 +81,43 @@
     flex: 0 0 auto;
     width: 25%;
   }
-
+  &__sidemenu-quota{
+    @include flex(column, center);
+    padding: toRem(24);
+    background: $white;
+    border-radius: toRem(12);
+  }
+  &__sidemenu-quota-button{
+    margin-left: auto;
+    background: transparent;
+    border: none;
+    outline: none;
+  }
+  &__sidemenu-quota-text{
+    @include flex(column);
+    margin-top: toRem(20);
+    gap: toRem(8);
+  }
+  &__sidemenu-quota-title{
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $neutral-primary;
+  }
+  &__sidemenu-quota-title{
+    font-size: $font-size-base;
+    font-weight: $font-weight-base;
+    color: $neutral-secondary;
+  }
   &__sidemenu-map {
     position: relative;
     border-radius: toRem(16);
   }
-
   &__sidemenu-map-button {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
   }
-
   &__sidemenu-map-overlay {
     background-color: #041d2f;
     opacity: 0.4;
@@ -104,7 +128,6 @@
     top: 0%;
     bottom: 0%;
   }
-
   &__sidemenu-filter {
     background-color: $white;
     display: flex;
@@ -113,13 +136,11 @@
     padding: toRem(24);
     border-radius: toRem(16);
   }
-
   &__sidemenu-filter-block {
     display: flex;
     flex-direction: column;
     gap: toRem(20);
   }
-
   &__sidemenu-filter-head {
     display: flex;
     justify-content: space-between;
@@ -129,7 +150,6 @@
     color: $neutral-primary;
     @extend .fs-lg;
   }
-
   &__sidemenu-filter-item {
     display: flex;
     align-items: center;
@@ -158,6 +178,26 @@
     flex-direction: column;
     gap: toRem(24);
     width: 100%;
+
+    &-selection{
+      @include flex(row, stretch);
+      padding: toRem(24);
+      gap: toRem(16);
+      background: $white;
+      border-radius: toRem(12);
+      font-size: $font-size-lg;
+      font-weight: $font-weight-base;
+      color: $neutral-subtle;
+
+      &-icon{
+        @include flex(row, center);        
+        gap: toRem(8);
+        font-weight: $font-weight-semibold;
+      }
+      &-divider{
+        border-left: toRem(1) solid $neutral-separator;
+      }      
+    }
 
     &-header {
       display: flex;
