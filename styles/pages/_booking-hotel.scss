@@ -4,6 +4,10 @@
 .booking-hotel {
   background-color: $neutral-light;
 
+  &-agent{
+    min-height: 100vh;
+  }
+
   &__header {
     padding: toRem(24) 0;
     background: $white;
@@ -281,7 +285,7 @@
     flex-direction: column;
     gap: toRem(16);
 
-    input {
+    input, textarea {
       padding: toRem(13) toRem(16);
     }
 
@@ -599,6 +603,174 @@
         top: 50%;
         transform: translateY(-50%);
         color: $green-01;
+      }
+    }
+    &-option{
+      @include flex(row,center);
+      padding: toRem(16) toRem(24);
+      gap: toRem(16);
+      background: $white;
+      border: toRem(1) solid $neutral-input;
+      border-radius: toRem(12);
+
+      .form-check-input{
+        position: relative;
+        margin: 0;
+        width: 20px;
+        height: 20px;
+        background-size: 100%;
+        top: unset;
+        padding: 10px;
+        transform: unset;
+      }
+      &-card{
+        font-size: $font-size-lg;
+        font-weight: $font-weight-bold;
+        color: $neutral-primary;
+      }
+      &-owner{
+        font-size: $font-size-sm;
+        font-weight: $font-weight-base;
+        color: $neutral-primary;
+      }
+    }
+    &-details{
+      @include flex(column,stretch);
+      padding: toRem(24);
+      gap: toRem(16);
+      border: toRem(1) solid $neutral-separator;
+      border-radius: toRem(16);
+
+      &-header{
+        display: flex;
+        justify-content: space-between;
+        gap: toRem(16);
+
+        &-col{
+          display: flex;
+          flex-direction: column;
+          gap: toRem(4);
+        }
+        &-location{
+          display: flex;
+          gap: toRem(8);
+          font-size: $font-size-base;
+          font-weight: $font-weight-base;
+          color: $neutral-secondary;
+        }
+        &-name{
+          font-size: $font-size-xl;
+          font-weight: $font-weight-semibold;
+          color: $neutral-primary;
+        }
+        &-price{
+          font-size: $font-size-xl;
+          font-weight: $font-weight-semibold;
+          color: $neutral-secondary;
+        }
+      }      
+      &-facilities{
+        display: flex;
+        align-items: center;
+        gap: toRem(16);
+        font-size: $font-size-sm;
+        font-weight: $font-weight-base;
+        color: $neutral-secondary;
+
+        &-box{
+          display: flex;
+          align-items: center;
+          gap: toRem(12);
+        }
+
+        &-dots{
+          width: toRem(5);
+          height: toRem(5);
+          border-radius: toRem(100);
+          background: $neutral-input;
+        }
+      }
+      &-guest{
+        display: flex;
+        gap: toRem(12);
+
+        &-label{
+          font-size: $font-size-base;
+          font-weight: $font-weight-base;
+          color: $neutral-subtle;
+        }
+        &-name{
+          font-size: $font-size-base;
+          font-weight: $font-weight-semibold;
+          color: $neutral-primary;
+        }
+      }
+    }
+  }
+
+  &__complete{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: toRem(24);
+    gap: toRem(32);
+    background: $white;
+    border-radius: toRem(16);
+    margin: auto;
+    width: fit-content;
+    min-width: toRem(540);
+    margin-top: toRem(40);
+    margin-bottom: toRem(80);
+    transform: translateY(50%);
+
+    &-top {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: toRem(64);
+
+      &-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: toRem(24);
+      }
+
+      &-image {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: toRem(12);
+        background: $success-surface;
+        border-radius: toRem(120);
+      }
+
+      &-title {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: toRem(8);
+        color: $neutral-primary;
+
+        &--name {
+          font-size: $font-size-xl;
+          font-weight: $font-weight-semibold;
+          color: $neutral-secondary;
+          @extend .fs-xl;
+        }
+      }
+
+      &-buttons {
+        display: flex;
+        gap: toRem(12);
+        width: 100%;
+
+        &>*{
+          width: 100%;
+        }
       }
     }
   }

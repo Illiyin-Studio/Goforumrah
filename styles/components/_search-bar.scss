@@ -23,6 +23,20 @@
     justify-content: space-between;
   }
 
+  &--col{
+    flex-direction: column;
+    gap: toRem(32);
+    align-items: stretch;
+    height: auto;
+    border-radius: toRem(12);
+    padding: toRem(40);
+  }
+
+  &__inner{
+    @include flex(row, stretch);
+    gap: toRem(16);
+  }
+
   &__radio-fields {
     background-color: $white;
     position: absolute;
@@ -115,13 +129,22 @@
     &::placeholder {
       color: $neutral-subtle;
     }
-  }
+  }  
 
   &__field-bullet {
     width: 5px;
     height: 5px;
     border-radius: 50%;
     background-color: $neutral-separator;
+  }
+
+  &__field-bordered{
+    width: 100%;
+    background-color: transparent;
+    border: toRem(1) solid $neutral-input;
+    border-radius: toRem(100);
+    padding: toRem(19) toRem(32);
+    outline: none;    
   }
 
   &__separator {

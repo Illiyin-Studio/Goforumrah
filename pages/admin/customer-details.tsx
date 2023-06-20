@@ -10,7 +10,6 @@ import DropdownMenu from "@/components/elements/dropdownMenu"
 import { Images } from "@/types/enums"
 import { Chart as ChartJS, ScriptableContext, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Filler, Legend} from "chart.js";
 import { Chart, Line } from "react-chartjs-2"
-import type { ChartArea, ChartData } from "chart.js"
 
 
 export default function PartnerHotelDetail() {    
@@ -153,7 +152,7 @@ const CustomerSalesOverview = () => {
           </div>
         </div>        
         <div style={{ height: 200 }}>
-          <Line options={options} data={getChartData()} height={200} />        
+          <Line options={options} data={getChartData()} height={200} />
         </div>
       </div>
       <div className="admin-customer__sales-split">

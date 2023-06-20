@@ -119,6 +119,13 @@ export enum Services {
   TourPackage = 'tour-package'
 }
 
+export enum AgentServices {
+  Hotel = 'hotel',
+  Flights = 'flights',
+  BookTransfer = 'book-transfer',
+  TourPackage = 'tour-package'
+}
+
 export enum CabinClasses {
   Economy = 'Economy',
   PremiumEconomy = 'Premium Economy',
