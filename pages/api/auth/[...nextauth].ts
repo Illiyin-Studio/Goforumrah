@@ -67,64 +67,58 @@ export const authOptions: NextAuthOptions = {
   ],
   callbacks: {
     async signIn({ user, account, profile, email, credentials }) {
-      // TODO: Login to API when social login success (temporarely disabled)
-      // if (account?.provider === 'google' || account?.provider === 'facebook') {
-      //   try {
-      //     const res = await fetch(BASE_URL + '/customer/social-login', {
-      //       method: 'POST',
-      //       headers: { 'Content-Type': 'application/json' },
-      //       body: JSON.stringify({ email: user.email, social_ids: user.id }),
-      //     })
+      if (account?.provider === 'google' || account?.provider === 'facebook') {
+        try {
+          const res = await fetch(BASE_URL + '/customer/social-login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: user.email, social_ids: user.id }),
+          })
 
-      //     const { data, errors } = await res.json()
+          const { data, errors } = await res.json()
 
-      //     if (errors) throw errors
+          if (errors) throw errors
 
-      //     if (res.ok && data) {
-      //       return true
-      //     }
+          if (res.ok && data) {
+            return true
+          }
 
-      //     throw 'Unknown error'
-      //   } catch (error) {
-      //     return false
-      //   }
-      // }
+          throw 'Unknown error'
+        } catch (error) {
+          return false
+        }
+      }
 
       return true
     },
     async jwt({ token, user, account, profile, isNewUser }) {
-      // TODO: Retrieve access token when social login success
-      // if (account?.provider === 'google' || account?.provider === 'facebook') {
-      //   try {
-      //     const res = await fetch(BASE_URL + '/customer/social-login', {
-      //       method: 'POST',
-      //       headers: { 'Content-Type': 'application/json' },
-      //       body: JSON.stringify({ email: user.email, social_ids: user.id }),
-      //     })
-
-      //     const { data, errors } = await res.json()
-
-      //     if (errors) throw errors
-
-      //     if (res.ok && data) {
-      //      token.accessToken=data?.token
-      //     }
-
-      //     throw 'Unknown error'
-      //   } catch (error) {
-      //     console.error(error)
-
-      //   }
-      // }
-
       if (user) {
         token.accessToken = user.token
+      }
+
+      if (account?.provider === 'google' || account?.provider === 'facebook') {
+        try {
+          const res = await fetch(BASE_URL + '/customer/social-login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: user.email, [account.provider === 'google' ? 'gsocial_ids' : 'fsocial_ids']: user.id }),
+          })
+
+          const { data, errors } = await res.json()
+
+          if (errors) throw errors
+
+          if (res.ok && data) {
+            token.accessToken = data?.token
+          }
+        } catch (error) {
+          console.error(error)
+        }
       }
 
       return token
     },
     async session({ session, token }) {
-      // console.log({ token, session });
       return { user: { ...session.user, accessToken: token.accessToken }, expires: session.expires }
     },
     // async redirect({ url, baseUrl }) {

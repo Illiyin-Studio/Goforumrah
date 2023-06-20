@@ -178,6 +178,7 @@ const AuthModal = () => {
       const { signinPhoneCode } = getValues()
 
       const { error, ok, status } = await signIn('credentials', {
+        type: 'phone',
         role: isTravelAgent ? 'agent' : 'customer',
         phone: signinPhone,
         code: signinPhoneCode,
