@@ -11,12 +11,7 @@ import { getEnumAsArray } from '@/lib/enumsHelper';
 import { callAPI } from '@/lib/axiosHelper';
 import { useRouter } from 'next/router';
 import { getName } from 'country-list';
-
-interface HotelPassenger {
-  adult: number
-  children: number
-  room: number
-}
+import { HotelPassenger } from '@/types/types';
 
 interface FlightPassenger {
   adult: number
@@ -32,12 +27,13 @@ interface TourPackagePassenger {
 interface HotelSearchBarProps {
   useVariant?: boolean
   search?: string
+  onSearchChange?: () => void
 }
 
 
 // Start:: Home Page Search Bar & Each Service Header Search Bar
 export const HotelSearchBar = (props: HotelSearchBarProps) => {
-  const { useVariant } = props
+  const { useVariant, onSearchChange } = props
   const router = useRouter()
   const [search, setSearch] = useState<string>(props.search || '')
   const [showSearchDropdown, setShowSearchDropdown] = useState<boolean>(false)
@@ -298,10 +294,13 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
         </DropdownMenu>
       </div>
       <div className="search-bar__item">
-        <button onClick={() => search && router.push({
-          pathname: '/search/hotel',
-          query: { search }
-        })} className="btn btn-success rounded-pill search-bar__search-button">{useVariant ? 'Change Search' : 'Search Hotel'}</button>
+        <button onClick={() => {
+          onSearchChange && onSearchChange()
+          search && router.push({
+            pathname: '/search/hotel',
+            query: { search }
+          })
+        }} className="btn btn-success rounded-pill search-bar__search-button">{useVariant ? 'Change Search' : 'Search Hotel'}</button>
       </div>
     </div>
   )
