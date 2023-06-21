@@ -9,6 +9,8 @@ import moment from 'moment';
 import Link from 'next/link';
 import { getEnumAsArray } from '@/lib/enumsHelper';
 import { callAPI } from '@/lib/axiosHelper';
+import { useRouter } from 'next/router';
+import { getName } from 'country-list';
 
 interface HotelPassenger {
   adult: number
@@ -29,16 +31,18 @@ interface TourPackagePassenger {
 
 interface HotelSearchBarProps {
   useVariant?: boolean
+  search?: string
 }
 
 
 // Start:: Home Page Search Bar & Each Service Header Search Bar
 export const HotelSearchBar = (props: HotelSearchBarProps) => {
   const { useVariant } = props
-  const [search, setSearch] = useState<string>('')
+  const router = useRouter()
+  const [search, setSearch] = useState<string>(props.search || '')
   const [showSearchDropdown, setShowSearchDropdown] = useState<boolean>(false)
-  const [hotels, setHotels] = useState<any[]>([])
-  const handleClickHotelOption = (search: string) => {
+  const [locations, setLocations] = useState<any[]>([])
+  const handleClickLocationOption = (search: string) => {
     setSearch(search)
     setShowSearchDropdown(false)
   }
@@ -61,18 +65,57 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
   }
 
   useEffect(() => {
+    // Load saved date
+    const savedDateRange = localStorage.getItem('search-hotel-date')
+    let initialDateRange: Range = JSON.parse(savedDateRange)
+
+    if (initialDateRange) {
+      initialDateRange.startDate = new Date(initialDateRange.startDate)
+      initialDateRange.endDate = new Date(initialDateRange.endDate)
+      setDateRange(initialDateRange)
+    }
+
+    // Load saved passenger
+    const savedPassenger = localStorage.getItem('search-hotel-passenger')
+    let initialPassenger: HotelPassenger = JSON.parse(savedPassenger)
+
+    if (initialPassenger) {
+      setPassenger(initialPassenger)
+      setPassengerHasChanged(true)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (dateRange.startDate.getTime() !== dateRange.endDate.getTime()) {
+      localStorage.setItem('search-hotel-date', JSON.stringify(dateRange))
+    }
+  }, [dateRange])
+
+  useEffect(() => {
+    if (passengerHasChanged) {
+      localStorage.setItem('search-hotel-passenger', JSON.stringify(passenger))
+    }
+  }, [passenger, passengerHasChanged])
+
+  useEffect(() => {
+    setSearch(props.search)
+  }, [props.search])
+
+  useEffect(() => {
     const delayDebounceFn = setTimeout(async () => {
+      setLocations([])
+
       const payload = {
-        autocomplete: search,
+        search: search,
         limit: 5
       }
 
-      const { ok, data } = await callAPI('/hotel/show', 'POST', payload)
+      const { ok, data } = await callAPI('/cities/autocomplete', 'POST', payload)
 
       if (ok && data) {
-        setHotels(data)
+        setLocations(data)
       }
-    }, 2000)
+    }, 1000)
 
     return () => clearTimeout(delayDebounceFn)
   }, [search])
@@ -97,12 +140,12 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
         <DropdownMenu show={showSearchDropdown} setShow={setShowSearchDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
           {search ? (
             <div className="custom-dropdown-menu__options">
-              {hotels.map((hotel, index) => (
-                <div key={`search-hotel-${index}`} onClick={() => { handleClickHotelOption(hotel?.property_name) }} className="custom-dropdown-menu__option">
+              {!!locations.length && locations.map((location, index) => (
+                <div key={`search-hotel-${index}`} onClick={() => { handleClickLocationOption(location?.name) }} className="custom-dropdown-menu__option">
                   <SVGIcon src={Icons.Hotel} width={20} height={20} className="custom-dropdown-menu__option-icon" />
                   <div>
-                    <div className="custom-dropdown-menu__option-title">{hotel?.property_name}</div>
-                    <div className="custom-dropdown-menu__option-description">{hotel?.city}, {hotel?.country}</div>
+                    <div className="custom-dropdown-menu__option-title">{location?.name}</div>
+                    <div className="custom-dropdown-menu__option-description">{getName(location?.country || '') || ''}</div>
                   </div>
                 </div>
               ))}
@@ -110,28 +153,28 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
           ) : (
             <>
               <div className="custom-dropdown-menu__header">
-                <div className="custom-dropdown-menu__title">Popular Hotels</div>
+                <div className="custom-dropdown-menu__title">Popular Destination</div>
               </div>
               <div className="custom-dropdown-menu__options">
-                <div onClick={() => { handleClickHotelOption('Sheraton Makkah Jabal Al Kaaba Hotel') }} className="custom-dropdown-menu__option">
+                <div onClick={() => { handleClickLocationOption('Jeddah') }} className="custom-dropdown-menu__option">
                   <SVGIcon src={Icons.Hotel} width={20} height={20} className="custom-dropdown-menu__option-icon" />
                   <div>
-                    <div className="custom-dropdown-menu__option-title">Sheraton Makkah Jabal Al Kaaba Hotel</div>
-                    <div className="custom-dropdown-menu__option-description">Jeddah, Saudi Arabia</div>
+                    <div className="custom-dropdown-menu__option-title">Jeddah</div>
+                    <div className="custom-dropdown-menu__option-description">Saudi Arabia</div>
                   </div>
                 </div>
-                <div onClick={() => { handleClickHotelOption('Karim Hotel Riyadh') }} className="custom-dropdown-menu__option">
+                <div onClick={() => { handleClickLocationOption('Madinah') }} className="custom-dropdown-menu__option">
                   <SVGIcon src={Icons.Hotel} width={20} height={20} className="custom-dropdown-menu__option-icon" />
                   <div>
-                    <div className="custom-dropdown-menu__option-title">Karim Hotel Riyadh</div>
-                    <div className="custom-dropdown-menu__option-description">Madinah, Saudi Arabia</div>
+                    <div className="custom-dropdown-menu__option-title">Madinah</div>
+                    <div className="custom-dropdown-menu__option-description">Saudi Arabia</div>
                   </div>
                 </div>
-                <div onClick={() => { handleClickHotelOption('Aloft Dhahran Hotel') }} className="custom-dropdown-menu__option">
+                <div onClick={() => { handleClickLocationOption('Riyadh') }} className="custom-dropdown-menu__option">
                   <SVGIcon src={Icons.Hotel} width={20} height={20} className="custom-dropdown-menu__option-icon" />
                   <div>
-                    <div className="custom-dropdown-menu__option-title">Aloft Dhahran Hotel</div>
-                    <div className="custom-dropdown-menu__option-description">Riyadh, Saudi Arabia</div>
+                    <div className="custom-dropdown-menu__option-title">Riyadh</div>
+                    <div className="custom-dropdown-menu__option-description">Saudi Arabia</div>
                   </div>
                 </div>
               </div>
@@ -255,11 +298,10 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
         </DropdownMenu>
       </div>
       <div className="search-bar__item">
-        {useVariant ? (
-          <button className="btn btn-success rounded-pill search-bar__search-button">Change Search</button>
-        ) : (
-          <Link href="/search/hotel" className="btn btn-success rounded-pill search-bar__search-button">Search Hotel</Link>
-        )}
+        <button onClick={() => search && router.push({
+          pathname: '/search/hotel',
+          query: { search }
+        })} className="btn btn-success rounded-pill search-bar__search-button">{useVariant ? 'Change Search' : 'Search Hotel'}</button>
       </div>
     </div>
   )

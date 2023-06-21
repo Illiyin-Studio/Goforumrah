@@ -7,11 +7,22 @@ import sidemenuMapImage from '@/assets/images/sidemenu_maps.png'
 import { HotelSearchBar } from '../../home/searchBar'
 import DropdownMenu from '@/components/elements/dropdownMenu'
 import RangeSlider from '@/components/elements/rangeSlider'
+import { useRouter } from 'next/router'
 
-const SearchHotel = () => {
+interface IProps {
+
+}
+
+const SearchHotel = ({ }: IProps) => {
+  const router = useRouter()
+
   return (
     <main className="search-hotel">
-      <SearchForm />
+      <div className="search-hotel__header-form">
+        <div className="container">
+          <HotelSearchBar useVariant={true} search={router.query?.search as string || ''} />
+        </div>
+      </div>
       <Filters />
       <div className="container">
         <div className="search-hotel__wrapper">
@@ -46,16 +57,6 @@ const SearchHotel = () => {
         </div>
       </div>
     </main>
-  )
-}
-
-const SearchForm = () => {
-  return (
-    <div className="search-hotel__header-form">
-      <div className="container">
-        <HotelSearchBar useVariant={true} />
-      </div>
-    </div>
   )
 }
 
@@ -541,14 +542,15 @@ const Filters = () => {
 const Sidebar = () => {
   return (
     <div className="search-hotel__sidemenu">
-      <div className="search-hotel__sidemenu-map">
+      {/* TODO: Enable this feature once the design or request has been fixed */}
+      {/* <div className="search-hotel__sidemenu-map">
         <BlurPlaceholderImage src={sidemenuMapImage} alt="Trending City" width={265} height={117} />
         <div className="search-hotel__sidemenu-map-overlay"></div>
         <button className="search-hotel__sidemenu-map-button btn btn-sm btn-success">
           <SVGIcon src={Icons.Upload} width={20} height={20} />
           Upload
         </button>
-      </div>
+      </div> */}
       <div className="search-hotel__sidemenu-filter">
         <div className="search-hotel__sidemenu-filter-block">
           <a className="search-hotel__sidemenu-filter-head" data-bs-toggle="collapse" href="#popularFilterCollapse" role="button" aria-expanded="true" aria-controls="popularFilterCollapse">
