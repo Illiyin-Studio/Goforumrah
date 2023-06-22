@@ -19,15 +19,10 @@ export default function BookingHotel() {
       { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guys Hawkins', room: '5 Bedroom', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
       { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guys Hawkins', room: '5 Bedroom', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
     ],
-    'Stay Over': [
-      { id: '01', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '12 / 06 / 22', total: '2 Room', status: '1' },
-      { id: '02', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '13 / 06 / 22', total: '4 Room', status: '1' },
-      { id: '03', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '1 Room', status: '1' },
-      { id: '04', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '2 Room', status: '1' },
-      { id: '05', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '15 / 06 / 22', total: '1 Room', status: '1' },
-      { id: '06', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '16 / 06 / 22', total: '1 Room', status: '1' },
-      { id: '07', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '17 / 06 / 22', total: '2 Room', status: '1' },
-      { id: '08', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '19 / 06 / 22', total: '3 Room', status: '1' },
+    'StayOver': [
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guys Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guys Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guys Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
     ],
   }
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
@@ -156,6 +151,48 @@ export default function BookingHotel() {
                   <div className="admin-business__arrival-time--desc">
                     <p className="admin-business__arrival-time--desc">{arrival.arrivalDesc}</p>
                   </div>
+                </div>
+              </div>
+            ))}
+
+            {selectedTab === 'StayOver' && tabs[selectedTab].map((departure, index) => (
+              <div key={index} className="admin-business__departure">
+                <div className="admin-business__departure-img">
+                  <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
+                </div>
+                <div className="admin-business__departure-customer--wrapper">
+                  <h5 className="admin-business__departure-customer--name">{departure.CustomerName}</h5>
+                  <div className="admin-business__departure-desc--wrapper">
+                    <p className="admin-business__departure-desc--id">
+                      {departure.CustomerId}
+                    </p>
+                    <div className="admin-business__departure-desc--night">
+                      <SVGIcon src={Icons.Moon} width={20} height={20} />
+                      <p className="admin-business__departure-desc--night">{departure.night}</p>
+                    </div>
+                    <div className="admin-business__departure-desc--room">
+                      <SVGIcon src={Icons.Door} width={20} height={20} />
+                      <p className="admin-business__departure-desc--room">{departure.room}</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="admin-business__departure-date">
+                  <p className="admin-business__departure-date">31 October</p>
+                </div>
+                <div className="admin-business__departure-arrival">
+                  <div className="admin-business__departure-arrival--wrapper">
+                    <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                    <p className="admin-business__departure-arrival--date">{departure.arrivalDate}</p>
+                  </div>
+                  <div className="admin-business__departure-arrival--desc">
+                    <p className="admin-business__departure-arrival--desc">{departure.arrivalDesc}</p>
+                  </div>
+                </div>
+                <div className="admin-business__departure-price">
+                  <p className="admin-business__departure-price">{departure.price}</p>
+                </div>
+                <div className="admin-business__departure-link">
+                  <Link href="#" className="admin-business__departure-link">Detail Order</Link>
                 </div>
               </div>
             ))}
