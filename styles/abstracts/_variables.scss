@@ -194,7 +194,7 @@ $spacers: (
   6: $spacer * 2,
   7: $spacer * 2.5,
   8: $spacer * 3,
-) !default;
+  ) !default;
 // scss-docs-end spacer-variables-maps
 
 // Body
@@ -224,7 +224,8 @@ $paragraph-margin-bottom: 0;
 
 // scss-docs-start border-variables
 $border-color: $neutral-separator;
-$border-color-translucent: rgba($neutral-primary, 0.175);
+$border-color-translucent: rgba($neutral-primary, 0.175
+);
 // scss-docs-end border-variables
 
 // scss-docs-start border-radius-variables
@@ -327,7 +328,7 @@ $input-btn-padding-x: toRem(28);
 $input-btn-font-size: $font-size-base;
 $input-btn-line-height: $line-height-sm;
 
-$input-btn-padding-y-sm: toRem(10);
+$input-btn-padding-y-sm: toRem(12);
 $input-btn-padding-x-sm: toRem(24);
 $input-btn-font-size-sm: $font-size-sm;
 
