@@ -88,7 +88,7 @@ const SearchHotel = ({ }: IProps) => {
     const savedPassenger = localStorage.getItem('search-hotel-passenger')
     let initialPassenger: HotelPassenger = JSON.parse(savedPassenger)
 
-    if (!search || !initialDateRange || !initialPassenger) return
+    if (!search || !initialDateRange) return
 
     setLoading(true)
 
@@ -115,7 +115,7 @@ const SearchHotel = ({ }: IProps) => {
       city: search,
       check_in: moment(initialDateRange.startDate).format('YYYY-MM-DD'),
       check_out: moment(initialDateRange.endDate).format('YYYY-MM-DD'),
-      number_of_person: initialPassenger.adult,
+      number_of_person: initialPassenger ? initialPassenger.adult : 1,
       ...updatedFilters,
       limit: 50
     }
@@ -170,7 +170,14 @@ const SearchHotel = ({ }: IProps) => {
       />
       <div className="container">
         <div className="search-hotel__wrapper">
-          <Sidebar sortBy={sortBy} selectedSortBy={selectedSortBy} updateSelectedSortBy={(value) => setSelectedSortBy(value)} />
+          <Sidebar
+            benefits={{
+              values: filters.benefits,
+              onChange: (benefits) => setFilters(prevState => ({ ...prevState, benefits }))
+            }}
+            sortBy={sortBy}
+            selectedSortBy={selectedSortBy}
+            updateSelectedSortBy={(value) => setSelectedSortBy(value)} />
           <div className="search-hotel__content">
             <div className="search-hotel__content-header">
               <div className="search-hotel__content-header-title">Showing 500+ best accomodation with best deals</div>
@@ -214,31 +221,31 @@ const HeaderFilters = (props: {
   price: {
     values: [number, number]
     onChange: (values: [number, number]) => void
-  },
+  }
   rating: {
     values: number[]
     onChange: (values: number[]) => void
-  },
+  }
   region: {
     values: string[]
     onChange: (values: string[]) => void
-  },
+  }
   review?: {
     values: number[]
     onChange: (values: number[]) => void
-  },
+  }
   benefits: {
     values: string[]
     onChange: (values: string[]) => void
-  },
+  }
   room_facilities: {
     values: string[]
     onChange: (values: string[]) => void
-  },
+  }
   property_type: {
     values: string[]
     onChange: (values: string[]) => void
-  },
+  }
 }) => {
   const { price, rating, region, review } = props
   const [showPriceDropdown, setShowPriceDropdown] = useState<boolean>(false)
@@ -599,8 +606,20 @@ const Sidebar = (props: {
   selectedSortBy: string
   updateSelectedSortBy: (value: string) => void
   sortBy: SortBy[]
+  benefits: {
+    values: string[]
+    onChange: (values: string[]) => void
+  }
 }) => {
-  const { sortBy, selectedSortBy, updateSelectedSortBy } = props
+  const sidebarFilters = ['Book without credit card', 'Breakfast included', 'Free cancellation', 'All-inclusive', 'Breakfast & dinner included', 'No prepayment']
+  const { sortBy, selectedSortBy, updateSelectedSortBy, benefits } = props
+  const [allBenefits, setAllBenefits] = useState<boolean>(false)
+
+  useEffect(() => {
+    benefits.onChange(allBenefits ? sidebarFilters : [])
+  }, [allBenefits])
+
+
   return (
     <div className="search-hotel__sidemenu">
       {/* TODO: Enable this feature once the design or request has been fixed */}
@@ -621,32 +640,24 @@ const Sidebar = (props: {
           <div id="popularFilterCollapse" className="collapse show search-hotel__sidemenu-filter-block">
             <div className="search-hotel__sidemenu-filter-item form-check">
               <input type="checkbox" id="filterInputAll" className="form-check-input" defaultChecked />
-              <label htmlFor="filterInputAll" className="form-check-label">All</label>
+              <input type="checkbox" id={`sidebar-benefits-all`} className="form-check-input" checked={allBenefits} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                const checked = e.target.checked
+                setAllBenefits(checked)
+              }} />
+              <label htmlFor={`sidebar-benefits-all`} className="form-check-label">All</label>
             </div>
-            <div className="search-hotel__sidemenu-filter-item form-check">
-              <input type="checkbox" id="filterInput1" className="form-check-input" />
-              <label htmlFor="filterInput1" className="form-check-label">Book without credit card</label>
-            </div>
-            <div className="search-hotel__sidemenu-filter-item form-check">
-              <input type="checkbox" id="filterInput2" className="form-check-input" />
-              <label htmlFor="filterInput2" className="form-check-label">Breakfast included</label>
-            </div>
-            <div className="search-hotel__sidemenu-filter-item form-check">
-              <input type="checkbox" id="filterInput3" className="form-check-input" />
-              <label htmlFor="filterInput3" className="form-check-label">Free cancellation</label>
-            </div>
-            <div className="search-hotel__sidemenu-filter-item form-check">
-              <input type="checkbox" id="filterInput4" className="form-check-input" />
-              <label htmlFor="filterInput4" className="form-check-label">All-inclusive</label>
-            </div>
-            <div className="search-hotel__sidemenu-filter-item form-check">
-              <input type="checkbox" id="filterInput5" className="form-check-input" />
-              <label htmlFor="filterInput5" className="form-check-label">Breakfast & dinner included</label>
-            </div>
-            <div className="search-hotel__sidemenu-filter-item form-check">
-              <input type="checkbox" id="filterInput6" className="form-check-input" />
-              <label htmlFor="filterInput6" className="form-check-label">No prepayment</label>
-            </div>
+            {sidebarFilters.map((value, index) => (
+              <div key={index} className="search-hotel__sidemenu-filter-item form-check">
+                <input type="checkbox" id={`sidebar-benefits-${index}`} className="form-check-input" checked={benefits.values.includes(value)} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                  const checked = e.target.checked
+                  let values = benefits.values
+                  if (checked) values = !values.includes(value) ? [...values, value] : values
+                  else values = values.filter((v) => v != value)
+                  benefits.onChange(values)
+                }} />
+                <label htmlFor={`sidebar-benefits-${index}`} className="form-check-label">{value}</label>
+              </div>
+            ))}
           </div>
         </div>
         <div className="search-hotel__sidemenu-filter-block">
