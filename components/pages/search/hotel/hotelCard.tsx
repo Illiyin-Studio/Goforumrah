@@ -36,11 +36,9 @@ const HotelCard = ({ image, name, linkURL, location, price, star }: HotelCardPro
             <div className="search-hotel__hotel-content__header--location">{location}</div>
           </div>
           <div className="search-hotel__hotel-content__header-row">
-            <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
-            <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
-            <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
-            <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
-            <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
+            {Array.from(Array(Math.round(star)).keys()).map((index) => (
+              <SVGIcon key={index} src={Icons.Star} width={24} height={24} color="#EECA32" />
+            ))}
           </div>
           <div className="search-hotel__hotel-content__header-row">
             <div className="search-hotel__hotel-content__header-chips">{star || '5'}</div>
