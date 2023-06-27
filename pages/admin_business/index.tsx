@@ -7,7 +7,7 @@ import { BlurPlaceholderImage } from '@/components/elements/images'
 import { Icons, Images } from "@/types/enums"
 import Link from "next/link"
 
-export default function BookingHotel() {
+export default function DashboardBusiness() {
   const tabs = {
     'Departure': [
       { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guys Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
@@ -66,7 +66,7 @@ export default function BookingHotel() {
                       onClick={() => setSelectedTab(tab)}>
                       {tab}
                     </button>
-                  ))},
+                  ))}
                 </div>
               </div>
             </div>

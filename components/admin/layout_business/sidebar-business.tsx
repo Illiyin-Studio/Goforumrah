@@ -15,15 +15,15 @@ const Sidebar = () => {
         <Image src={logoText} alt="GoForUmrah" width={146} height={26} />
       </div>
       <div className="admin-business-sidebar-menu-wrapper">
-        <Link href={'/admin'} className={`admin-business-sidebar-menu ${pathname === '/admin_business' ? 'active' : ''}`}>
+        <Link href={'/business/hotel/dashboard'} className={`admin-business-sidebar-menu ${pathname === '/business/hotel/dashboard' ? 'active' : ''}`}>
           <SVGIcon src={Icons.SquaresFor} width={20} height={20} />
           <span>Dashboard</span>
         </Link>
         <div>
-          <a className={`admin-business-sidebar-menu ${pathname.includes('#') ? 'active' : 'collapsed'}`} data-bs-toggle="collapse" href="#" role="button" aria-expanded={!!pathname.includes('/admin/booking/')} aria-controls="sidebar-booking-menu">
+          <Link className={`admin-business-sidebar-menu ${pathname.includes('#') ? 'active' : 'collapsed'}`} data-bs-toggle="collapse" href="#" role="button" aria-expanded={!!pathname.includes('/admin/booking/')} aria-controls="sidebar-booking-menu">
             <SVGIcon className="admin-business-sidebar-menu-svg" src={Icons.Calendar} width={20} height={20} />
             <span>Rate & Availability</span>
-          </a>
+          </Link>
         </div>
         <div>
           <a className={`admin-business-sidebar-menu ${pathname.includes('#') ? 'active' : 'collapsed'}`} data-bs-toggle="collapse" href="#" role="button" aria-expanded={!!pathname.includes('/admin/booking/')} aria-controls="sidebar-booking-menu">
@@ -32,10 +32,10 @@ const Sidebar = () => {
           </a>
         </div>
         <div>
-          <a className={`admin-business-sidebar-menu ${pathname.includes('#') ? 'active' : 'collapsed'}`} data-bs-toggle="collapse" href="#" role="button" aria-expanded={!!pathname.includes('/admin/booking/')} aria-controls="sidebar-booking-menu">
+          <Link href={'/business/hotel/property'} className={`admin-business-sidebar-menu ${pathname === '/business/hotel/property' ? 'active' : ''}`}>
             <SVGIcon className="admin-business-sidebar-menu-svg" src={Icons.Property} width={20} height={20} />
             <span>Property</span>
-          </a>
+          </Link>
         </div>
         <div>
           <a className={`admin-business-sidebar-menu ${pathname.includes('#') ? 'active' : 'collapsed'}`} data-bs-toggle="collapse" href="#" role="button" aria-expanded={!!pathname.includes('/admin/booking/')} aria-controls="sidebar-booking-menu">
@@ -49,3 +49,4 @@ const Sidebar = () => {
 }
 
 export default Sidebar
+
