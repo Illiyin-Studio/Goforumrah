@@ -309,82 +309,86 @@ const HeaderFilters = (props: {
                 </div>
               </DropdownMenu>
             </div>
-            <div className="custom-dropdown">
-              <div onClick={() => setShowRatingDropdown(true)} className="custom-dropdown-toggle">
-                <SVGIcon src={Icons.Star} width={20} height={20} />
-                <div>Star Rating</div>
-                <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
-              </div>
-              <DropdownMenu show={showRatingDropdown} setShow={setShowRatingDropdown} className="search-hotel__filter-dropdown-menu" style={{ marginTop: 28, width: 396 }}>
-                <div className="custom-dropdown-menu__header">
-                  <div className="custom-dropdown-menu__title">Hotel Ratings</div>
-                  <div onClick={() => rating.onChange([])} className="link-green-01 fw-bold" style={{ cursor: 'pointer' }}>Reset</div>
+            {!!rating.stars?.length && (
+              <div className="custom-dropdown">
+                <div onClick={() => setShowRatingDropdown(true)} className="custom-dropdown-toggle">
+                  <SVGIcon src={Icons.Star} width={20} height={20} />
+                  <div>Star Rating</div>
+                  <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                 </div>
-                <div className="custom-dropdown-menu__options">
-                  {!!rating.stars?.length && rating.stars.sort((a, b) => (Number(a.rating) - Number(b.rating)) || 0).map(({ rating: star, many_hotels }, index) => (
-                    <div key={index} className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                      <div className="form-check">
-                        <input type="checkbox" id={`hotel-rating-${index}`} className="form-check-input" checked={rating.values.includes(star)} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                          const checked = e.target.checked
-                          let values = rating.values
-                          if (checked) values = !values.includes(star) ? [...values, star] : values
-                          else values = values.filter((v) => v != star)
-                          rating.onChange(values)
-                        }} />
-                        <label htmlFor={`hotel-rating-${index}`} className="form-check-label">
-                          <div className="d-flex flex-row align-items-center">
-                            {star.toString().toLowerCase() === 'unrated' ? (
-                              <span className="me-2">{star}</span>
-                            ) : (
-                              <div className="d-flex gap-1 flex-row align-items-center me-2">
-                                {Array.from(Array(star).keys()).map((index) => (
-                                  <SVGIcon key={index} src={Icons.Star} width={16} height={16} color="#EECA32" />
-                                ))}
-                              </div>
-                            )}
-                            <span className="text-neutral-subtle fw-normal">({many_hotels} Property)</span>
-                          </div>
-                        </label>
+                <DropdownMenu show={showRatingDropdown} setShow={setShowRatingDropdown} className="search-hotel__filter-dropdown-menu" style={{ marginTop: 28, width: 396 }}>
+                  <div className="custom-dropdown-menu__header">
+                    <div className="custom-dropdown-menu__title">Hotel Ratings</div>
+                    <div onClick={() => rating.onChange([])} className="link-green-01 fw-bold" style={{ cursor: 'pointer' }}>Reset</div>
+                  </div>
+                  <div className="custom-dropdown-menu__options">
+                    {rating.stars.sort((a, b) => (Number(a.rating) - Number(b.rating)) || 0).map(({ rating: star, many_hotels }, index) => (
+                      <div key={index} className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
+                        <div className="form-check">
+                          <input type="checkbox" id={`hotel-rating-${index}`} className="form-check-input" checked={rating.values.includes(star)} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                            const checked = e.target.checked
+                            let values = rating.values
+                            if (checked) values = !values.includes(star) ? [...values, star] : values
+                            else values = values.filter((v) => v != star)
+                            rating.onChange(values)
+                          }} />
+                          <label htmlFor={`hotel-rating-${index}`} className="form-check-label">
+                            <div className="d-flex flex-row align-items-center">
+                              {star.toString().toLowerCase() === 'unrated' ? (
+                                <span className="me-2">{star}</span>
+                              ) : (
+                                <div className="d-flex gap-1 flex-row align-items-center me-2">
+                                  {Array.from(Array(star).keys()).map((index) => (
+                                    <SVGIcon key={index} src={Icons.Star} width={16} height={16} color="#EECA32" />
+                                  ))}
+                                </div>
+                              )}
+                              <span className="text-neutral-subtle fw-normal">({many_hotels} Property)</span>
+                            </div>
+                          </label>
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
-              </DropdownMenu>
-            </div>
-            <div className="custom-dropdown">
-              <div onClick={() => setShowRegionDropdown(true)} className="custom-dropdown-toggle">
-                <SVGIcon src={Icons.MapPin} width={20} height={20} />
-                <div>Region</div>
-                <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+                    ))}
+                  </div>
+                </DropdownMenu>
               </div>
-              <DropdownMenu show={showRegionDropdown} setShow={setShowRegionDropdown} className="search-hotel__filter-dropdown-menu" style={{ marginTop: 28, width: 396 }}>
-                <div className="custom-dropdown-menu__header">
-                  <div className="custom-dropdown-menu__title">Region</div>
-                  <div onClick={() => { }} className="link-green-01 fw-bold" style={{ cursor: 'pointer' }}>Reset</div>
+            )}
+            {!!region.regions?.length && (
+              <div className="custom-dropdown">
+                <div onClick={() => setShowRegionDropdown(true)} className="custom-dropdown-toggle">
+                  <SVGIcon src={Icons.MapPin} width={20} height={20} />
+                  <div>Region</div>
+                  <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                 </div>
-                <div className="custom-dropdown-menu__options">
-                  {!!region.regions?.length && region.regions.map(({ region: name, many_hotels }, index) => (
-                    <div key={index} className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                      <div className="form-check">
-                        <input type="checkbox" id={`hotel-region-${index}`} className="form-check-input" checked={rating.values.includes(name)} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                          const checked = e.target.checked
-                          let values = region.values
-                          if (checked) values = !values.includes(name) ? [...values, name] : values
-                          else values = values.filter((v) => v != name)
-                          region.onChange(values)
-                        }} />
-                        <label htmlFor={`hotel-region-${index}`} className="form-check-label">
-                          <div className="d-flex flex-row align-items-center">
-                            <span className="me-2">{name}</span>
-                            <span className="text-neutral-subtle fw-normal">({many_hotels} Property)</span>
-                          </div>
-                        </label>
+                <DropdownMenu show={showRegionDropdown} setShow={setShowRegionDropdown} className="search-hotel__filter-dropdown-menu" style={{ marginTop: 28, width: 396 }}>
+                  <div className="custom-dropdown-menu__header">
+                    <div className="custom-dropdown-menu__title">Region</div>
+                    <div onClick={() => { }} className="link-green-01 fw-bold" style={{ cursor: 'pointer' }}>Reset</div>
+                  </div>
+                  <div className="custom-dropdown-menu__options">
+                    {region.regions.map(({ region: name, many_hotels }, index) => (
+                      <div key={index} className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
+                        <div className="form-check">
+                          <input type="checkbox" id={`hotel-region-${index}`} className="form-check-input" checked={rating.values.includes(name)} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                            const checked = e.target.checked
+                            let values = region.values
+                            if (checked) values = !values.includes(name) ? [...values, name] : values
+                            else values = values.filter((v) => v != name)
+                            region.onChange(values)
+                          }} />
+                          <label htmlFor={`hotel-region-${index}`} className="form-check-label">
+                            <div className="d-flex flex-row align-items-center">
+                              <span className="me-2">{name}</span>
+                              <span className="text-neutral-subtle fw-normal">({many_hotels} Property)</span>
+                            </div>
+                          </label>
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
-              </DropdownMenu>
-            </div>
+                    ))}
+                  </div>
+                </DropdownMenu>
+              </div>
+            )}
             <div className="custom-dropdown">
               <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
                 <SVGIcon src={Icons.ThumbsUp} width={20} height={20} />
