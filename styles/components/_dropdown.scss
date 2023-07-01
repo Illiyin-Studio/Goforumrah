@@ -88,6 +88,12 @@
   color: $neutral-primary;
   cursor: pointer;
 
+  &--reservation{
+    border-radius: toRem(10) !important;
+    justify-content: space-between;
+    padding: toRem(13) toRem(16) !important;
+  }
+
   .react-svg {
     color: $neutral-subtle;
 

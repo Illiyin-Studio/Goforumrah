@@ -76,7 +76,7 @@ const ContentOpeningTime = () => {
               </td>           
                 <td>
                 <div className='add-location__content-label--time'>
-                  <input type="text" placeholder='00:00' className="form-control goform-input goform-input__opening" id="workingTimeFrom" aria-describedby="workingTimeFromHelp"/>
+                  <input type="text" placeholder='00:00' className="form-control goform-input goform-input__opening" id="workingTimeTo" aria-describedby="workingTimeFromHelp"/>
                 </div>
               </td>
               <td>
@@ -86,7 +86,7 @@ const ContentOpeningTime = () => {
               </td>           
               <td>
                 <div className="car-dashboard__radio">
-                  <input className="form-check-input" type="radio" name="closedOption" id="hotelregRadio2" defaultValue="closed" />
+                  <input className="form-check-input" type="radio" name="24hourOption" id="hotelregRadio2" defaultValue="closed" />
                 </div>  
               </td>           
             </tr>

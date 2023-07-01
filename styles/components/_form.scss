@@ -285,6 +285,19 @@ label {
   }
 }
 
+// search input 
+
+.goform-search{
+  padding: toRem(13) toRem(16) !important;
+  background-color: $neutral-light;
+  border: none;
+  color: $neutral-subtle;
+  @extend .fs-base;
+  font-weight: 400;
+  border: 1px solid $neutral-input;
+  border-radius: toRem(10)
+}
+
 // Buttons
 .goform-button {
   @extend .fs-base;
@@ -370,7 +383,7 @@ label {
 
   &--borderless{
     border: none;
-    padding: toRem(8);
+    padding: 0 !important;
     
     &:hover{
       background-color: $white !important;

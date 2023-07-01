@@ -10,6 +10,12 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+
+    &--reservation{
+      align-items: end;
+      justify-content: flex-start;
+      gap: toRem(24);
+    }
   }
   &__header-split{
     display: flex;
@@ -72,7 +78,13 @@
   &__table{
     border: none;
     background: transparent;
+
+    &--reservation{
+      border-radius: toRem(12);
+      border: 1px solid $neutral-separator;
+    }
   }
+
   &__table-list{
     border-bottom: toRem(1) solid $neutral-separator;
 
@@ -99,6 +111,11 @@
   }
   &__table-list--room{
     justify-content: center;
+  }
+  &__table-list--booking{
+    color: $green-01;
+    font-weight: 600;
+    text-align: center;
   }
   &__table-status{
     display: flex;
