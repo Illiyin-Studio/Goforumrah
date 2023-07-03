@@ -23,3 +23,23 @@ export interface HotelPassenger {
   children: number
   room: number
 }
+
+export interface BookTransfer {
+  id_car_business: number
+  id_car_business_fleet: number
+  fuel_type: string
+  car_brand: string
+  model: string
+  edition: string
+  transmission: string
+  aircon: number
+  quantity: number
+  total_car: number
+  price: number
+  rented_count: number
+  company_name: string
+  trading_as: string
+  country: string
+  address_line1: string
+  region: string
+}

@@ -605,20 +605,33 @@ export const FlightSearchBar = () => {
   )
 }
 
-export const BookTransferSearchBar = () => {
+
+interface BookTransferSearchBarProps {
+  useVariant?: boolean
+  pickupSearch?: string
+  dropOffSearch?: string
+  onSearchChange?: () => void
+}
+
+export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
+  const { useVariant, onSearchChange } = props
+  const router = useRouter()
+
   const [isDifferentLocation, setIsDifferentLocation] = useState<boolean>(false)
 
+  const [pickupSearch, setPickupSearch] = useState<string>(props.pickupSearch || '')
   const [showPickupLocationDropdown, setShowPickupLocationDropdown] = useState<boolean>(false)
-  const [pickupLocation, setPickupLocation] = useState<string>('')
+  const [pickupLocation, setPickupLocation] = useState<any[]>([])
   const handleClickPickupLocationOption = (pickupLocation: string) => {
-    setPickupLocation(pickupLocation)
+    setPickupSearch(pickupLocation)
     setShowPickupLocationDropdown(false)
   }
 
+  const [dropOffSearch, setDropOffSearch] = useState<string>(props.dropOffSearch || '')
   const [showDropOffLocationDropdown, setShowDropOffLocationDropdown] = useState<boolean>(false)
-  const [dropOffLocation, setDropOffLocation] = useState<string>('')
+  const [dropOffLocation, setDropOffLocation] = useState<any[]>([])
   const handleClickDropOffLocationOption = (dropOffLocation: string) => {
-    setDropOffLocation(dropOffLocation)
+    setDropOffSearch(dropOffLocation)
     setShowDropOffLocationDropdown(false)
   }
 
@@ -630,133 +643,384 @@ export const BookTransferSearchBar = () => {
   })
   const isDateRangeHasChanged = dateRange.startDate.getTime() !== dateRange.endDate.getTime()
 
+  useEffect(() => {
+    // Load saved date
+    const savedDateRange = localStorage.getItem('search-book-transfer-date')
+    let initialDateRange: Range = JSON.parse(savedDateRange)
+
+    if (initialDateRange) {
+      initialDateRange.startDate = new Date(initialDateRange.startDate)
+      initialDateRange.endDate = new Date(initialDateRange.endDate)
+      setDateRange(initialDateRange)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (dateRange.startDate.getTime() !== dateRange.endDate.getTime()) {
+      localStorage.setItem('search-book-transfer-date', JSON.stringify(dateRange))
+    }
+  }, [dateRange])
+
+  useEffect(() => {
+    setPickupSearch(props.pickupSearch)
+  }, [props.pickupSearch])
+
+  useEffect(() => {
+    const delayDebounceFn = setTimeout(async () => {
+      setPickupLocation([])
+
+      const payload = {
+        search: pickupSearch,
+        limit: 5
+      }
+
+      const { ok, data } = await callAPI('/cities/autocomplete', 'POST', payload)
+
+      if (ok && data) {
+        setPickupLocation(data)
+      }
+    }, 1000)
+
+    return () => clearTimeout(delayDebounceFn)
+  }, [pickupSearch])
+
+  useEffect(() => {
+    setDropOffSearch(props.dropOffSearch)
+  }, [props.dropOffSearch])
+
+  useEffect(() => {
+    const delayDebounceFn = setTimeout(async () => {
+      setDropOffLocation([])
+
+      const payload = {
+        search: dropOffSearch,
+        limit: 5
+      }
+
+      const { ok, data } = await callAPI('/cities/autocomplete', 'POST', payload)
+
+      if (ok && data) {
+        setDropOffLocation(data)
+      }
+    }, 1000)
+
+    return () => clearTimeout(delayDebounceFn)
+  }, [dropOffSearch])
+
   return (
-    <div className="search-bar">
-      <div className="search-bar__radio-fields">
-        <div className="form-check">
-          <input checked={!isDifferentLocation} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setIsDifferentLocation(!e.currentTarget.checked)} className="form-check-input" type="radio" name="book-transfer-type" id="book-transfer-same-location" />
-          <label className="form-check-label" htmlFor="book-transfer-same-location">
-            Return to same location
-          </label>
-        </div>
-        <div className="form-check">
-          <input checked={isDifferentLocation} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setIsDifferentLocation(e.currentTarget.checked)} className="form-check-input" type="radio" name="book-transfer-type" id="book-transfer-different-location" />
-          <label className="form-check-label" htmlFor="book-transfer-different-location">
-            Return to different location
-          </label>
-        </div>
-      </div>
-      <div className={`search-bar__item search-bar__item--grow ${showPickupLocationDropdown ? 'search-bar__item--active' : ''}`}>
-        <div className={`search-bar__field ${pickupLocation ? 'has-value' : ''}`}>
-          <SVGIcon src={Icons.MapPinOutline} width={20} height={20} />
-          <input
-            type="text"
-            value={pickupLocation}
-            onChange={(e) => setPickupLocation(e.currentTarget.value)}
-            onFocus={() => setShowPickupLocationDropdown(true)}
-            onClick={() => setShowPickupLocationDropdown(true)}
-            className="search-bar__input"
-            placeholder="Your pick-up location?" />
-        </div>
-        <DropdownMenu show={showPickupLocationDropdown} setShow={setShowPickupLocationDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
-          <div className="custom-dropdown-menu__header">
-            <div className="custom-dropdown-menu__title">Popular Destination</div>
+    <div className={`search-bar ${useVariant ? 'search-bar--variant search-bar--single' : ''}`}>
+      {useVariant ? (
+        <div>
+          <div className="search-bar__date-split">
+            <div className={`search-bar__item ${showDateDropdown ? 'search-bar__item--active' : ''} ${showDateDropdown ? 'search-bar__item--active' : ''}`}>
+              <div className="search-bar__item-title">Pick-up</div>
+              <div className="search-bar__item-content">
+                <div className={`search-bar__field ${pickupLocation ? 'has-value' : ''} search-bar__field--variant search-bar__field--transfer`}>
+                  <SVGIcon src={Icons.Car} width={20} height={20} />
+                  <input
+                    type="text"
+                    value={pickupSearch}
+                    onChange={(e) => setPickupSearch(e.currentTarget.value)}
+                    onFocus={() => setShowPickupLocationDropdown(true)}
+                    onClick={() => setShowPickupLocationDropdown(true)}
+                    className="search-bar__input"
+                    placeholder="Pick-up location" />
+                </div>
+                <DropdownMenu show={showPickupLocationDropdown} setShow={setShowPickupLocationDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
+                  {pickupSearch ? (
+                    <div className="custom-dropdown-menu__options">
+                      {!!pickupLocation.length && pickupLocation.map((location, index) => (
+                        <div key={`search-pickup-${index}`} onClick={() => { handleClickPickupLocationOption(location?.name) }} className="custom-dropdown-menu__option">
+                          <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                          <div>
+                            <div className="custom-dropdown-menu__option-title">{location?.name}</div>
+                            <div className="custom-dropdown-menu__option-description">{getName(location?.country || '') || ''}</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <>
+                      <div className="custom-dropdown-menu__header">
+                        <div className="custom-dropdown-menu__title">Popular Destination</div>
+                      </div>
+                      <div className="custom-dropdown-menu__options">
+                        <div onClick={() => { handleClickPickupLocationOption('Jeddah') }} className="custom-dropdown-menu__option">
+                          <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                          <div>
+                            <div className="custom-dropdown-menu__option-title">Jeddah</div>
+                            <div className="custom-dropdown-menu__option-description">Saudi Arabia</div>
+                          </div>
+                        </div>
+                        <div onClick={() => { handleClickPickupLocationOption('Madinah') }} className="custom-dropdown-menu__option">
+                          <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                          <div>
+                            <div className="custom-dropdown-menu__option-title">Madinah</div>
+                            <div className="custom-dropdown-menu__option-description">Saudi Arabia</div>
+                          </div>
+                        </div>
+                        <div onClick={() => { handleClickPickupLocationOption('Riyadh') }} className="custom-dropdown-menu__option">
+                          <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                          <div>
+                            <div className="custom-dropdown-menu__option-title">Riyadh</div>
+                            <div className="custom-dropdown-menu__option-description">Saudi Arabia</div>
+                          </div>
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </DropdownMenu>
+                <div onClick={() => setShowDateDropdown(true)} className={`search-bar__field ${isDateRangeHasChanged ? 'has-value' : ''} search-bar__field--variant`} style={{ cursor: 'pointer' }}>
+                  <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                  <div>{isDateRangeHasChanged ? moment(dateRange.startDate).format('MMM DD') : 'Check in'}</div>
+                </div>
+              </div>
+            </div>
+            <div className="search-bar__date-icon">
+              <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
+            </div>
+            <div className={`search-bar__item ${showDateDropdown ? 'search-bar__item--active' : ''} ${showDateDropdown ? 'search-bar__item--active' : ''}`}>
+              <div className="search-bar__item-title">Drop-off</div>
+              <div className="search-bar__item-content">
+                <div className={`search-bar__field ${dropOffLocation ? 'has-value' : ''} search-bar__field--variant search-bar__field--transfer`}>
+                  <SVGIcon src={Icons.Car} width={20} height={20} />
+                  <input
+                    type="text"
+                    value={dropOffSearch}
+                    onChange={(e) => setDropOffSearch(e.currentTarget.value)}
+                    onFocus={() => setShowDropOffLocationDropdown(true)}
+                    onClick={() => setShowDropOffLocationDropdown(true)}
+                    className="search-bar__input"
+                    placeholder="Drop-off location?" />
+                </div>
+                <DropdownMenu show={showDropOffLocationDropdown} setShow={setShowDropOffLocationDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
+                  {dropOffSearch ? (
+                    <div className="custom-dropdown-menu__options">
+                      {!!dropOffLocation.length && dropOffLocation.map((location, index) => (
+                        <div key={`search-dropoff-${index}`} onClick={() => { handleClickDropOffLocationOption(location?.name) }} className="custom-dropdown-menu__option">
+                          <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                          <div>
+                            <div className="custom-dropdown-menu__option-title">{location?.name}</div>
+                            <div className="custom-dropdown-menu__option-description">{getName(location?.country || '') || ''}</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <>
+                      <div className="custom-dropdown-menu__header">
+                        <div className="custom-dropdown-menu__title">Popular Destination</div>
+                      </div>
+                      <div className="custom-dropdown-menu__options">
+                        <div onClick={() => { handleClickDropOffLocationOption('Jeddah') }} className="custom-dropdown-menu__option">
+                          <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                          <div>
+                            <div className="custom-dropdown-menu__option-title">Jeddah</div>
+                            <div className="custom-dropdown-menu__option-description">Saudi Arabia</div>
+                          </div>
+                        </div>
+                        <div onClick={() => { handleClickDropOffLocationOption('Madinah') }} className="custom-dropdown-menu__option">
+                          <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                          <div>
+                            <div className="custom-dropdown-menu__option-title">Madinah</div>
+                            <div className="custom-dropdown-menu__option-description">Saudi Arabia</div>
+                          </div>
+                        </div>
+                        <div onClick={() => { handleClickDropOffLocationOption('Riyadh') }} className="custom-dropdown-menu__option">
+                          <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                          <div>
+                            <div className="custom-dropdown-menu__option-title">Riyadh</div>
+                            <div className="custom-dropdown-menu__option-description">Saudi Arabia</div>
+                          </div>
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </DropdownMenu>
+                <div onClick={() => setShowDateDropdown(true)} className={`search-bar__field ${isDateRangeHasChanged ? 'has-value' : ''} search-bar__field--variant`} style={{ cursor: 'pointer' }}>
+                  <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                  <div>{isDateRangeHasChanged ? moment(dateRange.endDate).format('MMM DD') : 'Check in'}</div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div className="custom-dropdown-menu__options">
-            <div onClick={() => { handleClickPickupLocationOption('Jeddah, Saudi Arabia') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Jeddah, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Jeddah</div>
-              </div>
-            </div>
-            <div onClick={() => { handleClickPickupLocationOption('Madinah, Saudi Arabia') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Madinah, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Madinah</div>
-              </div>
-            </div>
-            <div onClick={() => { handleClickPickupLocationOption('Riyadh, Saudi Arabia') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Riyadh, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Riyadh</div>
-              </div>
-            </div>
-          </div>
-        </DropdownMenu>
-      </div>
-      {isDifferentLocation && (
+
+          <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+            <DateRange
+              months={2}
+              direction="horizontal"
+              ranges={[dateRange]}
+              onChange={item => setDateRange(item.selection)}
+            />
+          </DropdownMenu>
+        </div>
+      ) : (
         <>
-          <div className="search-bar__separator"></div>
-          <div className={`search-bar__item search-bar__item--grow ${showDropOffLocationDropdown ? 'search-bar__item--active' : ''}`}>
-            <div className={`search-bar__field ${dropOffLocation ? 'has-value' : ''}`}>
+          <div className="search-bar__radio-fields">
+            <div className="form-check">
+              <input checked={!isDifferentLocation} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setIsDifferentLocation(!e.currentTarget.checked)} className="form-check-input" type="radio" name="book-transfer-type" id="book-transfer-same-location" />
+              <label className="form-check-label" htmlFor="book-transfer-same-location">
+                Return to same location
+              </label>
+            </div>
+            <div className="form-check">
+              <input checked={isDifferentLocation} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setIsDifferentLocation(e.currentTarget.checked)} className="form-check-input" type="radio" name="book-transfer-type" id="book-transfer-different-location" />
+              <label className="form-check-label" htmlFor="book-transfer-different-location">
+                Return to different location
+              </label>
+            </div>
+          </div>
+          <div className={`search-bar__item search-bar__item--grow ${showPickupLocationDropdown ? 'search-bar__item--active' : ''}`}>
+            <div className={`search-bar__field ${pickupLocation ? 'has-value' : ''}`}>
               <SVGIcon src={Icons.MapPinOutline} width={20} height={20} />
               <input
                 type="text"
-                value={dropOffLocation}
-                onChange={(e) => setDropOffLocation(e.currentTarget.value)}
-                onFocus={() => setShowDropOffLocationDropdown(true)}
-                onClick={() => setShowDropOffLocationDropdown(true)}
+                value={pickupSearch}
+                onChange={(e) => setPickupSearch(e.currentTarget.value)}
+                onFocus={() => setShowPickupLocationDropdown(true)}
+                onClick={() => setShowPickupLocationDropdown(true)}
                 className="search-bar__input"
-                placeholder="Your drop-off location?" />
+                placeholder="Your pick-up location?" />
             </div>
-            <DropdownMenu show={showDropOffLocationDropdown} setShow={setShowDropOffLocationDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
-              <div className="custom-dropdown-menu__header">
-                <div className="custom-dropdown-menu__title">Popular Destination</div>
-              </div>
-              <div className="custom-dropdown-menu__options">
-                <div onClick={() => { handleClickDropOffLocationOption('Jeddah, Saudi Arabia') }} className="custom-dropdown-menu__option">
-                  <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-                  <div>
-                    <div className="custom-dropdown-menu__option-title">Jeddah, Saudi Arabia</div>
-                    <div className="custom-dropdown-menu__option-description">Jeddah</div>
-                  </div>
+            <DropdownMenu show={showPickupLocationDropdown} setShow={setShowPickupLocationDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
+              {pickupSearch ? (
+                <div className="custom-dropdown-menu__options">
+                  {!!pickupLocation.length && pickupLocation.map((location, index) => (
+                    <div key={`search-pickup-${index}`} onClick={() => { handleClickPickupLocationOption(location?.name) }} className="custom-dropdown-menu__option">
+                      <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                      <div>
+                        <div className="custom-dropdown-menu__option-title">{location?.name}</div>
+                        <div className="custom-dropdown-menu__option-description">{getName(location?.country || '') || ''}</div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-                <div onClick={() => { handleClickDropOffLocationOption('Madinah, Saudi Arabia') }} className="custom-dropdown-menu__option">
-                  <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-                  <div>
-                    <div className="custom-dropdown-menu__option-title">Madinah, Saudi Arabia</div>
-                    <div className="custom-dropdown-menu__option-description">Madinah</div>
+              ) : (
+                <>
+                  <div className="custom-dropdown-menu__header">
+                    <div className="custom-dropdown-menu__title">Popular Destination</div>
                   </div>
-                </div>
-                <div onClick={() => { handleClickDropOffLocationOption('Riyadh, Saudi Arabia') }} className="custom-dropdown-menu__option">
-                  <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-                  <div>
-                    <div className="custom-dropdown-menu__option-title">Riyadh, Saudi Arabia</div>
-                    <div className="custom-dropdown-menu__option-description">Riyadh</div>
+                  <div className="custom-dropdown-menu__options">
+                    <div onClick={() => { handleClickPickupLocationOption('Jeddah') }} className="custom-dropdown-menu__option">
+                      <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                      <div>
+                        <div className="custom-dropdown-menu__option-title">Jeddah</div>
+                        <div className="custom-dropdown-menu__option-description">Saudi Arabia</div>
+                      </div>
+                    </div>
+                    <div onClick={() => { handleClickPickupLocationOption('Madinah') }} className="custom-dropdown-menu__option">
+                      <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                      <div>
+                        <div className="custom-dropdown-menu__option-title">Madinah</div>
+                        <div className="custom-dropdown-menu__option-description">Saudi Arabia</div>
+                      </div>
+                    </div>
+                    <div onClick={() => { handleClickPickupLocationOption('Riyadh') }} className="custom-dropdown-menu__option">
+                      <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                      <div>
+                        <div className="custom-dropdown-menu__option-title">Riyadh</div>
+                        <div className="custom-dropdown-menu__option-description">Saudi Arabia</div>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
+                </>
+              )}
             </DropdownMenu>
+          </div>
+          {isDifferentLocation && (
+            <>
+              <div className="search-bar__separator"></div>
+              <div className={`search-bar__item search-bar__item--grow ${showDropOffLocationDropdown ? 'search-bar__item--active' : ''}`}>
+                <div className={`search-bar__field ${dropOffLocation ? 'has-value' : ''}`}>
+                  <SVGIcon src={Icons.MapPinOutline} width={20} height={20} />
+                  <input
+                    type="text"
+                    value={dropOffSearch}
+                    onChange={(e) => setDropOffSearch(e.currentTarget.value)}
+                    onFocus={() => setShowDropOffLocationDropdown(true)}
+                    onClick={() => setShowDropOffLocationDropdown(true)}
+                    className="search-bar__input"
+                    placeholder="Your drop-off location?" />
+                </div>
+                <DropdownMenu show={showDropOffLocationDropdown} setShow={setShowDropOffLocationDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
+                  {dropOffSearch ? (
+                    <div className="custom-dropdown-menu__options">
+                      {!!dropOffLocation.length && dropOffLocation.map((location, index) => (
+                        <div key={`search-dropoff-${index}`} onClick={() => { handleClickDropOffLocationOption(location?.name) }} className="custom-dropdown-menu__option">
+                          <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                          <div>
+                            <div className="custom-dropdown-menu__option-title">{location?.name}</div>
+                            <div className="custom-dropdown-menu__option-description">{getName(location?.country || '') || ''}</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <>
+                      <div className="custom-dropdown-menu__header">
+                        <div className="custom-dropdown-menu__title">Popular Destination</div>
+                      </div>
+                      <div className="custom-dropdown-menu__options">
+                        <div onClick={() => { handleClickDropOffLocationOption('Jeddah') }} className="custom-dropdown-menu__option">
+                          <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                          <div>
+                            <div className="custom-dropdown-menu__option-title">Jeddah</div>
+                            <div className="custom-dropdown-menu__option-description">Saudi Arabia</div>
+                          </div>
+                        </div>
+                        <div onClick={() => { handleClickDropOffLocationOption('Madinah') }} className="custom-dropdown-menu__option">
+                          <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                          <div>
+                            <div className="custom-dropdown-menu__option-title">Madinah</div>
+                            <div className="custom-dropdown-menu__option-description">Saudi Arabia</div>
+                          </div>
+                        </div>
+                        <div onClick={() => { handleClickDropOffLocationOption('Riyadh') }} className="custom-dropdown-menu__option">
+                          <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                          <div>
+                            <div className="custom-dropdown-menu__option-title">Riyadh</div>
+                            <div className="custom-dropdown-menu__option-description">Saudi Arabia</div>
+                          </div>
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </DropdownMenu>
+              </div>
+            </>
+          )}
+          <div className="search-bar__separator"></div>
+          <div className={`search-bar__item ${showDateDropdown ? 'search-bar__item--active' : ''}`}>
+            <div onClick={() => setShowDateDropdown(true)} className={`search-bar__field ${isDateRangeHasChanged ? 'has-value' : ''}`} style={{ cursor: 'pointer' }}>
+              <SVGIcon src={Icons.Calendar} width={20} height={20} />
+              <div>{isDateRangeHasChanged ? moment(dateRange.startDate).format('ddd, MMM DD') : 'Pick-up Date & Time'}</div>
+            </div>
+            <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+              <DateRange
+                months={2}
+                direction="horizontal"
+                ranges={[dateRange]}
+                onChange={item => setDateRange(item.selection)}
+              />
+            </DropdownMenu>
+          </div>
+          <div className="search-bar__separator"></div>
+          <div className="search-bar__item">
+            <div onClick={() => setShowDateDropdown(true)} className={`search-bar__field ${isDateRangeHasChanged ? 'has-value' : ''}`} style={{ cursor: 'pointer' }}>
+              <SVGIcon src={Icons.Calendar} width={20} height={20} />
+              <div>{isDateRangeHasChanged ? moment(dateRange.endDate).format('ddd, MMM DD') : 'Drop-off Date & Time'}</div>
+            </div>
           </div>
         </>
       )}
-      <div className="search-bar__separator"></div>
-      <div className={`search-bar__item ${showDateDropdown ? 'search-bar__item--active' : ''}`}>
-        <div onClick={() => setShowDateDropdown(true)} className={`search-bar__field ${isDateRangeHasChanged ? 'has-value' : ''}`} style={{ cursor: 'pointer' }}>
-          <SVGIcon src={Icons.Calendar} width={20} height={20} />
-          <div>{isDateRangeHasChanged ? moment(dateRange.startDate).format('ddd, MMM DD') : 'Pick-up Date & Time'}</div>
-        </div>
-        <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
-          <DateRange
-            months={2}
-            direction="horizontal"
-            ranges={[dateRange]}
-            onChange={item => setDateRange(item.selection)}
-          />
-        </DropdownMenu>
-      </div>
-      <div className="search-bar__separator"></div>
       <div className="search-bar__item">
-        <div onClick={() => setShowDateDropdown(true)} className={`search-bar__field ${isDateRangeHasChanged ? 'has-value' : ''}`} style={{ cursor: 'pointer' }}>
-          <SVGIcon src={Icons.Calendar} width={20} height={20} />
-          <div>{isDateRangeHasChanged ? moment(dateRange.endDate).format('ddd, MMM DD') : 'Drop-off Date & Time'}</div>
-        </div>
-      </div>
-      <div className="search-bar__item">
-        <Link href="/search/book-transfer" className="btn btn-success rounded-pill search-bar__search-button">Search Car</Link>
+        <button onClick={() => {
+          onSearchChange && onSearchChange()
+            ; (pickupSearch && ((isDifferentLocation && dropOffSearch) || (!isDifferentLocation))) && router.push({
+              pathname: '/search/book-transfer',
+              query: { pickup: pickupSearch, dropoff: isDifferentLocation ? dropOffSearch : pickupSearch }
+            })
+        }} className="btn btn-success rounded-pill search-bar__search-button">{useVariant ? 'Change Search' : 'Search Car'}</button>
       </div>
     </div>
   )
@@ -906,7 +1170,7 @@ export const CarSearchBar = () => {
 
   return (
     <div className={`search-bar search-bar--variant search-bar--single`}>
-      <div >
+      <div>
         <div className="search-bar__date-split">
           <div className={`search-bar__item ${showDateDropdown ? 'search-bar__item--active' : ''} ${showPickUpDropdown ? 'search-bar__item--active' : ''}`}>
             <div className="search-bar__item-title">Check In</div>
