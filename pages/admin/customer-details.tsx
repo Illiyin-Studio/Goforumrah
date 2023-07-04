@@ -12,15 +12,15 @@ import { Chart as ChartJS, ScriptableContext, CategoryScale, LinearScale, PointE
 import { Chart, Line } from "react-chartjs-2"
 
 
-export default function PartnerHotelDetail() {    
+export default function AdminCustomerDetail() {    
   return (
     <Layout>
       <Navbar showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
-      <PartnerHotelDetailHeader />
-      <div className="admin-customer__detail">      
+      <AdminCustomerDetailHeader />
+      <div className="admin-customer">
         <div className="container">
           <div className="admin-customer__detail-wrapper">
-            <PartnerHotelDetailContent />
+            <AdminCustomerDetailContent />
             <CustomerSalesOverview />
             <DashboardTable />
           </div>          
@@ -30,12 +30,12 @@ export default function PartnerHotelDetail() {
   )
 }
 
-const PartnerHotelDetailHeader = () => {
+const AdminCustomerDetailHeader = () => {
   return (
     <div className="admin-customer__detail-header">
       <div className="container">
         <div className="admin-customer__detail-header-row">
-          <Link href="/admin/partner/hotel" className="admin-customer__detail-header-back">
+          <Link href="/admin/customer" className="admin-customer__detail-header-back">
             <SVGIcon src={Icons.ArrowLeft} className="admin-customer__detail-header-back--icon" width={20} height={20}/>
             <h4 className="">Customer Details</h4>
           </Link>          
@@ -45,7 +45,7 @@ const PartnerHotelDetailHeader = () => {
   )
 }
 
-const PartnerHotelDetailContent = () => {  
+const AdminCustomerDetailContent = () => {  
   const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false)
 
   return(
