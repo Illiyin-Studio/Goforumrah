@@ -7,7 +7,7 @@ import { BlurPlaceholderImage } from '@/components/elements/images'
 import { Icons, Images } from "@/types/enums"
 import Link from "next/link"
 
-export default function DashboardBusiness() {
+export default function PropertyBusiness() {
     return (
         <Layout>
             <AdminLayout>

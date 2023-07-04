@@ -38,10 +38,10 @@ const Sidebar = () => {
           </Link>
         </div>
         <div>
-          <a className={`admin-business-sidebar-menu ${pathname.includes('#') ? 'active' : 'collapsed'}`} data-bs-toggle="collapse" href="#" role="button" aria-expanded={!!pathname.includes('/admin/booking/')} aria-controls="sidebar-booking-menu">
+          <Link href={'/business/hotel/guest-review'} className={`admin-business-sidebar-menu ${pathname === '/business/hotel/guest-review' ? 'active' : ''}`}>
             <SVGIcon className="admin-business-sidebar-menu-svg" src={Icons.StarOutline} width={20} height={20} />
             <span>Guest Review</span>
-          </a>
+          </Link>
         </div>
       </div>
     </div>
