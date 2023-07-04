@@ -12,7 +12,7 @@ const labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 export default function Dashboard() {
   return (
     <Layout>
-      <Navbar showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
+      <Navbar showCurrency={true} showNotification={true} loggedIn={true} />
       <div className="agent-dashboard">
         <div className="container">
           <div className="agent-dashboard__wrapper">
