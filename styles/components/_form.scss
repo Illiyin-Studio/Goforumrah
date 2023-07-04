@@ -99,7 +99,39 @@ label {
   margin-right: 1rem;
 }
 
+// check in
+
+.goform-check{
+  padding: toRem(24);
+  background-color: $green-06;
+  border: 1px solid $green-03;
+  border-radius: toRem(12);
+
+  &__content{
+    display: flex;
+    gap: toRem(20);
+    align-items: center;
+  }
+
+  &__icon{
+    background-color: $green-05;
+    padding: toRem(12);
+    border-radius: toRem(50);
+  }
+}
+
 // Tips
+
+.goform-tips--mini{
+  border: 1px solid $green-03;
+  background-color: $green-06;
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  height: fit-content;
+}
+
 .goform-tips {
   border: 1px solid $green-03;
   background-color: $green-06;
@@ -107,6 +139,7 @@ label {
   padding: 1.5rem;
   display: flex;
   align-items: center;
+  height: fit-content;
 
   @include media-breakpoint-down(sm) {
     flex-direction: column;
@@ -116,6 +149,7 @@ label {
 
   &__content-left {
     display: flex;
+    align-items: center;
 
     @include media-breakpoint-down (lg) {
       flex-direction: column;
@@ -358,6 +392,18 @@ label {
       background-color: $danger-border;
     }
   }
+
+  &--outline-brown{
+    background-color: $neutral-subtle;
+    color: $white;
+    border-color: $neutral-subtle;
+
+    &:hover{
+      background-color: $neutral-secondary;
+      border-color: $neutral-secondary;
+      color: $white;
+    }
+  }
 }
 
 // icon close
@@ -407,6 +453,8 @@ label {
   padding: toRem(30) toRem(24);
   margin-bottom: toRem(20);
 }
+
+// Info
 
 // Save Button
 .goform-save{

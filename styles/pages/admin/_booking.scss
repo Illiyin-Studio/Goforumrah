@@ -103,6 +103,11 @@
   }
   &__table-list--center{
     text-align: center;
+  }
+  &__table-list--booking{
+    color: $green-01;
+    font-weight: 600;
+    text-align: center;
   } 
   &__table-list--icon{
     display: flex;

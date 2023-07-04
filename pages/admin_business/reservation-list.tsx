@@ -82,7 +82,7 @@ export default function BookingHotel() {
                 <input type="text" placeholder='Guest name or something' className="goform-search form-control goform-input" id="search" aria-describedby="searchHelp"/>
               </div>
               <Link href={"#"} className=''>
-                <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Yes, Complete step</button>
+                <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--save'>Show</button>
               </Link>
             </div>
             <div className="admin-booking__content">
@@ -140,7 +140,7 @@ export default function BookingHotel() {
                       </div>
                     </td>
                     <td>
-                      <div className="  admin-booking__table-list--booking">                
+                      <div className="admin-booking__table-list--booking">                
                         {hotel.bookingNumber}
                       </div>
                     </td>
