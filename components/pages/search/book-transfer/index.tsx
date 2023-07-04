@@ -53,7 +53,11 @@ const SearchBookTransfer = () => {
     const savedDateRange = localStorage.getItem('search-book-transfer-date')
     let initialDateRange: Range = JSON.parse(savedDateRange)
 
-    if (!pickup || !dropoff || !initialDateRange) return
+    const savedPickupTime = localStorage.getItem('search-book-transfer-pickup-time')
+
+    const savedDropOffTime = localStorage.getItem('search-book-transfer-dropoff-time')
+
+    if (!pickup || !dropoff || !initialDateRange || !savedPickupTime || !savedDropOffTime) return
 
     setLoading(true)
 
