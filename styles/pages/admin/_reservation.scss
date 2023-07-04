@@ -12,6 +12,12 @@
         }
     }
 
+    &__guest-profile{
+        display: flex;
+        gap: toRem(12);
+        align-items: center;
+    }
+
     &__content-container{
         width: 100%;
         padding: toRem(40) 0;
@@ -51,6 +57,10 @@
             align-items: start;
             gap: toRem(16);
         }
+    }
+
+    &__blur-image{
+        border-radius: toRem(4);
     }
 
     &__profile-person{

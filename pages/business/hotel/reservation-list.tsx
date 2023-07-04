@@ -102,8 +102,10 @@ export default function BookingHotel() {
                 {tabs[selectedTab].map((hotel, index) => (
                   <tr key={index} className="admin-booking__table-list">
                     <td>
-                      
-                      {hotel.Guest}
+                      <div className="admin-reservation__guest-profile">
+                        <BlurPlaceholderImage className="admin-reservation__blur-image" src={Images.Placeholder} alt="Review Image" width={20} height={20} />
+                        {hotel.Guest}
+                      </div>
                     </td>
                     <td>
                       <div className="admin-booking__table-list--icon">
