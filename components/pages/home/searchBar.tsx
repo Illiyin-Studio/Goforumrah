@@ -712,7 +712,7 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
       {useVariant ? (
         <div>
           <div className="search-bar__date-split">
-            <div className={`search-bar__item ${showDateDropdown ? 'search-bar__item--active' : ''} ${showDateDropdown ? 'search-bar__item--active' : ''}`}>
+            <div className={`search-bar__item ${showPickupLocationDropdown ? 'search-bar__item--active' : ''} ${showDateDropdown ? 'search-bar__item--active' : ''}`}>
               <div className="search-bar__item-title">Pick-up</div>
               <div className="search-bar__item-content">
                 <div className={`search-bar__field ${pickupLocation ? 'has-value' : ''} search-bar__field--variant search-bar__field--transfer`}>
@@ -772,14 +772,14 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
                 </DropdownMenu>
                 <div onClick={() => setShowDateDropdown(true)} className={`search-bar__field ${isDateRangeHasChanged ? 'has-value' : ''} search-bar__field--variant`} style={{ cursor: 'pointer' }}>
                   <SVGIcon src={Icons.Calendar} width={20} height={20} />
-                  <div>{isDateRangeHasChanged ? moment(dateRange.startDate).format('MMM DD') : 'Check in'}</div>
+                  <div>{isDateRangeHasChanged ? moment(dateRange.startDate).format('MMM DD') : 'Pick-up'}</div>
                 </div>
               </div>
             </div>
             <div className="search-bar__date-icon">
               <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
             </div>
-            <div className={`search-bar__item ${showDateDropdown ? 'search-bar__item--active' : ''} ${showDateDropdown ? 'search-bar__item--active' : ''}`}>
+            <div className={`search-bar__item ${showDropOffLocationDropdown ? 'search-bar__item--active' : ''} ${showDateDropdown ? 'search-bar__item--active' : ''}`}>
               <div className="search-bar__item-title">Drop-off</div>
               <div className="search-bar__item-content">
                 <div className={`search-bar__field ${dropOffLocation ? 'has-value' : ''} search-bar__field--variant search-bar__field--transfer`}>
@@ -839,7 +839,7 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
                 </DropdownMenu>
                 <div onClick={() => setShowDateDropdown(true)} className={`search-bar__field ${isDateRangeHasChanged ? 'has-value' : ''} search-bar__field--variant`} style={{ cursor: 'pointer' }}>
                   <SVGIcon src={Icons.Calendar} width={20} height={20} />
-                  <div>{isDateRangeHasChanged ? moment(dateRange.endDate).format('MMM DD') : 'Check in'}</div>
+                  <div>{isDateRangeHasChanged ? moment(dateRange.endDate).format('MMM DD') : 'Drop-off'}</div>
                 </div>
               </div>
             </div>
@@ -1018,7 +1018,7 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
           onSearchChange && onSearchChange()
             ; (pickupSearch && ((isDifferentLocation && dropOffSearch) || (!isDifferentLocation))) && router.push({
               pathname: '/search/book-transfer',
-              query: { pickup: pickupSearch, dropoff: isDifferentLocation ? dropOffSearch : pickupSearch }
+              query: { pickup: pickupSearch, dropoff: useVariant ? dropOffSearch : (isDifferentLocation ? dropOffSearch : pickupSearch) }
             })
         }} className="btn btn-success rounded-pill search-bar__search-button">{useVariant ? 'Change Search' : 'Search Car'}</button>
       </div>
