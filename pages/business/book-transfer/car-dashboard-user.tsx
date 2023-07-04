@@ -87,8 +87,79 @@ const CarDashboardUser = () => {
         </div>
         <div className="car-dashboard__content-form">
           <div className="row">
-            <div className="col-xl-7 col-lg-7 col-md-12 col-sm-12"></div>
-            <div className="col-xl-5 col-lg-5 col-md-12 col-sm-12">
+            <div className="col-xl-8 col-lg-8 col-md-12 col-sm-12">
+              <div className="car-dashboard__content-statistic">
+                <div className="car-dashboard__statistic-wrapper">
+                  <div className="car-dashboard__content-progress">
+                    <div className="car-dashboard__progress-title">
+                      <p className="car-dashboard__content-caption-title">Available Car</p>
+                    </div>
+                    <div className="car-dashboard__progress-wrapper">
+                      <div className="car-dashboard__progress-card">
+                        <div className="car-dashboard__progress-content">
+                          <p className="car-dashboard__caption-content">Office</p>
+                          <div className="progress-circular" data-percentage="75">
+                            <span className="progress-left">
+                              <span className="progress-bar"></span>
+                            </span>
+                            <span className="progress-right">
+                              <span className="progress-bar"></span>
+                            </span>
+                            <div className="progress-value">
+                              <div>
+                                <h5>3</h5><span>/4</span>
+                              </div>
+                            </div>
+                          </div> 
+                        </div>
+                      </div>
+                      <div className="car-dashboard__progress-card">
+                        <div className="car-dashboard__progress-content">
+                          <p className="car-dashboard__caption-content">Group</p>
+                          <div className="progress-circular" data-percentage="75">
+                            <span className="progress-left">
+                              <span className="progress-bar"></span>
+                            </span>
+                            <span className="progress-right">
+                              <span className="progress-bar"></span>
+                            </span>
+                            <div className="progress-value">
+                              <div>
+                                <h5>3</h5><span>/4</span>
+                              </div>
+                            </div>
+                          </div> 
+                        </div>               
+                      </div>                   
+                    </div>
+                  </div>
+                  <div className="car-dashboard__content-progress">
+                    <div className="car-dashboard__progress-title">
+                      <p className="car-dashboard__content-caption-title">Reservation Status</p>
+                      <button className="goform-live goform-live--borderless">
+                        <p className="car-dashboard__content-button car-dashboard__content-button--green">See all</p>
+                        <SVGIcon src={Icons.ArrowCircleRight} width={20} height={20} color="#1CB78D" className='car-dashboard__svg-button'/>
+                      </button>
+                    </div>
+                    <div className="car-dashboard__progress-wrapper">
+                      <div className="car-dashboard__progress-card">
+                        <div className="car-dashboard__reservation-content">
+                          <p className="car-dashboard__caption-reservation">Today</p>
+                          <h5 className="car-dashboard__reservation-status">5</h5>
+                        </div>
+                      </div>
+                      <div className="car-dashboard__progress-card">
+                        <div className="car-dashboard__reservation-content">
+                          <p className="car-dashboard__caption-reservation">Tomorow</p>
+                          <h5 className="car-dashboard__reservation-status">5</h5>
+                        </div>               
+                      </div>                   
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="col-xl-4 col-lg-4 col-md-12 col-sm-12">
               <div className="car-dashboard__feedback">
                 <p className="car-dashboard__user-title">Customer Feedback</p>
                 <div className="car-dashboard__feedback-card">
@@ -224,7 +295,7 @@ const DashboardTable = () => {
           <div className="custom-dropdown">
               <div onClick={handleSortToggle} className="custom-dropdown-toggle">
                 <SVGIcon src={Icons.Filter} width={20} height={20} />
-                <div style={{ whiteSpace: "nowrap" }}>Sort by</div>
+                  <div style={{ whiteSpace: "nowrap" }}>Sort by</div>
                 <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
               </div>
               {showSortDropdown && (

@@ -487,6 +487,18 @@
     color: $green-01;
   }
 
+  // Reservation
+  &__dropdown-reservation{
+    max-width: toRem(344);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: toRem(8);
+  }
+
+  &__content-desc{
+    font-weight: 500;
+  }
 }
 
 
@@ -796,6 +808,7 @@
   }
 
 }
+
 
 .container {
   &-latest {
