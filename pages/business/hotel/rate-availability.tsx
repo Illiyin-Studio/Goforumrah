@@ -9,8 +9,6 @@ import { Icons, Images } from "@/types/enums"
 import Link from "next/link"
 
 export default function GuestReviewBusiness() {
-    const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
-    const [showTimeSpanDropdown, setShowTimeSpanDropdown] = useState<boolean>(false)
     return (
         <Layout>
             <AdminLayout>
