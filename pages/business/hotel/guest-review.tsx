@@ -112,7 +112,7 @@ export default function GuestReviewBusiness() {
                                         </div>
                                         <div className="admin-guestreview-business__overall-category-chart">
                                             <div className="admin-guestreview-business__overall-category-chart--wrapper">
-                                                <p className="admin-guestreview-business__overall-category-chart--desc">Location</p>
+                                                <p className="admin-guestreview-business__overall-category-chart--desc">Staff</p>
                                                 <div className="admin-guestreview-business__overall-category-bar--wrapper">
                                                     <div className="admin-guestreview-business__overall-category-rate">
                                                         <div className="admin-guestreview-business__overall-category-rate-bar">
@@ -125,7 +125,7 @@ export default function GuestReviewBusiness() {
                                         </div>
                                         <div className="admin-guestreview-business__overall-category-chart">
                                             <div className="admin-guestreview-business__overall-category-chart--wrapper">
-                                                <p className="admin-guestreview-business__overall-category-chart--desc">Location</p>
+                                                <p className="admin-guestreview-business__overall-category-chart--desc">Cleanliness</p>
                                                 <div className="admin-guestreview-business__overall-category-bar--wrapper">
                                                     <div className="admin-guestreview-business__overall-category-rate">
                                                         <div className="admin-guestreview-business__overall-category-rate-bar">
@@ -140,7 +140,7 @@ export default function GuestReviewBusiness() {
                                     <div className="admin-guestreview-business__overall-category-split">
                                         <div className="admin-guestreview-business__overall-category-chart">
                                             <div className="admin-guestreview-business__overall-category-chart--wrapper">
-                                                <p className="admin-guestreview-business__overall-category-chart--desc">Location</p>
+                                                <p className="admin-guestreview-business__overall-category-chart--desc">Comfort</p>
                                                 <div className="admin-guestreview-business__overall-category-bar--wrapper">
                                                     <div className="admin-guestreview-business__overall-category-rate">
                                                         <div className="admin-guestreview-business__overall-category-rate-bar">
@@ -153,7 +153,7 @@ export default function GuestReviewBusiness() {
                                         </div>
                                         <div className="admin-guestreview-business__overall-category-chart">
                                             <div className="admin-guestreview-business__overall-category-chart--wrapper">
-                                                <p className="admin-guestreview-business__overall-category-chart--desc">Location</p>
+                                                <p className="admin-guestreview-business__overall-category-chart--desc">Value for money</p>
                                                 <div className="admin-guestreview-business__overall-category-bar--wrapper">
                                                     <div className="admin-guestreview-business__overall-category-rate">
                                                         <div className="admin-guestreview-business__overall-category-rate-bar">
@@ -166,7 +166,7 @@ export default function GuestReviewBusiness() {
                                         </div>
                                         <div className="admin-guestreview-business__overall-category-chart">
                                             <div className="admin-guestreview-business__overall-category-chart--wrapper">
-                                                <p className="admin-guestreview-business__overall-category-chart--desc">Location</p>
+                                                <p className="admin-guestreview-business__overall-category-chart--desc">Facilities</p>
                                                 <div className="admin-guestreview-business__overall-category-bar--wrapper">
                                                     <div className="admin-guestreview-business__overall-category-rate">
                                                         <div className="admin-guestreview-business__overall-category-rate-bar">
@@ -364,7 +364,7 @@ export default function GuestReviewBusiness() {
                                         </div>
                                         <div className="admin-guestreview-business__guest-summary-chart">
                                             <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                                                <p className="admin-guestreview-business__guest-summary-chart--desc">Location</p>
+                                                <p className="admin-guestreview-business__guest-summary-chart--desc">Staff</p>
                                                 <div className="admin-guestreview-business__guest-summary-bar--wrapper">
                                                     <div className="admin-guestreview-business__guest-summary-rate">
                                                         <div className="admin-guestreview-business__guest-summary-rate-bar">
@@ -377,7 +377,7 @@ export default function GuestReviewBusiness() {
                                         </div>
                                         <div className="admin-guestreview-business__guest-summary-chart">
                                             <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                                                <p className="admin-guestreview-business__guest-summary-chart--desc">Location</p>
+                                                <p className="admin-guestreview-business__guest-summary-chart--desc">Cleanliness</p>
                                                 <div className="admin-guestreview-business__guest-summary-bar--wrapper">
                                                     <div className="admin-guestreview-business__guest-summary-rate">
                                                         <div className="admin-guestreview-business__guest-summary-rate-bar">
@@ -392,7 +392,7 @@ export default function GuestReviewBusiness() {
                                     <div className="admin-guestreview-business__guest-summary-split">
                                         <div className="admin-guestreview-business__guest-summary-chart">
                                             <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                                                <p className="admin-guestreview-business__guest-summary-chart--desc">Location</p>
+                                                <p className="admin-guestreview-business__guest-summary-chart--desc">Comfort</p>
                                                 <div className="admin-guestreview-business__guest-summary-bar--wrapper">
                                                     <div className="admin-guestreview-business__guest-summary-rate">
                                                         <div className="admin-guestreview-business__guest-summary-rate-bar">
@@ -405,7 +405,7 @@ export default function GuestReviewBusiness() {
                                         </div>
                                         <div className="admin-guestreview-business__guest-summary-chart">
                                             <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                                                <p className="admin-guestreview-business__guest-summary-chart--desc">Location</p>
+                                                <p className="admin-guestreview-business__guest-summary-chart--desc">Value for money</p>
                                                 <div className="admin-guestreview-business__guest-summary-bar--wrapper">
                                                     <div className="admin-guestreview-business__guest-summary-rate">
                                                         <div className="admin-guestreview-business__guest-summary-rate-bar">
@@ -418,7 +418,7 @@ export default function GuestReviewBusiness() {
                                         </div>
                                         <div className="admin-guestreview-business__guest-summary-chart">
                                             <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                                                <p className="admin-guestreview-business__guest-summary-chart--desc">Location</p>
+                                                <p className="admin-guestreview-business__guest-summary-chart--desc">Facilities</p>
                                                 <div className="admin-guestreview-business__guest-summary-bar--wrapper">
                                                     <div className="admin-guestreview-business__guest-summary-rate">
                                                         <div className="admin-guestreview-business__guest-summary-rate-bar">
@@ -470,7 +470,7 @@ export default function GuestReviewBusiness() {
                                         </div>
                                         <div className="admin-guestreview-business__guest-summary-chart">
                                             <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                                                <p className="admin-guestreview-business__guest-summary-chart--desc">Location</p>
+                                                <p className="admin-guestreview-business__guest-summary-chart--desc">Staff</p>
                                                 <div className="admin-guestreview-business__guest-summary-bar--wrapper">
                                                     <div className="admin-guestreview-business__guest-summary-rate">
                                                         <div className="admin-guestreview-business__guest-summary-rate-bar">
@@ -483,7 +483,7 @@ export default function GuestReviewBusiness() {
                                         </div>
                                         <div className="admin-guestreview-business__guest-summary-chart">
                                             <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                                                <p className="admin-guestreview-business__guest-summary-chart--desc">Location</p>
+                                                <p className="admin-guestreview-business__guest-summary-chart--desc">Cleanliness</p>
                                                 <div className="admin-guestreview-business__guest-summary-bar--wrapper">
                                                     <div className="admin-guestreview-business__guest-summary-rate">
                                                         <div className="admin-guestreview-business__guest-summary-rate-bar">
@@ -498,7 +498,7 @@ export default function GuestReviewBusiness() {
                                     <div className="admin-guestreview-business__guest-summary-split">
                                         <div className="admin-guestreview-business__guest-summary-chart">
                                             <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                                                <p className="admin-guestreview-business__guest-summary-chart--desc">Location</p>
+                                                <p className="admin-guestreview-business__guest-summary-chart--desc">Comfort</p>
                                                 <div className="admin-guestreview-business__guest-summary-bar--wrapper">
                                                     <div className="admin-guestreview-business__guest-summary-rate">
                                                         <div className="admin-guestreview-business__guest-summary-rate-bar">
@@ -511,7 +511,7 @@ export default function GuestReviewBusiness() {
                                         </div>
                                         <div className="admin-guestreview-business__guest-summary-chart">
                                             <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                                                <p className="admin-guestreview-business__guest-summary-chart--desc">Location</p>
+                                                <p className="admin-guestreview-business__guest-summary-chart--desc">Value for money</p>
                                                 <div className="admin-guestreview-business__guest-summary-bar--wrapper">
                                                     <div className="admin-guestreview-business__guest-summary-rate">
                                                         <div className="admin-guestreview-business__guest-summary-rate-bar">
@@ -524,7 +524,7 @@ export default function GuestReviewBusiness() {
                                         </div>
                                         <div className="admin-guestreview-business__guest-summary-chart">
                                             <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                                                <p className="admin-guestreview-business__guest-summary-chart--desc">Location</p>
+                                                <p className="admin-guestreview-business__guest-summary-chart--desc">Facilities</p>
                                                 <div className="admin-guestreview-business__guest-summary-bar--wrapper">
                                                     <div className="admin-guestreview-business__guest-summary-rate">
                                                         <div className="admin-guestreview-business__guest-summary-rate-bar">
