@@ -1,6 +1,7 @@
 .admin-business {
   display: flex;
   flex-direction: column;
+  overflow: auto;
   padding: toRem(24);
   gap: toRem(24);
   background: $white;
@@ -202,6 +203,7 @@
 
     &-link {
       width: 100%;
+      min-width: toRem(100);
       display: flex;
       justify-content: center;
       line-height: toRem(24);
@@ -505,6 +507,7 @@
 .admin-latest-business {
   display: flex;
   flex-direction: column;
+  overflow: auto;
   padding: toRem(24);
   gap: toRem(24);
   background: $white;
@@ -691,6 +694,7 @@
 
     &-link {
       width: 100%;
+      min-width: toRem(130);
       display: flex;
       justify-content: center;
       line-height: toRem(24);
@@ -805,6 +809,8 @@
 
 }
 
-.container.latest {
-  margin-top: toRem(50);
+.container {
+  &-latest {
+    margin-top: toRem(50);
+  }
 }

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Icons, Images } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
@@ -7,29 +7,215 @@ import sidemenuMapImage from '@/assets/images/sidemenu_maps.png'
 import { HotelSearchBar } from '../../home/searchBar'
 import DropdownMenu from '@/components/elements/dropdownMenu'
 import RangeSlider from '@/components/elements/rangeSlider'
+import { useRouter } from 'next/router'
+import { Hotel, HotelPassenger } from '@/types/types'
+import { callAPI } from '@/lib/axiosHelper'
+import { Range } from 'react-date-range'
+import moment from 'moment'
+import useFetch from '@/hooks/useFetch'
 
-const SearchHotel = () => {
+interface IProps {
+
+}
+
+interface Filters {
+  price_range?: [number, number]
+  star_rating?: (string | number)[]
+  region?: string[]
+  benefits?: string[]
+  room_facilities?: string[]
+  property_type?: string[]
+}
+
+interface SortBy {
+  name: string
+  display: string
+  function: () => void
+}
+
+const SearchHotel = ({ }: IProps) => {
+  const router = useRouter()
+  const search = (router.query?.search || '') as string
+
+  const [showPriceFilterDropdown, setShowPriceFilterDropdown] = useState<boolean>(false)
+  const [priceFilter, setPriceFilter] = useState<string>('Per Room Per Night')
+  const [filters, setFilters] = useState<Filters>({
+    price_range: [0, 1000],
+    star_rating: [],
+    region: [],
+    benefits: [],
+    room_facilities: [],
+    property_type: []
+  })
+  const { data: starRatings }: { data: { rating: string | number, many_hotels: number }[] } = useFetch('/hotel/filters/star-rating', 'POST')
+  const { data: regions }: { data: { region: string, many_hotels: number }[] } = useFetch('/hotel/filters/region', 'POST')
+  const [data, setData] = useState<Hotel[]>([])
+  const [loading, setLoading] = useState<boolean>(false)
+
+  const sortBy: SortBy[] = [
+    {
+      name: 'recommended',
+      display: 'Recommended',
+      function: () => setData(data.sort((a, b) => {
+        let fa = a.property_name.toLowerCase(),
+          fb = b.property_name.toLowerCase()
+
+        return fa < fb ? -1 : (fa > fb ? 1 : 0)
+      }))
+    },
+    {
+      name: 'price-lowest-first',
+      display: 'Price (lowest first)',
+      function: () => setData(data.sort((a, b) => a.price - b.price))
+    },
+    {
+      name: 'price-highest-first',
+      display: 'Price (highest first)',
+      function: () => setData(data.sort((a, b) => b.price - a.price))
+    },
+    {
+      name: 'rating-highest-first',
+      display: 'Rating (highest first)',
+      function: () => setData(data.sort((a, b) => b.star_rating - a.star_rating))
+    },
+    {
+      name: 'hotel-star-highest-first',
+      display: 'Hotel Star (highest first)',
+      function: () => { }
+    },
+  ]
+
+  const [selectedSortBy, setSelectedSortBy] = useState<string>(sortBy[0].name)
+
+  const loadHotels = async () => {
+    const savedDateRange = localStorage.getItem('search-hotel-date')
+    let initialDateRange: Range = JSON.parse(savedDateRange)
+
+    const savedPassenger = localStorage.getItem('search-hotel-passenger')
+    let initialPassenger: HotelPassenger = JSON.parse(savedPassenger)
+
+    if (!search || !initialDateRange) return
+
+    setLoading(true)
+
+    const updatedFilters = {
+      price_range: `${filters.price_range[0]}-${filters.price_range[1]}`,
+      ...(filters.star_rating.length && {
+        star_rating: filters.star_rating[0]
+      }),
+      ...(filters.region.length && {
+        region: filters.region[0]
+      }),
+      ...(filters.benefits.length && {
+        benefits: filters.benefits
+      }),
+      ...(filters.room_facilities.length && {
+        room_facilities: filters.room_facilities
+      }),
+      ...(filters.property_type.length && {
+        property_type: filters.property_type
+      }),
+    }
+
+    const payload = {
+      city: search,
+      check_in: moment(initialDateRange.startDate).format('YYYY-MM-DD'),
+      check_out: moment(initialDateRange.endDate).format('YYYY-MM-DD'),
+      number_of_person: initialPassenger ? initialPassenger.adult : 1,
+      ...updatedFilters,
+      limit: 50
+    }
+
+    const { ok, error, data } = await callAPI('/hotel/show', 'POST', payload)
+
+    if (ok && data) {
+      setData(data)
+    } else {
+      // TODO: Handle the error
+    }
+
+    setLoading(false)
+  }
+
+  useEffect(() => {
+    loadHotels()
+  }, [search, filters])
+
   return (
     <main className="search-hotel">
-      <SearchForm />
-      <Filters />
+      <div className="search-hotel__header-form">
+        <div className="container">
+          <HotelSearchBar useVariant={true} search={search} onSearchChange={() => loadHotels()} />
+        </div>
+      </div>
+      <HeaderFilters
+        price={{
+          values: filters.price_range,
+          onChange: (price_range) => setFilters(prevState => ({ ...prevState, price_range }))
+        }}
+        rating={{
+          stars: starRatings,
+          values: filters.star_rating,
+          onChange: (star_rating) => setFilters(prevState => ({ ...prevState, star_rating }))
+        }}
+        region={{
+          regions,
+          values: filters.region,
+          onChange: (region) => setFilters(prevState => ({ ...prevState, region }))
+        }}
+        benefits={{
+          values: filters.benefits,
+          onChange: (benefits) => setFilters(prevState => ({ ...prevState, benefits }))
+        }}
+        room_facilities={{
+          values: filters.room_facilities,
+          onChange: (room_facilities) => setFilters(prevState => ({ ...prevState, room_facilities }))
+        }}
+        property_type={{
+          values: filters.property_type,
+          onChange: (property_type) => setFilters(prevState => ({ ...prevState, property_type }))
+        }}
+      />
       <div className="container">
         <div className="search-hotel__wrapper">
-          <Sidebar />
+          <Sidebar
+            benefits={{
+              values: filters.benefits,
+              onChange: (benefits) => setFilters(prevState => ({ ...prevState, benefits }))
+            }}
+            sortBy={sortBy}
+            selectedSortBy={selectedSortBy}
+            updateSelectedSortBy={(value) => setSelectedSortBy(value)} />
           <div className="search-hotel__content">
             <div className="search-hotel__content-header">
               <div className="search-hotel__content-header-title">Showing 500+ best accomodation with best deals</div>
               <div className="custom-dropdown">
-                <div className="custom-dropdown-toggle">
-                  <div>Show Price : Per Room Per Night</div>
+                <div className="custom-dropdown-toggle" onClick={() => setShowPriceFilterDropdown(true)}>
+                  <div>Show Price : {priceFilter}</div>
                   <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                 </div>
+                <DropdownMenu show={showPriceFilterDropdown} setShow={setShowPriceFilterDropdown} className="search-hotel__filter-dropdown-menu" style={{ width: '100%' }}>
+                  <div className="custom-dropdown-menu__options">
+                    {['Per Room Per Night'].map((value, index) => (
+                      <div key={index} onClick={() => {
+                        setPriceFilter(value)
+                        setShowPriceFilterDropdown(false)
+                      }} className="custom-dropdown-menu__option">{value}</div>
+                    ))}
+                  </div>
+                </DropdownMenu>
               </div>
             </div>
-            <HotelList />
+            <div className="search-hotel__content-list">
+              {loading ? (
+                <div className="text-center">Loading...</div>
+              ) : !!data.length && data.map(({ property_name, street_address, price, star_rating }, index) => (
+                <HotelCard image={Images.Placeholder} name={property_name} location={street_address} price={{ amount: `$${price}`, description: 'night' }} star={star_rating} linkURL='#' key={index} />
+              ))}
+            </div>
             <div className="search-hotel__pagination">
               <div className="pagination">
-                <button type="button" className="pagination__button pagination__button--arrow">
+                <button type="button" className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(90deg)' }}>
                   <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
                 </button>
                 <button type="button" className="pagination__button active">1</button>
@@ -37,7 +223,7 @@ const SearchHotel = () => {
                 <button type="button" className="pagination__button">3</button>
                 <button type="button" className="pagination__button">...</button>
                 <button type="button" className="pagination__button">12</button>
-                <button type="button" className="pagination__button pagination__button--arrow">
+                <button type="button" className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(-90deg)' }}>
                   <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
                 </button>
               </div>
@@ -49,22 +235,47 @@ const SearchHotel = () => {
   )
 }
 
-const SearchForm = () => {
-  return (
-    <div className="search-hotel__header-form">
-      <div className="container">
-        <HotelSearchBar useVariant={true} />
-      </div>
-    </div>
-  )
-}
-
-const Filters = () => {
+const HeaderFilters = (props: {
+  price: {
+    values: [number, number]
+    onChange: (values: [number, number]) => void
+  }
+  rating: {
+    stars: { rating: string | number, many_hotels: number }[]
+    values: (string | number)[]
+    onChange: (values: (string | number)[]) => void
+  }
+  region: {
+    regions: { region: string, many_hotels: number }[]
+    values: string[]
+    onChange: (values: string[]) => void
+  }
+  review?: {
+    values: number[]
+    onChange: (values: number[]) => void
+  }
+  benefits: {
+    values: string[]
+    onChange: (values: string[]) => void
+  }
+  room_facilities: {
+    values: string[]
+    onChange: (values: string[]) => void
+  }
+  property_type: {
+    values: string[]
+    onChange: (values: string[]) => void
+  }
+}) => {
+  const { price, rating, region, review } = props
   const [showPriceDropdown, setShowPriceDropdown] = useState<boolean>(false)
   const [showRatingDropdown, setShowRatingDropdown] = useState<boolean>(false)
   const [showRegionDropdown, setShowRegionDropdown] = useState<boolean>(false)
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
   const [showMoreFilterDropdown, setShowMoreFilterDropdown] = useState<boolean>(false)
+  const [benefits, setBenefits] = useState<string[]>(props.benefits.values)
+  const [roomFacilities, setRoomFacilities] = useState<string[]>(props.room_facilities.values)
+  const [propertyType, setPropertyType] = useState<string[]>(props.property_type.values)
 
   return (
     <div className="search-hotel__filters">
@@ -81,209 +292,103 @@ const Filters = () => {
               <DropdownMenu show={showPriceDropdown} setShow={setShowPriceDropdown} className="search-hotel__filter-dropdown-menu" style={{ marginTop: 28, width: 396 }}>
                 <div className="custom-dropdown-menu__header">
                   <div className="custom-dropdown-menu__title">Price Range</div>
-                  <div className="link-green-01 fw-bold">Reset</div>
+                  <div onClick={() => price.onChange([0, 1000])} className="link-green-01 fw-bold" style={{ cursor: 'pointer' }}>Reset</div>
                 </div>
                 <div className="custom-dropdown-menu__body">
                   <div className="d-flex gap-4 flex-row align-items-center">
                     <div>
-                      <input type="text" className="form-control" placeholder="Min Price" value={'$0'} />
+                      <input type="number" className="form-control" placeholder="$0" min={0} value={price.values[0]} onChange={(e: React.ChangeEvent<HTMLInputElement>) => price.onChange([Number(e.target.value), price.values[1]])} />
                     </div>
                     <div>
-                      <input type="text" className="form-control" placeholder="Max Price" value={'$1000'} />
+                      <input type="number" className="form-control" placeholder="$1000" max={1000} value={price.values[1]} />
                     </div>
                   </div>
                   <div className="mt-2 pt-1 px-2">
-                    <RangeSlider domain={[0, 1000]} values={[0, 1000]} step={1} />
+                    <RangeSlider domain={[0, 1000]} values={price.values} onChange={(values) => price.onChange([values[0], values[1]])} step={1} />
                   </div>
                 </div>
               </DropdownMenu>
             </div>
-            <div className="custom-dropdown">
-              <div onClick={() => setShowRatingDropdown(true)} className="custom-dropdown-toggle">
-                <SVGIcon src={Icons.Star} width={20} height={20} />
-                <div>Star Rating</div>
-                <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+            {!!rating.stars?.length && (
+              <div className="custom-dropdown">
+                <div onClick={() => setShowRatingDropdown(true)} className="custom-dropdown-toggle">
+                  <SVGIcon src={Icons.Star} width={20} height={20} />
+                  <div>Star Rating</div>
+                  <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+                </div>
+                <DropdownMenu show={showRatingDropdown} setShow={setShowRatingDropdown} className="search-hotel__filter-dropdown-menu" style={{ marginTop: 28, width: 396 }}>
+                  <div className="custom-dropdown-menu__header">
+                    <div className="custom-dropdown-menu__title">Hotel Ratings</div>
+                    <div onClick={() => rating.onChange([])} className="link-green-01 fw-bold" style={{ cursor: 'pointer' }}>Reset</div>
+                  </div>
+                  <div className="custom-dropdown-menu__options">
+                    {rating.stars.sort((a, b) => (Number(a.rating) - Number(b.rating)) || 0).map(({ rating: star, many_hotels }, index) => (
+                      <div key={index} className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
+                        <div className="form-check">
+                          <input type="checkbox" id={`hotel-rating-${index}`} className="form-check-input" checked={rating.values.includes(star)} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                            const checked = e.target.checked
+                            let values = rating.values
+                            if (checked) values = !values.includes(star) ? [...values, star] : values
+                            else values = values.filter((v) => v != star)
+                            rating.onChange(values)
+                          }} />
+                          <label htmlFor={`hotel-rating-${index}`} className="form-check-label">
+                            <div className="d-flex flex-row align-items-center">
+                              {star.toString().toLowerCase() === 'unrated' ? (
+                                <span className="me-2">{star}</span>
+                              ) : (
+                                <div className="d-flex gap-1 flex-row align-items-center me-2">
+                                  {Array.from(Array(star).keys()).map((index) => (
+                                    <SVGIcon key={index} src={Icons.Star} width={16} height={16} color="#EECA32" />
+                                  ))}
+                                </div>
+                              )}
+                              <span className="text-neutral-subtle fw-normal">({many_hotels} Property)</span>
+                            </div>
+                          </label>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </DropdownMenu>
               </div>
-              <DropdownMenu show={showRatingDropdown} setShow={setShowRatingDropdown} className="search-hotel__filter-dropdown-menu" style={{ marginTop: 28, width: 396 }}>
-                <div className="custom-dropdown-menu__header">
-                  <div className="custom-dropdown-menu__title">Hotel Ratings</div>
-                  <div className="link-green-01 fw-bold">Reset</div>
+            )}
+            {!!region.regions?.length && (
+              <div className="custom-dropdown">
+                <div onClick={() => setShowRegionDropdown(true)} className="custom-dropdown-toggle">
+                  <SVGIcon src={Icons.MapPin} width={20} height={20} />
+                  <div>Region</div>
+                  <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                 </div>
-                <div className="custom-dropdown-menu__options">
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="form-check">
-                      <input type="checkbox" id="hotel-rating-unrated" className="form-check-input" />
-                      <label htmlFor="hotel-rating-unrated" className="form-check-label">
-                        <span className="me-2">Unrated</span>
-                        <span className="text-neutral-subtle fw-normal">(120 Property)</span>
-                      </label>
-                    </div>
+                <DropdownMenu show={showRegionDropdown} setShow={setShowRegionDropdown} className="search-hotel__filter-dropdown-menu" style={{ marginTop: 28, width: 396 }}>
+                  <div className="custom-dropdown-menu__header">
+                    <div className="custom-dropdown-menu__title">Region</div>
+                    <div onClick={() => { }} className="link-green-01 fw-bold" style={{ cursor: 'pointer' }}>Reset</div>
                   </div>
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="form-check">
-                      <input type="checkbox" id="hotel-rating-5" className="form-check-input" />
-                      <label htmlFor="hotel-rating-5" className="form-check-label">
-                        <div className="d-flex flex-row align-items-center">
-                          <div className="d-flex gap-1 flex-row align-items-center me-2">
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                          </div>
-                          <span className="text-neutral-subtle fw-normal">(90 Property)</span>
+                  <div className="custom-dropdown-menu__options">
+                    {region.regions.map(({ region: name, many_hotels }, index) => (
+                      <div key={index} className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
+                        <div className="form-check">
+                          <input type="checkbox" id={`hotel-region-${index}`} className="form-check-input" checked={rating.values.includes(name)} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                            const checked = e.target.checked
+                            let values = region.values
+                            if (checked) values = !values.includes(name) ? [...values, name] : values
+                            else values = values.filter((v) => v != name)
+                            region.onChange(values)
+                          }} />
+                          <label htmlFor={`hotel-region-${index}`} className="form-check-label">
+                            <div className="d-flex flex-row align-items-center">
+                              <span className="me-2">{name}</span>
+                              <span className="text-neutral-subtle fw-normal">({many_hotels} Property)</span>
+                            </div>
+                          </label>
                         </div>
-                      </label>
-                    </div>
+                      </div>
+                    ))}
                   </div>
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="form-check">
-                      <input type="checkbox" id="hotel-rating-4" className="form-check-input" />
-                      <label htmlFor="hotel-rating-4" className="form-check-label">
-                        <div className="d-flex flex-row align-items-center">
-                          <div className="d-flex gap-1 flex-row align-items-center me-2">
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                          </div>
-                          <span className="text-neutral-subtle fw-normal">(90 Property)</span>
-                        </div>
-                      </label>
-                    </div>
-                  </div>
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="form-check">
-                      <input type="checkbox" id="hotel-rating-3" className="form-check-input" />
-                      <label htmlFor="hotel-rating-3" className="form-check-label">
-                        <div className="d-flex flex-row align-items-center">
-                          <div className="d-flex gap-1 flex-row align-items-center me-2">
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                          </div>
-                          <span className="text-neutral-subtle fw-normal">(90 Property)</span>
-                        </div>
-                      </label>
-                    </div>
-                  </div>
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="form-check">
-                      <input type="checkbox" id="hotel-rating-2" className="form-check-input" />
-                      <label htmlFor="hotel-rating-2" className="form-check-label">
-                        <div className="d-flex flex-row align-items-center">
-                          <div className="d-flex gap-1 flex-row align-items-center me-2">
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                          </div>
-                          <span className="text-neutral-subtle fw-normal">(90 Property)</span>
-                        </div>
-                      </label>
-                    </div>
-                  </div>
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="form-check">
-                      <input type="checkbox" id="hotel-rating-1" className="form-check-input" />
-                      <label htmlFor="hotel-rating-1" className="form-check-label">
-                        <div className="d-flex flex-row align-items-center">
-                          <div className="d-flex gap-1 flex-row align-items-center me-2">
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                          </div>
-                          <span className="text-neutral-subtle fw-normal">(90 Property)</span>
-                        </div>
-                      </label>
-                    </div>
-                  </div>
-                </div>
-              </DropdownMenu>
-            </div>
-            <div className="custom-dropdown">
-              <div onClick={() => setShowRegionDropdown(true)} className="custom-dropdown-toggle">
-                <SVGIcon src={Icons.MapPin} width={20} height={20} />
-                <div>Region</div>
-                <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+                </DropdownMenu>
               </div>
-              <DropdownMenu show={showRegionDropdown} setShow={setShowRegionDropdown} className="search-hotel__filter-dropdown-menu" style={{ marginTop: 28, width: 396 }}>
-                <div className="custom-dropdown-menu__header">
-                  <div className="custom-dropdown-menu__title">Region</div>
-                  <div className="link-green-01 fw-bold">Reset</div>
-                </div>
-                <div className="custom-dropdown-menu__options">
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="form-check">
-                      <input type="checkbox" id="hotel-rating-alshatiea" className="form-check-input" />
-                      <label htmlFor="hotel-rating-alshatiea" className="form-check-label">
-                        <span className="me-2">Al Shatiea</span>
-                        <span className="text-neutral-subtle fw-normal">(20 Property)</span>
-                      </label>
-                    </div>
-                  </div>
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="form-check">
-                      <input type="checkbox" id="hotel-rating-saristreet" className="form-check-input" />
-                      <label htmlFor="hotel-rating-saristreet" className="form-check-label">
-                        <span className="me-2">Sari Street</span>
-                        <span className="text-neutral-subtle fw-normal">(20 Property)</span>
-                      </label>
-                    </div>
-                  </div>
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="form-check">
-                      <input type="checkbox" id="hotel-rating-herastreet" className="form-check-input" />
-                      <label htmlFor="hotel-rating-herastreet" className="form-check-label">
-                        <span className="me-2">Hera Street</span>
-                        <span className="text-neutral-subtle fw-normal">(20 Property)</span>
-                      </label>
-                    </div>
-                  </div>
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="form-check">
-                      <input type="checkbox" id="hotel-rating-alhamra" className="form-check-input" />
-                      <label htmlFor="hotel-rating-alhamra" className="form-check-label">
-                        <span className="me-2">Al Hamra</span>
-                        <span className="text-neutral-subtle fw-normal">(20 Property)</span>
-                      </label>
-                    </div>
-                  </div>
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="form-check">
-                      <input type="checkbox" id="hotel-rating-alsalamah" className="form-check-input" />
-                      <label htmlFor="hotel-rating-alsalamah" className="form-check-label">
-                        <span className="me-2">Al Salamah</span>
-                        <span className="text-neutral-subtle fw-normal">(20 Property)</span>
-                      </label>
-                    </div>
-                  </div>
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="form-check">
-                      <input type="checkbox" id="hotel-rating-altahliastreet" className="form-check-input" />
-                      <label htmlFor="hotel-rating-altahliastreet" className="form-check-label">
-                        <span className="me-2">Al Tahlia Street</span>
-                        <span className="text-neutral-subtle fw-normal">(20 Property)</span>
-                      </label>
-                    </div>
-                  </div>
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="form-check">
-                      <input type="checkbox" id="hotel-rating-saristreet" className="form-check-input" />
-                      <label htmlFor="hotel-rating-saristreet" className="form-check-label">
-                        <span className="me-2">Sari Street</span>
-                        <span className="text-neutral-subtle fw-normal">(20 Property)</span>
-                      </label>
-                    </div>
-                  </div>
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="form-check">
-                      <input type="checkbox" id="hotel-rating-saristreet" className="form-check-input" />
-                      <label htmlFor="hotel-rating-saristreet" className="form-check-label">
-                        <span className="me-2">Sari Street</span>
-                        <span className="text-neutral-subtle fw-normal">(20 Property)</span>
-                      </label>
-                    </div>
-                  </div>
-                </div>
-              </DropdownMenu>
-            </div>
+            )}
             <div className="custom-dropdown">
               <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
                 <SVGIcon src={Icons.ThumbsUp} width={20} height={20} />
@@ -293,7 +398,7 @@ const Filters = () => {
               <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="search-hotel__filter-dropdown-menu" style={{ marginTop: 28, width: 396 }}>
                 <div className="custom-dropdown-menu__header">
                   <div className="custom-dropdown-menu__title">Review</div>
-                  <div className="link-green-01 fw-bold">Reset</div>
+                  <div onClick={() => { }} className="link-green-01 fw-bold" style={{ cursor: 'pointer' }}>Reset</div>
                 </div>
                 <div className="custom-dropdown-menu__options">
                   <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
@@ -386,147 +491,77 @@ const Filters = () => {
                   <div className="custom-dropdown-menu__title">Benefits</div>
                 </div>
                 <div className="custom-dropdown-menu__body">
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="w-100 row g-3 row-cols-3">
-                      <div className="col">
+                  <div className="w-100 row gx-3 row-cols-3">
+                    {['Breakfast', 'Free Cancelation', 'Deals'].map((value, index) => (
+                      <div key={index} className="col custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border-all">
                         <div className="form-check">
-                          <input type="checkbox" id="more-benefit-breakfast" className="form-check-input" />
-                          <label htmlFor="more-benefit-breakfast" className="form-check-label">Breakfast</label>
+                          <input type="checkbox" id={`benefits-${index}`} className="form-check-input" checked={benefits.includes(value)} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                            const checked = e.target.checked
+                            let values = benefits
+                            if (checked) values = !values.includes(value) ? [...values, value] : values
+                            else values = values.filter((v) => v != value)
+                            setBenefits(values)
+                          }} />
+                          <label htmlFor={`benefits-${index}`} className="form-check-label">{value}</label>
                         </div>
                       </div>
-                      <div className="col">
-                        <div className="form-check">
-                          <input type="checkbox" id="more-benefit-cancelation" className="form-check-input" />
-                          <label htmlFor="more-benefit-cancelation" className="form-check-label">Free Cancelation</label>
-                        </div>
-                      </div>
-                      <div className="col">
-                        <div className="form-check">
-                          <input type="checkbox" id="more-benefit-deals" className="form-check-input" />
-                          <label htmlFor="more-benefit-deals" className="form-check-label">Deals</label>
-                        </div>
-                      </div>
-                    </div>
+                    ))}
                   </div>
                 </div>
                 <div className="custom-dropdown-menu__header">
                   <div className="custom-dropdown-menu__title">Room Facilities</div>
                 </div>
                 <div className="custom-dropdown-menu__body">
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="w-100 row g-3 row-cols-3">
-                      <div className="col">
+                  <div className="w-100 row gx-3 row-cols-3">
+                    {['Bathub', 'Coffee Tea Maker', 'Connecting Room', 'Hair Dryer', 'Kitchen', 'Washing Machine', 'Ironing', 'TV'].map((value, index) => (
+                      <div key={index} className="col custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border-all">
                         <div className="form-check">
-                          <input type="checkbox" id="more-facilities-bathtub" className="form-check-input" />
-                          <label htmlFor="more-facilities-bathtub" className="form-check-label">Bathtub</label>
+                          <input type="checkbox" id={`room-facilities-${index}`} className="form-check-input" checked={roomFacilities.includes(value)} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                            const checked = e.target.checked
+                            let values = roomFacilities
+                            if (checked) values = !values.includes(value) ? [...values, value] : values
+                            else values = values.filter((v) => v != value)
+                            setRoomFacilities(values)
+                          }} />
+                          <label htmlFor={`room-facilities-${index}`} className="form-check-label">{value}</label>
                         </div>
                       </div>
-                      <div className="col">
-                        <div className="form-check">
-                          <input type="checkbox" id="more-facilities-coffee" className="form-check-input" />
-                          <label htmlFor="more-facilities-coffee" className="form-check-label">Coffee Tea Maker</label>
-                        </div>
-                      </div>
-                      <div className="col">
-                        <div className="form-check">
-                          <input type="checkbox" id="more-facilities-connecting-room" className="form-check-input" />
-                          <label htmlFor="more-facilities-connecting-room" className="form-check-label">Connecting Room</label>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="w-100 row g-3 row-cols-3">
-                      <div className="col">
-                        <div className="form-check">
-                          <input type="checkbox" id="more-facilities-hair-dryer" className="form-check-input" />
-                          <label htmlFor="more-facilities-hair-dryer" className="form-check-label">Hair Dryer</label>
-                        </div>
-                      </div>
-                      <div className="col">
-                        <div className="form-check">
-                          <input type="checkbox" id="more-facilities-kitchen" className="form-check-input" />
-                          <label htmlFor="more-facilities-kitchen" className="form-check-label">Kitchen</label>
-                        </div>
-                      </div>
-                      <div className="col">
-                        <div className="form-check">
-                          <input type="checkbox" id="more-facilities-washing-machine" className="form-check-input" />
-                          <label htmlFor="more-facilities-washing-machine" className="form-check-label">Washing Machine</label>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="w-100 row g-3 row-cols-3">
-                      <div className="col">
-                        <div className="form-check">
-                          <input type="checkbox" id="more-facilities-ironing" className="form-check-input" />
-                          <label htmlFor="more-facilities-ironing" className="form-check-label">Ironing</label>
-                        </div>
-                      </div>
-                      <div className="col">
-                        <div className="form-check">
-                          <input type="checkbox" id="more-facilities-tv" className="form-check-input" />
-                          <label htmlFor="more-facilities-tv" className="form-check-label">TV</label>
-                        </div>
-                      </div>
-                    </div>
+                    ))}
                   </div>
                 </div>
                 <div className="custom-dropdown-menu__header">
                   <div className="custom-dropdown-menu__title">Property Type</div>
                 </div>
                 <div className="custom-dropdown-menu__body">
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="w-100 row g-3 row-cols-3">
-                      <div className="col">
+                  <div className="w-100 row gx-3 row-cols-3">
+                    {['Hotel', 'Lodge', 'Love Hotel', 'Guest house', 'Ryokan', 'Motel'].map((value, index) => (
+                      <div key={index} className="col custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border-all">
                         <div className="form-check">
-                          <input type="checkbox" id="more-facilities-hotel" className="form-check-input" />
-                          <label htmlFor="more-facilities-hotel" className="form-check-label">Hotel</label>
+                          <input type="checkbox" id={`property-type-${index}`} className="form-check-input" checked={propertyType.includes(value)} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                            const checked = e.target.checked
+                            let values = propertyType
+                            if (checked) values = !values.includes(value) ? [...values, value] : values
+                            else values = values.filter((v) => v != value)
+                            setPropertyType(values)
+                          }} />
+                          <label htmlFor={`property-type-${index}`} className="form-check-label">{value}</label>
                         </div>
                       </div>
-                      <div className="col">
-                        <div className="form-check">
-                          <input type="checkbox" id="more-facilities-lodge" className="form-check-input" />
-                          <label htmlFor="more-facilities-lodge" className="form-check-label">Lodge</label>
-                        </div>
-                      </div>
-                      <div className="col">
-                        <div className="form-check">
-                          <input type="checkbox" id="more-facilities-love-hotel" className="form-check-input" />
-                          <label htmlFor="more-facilities-love-hotel" className="form-check-label">Love Hotel</label>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="w-100 row g-3 row-cols-3">
-                      <div className="col">
-                        <div className="form-check">
-                          <input type="checkbox" id="more-facilities-guest-house" className="form-check-input" />
-                          <label htmlFor="more-facilities-guest-house" className="form-check-label">Guest House</label>
-                        </div>
-                      </div>
-                      <div className="col">
-                        <div className="form-check">
-                          <input type="checkbox" id="more-facilities-ryokan" className="form-check-input" />
-                          <label htmlFor="more-facilities-ryokan" className="form-check-label">Ryokan</label>
-                        </div>
-                      </div>
-                      <div className="col">
-                        <div className="form-check">
-                          <input type="checkbox" id="more-facilities-motel" className="form-check-input" />
-                          <label htmlFor="more-facilities-motel" className="form-check-label">Motel</label>
-                        </div>
-                      </div>
-                    </div>
+                    ))}
                   </div>
                 </div>
                 <div className="custom-dropdown-menu__footer">
                   <div className="d-flex flex-row gap-5 align-items-center justify-content-end">
-                    <a type="button" className="link-green-01">Reset</a>
-                    <button type="button" className="btn btn-success">Apply</button>
+                    <div onClick={() => {
+                      setBenefits([])
+                      setRoomFacilities([])
+                      setPropertyType([])
+                    }} className="link-green-01" style={{ cursor: 'pointer' }}>Reset</div>
+                    <button onClick={() => {
+                      props.benefits.onChange(benefits)
+                      props.room_facilities.onChange(roomFacilities)
+                      props.property_type.onChange(propertyType)
+                    }} type="button" className="btn btn-success">Apply</button>
                   </div>
                 </div>
               </DropdownMenu>
@@ -538,17 +573,35 @@ const Filters = () => {
   )
 }
 
-const Sidebar = () => {
+const Sidebar = (props: {
+  selectedSortBy: string
+  updateSelectedSortBy: (value: string) => void
+  sortBy: SortBy[]
+  benefits: {
+    values: string[]
+    onChange: (values: string[]) => void
+  }
+}) => {
+  const sidebarFilters = ['Book without credit card', 'Breakfast included', 'Free cancellation', 'All-inclusive', 'Breakfast & dinner included', 'No prepayment']
+  const { sortBy, selectedSortBy, updateSelectedSortBy, benefits } = props
+  const [allBenefits, setAllBenefits] = useState<boolean>(false)
+
+  useEffect(() => {
+    benefits.onChange(allBenefits ? sidebarFilters : [])
+  }, [allBenefits])
+
+
   return (
     <div className="search-hotel__sidemenu">
-      <div className="search-hotel__sidemenu-map">
+      {/* TODO: Enable this feature once the design or request has been fixed */}
+      {/* <div className="search-hotel__sidemenu-map">
         <BlurPlaceholderImage src={sidemenuMapImage} alt="Trending City" width={265} height={117} />
         <div className="search-hotel__sidemenu-map-overlay"></div>
         <button className="search-hotel__sidemenu-map-button btn btn-sm btn-success">
           <SVGIcon src={Icons.Upload} width={20} height={20} />
           Upload
         </button>
-      </div>
+      </div> */}
       <div className="search-hotel__sidemenu-filter">
         <div className="search-hotel__sidemenu-filter-block">
           <a className="search-hotel__sidemenu-filter-head" data-bs-toggle="collapse" href="#popularFilterCollapse" role="button" aria-expanded="true" aria-controls="popularFilterCollapse">
@@ -558,32 +611,24 @@ const Sidebar = () => {
           <div id="popularFilterCollapse" className="collapse show search-hotel__sidemenu-filter-block">
             <div className="search-hotel__sidemenu-filter-item form-check">
               <input type="checkbox" id="filterInputAll" className="form-check-input" defaultChecked />
-              <label htmlFor="filterInputAll" className="form-check-label">All</label>
+              <input type="checkbox" id={`sidebar-benefits-all`} className="form-check-input" checked={allBenefits} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                const checked = e.target.checked
+                setAllBenefits(checked)
+              }} />
+              <label htmlFor={`sidebar-benefits-all`} className="form-check-label">All</label>
             </div>
-            <div className="search-hotel__sidemenu-filter-item form-check">
-              <input type="checkbox" id="filterInput1" className="form-check-input" />
-              <label htmlFor="filterInput1" className="form-check-label">Book without credit card</label>
-            </div>
-            <div className="search-hotel__sidemenu-filter-item form-check">
-              <input type="checkbox" id="filterInput2" className="form-check-input" />
-              <label htmlFor="filterInput2" className="form-check-label">Breakfast included</label>
-            </div>
-            <div className="search-hotel__sidemenu-filter-item form-check">
-              <input type="checkbox" id="filterInput3" className="form-check-input" />
-              <label htmlFor="filterInput3" className="form-check-label">Free cancellation</label>
-            </div>
-            <div className="search-hotel__sidemenu-filter-item form-check">
-              <input type="checkbox" id="filterInput4" className="form-check-input" />
-              <label htmlFor="filterInput4" className="form-check-label">All-inclusive</label>
-            </div>
-            <div className="search-hotel__sidemenu-filter-item form-check">
-              <input type="checkbox" id="filterInput5" className="form-check-input" />
-              <label htmlFor="filterInput5" className="form-check-label">Breakfast & dinner included</label>
-            </div>
-            <div className="search-hotel__sidemenu-filter-item form-check">
-              <input type="checkbox" id="filterInput6" className="form-check-input" />
-              <label htmlFor="filterInput6" className="form-check-label">No prepayment</label>
-            </div>
+            {sidebarFilters.map((value, index) => (
+              <div key={index} className="search-hotel__sidemenu-filter-item form-check">
+                <input type="checkbox" id={`sidebar-benefits-${index}`} className="form-check-input" checked={benefits.values.includes(value)} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                  const checked = e.target.checked
+                  let values = benefits.values
+                  if (checked) values = !values.includes(value) ? [...values, value] : values
+                  else values = values.filter((v) => v != value)
+                  benefits.onChange(values)
+                }} />
+                <label htmlFor={`sidebar-benefits-${index}`} className="form-check-label">{value}</label>
+              </div>
+            ))}
           </div>
         </div>
         <div className="search-hotel__sidemenu-filter-block">
@@ -592,47 +637,15 @@ const Sidebar = () => {
             <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
           </a>
           <div id="sortFilterCollapse" className="collapse show search-hotel__sidemenu-filter-block">
-            <div className="search-hotel__sidemenu-filter-item form-check">
-              <input type="radio" id="filterSort1" name="filterSort" className="form-check-input" defaultChecked />
-              <label htmlFor="filterSort1" className="form-check-label">Recommended</label>
-            </div>
-            <div className="search-hotel__sidemenu-filter-item form-check">
-              <input type="radio" id="filterSort2" name="filterSort" className="form-check-input" />
-              <label htmlFor="filterSort2" className="form-check-label">Price (lowest first)</label>
-            </div>
-            <div className="search-hotel__sidemenu-filter-item form-check">
-              <input type="radio" id="filterSort3" name="filterSort" className="form-check-input" />
-              <label htmlFor="filterSort3" className="form-check-label">Price (highest first)</label>
-            </div>
-            <div className="search-hotel__sidemenu-filter-item form-check">
-              <input type="radio" id="filterSort4" name="filterSort" className="form-check-input" />
-              <label htmlFor="filterSort4" className="form-check-label">Rating (highest first)</label>
-            </div>
-            <div className="search-hotel__sidemenu-filter-item form-check">
-              <input type="radio" id="filterSort5" name="filterSort" className="form-check-input" />
-              <label htmlFor="filterSort5" className="form-check-label">Hotel star (highest first)</label>
-            </div>
+            {sortBy.map((item, index) => (
+              <div key={index} className="search-hotel__sidemenu-filter-item form-check">
+                <input type="radio" id={`filter-sort-${item.name}`} name="filter-sort" className="form-check-input" value={item.name} checked={item.name === selectedSortBy} onChange={(e: React.ChangeEvent<HTMLInputElement>) => updateSelectedSortBy(e.target.value)} />
+                <label htmlFor={`filter-sort-${item.name}`} className="form-check-label">{item.display}</label>
+              </div>
+            ))}
           </div>
         </div>
       </div>
-    </div>
-  )
-}
-
-const HotelList = () => {
-  const hotels = [
-    { image: Images.Placeholder, name: 'Sheraton Makkah Jabal Al Kaaba Hotel', location: 'Hotel in Ayjad, Makkah', price: { amount: '$ 350.00', description: 'night' }, linkURL: '/hotel-details' },
-    { image: Images.Placeholder, name: 'Sheraton Makkah Jabal Al Kaaba Hotel', location: 'Hotel in Ayjad, Makkah', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-    { image: Images.Placeholder, name: 'Sheraton Makkah Jabal Al Kaaba Hotel', location: 'Hotel in Ayjad, Makkah', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-    { image: Images.Placeholder, name: 'Sheraton Makkah Jabal Al Kaaba Hotel', location: 'Hotel in Ayjad, Makkah', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-    { image: Images.Placeholder, name: 'Sheraton Makkah Jabal Al Kaaba Hotel', location: 'Hotel in Ayjad, Makkah', price: { amount: '$ 350.00', description: 'night' }, linkURL: '#' },
-  ]
-
-  return (
-    <div className="search-hotel__content-list">
-      {hotels.map((hotels, index) => (
-        <HotelCard {...hotels} key={index} />
-      ))}
     </div>
   )
 }

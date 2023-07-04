@@ -13,10 +13,10 @@ interface HotelCardProps {
     amount: string
     description: string
   },
+  star?: number
 }
 
-const HotelCard = (props: HotelCardProps) => {
-  const { image, name, linkURL, location, price } = props
+const HotelCard = ({ image, name, linkURL, location, price, star }: HotelCardProps) => {
 
   return (
     <div className="search-hotel__hotel">
@@ -36,14 +36,12 @@ const HotelCard = (props: HotelCardProps) => {
             <div className="search-hotel__hotel-content__header--location">{location}</div>
           </div>
           <div className="search-hotel__hotel-content__header-row">
-            <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
-            <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
-            <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
-            <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
-            <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
+            {star && Array.from(Array(Math.round(star)).keys()).map((index) => (
+              <SVGIcon key={index} src={Icons.Star} width={24} height={24} color="#EECA32" />
+            ))}
           </div>
           <div className="search-hotel__hotel-content__header-row">
-            <div className="search-hotel__hotel-content__header-chips">4.9</div>
+            <div className="search-hotel__hotel-content__header-chips">{star || '5'}</div>
             <div className="search-hotel__hotel-content__header--overall">Good</div>
           </div>
         </div>

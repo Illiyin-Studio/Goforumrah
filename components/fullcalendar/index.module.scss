@@ -1,0 +1,110 @@
+.wrapper {
+  --fc-border-color: var(--bs-neutral-separator);
+  --fc-highlight-color: var(--bs-green-06);
+
+  [class~=fc-header-toolbar] {
+    margin-bottom: 1rem;
+  }
+
+  [class~=fc-toolbar-title] {
+    color: var(--bs-neutral-primary);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 120%;
+  }
+
+  [class~=fc-prev-button],
+  [class~=fc-next-button] {
+    background-color: transparent !important;
+    color: var(--bs-green-01) !important;
+    padding: 0;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.view {
+  padding: 1.25rem;
+
+  [class~=fc-highlight] {
+    border: 1px dashed var(--bs-green-01);
+  }
+}
+
+.dayHeader {
+  [class~=fc-scrollgrid-sync-inner] {
+    text-align: left;
+  }
+
+  [class~=fc-col-header-cell-cushion] {
+    padding: 0.5rem 0.75rem;
+    color: var(--bs-neutral-subtle);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+}
+
+.dayCell {
+  position: relative;
+  aspect-ratio: 4/3;
+
+  &[class~=fc-day-other] {
+    [class~=fc-daygrid-day-top] {
+      opacity: 1;
+
+      [class~=fc-daygrid-day-number] {
+        color: var(--bs-neutral-subtle);
+      }
+    }
+  }
+
+  &[class~=fc-day-today] {
+    background-color: transparent !important;
+  }
+
+  [class~=fc-daygrid-day-frame] {
+    position: relative;
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  [class~=fc-daygrid-day-top] {
+    flex-direction: row !important;
+  }
+
+  [class~=fc-daygrid-day-number] {
+    padding: 0;
+    color: var(--bs-dark);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+
+  [class~=fc-daygrid-day-events] {
+    margin-top: auto;
+  }
+
+  [class~=fc-custom-event-counter] {
+    overflow: hidden;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bs-blue-whale-01);
+    border: none;
+    color: var(--neutral-white, #FFF);
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 22px;
+  }
+}

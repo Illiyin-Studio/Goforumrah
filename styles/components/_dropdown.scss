@@ -59,6 +59,10 @@
     &--border:not(:last-child) {
       border-bottom: 1px solid $neutral-separator;
     }
+
+    &--border-all {
+      border-bottom: 1px solid $neutral-separator;
+    }
   }
 
   &__option-icon {
