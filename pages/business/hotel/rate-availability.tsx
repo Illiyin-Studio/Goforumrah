@@ -1,7 +1,7 @@
 import Layout from "@/components/layout"
 import AdminLayout from "@/components/admin/layout_business"
 import { useState } from "react"
-import CustomFullCalendar from '@/components/fullcalendar'
+import OpenAndCloseRoomCalendar from "@/components/fullcalendar/openAndCloseRoom"
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import SVGIcon from "@/components/elements/icons"
 import { BlurPlaceholderImage } from '@/components/elements/images'
@@ -15,7 +15,7 @@ export default function GuestReviewBusiness() {
                 <div className="container my-5">
                     <div className="row">
                         <div className="col">
-                            <CustomFullCalendar />
+                            <OpenAndCloseRoomCalendar />
                         </div>
                     </div>
                 </div>
