@@ -5,15 +5,18 @@ import { BlurPlaceholderImage } from "@/components/elements/images"
 import SVGIcon from '@/components/elements/icons'
 
 interface carTransferCardProps {
-  image: StaticImageData | string,
-  name: string,  
-  location: string,
-  price: string,
-  linkURL: string,
+  image: StaticImageData | string
+  name: string
+  location: string
+  price: string
+  linkURL: string
+  seats?: number
+  transmission?: string
+  fuelType?: string
 }
 
 const carTransferCard = (props: carTransferCardProps) => {
-  const { image, name, location, price, linkURL } = props
+  const { image, name, location, price, linkURL, seats, transmission, fuelType } = props
 
   return (
     <div className="search-transfer__car">
@@ -27,18 +30,18 @@ const carTransferCard = (props: carTransferCardProps) => {
           </div>
           <div className="search-transfer__car-features">
             <div className="search-transfer__car-features-item">
-              <SVGIcon src={Icons.FacilitiesMoney} width={20} height={20} />
-              <div>Pay at Hotel</div>
+              <SVGIcon src={Icons.User} width={20} height={20} />
+              <div>{seats || 2} seats</div>
             </div>
             <div className="search-transfer__car-features-item--dots"></div>
             <div className="search-transfer__car-features-item">
-              <SVGIcon src={Icons.FacilitiesRestauran} width={20} height={20} />
-              <div>Free Breakfast</div>
+              <SVGIcon src={Icons.Setting} width={20} height={20} />
+              <div>{transmission || '-'}</div>
             </div>
             <div className="search-transfer__car-features-item--dots"></div>
             <div className="search-transfer__car-features-item">
-              <SVGIcon src={Icons.FacilitiesWifi} width={20} height={20} />
-              <div>Free Wifi</div>
+              <SVGIcon src={Icons.GasPump} width={20} height={20} />
+              <div>{fuelType || '-'}</div>
             </div>
             <div className="search-transfer__car-features-item--dots"></div>
             <div className="search-transfer__car-features-item">3+</div>
@@ -47,11 +50,11 @@ const carTransferCard = (props: carTransferCardProps) => {
         <div className="search-transfer__car-footer">
           <div className="search-transfer__car-price">
             <h6>{price}</h6>
-            <p className="search-transfer__car-price-range">/day</p>
+            <p className="search-transfer__car-price-range">/ day</p>
           </div>
           <Link href={linkURL} className="btn btn-sm btn-success">Select</Link>
         </div>
-      </div>            
+      </div>
     </div>
   )
 }
