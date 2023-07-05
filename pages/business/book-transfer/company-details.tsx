@@ -119,7 +119,7 @@ const companyDetails = () => {
                 <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Save & Close</button>
               </a>
               <Link href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-                <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Yes, Complete step</button>
+                <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text'>Yes, Complete step</button>
               </Link>
             </div>
         </div>
