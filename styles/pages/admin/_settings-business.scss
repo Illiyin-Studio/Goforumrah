@@ -243,6 +243,96 @@
     }
 }
 
+.admin-linked-device {
+    &__content {
+        &-header {
+            display: flex;
+            flex-direction: column;
+            gap: toRem(4);
+
+            &--subtitle {
+                color: $neutral-primary;
+                font-size: $font-size-lg;
+            }
+        }
+
+        &-item {
+            display: flex;
+            border-bottom: toRem(1) solid $neutral-separator;
+            gap: toRem(16);
+            padding: toRem(24) 0;
+
+            &-wrapper {
+                display: flex;
+                flex-direction: column;
+            }
+        }
+
+        &-platform {
+            display: flex;
+            align-items: center;
+            max-width: toRem(233);
+            gap: toRem(24);
+            width: 100%;
+
+            &-name {
+                color: $neutral-primary;
+                font-size: $font-size-base;
+                font-weight: $font-weight-bold;
+            }
+
+            &--rounded {
+                width: toRem(40);
+                height: toRem(40);
+                border-radius: 50%;
+                background: $green-05;
+            }
+        }
+
+        &-info {
+            display: flex;
+            gap: toRem(16);
+            width: 100%;
+
+            &-location {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+                max-width: toRem(138);
+                gap: toRem(4);
+
+                &--name {
+                    color: $neutral-primary;
+                    font-size: $font-size-base;
+                    font-weight: $font-weight-semibold;
+                }
+
+                &--date {
+                    color: $neutral-primary;
+                    font-size: $font-size-sm;
+                    font-weight: $font-weight-base
+                }
+            }
+
+            &-status {
+                display: flex;
+                align-items: center;
+                height: fit-content;
+                color: $success-main;
+                font-weight: $font-weight-semibold;
+                gap: toRem(4);
+                width: 100%;
+
+                &--out {
+                    color: $danger-main;
+                    font-size: $font-size-base;
+                    font-weight: $font-weight-bold;
+                }
+            }
+        }
+    }
+}
+
 .container {
     &-menusettings {
         max-width: toRem(1120);

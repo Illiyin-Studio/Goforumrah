@@ -38,6 +38,7 @@ export enum Icons {
   Compas = "/images/icons/compas_icon.svg",
   DownRight = "/images/icons/down_right_icon.svg",
   Door = "/images/icons/door_icon.svg",
+  Dot = "/images/icons/dot.svg",
   Download = "/images/icons/download_icon.svg",
   DoubleChevronRight = "/images/icons/double_chevron_right.svg",
   Eye = "/images/icons/eye_icon.svg",
