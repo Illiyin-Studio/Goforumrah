@@ -1,0 +1,252 @@
+.admin-menu-settings {
+    &__content {
+        display: flex;
+        flex-direction: column;
+        background-color: $white;
+        width: 100%;
+        padding: toRem(24);
+        gap: toRem(32);
+        border-radius: toRem(16);
+
+        &-modal {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: $white;
+            width: 100%;
+            padding: toRem(24) toRem(120);
+            gap: toRem(32);
+            border-radius: toRem(16);
+        }
+
+        &-manage {
+            display: flex;
+            flex-direction: column;
+            background-color: $white;
+            width: 100%;
+            padding: toRem(24);
+            gap: toRem(32);
+            border-radius: toRem(16);
+        }
+    }
+}
+
+.admin-change-password {
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: toRem(32);
+
+        &-top {
+            display: flex;
+            align-items: flex-start;
+            gap: toRem(40);
+        }
+
+        &-bottom {
+            display: flex;
+            justify-content: flex-end;
+
+            .btn.btn-password {
+                width: 100%;
+                max-width: toRem(228);
+            }
+
+        }
+
+        &-require {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            gap: toRem(16);
+            max-width: toRem(292);
+
+            &-wrapper {
+                display: flex;
+                flex-direction: column;
+                gap: toRem(8);
+            }
+
+            &-desc {
+                color: $neutral-primary;
+                font-size: $font-size-lg;
+                font-weight: $font-weight-bold;
+            }
+
+            &-item {
+                display: flex;
+                align-items: center;
+                gap: toRem(8);
+
+                &--icon {
+                    color: $green-01;
+                }
+            }
+        }
+
+        &-form {
+            display: flex;
+            flex-direction: column;
+            gap: toRem(16);
+        }
+
+    }
+
+    &__modal {
+        &-header {
+            display: flex;
+            background-color: $success-surface;
+            padding: toRem(12);
+            border-radius: toRem(120);
+        }
+
+        &-content {
+            text-align: center;
+
+            &-subtitle {
+                color: $neutral-secondary;
+
+                &--bold {
+                    font-weight: $font-weight-semibold;
+                    color: $neutral-primary;
+                }
+            }
+        }
+    }
+}
+
+.admin-manage-user {
+
+    &__dropdown {
+
+        &-toggle {
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-end;
+            color: $green-01;
+            font-size: $font-size-base;
+            font-weight: $font-weight-bold;
+        }
+
+        &.custom-dropdown-menu__option {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: nowrap;
+            max-width: 100%;
+            padding: toRem(12) toRem(20);
+            gap: toRem(12);
+            color: $neutral-primary;
+
+            &--danger {
+                color: $danger-main;
+            }
+
+        }
+
+        &.custom-dropdown-menu__option:not(:last-child) {
+            border-bottom: 1px solid $neutral-separator ;
+        }
+
+        &.dropdown-toggle-arrow {
+            &.react-svg {
+                color: $green-01;
+            }
+        }
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        &-header {
+            display: flex;
+            flex-direction: column;
+            gap: toRem(4);
+
+            &--subtitle {
+                color: $neutral-primary;
+                font-size: $font-size-lg;
+            }
+        }
+
+
+        &-table {
+            padding: toRem(24) toRem(8) !important;
+
+            &-head {
+                font-weight: $font-weight-semibold;
+                color: $neutral-primary;
+            }
+
+            &-head:last-child {
+                display: flex;
+                flex-direction: row;
+                justify-content: flex-end;
+            }
+
+            &-row:not(:last-child) {
+                border-bottom: toRem(1) solid $neutral-separator
+            }
+
+            &-customer {
+                display: flex;
+                flex-direction: column;
+                gap: toRem(2);
+
+                &-wrapper {
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+                    gap: toRem(8);
+                }
+
+                &-name {
+                    color: $neutral-primary;
+                    font-size: $font-size-base;
+                    font-weight: $font-weight-bold;
+                }
+
+                &-desc {
+                    color: $neutral-subtle;
+                    font-size: $font-size-sm;
+                    font-weight: $font-weight-base;
+                }
+
+                &--rounded {
+                    width: toRem(24);
+                    height: toRem(24);
+                    border-radius: toRem(40) !important;
+                    background-color: $green-05;
+                }
+            }
+
+            &-desc {
+                color: $neutral-subtle;
+                font-size: $font-size-base;
+                font-weight: $font-weight-base;
+            }
+        }
+
+    }
+
+    &.table {
+        margin-bottom: unset;
+
+        thead {
+            th.admin-manage-user__content-table-head {
+                padding: 0 toRem(8);
+            }
+        }
+    }
+}
+
+.container {
+    &-menusettings {
+        max-width: toRem(1120);
+        padding: 0;
+        width: 100%;
+    }
+}

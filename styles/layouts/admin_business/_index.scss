@@ -11,7 +11,15 @@
     min-height: calc(100vh - 92px);
     background-color: $neutral-light;
 
-    & > .container {
+    &-full {
+      margin-top: 0;
+      margin-inline: auto;
+      padding: toRem(24);
+      min-height: calc(100vh - 92px);
+      background-color: $neutral-light;
+    }
+
+    &>.container {
       padding-right: 0;
       padding-left: 0;
     }
