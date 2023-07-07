@@ -2,26 +2,38 @@ import React from 'react'
 import Header from './header'
 import Breadcrumb from './breadcrumb'
 import Sidebar from './sidebar'
+import { useSession } from 'next-auth/react'
 
 interface IProps {
   children: React.ReactNode
   activeMenu?: string
+  header?: {
+    title?: string
+    url?: string
+  }
+  breadcrumb?: { text: string, url?: string }[]
 }
 
-const Layout = (props: IProps) => {
-  return (
+const Layout = ({ children, activeMenu, header, breadcrumb }: IProps) => {
+  const { data, status } = useSession()
+
+  return status === 'loading' ? (
     <>
-      <Header />
-      <Breadcrumb />
+      <div style={{ height: 'calc(100vh - 80px)', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>Loading...</div>
+    </>
+  ) : (
+    <div className="bg-neutral-light">
+      <Header {...header} />
+      {!!breadcrumb?.length && <Breadcrumb />}
       <div className="container">
         <div className="user-layout">
-          <Sidebar activeMenu={props.activeMenu} />
+          <Sidebar activeMenu={activeMenu} data={data} />
           <div className="user-layout-content">
-            {props.children}
+            {children}
           </div>
         </div>
       </div>
-    </>
+    </div>
   )
 }
 

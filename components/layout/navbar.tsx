@@ -41,7 +41,7 @@ const Navbar = (props: IProps) => {
           {lightMode && (
             <Image src={logoTextDark} alt="GoForUmrah" height={26} />
           )}
-          {!lightMode && (            
+          {!lightMode && (
             <Image src={logoText} alt="GoForUmrah" height={26} />
           )}
         </Link>
@@ -65,23 +65,23 @@ const Navbar = (props: IProps) => {
           <div className="ms-auto d-flex gap-5 align-items-center">
             {(showCurrency && isAuthenticated) && (
               <>
-                <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark': ''}`}>
+                <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark' : ''}`}>
                   <div>USD</div>
                 </div>
                 <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>
               </>
             )}
 
-            <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark': ''}`}>
+            <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark' : ''}`}>
               <SVGIcon src={Icons.Globe} height={24} width={24} />
               <div>En</div>
             </div>
 
             {(showNotification && isNotAuthenticated) && (
               <>
-                <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>                
-                <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark': ''}`}>
-                  <SVGIcon src={Icons.Bell} height={24} width={24} />                  
+                <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>
+                <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark' : ''}`}>
+                  <SVGIcon src={Icons.Bell} height={24} width={24} />
                 </div>
               </>
             )}
@@ -103,10 +103,10 @@ const Navbar = (props: IProps) => {
             {isAuthenticated && (
               <>
                 <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>
-                <Link className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark': ''}`} href="#">
+                <Link className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark' : ''}`} href="#">
                   <SVGIcon src={Icons.Heart} height={24} width={24} />
                 </Link>
-                <Link className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark': ''}`} href="#">
+                <Link className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark' : ''}`} href="#">
                   <SVGIcon src={Icons.Bell} height={24} width={24} />
                 </Link>
                 <div className="custom-dropdown">
@@ -126,17 +126,17 @@ const Navbar = (props: IProps) => {
                         <SVGIcon src={Icons.Pencil} height={20} width={20} />
                       </Link>
                     </div>
-                    <Link href="/manage-booking" className="navbar__dropdown-menu-link">
+                    <Link href="/user" className="navbar__dropdown-menu-link">
                       <SVGIcon src={Icons.Box} width={20} height={20} />
                       <p>My booking</p>
                       <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="navbar__dropdown-menu-link--arrow" />
                     </Link>
-                    <Link href="#" className="navbar__dropdown-menu-link">
+                    <Link href="/user/review" className="navbar__dropdown-menu-link">
                       <SVGIcon src={Icons.StarOutline} width={20} height={20} />
                       <p>My review</p>
                       <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="navbar__dropdown-menu-link--arrow" />
                     </Link>
-                    <Link href="/manage-account" className="navbar__dropdown-menu-link">
+                    <Link href="/user/account" className="navbar__dropdown-menu-link">
                       <SVGIcon src={Icons.Setting} width={20} height={20} />
                       <p>Account setting</p>
                       <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="navbar__dropdown-menu-link--arrow" />
