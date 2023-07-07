@@ -16,6 +16,9 @@ const CustomFullCalendar = () => {
           select={({ start, end, view }) => {
             // console.log(start, end, view);
           }}
+          viewHeight={'auto'}
+          height={'auto'}
+          contentHeight={'auto'}
           fixedWeekCount={false}
           headerToolbar={{
             start: 'prev',
