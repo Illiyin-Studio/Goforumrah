@@ -32,13 +32,13 @@ $raw-sienna: #d98352;
 $carnelian: #AA2E20;
 // scss-docs-end accent-color-variables
 
-// scss-docs-start info-color-variables
+// scss-docs-start success-color-variables
 $success-main: #74cc50;
 $success-surface: #f9fef8;
 $success-border: #d0f3c3;
 $success-hover: #60b63e;
 $success-pressed: #3a6d25;
-// scss-docs-end info-color-variables
+// scss-docs-end success-color-variables
 
 // scss-docs-start info-color-variables
 $info-main: #475bca;
@@ -104,6 +104,11 @@ $custom-colors: (
   "minion-yellow": $minion-yellow,
   "raw-sienna": $raw-sienna,
   "carnelian": $carnelian,
+  "success-main": $success-main,
+  "success-surface": $success-surface,
+  "success-border": $success-border,
+  "success-hover": $success-hover,
+  "success-pressed": $success-pressed,
   "info-main": $info-main,
   "info-surface": $info-surface,
   "info-border": $info-border,
