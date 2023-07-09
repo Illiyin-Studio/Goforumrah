@@ -257,6 +257,10 @@ label {
   background-position: calc(100% - 16px) center;
   background-size: toRem(20);
 
+  &--acc-setting{
+    background-image: url("../../public/images/icons/percent_icon.svg") !important;
+  }
+
   &:focus {
     box-shadow: none;
   }
@@ -316,6 +320,10 @@ label {
     color: $neutral-subtle;
     @extend .fs-base;
     font-weight: 400;
+
+    &--acc{
+      padding: 0.975rem  1rem !important;
+    }
   }
 }
 

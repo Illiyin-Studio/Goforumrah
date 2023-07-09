@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import Layout from '@/components/layout'
 import React from 'react'
 import Navbar from '@/components/layout/navbar'
@@ -10,6 +9,15 @@ import SVGIcon from '@/components/elements/icons'
 import { Icons, Images, Services } from '@/types/enums'
 import { useState } from "react"
 import carImage from 'assets/images/car_details_image_2.png'
+import { useRouter } from 'next/router';
+import { signOut, useSession } from 'next-auth/react';
+import logoTextDark from '@/assets/images/logo_text_dark.svg';
+import Image from 'next/image';
+import logoText from '@/assets/images/logo_text.svg';
+import ServiceTabs from '@/components/serviceTabs';
+import DropdownMenu from '@/components/admin/layout_business-account';
+// import CreateAccountModal from '../admin/layout_business-account/modals/createAccount';
+// import LoginModal from '../admin/layout_business-account/modals/login';
 
 export default function LocationManagement() {
   return (
