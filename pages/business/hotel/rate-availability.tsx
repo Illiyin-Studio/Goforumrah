@@ -12,7 +12,6 @@ export default function RateAvailabilityBusiness() {
     const [showMonthDropdown, setShowMonthDropdown] = useState<boolean>(false)
     const [showTimeSpanDropdown, setShowTimeSpanDropdown] = useState<boolean>(false)
 
-
     return (
         <Layout>
             <AdminLayout>
