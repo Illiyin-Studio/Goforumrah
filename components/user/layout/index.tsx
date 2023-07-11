@@ -12,9 +12,10 @@ interface IProps {
     url?: string
   }
   breadcrumb?: { text: string, url?: string }[]
+  hideSidebar?: boolean
 }
 
-const Layout = ({ children, activeMenu, header, breadcrumb }: IProps) => {
+const Layout = ({ children, activeMenu, header, breadcrumb, hideSidebar }: IProps) => {
   const { data, status } = useSession()
 
   return status === 'loading' ? (
@@ -27,7 +28,9 @@ const Layout = ({ children, activeMenu, header, breadcrumb }: IProps) => {
       {!!breadcrumb?.length && <Breadcrumb />}
       <div className="container">
         <div className="user-layout">
-          <Sidebar activeMenu={activeMenu} data={data} />
+          {!hideSidebar && (
+            <Sidebar activeMenu={activeMenu} data={data} />
+          )}
           <div className="user-layout-content">
             {children}
           </div>

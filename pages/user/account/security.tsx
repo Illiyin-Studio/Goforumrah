@@ -1,0 +1,62 @@
+import Layout from '@/components/layout'
+import Navbar from '@/components/layout/navbar'
+import Footer from '@/components/layout/footer'
+import UserLayout from '@/components/user/layout'
+import React, { useEffect, useState } from 'react'
+import SVGIcon from '@/components/elements/icons'
+import { Icons, Images, Services } from '@/types/enums'
+import Sidebar from '@/components/user/account/sidebar'
+import Link from 'next/link'
+
+const AccountSecurity = () => {
+  const [loading, setLoading] = useState<boolean>(false)
+
+  return (
+    <Layout>
+      <Navbar showCurrency={true} hideAuthButtons={true} />
+      <UserLayout hideSidebar={true} header={{ title: 'Account Settings', url: '/user/account' }}>
+        {loading ? (
+          <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">Loading...</div>
+        ) : (
+          <div className="search-hotel__wrapper" style={{ padding: 0 }}>
+            <Sidebar activeMenu='security' />
+            <form className="search-hotel__content">
+              <div className="manage-account__card">
+                <div className="manage-account__header">
+                  <h5>Security settings</h5>
+                  <p className="manage-account__card-header-desc">Add or remove payment methods securely to make it easier when you order.</p>
+                </div>
+                <div>
+                  <div className="manage-account__security">
+                    <div className="manage-account__security-text">
+                      <p className="manage-account__security-text-title">Password</p>
+                      <p className="manage-account__security-text-desc">Reset your password regularly to keep your account secure</p>
+                    </div>
+                    <Link href="#" className="manage-account__security-link">Reset password</Link>
+                  </div>
+                  <div className="manage-account__security">
+                    <div className="manage-account__security-text">
+                      <p className="manage-account__security-text-title">Active session</p>
+                      <p className="manage-account__security-text-desc">You will sign you out from all devices except this one. This can take up to 10 minutes</p>
+                    </div>
+                    <Link href="#" className="manage-account__security-link">Signup all account</Link>
+                  </div>
+                  <div className="manage-account__security">
+                    <div className="manage-account__security-text">
+                      <p className="manage-account__security-text-title">Delete account</p>
+                      <p className="manage-account__security-text-desc">Permanently delete your GoForUmrah account</p>
+                    </div>
+                    <Link href="#" className="manage-account__security-link--delete">Delete account</Link>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        )}
+      </UserLayout>
+      <Footer />
+    </Layout>
+  )
+}
+
+export default AccountSecurity

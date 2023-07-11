@@ -1,13 +1,13 @@
-.manage-account{
+.manage-account {
   background: $neutral-light;
 
-  &__wrapper{
+  &__wrapper {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: toRem(24);
   }
 
-  &__box{
+  &__box {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -16,58 +16,60 @@
     background: $white;
     border-radius: toRem(16);
   }
-  &__box-icon{
+  &__box-icon {
     color: $neutral-secondary;
   }
-  &__box-text{
+  &__box-text {
     display: flex;
     flex-direction: column;
     gap: toRem(12);
   }
-  &__box-title{
+  &__box-title {
     font-size: $font-size-xl;
     font-weight: $font-weight-bold;
     color: $neutral-primary;
   }
-  &__box-desc{
+  &__box-desc {
     font-size: $font-size-base;
     font-weight: $font-weight-base;
     color: $neutral-secondary;
   }
 
-  &__card{
+  &__card {
     display: flex;
-    flex-direction: column;    
+    flex-direction: column;
     gap: toRem(24);
     padding: toRem(24);
     background: $white;
     border-radius: toRem(16);
   }
-  &__card-header{
+  &__card-header {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: toRem(4);
     color: $neutral-primary;
-  }  
-  &__card-header-desc{
+  }
+  &__card-header-desc {
     font-size: $font-size-lg;
     font-weight: $font-weight-base;
     color: $neutral-primary;
   }
-  &__card-header-row{
+  &__card-header-row {
     display: flex;
     justify-content: space-between;
   }
 
-  &__form {    
+  &__form {
     display: flex;
     flex-direction: column;
     flex: 1 1 auto;
     gap: toRem(24);
 
-    input {
-      padding: toRem(13) toRem(16);
+    *:not(.PhoneInput) {
+      input {
+        padding: toRem(13) toRem(16);
+      }
     }
 
     &-block {
@@ -99,10 +101,10 @@
       input {
         border: none;
       }
-    }    
-    &-end{
+    }
+    &-end {
       display: flex;
-      align-items: flex-end;      
+      align-items: flex-end;
     }
     &-input {
       position: relative;
@@ -115,7 +117,7 @@
         color: $green-01;
       }
     }
-    &-buttons{
+    &-buttons {
       display: flex;
       justify-content: flex-end;
       gap: toRem(24);
@@ -130,35 +132,35 @@
       color: $neutral-secondary;
     }
   }
-  &__security{
+  &__security {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
     padding: toRem(24) 0;
     gap: toRem(40);
   }
-  &__security-text{
+  &__security-text {
     display: flex;
     flex-direction: column;
     gap: toRem(8);
   }
-  &__security-text-title{
+  &__security-text-title {
     font-size: $font-size-lg;
     font-weight: $font-weight-bold;
     color: $neutral-primary;
   }
-  &__security-text-desc{
+  &__security-text-desc {
     font-size: $font-size-base;
     font-weight: $font-weight-base;
     color: $neutral-secondary;
   }
-  &__security-link{
+  &__security-link {
     color: $green-01;
-    &--delete{
-      color: $danger-main;    
+    &--delete {
+      color: $danger-main;
     }
   }
-  &__tab{
+  &__tab {
     display: flex;
     flex-direction: column;
     gap: toRem(20);
@@ -203,46 +205,45 @@
       }
     }
   }
-  &__tab-header{
+  &__tab-header {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: toRem(4);
   }
-  &__tab-header-title{
+  &__tab-header-title {
     font-size: $font-size-xl;
     font-weight: $font-weight-bold;
     color: $neutral-primary;
   }
-  &__tab-header-subtitle{
+  &__tab-header-subtitle {
     font-size: $font-size-base;
     font-weight: $font-weight-base;
     color: $neutral-secondary;
   }
 
-
-  &__email{
+  &__email {
     padding: toRem(12) 0;
     display: flex;
     align-items: center;
-    &--reservation{
+    &--reservation {
       padding: toRem(24) 0;
       border-bottom: toRem(1) solid $neutral-separator;
     }
   }
-  &__email-label{
+  &__email-label {
     font-size: $font-size-lg !important;
     font-weight: $font-weight-bold !important;
     color: $neutral-primary;
   }
-  &__email-checkbox{
+  &__email-checkbox {
     position: relative;
     top: auto;
     transform: none;
     margin: 0 !important;
     margin-left: auto !important;
   }
-  &__email-reservation{
+  &__email-reservation {
     display: flex;
     flex-direction: column;
     gap: toRem(8);

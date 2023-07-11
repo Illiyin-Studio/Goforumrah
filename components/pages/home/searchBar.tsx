@@ -94,7 +94,7 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
   }, [passenger, passengerHasChanged])
 
   useEffect(() => {
-    setSearch(props.search)
+    setSearch(props.search || '')
   }, [props.search])
 
   useEffect(() => {

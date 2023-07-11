@@ -22,7 +22,7 @@ const Sidebar = ({ activeMenu, data }: IProps) => {
       </div>
 
       <div className="menu">
-        <Link href={'/user/booking'} className={`menu__link ${activeMenu === 'booking' ? 'active' : ''}`}>
+        <Link href={'/user'} className={`menu__link ${activeMenu === 'booking' ? 'active' : ''}`}>
           <SVGIcon className="menu__link-icon" src={Icons.Box} width={20} height={20} />
           <span>My booking</span>
           <SVGIcon className="menu__link-arrow-icon" src={Icons.ArrowRight} width={16} height={16} />
@@ -32,7 +32,7 @@ const Sidebar = ({ activeMenu, data }: IProps) => {
           <span>My review</span>
           <SVGIcon className="menu__link-arrow-icon" src={Icons.ArrowRight} width={16} height={16} />
         </Link>
-        <Link href={'/user/account'} className={`menu__link ${activeMenu === 'settings' ? 'active' : ''}`}>
+        <Link href={'/user/account'} className={`menu__link ${activeMenu === 'account' ? 'active' : ''}`}>
           <SVGIcon className="menu__link-icon" src={Icons.Setting} width={20} height={20} />
           <span>Account Setting</span>
           <SVGIcon className="menu__link-arrow-icon" src={Icons.ArrowRight} width={16} height={16} />

@@ -11,6 +11,7 @@ import { useRouter } from 'next/router';
 import CreateAccountModal from '../modals/createAccount';
 import LoginModal from '../modals/login';
 import { signOut, useSession } from 'next-auth/react';
+import AuthModal from '../modals/auth';
 
 interface IProps {
   children?: React.ReactNode
@@ -95,8 +96,8 @@ const Navbar = (props: IProps) => {
             {isNotAuthenticated && (
               <>
                 <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>
-                <button type="button" className="btn btn-sm btn-outline-success text-white" data-bs-toggle="modal" data-bs-target="#login-modal">Login</button>
-                <button type="button" className="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#create-account-modal">Register</button>
+                <button type="button" className="btn btn-sm btn-outline-success text-white" data-bs-toggle="modal" data-bs-target="#auth-modal">Login</button>
+                <button type="button" className="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#auth-modal">Register</button>
               </>
             )}
 
@@ -151,8 +152,7 @@ const Navbar = (props: IProps) => {
               </>
             )}
 
-            <LoginModal />
-            <CreateAccountModal />
+            <AuthModal />
           </div>
         </div>
       </div>
