@@ -44,7 +44,7 @@ const CareerHero = () => {
         </div>
       </div>
       <div className="career__header-form">
-        <div className="container">
+        <div className="container container-search-career">
           <CareerPageSearchBar />
         </div>
       </div>
@@ -54,41 +54,33 @@ const CareerHero = () => {
 
 const CareerTags = () => {
   return (
-    <div className="container">
+    <div className="container container-tags-career">
       <div className="career__option">
         <div className="career__option-skill">
           <p className="career__option-skill-header">Select Skills</p>
           <div className="career__option-skill-list">
-            <div className="career__option-skill-wrapper">
-              <div className="career__option-skill-tags">Prototyping</div>
-              <div className="career__option-skill-tags">Customer Service</div>
-              <div className="career__option-skill-tags">Marketing</div>
-              <div className="career__option-skill-tags">CRM</div>
-              <div className="career__option-skill-tags">Frontend Developer</div>
-            </div>
-            <div className="career__option-skill-wrapper">
-              <div className="career__option-skill-tags">Coding</div>
-              <div className="career__option-skill-tags">Product Development</div>
-              <div className="career__option-skill-tags">Product Marketing</div>
-              <div className="career__option-skill-tags">Human Resource</div>
-            </div>
+            <div className="career__option-skill-tags">Prototyping</div>
+            <div className="career__option-skill-tags">Customer Service</div>
+            <div className="career__option-skill-tags">Marketing</div>
+            <div className="career__option-skill-tags">CRM</div>
+            <div className="career__option-skill-tags">Frontend Developer</div>
+            <div className="career__option-skill-tags">Coding</div>
+            <div className="career__option-skill-tags">Product Development</div>
+            <div className="career__option-skill-tags">Product Marketing</div>
+            <div className="career__option-skill-tags">Human Resource</div>
           </div>
         </div>
         <div className="search-bar__separator"></div>
         <div className="career__option-team">
           <p className="career__option-team-header">Team</p>
           <div className="career__option-team-list">
-            <div className="career__option-team-wrapper">
-              <div className="career__option-team-tags">Customer Service</div>
-              <div className="career__option-team-tags">Support</div>
-              <div className="career__option-team-tags">Data Science</div>
-            </div>
-            <div className="career__option-team-wrapper">
-              <div className="career__option-team-tags">Engineering</div>
-              <div className="career__option-team-tags">Finance</div>
-              <div className="career__option-team-tags">Leadership</div>
-              <div className="career__option-team-tags">Product</div>
-            </div>
+            <div className="career__option-team-tags">Customer Service</div>
+            <div className="career__option-team-tags">Support</div>
+            <div className="career__option-team-tags">Data Science</div>
+            <div className="career__option-team-tags">Engineering</div>
+            <div className="career__option-team-tags">Finance</div>
+            <div className="career__option-team-tags">Leadership</div>
+            <div className="career__option-team-tags">Product</div>
           </div>
         </div>
       </div>
@@ -193,30 +185,30 @@ const CareerMainContent = () => {
         <div className="career__main-content-bottom-job">
           <div className="career__bottom-content-item">
             <div className="career__bottom-content-item-header">
-              <p className="career__bottom-content-item-header">Senior HR Business Partner</p>
+              <p className="career__bottom-content-item-header">HR Business Partner II (Fintech)</p>
               <div className="career__bottom-content-item-location">
                 <SVGIcon src={Icons.MapPinOutline} width={16} height={16} />
-                <p className="career__bottom-content-item-location">Amsterdam, Netherland</p>
+                <p className="career__bottom-content-item-location">Jeddah, Saudi Arabia</p>
               </div>
             </div>
             <div className="career__option-team-tags">Engineering</div>
           </div>
           <div className="career__bottom-content-item">
             <div className="career__bottom-content-item-header">
-              <p className="career__bottom-content-item-header">Senior HR Business Partner</p>
+              <p className="career__bottom-content-item-header">HR Business Partner I</p>
               <div className="career__bottom-content-item-location">
                 <SVGIcon src={Icons.MapPinOutline} width={16} height={16} />
-                <p className="career__bottom-content-item-location">Amsterdam, Netherland</p>
+                <p className="career__bottom-content-item-location">Manchecster, United Kingdom</p>
               </div>
             </div>
             <div className="career__option-team-tags">Engineering</div>
           </div>
           <div className="career__bottom-content-item">
             <div className="career__bottom-content-item-header">
-              <p className="career__bottom-content-item-header">Senior HR Business Partner</p>
+              <p className="career__bottom-content-item-header">Lead Executive Business Partner</p>
               <div className="career__bottom-content-item-location">
                 <SVGIcon src={Icons.MapPinOutline} width={16} height={16} />
-                <p className="career__bottom-content-item-location">Amsterdam, Netherland</p>
+                <p className="career__bottom-content-item-location">Manchecster, United Kingdom</p>
               </div>
             </div>
             <div className="career__option-team-tags">Engineering</div>
@@ -231,76 +223,78 @@ const CareerMainContent = () => {
 
 const CareerSideContent = () => {
   return (
-    <div className="career__side-content">
-      <div className="career__side-content-item active">
-        <div className="career__side-content-item-header">
-          <p className="career__side-content-item-header">Senior HR Business Partner</p>
-          <div className="career__side-content-item-location">
-            <SVGIcon src={Icons.MapPinOutline} width={16} height={16} />
-            <p className="career__side-content-item-location">Amsterdam, Netherland</p>
+    <div className="career__side-content-wrap">
+      <div className="career__side-content">
+        <div className="career__side-content-item active">
+          <div className="career__side-content-item-header">
+            <p className="career__side-content-item-header">Senior HR Business Partner</p>
+            <div className="career__side-content-item-location">
+              <SVGIcon src={Icons.MapPinOutline} width={16} height={16} />
+              <p className="career__side-content-item-location">Amsterdam, Netherland</p>
+            </div>
           </div>
+          <p className="career__side-content-item-desc">Engineering</p>
         </div>
-        <p className="career__side-content-item-desc">Engineering</p>
-      </div>
-      <div className="career__side-content-item">
-        <div className="career__side-content-item-header">
-          <p className="career__side-content-item-header">Senior HR Business Partner</p>
-          <div className="career__side-content-item-location">
-            <SVGIcon src={Icons.MapPinOutline} width={16} height={16} />
-            <p className="career__side-content-item-location">Amsterdam, Netherland</p>
+        <div className="career__side-content-item">
+          <div className="career__side-content-item-header">
+            <p className="career__side-content-item-header">Senior HR Business Partner</p>
+            <div className="career__side-content-item-location">
+              <SVGIcon src={Icons.MapPinOutline} width={16} height={16} />
+              <p className="career__side-content-item-location">Amsterdam, Netherland</p>
+            </div>
           </div>
+          <p className="career__side-content-item-desc">Engineering</p>
         </div>
-        <p className="career__side-content-item-desc">Engineering</p>
-      </div>
-      <div className="career__side-content-item">
-        <div className="career__side-content-item-header">
-          <p className="career__side-content-item-header">Senior HR Business Partner</p>
-          <div className="career__side-content-item-location">
-            <SVGIcon src={Icons.MapPinOutline} width={16} height={16} />
-            <p className="career__side-content-item-location">Amsterdam, Netherland</p>
+        <div className="career__side-content-item">
+          <div className="career__side-content-item-header">
+            <p className="career__side-content-item-header">Senior HR Business Partner</p>
+            <div className="career__side-content-item-location">
+              <SVGIcon src={Icons.MapPinOutline} width={16} height={16} />
+              <p className="career__side-content-item-location">Amsterdam, Netherland</p>
+            </div>
           </div>
+          <p className="career__side-content-item-desc">Engineering</p>
         </div>
-        <p className="career__side-content-item-desc">Engineering</p>
-      </div>
-      <div className="career__side-content-item">
-        <div className="career__side-content-item-header">
-          <p className="career__side-content-item-header">Senior HR Business Partner</p>
-          <div className="career__side-content-item-location">
-            <SVGIcon src={Icons.MapPinOutline} width={16} height={16} />
-            <p className="career__side-content-item-location">Amsterdam, Netherland</p>
+        <div className="career__side-content-item">
+          <div className="career__side-content-item-header">
+            <p className="career__side-content-item-header">Senior HR Business Partner</p>
+            <div className="career__side-content-item-location">
+              <SVGIcon src={Icons.MapPinOutline} width={16} height={16} />
+              <p className="career__side-content-item-location">Amsterdam, Netherland</p>
+            </div>
           </div>
+          <p className="career__side-content-item-desc">Engineering</p>
         </div>
-        <p className="career__side-content-item-desc">Engineering</p>
-      </div>
-      <div className="career__side-content-item">
-        <div className="career__side-content-item-header">
-          <p className="career__side-content-item-header">Senior HR Business Partner</p>
-          <div className="career__side-content-item-location">
-            <SVGIcon src={Icons.MapPinOutline} width={16} height={16} />
-            <p className="career__side-content-item-location">Amsterdam, Netherland</p>
+        <div className="career__side-content-item">
+          <div className="career__side-content-item-header">
+            <p className="career__side-content-item-header">Senior HR Business Partner</p>
+            <div className="career__side-content-item-location">
+              <SVGIcon src={Icons.MapPinOutline} width={16} height={16} />
+              <p className="career__side-content-item-location">Amsterdam, Netherland</p>
+            </div>
           </div>
+          <p className="career__side-content-item-desc">Engineering</p>
         </div>
-        <p className="career__side-content-item-desc">Engineering</p>
-      </div>
-      <div className="career__side-content-item">
-        <div className="career__side-content-item-header">
-          <p className="career__side-content-item-header">Senior HR Business Partner</p>
-          <div className="career__side-content-item-location">
-            <SVGIcon src={Icons.MapPinOutline} width={16} height={16} />
-            <p className="career__side-content-item-location">Amsterdam, Netherland</p>
+        <div className="career__side-content-item">
+          <div className="career__side-content-item-header">
+            <p className="career__side-content-item-header">Senior HR Business Partner</p>
+            <div className="career__side-content-item-location">
+              <SVGIcon src={Icons.MapPinOutline} width={16} height={16} />
+              <p className="career__side-content-item-location">Amsterdam, Netherland</p>
+            </div>
           </div>
+          <p className="career__side-content-item-desc">Engineering</p>
         </div>
-        <p className="career__side-content-item-desc">Engineering</p>
-      </div>
-      <div className="career__side-content-item">
-        <div className="career__side-content-item-header">
-          <p className="career__side-content-item-header">Senior HR Business Partner</p>
-          <div className="career__side-content-item-location">
-            <SVGIcon src={Icons.MapPinOutline} width={16} height={16} />
-            <p className="career__side-content-item-location">Amsterdam, Netherland</p>
+        <div className="career__side-content-item">
+          <div className="career__side-content-item-header">
+            <p className="career__side-content-item-header">Senior HR Business Partner</p>
+            <div className="career__side-content-item-location">
+              <SVGIcon src={Icons.MapPinOutline} width={16} height={16} />
+              <p className="career__side-content-item-location">Amsterdam, Netherland</p>
+            </div>
           </div>
+          <p className="career__side-content-item-desc">Engineering</p>
         </div>
-        <p className="career__side-content-item-desc">Engineering</p>
       </div>
       <div className="career__side-content-action">
         <a type="button" href="#" className="career__side-content-action-desc">Load More</a>

@@ -2,6 +2,19 @@
 
 .career {
 
+  &__search-bar {
+    &-input {
+      border: none;
+      background: $white;
+      cursor: pointer;
+
+      &::placeholder {
+        color: $neutral-subtle;
+        font-size: $font-size-lg
+      }
+    }
+  }
+
   // Header
   &__header {
     position: relative;
@@ -99,7 +112,8 @@
 
       &-list {
         display: flex;
-        flex-direction: column;
+        flex-direction: row;
+        flex-wrap: wrap;
         gap: toRem(12);
       }
 
@@ -114,7 +128,7 @@
         align-items: flex-start;
         background: $green-06;
         color: $green-01;
-        font-size: $font-size-sm;
+        font-size: $font-size-base;
         font-weight: $font-weight-semibold;
         padding: toRem(4) toRem(16);
         border-radius: toRem(30);
@@ -136,7 +150,8 @@
 
       &-list {
         display: flex;
-        flex-direction: column;
+        flex-direction: row;
+        flex-wrap: wrap;
         gap: toRem(12);
       }
 
@@ -151,13 +166,17 @@
         align-items: flex-start;
         background: $green-06;
         color: $green-01;
-        font-size: $font-size-sm;
+        font-size: $font-size-base;
         font-weight: $font-weight-semibold;
         padding: toRem(4) toRem(16);
         border-radius: toRem(30);
         border: toRem(1) solid $green-01;
       }
 
+    }
+
+    @include media-breakpoint-down(sm) {
+      flex-direction: column;
     }
 
   }
@@ -197,8 +216,15 @@
         width: 100%;
         max-width: toRem(157);
         gap: toRem(16);
+
+        @include media-breakpoint-down(sm) {
+          max-width: 100%;
+        }
       }
 
+      @include media-breakpoint-down(sm) {
+        flex-direction: column;
+      }
     }
 
     &-job {
@@ -221,12 +247,18 @@
         display: flex;
         flex-direction: row;
         gap: toRem(24);
+
+        @include media-breakpoint-down(sm) {
+          flex-direction: column;
+        }
       }
 
       &-responsibilities {
         display: flex;
         flex-direction: column;
         color: $neutral-primary;
+        width: 100%;
+        max-width: toRem(382);
         gap: toRem(16);
       }
 
@@ -250,7 +282,22 @@
         display: flex;
         align-items: flex-start;
         gap: toRem(20);
-        width: 100% ;
+        width: 100%;
+
+        @include media-breakpoint-down(lg) {
+          flex-wrap: wrap;
+        }
+
+        @include media-breakpoint-down(sm) {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+
+        @include media-breakpoint-down(xs-2) {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+
       }
     }
   }
@@ -259,8 +306,18 @@
     max-height: fit-content;
     width: 100%;
     height: 100%;
-    max-width: toRem(265);
     border-radius: toRem(16);
+
+    &-wrap {
+      max-height: fit-content;
+      width: 100%;
+      height: 100%;
+      max-width: toRem(265);
+
+      @include media-breakpoint-down(md) {
+        max-width: toRem(1120);
+      }
+    }
 
     &-action {
       display: flex;
@@ -321,7 +378,7 @@
         color: $neutral-subtle;
         font-size: $font-size-sm;
         font-weight: $font-weight-base;
-        color: var(--neutral-subtle, #9E9E9E);
+        color: $neutral-subtle;
         gap: toRem(4);
       }
 
@@ -339,11 +396,28 @@
           color: $green-01;
         }
       }
+
+      @include media-breakpoint-down(md) {
+        &:last-child {
+          border-bottom: 0;
+        }
+      }
     }
 
     &-item:first-child {
       border-top-left-radius: toRem(16);
       border-top-right-radius: toRem(16);
+    }
+
+    @include media-breakpoint-down(md) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: toRem(2) solid $neutral-separator;
+    }
+
+    @include media-breakpoint-down(xs-2) {
+      display: grid;
+      grid-template-columns: 1fr;
     }
 
   }
@@ -387,6 +461,7 @@
       align-items: flex-start;
       gap: toRem(24);
       align-self: stretch;
+
     }
 
     &-item {
@@ -442,10 +517,21 @@
 }
 
 .container {
+
+  &-tags-career,
+  &-search-career,
+  &-content {
+    max-width: toRem(1120);
+  }
+
   &-content {
     display: flex;
     gap: toRem(20);
     padding-top: toRem(40);
     padding-bottom: toRem(80);
+
+    @include media-breakpoint-down(md) {
+      flex-direction: column;
+    }
   }
 }

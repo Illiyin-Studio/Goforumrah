@@ -1423,7 +1423,7 @@ export const CareerPageSearchBar = () => {
       <div className="search-bar__item search-bar__item--grow">
         <div className="search-bar__field">
           <SVGIcon src={Icons.Search} width={20} height={20} />
-          <div>Search for jobs by title or keyboard</div>
+          <input className="career__search-bar-input" type="text" placeholder="Search for jobs by title or keyboard" />
         </div>
       </div>
       <div className="search-bar__separator"></div>
