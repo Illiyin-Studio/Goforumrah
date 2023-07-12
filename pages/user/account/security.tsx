@@ -7,19 +7,50 @@ import SVGIcon from '@/components/elements/icons'
 import { Icons, Images, Services } from '@/types/enums'
 import Sidebar from '@/components/user/account/sidebar'
 import Link from 'next/link'
+import { useSession } from 'next-auth/react'
+import { callAPI } from '@/lib/axiosHelper'
 
 const AccountSecurity = () => {
+  const { data: session, status } = useSession()
+
   const [loading, setLoading] = useState<boolean>(false)
+  const [error, setError] = useState<string>()
+
+  useEffect(() => {
+    setLoading(true)
+
+    if (!(status === 'authenticated') || !session) return
+
+    setLoading(false)
+  }, [status])
+
+  const removeActiveSession = async () => {
+    setLoading(true)
+
+    const payload = {
+      id_customer: session.user.id
+    }
+
+    const { ok, status, error } = await callAPI('/customer/remove-active-session', 'POST', payload, true)
+
+    if (ok) {
+
+    } else {
+      setError(error || 'Unknown error')
+    }
+
+    setLoading(false)
+  }
 
   return (
     <Layout>
       <Navbar showCurrency={true} hideAuthButtons={true} />
       <UserLayout hideSidebar={true} header={{ title: 'Account Settings', url: '/user/account' }}>
-        {loading ? (
-          <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">Loading...</div>
-        ) : (
-          <div className="search-hotel__wrapper" style={{ padding: 0 }}>
-            <Sidebar activeMenu='security' />
+        <div className="search-hotel__wrapper" style={{ padding: 0 }}>
+          <Sidebar activeMenu='security' />
+          {loading ? (
+            <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">Loading...</div>
+          ) : (
             <form className="search-hotel__content">
               <div className="manage-account__card">
                 <div className="manage-account__header">
@@ -32,27 +63,32 @@ const AccountSecurity = () => {
                       <p className="manage-account__security-text-title">Password</p>
                       <p className="manage-account__security-text-desc">Reset your password regularly to keep your account secure</p>
                     </div>
-                    <Link href="#" className="manage-account__security-link">Reset password</Link>
+                    <Link href="#" className="text-end manage-account__security-link">Reset password</Link>
                   </div>
                   <div className="manage-account__security">
                     <div className="manage-account__security-text">
                       <p className="manage-account__security-text-title">Active session</p>
                       <p className="manage-account__security-text-desc">You will sign you out from all devices except this one. This can take up to 10 minutes</p>
                     </div>
-                    <Link href="#" className="manage-account__security-link">Signup all account</Link>
+                    <a type='button' onClick={() => removeActiveSession()} className="text-end manage-account__security-link">Sign out all account</a>
                   </div>
                   <div className="manage-account__security">
                     <div className="manage-account__security-text">
                       <p className="manage-account__security-text-title">Delete account</p>
                       <p className="manage-account__security-text-desc">Permanently delete your GoForUmrah account</p>
                     </div>
-                    <Link href="#" className="manage-account__security-link--delete">Delete account</Link>
+                    <Link href="#" className="text-end manage-account__security-link--delete">Delete account</Link>
                   </div>
                 </div>
+                {error && (
+                  <div className="d-flex flex-column align-items-stretch text-danger-main">
+                    {error}
+                  </div>
+                )}
               </div>
             </form>
-          </div>
-        )}
+          )}
+        </div>
       </UserLayout>
       <Footer />
     </Layout>

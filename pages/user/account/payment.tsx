@@ -6,20 +6,134 @@ import React, { useEffect, useState } from 'react'
 import SVGIcon from '@/components/elements/icons'
 import { Icons, Images, Services } from '@/types/enums'
 import Sidebar from '@/components/user/account/sidebar'
+import { callAPI } from '@/lib/axiosHelper'
+import { useSession } from 'next-auth/react'
+import { useForm } from 'react-hook-form'
+import { yupResolver } from '@hookform/resolvers/yup'
+import * as yup from 'yup'
+import { RFHDate, RFHInput, RFHSelect } from '@/components/forms/fields'
+
+interface PaymentData {
+  id_customer_payment: number
+  id_customer: number
+  card_name: string
+  card_number: string
+  card_type: string
+  expired_date: string
+  cvv: string
+  soft_delete: number
+  created_at: string
+  updated_at: string
+}
+
+const fieldShapes = {
+  cardName: yup.string().required('Cardholder\'s name is required'),
+  cardNumber: yup.string().required('Card number is required'),
+  cardType: yup.string().required('Card type is required'),
+  expiredDate: yup.string().required('Expiry Date is required'),
+  cvv: yup.string().required('CVV/CVC is required')
+}
+const schema = yup.object().shape(fieldShapes)
 
 const AccountPayment = () => {
+  const { data: session, status } = useSession()
+
+  const [paymentData, setPaymentData] = useState<PaymentData>()
+  const [expiredDate, setExpiredDate] = useState<Date>()
   const [loading, setLoading] = useState<boolean>(false)
+  const [error, setError] = useState<string>()
+  const { register, handleSubmit, reset, formState: { errors, isValid }, getValues, setValue, clearErrors, setError: setFieldError } = useForm({ resolver: yupResolver(schema) })
+
+  const loadPaymentData = async () => {
+    await Promise.all([
+      new Promise(async (resolve, reject) => {
+        try {
+          const { ok, data, error } = await callAPI('/customer/payment/show', 'POST', { id_customer: session.user.id }, true)
+
+          if (ok && data) {
+            setPaymentData(data as PaymentData)
+          }
+
+          // TODO: Add an error exception when the data isn't retrieved or error occurred
+          // console.error(error)
+
+          resolve(true)
+        } catch (error) {
+          reject(error)
+        }
+      }),
+    ])
+
+    setLoading(false)
+  }
+
+  useEffect(() => {
+    setLoading(true)
+
+    if (!(status === 'authenticated') || !session) return
+
+    loadPaymentData()
+  }, [status])
+
+  const setFormData = () => {
+    if (!paymentData) return
+
+    paymentData.card_name && setValue('cardName', paymentData.card_name)
+    paymentData.card_number && setValue('cardNumber', paymentData.card_number)
+    paymentData.card_type && setValue('cardType', paymentData.card_type)
+    paymentData.expired_date && setValue('expiredDate', paymentData.expired_date)
+    paymentData.cvv && setValue('cvv', paymentData.cvv)
+  }
+
+  useEffect(() => {
+    setFormData()
+  }, [paymentData])
+
+
+  // Submit and validate whether is valid or invalid
+  // We will need more logic because of step method & grouped form
+  const onSubmit = async (values) => {
+    setError('')
+
+    // clearErrors(['expiredDate'])
+    // if (!expiredDate) return setFieldError('expiredDate', { message: 'Expiry date is required', type: 'required' })
+
+    const { cardName: card_name, cardNumber: card_number, cardType: card_type, expiredDate: expired_date, cvv } = getValues()
+    const payload = {
+      id_customer: session.user.id,
+      card_name,
+      card_number,
+      card_type,
+      expired_date,
+      // expiredDate,
+      cvv
+    }
+
+    setLoading(true)
+
+    const { ok, status, error } = await callAPI('/customer/payment/update', 'POST', payload, true)
+
+    if (ok) {
+      await loadPaymentData()
+    } else {
+      setError(error || 'Unknown error')
+    }
+
+    setLoading(false)
+
+    return
+  }
 
   return (
     <Layout>
       <Navbar showCurrency={true} hideAuthButtons={true} />
       <UserLayout hideSidebar={true} header={{ title: 'Account Settings', url: '/user/account' }}>
-        {loading ? (
-          <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">Loading...</div>
-        ) : (
-          <div className="search-hotel__wrapper" style={{ padding: 0 }}>
-            <Sidebar activeMenu='payment' />
-            <form className="search-hotel__content">
+        <div className="search-hotel__wrapper" style={{ padding: 0 }}>
+          <Sidebar activeMenu='payment' />
+          {loading ? (
+            <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">Loading...</div>
+          ) : (
+            <form className="search-hotel__content" onSubmit={handleSubmit(onSubmit)}>
               <div className="manage-account__card">
                 <div className="manage-account__header">
                   <h5>Payment details</h5>
@@ -39,44 +153,50 @@ const AccountPayment = () => {
                 <div className="manage-account__form">
                   <div className="booking-hotel__payment-block w-100">
                     <label htmlFor="personal-payment-cardHolder">Cardholder's Name</label>
-                    <input type="text" name="personal-payment-cardHolder" id="personal-payment-cardHolder" placeholder="Enter Cardholder name" />
+                    <RFHInput customClasses='' register={register('cardName')} type="text" placeholder="Enter Cardholder name" error={errors.cardName?.message.toString()} />
                   </div>
                   <div className="booking-hotel__payment-block w-100">
                     <label htmlFor="personal-payment-cardNumber">Card number</label>
-                    <input type="number" name="personal-payment-cardNumber" id="personal-payment-cardNumber" placeholder="0000 0000 0000 0000" />
+                    <RFHInput customClasses='' register={register('cardNumber')} type="text" placeholder="0000 0000 0000 0000" error={errors.cardNumber?.message.toString()} />
                   </div>
                   <div className="booking-hotel__payment-block w-100">
                     <label htmlFor="personal-payment-cardType">Card Type</label>
-                    <select name="personal-payment-cardType" id="personal-payment-cardType" placeholder="Select your card type">
-                      <option value="asia">Credit Card</option>
-                      <option value="europe">Debit Card</option>
-                      <option value="rusia">Regular Bank</option>
-                    </select>
+                    <RFHSelect
+                      register={register('cardType')}
+                      customClasses='w-100'
+                      onChange={(e) => setValue('cardType', e.target.value, { shouldValidate: true })}
+                    >
+                      <option value="Credit Card">Credit Card</option>
+                      <option value="Debit Card">Debit Card</option>
+                      <option value="Regular Bank">Regular Bank</option>
+                    </RFHSelect>
                   </div>
                   <div className="booking-hotel__payment-row w-100">
                     <div className="booking-hotel__payment-block w-100">
                       <label htmlFor="personal-payment-expiryDate">Expiry Date</label>
-                      <div className="booking-hotel__payment-input">
-                        <input type="text" name="personal-payment-expiryDate" id="personal-payment-expiryDate" placeholder="MM / YY" />
-                        <SVGIcon className="booking-hotel__payment-input--icon" src={Icons.Calendar} width={20} height={20} />
-                      </div>
+                      <RFHInput customClasses='' register={register('expiredDate')} type="text" placeholder="MM/YY" error={errors.expiredDate?.message.toString()} />
                     </div>
                     <div className="booking-hotel__payment-block w-100">
                       <label htmlFor="personal-payment-cvv">CVV/CVC</label>
-                      <input type="number" name="personal-payment-cvv" id="personal-payment-cvv" placeholder="000" />
+                      <RFHInput customClasses='' register={register('cvv')} type="text" placeholder="000" error={errors.cvv?.message.toString()} />
                     </div>
                   </div>
                 </div>
+                {error && (
+                  <div className="d-flex flex-column align-items-stretch text-danger-main">
+                    {error}
+                  </div>
+                )}
               </div>
               <div className="manage-account__card">
                 <div className="manage-account__form-buttons">
-                  <button type="button" className="btn btn-lg btn-outline-success">Cancel</button>
+                  <button type="button" onClick={() => setFormData()} className="btn btn-lg btn-outline-success">Cancel</button>
                   <button type="submit" className="btn btn-lg btn-success">Save</button>
                 </div>
               </div>
             </form>
-          </div>
-        )}
+          )}
+        </div>
       </UserLayout>
       <Footer />
     </Layout>

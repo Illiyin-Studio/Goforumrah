@@ -2,6 +2,8 @@ import { useEffect } from 'react'
 import { SessionProvider } from "next-auth/react"
 import { Provider as ReduxProvider } from 'react-redux';
 import { store } from '@/store/store';
+import 'react-date-range/dist/styles.css';
+import 'react-date-range/dist/theme/default.css';
 import 'bootstrap/dist/css/bootstrap.css'
 import '@/styles/globals.scss'
 

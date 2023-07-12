@@ -3,18 +3,17 @@ import Navbar from '@/components/layout/navbar'
 import Footer from '@/components/layout/footer'
 import UserLayout from '@/components/user/layout'
 import React, { useEffect, useState } from 'react'
-import SVGIcon from '@/components/elements/icons'
-import { Icons, Images, Services } from '@/types/enums'
 import Sidebar from '@/components/user/account/sidebar'
 import { callAPI } from '@/lib/axiosHelper'
 import { useSession } from 'next-auth/react'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
-import { RFHInput, RFHSelect } from '@/components/forms/fields'
-import PhoneInput, { getCountries, getCountryCallingCode } from 'react-phone-number-input/input'
+import { RFHDate, RFHInput, RFHSelect } from '@/components/forms/fields'
+import PhoneInput, { getCountries, getCountryCallingCode, parsePhoneNumber } from 'react-phone-number-input/input'
 import { CountryCode } from 'libphonenumber-js/types'
 import countryLabels from 'react-phone-number-input/locale/en.json'
+import moment from 'moment'
 
 interface PersonalData {
   id_customer_personal: number
@@ -61,52 +60,65 @@ const AccountPersonal = () => {
 
   const [phoneCountry, setPhoneCountry] = useState<string>()
   const [phone, setPhone] = useState<string>()
+  const [birth, setBirth] = useState<Date>()
   const [error, setError] = useState<string>()
   const { register, handleSubmit, reset, formState: { errors, isValid }, getValues, setValue, clearErrors, setError: setFieldError } = useForm({ resolver: yupResolver(schema) })
+
+  const loadPersonalData = async () => {
+    await Promise.all([
+      new Promise(async (resolve, reject) => {
+        try {
+          const { ok, data, error } = await callAPI('/customer/personal/show', 'POST', { id_customer: session.user.id }, true)
+
+          if (ok && data) {
+            setPersonalData(data as PersonalData)
+          }
+
+          // TODO: Add an error exception when the data isn't retrieved or error occurred
+          // console.error(error)
+
+          resolve(true)
+        } catch (error) {
+          reject(error)
+        }
+      }),
+    ])
+
+    setLoading(false)
+  }
 
   useEffect(() => {
     setLoading(true)
 
     if (!(status === 'authenticated') || !session) return
 
-    (async () => {
-      await Promise.all([
-        new Promise(async (resolve, reject) => {
-          try {
-            const { ok, data, error } = await callAPI('/customer/personal/show', 'POST', { id_customer: session.user.id }, true)
-
-            if (ok && data) {
-              setPersonalData(data as PersonalData)
-            }
-
-            // TODO: Add an error exception when the data isn't retrieved or error occurred
-            // console.error(error)
-
-            resolve(true)
-          } catch (error) {
-            reject(error)
-          }
-        }),
-      ])
-
-      setLoading(false)
-    })()
+    loadPersonalData()
   }, [status])
 
-  useEffect(() => {
+  const setFormData = () => {
     if (!personalData) return
 
-    setValue('title', personalData.title)
-    setValue('fullName', personalData.fullname)
-    setValue('email', personalData.email)
-    setValue('phone', personalData.phone)
-    setValue('nationality', personalData.nationality)
-    setValue('birth', personalData.birth)
-    setValue('country', personalData.country)
-    setValue('gender', personalData.gender)
-    setValue('address', personalData.address)
-    setValue('city', personalData.city)
-    setValue('postcode', personalData.postcode)
+    personalData.title && setValue('title', personalData.title)
+    personalData.fullname && setValue('fullName', personalData.fullname)
+    personalData.email && setValue('email', personalData.email)
+    if (personalData.phone) {
+      const phoneNumber = parsePhoneNumber(personalData.phone)
+      if (phoneNumber) {
+        setPhoneCountry(phoneNumber.country)
+        setPhone(personalData.phone)
+      }
+    }
+    personalData.nationality && setValue('nationality', personalData.nationality)
+    personalData.birth && setBirth(moment(personalData.birth).toDate())
+    personalData.country && setValue('country', personalData.country)
+    personalData.gender && setValue('gender', personalData.gender)
+    personalData.address && setValue('address', personalData.address)
+    personalData.city && setValue('city', personalData.city)
+    personalData.postcode && setValue('postcode', personalData.postcode)
+  }
+
+  useEffect(() => {
+    setFormData()
   }, [personalData])
 
 
@@ -115,20 +127,50 @@ const AccountPersonal = () => {
   const onSubmit = async (values) => {
     setError('')
 
+    clearErrors(['phone', 'birth'])
+    if (!phone?.length) return setFieldError('phone', { message: 'Phone number is required', type: 'required' })
+    if (!birth) return setFieldError('birth', { message: 'Date of Birth is required', type: 'required' })
+
+    const { title, fullName: fullname, email, nationality, country, gender, address, city, postcode } = getValues()
+    const payload = {
+      id_customer: session.user.id,
+      title,
+      fullname,
+      email,
+      phone,
+      nationality,
+      birth: moment(birth).format('YYYY-MM-DD'),
+      country,
+      gender,
+      address,
+      city,
+      postcode
+    }
+
+    setLoading(true)
+
+    const { ok, status, error } = await callAPI('/customer/personal/update', 'POST', payload, true)
+
+    if (ok) {
+      await loadPersonalData()
+    } else {
+      setError(error || 'Unknown error')
+    }
+
+    setLoading(false)
+
     return
   }
-  console.log(personalData);
-
 
   return (
     <Layout>
       <Navbar showCurrency={true} hideAuthButtons={true} />
       <UserLayout hideSidebar={true} header={{ title: 'Account Settings', url: '/user/account' }}>
-        {loading ? (
-          <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">Loading...</div>
-        ) : (
-          <div className="search-hotel__wrapper" style={{ padding: 0 }}>
-            <Sidebar activeMenu='personal' />
+        <div className="search-hotel__wrapper" style={{ padding: 0 }}>
+          <Sidebar activeMenu='personal' />
+          {loading ? (
+            <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">Loading...</div>
+          ) : (
             <form className="search-hotel__content" onSubmit={handleSubmit(onSubmit, onSubmit)}>
               <div className="manage-account__card">
                 <div className="manage-account__header">
@@ -165,8 +207,8 @@ const AccountPersonal = () => {
                   </div>
                   <div className="manage-account__form-block">
                     <label htmlFor="personal-phone">Phone Number</label>
-                    <div className="PhoneInput form-control-wrapper manage-account__form-combobox">
-                      <div className={`form-control-field ${errors.phone ? 'form-control-field--error' : ''}`}>
+                    <div className="PhoneInput form-control-wrapper">
+                      <div className={`form-control-field w-100 ${errors.phone ? 'form-control-field--error' : ''}`}>
                         <div className="PhoneInputCountry">
                           <select
                             value={phoneCountry}
@@ -186,49 +228,49 @@ const AccountPersonal = () => {
                         <div className="form-control-message form-control-message--error">{errors.phone?.message.toString()}</div>
                       )}
                     </div>
-                    <div className="manage-account__form-combobox">
-                      <select name="personal-phone-code" id="personal-phone-code" placeholder="Select your country" defaultValue="us">
-                        <option value="id">+62</option>
-                        <option value="us">+1</option>
-                        <option value="arab">+966</option>
-                      </select>
-                      <div className="manage-account__form-combobox-separator"></div>
-                      <input type="number" name="personal-phone" id="personal-phone" placeholder="(888) 888-8888" />
-                    </div>
                   </div>
                   <div className="manage-account__form-row">
                     <div className="manage-account__form-block w-100">
                       <label htmlFor="personal-nationality">Nationality</label>
-                      <select name="personal-nationality" id="personal-nationality" placeholder="Select your country">
+                      <RFHSelect
+                        register={register('nationality')}
+                        customClasses='w-100'
+                        onChange={(e) => setValue('nationality', e.target.value, { shouldValidate: true })}
+                      >
                         <option value="asia">Asia</option>
                         <option value="europe">Europe</option>
                         <option value="rusia">Rusia</option>
-                      </select>
+                      </RFHSelect>
                     </div>
                     <div className="manage-account__form-block w-100">
                       <label htmlFor="personal-dateBirth">Date of Birth</label>
-                      <div className="manage-account__form-input">
-                        <input type="text" name="personal-dateBirth" id="personal-dateBirth" placeholder="MM / YY" />
-                        <SVGIcon className="manage-account__form-input--icon" src={Icons.Calendar} width={20} height={20} />
-                      </div>
+                      <RFHDate date={birth} onDateChange={(date) => setBirth(new Date(date))} customClasses='' register={register('birth')} type="text" placeholder="DD / MM / YY" error={errors.birth?.message.toString()} />
                     </div>
                   </div>
                   <div className="manage-account__form-row">
                     <div className="manage-account__form-block w-100">
                       <label htmlFor="personal-country">Country / region</label>
-                      <select name="personal-country" id="personal-country" placeholder="Select your country">
+                      <RFHSelect
+                        register={register('country')}
+                        customClasses='w-100'
+                        onChange={(e) => setValue('country', e.target.value, { shouldValidate: true })}
+                      >
                         <option value="asia">Asia</option>
                         <option value="europe">Europe</option>
                         <option value="rusia">Rusia</option>
-                      </select>
+                      </RFHSelect>
                     </div>
                     <div className="manage-account__form-block w-100">
                       <label htmlFor="personal-gender">Gender</label>
-                      <select name="personal-gender" id="personal-gender" placeholder="Select your gender">
+                      <RFHSelect
+                        register={register('gender')}
+                        customClasses='w-100'
+                        onChange={(e) => setValue('gender', e.target.value, { shouldValidate: true })}
+                      >
                         <option value="male">Male</option>
                         <option value="female">Female</option>
                         <option value="other">Other</option>
-                      </select>
+                      </RFHSelect>
                     </div>
                   </div>
                   <div className="manage-account__form-block">
@@ -246,16 +288,21 @@ const AccountPersonal = () => {
                     </div>
                   </div>
                 </div>
+                {error && (
+                  <div className="d-flex flex-column align-items-stretch text-danger-main">
+                    {error}
+                  </div>
+                )}
               </div>
               <div className="manage-account__card">
                 <div className="manage-account__form-buttons">
-                  <button type="button" className="btn btn-lg btn-outline-success">Cancel</button>
+                  <button type="button" onClick={() => setFormData()} className="btn btn-lg btn-outline-success">Cancel</button>
                   <button type="submit" className="btn btn-lg btn-success">Save</button>
                 </div>
               </div>
             </form>
-          </div>
-        )}
+          )}
+        </div>
       </UserLayout>
       <Footer />
     </Layout>
