@@ -3,8 +3,6 @@ import { CabinClasses, Icons } from '@/types/enums'
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import SVGIcon from "@/components/elements/icons"
 import { DateRange, Calendar, Range } from 'react-date-range';
-import 'react-date-range/dist/styles.css';
-import 'react-date-range/dist/theme/default.css';
 import moment from 'moment';
 import Link from 'next/link';
 import { getEnumAsArray } from '@/lib/enumsHelper';
@@ -94,7 +92,7 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
   }, [passenger, passengerHasChanged])
 
   useEffect(() => {
-    setSearch(props.search)
+    setSearch(props.search || '')
   }, [props.search])
 
   useEffect(() => {
