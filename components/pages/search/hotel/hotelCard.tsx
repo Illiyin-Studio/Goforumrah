@@ -14,9 +14,10 @@ interface HotelCardProps {
     description: string
   },
   star?: number
+  starDescription?: string
 }
 
-const HotelCard = ({ image, name, linkURL, location, price, star }: HotelCardProps) => {
+const HotelCard = ({ image, name, linkURL, location, price, star, starDescription }: HotelCardProps) => {
 
   return (
     <div className="search-hotel__hotel">
@@ -42,7 +43,7 @@ const HotelCard = ({ image, name, linkURL, location, price, star }: HotelCardPro
           </div>
           <div className="search-hotel__hotel-content__header-row">
             <div className="search-hotel__hotel-content__header-chips">{star || '5'}</div>
-            <div className="search-hotel__hotel-content__header--overall">Good</div>
+            <div className="search-hotel__hotel-content__header--overall">{starDescription || ''}</div>
           </div>
         </div>
         <div className="search-hotel__hotel-content__facilities">

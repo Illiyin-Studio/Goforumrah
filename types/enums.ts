@@ -144,3 +144,12 @@ export enum CabinClasses {
   Business = 'Business',
   First = 'First',
 }
+
+export enum StarDescription {
+  Rating0 = 'No Rating',
+  Rating1 = 'Poor',
+  Rating2 = 'Fair',
+  Rating3 = 'Good',
+  Rating4 = 'Very Good',
+  Rating5 = 'Excellent',
+}
