@@ -16,39 +16,66 @@ import moment from 'moment'
 
 type wizardStep = 'email' | 'password' | 'forgot' | 'signupEmail' | 'signupPassword' | 'signinPhone' | 'signinPhoneCode'
 
+// Define field shapes
 const fieldShapes = {
+  // This is the email field
   email: yup.string().email('Wrong email format').required('Email address is required'),
+  // This is the password field
   password: yup.string().required('Password is required'),
+  // This is the forgot password email field
   forgotEmail: yup.string().email('Wrong email format').required('Email address is required'),
+  // This is the phone number field
   signinPhone: yup.string().required('Phone number is required'),
+  // This is the verification code field
   signinPhoneCode: yup.string().required('Verification Code is required'),
+  // This is the full name field
   signupName: yup.string().required('Full name is required'),
+  // This is the agency name field
   signupAgencyName: yup.string().required('Agency name is required'),
+  // This is the email field
   signupEmail: yup.string().email('Wrong email format').required('Email address is required'),
+  // This is the phone number field
   signupPhone: yup.string().required('Phone number is required'),
+  // This is the password field
   signupPassword: yup.string().required('Password is required').matches(
     /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{10,})/,
     'Use a minimum of 10 characters, including uppercase letters, lowercase letters and numbers'
   ),
+  // This is the confirm password field
   signupConfirmPassword: yup.string().oneOf([yup.ref('signupPassword'), null], 'Passwords must match')
 }
 
+// Create a yup schema for the form
 const schema = yup.object().shape(fieldShapes)
 
+// Set the default phone country to US
 const defaultPhoneCountry = 'US'
 
 const AuthModal = () => {
+  // This state tracks the current step of the wizard
   const [currentStep, setCurrentStep] = useState<wizardStep>('email')
+
+  // These states track whether the user is a travel agent, and whether
+  // they have successfully completed each step of the wizard.
   const [isTravelAgent, setIsTravelAgent] = useState<boolean>(false)
   const [isSigninSuccess, setIsSigninSuccess] = useState<boolean>(false)
   const [isForgotSuccess, setIsForgotSuccess] = useState<boolean>(false)
   const [isSignupSuccess, setIsSignupSuccess] = useState<boolean>(false)
+
+  // These states track the user's phone number and the country code
+  // associated with it.
   const [phoneCountry, setPhoneCountry] = useState<string>()
   const [signinPhone, setSigninPhone] = useState<string>()
   const [phone, setPhone] = useState<string>()
+
+  // This state tracks any errors that occur during the wizard.
   const [error, setError] = useState<string>()
+
+  // This state tracks the countdown of the phone code verification process.
   const [phoneCodeCountdown, setPhoneCodeCountdown] = useState<number>(0)
+  // Create a ref to the modal element
   const modalRef = useRef<HTMLDivElement>(null)
+  // Create a ref to the interval ID
   const intervalIDRef = React.useRef(null)
 
   const { register, handleSubmit, reset, formState: { errors, isValid }, getValues, setValue, clearErrors, setError: setFieldError } = useForm({ resolver: yupResolver(schema) })

@@ -1,4 +1,5 @@
 import { useState } from "react"
+import AdminAuth from "./AdminAuth"
 import Link from "next/link"
 import Layout from "@/components/layout"
 import AdminLayout from "@/components/admin/layout"
@@ -81,15 +82,15 @@ export const dataPage = {
   ]
 };
 
-export default function Dashboard() {
+export default function Dashboard(props) {
   return (
     <Layout>
-      <AdminLayout>
-        <div className="container dashboard">
-          <DashboardContent />
-          <DashboardTable />
-        </div>
-      </AdminLayout>
+        <AdminLayout>
+          <div className="container dashboard">
+            <DashboardContent />
+            <DashboardTable />
+          </div>
+        </AdminLayout>
     </Layout>
   )
 }
