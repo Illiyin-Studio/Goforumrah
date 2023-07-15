@@ -1,5 +1,7 @@
-import { useState } from "react"
+import { useEffect, useContext, useState } from "react"
 import AdminAuth from "./AdminAuth"
+import StateContext from "@/components/context/StateContext"
+import DispatchContext from '@/components/context/DispatchContext';
 import Link from "next/link"
 import Layout from "@/components/layout"
 import AdminLayout from "@/components/admin/layout"
@@ -82,7 +84,7 @@ export const dataPage = {
   ]
 };
 
-export default function Dashboard(props) {
+const Dashboard = () => {
   return (
     <Layout>
         <AdminLayout>
@@ -102,6 +104,23 @@ const DashboardContent = () => {
     'Car': '',
   }
   const [selectedTab, setSelectedTab] = useState<String>(Object.keys(tabs)[0])
+  const { loggedIn } = useContext(StateContext);
+  const dispatch = useContext(DispatchContext);
+
+  useEffect(() => {
+    const userData = localStorage.getItem('userData');
+    if (!userData) {
+      dispatch({ type: 'LOGOUT' });
+    }
+  }, [dispatch]);
+
+  if (loggedIn === undefined) {
+    return <div>Loading...</div>; // Show loading state when the authentication status is still being determined
+  }
+
+  if (!loggedIn) {
+    return <div>You are not logged in.</div>; // Show a message or redirect to a login page if the user is not logged in
+  }
 
   return(
     <div className="dashboard__content">
@@ -388,3 +407,5 @@ const DashboardTable = () => {
     </div>
   )
 }
+
+export default AdminAuth(Dashboard);

@@ -1,4 +1,6 @@
 import React, { useEffect, useState, useContext } from "react"
+import { useRouter } from 'next/router';
+import AdminAuth from "./AdminAuth"
 import Axios from "axios"
 import StateContext from "@/components/context/StateContext"
 import DispatchContext from "@/components/context/DispatchContext"
@@ -9,6 +11,7 @@ import brandLogo from '@/assets/images/logo_admin_text_dark.svg'
 import passIcon from '@/assets/images/icon_eye_pass.svg'
 
 export default function Dashboard(props) {  
+  const router = useRouter();
   const { loggedIn } = useContext(StateContext);
   const appDispatch = useContext(DispatchContext);
   const [email, setEmail] = useState("");
@@ -17,7 +20,7 @@ export default function Dashboard(props) {
   useEffect(() => {
     const userData = localStorage.getItem('userData');
     if (userData) {
-      window.location.replace('/admin'); // Redirect to /admin if already logged in
+      router.replace('/admin'); // Redirect to /admin if already logged in
     }
   }, []);
 

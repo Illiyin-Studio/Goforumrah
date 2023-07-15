@@ -6,15 +6,17 @@ const AdminAuth = (WrappedComponent) => {
   const AdminAuthComponent = (props) => {
     const router = useRouter();
     const { loggedIn } = useContext(StateContext);
-
+    
     useEffect(() => {
-      if (!loggedIn) {
-        window.location.href = '/admin/login'; // Redirect to the login page if not logged in
+      const userData = localStorage.getItem('userData');
+      if (!userData) {
+        router.replace('/admin/login'); // Redirect to /admin/login if not yet logged in
       }
-    }, [loggedIn, router]);
+    }, []);
 
-    if (!loggedIn) {
-      return null; // Render nothing if not logged in
+    if (typeof loggedIn === 'undefined') {
+      // You can show a loading state or a login prompt here
+      return <div>Loading...</div>;
     }
 
     return <WrappedComponent {...props} />;
