@@ -3,7 +3,7 @@
 
   &--error {
     &:not(.form-control-field--has-icon)::after {
-      content: '';
+      content: "";
       position: absolute;
       top: 50%;
       right: toRem(16);
@@ -16,7 +16,10 @@
       background-repeat: no-repeat;
     }
 
-    .form-control {
+    .form-control,
+    input,
+    textarea,
+    select {
       border: 1px solid $danger-main !important;
       padding-right: toRem(46);
     }
@@ -28,7 +31,7 @@
 
   &--success {
     &::after {
-      content: '';
+      content: "";
       position: absolute;
       top: 50%;
       right: toRem(16);
@@ -41,7 +44,10 @@
       background-repeat: no-repeat;
     }
 
-    .form-control {
+    .form-control,
+    input,
+    textarea,
+    select {
       border: 1px solid $success-main !important;
       padding-right: toRem(46);
     }
@@ -79,7 +85,7 @@
   transform: translateY(-50%);
   cursor: pointer;
 
-  &~.form-control-field .form-control {
+  & ~ .form-control-field .form-control {
     padding-right: toRem(46);
   }
 }

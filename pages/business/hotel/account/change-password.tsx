@@ -78,12 +78,12 @@ const ContentChangePassword = () => {
         </div>
         <div className="booking-tour__contact w-100">
           <div className="booking-tour__contact-block w-100">
-            <label htmlFor="contact-name">Full name</label>
-            <input type="text" name="contact-name" id="contact-name" placeholder="Enter your full name" />
+            <label htmlFor="contact-name">New Password</label>
+            <input type="text" name="contact-name" id="contact-name" placeholder="Enter your current password" />
           </div>
           <div className="booking-tour__contact-block w-100">
-            <label htmlFor="contact-name">Full name</label>
-            <input type="text" name="contact-name" id="contact-name" placeholder="Enter your full name" />
+            <label htmlFor="contact-name">Confirm new password</label>
+            <input type="text" name="contact-name" id="contact-name" placeholder="Confirm new password" />
           </div>
         </div>
       </div>

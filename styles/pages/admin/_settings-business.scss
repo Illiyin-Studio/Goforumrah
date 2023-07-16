@@ -101,6 +101,9 @@
         }
 
         &-content {
+            display: flex;
+            flex-direction: column;
+            gap: toRem(4);
             text-align: center;
 
             &-subtitle {

@@ -96,6 +96,9 @@ const ManageCard = (props: ManageCardProps) => {
           {status === 'completed' && (
             <div className="manage__card-status manage__card-status--checkin">Completed</div>
           )}
+          {!['check-in', 'confirm', 'completed'].includes(status) && (
+            <div className="manage__card-status manage__card-status--confirm">{status}</div>
+          )}
         </div>
         <div className="manage__card-desc">
           <div className="manage__card-desc-content">

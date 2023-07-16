@@ -6,6 +6,7 @@ declare module "next-auth" {
    */
   interface User {
     token?: any
+    id_customer?: string | number
   }
 
   /**

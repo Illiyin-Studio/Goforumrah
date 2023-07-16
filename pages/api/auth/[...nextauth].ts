@@ -93,6 +93,7 @@ export const authOptions: NextAuthOptions = {
     },
     async jwt({ token, user, account, profile, isNewUser }) {
       if (user) {
+        token.id = user.id_customer
         token.accessToken = user.token
       }
 
@@ -109,6 +110,7 @@ export const authOptions: NextAuthOptions = {
           if (errors) throw errors
 
           if (res.ok && data) {
+            token.id = data.id_customer
             token.accessToken = data?.token
           }
         } catch (error) {
@@ -119,7 +121,7 @@ export const authOptions: NextAuthOptions = {
       return token
     },
     async session({ session, token }) {
-      return { user: { ...session.user, accessToken: token.accessToken }, expires: session.expires }
+      return { user: { ...session.user, accessToken: token.accessToken, id: token.id }, expires: session.expires }
     },
     // async redirect({ url, baseUrl }) {
     //   if (url === '/user') {
