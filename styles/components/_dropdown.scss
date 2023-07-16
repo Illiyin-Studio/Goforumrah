@@ -92,6 +92,10 @@
   color: $neutral-primary;
   cursor: pointer;
 
+  &--allocation{
+    width: min-content;
+  }
+
   &--reservation{
     border-radius: toRem(10) !important;
     justify-content: space-between;

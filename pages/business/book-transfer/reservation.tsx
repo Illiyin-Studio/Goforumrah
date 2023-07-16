@@ -9,21 +9,12 @@ import SVGIcon from '@/components/elements/icons'
 import { Icons, Images, Services } from '@/types/enums'
 import { useState } from "react"
 import carImage from 'assets/images/car_details_image_2.png'
-import { useRouter } from 'next/router';
-import { signOut, useSession } from 'next-auth/react';
-import logoTextDark from '@/assets/images/logo_text_dark.svg';
-import Image from 'next/image';
-import logoText from '@/assets/images/logo_text.svg';
-import ServiceTabs from '@/components/serviceTabs';
-import DropdownMenu from '@/components/admin/layout_business-account';
-// import CreateAccountModal from '../admin/layout_business-account/modals/createAccount';
-// import LoginModal from '../admin/layout_business-account/modals/login';
 
 export default function LocationManagement() {
   return (
     <Layout>
       <div className="sticky-top">
-        <Navbar showHelp={false}  hideAuthButtons={true}/>
+        <Navbar showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
         <HeaderReservation />
       </div>
       <div className="add-location">
@@ -189,10 +180,12 @@ const ReservationContent = () => {
             </div>
             <div className="car-reservation__info">
               <p className="car-reservation__info-danger">Car wasn’t picked up</p>
-              <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success">
-                Download
-                <SVGIcon src={Icons.Download} width={18} height={18} color='#1CB78D'/>
-              </button>
+              <a href={'#popup'}>
+                <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success">
+                  Download
+                  <SVGIcon src={Icons.Download} width={18} height={18} color='#1CB78D'/>
+                </button>
+              </a>
             </div>
           </div>
           <div className="car-reservation__car-list-content">
@@ -261,10 +254,12 @@ const ReservationContent = () => {
             </div>
             <div className="car-reservation__info">
               <p className="car-reservation__info-danger">Car wasn’t picked up</p>
-              <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success">
-                Download
-                <SVGIcon src={Icons.Download} width={18} height={18} color='#1CB78D'/>
-              </button>
+              <a href={'#popup'}>
+                <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success">
+                  Download
+                  <SVGIcon src={Icons.Download} width={18} height={18} color='#1CB78D'/>
+                </button>
+              </a>
             </div>
           </div>
           <div className="car-reservation__car-list-content">
@@ -332,7 +327,9 @@ const Popup = () => {
       <div className="company-detail__popup-form car-reservation__popup-form">
         <div className="car-reservation__popup-header">
           <h4>Car wasn’t pickup</h4>
-          <SVGIcon src={Icons.Cancel} width={21} height={21} color="##616161" className='car-dashboard__svg-button'/>
+          <a href="#">
+            <SVGIcon src={Icons.Cancel} width={21} height={21} color="##616161" className='car-dashboard__svg-button'/>
+          </a>
         </div>
         <div className="car-reservation__popup-content">
           <div className="car-reservation__radio-list">

@@ -21,7 +21,8 @@ export default function DashboardUser() {
           </div>
         </div>
       </div>
-      <Popup />
+      <PopupCheckIn />
+      <PopupNoShow />
     </Layout>
   )
 };
@@ -174,7 +175,9 @@ const ContentReservation = () => {
               <a href="#popup">
                 <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation"> Mark as Check-in </button>
               </a>
-              <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation">Mark as no-show</button>
+              <a href="#popupNoShow">
+                <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation">Mark as no-show</button>
+              </a>
               <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation">Change reservation date & price</button>
               <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation">Report guest misconduct</button>
               <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation">Print this page</button>
@@ -211,13 +214,13 @@ const ContentReservation = () => {
   )
 }
 
-const Popup = () => {
+const PopupCheckIn = () => {
   return(
     <div className="company-detail__popup" id='popup'>
       <div className="company-detail__popup-form">
         <div className="company-detail__popup-form-content">
         <BlurPlaceholderImage className='' alt='image' src={iconCheck} width={72} height={72} />
-          <div className="company-detail__popup-content">
+          <div className="company-detail__popup-contents">
             <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">Mark as Check-In ?</h3>
             <p className="company-detail__content-caption--popup">You want to mark this booking that the customer has checked-in</p>
           </div>
@@ -230,6 +233,44 @@ const Popup = () => {
               <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Yes, Mark as Check-In</button>
             </Link>
           </div>
+      </div>
+    </div>
+  )
+}
+
+const PopupNoShow = () => {
+  return(
+    <div className="company-detail__popup" id='popupNoShow'>
+      <div className="company-detail__popup-form company-detail__popup-form--lg">
+        <div className="company-detail__popup-content company-detail__popup-content--border">
+          <div className="company-detail__popup-header">
+            <h4 className="company-detail__content-title-heading
+            ">Mark No-Show</h4>
+            <SVGIcon src={Icons.Cancel} width={20} height={20} className="" color="#616161" />
+          </div>
+          <div className="company-detail__popup-content-form">
+            <p className="company-detail__caption-popup">Deluxe family room (five bedroom)</p>
+            <p className="company-detail__caption-popup--semibold">Do you want to waive the no-show fee for this reservation</p>
+            <div className="company-detail__popup-radio">
+              <div className="form-check">
+                <input className="form-check-input" type="radio" name="acRadioOptions" id="acRadio1" defaultValue="yes" />
+                <label className="form-check-label" htmlFor="acRadio2">Yes</label>
+              </div>
+              <div className="form-check">
+                <input className="form-check-input" type="radio" name="acRadioOptions" id="acRadio2" defaultValue="no" />
+                <label className="form-check-label" htmlFor="acRadio2">No</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className='company-detail__button-list-group company-detail__button-list-group--no-show row'>
+          <a href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+            <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Cancel</button>
+          </a>
+          <Link href={"/admin_business/reservation-checkin/"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+            <button type='button' className='button goform-button goform-button--fill-red goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Yes, Mark as no-show</button>
+          </Link>
+        </div>
       </div>
     </div>
   )

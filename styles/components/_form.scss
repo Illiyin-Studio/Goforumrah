@@ -435,6 +435,12 @@ label {
   height: fit-content;
   width: fit-content;
 
+  &__green{
+    background-color: $green-01;
+    padding: toRem(14) toRem(28);
+    border: none;
+  }
+
   &--borderless{
     border: none;
     padding: 0 !important;

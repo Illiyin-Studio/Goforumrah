@@ -277,6 +277,10 @@
       font-size: $font-size-base;
       font-weight: 700;
       color: $neutral-primary;
+      
+      @include media-breakpoint-down(lg){
+        white-space: nowrap;
+      }
     }
     &>td{
       padding: toRem(16) toRem(17);  

@@ -64,7 +64,7 @@ const registrationDone = () => {
                           <SVGIcon src={Icons.Lamp} width={24} height={24} />
                         </div>
                         <div className="goform-tips__text">
-                          <h6 className='goform-tips__text-title'>Do vou have other properties at different addresses?</h6>
+                          <h6 className='goform-tips__text-title'>Do you have other properties at different addresses?</h6>
                           <p className='goform-tips__text-caption'>Can you accommodate children? (You can specify the ages and prices later)</p>
                         </div>
                       </div>
