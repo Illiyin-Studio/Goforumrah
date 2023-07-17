@@ -73,7 +73,7 @@ const Sidebar = () => {
           <SVGIcon src={Icons.Setting} width={20} height={20} />
           <span>Account Settings</span>
         </Link>
-      </div>
+      </div>      
     </div>
   )
 }

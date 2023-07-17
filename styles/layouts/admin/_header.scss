@@ -10,17 +10,43 @@
   @include flex(row, center, space-between);
   padding: toRem(8) toRem(24) 0;
 
+  @include media-breakpoint-down(xl) {
+    gap: toRem(16);
+    left: 0;
+  }  
+
+  &__sidemenu-toggle{
+    display: none;
+    @include media-breakpoint-down(xl) {
+      display: block;
+      outline: none;
+      background: transparent;
+      border: none;
+    }  
+  }
+
   &__title {
     color: $neutral-primary;
+  }
+  &__title-wrapper{
+    @include flex(row, center);
+    gap: toRem(16);
   }
 
   &__right-content {
     @include flex(row, center);
     gap: toRem(32);
+    @include media-breakpoint-down(xl) {
+      gap: toRem(16);
+    }
   }
 
   &__search {
     position: relative;
+
+    @include media-breakpoint-down(md) {
+      display: none;
+    }  
 
     input {
       height: 40px;
@@ -41,6 +67,9 @@
 
   &__notification {
     position: relative;
+    @include media-breakpoint-down(md) {
+      display: none;
+    }  
   }
 
   &__notification-toggle {
@@ -69,6 +98,12 @@
     position: relative;
   }
 
+  &__user-group {
+    display: block;
+    @include media-breakpoint-down(xs-3){
+      display: none;
+    }
+  }
   &__user-toggle {
     position: relative;
     @include flex(row, center);
@@ -101,5 +136,5 @@
   &__user-arrow {
     width: 20px;
     height: 20px;
-  }
+  }  
 }

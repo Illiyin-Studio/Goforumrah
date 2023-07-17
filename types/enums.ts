@@ -100,6 +100,7 @@ export enum Icons {
   Seats = "/images/icons/seats_icon.svg",
   Sliders = "/images/icons/sliders_icon.svg",
   ShieldCheck = "/images/icons/shield_check_icon.svg",
+  Sort = "/images/icons/sort_icon.svg",
   SquaresFor = "/images/icons/squares_for_icon.svg",
   Sun = "/images/icons/sun_icon.svg",
   Star = "/images/icons/star_icon.svg",
