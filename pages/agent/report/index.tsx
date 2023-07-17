@@ -1,73 +1,74 @@
 import Layout from "@/components/layout"
-import Navbar from "@/components/layout/navbar"
+import AgentNavbar from "@/components/layout/agentNavbar"
 import { useState } from "react"
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
 import Link from "next/link"
+import { useRouter } from "next/router"
 
 
 export default function PartnerHotel() {
   const tabs = {
     'All': [
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
     ],
     'Upcoming': [
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
     ],
     'Active': [
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
     ],
     'Completed': [
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
     ],
     'Unpaid': [
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
     ],
     'Cancelled': [
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
     ],
   }
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
@@ -84,7 +85,7 @@ export default function PartnerHotel() {
 
   return (
     <Layout>
-      <Navbar showCurrency={true} showNotification={true} loggedIn={true} />
+      <AgentNavbar />
       <div className="agent-report__header">
         <div className="container">
           <div className="agent-report__header-wrapper">
@@ -238,13 +239,18 @@ interface PartnerListProps {
   checkout: string,
   status: string,
   padiOn: string,
+  linkURL: string,
 }
 const PartnerList = (props: PartnerListProps) => {
-  const { id, name, hotel, price, checkin, checkout, status, padiOn } = props
+  const { id, name, hotel, price, checkin, checkout, status, padiOn, linkURL } = props
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
+  const router = useRouter()
+  const handleRowClick = (link) => {
+    router.push(`/agent/report/${link}${status}`);
+  }
 
   return(
-    <tr className="agent-report__table-list">
+    <tr className="agent-report__table-list" onClick={() => handleRowClick(linkURL)} >
       <td>{id}</td>
       <td>{name}</td>
       <td>{hotel}</td>

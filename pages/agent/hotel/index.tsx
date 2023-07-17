@@ -5,6 +5,7 @@ import SVGIcon from '@/components/elements/icons'
 import HotelCard from '@/components/pages/search/hotel/hotelCard'
 import sidemenuMapImage from '@/assets/images/sidemenu_maps.png'
 // import { HotelSearchBar } from '../../home/searchBar'
+import AgentNavbar from "@/components/layout/agentNavbar"
 import { HotelSearchBar } from '@/components/pages/home/searchBar'
 import DropdownMenu from '@/components/elements/dropdownMenu'
 import RangeSlider from '@/components/elements/rangeSlider'
@@ -14,6 +15,7 @@ import { Doughnut } from "react-chartjs-2"
 const SearchHotel = () => {
   return (
     <main className="search-hotel">
+      <AgentNavbar />
       <SearchForm />
       {/* <Filters /> */}
       <div className="container">

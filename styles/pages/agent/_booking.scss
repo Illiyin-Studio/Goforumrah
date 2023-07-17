@@ -277,14 +277,51 @@
     &--cancel {
       color: $danger-main;
     }
+    &--disable {
+      opacity: 50%;
+      cursor: default;
+    }
   }
-
   &__manage-list-icon {
     color: $green-01;
   }
-
   &__manage-list-arrow {
     color: $neutral-input;
     margin-left: auto;
+  }
+
+  // OffCanvas
+  &__offcanvas-header{
+    padding: toRem(24);
+  }
+  &__offcanvas-button{
+    color: $neutral-secondary;
+    border: none;
+    background: transparent;
+
+    &:hover{
+      color: $neutral-primary;
+    }
+  }
+  &__offcanvas-body{
+    @include flex(column, stretch);
+    padding: toRem(24);
+    gap: toRem(24);
+    font-size: $font-size-lg;
+    font-weight: $font-weight-base;
+    color: $neutral-primary;
+  }
+  &__offcanvas-group{
+    @include flex(column,stretch);
+    gap: toRem(8);
+  }  
+  &__offcanvas-options{
+    @include flex(row, center, space-between);
+    padding: toRem(16);        
+    gap: toRem(16);
+    border-bottom: toRem(1) solid $neutral-separator;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    cursor: pointer;
   }
 }

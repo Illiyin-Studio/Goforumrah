@@ -7,6 +7,7 @@ import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
 import Layout from '@/components/layout'
 import Navbar from '@/components/layout/navbar'
+import AgentNavbar from "@/components/layout/agentNavbar"
 import Footer from '@/components/layout/footer'
 import Header from '@/components/pages/agent/header'
 import BannerInfo from '@/components/pages/home/bannerInfo'
@@ -60,12 +61,12 @@ const Home = (props: IProps) => {
   const [service, setService] = useState<AgentServices>(isSearchForService ? search : AgentServices.Hotel)
   const handleServiceChange = (selected: AgentServices) => setService(selected)
   useEffect(() => {
-    router.push({ pathname: '/agent/book', query: (service !== AgentServices.Hotel && { search: service }) })
+    router.push({ pathname: '/agent/trips', query: (service !== AgentServices.Hotel && { search: service }) })
   }, [service])
 
   return (
     <Layout>
-      <Navbar showCurrency={true} />      
+      <AgentNavbar />      
       <main className="agent">
         <Header
           title={header[service].title}
