@@ -66,6 +66,7 @@
   }
   &__table-list{
     border-bottom: toRem(1) solid $neutral-separator;
+    cursor: pointer;
 
     &>th{
       padding: toRem(16) toRem(17);  
