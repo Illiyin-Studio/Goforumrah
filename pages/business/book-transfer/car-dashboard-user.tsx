@@ -8,10 +8,8 @@ import { useState } from "react"
 import Link from 'next/link';
 import SVGIcon from '@/components/elements/icons'
 import { Icons, Images, Services } from '@/types/enums'
-import iconCompany from 'assets/images/icon_company-detail.svg'
-import iconMap from 'assets/images/icon_map_pin.svg'
-import iconCar from 'assets/images/icon_car.svg'
-import iconRight from 'assets/images/icon_right.svg'
+import { Chart as ChartJS, ScriptableContext, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Filler, Legend} from "chart.js";
+import { Chart, Line } from "react-chartjs-2"
 
 export default function DashboardUser() {
   return (
@@ -86,7 +84,7 @@ const CarDashboardUser = () => {
           </div>
         </div>
         <div className="car-dashboard__content-form">
-          <div className="row">
+          <div className="car-dashboard__content row">
             <div className="col-xl-8 col-lg-8 col-md-12 col-sm-12">
               <div className="car-dashboard__content-statistic">
                 <div className="car-dashboard__statistic-wrapper">
@@ -155,6 +153,12 @@ const CarDashboardUser = () => {
                         </div>               
                       </div>                   
                     </div>
+                  </div>
+                </div>
+                <div className="car-dashboard__chart-wrapper">
+                  <h5>Order Overview</h5>
+                  <div style={{ height: 278 }}>
+                    <Line options={options} data={getChartData()} height={278} />
                   </div>
                 </div>
               </div>
@@ -236,6 +240,52 @@ const CarDashboardUser = () => {
       </form> 
     </Layout>
   )
+}
+
+ChartJS.register( CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Filler, Legend);
+export const options = {  
+  maintainAspectRatio: false,  
+  responsive: true,
+  scales: {
+    x: {
+      grid: {display: false}
+    },
+    y:{
+      ticks: {stepSize: 100}
+    }
+  },
+  plugins: {
+    legend: { display: false },
+    title: { display: false },
+    tooltip: { enabled: false },    
+  }
+};
+const getChartData = () => {  
+  return{
+    labels : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    datasets: [
+      {
+        fill: true,
+        label: "Sales",
+        // data: [350, 150, 320, 240, 100, 250, 50, 290, 310, 190, 110, 290],
+        data: [0, 150, 80, 300],
+        borderColor: '#1CB78D',       
+        borderWidth: 1, 
+        backgroundColor: (context: ScriptableContext<"line">) => {
+          const ctx = context.chart.ctx;
+          const gradient = ctx.createLinearGradient(0, 0, 0, 200);
+          gradient.addColorStop(0.21, "rgba(28, 183, 141, 0.4)");
+          gradient.addColorStop(0.84, "rgba(28, 183, 141, 0)");
+          return gradient;
+        },
+        pointBackgroundColor: '#1CB78D',
+        pointBorderWidth: 2,
+        pointBorderColor: '#FFFFFF',
+        pointRadius: 8,
+        pointHoverRadius: 10
+      },
+    ],    
+  }  
 }
 
 const DashboardTable = () => {

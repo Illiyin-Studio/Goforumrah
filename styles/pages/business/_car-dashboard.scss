@@ -7,6 +7,12 @@
       width: 100%;
   }
 
+  &__content{
+    @include media-breakpoint-down(lg){
+      gap: toRem(16);
+    }
+  }
+
   &__content-header{
       display: flex;
       align-items: center;
@@ -398,6 +404,12 @@
     }
   }
 
+  &__content-statistic{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+  }
+
   &__statistic-wrapper{
     display: flex;
     gap: toRem(16);
@@ -405,6 +417,12 @@
     @include media-breakpoint-down(xl){
       flex-direction: column;
     }
+  }
+
+  &__chart-wrapper{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(16);
   }
 
   &__progress-wrapper{
