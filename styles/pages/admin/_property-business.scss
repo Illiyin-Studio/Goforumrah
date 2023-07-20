@@ -51,6 +51,10 @@
         height: 100%;
         min-height: toRem(744);
         gap: toRem(32);
+
+        @include media-breakpoint-down(md){
+            flex-direction: column;
+        }
     }
 
     &__content {

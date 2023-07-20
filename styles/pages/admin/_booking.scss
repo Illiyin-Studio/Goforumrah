@@ -15,6 +15,15 @@
       align-items: end;
       justify-content: flex-start;
       gap: toRem(24);
+
+      @include media-breakpoint-down(lg){
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @include media-breakpoint-down(sm){
+        grid-template-columns: repeat(1, 1fr);
+      }
     }
   }
   &__header-split{
@@ -82,6 +91,7 @@
     &--reservation{
       border-radius: toRem(12);
       border: 1px solid $neutral-separator;
+      width: 100%;
     }
   }
 
@@ -93,12 +103,14 @@
       font-size: $font-size-base;
       font-weight: 700;
       color: $neutral-primary;
+      white-space: nowrap;
     }
     &>td{
       padding: toRem(16) toRem(17);  
       font-size: $font-size-base;
       font-weight: $font-weight-semibold;
       color: $neutral-primary;
+      white-space: nowrap;
     }
   }
   &__table-list--center{

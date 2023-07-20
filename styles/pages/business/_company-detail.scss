@@ -71,6 +71,10 @@
         @extend .fs-lg;
     }
 
+    &__button-reservation{
+        grid-column: 1 / -1;
+    }
+
     &__content-label{
         margin-bottom: toRem(24);
 
@@ -86,6 +90,10 @@
             display: flex;
             flex-direction: column;
             gap: toRem(8);
+
+            @include media-breakpoint-down(lg){
+                max-width: none;
+            }
         }
 
         &--reservation-input{
@@ -94,6 +102,10 @@
             display: flex;
             flex-direction: column;
             gap: toRem(8);
+
+            @include media-breakpoint-down(lg){
+                max-width: none;
+            }
         }
     }
 

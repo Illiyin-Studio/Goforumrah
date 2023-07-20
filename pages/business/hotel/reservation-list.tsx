@@ -81,75 +81,77 @@ export default function BookingHotel() {
                 <label htmlFor="search" className="admin-business__content-desc">Search</label>
                 <input type="text" placeholder='Guest name or something' className="goform-search form-control goform-input" id="search" aria-describedby="searchHelp"/>
               </div>
-              <Link href={"#"} className=''>
+              <Link href={"#"} className='company-detail__button-reservation'>
                 <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--save'>Show</button>
               </Link>
             </div>
             <div className="admin-booking__content">
-              <table className="admin-booking__table admin-booking__table--reservation">
-                <thead>
-                  <tr className="admin-booking__table-list">
-                    <th>Guest Name</th>
-                    <th>Booked on</th>
-                    <th>Check-in</th>
-                    <th>Check-out</th>
-                    <th className="admin-booking__table-list--center">Status</th>                      
-                    <th>Price </th>
-                    <th className="admin-booking__table-list--center">Booking number</th>
-                  </tr>
-                </thead>
-                <tbody>
-                {tabs[selectedTab].map((hotel, index) => (
-                  <tr key={index} className="admin-booking__table-list">
-                    <td>
-                      <div className="admin-reservation__guest-profile">
-                        <BlurPlaceholderImage className="admin-reservation__blur-image" src={Images.Placeholder} alt="Review Image" width={20} height={20} />
-                        {hotel.Guest}
-                      </div>
-                    </td>
-                    <td>
-                      <div className="admin-booking__table-list--icon">
-                        <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />                
-                        {hotel.booked}
-                      </div>
-                    </td>
-                    <td>
-                      <div className="admin-booking__table-list--icon">
-                        <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />                
-                        {hotel.checkIn}
-                      </div>
-                    </td>
-                    <td>
-                      <div className="admin-booking__table-list--icon">
-                        <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />                
-                        {hotel.checkOut}
-                      </div>
-                    </td>
-                    <td>
-                    {(hotel.status === '0') && (
-                      <div className="admin-booking__table-status admin-booking__table-status--waiting">Waiting</div>
-                    )}  
-                    {(hotel.status === '1') && (
-                      <div className="admin-booking__table-status admin-booking__table-status--paid">Confirmed</div>
-                    )}
-                    {(hotel.status === '2') && (
-                      <div className="admin-booking__table-status admin-booking__table-status--canceled">Canceled</div>
-                    )}
-                    </td>
-                    <td>
-                      <div className="">                
-                        <b>{hotel.price}</b>
-                      </div>
-                    </td>
-                    <td>
-                      <div className="admin-booking__table-list--booking">                
-                        {hotel.bookingNumber}
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-                </tbody>
-              </table>
+              <div className="table-responsive">
+                <table className="admin-booking__table admin-booking__table--reservation">
+                  <thead>
+                    <tr className="admin-booking__table-list">
+                      <th>Guest Name</th>
+                      <th>Booked on</th>
+                      <th>Check-in</th>
+                      <th>Check-out</th>
+                      <th className="admin-booking__table-list--center">Status</th>                      
+                      <th>Price </th>
+                      <th className="admin-booking__table-list--center">Booking number</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                  {tabs[selectedTab].map((hotel, index) => (
+                    <tr key={index} className="admin-booking__table-list">
+                      <td>
+                        <div className="admin-reservation__guest-profile">
+                          <BlurPlaceholderImage className="admin-reservation__blur-image" src={Images.Placeholder} alt="Review Image" width={20} height={20} />
+                          {hotel.Guest}
+                        </div>
+                      </td>
+                      <td>
+                        <div className="admin-booking__table-list--icon">
+                          <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />                
+                          {hotel.booked}
+                        </div>
+                      </td>
+                      <td>
+                        <div className="admin-booking__table-list--icon">
+                          <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />                
+                          {hotel.checkIn}
+                        </div>
+                      </td>
+                      <td>
+                        <div className="admin-booking__table-list--icon">
+                          <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />                
+                          {hotel.checkOut}
+                        </div>
+                      </td>
+                      <td>
+                      {(hotel.status === '0') && (
+                        <div className="admin-booking__table-status admin-booking__table-status--waiting">Waiting</div>
+                      )}  
+                      {(hotel.status === '1') && (
+                        <div className="admin-booking__table-status admin-booking__table-status--paid">Confirmed</div>
+                      )}
+                      {(hotel.status === '2') && (
+                        <div className="admin-booking__table-status admin-booking__table-status--canceled">Canceled</div>
+                      )}
+                      </td>
+                      <td>
+                        <div className="">                
+                          <b>{hotel.price}</b>
+                        </div>
+                      </td>
+                      <td>
+                        <div className="admin-booking__table-list--booking">                
+                          {hotel.bookingNumber}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
