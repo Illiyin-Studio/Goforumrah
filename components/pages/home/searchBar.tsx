@@ -6,10 +6,10 @@ import { DateRange, Calendar, Range } from 'react-date-range';
 import moment from 'moment';
 import Link from 'next/link';
 import { getEnumAsArray } from '@/lib/enumsHelper';
-import { callAPI } from '@/lib/axiosHelper';
+import { callAPI, callSkyscannerAPI } from '@/lib/axiosHelper';
 import { useRouter } from 'next/router';
 import { getName } from 'country-list';
-import { HotelPassenger } from '@/types/types';
+import { FlightSearchList, HotelPassenger } from '@/types/types';
 
 interface FlightPassenger {
   adult: number
@@ -304,20 +304,34 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
   )
 }
 
-export const FlightSearchBar = () => {
+
+interface FlightsSearchBarProps {
+  useVariant?: boolean
+  from?: string
+  to?: string
+  onSearchChange?: () => void
+}
+
+export const FlightSearchBar = (props: FlightsSearchBarProps) => {
   const [isOneWay, setIsOneWay] = useState<boolean>(false)
 
   const [showFlightFromDropdown, setShowFlightFromDropdown] = useState<boolean>(false)
-  const [flightFrom, setFlightFrom] = useState<string>('')
-  const handleClickFlightFromOption = (flightFrom: string) => {
+  const [flightFromSearch, setFlightFromSearch] = useState<string>('')
+  const [flightFrom, setFlightFrom] = useState<FlightSearchList | null>(null)
+  const [flightFromList, setFlightFromList] = useState<FlightSearchList[]>([])
+  const handleClickFlightFromOption = (flightFrom: FlightSearchList) => {
     setFlightFrom(flightFrom)
+    setFlightFromSearch(`${flightFrom.cityName || flightFrom.name} (${flightFrom.iataCode})`)
     setShowFlightFromDropdown(false)
   }
 
   const [showFlightToDropdown, setShowFlightToDropdown] = useState<boolean>(false)
-  const [flightTo, setFlightTo] = useState<string>('')
-  const handleClickFlightToOption = (flightTo: string) => {
+  const [flightToSearch, setFlightToSearch] = useState<string>('')
+  const [flightTo, setFlightTo] = useState<FlightSearchList | null>(null)
+  const [flightToList, setFlightToList] = useState<FlightSearchList[]>([])
+  const handleClickFlightToOption = (flightTo: FlightSearchList) => {
     setFlightTo(flightTo)
+    setFlightToSearch(`${flightFrom.cityName || flightFrom.name} (${flightFrom.iataCode})`)
     setShowFlightToDropdown(false)
   }
 
@@ -339,6 +353,58 @@ export const FlightSearchBar = () => {
 
   const [departureOnly, setDepartureOnly] = useState<Date>(null)
 
+  useEffect(() => {
+    const delayDebounceFn = setTimeout(async () => {
+      setFlightFromList([])
+
+      const payload = {
+        query: {
+          market: 'US',
+          locale: 'en-US',
+          searchTerm: flightFromSearch
+        }
+      }
+
+      const { ok, data, status } = await callSkyscannerAPI({
+        url: 'https://partners.api.skyscanner.net/apiservices/v3/autosuggest/flights',
+        method: 'POST',
+        data: payload
+      })
+
+      if (ok && data) {
+        if (data?.places) setFlightFromList(data.places as FlightSearchList[])
+      }
+    }, 1000)
+
+    return () => clearTimeout(delayDebounceFn)
+  }, [flightFromSearch])
+
+  useEffect(() => {
+    const delayDebounceFn = setTimeout(async () => {
+      setFlightToList([])
+
+      const payload = {
+        query: {
+          market: 'US',
+          locale: 'en-US',
+          searchTerm: flightToSearch
+        }
+      }
+
+      const { ok, data, status } = await callSkyscannerAPI({
+        url: 'https://partners.api.skyscanner.net/apiservices/v3/autosuggest/flights',
+        method: 'POST',
+        data: payload
+      })
+
+      if (ok && data) {
+        if (data?.places) setFlightToList(data.places as FlightSearchList[])
+      }
+    }, 1000)
+
+    return () => clearTimeout(delayDebounceFn)
+  }, [flightToSearch])
+
   return (
     <div className="search-bar">
       <div className="search-bar__radio-fields">
@@ -356,47 +422,29 @@ export const FlightSearchBar = () => {
         </div>
       </div>
       <div className={`search-bar__item search-bar__item--grow ${showFlightFromDropdown ? 'search-bar__item--active' : ''}`}>
-        <div className={`search-bar__field ${flightFrom ? 'has-value' : ''}`}>
+        <div className={`search-bar__field ${flightFromSearch ? 'has-value' : ''}`}>
           <SVGIcon src={Icons.AirplaneTakeOff} width={20} height={20} />
           <input
             type="text"
-            value={flightFrom}
-            onChange={(e) => setFlightFrom(e.currentTarget.value)}
+            value={flightFromSearch}
+            onChange={(e) => setFlightFromSearch(e.currentTarget.value)}
             onFocus={() => setShowFlightFromDropdown(true)}
             onClick={() => setShowFlightFromDropdown(true)}
+            // onBlur={() => flightFrom && setFlightFromSearch(`${flightFrom.cityName || flightFrom.name} (${flightFrom.iataCode})`)}
             className="search-bar__input"
             placeholder="Where from?" />
         </div>
         <DropdownMenu show={showFlightFromDropdown} setShow={setShowFlightFromDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
           <div className="custom-dropdown-menu__options">
-            <div onClick={() => { handleClickFlightFromOption('Abha, Saudi Arabia') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Flight} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Abha, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Abha</div>
+            {flightFromList.map((item) => (
+              <div key={item.entityId} onClick={() => { handleClickFlightFromOption(item) }} className="custom-dropdown-menu__option">
+                <SVGIcon src={Icons.Flight} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                <div>
+                  <div className="custom-dropdown-menu__option-title">{item.cityName || item.name}, {item.countryName}</div>
+                  <div className="custom-dropdown-menu__option-description">{item.iataCode} - {item.type === 'PLACE_TYPE_CITY' ? `All Airports in ${item.cityName}` : item.name}</div>
+                </div>
               </div>
-            </div>
-            <div onClick={() => { handleClickFlightFromOption('Al Baha, Saudi Arabia') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Flight} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Al Baha, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Al Baha</div>
-              </div>
-            </div>
-            <div onClick={() => { handleClickFlightFromOption('Al Kharj, Saudi Arabia') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Flight} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Al Kharj, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Al Kharj</div>
-              </div>
-            </div>
-            <div onClick={() => { handleClickFlightFromOption('Al Ula, Saudi Arabia') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Flight} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Al Ula, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Al Ula</div>
-              </div>
-            </div>
+            ))}
           </div>
         </DropdownMenu>
       </div>
@@ -408,8 +456,8 @@ export const FlightSearchBar = () => {
           <SVGIcon src={Icons.AirplaneLanding} width={20} height={20} />
           <input
             type="text"
-            value={flightTo}
-            onChange={(e) => setFlightTo(e.currentTarget.value)}
+            value={flightToSearch}
+            onChange={(e) => setFlightToSearch(e.currentTarget.value)}
             onFocus={() => setShowFlightToDropdown(true)}
             onClick={() => setShowFlightToDropdown(true)}
             className="search-bar__input"
@@ -417,34 +465,15 @@ export const FlightSearchBar = () => {
         </div>
         <DropdownMenu show={showFlightToDropdown} setShow={setShowFlightToDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
           <div className="custom-dropdown-menu__options">
-            <div onClick={() => { handleClickFlightToOption('Abha, Saudi Arabia') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Flight} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Abha, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Abha</div>
+            {flightToList.map((item) => (
+              <div key={item.entityId} onClick={() => { handleClickFlightToOption(item) }} className="custom-dropdown-menu__option">
+                <SVGIcon src={Icons.Flight} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                <div>
+                  <div className="custom-dropdown-menu__option-title">{item.cityName || item.name}, {item.countryName}</div>
+                  <div className="custom-dropdown-menu__option-description">{item.iataCode} - {item.type === 'PLACE_TYPE_CITY' ? `All Airports in ${item.cityName}` : item.name}</div>
+                </div>
               </div>
-            </div>
-            <div onClick={() => { handleClickFlightToOption('Al Baha, Saudi Arabia') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Flight} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Al Baha, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Al Baha</div>
-              </div>
-            </div>
-            <div onClick={() => { handleClickFlightToOption('Al Kharj, Saudi Arabia') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Flight} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Al Kharj, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Al Kharj</div>
-              </div>
-            </div>
-            <div onClick={() => { handleClickFlightToOption('Al Ula, Saudi Arabia') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Flight} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Al Ula, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Al Ula</div>
-              </div>
-            </div>
+            ))}
           </div>
         </DropdownMenu>
       </div>
