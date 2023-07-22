@@ -92,7 +92,12 @@ const header: {
     title: 'Find your best Destination',
     description: 'Search low prices on hotels, homes and much more...',
     cover: headerCoverTourPackage
-  }
+  },
+  [Services.Skyscanner]: {
+    title: 'Find the best flight',
+    description: 'Search low prices on hotels, homes and much more...',
+    cover: headerCoverFlights
+  },
 }
 
 const Home = (props: IProps) => {
