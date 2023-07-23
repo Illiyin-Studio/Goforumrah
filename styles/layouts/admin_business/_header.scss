@@ -47,6 +47,10 @@
       font-weight: $font-weight-bold;
       line-height: toRem(24);
       color: $green-01;
+
+      @include media-breakpoint-down(md){
+        display: none;
+      }
     }
   }
 
