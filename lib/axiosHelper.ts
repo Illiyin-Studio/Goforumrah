@@ -79,7 +79,6 @@ export const callSkyscannerAPI = async (config: AxiosRequestConfig): Promise<Cal
     url: `/api/skyscanner?url=${config.url}`
   }).then((response) => {
     const { data, status } = response
-    console.log(data, status);
 
     return {
       status,

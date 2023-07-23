@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Icons } from '@/types/enums'
 import SVGIcon from '@/components/elements/icons'
@@ -6,26 +6,179 @@ import { BlurPlaceholderImage } from '@/components/elements/images'
 import RangeSlider from '@/components/elements/rangeSlider'
 import airlineQatarAirways from '@/assets/images/airline_partner_qatar_airways.png'
 import { useRouter } from 'next/router'
+import { callSkyscannerAPI } from '@/lib/axiosHelper'
+import moment from 'moment'
 
-const SearchFlights = () => {
+interface IProps {
+
+}
+
+const SearchFlights = (props: IProps) => {
+  const router = useRouter()
+  const { origin, destination, dyear, dmonth, dday, ryear, rmonth, rday, adults, cabinclass: cabinClass } = router.query || {}
+
+  const [loading, setLoading] = useState<boolean>(true)
+  const [results, setResults] = useState(null)
+  const [resultsSessionToken, setResultsSessionToken] = useState<string>(null)
+
+  const loadFlights = async () => {
+    if (!(origin && destination && dyear && dmonth && dday && adults && cabinClass)) {
+      setLoading(false)
+
+      return
+    }
+
+    setLoading(true)
+
+    const payload = {
+      query: {
+        market: 'US',
+        locale: 'en-US',
+        currency: 'USD',
+        adults,
+        cabinClass,
+        queryLegs: [
+          {
+            originPlaceId: {
+              iata: origin
+            },
+            destinationPlaceId: {
+              iata: destination
+            },
+            date: {
+              year: dyear,
+              month: dmonth,
+              day: dday
+            }
+          },
+          ...((ryear && rmonth && rday) ? [{
+            originPlaceId: {
+              iata: destination
+            },
+            destinationPlaceId: {
+              iata: origin
+            },
+            date: {
+              year: ryear,
+              month: rmonth,
+              day: rday
+            }
+          }] : [])
+        ]
+      }
+    }
+
+    const { ok, data, status, error } = await callSkyscannerAPI({
+      url: 'https://partners.api.skyscanner.net/apiservices/v3/flights/live/search/create',
+      method: 'POST',
+      data: payload
+    })
+
+    if (ok && data) {
+      setResults(data?.content?.results)
+      setResultsSessionToken(data?.sessionToken)
+    }
+
+    setLoading(false)
+  }
+
+  useEffect(() => {
+    if (resultsSessionToken) {
+      (async () => {
+        setLoading(true)
+
+        const { ok, data, status, error } = await callSkyscannerAPI({
+          url: `https://partners.api.skyscanner.net/apiservices/v3/flights/live/search/post/${resultsSessionToken}`,
+          method: 'POST'
+        })
+
+        if (ok && data) {
+          setResults(data?.content?.results)
+        }
+
+        setLoading(false)
+      })()
+    }
+  }, [resultsSessionToken])
+
+
+  useEffect(() => {
+    loadFlights()
+  }, [router.query])
+
   return (
     <main className="search-hotel search-flight">
-      <SearchForm />
+      {/* <SearchForm /> */}
       <div className="container">
         <div className="search-hotel__wrapper">
           <Sidebar />
           <div className="search-hotel__content">
-            <div className="search-hotel__content-header">
-              <div className="search-hotel__content-header-title">Showing 40 best flights with best deals</div>
-              <div className="custom-dropdown">
-                <div className="custom-dropdown-toggle">
-                  <div>Sort by: Recommended</div>
-                  <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+            {!loading && (
+              <div className="search-hotel__content-header">
+                <div className="search-hotel__content-header-title">Showing {Object.keys(results?.itineraries).length} best flights with best deals</div>
+                <div className="custom-dropdown">
+                  <div className="custom-dropdown-toggle">
+                    <div>Sort by: Recommended</div>
+                    <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+                  </div>
                 </div>
               </div>
+            )}
+            <div className="flight-list">
+              {loading ? (
+                <div className="text-center">Loading...</div>
+              ) : results && (!!Object.keys(results?.itineraries).length && (Object.keys(results?.itineraries)).map(itineraryId => {
+                const itinerary = results?.itineraries[itineraryId]
+                const firstLeg = results?.legs[itinerary.legIds[0]]
+                const firstLegCarriers = (firstLeg?.operatingCarrierIds || []).map(carrierId => ({
+                  name: results?.carriers[carrierId].name,
+                  imageUrl: results?.carriers[carrierId].imageUrl,
+                }))
+                const firstLegSegments = (firstLeg?.segmentIds || []).map(segmentId => ({
+                  originIata: results?.places[results?.segments[segmentId].originPlaceId].iata,
+                  destinationIata: results?.places[results?.segments[segmentId].destinationPlaceId].iata,
+                }))
+
+                const secondLeg = itinerary.legIds.length > 1 ? results?.legs[itinerary.legIds[1]] : null
+                const secondLegCarriers = secondLeg && (secondLeg?.operatingCarrierIds || []).map(carrierId => ({
+                  name: results?.carriers[carrierId].name,
+                  imageUrl: results?.carriers[carrierId].imageUrl,
+                }))
+                const secondLegSegments = secondLeg && (secondLeg?.segmentIds || []).map(segmentId => ({
+                  originIata: results?.places[results?.segments[segmentId].originPlaceId].iata,
+                  destinationIata: results?.places[results?.segments[segmentId].destinationPlaceId].iata,
+                }))
+
+                return (
+                  <FlightCard
+                    price={{
+                      amount: itinerary?.pricingOptions[0]?.price?.amount,
+                      unit: itinerary?.pricingOptions[0]?.price?.unit,
+                    }}
+                    deepLink={itinerary?.pricingOptions[0]?.items[0]?.deepLink}
+                    key={itineraryId}
+                    firstLeg={{
+                      departureDateTime: firstLeg?.departureDateTime,
+                      arrivalDateTime: firstLeg?.arrivalDateTime,
+                      durationInMinutes: firstLeg?.durationInMinutes,
+                      stopCount: firstLeg?.stopCount,
+                      carriers: firstLegCarriers,
+                      segments: firstLegSegments
+                    }}
+                    secondLeg={secondLeg ? {
+                      departureDateTime: secondLeg?.departureDateTime,
+                      arrivalDateTime: secondLeg?.arrivalDateTime,
+                      durationInMinutes: secondLeg?.durationInMinutes,
+                      stopCount: firstLeg?.stopCount,
+                      carriers: secondLegCarriers,
+                      segments: secondLegSegments
+                    } : null}
+                  />
+                )
+              })
+              )}
             </div>
-            <FlightList />
-            <div className="search-hotel__pagination">
+            {/* <div className="search-hotel__pagination">
               <div className="pagination">
                 <button type="button" className="pagination__button pagination__button--arrow">
                   <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
@@ -39,7 +192,7 @@ const SearchFlights = () => {
                   <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
                 </button>
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
@@ -263,69 +416,178 @@ const Sidebar = () => {
   )
 }
 
-const FlightList = () => {
-  return (
-    <div className="flight-list">
-      <FlightCard />
-      <FlightCard />
-      <FlightCard />
-      <FlightCard />
-      <FlightCard />
-      <FlightCard />
-      <FlightCard />
-      <FlightCard />
-      <FlightCard />
-      <FlightCard />
-    </div>
-  )
+
+interface FlightCardProps {
+  price: {
+    amount: number
+    unit: string
+  }
+  deepLink: string
+  firstLeg: {
+    departureDateTime: {
+      year: number
+      month: number
+      day: number
+      hour: number
+      minute: number
+      second: number
+    }
+    arrivalDateTime: {
+      year: number
+      month: number
+      day: number
+      hour: number
+      minute: number
+      second: number
+    }
+    durationInMinutes: number
+    stopCount: number
+    carriers: {
+      name: string
+      imageUrl: string
+    }[]
+    segments: {
+      originIata: string
+      destinationIata: string
+    }[]
+  }
+  secondLeg?: {
+    departureDateTime: {
+      year: number
+      month: number
+      day: number
+      hour: number
+      minute: number
+      second: number
+    }
+    arrivalDateTime: {
+      year: number
+      month: number
+      day: number
+      hour: number
+      minute: number
+      second: number
+    }
+    durationInMinutes: number
+    stopCount: number
+    carriers: {
+      name: string
+      imageUrl: string
+    }[]
+    segments: {
+      originIata: string
+      destinationIata: string
+    }[]
+  }
 }
 
-const FlightCard = () => {
+const FlightCard = (props: FlightCardProps) => {
+  const { price, deepLink, firstLeg } = props
+  const priceUnits = {
+    PRICE_UNIT_UNSPECIFIED: 1,
+    PRICE_UNIT_WHOLE: 1,
+    PRICE_UNIT_CENTI: 100,
+    PRICE_UNIT_MILLI: 1000,
+    PRICE_UNIT_MICRO: 1000000
+  }
+
   return (
     <div className="flight-card">
-      <div className="flight-card__brand">
-        <div className="flight-card__brand-name">Qatar Airways</div>
-        <div className="flight-card__brand-image">
-          <BlurPlaceholderImage src={airlineQatarAirways} alt="Qatar Airways" width={160} height={48} />
-        </div>
-      </div>
-      <div className="flight-card__routes">
-        <div>
-          <div className="flight-card__route-time">09:10</div>
-          <div className="flight-card__route-code">CGK</div>
-        </div>
-        <div className="flight-card__route-details">
-          <div className="flight-card__route-details-inner">
-            <div className="flight-card__route-details-duration">12h 0m</div>
-            <SVGIcon src={Icons.AirplaneLine} width={61} height={8} className="flight-card__route-details-line" />
-            <div className="flight-card__route-details-transit">1 Transit</div>
+      <div className="flex-grow-1 d-flex flex-column align-items-stretch">
+        <div className="d-flex flex-row align-items-stretch">
+          {!!firstLeg.carriers.length && (
+            <div className="flight-card__brand" style={{ flex: 'none', width: 160, textAlign: 'center' }}>
+              <div className="flight-card__brand-name">{firstLeg.carriers[0].name}</div>
+              <div className="flight-card__brand-image">
+                <BlurPlaceholderImage src={firstLeg.carriers[0].imageUrl} alt={firstLeg.carriers[0].name} width={160} height={48} />
+              </div>
+              {firstLeg.carriers.length > 1 && (
+                <div className="fs-sm">{firstLeg.carriers.filter((_, index) => index !== 0).map(({ name }) => ` + ${name}`)}</div>
+              )}
+            </div>
+          )}
+          <div className="flight-card__routes" style={{ flex: '1', justifyContent: 'center' }}>
+            <div>
+              <div className="flight-card__route-time">{('0' + firstLeg.departureDateTime.hour).slice(-2)}:{('0' + firstLeg.departureDateTime.minute).slice(-2)}</div>
+              <div className="flight-card__route-code">{firstLeg.segments[0].originIata}</div>
+            </div>
+            <div className="flight-card__route-details">
+              <div className="flight-card__route-details-inner">
+                <div className="flight-card__route-details-duration">{moment.duration(firstLeg.durationInMinutes, 'minutes').hours()}h {moment.duration(firstLeg.durationInMinutes, 'minutes').minutes()}m</div>
+                <SVGIcon src={Icons.AirplaneLine} width={61} height={8} className="flight-card__route-details-line" />
+                <div className="flight-card__route-details-transit">
+                  <span>
+                    {firstLeg.stopCount > 0 ? `${firstLeg.stopCount} Transit` : 'Direct'}
+                  </span>
+                  {firstLeg.stopCount > 0 && (
+                    <span>
+                      {' (' + firstLeg.segments.filter((_, index) => index !== 0).map(({ originIata }) => originIata).join(', ') + ')'}
+                    </span>
+                  )}
+                </div>
+              </div>
+              <SVGIcon src={Icons.Airplane} width={16} height={16} className="flight-card__route-details-icon" />
+            </div>
+            <div>
+              <div className="flight-card__route-time">{('0' + firstLeg.arrivalDateTime.hour).slice(-2)}:{('0' + firstLeg.arrivalDateTime.minute).slice(-2)}</div>
+              <div className="flight-card__route-code">{firstLeg.segments[firstLeg.segments.length - 1].destinationIata}</div>
+            </div>
           </div>
-          <SVGIcon src={Icons.Airplane} width={16} height={16} className="flight-card__route-details-icon" />
         </div>
-        <div>
-          <div className="flight-card__route-time">17:10</div>
-          <div className="flight-card__route-code">JED</div>
-        </div>
-      </div>
-      <div className="flight-card__details">
-        <div className="flight-card__details-top">
-          <div className="flight-card__details-facilities">
-            <SVGIcon src={Icons.Suitcase} width={20} height={20} />
-            <SVGIcon src={Icons.ForkKnife} width={20} height={20} />
-            <SVGIcon src={Icons.WifiHigh} width={20} height={20} />
-            <div>3+</div>
+        {props?.secondLeg && (
+          <div className="d-flex flex-row align-items-stretch">
+            {!!props.secondLeg.carriers.length && (
+              <div className="flight-card__brand" style={{ flex: 'none', width: 160, textAlign: 'center' }}>
+                <div className="flight-card__brand-name">{props.secondLeg.carriers[0].name}</div>
+                <div className="flight-card__brand-image">
+                  <BlurPlaceholderImage src={props.secondLeg.carriers[0].imageUrl} alt={props.secondLeg.carriers[0].name} width={160} height={48} />
+                </div>
+                {props.secondLeg.carriers.length > 1 && (
+                  <div className="fs-sm">{props.secondLeg.carriers.filter((_, index) => index !== 0).map(({ name }) => ` + ${name}`)}</div>
+                )}
+              </div>
+            )}
+            <div className="flight-card__routes" style={{ flex: '1', justifyContent: 'center' }}>
+              <div>
+                <div className="flight-card__route-time">{('0' + props.secondLeg.departureDateTime.hour).slice(-2)}:{('0' + props.secondLeg.departureDateTime.minute).slice(-2)}</div>
+                <div className="flight-card__route-code">{props.secondLeg.segments[0].originIata}</div>
+              </div>
+              <div className="flight-card__route-details">
+                <div className="flight-card__route-details-inner">
+                  <div className="flight-card__route-details-duration">{moment.duration(props.secondLeg.durationInMinutes, 'minutes').hours()}h {moment.duration(props.secondLeg.durationInMinutes, 'minutes').minutes()}m</div>
+                  <SVGIcon src={Icons.AirplaneLine} width={61} height={8} className="flight-card__route-details-line" />
+                  <div className="flight-card__route-details-transit">
+                    <span>
+                      {props.secondLeg.stopCount > 0 ? `${props.secondLeg.stopCount} Transit` : 'Direct'}
+                    </span>
+                    {props.secondLeg.stopCount > 0 && (
+                      <span>
+                        {' (' + props.secondLeg.segments.filter((_, index) => index !== 0).map(({ originIata }) => originIata).join(', ') + ')'}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <SVGIcon src={Icons.Airplane} width={16} height={16} className="flight-card__route-details-icon" />
+              </div>
+              <div>
+                <div className="flight-card__route-time">{('0' + props.secondLeg.arrivalDateTime.hour).slice(-2)}:{('0' + props.secondLeg.arrivalDateTime.minute).slice(-2)}</div>
+                <div className="flight-card__route-code">{props.secondLeg.segments[props.secondLeg.segments.length - 1].destinationIata}</div>
+              </div>
+            </div>
           </div>
+        )}
+      </div>
+      <div className="flight-card__details" style={{ flex: 'none', width: 240 }}>
+        <div className="flight-card__details-top" style={{ alignSelf: 'center' }}>
           <div className="flight-card__details-price">
-            <div>$ 764.86</div>
+            <div>$ {(price.amount / (priceUnits[price.unit] || 1)).toFixed(2)}</div>
             <div>/ pax</div>
           </div>
         </div>
         <div className="flight-card__details-buttons">
-          <button className="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#flight-details-modal">See Details</button>
-          <button className="btn btn-sm btn-success">Select</button>
+          <a href={deepLink} target="_blank" rel="noreferrer" className="btn btn-sm btn-success">Select</a>
         </div>
       </div>
-      <FlightDetails />
     </div>
   )
 }
