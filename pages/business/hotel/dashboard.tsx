@@ -34,26 +34,28 @@ export default function DashboardBusiness() {
           <div className="admin-business__top-header">
             <div className="admin-business__top-header-wrapper">
               <h4 className="admin-business__top-header-title">Reservation Overview</h4>
-              <div className="custom-dropdown">
-                <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
-                  <div style={{ whiteSpace: "nowrap" }}>Today</div>
-                  <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
-                </div>
-                <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-business__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
-                  <div className="custom-dropdown-menu__options">
-                    <Link href="#" className="admin-business__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                      This Week
-                    </Link>
-                    <Link href="#" className="admin-business__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                      This Month
-                    </Link>
+              <div className="admin-business__top-header-toggle">
+                <div className="custom-dropdown">
+                  <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
+                    <div style={{ whiteSpace: "nowrap" }}>Today</div>
+                    <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                   </div>
-                </DropdownMenu>
+                  <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-business__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
+                    <div className="custom-dropdown-menu__options">
+                      <Link href="#" className="admin-business__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                        This Week
+                      </Link>
+                      <Link href="#" className="admin-business__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                        This Month
+                      </Link>
+                    </div>
+                  </DropdownMenu>
+                </div>
+                <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success">
+                  See all reservation
+                </button>
               </div>
             </div>
-            <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success">
-              See all reservation
-            </button>
           </div>
           <div className="admin-business">
             <div className="admin-business__content-header">
@@ -72,127 +74,274 @@ export default function DashboardBusiness() {
             </div>
 
             {selectedTab === 'Departure' && tabs[selectedTab].map((departure, index) => (
-              <div key={index} className="admin-business__departure">
-                <div className="admin-business__departure-img">
-                  <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
-                </div>
-                <div className="admin-business__departure-customer--wrapper">
-                  <h5 className="admin-business__departure-customer--name">{departure.CustomerName}</h5>
-                  <div className="admin-business__departure-desc--wrapper">
-                    <p className="admin-business__departure-desc--id">
-                      {departure.CustomerId}
-                    </p>
-                    <div className="admin-business__departure-desc--night">
-                      <SVGIcon src={Icons.Moon} width={20} height={20} />
-                      <p className="admin-business__departure-desc--night">{departure.night}</p>
+              <div key={index} className="">
+                <div className="admin-business__card-wrapper">
+                  <div className="admin-business__card-heading-wrapper">
+                    <a className="admin-business__card collapsed" data-bs-toggle="collapse" href="#Departure" role="button" aria-expanded="false" aria-controls="Departure">
+                      <div className="admin-business__card-header-wrapper">
+                        <div className="admin-business__card-header-info">
+                          <BlurPlaceholderImage className="admin-business__card-header-info-image" src={Images.Placeholder} alt="Review Image" width={24} height={24} />
+                          <p>Guy Hawkins</p>
+                        </div>
+                        <div className="admin-business__card-header-info-desc">
+                          <p className="admin-business__card-header-info-desc">#12029283</p>
+                          <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                  <div className="admin-business__special collapse" id="Departure">
+                    <div className="admin-business__special-location">
+                      <div className="admin-business__special-location-title">
+                        <p className="admin-business__special-location-desc">Type</p>
+                        <div className="admin-business__special-location-info">
+                          <p>1 Nights</p>
+                          <p>5 Bedroom</p>
+                        </div>
+                      </div>
+                      <div className="admin-business__special-location-title">
+                        <p className="admin-business__special-location-desc">Order Date</p>
+                        <div className="admin-business__special-location-value">
+                          <p>31 October</p>
+
+                        </div>
+                      </div>
+                      <div className="admin-business__special-location-title">
+                        <p className="admin-business__special-location-desc">Address</p>
+                        <div className="admin-business__special-location-value">
+                          <p>7 Des 2021 - 8 Des 2021</p>
+                        </div>
+                      </div>
+                      <div className="admin-business__special-location-title">
+                        <p className="admin-business__special-location-desc">Total</p>
+                        <div className="admin-business__special-location-value">
+                          <p>$ 100.00</p>
+                        </div>
+                      </div>
+                      <button type="button" className="admin-business__special-location-btn btn btn-md btn-outline-success">
+                        See Details
+                      </button>
                     </div>
-                    <div className="admin-business__departure-desc--room">
-                      <SVGIcon src={Icons.Door} width={20} height={20} />
-                      <p className="admin-business__departure-desc--room">{departure.room}</p>
+                  </div>
+                </div>
+                <div className="admin-business__departure">
+                  <div className="admin-business__departure-img">
+                    <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
+                  </div>
+                  <div className="admin-business__departure-customer--wrapper">
+                    <h5 className="admin-business__departure-customer--name">{departure.CustomerName}</h5>
+                    <div className="admin-business__departure-desc--wrapper">
+                      <p className="admin-business__departure-desc--id">
+                        {departure.CustomerId}
+                      </p>
+                      <div className="admin-business__departure-desc--night">
+                        <SVGIcon src={Icons.Moon} width={20} height={20} />
+                        <p className="admin-business__departure-desc--night">{departure.night}</p>
+                      </div>
+                      <div className="admin-business__departure-desc--room">
+                        <SVGIcon src={Icons.Door} width={20} height={20} />
+                        <p className="admin-business__departure-desc--room">{departure.room}</p>
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div className="admin-business__departure-date">
-                  <p className="admin-business__departure-date">31 October</p>
-                </div>
-                <div className="admin-business__departure-arrival">
-                  <div className="admin-business__departure-arrival--wrapper">
-                    <SVGIcon src={Icons.Calendar} width={20} height={20} />
-                    <p className="admin-business__departure-arrival--date">{departure.arrivalDate}</p>
+                  <div className="admin-business__departure-date">
+                    <p className="admin-business__departure-date">31 October</p>
                   </div>
-                  <div className="admin-business__departure-arrival--desc">
-                    <p className="admin-business__departure-arrival--desc">{departure.arrivalDesc}</p>
+                  <div className="admin-business__departure-arrival">
+                    <div className="admin-business__departure-arrival--wrapper">
+                      <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                      <p className="admin-business__departure-arrival--date">{departure.arrivalDate}</p>
+                    </div>
+                    <div className="admin-business__departure-arrival--desc">
+                      <p className="admin-business__departure-arrival--desc">{departure.arrivalDesc}</p>
+                    </div>
+                  </div>
+                  <div className="admin-business__departure-price">
+                    <p className="admin-business__departure-price">{departure.price}</p>
+                  </div>
+                  <div className="admin-business__departure-link">
+                    <Link href="#" className="admin-business__departure-link">Detail Order</Link>
                   </div>
                 </div>
-                <div className="admin-business__departure-price">
-                  <p className="admin-business__departure-price">{departure.price}</p>
-                </div>
-                <div className="admin-business__departure-link">
-                  <Link href="#" className="admin-business__departure-link">Detail Order</Link>
-                </div>
+
               </div>
             ))}
 
             {selectedTab === 'Arrival' && tabs[selectedTab].map((arrival, index) => (
-              <div key={index} className="admin-business__arrival">
-                <div className="admin-business__arrival-header--wrapper">
-                  <div className="admin-business__arrival-img">
-                    <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
+              <div key={index} className="">
+                <div className="admin-business__card-wrapper">
+                  <div className="admin-business__card-heading-wrapper">
+                    <a className="admin-business__card collapsed" data-bs-toggle="collapse" href="#Departure" role="button" aria-expanded="false" aria-controls="Departure">
+                      <div className="admin-business__card-header-wrapper">
+                        <div className="admin-business__card-header-info">
+                          <BlurPlaceholderImage className="admin-business__card-header-info-image" src={Images.Placeholder} alt="Review Image" width={24} height={24} />
+                          <p>Guy Hawkins</p>
+                        </div>
+                        <div className="admin-business__card-header-info-desc">
+                          <p className="admin-business__card-header-info-desc">#12029283</p>
+                          <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
+                        </div>
+                      </div>
+                    </a>
                   </div>
-                  <div className="admin-business__arrival-customer--wrapper">
-                    <h5 className="admin-business__arrival-customer--name">{arrival.CustomerName}</h5>
-                    <div className="admin-business__arrival-desc--wrapper">
-                      <p className="admin-business__arrival-desc--id">
-                        {arrival.CustomerId}
-                      </p>
-                      <div className="admin-business__arrival-desc--night">
-                        <SVGIcon src={Icons.Moon} width={20} height={20} />
-                        <p className="admin-business__arrival-desc--night">{arrival.night}</p>
+                  <div className="admin-business__special collapse" id="Departure">
+                    <div className="admin-business__special-location">
+                      <div className="admin-business__special-location-title">
+                        <p className="admin-business__special-location-desc">Type</p>
+                        <div className="admin-business__special-location-info">
+                          <p>1 Nights</p>
+                          <p>5 Bedroom</p>
+                        </div>
                       </div>
-                      <div className="admin-business__arrival-desc--room">
-                        <SVGIcon src={Icons.Door} width={20} height={20} />
-                        <p className="admin-business__arrival-desc--room">{arrival.room}</p>
+                      <div className="admin-business__special-location-title">
+                        <p className="admin-business__special-location-desc">Order Date</p>
+                        <div className="admin-business__special-location-value">
+                          <p>31 October</p>
+
+                        </div>
                       </div>
+                      <div className="admin-business__special-location-title">
+                        <p className="admin-business__special-location-desc">Address</p>
+                        <div className="admin-business__special-location-value">
+                          <p>7 Des 2021 - 8 Des 2021</p>
+                        </div>
+                      </div>
+                      <div className="admin-business__special-location-title">
+                        <p className="admin-business__special-location-desc">Total</p>
+                        <div className="admin-business__special-location-value">
+                          <p>$ 100.00</p>
+                        </div>
+                      </div>
+                      <button type="button" className="admin-business__special-location-btn btn btn-md btn-outline-success">
+                        See Details
+                      </button>
                     </div>
                   </div>
                 </div>
-                <div className="admin-business__arrival-room">
-                  <p className="admin-business__arrival-room--number">{arrival.roomNumber}</p>
-                  <p className="admin-business__arrival-room--name">Deluxe Room Super</p>
-                </div>
-                <div className="admin-business__arrival-price">
-                  <p className="admin-business__arrival-price">{arrival.price}</p>
-                </div>
-                <div className="admin-business__arrival-time">
-                  <div className="admin-business__arrival-time--wrapper">
-                    <SVGIcon src={Icons.Calendar} width={20} height={20} />
-                    <p className="admin-business__arrival-time--date">{arrival.arrivalDate}</p>
+                <div className="admin-business__arrival">
+                  <div className="admin-business__arrival-header--wrapper">
+                    <div className="admin-business__arrival-img">
+                      <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
+                    </div>
+                    <div className="admin-business__arrival-customer--wrapper">
+                      <h5 className="admin-business__arrival-customer--name">{arrival.CustomerName}</h5>
+                      <div className="admin-business__arrival-desc--wrapper">
+                        <p className="admin-business__arrival-desc--id">
+                          {arrival.CustomerId}
+                        </p>
+                        <div className="admin-business__arrival-desc--night">
+                          <SVGIcon src={Icons.Moon} width={20} height={20} />
+                          <p className="admin-business__arrival-desc--night">{arrival.night}</p>
+                        </div>
+                        <div className="admin-business__arrival-desc--room">
+                          <SVGIcon src={Icons.Door} width={20} height={20} />
+                          <p className="admin-business__arrival-desc--room">{arrival.room}</p>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                  <div className="admin-business__arrival-time--desc">
-                    <p className="admin-business__arrival-time--desc">{arrival.arrivalDesc}</p>
+                  <div className="admin-business__arrival-room">
+                    <p className="admin-business__arrival-room--number">{arrival.roomNumber}</p>
+                    <p className="admin-business__arrival-room--name">Deluxe Room Super</p>
+                  </div>
+                  <div className="admin-business__arrival-price">
+                    <p className="admin-business__arrival-price">{arrival.price}</p>
+                  </div>
+                  <div className="admin-business__arrival-time">
+                    <div className="admin-business__arrival-time--wrapper">
+                      <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                      <p className="admin-business__arrival-time--date">{arrival.arrivalDate}</p>
+                    </div>
+                    <div className="admin-business__arrival-time--desc">
+                      <p className="admin-business__arrival-time--desc">{arrival.arrivalDesc}</p>
+                    </div>
                   </div>
                 </div>
               </div>
             ))}
 
             {selectedTab === 'StayOver' && tabs[selectedTab].map((departure, index) => (
-              <div key={index} className="admin-business__departure">
-                <div className="admin-business__departure-img">
-                  <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
-                </div>
-                <div className="admin-business__departure-customer--wrapper">
-                  <h5 className="admin-business__departure-customer--name">{departure.CustomerName}</h5>
-                  <div className="admin-business__departure-desc--wrapper">
-                    <p className="admin-business__departure-desc--id">
-                      {departure.CustomerId}
-                    </p>
-                    <div className="admin-business__departure-desc--night">
-                      <SVGIcon src={Icons.Moon} width={20} height={20} />
-                      <p className="admin-business__departure-desc--night">{departure.night}</p>
+              <div key={index} className="">
+                <div className="admin-business__card-wrapper">
+                  <div className="admin-business__card-heading-wrapper">
+                    <a className="admin-business__card collapsed" data-bs-toggle="collapse" href="#LatestBusiness1" role="button" aria-expanded="false" aria-controls="LatestBusiness1">
+                      <div className="admin-business__card-header-wrapper">
+                        <div className="admin-business__card-header-info">
+                          <BlurPlaceholderImage className="admin-business__card-header-info-image" src={Images.Placeholder} alt="Review Image" width={24} height={24} />
+                          <p>Guy Hawkins</p>
+                        </div>
+                        <div className="admin-business__card-header-info-desc">
+                          <p className="admin-business__card-header-info-desc">#12029283</p>
+                          <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                  <div className="admin-business__special collapse" id="LatestBusiness1">
+                    <div className="admin-business__special-location">
+                      <div className="admin-business__special-location-title">
+                        <p className="admin-business__special-location-desc">Check-in</p>
+                        <div className="admin-business__special-location-value">
+                          <p>8 Des 2021</p>
+
+                        </div>
+                      </div>
+                      <div className="admin-business__special-location-title">
+                        <p className="admin-business__special-location-desc">Check-out</p>
+                        <div className="admin-business__special-location-value">
+                          <p>8 Des 2021</p>
+                        </div>
+                      </div>
+                      <div className="admin-business__special-location-title">
+                        <p className="admin-business__special-location-desc">Status</p>
+                        <div className="admin-business__special-location-value">
+                          <div className="admin-latest-business__content-status admin-latest-business__content-status--confirmed">Confirmed</div>
+                        </div>
+                      </div>
+                      <button type="button" className="admin-business__special-location-btn btn btn-md btn-outline-success">
+                        See Details
+                      </button>
                     </div>
-                    <div className="admin-business__departure-desc--room">
-                      <SVGIcon src={Icons.Door} width={20} height={20} />
-                      <p className="admin-business__departure-desc--room">{departure.room}</p>
+                  </div>
+                </div>
+                <div className="admin-business__departure">
+                  <div className="admin-business__departure-img">
+                    <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
+                  </div>
+                  <div className="admin-business__departure-customer--wrapper">
+                    <h5 className="admin-business__departure-customer--name">{departure.CustomerName}</h5>
+                    <div className="admin-business__departure-desc--wrapper">
+                      <p className="admin-business__departure-desc--id">
+                        {departure.CustomerId}
+                      </p>
+                      <div className="admin-business__departure-desc--night">
+                        <SVGIcon src={Icons.Moon} width={20} height={20} />
+                        <p className="admin-business__departure-desc--night">{departure.night}</p>
+                      </div>
+                      <div className="admin-business__departure-desc--room">
+                        <SVGIcon src={Icons.Door} width={20} height={20} />
+                        <p className="admin-business__departure-desc--room">{departure.room}</p>
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div className="admin-business__departure-date">
-                  <p className="admin-business__departure-date">31 October</p>
-                </div>
-                <div className="admin-business__departure-arrival">
-                  <div className="admin-business__departure-arrival--wrapper">
-                    <SVGIcon src={Icons.Calendar} width={20} height={20} />
-                    <p className="admin-business__departure-arrival--date">{departure.arrivalDate}</p>
+                  <div className="admin-business__departure-date">
+                    <p className="admin-business__departure-date">31 October</p>
                   </div>
-                  <div className="admin-business__departure-arrival--desc">
-                    <p className="admin-business__departure-arrival--desc">{departure.arrivalDesc}</p>
+                  <div className="admin-business__departure-arrival">
+                    <div className="admin-business__departure-arrival--wrapper">
+                      <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                      <p className="admin-business__departure-arrival--date">{departure.arrivalDate}</p>
+                    </div>
+                    <div className="admin-business__departure-arrival--desc">
+                      <p className="admin-business__departure-arrival--desc">{departure.arrivalDesc}</p>
+                    </div>
                   </div>
-                </div>
-                <div className="admin-business__departure-price">
-                  <p className="admin-business__departure-price">{departure.price}</p>
-                </div>
-                <div className="admin-business__departure-link">
-                  <Link href="#" className="admin-business__departure-link">Detail Order</Link>
+                  <div className="admin-business__departure-price">
+                    <p className="admin-business__departure-price">{departure.price}</p>
+                  </div>
+                  <div className="admin-business__departure-link">
+                    <Link href="#" className="admin-business__departure-link">Detail Order</Link>
+                  </div>
                 </div>
               </div>
             ))}
@@ -210,6 +359,133 @@ export default function DashboardBusiness() {
             </button>
           </div>
           <div className="admin-latest-business">
+            <div className="admin-business__card-wrapper">
+              <div className="admin-business__card-heading-wrapper">
+                <a className="admin-business__card collapsed" data-bs-toggle="collapse" href="#LatestBusiness1" role="button" aria-expanded="false" aria-controls="LatestBusiness1">
+                  <div className="admin-business__card-header-wrapper">
+                    <div className="admin-business__card-header-info">
+                      <BlurPlaceholderImage className="admin-business__card-header-info-image" src={Images.Placeholder} alt="Review Image" width={24} height={24} />
+                      <p>Guy Hawkins</p>
+                    </div>
+                    <div className="admin-business__card-header-info-desc">
+                      <p className="admin-business__card-header-info-desc">#12029283</p>
+                      <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div className="admin-business__special collapse" id="LatestBusiness1">
+                <div className="admin-business__special-location">
+                  <div className="admin-business__special-location-title">
+                    <p className="admin-business__special-location-desc">Check-in</p>
+                    <div className="admin-business__special-location-value">
+                      <p>8 Des 2021</p>
+
+                    </div>
+                  </div>
+                  <div className="admin-business__special-location-title">
+                    <p className="admin-business__special-location-desc">Check-out</p>
+                    <div className="admin-business__special-location-value">
+                      <p>8 Des 2021</p>
+                    </div>
+                  </div>
+                  <div className="admin-business__special-location-title">
+                    <p className="admin-business__special-location-desc">Status</p>
+                    <div className="admin-business__special-location-value">
+                      <div className="admin-latest-business__content-status admin-latest-business__content-status--confirmed">Confirmed</div>
+                    </div>
+                  </div>
+                  <button type="button" className="admin-business__special-location-btn btn btn-md btn-outline-success">
+                    See Details
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div className="admin-business__card-wrapper">
+              <div className="admin-business__card-heading-wrapper">
+                <a className="admin-business__card collapsed" data-bs-toggle="collapse" href="#LatestBusiness2" role="button" aria-expanded="false" aria-controls="LatestBusiness2">
+                  <div className="admin-business__card-header-wrapper">
+                    <div className="admin-business__card-header-info">
+                      <BlurPlaceholderImage className="admin-business__card-header-info-image" src={Images.Placeholder} alt="Review Image" width={24} height={24} />
+                      <p>Guy Hawkins</p>
+                    </div>
+                    <div className="admin-business__card-header-info-desc">
+                      <p className="admin-business__card-header-info-desc">#12029283</p>
+                      <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div className="admin-business__special collapse" id="LatestBusiness2">
+                <div className="admin-business__special-location">
+                  <div className="admin-business__special-location-title">
+                    <p className="admin-business__special-location-desc">Check-in</p>
+                    <div className="admin-business__special-location-value">
+                      <p>8 Des 2021</p>
+
+                    </div>
+                  </div>
+                  <div className="admin-business__special-location-title">
+                    <p className="admin-business__special-location-desc">Check-out</p>
+                    <div className="admin-business__special-location-value">
+                      <p>8 Des 2021</p>
+                    </div>
+                  </div>
+                  <div className="admin-business__special-location-title">
+                    <p className="admin-business__special-location-desc">Status</p>
+                    <div className="admin-business__special-location-value">
+                      <div className="admin-latest-business__content-status admin-latest-business__content-status--confirmed">Confirmed</div>
+                    </div>
+                  </div>
+                  <button type="button" className="admin-business__special-location-btn btn btn-md btn-outline-success">
+                    See Details
+
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div className="admin-business__card-wrapper">
+              <div className="admin-business__card-heading-wrapper">
+                <a className="admin-business__card collapsed" data-bs-toggle="collapse" href="#LatestBusiness3" role="button" aria-expanded="false" aria-controls="LatestBusiness3">
+                  <div className="admin-business__card-header-wrapper">
+                    <div className="admin-business__card-header-info">
+                      <BlurPlaceholderImage className="admin-business__card-header-info-image" src={Images.Placeholder} alt="Review Image" width={24} height={24} />
+                      <p>Guy Hawkins</p>
+                    </div>
+                    <div className="admin-business__card-header-info-desc">
+                      <p className="admin-business__card-header-info-desc">#12029283</p>
+                      <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div className="admin-business__special collapse" id="LatestBusiness3">
+                <div className="admin-business__special-location">
+                  <div className="admin-business__special-location-title">
+                    <p className="admin-business__special-location-desc">Check-in</p>
+                    <div className="admin-business__special-location-value">
+                      <p>8 Des 2021</p>
+
+                    </div>
+                  </div>
+                  <div className="admin-business__special-location-title">
+                    <p className="admin-business__special-location-desc">Check-out</p>
+                    <div className="admin-business__special-location-value">
+                      <p>8 Des 2021</p>
+                    </div>
+                  </div>
+                  <div className="admin-business__special-location-title">
+                    <p className="admin-business__special-location-desc">Status</p>
+                    <div className="admin-business__special-location-value">
+                      <div className="admin-latest-business__content-status admin-latest-business__content-status--confirmed">Confirmed</div>
+                    </div>
+                  </div>
+                  <button type="button" className="admin-business__special-location-btn btn btn-md btn-outline-success">
+                    See Details
+                  </button>
+                </div>
+              </div>
+            </div>
             <div className="admin-latest-business__content">
               <div className="admin-latest-business__content-img">
                 <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />

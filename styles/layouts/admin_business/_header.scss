@@ -23,6 +23,15 @@
     @include flex(row, center);
     gap: toRem(8);
 
+    &-wrapper {
+      display: flex;
+      flex-direction: column;
+
+      @include media-breakpoint-down(xs-3) {
+        display: none;
+      }
+    }
+
     &-location {
       font-size: $font-size-xl;
       font-weight: $font-weight-bold;
@@ -35,6 +44,7 @@
       font-weight: $font-weight-normal;
       line-height: toRem(22);
     }
+
   }
 
   &__left {
@@ -48,7 +58,7 @@
       line-height: toRem(24);
       color: $green-01;
 
-      @include media-breakpoint-down(md){
+      @include media-breakpoint-down(md) {
         display: none;
       }
     }
