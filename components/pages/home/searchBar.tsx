@@ -1801,3 +1801,26 @@ export const BlogPageSearchBar = () => {
     </div>
   )
 }
+
+export const CareerPageSearchBar = () => {
+  return (
+    <div className="search-bar">
+      <div className="search-bar__item search-bar__item--grow">
+        <div className="search-bar__field">
+          <SVGIcon src={Icons.Search} width={20} height={20} />
+          <input className="career__search-bar-input" type="text" placeholder="Search for jobs by title or keyboard" />
+        </div>
+      </div>
+      <div className="search-bar__separator"></div>
+      <div className="search-bar__item">
+        <div className="search-bar__field">
+          <SVGIcon src={Icons.MapPinOutline} width={20} height={20} />
+          <div>Location</div>
+        </div>
+      </div>
+      <div className="search-bar__item">
+        <button className="btn btn-success rounded-pill search-bar__search-button">Search Jobs</button>
+      </div>
+    </div>
+  )
+}
