@@ -399,7 +399,7 @@
 
         &__about-content-left {
             @include flex(column);
-            gap: toRem(16);
+            gap: toRem(24);
             width: 100%;
             max-width: toRem(332);
             height: 100%;
@@ -788,7 +788,8 @@
             img {
                 border-top-left-radius: 16px;
                 border-bottom-left-radius: 16px;
-                margin-right: -1px;
+                margin-right: 2px;
+
             }
         }
 
