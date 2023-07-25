@@ -43,3 +43,17 @@ export interface BookTransfer {
   address_line1: string
   region: string
 }
+
+export interface FlightSearchList {
+  entityId: string
+  iataCode: string
+  parentId: string
+  name: string
+  countryId: string
+  countryName: string
+  cityName: string
+  location: string
+  hierarchy: string
+  type: string
+  highlighting: (number[])[]
+}
