@@ -83,6 +83,11 @@
     background-color: $green-06;
     border: 1px solid $green-03;
 
+    @include media-breakpoint-down(sm){
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
     .icon {
       @include flex(column, center, center);
       width: 48px;

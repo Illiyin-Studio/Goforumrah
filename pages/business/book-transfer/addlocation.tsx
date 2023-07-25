@@ -305,23 +305,23 @@ const AddLocation = () => {
               </div>
             </div>
           </div>
-          <div className="add-location__popup" id='popup'>
-            <div className="add-location__popup-form">
-              <div className="add-location__popup-form-content">
+          <div className="company-detail__popup" id='popup'>
+            <div className="company-detail__popup-form">
+              <div className="company-detail__popup-form-content">
               <BlurPlaceholderImage className='' alt='image' src={iconCheck} width={72} height={72} />
-                <div className="add-location__popup-content">
-                  <h3 className="add-location__content-title-heading add-location__content-title-heading--popup">Mark this step as complete?</h3>
-                  <p className="add-location__content-caption--popup">Once marked as complete you will not be able to update the information until your registration is complete and your account is live.</p>
+                <div className="company-detail__popup-content">
+                  <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">Mark this step as complete?</h3>
+                  <p className="company-detail__content-caption--popup">Once marked as complete you will not be able to update the information until your registration is complete and your account is live.</p>
                 </div>
               </div>
-              <div className='row add-location__button-list-group'>
-                <a href="#" className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-                  <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text add-location__button-list-item'>Save & Close</button>
-                </a>
-                <a href="#" className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-                  <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text add-location__button-list-item add-location__button-list-item--form'>Yes, Complete step</button>
-                </a>
-              </div>
+              <div className='company-detail__button-list-group row'>
+                  <a href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+                    <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Save & Close</button>
+                  </a>
+                  <Link href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+                    <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item '>Yes, Complete step</button>
+                  </Link>
+                </div>
             </div>
           </div>
         </div>

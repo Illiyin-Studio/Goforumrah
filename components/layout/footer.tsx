@@ -35,9 +35,9 @@ const Footer = (props: IProps) => {
               <h5 className="footer-menu__title">About Us</h5>
               <div className="footer-menu__links">
                 <Link href="#">About Us</Link>
-                <Link href="#">Careers</Link>
-                <Link href="#">Contact Us</Link>
-                <Link href="#">Partners</Link>
+                <Link href="#">Contact us</Link>
+                <Link href="#">Partnership</Link>
+                <Link href="#">Travel Agent</Link>
                 <Link href="/blog">Blogs</Link>
               </div>
             </div>
