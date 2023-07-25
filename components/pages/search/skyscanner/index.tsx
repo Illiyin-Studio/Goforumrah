@@ -182,7 +182,7 @@ const SearchFlights = (props: IProps) => {
 
       const isFilteredStops = !!(filters.stops.filter((key) => (key === 'twoPlusStops' ? (firstLeg?.stopCount > 2 || secondLeg?.stopCount > 2) : (key === 'oneStop' ? (firstLeg?.stopCount === 1 || secondLeg?.stopCount === 1) : (firstLeg?.stopCount === 0 || secondLeg?.stopCount === 0)))).length)
 
-      const isFilteredDuration = !!(firstLeg?.durationInMinutes + secondLeg?.durationInMinutes >= filters.duration[0] && firstLeg?.durationInMinutes + secondLeg?.durationInMinutes <= filters.duration[1])
+      const isFilteredDuration = !!(parseInt(firstLeg?.durationInMinutes || '0') + parseInt(secondLeg?.durationInMinutes || '0') >= filters.duration[0] && parseInt(firstLeg?.durationInMinutes || '0') + parseInt(secondLeg?.durationInMinutes || '0') <= filters.duration[1])
 
       const isFilteredCarriers = !!([...(firstLeg?.operatingCarrierIds || []), ...(secondLeg?.operatingCarrierIds || [])].filter((carrierId) => filters.carriers.includes(carrierId)).length)
 
