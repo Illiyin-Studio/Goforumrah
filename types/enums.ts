@@ -17,6 +17,8 @@ export enum Icons {
   Bed = "/images/icons/bed_icon.svg",
   Bell = "/images/icons/bell_icon.svg",
   Book = "/images/icons/book_icon.svg",
+  BookingCancelled = "/images/icons/booking_cancelled_icon.svg",
+  BookingCompleted = "/images/icons/booking_completed_icon.svg",
   Box = "/images/icons/box_icon.svg",
   Block = "/images/icons/block_icon.svg",
   Calendar = "/images/icons/calendar_icon.svg",

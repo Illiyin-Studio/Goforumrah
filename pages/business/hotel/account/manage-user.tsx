@@ -61,7 +61,8 @@ const ContentManageUser = () => {
                 <h5>Manage User Account</h5>
                 <p className="admin-manage-user__content-header--subtitle">Set for anyone who can access your account</p>
             </div>
-            <table className="admin-manage-user table table-borderless">
+            <div className="table-responsive">
+                <table className="admin-manage-user table table-borderless">
                 <thead>
                     <tr>
                         <th className="admin-manage-user__content-table-head">User</th>
@@ -129,7 +130,8 @@ const ContentManageUser = () => {
                     </tr>
                 </tbody>
 
-            </table>
+                </table>
+            </div>
         </div>
     )
 }

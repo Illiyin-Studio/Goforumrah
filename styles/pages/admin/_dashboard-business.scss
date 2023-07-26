@@ -384,6 +384,7 @@
 
     .btn.admin-business {
       min-width: toRem(137);
+      overflow: hidden;
 
       &:nth-child(2) {
         min-width: toRem(165) !important;
@@ -415,6 +416,7 @@
 
           @include media-breakpoint-down(xs-2) {
             left: toRem(73.6);
+            
           }
         }
 
@@ -426,6 +428,10 @@
       @include media-breakpoint-down(sm) {
         min-width: toRem(102) !important;
         padding: toRem(16) !important;
+      }
+
+      @include media-breakpoint-down(xs-2){
+        overflow: visible;
       }
 
     }

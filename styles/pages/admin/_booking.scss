@@ -154,4 +154,15 @@
     color: $green-01;
   }
   
+  // tour package
+
+  &__summary{
+    display: grid;
+    gap: toRem(16);
+    grid-template-columns: repeat(4, 1fr);
+
+    @include media-breakpoint-down(md){
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
 }
