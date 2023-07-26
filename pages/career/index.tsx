@@ -10,6 +10,7 @@ import Footer from '@/components/layout/footer'
 import ArticleCard from '@/components/cards/articleCard'
 import headerCoverCareer from '@/assets/images/hero_career_cover.png'
 
+
 const Career = () => {
   return (
     <Layout>
