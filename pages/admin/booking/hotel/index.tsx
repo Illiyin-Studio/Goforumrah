@@ -67,12 +67,12 @@ export default function BookingHotel() {
     <Layout>
       <AdminLayout>
         <div className="container">
-          <div className="admin-booking">
+          <div className="admin-hotel-booking">
             <BookingSummary />
-            <div className="admin-booking__wrapper">
-              <div className="admin-booking__header">
-                <div className="admin-booking__header-split">
-                  <div className="admin-booking__header-tab-menu">
+            <div className="admin-hotel-booking__wrapper">
+              <div className="admin-hotel-booking__header">
+                <div className="admin-hotel-booking__header-split">
+                  <div className="admin-hotel-booking__header-tab-menu">
                     {Object.keys(tabs).map((tab, index) => (
                       <button
                         key={index}
@@ -82,7 +82,7 @@ export default function BookingHotel() {
                       </button>
                     ))}
                   </div>
-                  <div className="admin-booking__header-separator"></div>
+                  <div className="admin-hotel-booking__header-separator"></div>
                   <div className="admin-header__search">
                     <input type="text" className="form-control" placeholder="Search" />
                     <SVGIcon src={Icons.Search} width={20} height={20} />
@@ -94,33 +94,33 @@ export default function BookingHotel() {
                     <div style={{ whiteSpace: "nowrap" }}>This Month</div>
                     <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                   </div>
-                  <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-booking__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
+                  <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-hotel-booking__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
                     <div className="custom-dropdown-menu__options">
-                      <Link href="#" className="admin-booking__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href="#" className="admin-hotel-booking__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         Today
                       </Link>
-                      <Link href="#" className="admin-booking__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href="#" className="admin-hotel-booking__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         This Week
                       </Link>
-                      <Link href="#" className="admin-booking__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href="#" className="admin-hotel-booking__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         This Month
                       </Link>
                     </div>
                   </DropdownMenu>
                 </div>
               </div>
-              <div className="admin-booking__content">
-                <table className="admin-booking__table">
+              <div className="admin-hotel-booking__content">
+                <table className="admin-hotel-booking__table">
                   <thead>
-                    <tr className="admin-booking__table-list">
+                    <tr className="admin-hotel-booking__table-list">
                       <th>No.</th>
                       <th>Customer Name</th>
                       <th>Hotel name</th>
                       <th>Room type</th>
                       <th>Location</th>
                       <th>Date </th>
-                      <th className="admin-booking__table-list--center">Total Room</th>
-                      <th className="admin-booking__table-list--center">Status</th>
+                      <th className="admin-hotel-booking__table-list--center">Total Room</th>
+                      <th className="admin-hotel-booking__table-list--center">Status</th>
                       <th>Action</th>
                     </tr>
                   </thead>
@@ -131,7 +131,7 @@ export default function BookingHotel() {
                   </tbody>
                 </table>
               </div>
-              <div className="admin-booking__pagination">
+              <div className="admin-hotel-booking__pagination">
                 <div className="pagination">
                   <button type="button" className="pagination__button pagination__button--arrow">
                     <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
@@ -156,55 +156,55 @@ export default function BookingHotel() {
 
 const BookingSummary = () => {
   return (
-    <div className="admin-booking__summary">
-      <div className="admin-booking__summary-box">
-        <div className="admin-booking__summary-row">
-          <p className="admin-booking__summary-header-text">Revenue</p>
-          <SVGIcon src={Icons.Money} width={20} height={20} className="admin-booking__summary-header-icon" />
+    <div className="admin-hotel-booking__summary">
+      <div className="admin-hotel-booking__summary-box">
+        <div className="admin-hotel-booking__summary-row">
+          <p className="admin-hotel-booking__summary-header-text">Revenue</p>
+          <SVGIcon src={Icons.Money} width={20} height={20} className="admin-hotel-booking__summary-header-icon" />
         </div>
-        <div className="admin-booking__summary-row">
-          <p className="admin-booking__summary-content-value">100 Partner</p>
-          <div className="admin-booking__summary-content-recap admin-booking__summary-content-recap--success">
-            <p className="admin-booking__summary-content-recap--text">20%</p>
-            <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-booking__summary-header-icon" />
+        <div className="admin-hotel-booking__summary-row">
+          <p className="admin-hotel-booking__summary-content-value">100 Partner</p>
+          <div className="admin-hotel-booking__summary-content-recap admin-hotel-booking__summary-content-recap--success">
+            <p className="admin-hotel-booking__summary-content-recap--text">20%</p>
+            <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-hotel-booking__summary-header-icon" />
           </div>
         </div>
       </div>
-      <div className="admin-booking__summary-box">
-        <div className="admin-booking__summary-row">
-          <p className="admin-booking__summary-header-text">Total Booking</p>
-          <SVGIcon src={Icons.Book} width={20} height={20} className="admin-booking__summary-header-icon" />
+      <div className="admin-hotel-booking__summary-box">
+        <div className="admin-hotel-booking__summary-row">
+          <p className="admin-hotel-booking__summary-header-text">Total Booking</p>
+          <SVGIcon src={Icons.Book} width={20} height={20} className="admin-hotel-booking__summary-header-icon" />
         </div>
-        <div className="admin-booking__summary-row">
-          <p className="admin-booking__summary-content-value">$ 100</p>
-          <div className="admin-booking__summary-content-recap admin-booking__summary-content-recap--unsuccessfull">
-            <p className="admin-booking__summary-content-recap--text">20%</p>
+        <div className="admin-hotel-booking__summary-row">
+          <p className="admin-hotel-booking__summary-content-value">$ 100</p>
+          <div className="admin-hotel-booking__summary-content-recap admin-hotel-booking__summary-content-recap--unsuccessfull">
+            <p className="admin-hotel-booking__summary-content-recap--text">20%</p>
             <SVGIcon src={Icons.TrendDown} width={20} height={20} className="summary-header-icon--unsuccessfull" />
           </div>
         </div>
       </div>
-      <div className="admin-booking__summary-box">
-        <div className="admin-booking__summary-row">
-          <p className="admin-booking__summary-header-text">Booking Cancelled</p>
-          <SVGIcon src={Icons.BookingCancel} width={20} height={20} className="admin-booking__summary-header-icon" />
+      <div className="admin-hotel-booking__summary-box">
+        <div className="admin-hotel-booking__summary-row">
+          <p className="admin-hotel-booking__summary-header-text">Booking Cancelled</p>
+          <SVGIcon src={Icons.BookingCancel} width={20} height={20} className="admin-hotel-booking__summary-header-icon" />
         </div>
-        <div className="admin-booking__summary-row">
-          <p className="admin-booking__summary-content-value">200 Transaction</p>
-          <div className="admin-booking__summary-content-recap admin-booking__summary-content-recap--unsuccessfull">
-            <p className="admin-booking__summary-content-recap--text">20%</p>
+        <div className="admin-hotel-booking__summary-row">
+          <p className="admin-hotel-booking__summary-content-value">200 Transaction</p>
+          <div className="admin-hotel-booking__summary-content-recap admin-hotel-booking__summary-content-recap--unsuccessfull">
+            <p className="admin-hotel-booking__summary-content-recap--text">20%</p>
             <SVGIcon src={Icons.TrendDown} width={20} height={20} className="summary-header-icon--unsuccessfull" />
           </div>
         </div>
       </div>
-      <div className="admin-booking__summary-box">
-        <div className="admin-booking__summary-row">
-          <p className="admin-booking__summary-header-text">Booking Complete</p>
-          <SVGIcon src={Icons.BookingComplete} width={20} height={20} className="admin-booking__summary-header-icon" />
+      <div className="admin-hotel-booking__summary-box">
+        <div className="admin-hotel-booking__summary-row">
+          <p className="admin-hotel-booking__summary-header-text">Booking Complete</p>
+          <SVGIcon src={Icons.BookingComplete} width={20} height={20} className="admin-hotel-booking__summary-header-icon" />
         </div>
-        <div className="admin-booking__summary-row">
-          <p className="admin-booking__summary-content-value">200 Transaction</p>
-          <div className="admin-booking__summary-content-recap admin-booking__summary-content-recap--unsuccessfull">
-            <p className="admin-booking__summary-content-recap--text">20%</p>
+        <div className="admin-hotel-booking__summary-row">
+          <p className="admin-hotel-booking__summary-content-value">200 Transaction</p>
+          <div className="admin-hotel-booking__summary-content-recap admin-hotel-booking__summary-content-recap--unsuccessfull">
+            <p className="admin-hotel-booking__summary-content-recap--text">20%</p>
             <SVGIcon src={Icons.TrendDown} width={20} height={20} className="summary-header-icon--unsuccessfull" />
           </div>
         </div>
@@ -229,58 +229,58 @@ const PartnerList = (props: PartnerListProps) => {
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
   return (
-    <tr className="admin-booking__table-list">
+    <tr className="admin-hotel-booking__table-list">
       <td>{id}</td>
       <td>{customerName}</td>
       <td>{type}</td>
       <td>{hotelName}</td>
       <td>
-        <div className="admin-booking__table-list--icon">
+        <div className="admin-hotel-booking__table-list--icon">
           <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="" />
           {location}
         </div>
       </td>
       <td>
-        <div className="admin-booking__table-list--icon">
+        <div className="admin-hotel-booking__table-list--icon">
           <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />
           {date}
         </div>
       </td>
       <td>
-        <div className="admin-booking__table-list--icon admin-booking__table-list--room">
+        <div className="admin-hotel-booking__table-list--icon admin-hotel-booking__table-list--room">
           <SVGIcon src={Icons.Door} width={20} height={20} className="" />
           {total}
         </div>
       </td>
       <td>
         {(status === '0') && (
-          <div className="admin-booking__table-status admin-booking__table-status--waiting">Waiting</div>
+          <div className="admin-hotel-booking__table-status admin-hotel-booking__table-status--waiting">Waiting</div>
         )}
         {(status === '1') && (
-          <div className="admin-booking__table-status admin-booking__table-status--paid">Done</div>
+          <div className="admin-hotel-booking__table-status admin-hotel-booking__table-status--paid">Done</div>
         )}
         {(status === '2') && (
-          <div className="admin-booking__table-status admin-booking__table-status--canceled">Canceled</div>
+          <div className="admin-hotel-booking__table-status admin-hotel-booking__table-status--canceled">Canceled</div>
         )}
         {(status === '3') && (
-          <div className="admin-booking__table-status admin-booking__table-status--ongoing">Ongoing</div>
+          <div className="admin-hotel-booking__table-status admin-hotel-booking__table-status--ongoing">Ongoing</div>
         )}
       </td>
       <td>
         <div className="custom-dropdown">
-          <div onClick={() => setShowActionDropdown(true)} className="custom-dropdown-toggle admin-booking__table-dropdown">
+          <div onClick={() => setShowActionDropdown(true)} className="custom-dropdown-toggle admin-hotel-booking__table-dropdown">
             <SVGIcon src={Icons.More} width={20} height={20} className="" />
           </div>
-          <DropdownMenu show={showActionDropdown} setShow={setShowActionDropdown} className="admin-booking__header-dropdown-menu" style={{ marginTop: 8, marginLeft: -110, width: 155 }}>
+          <DropdownMenu show={showActionDropdown} setShow={setShowActionDropdown} className="admin-hotel-booking__header-dropdown-menu" style={{ marginTop: 8, marginLeft: -110, width: 155 }}>
             <div className="custom-dropdown-menu__options">
-              <Link href="#" className="admin-booking__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                <div className="admin-booking__dropdown-menu-option-details">
+              <Link href="/admin/booking/hotel/details" className="admin-hotel-booking__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                <div className="admin-hotel-booking__dropdown-menu-option-details">
                   <SVGIcon src={Icons.Eye} width={20} height={20} className="" />
                   <p>See Details</p>
                 </div>
               </Link>
-              <Link href="#" className="admin-booking__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                <div className="admin-booking__dropdown-menu-option-delete">
+              <Link href="#" className="admin-hotel-booking__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                <div className="admin-hotel-booking__dropdown-menu-option-delete">
                   <SVGIcon src={Icons.Trash} width={20} height={20} className="" />
                   <p>Delete</p>
                 </div>

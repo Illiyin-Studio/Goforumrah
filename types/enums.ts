@@ -31,6 +31,7 @@ export enum Icons {
   CheckWhite = "/images/icons/check_white_icon.svg",
   CheckRounded = "/images/icons/check_rounded_icon.svg",
   CheckRoundedGreen = "/images/icons/check_rounded_icon_green.svg",
+  CheckRoundedWhite = "/images/icons/check_rounded_icon_white.svg",
   ChartBar = "/images/icons/chart_bar_icon.svg",
   CircleTime = "/images/icons/circle_time_icon.svg",
   CloseIcon = "/images/icons/close_icon.svg",
