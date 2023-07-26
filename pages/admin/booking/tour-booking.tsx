@@ -101,8 +101,8 @@ export default function PartnerHotel() {
                 </div>
               </div>            
               <div className="admin-partner__content">
-                <div className="table-responsive">
-                  <table className="admin-partner__table">
+                <div className="table-responsive w-100">
+                  <table className="admin-partner__table w-100">
                     <thead>
                       <tr className="admin-partner__table-list">
                         <th>No.</th>
