@@ -134,10 +134,10 @@ const CarDashboardUser = () => {
                   <div className="car-dashboard__content-progress">
                     <div className="car-dashboard__progress-title">
                       <p className="car-dashboard__content-caption-title">Reservation Status</p>
-                      <button className="goform-live goform-live--borderless">
+                      <Link href={"/business/book-transfer/reservation"} className="goform-live goform-live--borderless">
                         <p className="car-dashboard__content-button car-dashboard__content-button--green">See all</p>
                         <SVGIcon src={Icons.ArrowCircleRight} width={20} height={20} color="#1CB78D" className='car-dashboard__svg-button'/>
-                      </button>
+                      </Link>
                     </div>
                     <div className="car-dashboard__progress-wrapper">
                       <div className="car-dashboard__progress-card">
@@ -203,10 +203,10 @@ const CarDashboardUser = () => {
                       <SVGIcon src={Icons.MapPin} width={20} height={20} color="#1CB78D"/>
                       <p className="car-dashboard__card-menu-title">Location Management</p>
                     </div>
-                    <button className="goform-live goform-live--borderless">
+                    <Link href={"/business/book-transfer/locationmanagement"} className="goform-live goform-live--borderless">
                       <p className="car-dashboard__content-button car-dashboard__content-button--green">See all</p>
                       <SVGIcon src={Icons.ArrowCircleRight} width={20} height={20} color="#1CB78D" className='car-dashboard__svg-button'/>
-                    </button>
+                    </Link>
                   </div>
                 </div>
                 <div className="car-dashboard__card-menu">
@@ -215,10 +215,10 @@ const CarDashboardUser = () => {
                       <SVGIcon src={Icons.UserThree} width={20} height={20} color="#1CB78D"/>
                       <p className="car-dashboard__card-menu-title">User Management</p>
                     </div>
-                    <button className="goform-live goform-live--borderless">
+                    <Link href={"#"} className="goform-live goform-live--borderless">
                       <p className="car-dashboard__content-button car-dashboard__content-button--green">See all</p>
                       <SVGIcon src={Icons.ArrowCircleRight} width={20} height={20} color="#1CB78D" className='car-dashboard__svg-button'/>
-                    </button>
+                    </Link>
                   </div>
                 </div>
                 <div className="car-dashboard__card-menu">
@@ -227,10 +227,10 @@ const CarDashboardUser = () => {
                       <SVGIcon src={Icons.ChartPie} width={20} height={20} color="#1CB78D"/>
                       <p className="car-dashboard__card-menu-title">Allocation</p>
                     </div>
-                    <button className="goform-live goform-live--borderless">
+                    <Link href={"/business/book-transfer/all-allocation"} className="goform-live goform-live--borderless">
                       <p className="car-dashboard__content-button car-dashboard__content-button--green">See all</p>
                       <SVGIcon src={Icons.ArrowCircleRight} width={20} height={20} color="#1CB78D" className='car-dashboard__svg-button'/>
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </div>

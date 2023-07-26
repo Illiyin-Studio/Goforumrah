@@ -145,7 +145,7 @@ const ContentReservation = () => {
               <label className="form-check-label allocation-car__check-label" htmlFor="allroomCheck">Hide inactive vehicles</label>
             </div>
           </div>
-          <Link href={''}>
+          <Link href={"/business/book-transfer/discount-setting"}>
             <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success allocation-car__btn">
               Discount setting
             </button>

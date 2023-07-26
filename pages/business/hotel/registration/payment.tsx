@@ -192,7 +192,7 @@ const payment = () => {
                     <div className='hotel-registration__button-list hotel-registration__button-list--payment'>
                       <div className='hotel-registration__button-list-group'>
                         <button className='button goform-button goform-button--outline-green goform-button--large-text hotel-registration__button-list-item hotel-registration__button-list-item'>Complete and open later</button>
-                        <button className='button goform-button goform-button--fill-green goform-button--large-text hotel-registration__button-list-item'>Complete and open for booking</button>
+                        <Link href={"/business/hotel/dashboard"} className='button goform-button goform-button--fill-green goform-button--large-text hotel-registration__button-list-item'>Complete and open for booking</Link>
                       </div>
                     </div>
                   </form>
