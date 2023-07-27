@@ -36,7 +36,7 @@ const Footer = (props: IProps) => {
               <div className="footer-menu__links">
                 <Link href="#">About Us</Link>
                 <Link href="#">Contact us</Link>
-                <Link href="#">Partnership</Link>
+                <Link href="/partnership">Partnership</Link>
                 <Link href="#">Travel Agent</Link>
                 <Link href="/blog">Blogs</Link>
               </div>

@@ -60,40 +60,42 @@ const ContentLinkedDevice = () => {
                 <h5>Linked Device</h5>
                 <p className="admin-linked-device__content-header--subtitle">All devices connected to your account will be displayed here.</p>
             </div>
-            <div className="admin-linked-device__content-item-wrapper">
-                <div className="admin-linked-device__content-item">
-                    <div className="admin-linked-device__content-platform">
-                        <div className="admin-linked-device__content-platform--rounded"></div>
-                        <div className="admin-linked-device__content-platform-name">Windows</div>
-                    </div>
-                    <div className="admin-linked-device__content-info">
-                        <div className="admin-linked-device__content-info-location">
-                            <p className="admin-linked-device__content-info-location--name">Jeddah, Saudi Arabia</p>
-                            <p className="admin-linked-device__content-info-location--date">October 20, 9:09 PM</p>
+            <div className="table-responsive">
+                <div className="admin-linked-device__content-item-wrapper">
+                    <div className="admin-linked-device__content-item">
+                        <div className="admin-linked-device__content-platform">
+                            <div className="admin-linked-device__content-platform--rounded"></div>
+                            <div className="admin-linked-device__content-platform-name">Windows</div>
                         </div>
-                        <div className="admin-linked-device__content-info-status">
-                            <SVGIcon src={Icons.Dot} width={8} height={8} className="#" />
-                            <Link href="#" className="admin-linked-device__content-info-status">Online</Link>
+                        <div className="admin-linked-device__content-info">
+                            <div className="admin-linked-device__content-info-location">
+                                <p className="admin-linked-device__content-info-location--name">Jeddah, Saudi Arabia</p>
+                                <p className="admin-linked-device__content-info-location--date">October 20, 9:09 PM</p>
+                            </div>
+                            <div className="admin-linked-device__content-info-status">
+                                <SVGIcon src={Icons.Dot} width={8} height={8} className="#" />
+                                <Link href="#" className="admin-linked-device__content-info-status">Online</Link>
+                            </div>
                         </div>
+                        <Link href={"#"} className="admin-linked-device__content-info-status--out">Logout</Link>
                     </div>
-                    <Link href={"#"} className="admin-linked-device__content-info-status--out">Logout</Link>
-                </div>
-                <div className="admin-linked-device__content-item">
-                    <div className="admin-linked-device__content-platform">
-                        <div className="admin-linked-device__content-platform--rounded"></div>
-                        <div className="admin-linked-device__content-platform-name">Windows</div>
-                    </div>
-                    <div className="admin-linked-device__content-info">
-                        <div className="admin-linked-device__content-info-location">
-                            <p className="admin-linked-device__content-info-location--name">Jeddah, Saudi Arabia</p>
-                            <p className="admin-linked-device__content-info-location--date">October 20, 9:09 PM</p>
+                    <div className="admin-linked-device__content-item">
+                        <div className="admin-linked-device__content-platform">
+                            <div className="admin-linked-device__content-platform--rounded"></div>
+                            <div className="admin-linked-device__content-platform-name">Windows</div>
                         </div>
-                        <div className="admin-linked-device__content-info-status">
-                            <SVGIcon src={Icons.Dot} width={8} height={8} className="#" />
-                            <Link href="#" className="admin-linked-device__content-info-status">Online</Link>
+                        <div className="admin-linked-device__content-info">
+                            <div className="admin-linked-device__content-info-location">
+                                <p className="admin-linked-device__content-info-location--name">Jeddah, Saudi Arabia</p>
+                                <p className="admin-linked-device__content-info-location--date">October 20, 9:09 PM</p>
+                            </div>
+                            <div className="admin-linked-device__content-info-status">
+                                <SVGIcon src={Icons.Dot} width={8} height={8} className="#" />
+                                <Link href="#" className="admin-linked-device__content-info-status">Online</Link>
+                            </div>
                         </div>
+                        <Link href={"#"} className="admin-linked-device__content-info-status--out">Logout</Link>
                     </div>
-                    <Link href={"#"} className="admin-linked-device__content-info-status--out">Logout</Link>
                 </div>
             </div>
         </div>

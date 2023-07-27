@@ -7,8 +7,12 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import logoText from '@/assets/images/logo_text_dark.svg';
+import DropdownMenu from "@/components/elements/dropdownMenu";
+import { useState } from "react";
 
 const Header = () => {
+  const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
+  
   return (
     <div className="admin-header">
       <div className="admin-business-header__left">
@@ -37,13 +41,46 @@ const Header = () => {
           <SVGIcon src={Icons.Bell} width={24} height={24} className="admin-header__notification-toggle admin-business-header__notification-toggle--has-dot" />
         </div>
         <div className="admin-header__user">
-          <div className="admin-header__user-toggle">
+          <div className="admin-header__user-toggle " onClick={() => setShowReviewDropdown(true)}>
             <BlurPlaceholderImage src={defaultProfileImage} alt="Administrator" width={64} height={64} className="admin-header__user-image" />
             <div className="admin-header__user-group">
               <div className="admin-header__user-name">John Doe</div>
               <div className="admin-header__user-title">Administrator</div>
             </div>
             <SVGIcon src={Icons.ArrowDown} width={20} height={20} className="admin-header__user-arrow" />
+            <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-business__header-dropdown-menu admin-business-header__dropdown-menu" style={{ marginTop: 16, width: 273 }}>
+              <div className="admin-business-header__shape-triangle"></div>
+              <div className="custom-dropdown-menu__options">
+                <Link href={"/business/hotel/account/change-password"} className="admin-business-header__list-menu">
+                  <div className="admin-business-header__list-menu-wrapper">
+                    <SVGIcon src={Icons.Lock} width={20} height={20} className="admin-header__user-arrow" color='#616161' />
+                    <p className='admin-business-header__list-menu-caption'>Change Password</p>
+                  </div>
+                  <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="admin-header__user-arrow" color='#D9E0E4' />
+                </Link>
+                <Link href={"/business/hotel/account/manage-user"} className="admin-business-header__list-menu">
+                  <div className="admin-business-header__list-menu-wrapper">
+                    <SVGIcon src={Icons.UserThree} width={20} height={20} className="admin-header__user-arrow" color='#616161' />
+                    <p className='admin-business-header__list-menu-caption'>Manage User</p>
+                  </div>
+                  <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="admin-header__user-arrow" color='#D9E0E4' />
+                </Link>
+                <Link href={"/business/hotel/account/linked-device"} className="admin-business-header__list-menu">
+                  <div className="admin-business-header__list-menu-wrapper">
+                    <SVGIcon src={Icons.MonitorOutline} width={20} height={20} className="admin-header__user-arrow" color='#616161' />
+                    <p className='admin-business-header__list-menu-caption'>Linked Device</p>
+                  </div>
+                  <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="admin-header__user-arrow" color='#D9E0E4' />
+                </Link>
+                <Link href="#" className="admin-business-header__list-menu">
+                  <div className="admin-business-header__list-menu-wrapper">
+                    <SVGIcon src={Icons.Logout} width={20} height={20} className="admin-header__user-arrow" color='#616161' />
+                    <p className='admin-business-header__list-menu-caption'>Logout</p>
+                  </div>
+                  <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="admin-header__user-arrow" color='#D9E0E4' />
+                </Link>
+              </div>
+            </DropdownMenu>
           </div>
         </div>
       </div>

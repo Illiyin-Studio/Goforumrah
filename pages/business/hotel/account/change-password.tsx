@@ -11,7 +11,7 @@ import Link from "next/link"
 export default function MenuSettingBusiness() {
   return (
     <AdminLayout>
-      <div className="container container-menusettings">
+      <div className="container-menusettings container">
         <div className="admin-settings__wrapper">
           <MenuBarSettings />
           <ContentChangePassword />
