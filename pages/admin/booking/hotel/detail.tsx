@@ -242,7 +242,7 @@ const PopupNote = () => {
             <div className="admin-hotel-booking__popup-form admin-hotel-booking__popup-form-note">
                 <div className="admin-hotel-booking__popup-form-note-header">
                     <h5>Note</h5>
-                    <textarea name="#" id="#" cols={10} rows={4} placeholder="Give me a note"></textarea>
+                    <textarea name="#" id="#" cols={10} rows={4}></textarea>
                 </div>
                 <div className="admin-hotel-booking__popup-footer">
                     <a href="#" className='btn btn-sm btn-success' >Cancel</a>
