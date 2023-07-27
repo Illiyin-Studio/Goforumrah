@@ -30,7 +30,7 @@ export const authOptions: NextAuthOptions = {
       },
       async authorize(credentials, req) {
         try {
-          const res = await fetch(`${BASE_URL}/${credentials.role === 'agent' ? 'agent' : 'customer'}/${credentials.type === 'phone' ? 'phone-login-verify' : 'login'}`, {
+          const res = await fetch(`${BASE_URL}/${credentials.role === 'admin' ? 'admin' : (credentials.role === 'agent' ? 'agent' : 'customer')}/${credentials.type === 'phone' ? 'phone-login-verify' : 'login'}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(credentials.type === 'phone' ? {
@@ -47,7 +47,7 @@ export const authOptions: NextAuthOptions = {
           if (errors) throw errors
 
           if (res.ok && data) {
-            return data
+            return { ...data, role: credentials.role }
           }
 
           throw 'User not found'
@@ -95,6 +95,7 @@ export const authOptions: NextAuthOptions = {
       if (user) {
         token.id = user.id_customer
         token.accessToken = user.token
+        token.role = user.role
       }
 
       if (account?.provider === 'google' || account?.provider === 'facebook') {
@@ -112,6 +113,7 @@ export const authOptions: NextAuthOptions = {
           if (res.ok && data) {
             token.id = data.id_customer
             token.accessToken = data?.token
+            token.role = 'customer'
           }
         } catch (error) {
           console.error(error)
@@ -121,7 +123,7 @@ export const authOptions: NextAuthOptions = {
       return token
     },
     async session({ session, token }) {
-      return { user: { ...session.user, accessToken: token.accessToken, id: token.id }, expires: session.expires }
+      return { user: { ...session.user, accessToken: token.accessToken, id: token.id, role: token.role }, expires: session.expires }
     },
     // async redirect({ url, baseUrl }) {
     //   if (url === '/user') {
