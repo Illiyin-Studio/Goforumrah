@@ -5,49 +5,51 @@ import DropdownMenu from "@/components/elements/dropdownMenu"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
 import Link from "next/link"
+import { BlurPlaceholderImage } from '@/components/elements/images'
+import { Images } from "@/types/enums"
 
 
 export default function BookingHotel() {
   const tabs = {
     'All': [
-      { id: '01', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '12 / 06 / 22', total: '2 Room', status: '3', linkURL: '#' },
-      { id: '02', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '13 / 06 / 22', total: '4 Room', status: '3', linkURL: '#' },
-      { id: '03', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '1 Room', status: '3', linkURL: '#' },
-      { id: '04', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '2 Room', status: '3', linkURL: '#' },
-      { id: '05', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '15 / 06 / 22', total: '1 Room', status: '3', linkURL: '#' },
-      { id: '06', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '16 / 06 / 22', total: '1 Room', status: '3', linkURL: '#' },
-      { id: '07', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '17 / 06 / 22', total: '2 Room', status: '3', linkURL: '#' },
-      { id: '08', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '19 / 06 / 22', total: '3 Room', status: '3', linkURL: '#' },
+      { id: '01', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '12 / 06 / 22', total: '2 Room', status: '3', linkURL: '#' },
+      { id: '02', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '13 / 06 / 22', total: '4 Room', status: '3', linkURL: '#' },
+      { id: '03', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '14 / 06 / 22', total: '1 Room', status: '3', linkURL: '#' },
+      { id: '04', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '14 / 06 / 22', total: '2 Room', status: '3', linkURL: '#' },
+      { id: '05', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '15 / 06 / 22', total: '1 Room', status: '3', linkURL: '#' },
+      { id: '06', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '16 / 06 / 22', total: '1 Room', status: '3', linkURL: '#' },
+      { id: '07', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '17 / 06 / 22', total: '2 Room', status: '3', linkURL: '#' },
+      { id: '08', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '19 / 06 / 22', total: '3 Room', status: '3', linkURL: '#' },
     ],
     'Ongoing': [
-      { id: '01', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '12 / 06 / 22', total: '2 Room', status: '2', linkURL: '#' },
-      { id: '02', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '13 / 06 / 22', total: '4 Room', status: '2', linkURL: '#' },
-      { id: '03', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '1 Room', status: '1', linkURL: '#' },
-      { id: '04', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '2 Room', status: '0', linkURL: '#' },
-      { id: '05', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '15 / 06 / 22', total: '1 Room', status: '1', linkURL: '#' },
-      { id: '06', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '16 / 06 / 22', total: '1 Room', status: '0', linkURL: '#' },
-      { id: '07', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '17 / 06 / 22', total: '2 Room', status: '2', linkURL: '#' },
-      { id: '08', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '19 / 06 / 22', total: '3 Room', status: '1', linkURL: '#' },
+      { id: '01', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '12 / 06 / 22', total: '2 Room', status: '2', linkURL: '#' },
+      { id: '02', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '13 / 06 / 22', total: '4 Room', status: '2', linkURL: '#' },
+      { id: '03', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '14 / 06 / 22', total: '1 Room', status: '1', linkURL: '#' },
+      { id: '04', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '14 / 06 / 22', total: '2 Room', status: '0', linkURL: '#' },
+      { id: '05', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '15 / 06 / 22', total: '1 Room', status: '1', linkURL: '#' },
+      { id: '06', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '16 / 06 / 22', total: '1 Room', status: '0', linkURL: '#' },
+      { id: '07', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '17 / 06 / 22', total: '2 Room', status: '2', linkURL: '#' },
+      { id: '08', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '19 / 06 / 22', total: '3 Room', status: '1', linkURL: '#' },
     ],
     'Complete': [
-      { id: '01', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '12 / 06 / 22', total: '2 Room', status: '1', linkURL: '#' },
-      { id: '02', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '13 / 06 / 22', total: '4 Room', status: '1', linkURL: '#' },
-      { id: '03', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '1 Room', status: '1', linkURL: '#' },
-      { id: '04', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '2 Room', status: '1', linkURL: '#' },
-      { id: '05', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '15 / 06 / 22', total: '1 Room', status: '1', linkURL: '#' },
-      { id: '06', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '16 / 06 / 22', total: '1 Room', status: '1', linkURL: '#' },
-      { id: '07', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '17 / 06 / 22', total: '2 Room', status: '1', linkURL: '#' },
-      { id: '08', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '19 / 06 / 22', total: '3 Room', status: '1', linkURL: '#' },
+      { id: '01', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '12 / 06 / 22', total: '2 Room', status: '1', linkURL: '#' },
+      { id: '02', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '13 / 06 / 22', total: '4 Room', status: '1', linkURL: '#' },
+      { id: '03', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '14 / 06 / 22', total: '1 Room', status: '1', linkURL: '#' },
+      { id: '04', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '14 / 06 / 22', total: '2 Room', status: '1', linkURL: '#' },
+      { id: '05', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '15 / 06 / 22', total: '1 Room', status: '1', linkURL: '#' },
+      { id: '06', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '16 / 06 / 22', total: '1 Room', status: '1', linkURL: '#' },
+      { id: '07', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '17 / 06 / 22', total: '2 Room', status: '1', linkURL: '#' },
+      { id: '08', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '19 / 06 / 22', total: '3 Room', status: '1', linkURL: '#' },
     ],
     'Canceled': [
-      { id: '01', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '12 / 06 / 22', total: '2 Room', status: '2', linkURL: '#' },
-      { id: '02', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '13 / 06 / 22', total: '4 Room', status: '2', linkURL: '#' },
-      { id: '03', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '1 Room', status: '2', linkURL: '#' },
-      { id: '04', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '2 Room', status: '2', linkURL: '#' },
-      { id: '05', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '15 / 06 / 22', total: '1 Room', status: '2', linkURL: '#' },
-      { id: '06', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '16 / 06 / 22', total: '1 Room', status: '2', linkURL: '#' },
-      { id: '07', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '17 / 06 / 22', total: '2 Room', status: '2', linkURL: '#' },
-      { id: '08', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '19 / 06 / 22', total: '3 Room', status: '2', linkURL: '#' },
+      { id: '01', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '12 / 06 / 22', total: '2 Room', status: '2', linkURL: '#' },
+      { id: '02', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '13 / 06 / 22', total: '4 Room', status: '2', linkURL: '#' },
+      { id: '03', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '14 / 06 / 22', total: '1 Room', status: '2', linkURL: '#' },
+      { id: '04', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '14 / 06 / 22', total: '2 Room', status: '2', linkURL: '#' },
+      { id: '05', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '15 / 06 / 22', total: '1 Room', status: '2', linkURL: '#' },
+      { id: '06', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '16 / 06 / 22', total: '1 Room', status: '2', linkURL: '#' },
+      { id: '07', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '17 / 06 / 22', total: '2 Room', status: '2', linkURL: '#' },
+      { id: '08', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '19 / 06 / 22', total: '3 Room', status: '2', linkURL: '#' },
     ]
   }
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
@@ -105,11 +107,10 @@ export default function BookingHotel() {
                     <tr className="admin-booking-flight__table-list">
                       <th>No.</th>
                       <th>Name</th>
-                      <th>Hotel name</th>
-                      <th>Room type</th>
-                      <th>Location</th>
+                      <th>Airline</th>
+                      <th>Departure</th>
+                      <th>Return</th>
                       <th>Date </th>
-                      <th className="admin-booking-flight__table-list--center">Total Room</th>
                       <th className="admin-booking-flight__table-list--center">Status</th>
                       <th>Action</th>
                     </tr>
@@ -206,40 +207,50 @@ const BookingSummary = () => {
 interface PartnerListProps {
   id: string,
   customerName: string,
-  type: string,
-  hotelName: string,
-  location: string,
+  airline: string,
+  departure: string,
+  departureDate: string,
+  returnFrom: string,
+  returnDate: string,
   date: string,
   total: string,
   status: string,
   linkURL: string,
 }
 const PartnerList = (props: PartnerListProps) => {
-  const { id, customerName, type, hotelName, location, date, total, status, linkURL } = props
+  const { id, customerName, airline, departure, departureDate, returnFrom, returnDate, date, status, linkURL } = props
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
   return (
     <tr className="admin-booking-flight__table-list">
       <td>{id}</td>
-      <td>{customerName}</td>
-      <td>{type}</td>
-      <td>{hotelName}</td>
       <td>
-        <div className="admin-booking-flight__table-list--icon">
-          <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="" />
-          {location}
+        <div className="admin-booking-flight__table-list--airline">
+          {customerName}
+        </div>
+      </td>
+      <td>
+        <div className="admin-booking-flight__table-list--airline">
+          <BlurPlaceholderImage className="admin-booking-flight__table-list--icon" src={Images.Placeholder} alt="Review Image" width={20} height={20} />
+          {airline}
+        </div>
+      </td>
+      <td>
+        <div className="admin-booking-flight__table-list--return">
+          <p>{departure}</p>
+          <p>{departureDate}</p>
+        </div>
+      </td>
+      <td>
+        <div className="admin-booking-flight__table-list--return">
+          <p>{returnFrom}</p>
+          <p>{returnDate}</p>
         </div>
       </td>
       <td>
         <div className="admin-booking-flight__table-list--icon">
           <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />
           {date}
-        </div>
-      </td>
-      <td>
-        <div className="admin-booking-flight__table-list--icon admin-booking-flight__table-list--room">
-          <SVGIcon src={Icons.Door} width={20} height={20} className="" />
-          {total}
         </div>
       </td>
       <td>
@@ -263,7 +274,7 @@ const PartnerList = (props: PartnerListProps) => {
           </div>
           <DropdownMenu show={showActionDropdown} setShow={setShowActionDropdown} className="admin-booking-flight__header-dropdown-menu" style={{ marginTop: 8, marginLeft: -110, width: 155 }}>
             <div className="custom-dropdown-menu__options">
-              <Link href="/admin/booking/hotel/details" className="admin-booking-flight__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+              <Link href="/admin/booking/flight/detail" className="admin-booking-flight__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                 <div className="admin-booking-flight__dropdown-menu-option-details">
                   <SVGIcon src={Icons.Eye} width={20} height={20} className="" />
                   <p>See Details</p>

@@ -134,6 +134,8 @@
     display: flex;
     align-items: center;
     gap: toRem(8);
+
+
   }
 
   &__table-list--room {
@@ -1306,6 +1308,14 @@
         font-weight: $font-weight-semibold;
         color: $neutral-primary;
       }
+
+      &>td:nth-child(2) {
+        width: toRem(170);
+      }
+
+      &>td:nth-child(3) {
+        width: toRem(170);
+      }
     }
 
     &__table-list--center {
@@ -1316,6 +1326,29 @@
       display: flex;
       align-items: center;
       gap: toRem(8);
+
+      img {
+        border-radius: toRem(4);
+      }
+    }
+
+    &__table-list--airline {
+      display: flex;
+      align-items: center;
+      gap: toRem(8);
+      width: 100%;
+      max-width: toRem(170);
+
+      img {
+        border-radius: toRem(4);
+      }
+    }
+
+    &__table-list--return {
+      display: flex;
+      flex-direction: column;
+      gap: toRem(4);
+
     }
 
     &__table-list--room {
@@ -1409,8 +1442,6 @@
     &__modal-button {
       flex: 1 1 0;
     }
-
-
 
     // popup
 
@@ -1659,6 +1690,332 @@
     }
 
     &-details {
+
+      .content-top-header {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: toRem(24);
+
+        &__flight-brand {
+          display: flex;
+          width: 100%;
+          max-width: 115px;
+          height: 100%;
+          max-height: 72px;
+          padding: toRem(12) toRem(23);
+          justify-content: center;
+          align-items: center;
+          border-radius: 8px;
+          border: 1px solid var(--neutral-separator, #F1F3F5);
+        }
+
+        .flight-card {
+          &__routes {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: toRem(16);
+          }
+
+          &__route-details {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: toRem(4);
+
+            &-line {
+              color: $blue-whale-01;
+            }
+
+            &-duration {
+              font-weight: $font-weight-semibold;
+            }
+          }
+
+          &__route-details-inner {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: toRem(8);
+          }
+
+          &__route-times {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: toRem(8);
+          }
+
+          &__route-code {
+            color: $neutral-primary;
+            font-size: $font-size-xl;
+            font-weight: $font-weight-base;
+          }
+        }
+      }
+
+      .content-header {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        &__header-caption {
+          margin-top: toRem(8);
+        }
+
+        .content-header-details {
+          &__item {
+            position: relative;
+            @include flex(row);
+            gap: toRem(32);
+
+            &::before {
+              content: "";
+              position: absolute;
+              top: 0;
+              left: 72px;
+              transform: translate(-50%, -50%);
+              width: 4px;
+              height: 4px;
+              border-radius: 50%;
+              background-color: $green-01;
+            }
+
+            &::after {
+              content: "";
+              position: absolute;
+              top: 0;
+              bottom: -32px;
+              left: 72px;
+              transform: translate(-12.5%, 0%);
+              width: 2px;
+              border-left: 1px dashed $green-01;
+            }
+
+            &--solid-line {
+              &::after {
+                border-left-style: solid;
+              }
+            }
+
+            &:last-child {
+              &::after {
+                content: unset;
+              }
+            }
+
+            &:not(:last-child) {
+              margin-bottom: toRem(32);
+            }
+          }
+
+          &__item-left {
+            flex: 0 0 auto;
+            width: 64px;
+          }
+
+          &__item-right {
+            flex: 1;
+            @include flex(row, flex-start, space-between);
+            gap: toRem(32);
+          }
+
+          &__time {
+            @extend .fs-xl;
+            @extend .fw-bold;
+            color: $neutral-primary;
+          }
+
+          &__date {
+            @extend .fs-lg;
+            @extend .fw-semibold;
+            color: $neutral-secondary;
+            margin-top: toRem(8);
+          }
+
+          &__airport-name {
+            @extend .fw-bold;
+            color: $neutral-primary;
+          }
+
+          &__airport-description {
+            color: $neutral-secondary;
+            margin-top: toRem(4);
+          }
+
+          &__facilities {
+            margin-top: toRem(32);
+            @include flex(row, center);
+            gap: toRem(12);
+          }
+
+          &__facility {
+            @include flex(row, center);
+            gap: toRem(8);
+            @extend .fs-sm;
+            color: $neutral-secondary;
+
+            &--large {
+              @extend .fs-base;
+            }
+
+            .react-svg {
+              width: 20px;
+              height: 20px;
+            }
+          }
+
+          &__optional-description {
+            @include flex(row, center);
+            gap: toRem(8);
+            @extend .fs-sm;
+            color: $neutral-subtle;
+            margin-top: toRem(32);
+
+            .react-svg {
+              width: 20px;
+              height: 20px;
+            }
+          }
+
+          &__flight {
+            @include flex(row, flex-start);
+            gap: toRem(8);
+          }
+
+          &__flight-link {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: $green-01;
+            cursor: pointer;
+          }
+
+          &__flight-brand {
+            padding: toRem(6);
+            @include flex(column, center, center);
+            border: 1px solid $neutral-separator;
+            border-radius: toRem(4);
+            width: 72px;
+            height: 36px;
+            margin-bottom: toRem(8);
+
+            img {
+              width: 100%;
+              max-width: toRem(36);
+              height: auto;
+              max-height: 100%;
+            }
+          }
+
+          &__flight-code {
+            @extend .fw-semibold;
+            color: $neutral-primary;
+          }
+
+          &__flight-class {
+            @extend .fs-sm;
+            color: $neutral-secondary;
+          }
+        }
+
+        .price-details {
+          &__title {
+            @extend .fs-lg;
+            @extend .fw-semibold;
+            color: $neutral-subtle;
+
+            &--main {
+              @extend .fw-bold;
+              color: $neutral-primary;
+            }
+          }
+
+          &__value {
+            @extend .fs-lg;
+            @extend .fw-bold;
+            color: $neutral-primary;
+          }
+
+          &>*:not(:last-child) {
+            margin-bottom: toRem(16);
+          }
+        }
+
+        .other-information {
+          @include flex(column, stretch);
+          gap: toRem(32);
+
+          &__title {
+            @extend .fs-lg;
+            @extend .fw-bold;
+            color: $neutral-primary;
+            margin-bottom: toRem(32);
+          }
+
+          &__content {
+            @include flex(row);
+            gap: toRem(16);
+          }
+
+          &__content-title {
+            @extend .fw-bold;
+            color: $neutral-primary;
+            flex: 0 0 auto;
+            width: 20%;
+          }
+
+          &__content-description {
+            flex: 1;
+          }
+        }
+
+        .modal-header {
+          align-items: flex-start;
+          border: none;
+          padding-bottom: 0;
+        }
+
+        .modal-footer {
+          @include flex(row, center, space-between);
+          gap: toRem(16);
+          border: none;
+
+          .price {
+            @include flex(row);
+
+            &__title {
+              font-weight: $font-weight-bold;
+              color: $neutral-primary;
+              margin-right: toRem(16);
+            }
+
+            &__value {
+              color: $neutral-primary;
+            }
+
+            &__description {
+              color: $neutral-subtle;
+              margin-top: toRem(4);
+            }
+          }
+
+          .btn {
+            padding-right: toRem(40);
+            padding-left: toRem(40);
+          }
+        }
+
+        .modal-title {
+          @include flex(row, center);
+          gap: toRem(12);
+          color: $primary;
+        }
+      }
+
       @include flex(row, flex-start);
       gap: toRem(24);
       width: 100%;
@@ -1936,6 +2293,7 @@
       &__summary-content-wrapper {
         display: flex;
         flex-direction: column;
+        justify-content: center;
         gap: toRem(4);
       }
 
@@ -2024,7 +2382,68 @@
           font-weight: $font-weight-semibold;
         }
       }
+
+      // Content Bottom
+
+      &__routes {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: toRem(16);
+
+        &-wrapper {
+          display: flex;
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: center;
+          width: 100%;
+        }
+
+        &-order {
+          color: $neutral-secondary;
+          font-size: $font-size-lg;
+          font-weight: $font-weight-base
+        }
+      }
+
+      &__route-details {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: toRem(4);
+
+        &-line {
+          color: $blue-whale-01;
+        }
+
+        &-duration {
+          font-weight: $font-weight-semibold;
+        }
+      }
+
+      &__route-details-inner {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: toRem(8);
+      }
+
+      &__route-times {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: toRem(8);
+      }
+
+      &__route-code {
+        color: $neutral-primary;
+        font-size: $font-size-xl;
+        font-weight: $font-weight-base;
+      }
     }
+
   }
 
 }
