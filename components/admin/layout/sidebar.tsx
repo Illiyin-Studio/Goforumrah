@@ -25,7 +25,7 @@ const Sidebar = () => {
             <span>Booking</span>
             <SVGIcon src={Icons.ArrowDown} width={20} height={20} className="admin-sidebar-menu__arrow" />
           </a>
-          <div id="sidebar-booking-menu" className={`admin-sidebar-menu-children collapse ${pathname.includes('/admin/booking/hotel') ? 'show' : ''}`}>
+          <div id="sidebar-booking-menu" className={`admin-sidebar-menu-children collapse ${pathname.includes('/admin/booking/') ? 'show' : ''}`}>
             <Link href={'/admin/booking/hotel'} className={`admin-sidebar-menu ${pathname === '/admin/booking/hotel' ? 'active' : ''}`}>
               <SVGIcon src={Icons.DownRight} width={20} height={20} />
               <span>Hotel</span>
