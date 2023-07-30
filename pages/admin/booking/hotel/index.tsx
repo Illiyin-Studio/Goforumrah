@@ -232,8 +232,8 @@ const PartnerList = (props: PartnerListProps) => {
     <tr className="admin-booking-hotel__table-list">
       <td>{id}</td>
       <td>{customerName}</td>
-      <td>{type}</td>
       <td>{hotelName}</td>
+      <td>{type}</td>
       <td>
         <div className="admin-booking-hotel__table-list--icon">
           <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="" />
