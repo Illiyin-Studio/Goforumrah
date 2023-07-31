@@ -196,6 +196,7 @@ const BookingHotelDetailsSummary = ({ isComplete, isSuspended, isCanceled }: { i
                         <p className="admin-booking-car-details__summary-content-desc">+1 888 888 888</p>
                     </div>
                 </div>
+                
             </div>
         </div>
     )
