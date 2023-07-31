@@ -408,6 +408,7 @@
             border: toRem(1) solid $neutral-separator;
             border-radius: toRem(16);
 
+
             &-wrapper {
                 @include flex(column);
                 height: toRem(412);
@@ -786,10 +787,11 @@
             transform: scaleX(-1);
 
             img {
+                object-fit: cover;
+                object-position: center left;
                 border-top-left-radius: 16px;
                 border-bottom-left-radius: 16px;
                 margin-right: 2px;
-
             }
         }
 

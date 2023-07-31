@@ -609,7 +609,6 @@ const PartnershipFooter = () => {
               <div className="partnership-footer__image">
                 <BlurPlaceholderImage alt='image' src={businessPartnershipAudienceFooter} width={538} height={378} />
               </div>
-
             </div>
           </div>
         </div>

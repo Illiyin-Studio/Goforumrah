@@ -13,8 +13,7 @@ export default function AccountSettings() {
     <Layout>
       <AdminLayout>
         <div className="container">
-          <div className="admin-settings__wrapper">
-            <MenuBar />
+          <div className="admin-settings__wrapper">            
             <AdminCustomerDetailContent />
           </div>
         </div>
@@ -65,18 +64,18 @@ const AdminCustomerDetailContent = () => {
       <div className="admin-settings__detail-content__header">
         <div className="admin-settings__detail-content__header-text">
           <div className="admin-settings__detail-content__header-row">
-            <h4>Devone lane</h4>
+            <h4>Go for Umrah</h4>
             <div className="admin-settings__detail-content__header-chips">Administrator</div>
           </div>
-          <div className="admin-settings__detail-content__header-row">
+          {/* <div className="admin-settings__detail-content__header-row">
             <p>User ID : #012</p>            
-          </div>          
+          </div>           */}
         </div>        
         <Link href="/admin/partner/hotel/edit" className="btn btn-sm btn-outline-success" style={{marginLeft: 'auto'}}>
           Edit
           <SVGIcon src={Icons.Pencil} width={20} height={20} className="" />                
         </Link>
-        <div className="custom-dropdown">
+        {/* <div className="custom-dropdown">
           <div onClick={() => setShowFilterDropdown(true)} className="custom-dropdown-toggle" style={{ border: 'none' }}>
             <SVGIcon src={Icons.More} width={20} height={20} className="" />                
           </div>
@@ -96,9 +95,9 @@ const AdminCustomerDetailContent = () => {
               </Link>                      
             </div>
           </DropdownMenu>
-        </div>
+        </div> */}
       </div>
-      <div className="admin-settings__detail-content__divider"></div>
+      {/* <div className="admin-settings__detail-content__divider"></div> */}
       <div className="admin-settings__detail-profile">
         <BlurPlaceholderImage className="admin-settings__detail-profile__picture" alt="profilePhoto" src={Images.Placeholder} width={180} height={180} />
         <div className="admin-settings__detail-profile__content">
@@ -112,7 +111,7 @@ const AdminCustomerDetailContent = () => {
           </div>                    
           <div>
             <p className="admin-settings__detail-profile__content-label">Email</p>
-            <p className="admin-settings__detail-profile__content-desc">Devomelane@gmail.com</p>
+            <p className="admin-settings__detail-profile__content-desc">Admin@Goforumrah.com</p>
           </div>
           <div>
             <p className="admin-settings__detail-profile__content-label">Phone Number</p>
@@ -120,7 +119,7 @@ const AdminCustomerDetailContent = () => {
           </div>
           <div>
             <p className="admin-settings__detail-profile__content-label">Email</p>
-            <p className="admin-settings__detail-profile__content-desc">Devomelane@gmail.com</p>
+            <p className="admin-settings__detail-profile__content-desc">Admin@Goforumrah.com</p>
           </div>
           <div>
             <p className="admin-settings__detail-profile__content-label">Phone Number</p>
