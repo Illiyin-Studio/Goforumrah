@@ -872,4 +872,21 @@
     flex-direction: column;
     gap: toRem(8);
   }
+
+  &__add-modal{
+    max-width: toRem(429) !important;
+    width: 100%;
+  }
+
+  &__add-modal-content{
+    background-color: $white;
+    border-radius: 16px;
+    padding: toRem(24);
+    height: 90vh;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar{
+      display: none;
+    }
+  }
 }
