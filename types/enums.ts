@@ -128,6 +128,8 @@ export enum Icons {
   Users = "/images/icons/users_icon.svg",
   UserThree = "/images/icons/user_three_icon.svg",
   UserThreeOutline = "/images/icons/user_Three_outline.svg",
+  UserPlus = "/images/icons/user_plus.svg",
+  UserFocus = "/images/icons/users_focus.svg",
   Warning = "/images/icons/warning_icon.svg",
   WifiHigh = "/images/icons/wifi_high_icon.svg",
   Youtube = "/images/icons/youtube_icon.svg",
