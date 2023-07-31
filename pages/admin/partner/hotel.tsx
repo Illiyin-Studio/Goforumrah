@@ -10,44 +10,54 @@ import Link from "next/link"
 export default function PartnerHotel() {
   const tabs = {
     'All': [
-      { id: '01', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '12 / 06 / 22', total: '2 Room', status: '0', linkURL: '#' },
-      { id: '02', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '13 / 06 / 22', total: '4 Room', status: '1', linkURL: '#' },
-      { id: '03', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '1 Room', status: '0', linkURL: '#' },
-      { id: '04', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '2 Room', status: '1', linkURL: '#' },
-      { id: '05', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '15 / 06 / 22', total: '1 Room', status: '1', linkURL: '#' },
-      { id: '06', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '16 / 06 / 22', total: '1 Room', status: '2', linkURL: '#' },
-      { id: '07', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '17 / 06 / 22', total: '2 Room', status: '1', linkURL: '#' },
-      { id: '08', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '19 / 06 / 22', total: '3 Room', status: '0', linkURL: '#' },
+      { id: '01', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '0', lastActive: '2min', linkURL: '#' },
+      { id: '02', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '1', lastActive: '2min', linkURL: '#' },
+      { id: '03', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '0', lastActive: '2min', linkURL: '#' },
+      { id: '04', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '1', lastActive: '2min', linkURL: '#' },
+      { id: '05', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '3', lastActive: '2min', linkURL: '#' },
+      { id: '06', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '2', lastActive: '2min', linkURL: '#' },
+      { id: '07', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '1', lastActive: '2min', linkURL: '#' },
+      { id: '08', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '3', lastActive: '2min', linkURL: '#' },
     ],
-    'Pending': [
-      { id: '01', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '12 / 06 / 22', total: '2 Room', status: '0', linkURL: '#' },
-      { id: '02', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '13 / 06 / 22', total: '4 Room', status: '0', linkURL: '#' },
-      { id: '03', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '1 Room', status: '0', linkURL: '#' },
-      { id: '04', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '2 Room', status: '0', linkURL: '#' },
-      { id: '05', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '15 / 06 / 22', total: '1 Room', status: '0', linkURL: '#' },
-      { id: '06', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '16 / 06 / 22', total: '1 Room', status: '0', linkURL: '#' },
-      { id: '07', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '17 / 06 / 22', total: '2 Room', status: '0', linkURL: '#' },
-      { id: '08', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '19 / 06 / 22', total: '3 Room', status: '0', linkURL: '#' },
+    'Need Review': [
+      { id: '01', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '0', lastActive: '2min', linkURL: '#' },
+      { id: '02', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '0', lastActive: '2min', linkURL: '#' },
+      { id: '03', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '0', lastActive: '2min', linkURL: '#' },
+      { id: '04', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '0', lastActive: '2min', linkURL: '#' },
+      { id: '05', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '0', lastActive: '2min', linkURL: '#' },
+      { id: '06', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '0', lastActive: '2min', linkURL: '#' },
+      { id: '07', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '0', lastActive: '2min', linkURL: '#' },
+      { id: '08', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '0', lastActive: '2min', linkURL: '#' },
     ],
-    'Complete': [
-      { id: '01', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '12 / 06 / 22', total: '2 Room', status: '1', linkURL: '#' },
-      { id: '02', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '13 / 06 / 22', total: '4 Room', status: '1', linkURL: '#' },
-      { id: '03', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '1 Room', status: '1', linkURL: '#' },
-      { id: '04', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '2 Room', status: '1', linkURL: '#' },
-      { id: '05', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '15 / 06 / 22', total: '1 Room', status: '1', linkURL: '#' },
-      { id: '06', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '16 / 06 / 22', total: '1 Room', status: '1', linkURL: '#' },
-      { id: '07', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '17 / 06 / 22', total: '2 Room', status: '1', linkURL: '#' },
-      { id: '08', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '19 / 06 / 22', total: '3 Room', status: '1', linkURL: '#' },
+    'Active': [
+      { id: '01', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '1', lastActive: '2min', linkURL: '#' },
+      { id: '02', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '1', lastActive: '2min', linkURL: '#' },
+      { id: '03', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '1', lastActive: '2min', linkURL: '#' },
+      { id: '04', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '1', lastActive: '2min', linkURL: '#' },
+      { id: '05', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '1', lastActive: '2min', linkURL: '#' },
+      { id: '06', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '1', lastActive: '2min', linkURL: '#' },
+      { id: '07', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '1', lastActive: '2min', linkURL: '#' },
+      { id: '08', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '1', lastActive: '2min', linkURL: '#' },
     ],
-    'Canceled': [
-      { id: '01', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '12 / 06 / 22', total: '2 Room', status: '2', linkURL: '#' },
-      { id: '02', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '13 / 06 / 22', total: '4 Room', status: '2', linkURL: '#' },
-      { id: '03', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '1 Room', status: '2', linkURL: '#' },
-      { id: '04', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '2 Room', status: '2', linkURL: '#' },
-      { id: '05', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '15 / 06 / 22', total: '1 Room', status: '2', linkURL: '#' },
-      { id: '06', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '16 / 06 / 22', total: '1 Room', status: '2', linkURL: '#' },
-      { id: '07', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '17 / 06 / 22', total: '2 Room', status: '2', linkURL: '#' },
-      { id: '08', type: 'Double or Twin Room', hotelName:'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '19 / 06 / 22', total: '3 Room', status: '2', linkURL: '#' },
+    'Not Active': [
+      { id: '01', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '2', lastActive: '2min', linkURL: '#' },
+      { id: '02', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '2', lastActive: '2min', linkURL: '#' },
+      { id: '03', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '2', lastActive: '2min', linkURL: '#' },
+      { id: '04', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '2', lastActive: '2min', linkURL: '#' },
+      { id: '05', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '2', lastActive: '2min', linkURL: '#' },
+      { id: '06', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '2', lastActive: '2min', linkURL: '#' },
+      { id: '07', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '2', lastActive: '2min', linkURL: '#' },
+      { id: '08', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '2', lastActive: '2min', linkURL: '#' },
+    ],
+    'Declined': [
+      { id: '01', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '3', lastActive: '2min', linkURL: '#' },
+      { id: '02', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '3', lastActive: '2min', linkURL: '#' },
+      { id: '03', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '3', lastActive: '2min', linkURL: '#' },
+      { id: '04', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '3', lastActive: '2min', linkURL: '#' },
+      { id: '05', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '3', lastActive: '2min', linkURL: '#' },
+      { id: '06', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '3', lastActive: '2min', linkURL: '#' },
+      { id: '07', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '3', lastActive: '2min', linkURL: '#' },
+      { id: '08', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '3', lastActive: '2min', linkURL: '#' },
     ]
   }
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
@@ -73,43 +83,47 @@ export default function PartnerHotel() {
                     ))}
                   </div>
                   <div className="admin-partner__header-separator"></div>
-                  <div className="custom-dropdown">
-                    <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
-                      <SVGIcon src={Icons.Filter} width={20} height={20} />
-                      <div style={{ whiteSpace: "nowrap" }}>This Month</div>
-                      <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
-                    </div>
-                    <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-partner__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>                    
-                      <div className="custom-dropdown-menu__options">
-                        <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
-                          Today
-                        </Link>
-                        <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
-                          This Week
-                        </Link>                      
-                        <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
-                          This Month
-                        </Link>                      
-                      </div>
-                    </DropdownMenu>
+                  <div className="admin-partner__header-search">
+                    <input type="text" className="form-control" placeholder="Search" />
+                    <SVGIcon src={Icons.Search} width={20} height={20} />
                   </div>
                 </div>
-                <button type="button" className="btn btn-sm btn-success">
+                <div className="custom-dropdown">
+                  <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
+                    <SVGIcon src={Icons.Filter} width={20} height={20} />
+                    <div style={{ whiteSpace: "nowrap" }}>This Month</div>
+                    <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+                  </div>
+                  <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-partner__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>                    
+                    <div className="custom-dropdown-menu__options">
+                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
+                        Today
+                      </Link>
+                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
+                        This Week
+                      </Link>                      
+                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
+                        This Month
+                      </Link>                      
+                    </div>
+                  </DropdownMenu>
+                </div>
+                {/* <button type="button" className="btn btn-sm btn-success">
                   Add Hotel
                   <SVGIcon src={Icons.Plus} width={20} height={20} className="" />                
-                </button>
+                </button> */}
               </div>            
               <div className="admin-partner__content">
                 <table className="admin-partner__table">
                   <thead>
                     <tr className="admin-partner__table-list">
                       <th>No.</th>
-                      <th>Room type</th>
-                      <th>Hotel name</th>
+                      <th>Business Name</th>
+                      <th>Owner Name</th>
                       <th>Location</th>
-                      <th>Date </th>
-                      <th className="admin-partner__table-list--center">Total Room</th>
+                      <th>Type</th>
                       <th className="admin-partner__table-list--center">Status</th>                      
+                      <th>Last Active</th>
                       <th>Action</th>
                     </tr>
                   </thead>
@@ -133,45 +147,42 @@ const PartnerSummary = () => {
     <div className="admin-partner__summary">
       <div className="admin-partner__summary-box">
         <div className="admin-partner__summary-row">
-          <p className="admin-partner__summary-header-text">Total Partner</p>
+          <p className="admin-partner__summary-header-text">Listed Partner</p>
           <SVGIcon src={Icons.Hotel} width={20} height={20} className="admin-partner__summary-header-icon" />
         </div>
         <div className="admin-partner__summary-row">
-          <p className="admin-partner__summary-content-value">100 Partner</p>
+          <p className="admin-partner__summary-content-value">302</p>
           <div className="admin-partner__summary-content-recap admin-partner__summary-content-recap--success">
             <p className="admin-partner__summary-content-recap--text">20%</p>
             <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-partner__summary-header-icon" />
           </div>
         </div>
-
       </div>
       <div className="admin-partner__summary-box">
         <div className="admin-partner__summary-row">
-          <p className="admin-partner__summary-header-text">Revenue</p>
-          <SVGIcon src={Icons.Money} width={20} height={20} className="admin-partner__summary-header-icon" />
+          <p className="admin-partner__summary-header-text">New Partner</p>
+          <SVGIcon src={Icons.UserPlus} width={20} height={20} className="admin-partner__summary-header-icon" />
         </div>
         <div className="admin-partner__summary-row">
-          <p className="admin-partner__summary-content-value">$ 100</p>
+          <p className="admin-partner__summary-content-value">182</p>
           <div className="admin-partner__summary-content-recap admin-partner__summary-content-recap--success">
             <p className="admin-partner__summary-content-recap--text">20%</p>
             <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-partner__summary-header-icon" />
           </div>
         </div>
-
       </div>
       <div className="admin-partner__summary-box">
         <div className="admin-partner__summary-row">
-          <p className="admin-partner__summary-header-text">Total Booking</p>
-          <SVGIcon src={Icons.ChartBar} width={20} height={20} className="admin-partner__summary-header-icon" />
+          <p className="admin-partner__summary-header-text">Active Partner</p>
+          <SVGIcon src={Icons.UserFocus} width={20} height={20} className="admin-partner__summary-header-icon" />
         </div>
         <div className="admin-partner__summary-row">
-          <p className="admin-partner__summary-content-value">200 Transaction</p>
+          <p className="admin-partner__summary-content-value">200</p>
           <div className="admin-partner__summary-content-recap admin-partner__summary-content-recap--success">
             <p className="admin-partner__summary-content-recap--text">20%</p>
             <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-partner__summary-header-icon" />
           </div>
         </div>
-
       </div>
     </div>
   )
@@ -179,52 +190,50 @@ const PartnerSummary = () => {
 
 interface PartnerListProps {
   id: string,
-  type: string,
-  hotelName: string,
+  businessName: string,
+  ownerName: string,
   location: string,
-  date: string,  
-  total: string,
+  lastActive: string,  
+  type: string,
   status: string,
   linkURL: string,
 }
 const PartnerList = (props: PartnerListProps) => {
-  const { id, type, hotelName, location, date, total, status, linkURL } = props
+  const { id, businessName, ownerName, location, type, status, lastActive, linkURL } = props
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
   return(
     <tr className="admin-partner__table-list">
       <td>{id}</td>
-      <td>{type}</td>
-      <td>{hotelName}</td>
+      <td>{businessName}</td>
+      <td>{ownerName}</td>
       <td>
         <div className="admin-partner__table-list--icon">
           <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="" />                
           {location}
         </div>
       </td>
-      <td>
-        <div className="admin-partner__table-list--icon">
-          <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />                
-          {date}
-        </div>
-      </td>
-      <td>
-        <div className="admin-partner__table-list--icon admin-partner__table-list--room">
-          <SVGIcon src={Icons.Door} width={20} height={20} className="" />                
-          {total}
-        </div>
-      </td>
+      <td>{type}</td>
       <td>
         {(status === '0') && (
-          <div className="admin-partner__table-status admin-partner__table-status--waiting">Waiting</div>
+          <div className="admin-partner__table-status admin-partner__table-status--waiting">Need Review</div>
         )}  
         {(status === '1') && (
-          <div className="admin-partner__table-status admin-partner__table-status--paid">Done</div>
+          <div className="admin-partner__table-status admin-partner__table-status--paid">Active</div>
         )}
         {(status === '2') && (
-          <div className="admin-partner__table-status admin-partner__table-status--canceled">Canceled</div>
+          <div className="admin-partner__table-status admin-partner__table-status--ongoing">Not Active</div>
+        )}
+        {(status === '3') && (
+          <div className="admin-partner__table-status admin-partner__table-status--canceled">Declined</div>
         )}
       </td>
+      <td>
+        <div className="admin-partner__table-list--icon">
+          <SVGIcon src={Icons.CircleTime} width={20} height={20} className="" />                
+          {lastActive} ago
+        </div>
+      </td>            
       <td>                        
         <div className="custom-dropdown">
           <div onClick={() => setShowActionDropdown(true)} className="custom-dropdown-toggle admin-partner__table-dropdown">

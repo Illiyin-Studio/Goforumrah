@@ -140,6 +140,30 @@
       }
     }
   }
+  &__header-search {
+    position: relative;
+
+    @include media-breakpoint-down(md) {
+      display: none;
+    }  
+
+    input {
+      height: 40px;
+      width: 320px;
+      padding-left: toRem(46);
+      background: $neutral-light;
+    }
+
+    .react-svg {
+      width: 20px;
+      height: 20px;
+      color: $neutral-subtle;
+      position: absolute;
+      left: toRem(16);
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  }
   &__dropdown-menu-option{
     padding: toRem(12) toRem(16);
     color: $green-01;
@@ -357,81 +381,7 @@
     border-radius: toRem(16);
     background: $white;    
   }
-  &__edit-headline{
-    display: flex;
-    align-items: flex-start;
-    gap: toRem(24);    
-  }
-  &__edit-headline-text{
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: toRem(8);
-  }
-  &__edit-headline-name{
-    color: $neutral-primary;
-  }
-  &__edit-headline-id{
-    font-size: $font-size-xl;
-    font-weight: $font-weight-base;
-    color: $neutral-primary;
-  }
-  &__edit-headline-buttons{
-    display: flex;        
-    gap: toRem(16);
-    margin-left: auto;
-  }
-  &__edit-type{
-    display: flex;
-    flex-direction: column;
-    gap: toRem(24);
-    border-bottom: toRem(1) solid $neutral-separator;
-  }
-  &__edit-type__header{
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-  }
-  &__edit-type__header-title{
-    font-size: $font-size-xl;
-    font-weight: $font-weight-bold;
-    color: $neutral-primary;
-  }
-  &__edit-type__wrapper{
-    display: flex;
-    align-items: center;
-    gap: toRem(20);
-  }
-  &__edit-type__card{
-    display: flex;    
-    gap: toRem(20);
-    align-items: flex-start;
-    flex: 1 1 0;
-  }
-  &__edit-type__card-icon{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: toRem(12);
-    border-radius: toRem(100);
-    color: $green-01;
-    background: $green-06;
-  }
-  &__edit-type__card-content{
-    display: flex;
-    flex-direction: column;
-    gap: toRem(8);
-  }
-  &__edit-type__card-title{
-    font-size: $font-size-lg;
-    font-weight: $font-weight-bold;
-    color: $neutral-primary;
-  }
-  &__edit-type__card-desc{
-    font-size: $font-size-base;
-    font-weight: $font-weight-base;
-    color: $neutral-primary;
-  }
+  
 
   &__edit-detail{
     display: flex;
@@ -446,7 +396,7 @@
   }
   &__edit-detail__content{
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: toRem(32);
   }
   &__edit-detail__item{
