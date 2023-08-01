@@ -417,7 +417,7 @@ interface HotelDetailsFacilityProps {
     breakfast_price: number;
     languages: string;
     facilities: string;
-  }[];
+  };
 }
 const HotelDetailsFacility = (props:HotelDetailsFacilityProps) => {
   return (
