@@ -4,6 +4,10 @@
     display: flex;
     align-items: flex-start;
     gap: toRem(24);
+
+    @include media-breakpoint-down(lg){
+      flex-direction: column;
+    }
   }
 
   &__menu {
@@ -227,6 +231,10 @@
     border-radius: toRem(16);
     max-width: toRem(326);
     width: 100%;
+
+    @include media-breakpoint-down(lg){
+      max-width: none;
+    }
   }
 
   &__menu-desc {

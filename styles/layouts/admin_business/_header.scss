@@ -147,4 +147,47 @@
     width: 20px;
     height: 20px;
   }
+
+  // user dropdown
+
+  &__dropdown-menu{
+    position: absolute;
+    z-index: 1000;
+    top: 100%;
+    right: 0% !important;
+    left: unset !important;
+    margin-top: 1.25rem;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0px 4px 20px 0px rgba(5, 44, 71, 0.20);
+  }
+
+  &__shape-triangle{
+    position: absolute;
+    top: -10%;
+    right: 3%;
+    width: 0;
+    height: 0;
+    border-left: toRem(15) solid transparent;
+    border-right: toRem(15) solid transparent;
+    border-bottom: toRem(30) solid $white;
+  }
+
+  &__list-menu{
+    padding: toRem(16);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    &-wrapper{
+      display: flex;
+      gap: toRem(24);
+      align-items: center;
+    }
+
+    &-caption{
+      font-weight: 500;
+      color: $neutral-secondary;
+    }
+  }
 }

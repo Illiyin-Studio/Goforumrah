@@ -103,7 +103,6 @@ export default function DashboardBusiness() {
                         <p className="admin-business__special-location-desc">Order Date</p>
                         <div className="admin-business__special-location-value">
                           <p>31 October</p>
-
                         </div>
                       </div>
                       <div className="admin-business__special-location-title">

@@ -52,6 +52,11 @@
     &--success{
       color: $success-main;
     }
+
+    &--danger{
+      color: $danger-main;
+    }
+
     &--text{
       font-size: $font-size-sm;
       font-weight: $font-size-base;
@@ -62,21 +67,45 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+
+    @include media-breakpoint-down(lg){
+      flex-direction: column;
+      align-items: flex-start;
+      gap: toRem(16);
+    }
   }
   &__header-split{
     display: flex;
     align-items: center;
     gap: toRem(24);
+
+    @include media-breakpoint-down(lg){
+      flex-direction: column;
+      align-items: flex-start;
+      gap: toRem(16);
+    }
+
+    @include media-breakpoint-down(md){
+      width: 100%;
+    }
   }
   &__header-separator{
     height: toRem(53);
     border-left: toRem(1) solid $neutral-separator;
+
+    @include media-breakpoint-down(lg){
+      display: none
+    }
   }
   &__header-tab-menu {
     @include flex(row, stretch, center);
     position: relative;
     z-index: 1;
     width: 100%;
+
+    @include media-breakpoint-down(md){
+      overflow-x: scroll;
+    }
 
     &::before {
       content: "";
@@ -111,6 +140,30 @@
       }
     }
   }
+  &__header-search {
+    position: relative;
+
+    @include media-breakpoint-down(md) {
+      display: none;
+    }  
+
+    input {
+      height: 40px;
+      width: 320px;
+      padding-left: toRem(46);
+      background: $neutral-light;
+    }
+
+    .react-svg {
+      width: 20px;
+      height: 20px;
+      color: $neutral-subtle;
+      position: absolute;
+      left: toRem(16);
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  }
   &__dropdown-menu-option{
     padding: toRem(12) toRem(16);
     color: $green-01;
@@ -139,6 +192,10 @@
       font-size: $font-size-base;
       font-weight: $font-weight-semibold;
       color: $neutral-primary;
+
+      @include media-breakpoint-down(xl){
+        white-space: nowrap;
+      }
     }
   }
   &__table-list--center{
@@ -167,6 +224,7 @@
     &--paid{background: $success-main;}
     &--waiting{background: $warning-main;}
     &--canceled{background: $danger-main;}
+    &--ongoing{background: $info-main;}
   }
   &__table-link{
     color: $green-01;
@@ -323,81 +381,7 @@
     border-radius: toRem(16);
     background: $white;    
   }
-  &__edit-headline{
-    display: flex;
-    align-items: flex-start;
-    gap: toRem(24);    
-  }
-  &__edit-headline-text{
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: toRem(8);
-  }
-  &__edit-headline-name{
-    color: $neutral-primary;
-  }
-  &__edit-headline-id{
-    font-size: $font-size-xl;
-    font-weight: $font-weight-base;
-    color: $neutral-primary;
-  }
-  &__edit-headline-buttons{
-    display: flex;        
-    gap: toRem(16);
-    margin-left: auto;
-  }
-  &__edit-type{
-    display: flex;
-    flex-direction: column;
-    gap: toRem(24);
-    border-bottom: toRem(1) solid $neutral-separator;
-  }
-  &__edit-type__header{
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-  }
-  &__edit-type__header-title{
-    font-size: $font-size-xl;
-    font-weight: $font-weight-bold;
-    color: $neutral-primary;
-  }
-  &__edit-type__wrapper{
-    display: flex;
-    align-items: center;
-    gap: toRem(20);
-  }
-  &__edit-type__card{
-    display: flex;    
-    gap: toRem(20);
-    align-items: flex-start;
-    flex: 1 1 0;
-  }
-  &__edit-type__card-icon{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: toRem(12);
-    border-radius: toRem(100);
-    color: $green-01;
-    background: $green-06;
-  }
-  &__edit-type__card-content{
-    display: flex;
-    flex-direction: column;
-    gap: toRem(8);
-  }
-  &__edit-type__card-title{
-    font-size: $font-size-lg;
-    font-weight: $font-weight-bold;
-    color: $neutral-primary;
-  }
-  &__edit-type__card-desc{
-    font-size: $font-size-base;
-    font-weight: $font-weight-base;
-    color: $neutral-primary;
-  }
+  
 
   &__edit-detail{
     display: flex;
@@ -412,7 +396,7 @@
   }
   &__edit-detail__content{
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: toRem(32);
   }
   &__edit-detail__item{
@@ -577,6 +561,282 @@
       &-link {
         color: $green-01;
       }
+    }
+  }
+
+  // room type
+
+  &__container-room{
+    max-width: toRem(772);
+  }
+
+  &__content-room{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+  }
+
+  &__wrapper-room{
+    gap: toRem(16) !important;
+  }
+
+  &__property-room-title{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    @include media-breakpoint-down(sm){
+      flex-direction: column;
+      align-items: start;
+      gap: toRem(16);
+    }
+  }
+
+  &__property-room-button{
+    display: flex;
+    gap: toRem(16);
+    align-items: center;
+  }
+
+  &__room-btn{
+    min-width: toRem(100);
+
+    &--popup{
+      width: 100%;
+    }
+  }
+
+  &__property-room-content{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(16);
+    padding: toRem(24);
+    border: 1px solid $neutral-separator;
+    border-radius: toRem(16);
+  }
+
+  &__property-content-title{
+    color: $neutral-primary;
+    @extend .fs-xl;
+    font-weight: 600;
+
+    &--md{
+      color: $neutral-primary;
+      @extend .fs-lg;
+      font-weight: 600;
+    }
+  }
+
+  &__property-content-detail{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(12);
+  }
+
+  &__property-detail-list{
+    display: flex;
+    align-items: center;
+    gap: toRem(12);
+  }
+
+  &__btn-room-add{
+    display: flex;
+    gap: toRem(10);
+    align-items: center;
+    width: 100%;
+  }
+
+  &__wrapper-bottom-bar{
+    flex-direction: row !important;
+    justify-content: end !important;
+    gap: toRem(24) !important;
+  }
+
+  // room type popup
+
+    &__popup-room{
+      height: 100vh;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-color: rgba($modal-backdrop-bg, .4);
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all .3s;
+  
+      &:target {
+          opacity: 1;
+          visibility: visible;
+      }
+  }
+
+  &__popup-room:target &__popup-form {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+  }
+
+  &__popup-form {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    max-width: 100%;
+    height: 90vh;
+    background-color: $white;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    padding: toRem(24);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.25);
+    transition: all .5s .2s;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar{
+      display: none;
+    }
+
+    &--edit{
+      max-width: toRem(429) !important;
+      width: 100%;
+    }
+    
+    @include media-breakpoint-down(md){
+        width: 85% !important;
+    }
+
+  }
+
+  &__popup-edit{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(40);
+  }
+
+  &__popup-edit-content{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(16);
+
+    &--delete{
+      align-items: center;
+      padding: toRem(24) toRem(24) 0 toRem(24);
+    }
+  }
+
+  &__popup-edit-label{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(8);
+
+    &--dropdown{
+      width: 100%;
+    }
+
+    &--wrapper{
+      display: flex;
+      gap: toRem(16);
+
+      @include media-breakpoint-down(sm){
+        flex-direction: column;
+      }
+    }
+
+    input::placeholder{
+      color: $neutral-primary;
+      font-weight: 500;
+    }
+  }
+
+  &__popup-edit-wrapper{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(16);
+    padding: toRem(16);
+    border: 1px solid $neutral-separator;
+    border-radius: toRem(16);
+  }
+
+  &__popup-edit-title{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__popup-btn-delete{
+    border: none;
+    background-color: $white;
+    color: $neutral-subtle;
+    font-weight: 600;
+    @extend .fs-sm;
+  }
+
+  &__popup-edit-separator{
+    width: 100%;
+    height: 1px;
+    background-color: $neutral-separator;
+  }
+
+  &__popup-edit-{
+    color: $neutral-primary;
+
+    option{
+      color: $neutral-primary;
+      font-weight: $font-weight-semibold;
+    }
+  }
+
+  &__popup-add-btn{
+    display: flex;
+    gap: toRem(6);
+    align-items: center;
+    border: none;
+    background-color: $white;
+
+    &--center{
+      justify-content: center;
+    }
+
+    &-text{
+      color: $green-01;
+      @extend .fs-sm;
+      font-weight: $font-weight-bold;
+    }
+  }
+
+  &__popup-button-bar{
+    display: flex;
+    gap: toRem(24);
+    width: 100%;
+  }
+
+  &__popup-cancel-logo{
+    padding: toRem(12);
+    background-color: $danger-surface;
+    border-radius: toRem(120);
+  }
+
+  &__popup-add-label{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(8);
+  }
+
+  &__add-modal{
+    max-width: toRem(429) !important;
+    width: 100%;
+  }
+
+  &__add-modal-content{
+    background-color: $white;
+    border-radius: 16px;
+    padding: toRem(24);
+    height: 90vh;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar{
+      display: none;
     }
   }
 }

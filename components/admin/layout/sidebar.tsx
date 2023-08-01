@@ -38,6 +38,10 @@ const Sidebar = () => {
               <SVGIcon src={Icons.DownRight} width={20} height={20} />
               <span>Car</span>
             </Link>
+            <Link href={'/admin/booking/tour-booking'} className={`admin-sidebar-menu ${pathname === '/admin/booking/tour-booking' ? 'active' : ''}`}>
+              <SVGIcon src={Icons.DownRight} width={20} height={20} />
+              <span>Tour Package</span>
+            </Link>
           </div>
         </div>
         <div>
@@ -73,7 +77,7 @@ const Sidebar = () => {
           <SVGIcon src={Icons.Setting} width={20} height={20} />
           <span>Account Settings</span>
         </Link>
-      </div>      
+      </div>
     </div>
   )
 }
