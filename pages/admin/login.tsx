@@ -1,24 +1,22 @@
-import Layout from "@/components/layout"
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
-import { signIn, useSession } from 'next-auth/react'
-import { BlurPlaceholderImage } from '@/components/elements/images'
-import { Images } from '@/types/enums'
-import brandLogo from '@/assets/images/logo_admin_text_dark.svg'
-import passIcon from '@/assets/images/icon_eye_pass.svg'
+import { signIn } from 'next-auth/react'
 import { useState } from "react"
 import { RFHInput } from "@/components/forms/fields"
 import { useRouter } from "next/router"
+import Layout from "@/components/layout"
+import { BlurPlaceholderImage } from '@/components/elements/images'
+import brandLogo from '@/assets/images/logo_admin_text_dark.svg'
 
-const fieldShapes = {
-  email: yup.string().email('Wrong email format').required('Email address is required'),
-  password: yup.string().required('Password is required'),
-}
+export default function Login() {
+  const fieldShapes = {
+    email: yup.string().email('Wrong email format').required('Email address is required'),
+    password: yup.string().required('Password is required'),
+  }
 
-const schema = yup.object().shape(fieldShapes)
+  const schema = yup.object().shape(fieldShapes)
 
-export default function Dashboard() {
   const router = useRouter()
 
   const [error, setError] = useState<string>()
@@ -30,7 +28,7 @@ export default function Dashboard() {
     setError('')
 
     if (isValid) {
-      clearErrors(Object.keys(fieldShapes).filter(field => !['password'].includes(field)))
+      clearErrors(Object.keys(fieldShapes))
 
       const { email, password } = getValues()
       const { error, ok, status } = await signIn('credentials', {

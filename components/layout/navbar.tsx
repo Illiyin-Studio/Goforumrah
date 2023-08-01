@@ -93,7 +93,7 @@ const Navbar = (props: IProps) => {
               </>
             )}
 
-            {isNotAuthenticated && (
+            {(isNotAuthenticated && !hideAuthButtons) && (
               <>
                 <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>
                 <button type="button" className="btn btn-sm btn-outline-success text-white" data-bs-toggle="modal" data-bs-target="#auth-modal">Login</button>
@@ -101,7 +101,7 @@ const Navbar = (props: IProps) => {
               </>
             )}
 
-            {isAuthenticated && (
+            {(isAuthenticated && !hideAuthButtons) && (
               <>
                 <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>
                 <Link className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark' : ''}`} href="#">

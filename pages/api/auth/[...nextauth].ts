@@ -5,6 +5,13 @@ import FacebookProvider from 'next-auth/providers/facebook'
 // import EmailProvider from 'next-auth/providers/email'
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_DOMAIN
+const ROLES = {
+  customer: 'customer',
+  agent: 'agent',
+  admin: 'admin',
+  'admin-hotel': 'admin',
+  'admin-car': 'car-business'
+}
 
 // For more information on each option (and a full list of options) go to
 // https://next-auth.js.org/configuration/options
@@ -30,7 +37,7 @@ export const authOptions: NextAuthOptions = {
       },
       async authorize(credentials, req) {
         try {
-          const res = await fetch(`${BASE_URL}/${credentials.role === 'admin' ? 'admin' : (credentials.role === 'agent' ? 'agent' : 'customer')}/${credentials.type === 'phone' ? 'phone-login-verify' : 'login'}`, {
+          const res = await fetch(`${BASE_URL}/${ROLES?.[credentials.role] || 'customer'}/${credentials.type === 'phone' ? 'phone-login-verify' : 'login'}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(credentials.type === 'phone' ? {
