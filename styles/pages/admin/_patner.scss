@@ -263,13 +263,167 @@
   }
 
   &__detail-content{
-    display: flex;
-    flex-direction: column;
+    @include flex(row, flex-start);    
+    gap: toRem(24);        
+  }
+  &__detail-split{
+    @include flex(column, stretch);    
     gap: toRem(24);
     padding: toRem(24);
     background: $white;
     border-radius: toRem(16);
+
+    &--right{
+      background: transparent;
+      padding: 0;
+      min-width: toRem(406);
+    }
   }
+  &__detail-hotel{
+    @include flex(row, flex-start);    
+    gap: toRem(24);       
+  }
+  &__detail-hotel__content{
+    @include flex(column, stretch);    
+    gap: toRem(16);
+    width: 100%;
+  }
+  &__detail-hotel__row{    
+    @include flex(row, stretch);    
+    gap: toRem(16);
+  }
+  &__detail-hotel__col{    
+    @include flex(column, flex-start, space-between);
+    height: toRem(56);
+    flex: 1 1 auto;
+  }
+  &__detail-hotel__content-code{
+    font-size: $font-size-lg;
+    font-weight: $font-weight-base;
+    color: $neutral-subtle;
+
+    &--divider{
+      border-left: toRem(1) solid $neutral-separator;
+      height: 100%;
+    }
+  }
+  &__detail-hotel__image{
+    border-radius: toRem(8);
+  }
+  &__detail-hotel__name{
+    color: $neutral-primary;
+  }
+  &__detail-hotel__content-inner{
+    @include flex(row, center);
+    gap: toRem(12);
+  }
+  &__detail-hotel__content-label{
+    font-size: $font-size-base;
+    font-weight: $font-weight-base;
+    color: $neutral-subtle;
+  }
+  &__detail-hotel__content-text{
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $neutral-primary;
+  }
+  &__detail-hotel__content-icon--star{
+    color: $warning-main;    
+  }
+  &__detail-hotel__content-chips{    
+    @include flex(row, center, center);    
+    padding: toRem(3) toRem(16);
+    background-color: $success-main;
+    border-radius: toRem(32);
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $white;
+    white-space: nowrap;
+    @extend .fs-base;   
+  }
+  &__detail-hotel__content-buttons{
+    flex: 1 1 auto;
+  }
+
+  &__detail-hotel__action{
+    @include flex(row);
+    gap: toRem(16);
+  }
+  &__detail-hotel__monthly{
+    @include flex(column, stretch);
+    padding: toRem(24);
+    gap: toRem(20);
+    background: $white;
+    border-radius: toRem(12);
+  }
+  &__detail-hotel__monthly-title{
+    color: $neutral-primary;
+  }
+  &__detail-hotel__monthly-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: toRem(20);
+  }
+  &__detail-hotel__monthly-box{
+    @include flex(column, stretch);
+    gap: toRem(40);
+    padding: toRem(12);
+    background: $white;
+    border: toRem(1) solid $neutral-separator;
+    border-radius: toRem(12);
+  }
+  &__detail-hotel__monthly-box-label{
+    font-size: $font-size-base;
+    font-weight: $font-weight-base;
+    color: $neutral-subtle;
+  }
+  &__detail-hotel__monthly-box-content{
+    @include flex(row, flex-start, space-between);
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $neutral-primary;    
+  }
+  &__detail-hotel__monthly-box-icon{    
+    color: $green-01;
+    &--cancel{
+      color: $danger-main;
+    }
+  }
+  &__detail-hotel__owner{
+    @include flex(column, stretch);
+    padding: toRem(24);
+    gap: toRem(24);
+    background: $white;
+    border-radius: toRem(16);
+  }
+  &__detail-hotel__owner-header{
+    @include flex(row, center, space-between);
+  }
+  &__detail-hotel__owner-header-title{
+    color: $neutral-primary;
+  }
+  &__detail-hotel__owner-header-link{
+    color: $green-01;
+  }
+  &__detail-hotel__owner-content{
+    @include flex(row, flex-start);
+    gap: toRem(16);
+  }
+  &__detail-hotel__owner-detail{
+    @include flex(column, flex-start);
+    gap: toRem(4);
+  }
+  &__detail-hotel__owner-detail--name{
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $neutral-primary;
+  }
+  &__detail-hotel__owner-detail--other{
+    font-size: $font-size-lg;
+    font-weight: $font-weight-base;
+    color: $neutral-primary;
+  }
+
   &__detail-content__header{
     display: flex;
     align-items: flex-start;
@@ -313,8 +467,8 @@
     justify-content: flex-start;
 
     & > * {
-      flex-grow: 0;
-      flex-shrink: 1;
+      flex: 1 1 auto;
+      padding: toRem(16);
     }
   }
   &__admin-partner__detail-content__tab-content{
@@ -457,6 +611,15 @@
     padding: toRem(24);
     background: $white;
     border-radius: toRem(16);
+
+    &--buttons{
+      flex-direction: row;
+      justify-content: flex-end;
+      &>*{
+        flex: 1;
+        max-width: toRem(120);
+      }
+    }
   }
   &__basic-card__title{
     font-size: $font-size-xl;
@@ -562,6 +725,168 @@
         color: $green-01;
       }
     }
+  }
+  &__facilites-language{
+    @include flex(row, flex-end);
+    gap: toRem(24);
+  }  
+  &__facilites-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: toRem(24);
+  }
+  &__facilites-item{
+    position: relative;
+    padding: toRem(16) toRem(24);
+    @include flex(row, center);
+    gap: toRem(8);
+    background: $white;
+    border: toRem(1) solid $neutral-input;
+    border-radius: toRem(12);
+    cursor: pointer;
+    
+    p{
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $neutral-primary;
+      flex-grow: 1;
+    }
+    .form-check-input{
+      right: toRem(24);
+    }
+    &:has(input[type="checkbox"]:checked){
+      box-shadow: 0px 12px 44px 0px rgba(5, 44, 71, 0.05);
+      border-color: $green-01;
+    }
+  }
+  &__amenities{
+    @include flex(column, stretch);
+    gap: toRem(16);
+    padding: toRem(24);
+    border: toRem(1) solid $neutral-separator;
+    border-radius: toRem(24);    
+  }
+  &__amenities-header{
+    @include flex(row, center, space-between);    
+  }
+  &__amenities-header-title{
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $neutral-primary;
+  }
+  &__amenities-list{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: toRem(12) toRem(16);
+  }
+  &__amenities-item{
+    @include flex(row, center);
+    gap: toRem(12);
+    font-size: $font-size-base;
+    font-weight: $font-weight-base;
+    color: $neutral-secondary;
+
+    &--available{
+      color: $success-main;
+    }
+    &--unavailable{
+      color: $danger-main;
+    }
+  }
+
+  &__amenities-modal{
+    @include flex(column, stretch);
+    gap: toRem(40);    
+    border-radius: toRem(16);
+    background: $white;
+    padding: toRem(24);
+  }
+  &__amenities-modal__body{    
+    @include flex(column, stretch);
+    gap: toRem(16);
+    border: none;
+  }
+  &__amenities-modal__footer{    
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: toRem(24);
+  }
+  &__amenities-modal__content{    
+    display: grid;    
+    grid-template-columns: repeat(2, 1fr);
+    gap: toRem(16);    
+  }
+  &__amenities-modal__content-item{
+    position: relative;
+    padding: toRem(16) toRem(24);
+    padding-left: toRem(60);
+    @include flex(row, center);
+    gap: toRem(8);
+    background: $white;
+    border: toRem(1) solid $neutral-input;
+    border-radius: toRem(12);
+    cursor: pointer;
+    
+    p{
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $neutral-primary;
+      flex-grow: 1;
+    }
+    .form-check-input{
+      left: toRem(24);      
+    }
+    &:has(input[type="checkbox"]:checked){
+      box-shadow: 0px 12px 44px 0px rgba(5, 44, 71, 0.05);
+      border-color: $green-01;
+    }
+  }
+
+  &__policies{    
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: toRem(24);
+  }
+  &__policies-wrap{
+    @include flex(column, stretch);
+    gap: toRem(16);
+    padding: toRem(16);
+    border: toRem(1) solid $neutral-separator;
+    border-radius: toRem(24);    
+    height: 100%;
+  }
+  &__policies-title{
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $neutral-primary;
+  }
+  &__policies-schedule{
+    @include flex(row, center);
+    gap: toRem(8);
+    font-size: $font-size-lg;
+    font-weight: $font-weight-base;
+    color: $neutral-secondary;
+
+    &--time{
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      color: $neutral-primary;
+    }
+  }
+  &__policies-warning{
+    @include flex(row, flex-start);
+    gap: toRem(8);
+    font-size: $font-size-lg;
+    font-weight: $font-weight-base;
+    color: $neutral-secondary;    
+  }
+  &__policies-policy{
+    font-size: $font-size-lg;
+    font-weight: $font-weight-base;
+    color: $neutral-secondary;    
+  }
+  &__policies-button{
+    margin-top: auto;
   }
 
   // room type
@@ -821,5 +1146,22 @@
     display: flex;
     flex-direction: column;
     gap: toRem(8);
+  }
+
+  &__add-modal{
+    max-width: toRem(429) !important;
+    width: 100%;
+  }
+
+  &__add-modal-content{
+    background-color: $white;
+    border-radius: 16px;
+    padding: toRem(24);
+    height: 90vh;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar{
+      display: none;
+    }
   }
 }
