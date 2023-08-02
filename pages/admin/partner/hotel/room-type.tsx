@@ -114,7 +114,7 @@ export default function PartnerHotel() {
                 <SVGIcon src={Icons.Plus} width={24} height={24} className="admin-partner__summary-header-icon" color="#616161" />
                 <p className="admin-partner__property-content-title--md">Add New</p>
               </button>
-              <BottomBar />
+              <PartnerHotelEditButtons />
             </div>
           </div>
           <CancelModal />
