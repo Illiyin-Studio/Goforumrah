@@ -126,15 +126,11 @@ export default function PartnerHotel() {
   )
 }
 
-const BottomBar = () => {
+const PartnerHotelEditButtons = () => {
   return(
-    <div className="admin-partner__wrapper admin-partner__wrapper-bottom-bar">
-      <button type="button" className="admin-partner__room-btn btn btn-md goform-button--outline-green">
-        Cancel
-      </button>
-      <button type="button" className="admin-partner__room-btn btn btn-md goform-button--fill-green">
-        Save
-      </button>
+    <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
+        <Link href="/admin/partner/hotel/edit" className="btn btn-lg btn-outline-success">Cancel</Link>
+        <Link href="/admin/partner/hotel/edit" className="btn btn-lg btn-success">Save</Link>
     </div>
   )
 }
