@@ -7,10 +7,11 @@ import BannerInfo from '@/components/pages/home/bannerInfo'
 
 interface IProps {
   handleNextStep: () => void
+  data: any;
 }
 
 const BookingDetails = (props: IProps) => {
-
+  const data = props;
   return (
     <div className="container">
       <div className="booking-hotel__wrapper">
@@ -23,7 +24,7 @@ const BookingDetails = (props: IProps) => {
           <AggreementSection />
           <FooterSection {...props} />
         </form>
-        <HotelBookingSummary />
+        <HotelBookingSummary data={data.data} />
       </div>
     </div>
   )
@@ -281,7 +282,7 @@ const FooterSection = (props: IProps) => {
         <div className="booking-hotel__footer-total">
           <p>Total :</p>
           <div className="booking-hotel__footer-price">
-            <h5>$ 2,350.00</h5>
+            <h5>$ {props.data.hotel_layout[0].price}</h5>
             <a href="#" className="booking-hotel__footer-details">See pricing details</a>
           </div>
         </div>

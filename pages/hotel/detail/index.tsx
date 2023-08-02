@@ -751,6 +751,7 @@ const BannerSection = () => {
   )
 }
 
+//Retrive Data from apis
 export async function getServerSideProps(context) {
   const {id:id_hotel,checkin:check_in,checkout:check_out} = context.query||{};
 
@@ -770,8 +771,7 @@ export async function getServerSideProps(context) {
   }
 
   const { status, data, ok, error } = await callAPI('/hotel/detail', 'POST', payload)
-
-  console.log(status, data, ok, error);
+  // console.log(status, data, ok, error);
 
   if (ok) {
     return {

@@ -1,4 +1,6 @@
 import React from 'react'
+import { useState, useEffect } from 'react'
+import { callAPI } from '@/lib/axiosHelper'
 import { Services } from '@/types/enums'
 import { getEnumAsArray } from '@/lib/enumsHelper'
 import Layout from '@/components/layout'
@@ -14,9 +16,54 @@ interface IProps {
 }
 
 const Booking = (props: IProps) => {
+  
+
+  //Retrive Data from API
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  
+  useEffect(() => {
+    const fetchData = async () => {
+      setLoading(true);
+      
+      const id_hotel = 1;
+      const check_in = '2023-10-01';
+      const check_out = '2023-10-03';
+
+      const payload = {
+        id_hotel,
+        check_in,
+        check_out
+      }
+
+      try {
+        const { status, data, ok, error } = await callAPI('/hotel/detail', 'POST', payload)
+        setData(data);
+        // console.log(data);
+        setLoading(false);
+      } catch (error) {
+        setError(error);
+        setLoading(false);
+      }
+    };
+    fetchData();
+  }, []);
+
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  if (error) {
+    return {
+      notFound: true,
+    }
+  }
+
+
   const { service } = props
   const pages = {
-    [Services.Hotel]: <BookingHotel />,
+    [Services.Hotel]: <BookingHotel data={data} />,
     [Services.Flights]: <BookingFlights />,
     [Services.BookTransfer]: <BookingBookTransfer />,
     [Services.TourPackage]: <BookingTourPackage />,

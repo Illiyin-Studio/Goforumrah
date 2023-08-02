@@ -10,7 +10,10 @@ import BookingPayment from '@/components/pages/booking/hotels/payment'
 
 type WizardStep = 'details' | 'payment' | 'confirmation'
 
-const BookingHotel = () => {
+interface HotelRoomProps {
+  data: any;
+}
+const BookingHotel = (props:HotelRoomProps) => {
   const [activeStep, setActiveStep] = useState<WizardStep>('details')
 
   const handleNextStep = () => {
@@ -40,11 +43,10 @@ const BookingHotel = () => {
     setActiveStep(previousStep)
     window.scrollTo({ top: 0, behavior: 'auto' })
   }
-
   return (
     <main className="booking-hotel booking-flight">
       <BookingHeader current={activeStep} handlePreviousStep={handlePreviousStep} />
-      {activeStep === 'details' && <BookingDetails handleNextStep={handleNextStep} />}
+      {activeStep === 'details' && <BookingDetails handleNextStep={handleNextStep} data={props.data} />}
       {activeStep === 'payment' && <BookingPayment handleNextStep={handleNextStep} />}
       {activeStep === 'confirmation' && <BookingConfirmation />}
     </main>
