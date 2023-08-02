@@ -82,7 +82,7 @@ const PartnerHotelEdit = () => {
             <h5 className="admin-partner__edit-detail__item-content__title">Facilities</h5>
             <p className="admin-partner__edit-detail__item-content__desc">General details about your property like facilities available, internet, parking</p>
           </div>
-          <Link href="#" className="btn btn-sm btn-outline-success admin-partner__edit-detail__item-button">Edit</Link>
+          <Link href="/admin/partner/hotel/facilities" className="btn btn-sm btn-outline-success admin-partner__edit-detail__item-button">Edit</Link>
         </div>
         <div className="admin-partner__edit-detail__item">
           <div className="admin-partner__edit-detail__item-icon">
@@ -92,7 +92,7 @@ const PartnerHotelEdit = () => {
             <h5 className="admin-partner__edit-detail__item-content__title">Amenities</h5>
             <p className="admin-partner__edit-detail__item-content__desc">Details about specific features and services available.</p>
           </div>
-          <Link href="#" className="btn btn-sm btn-outline-success admin-partner__edit-detail__item-button">Edit</Link>
+          <Link href="/admin/partner/hotel/amenities" className="btn btn-sm btn-outline-success admin-partner__edit-detail__item-button">Edit</Link>
         </div>
         <div className="admin-partner__edit-detail__item">
           <div className="admin-partner__edit-detail__item-icon">
@@ -102,7 +102,7 @@ const PartnerHotelEdit = () => {
             <h5 className="admin-partner__edit-detail__item-content__title">Photos</h5>
             <p className="admin-partner__edit-detail__item-content__desc">Great photos invite guests to get the full experience of your property</p>
           </div>
-          <Link href="#" className="btn btn-sm btn-outline-success admin-partner__edit-detail__item-button">Edit</Link>
+          <Link href="/admin/partner/hotel/photos" className="btn btn-sm btn-outline-success admin-partner__edit-detail__item-button">Edit</Link>
         </div>
         <div className="admin-partner__edit-detail__item">
           <div className="admin-partner__edit-detail__item-icon">
@@ -112,7 +112,7 @@ const PartnerHotelEdit = () => {
             <h5 className="admin-partner__edit-detail__item-content__title">Policies</h5>
             <p className="admin-partner__edit-detail__item-content__desc">Specify some basic policies. </p>
           </div>
-          <Link href="#" className="btn btn-sm btn-outline-success admin-partner__edit-detail__item-button">Edit</Link>
+          <Link href="/admin/partner/hotel/policies" className="btn btn-sm btn-outline-success admin-partner__edit-detail__item-button">Edit</Link>
         </div>        
       </div>      
     </div>
