@@ -114,7 +114,7 @@ export default function PartnerHotel() {
                 <SVGIcon src={Icons.Plus} width={24} height={24} className="admin-partner__summary-header-icon" color="#616161" />
                 <p className="admin-partner__property-content-title--md">Add New</p>
               </button>
-              <BottomBar />
+              <PartnerHotelEditButtons />
             </div>
           </div>
           <CancelModal />
@@ -126,15 +126,11 @@ export default function PartnerHotel() {
   )
 }
 
-const BottomBar = () => {
+const PartnerHotelEditButtons = () => {
   return(
-    <div className="admin-partner__wrapper admin-partner__wrapper-bottom-bar">
-      <button type="button" className="admin-partner__room-btn btn btn-md goform-button--outline-green">
-        Cancel
-      </button>
-      <button type="button" className="admin-partner__room-btn btn btn-md goform-button--fill-green">
-        Save
-      </button>
+    <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
+        <Link href="/admin/partner/hotel/edit" className="btn btn-lg btn-outline-success">Cancel</Link>
+        <Link href="/admin/partner/hotel/edit" className="btn btn-lg btn-success">Save</Link>
     </div>
   )
 }
