@@ -19,12 +19,16 @@ export default function AdminCustomerDetail() {
       <AdminCustomerDetailHeader />
       <div className="admin-customer">
         <div className="container">
-          <div className="admin-customer__detail-wrapper">
-            <AdminCustomerDetailContent />
-            <CustomerSalesOverview />
-            <DashboardTable />
-          </div>          
+          <BannerBlocked />
+          <div className="admin-customer__detail">
+            <div className="admin-customer__detail-wrapper">
+              <AdminCustomerDetailContent />
+              <DashboardTable />
+            </div>          
+          </div>
         </div>
+        <EditModal />
+        <BlockModal />
       </div>      
     </Layout>
   )
@@ -45,234 +49,254 @@ const AdminCustomerDetailHeader = () => {
   )
 }
 
+const BannerBlocked = () => {
+  return(
+    <div className="admin-customer__banner-blocked">
+      <div className="admin-customer__banner-blocked-content">
+        <div className="admin-customer__banner-blocked-content--left">
+          <div className="admin-customer__banner-block-image">
+            <SVGIcon src={Icons.Disabled} width={24} height={24} color="#FFFFFF" />
+          </div>
+          <div className="admin-customer__banner-block-caption">
+            <p className="admin-customer__banner-block-title">Account has been suspended</p>
+            <p>You can reactivate it by pressing the “set active” button</p>
+          </div>
+        </div>
+        <div className="admin-customer__banner-block-action">
+          <button type="button" className='button goform-button goform-button--outline-green goform-button--large-text admin-cutomer__banner-block-button'>View Note</button>
+          <button type="button" className="button admin-customer__banner-block-action--active">
+            <SVGIcon src={Icons.CheckRoundedWhite} width={16} height={16} color="#74CC50" />
+            <p>Set Active</p>
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 const AdminCustomerDetailContent = () => {  
-  const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false)
 
   return(
     <div className="admin-customer__detail-content">
       <div className="admin-customer__detail-content__header">
-        <div className="admin-customer__detail-content__header-text">
-          <div className="admin-customer__detail-content__header-row">
-            <h4>Devone lane</h4>
-            <div className="admin-customer__detail-content__header-chips">Active</div>
-          </div>
-          <div className="admin-customer__detail-content__header-row">
-            <p>#001</p>
-            <div className="admin-customer__detail-content__header-row--divider"></div>
-            <p>Joining date : 12 / 06 / 22</p>
-          </div>          
-        </div>        
-        <div className="custom-dropdown" style={{marginLeft: 'auto'}}>
-          <div onClick={() => setShowFilterDropdown(true)} className="custom-dropdown-toggle" style={{ border: 'none' }}>
-            <SVGIcon src={Icons.More} width={20} height={20} className="" />                
-          </div>
-          <DropdownMenu show={showFilterDropdown} setShow={setShowFilterDropdown} className="admin-customer__header-dropdown-menu" style={{ marginTop: 8, marginLeft: -80, width: 180 }}>                    
-            <div className="custom-dropdown-menu__options">
-              <Link href="/admin/customer-details" className="admin-customer__detail-content__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
-                <SVGIcon src={Icons.Pencil} width={20} height={20} className="" />  
-                Edit detail
-              </Link>
-              <Link href="#" className="admin-customer__detail-content__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
-                <SVGIcon src={Icons.Block} width={20} height={20} className="" />  
-                Block
-              </Link>                      
-              <Link href="#" className="admin-customer__detail-content__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
-                <SVGIcon src={Icons.Trash} width={20} height={20} className="" />  
-                Delete
-              </Link>                      
-            </div>
-          </DropdownMenu>
-        </div>
-      </div>
-      <div className="admin-customer__detail-content__divider"></div>
-      <div className="admin-customer__detail-profile">
-        <BlurPlaceholderImage className="admin-customer__detail-profile__picture" alt="profilePhoto" src={Images.Placeholder} width={180} height={180} />
-        <div className="admin-customer__detail-profile__content">
-          <div>
-            <p className="admin-customer__detail-profile__content-label">Firstname</p>
-            <p className="admin-customer__detail-profile__content-desc">Devon</p>
-          </div>
-          <div>
-            <p className="admin-customer__detail-profile__content-label">Lastname</p>
-            <p className="admin-customer__detail-profile__content-desc">Lane</p>
-          </div>
-          <div>
-            <p className="admin-customer__detail-profile__content-label">Country</p>
-            <p className="admin-customer__detail-profile__content-desc">Makkah, Saudi arab</p>
-          </div>
-          <div>
-            <p className="admin-customer__detail-profile__content-label">Username</p>
-            <p className="admin-customer__detail-profile__content-desc">@Devonlane</p>
-          </div>
-          <div>
-            <p className="admin-customer__detail-profile__content-label">Email</p>
-            <p className="admin-customer__detail-profile__content-desc">Devomelane@gmail.com</p>
-          </div>
-          <div>
-            <p className="admin-customer__detail-profile__content-label">Phone Number</p>
-            <p className="admin-customer__detail-profile__content-desc">+966 11123 4567</p>
-          </div>
-          <div>
-            <p className="admin-customer__detail-profile__content-label">Address</p>
-            <p className="admin-customer__detail-profile__content-desc">7781, Mecca 24331, Saudi Arabia</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const CustomerSalesOverview = () => {
-  const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false)
-
-  return (
-    <div className="admin-customer__sales">
-      <div className="admin-customer__sales-overview">
-        <div className="admin-customer__sales-overview__header">
-          <h5>Sales Overview</h5>
-          <div className="custom-dropdown">
-            <div onClick={() => setShowFilterDropdown(true)} className="custom-dropdown-toggle">
-              <SVGIcon src={Icons.Filter} width={20} height={20} />
-              <div style={{ whiteSpace: "nowrap" }}>This Month</div>
-              <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
-            </div>
-            <DropdownMenu show={showFilterDropdown} setShow={setShowFilterDropdown} className="admin-customer__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>                    
-              <div className="custom-dropdown-menu__options">
-                <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
-                  Today
-                </Link>
-                <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
-                  This Week
-                </Link>                      
-                <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
-                  This Month
-                </Link>                      
+        <BlurPlaceholderImage className="admin-customer__detail-image" src={Images.Placeholder} alt="Review Image" width={154} height={154} />
+        <div className="admin-customer__detail-content__header-right">
+          <div className="admin-customer__detail-content__info">
+            <p className="admin-customer__detail-content__info-id">#5167623623</p>
+            <div className="admin-customer__detail-content__info-profile">
+              <h5>John Doe</h5>
+              <div className="admin-customer__detail-info-wrapper">
+                <div className="admin-customer__detail-content__info-profile-details">
+                  <p className="admin-customer__detail-content__info-profile-caption">Johndoe@gmail.com</p>
+                  <p className="admin-customer__detail-content__info-profile-caption">+966 000 0000</p>
+                  <div className="admin-customer__detail-content__info-profile-wrapper">
+                    <BlurPlaceholderImage className="admin-customer__detail-image--square" src={Images.Placeholder} alt="Review Image" width={20} height={20} />
+                    <p className="">Saudi Arabia</p>
+                  </div>
+                </div>
+                <div className="admin-customer__detail-separator"></div>
+                <div className="admin-customer__detail-content__info-profile-details">
+                  <div className="admin-customer__detail-content__info-profile-wrapper--column">
+                    <p className="">Status</p>
+                    <div className="admin-partner__table-status admin-partner__table-status--paid admin-customer__data-status-detail">Active</div>
+                  </div>
+                  <div className="admin-customer__detail-content__info-profile-wrapper--column">
+                    <p className="">Joined Since</p>
+                    <div className="admin-customer__detail-content__info-profile-time">
+                      <SVGIcon src={Icons.Calendar} className="admin-customer__detail-header-back--icon" width={16} height={16} color="#1B1B1B"/>
+                      <p>24 Aug 2023</p>
+                    </div>
+                  </div>
+                  <div className="admin-customer__detail-content__info-profile-wrapper--column">
+                    <p className="">Joined Since</p>
+                    <div className="admin-customer__detail-content__info-profile-time">
+                      <SVGIcon src={Icons.CircleTime} className="admin-customer__detail-header-back--icon" width={16} height={16} color="#1B1B1B"/>
+                      <p>24min ago</p>
+                    </div>
+                  </div>
+                </div> 
               </div>
-            </DropdownMenu>
+            </div>
           </div>
-        </div>        
-        <div style={{ height: 200 }}>
-          <Line options={options} data={getChartData()} height={200} />
-        </div>
-      </div>
-      <div className="admin-customer__sales-split">
-        <div className="admin-customer__sales-split__card">
-          <p className="admin-customer__sales-split__properties">Customer Satisfaction</p>
-          <div className="admin-customer__sales-split__content">
-            <p className="admin-customer__sales-split__content-text">7.20 / 10.00</p>
-            <SVGIcon src={Icons.StarOutline} width={20} height={20} className="admin-customer__sales-split__content-icon" />                            
-          </div>
-        </div>
-        <div className="admin-customer__sales-split__card">
-          <p className="admin-customer__sales-split__properties">Total Spent</p>
-          <div className="admin-customer__sales-split__content">
-            <p className="admin-customer__sales-split__content-text">$ 100</p>
-            <SVGIcon src={Icons.ChartBar} width={20} height={20} className="admin-customer__sales-split__content-icon" />                            
-          </div>
-        </div>
-        <div className="admin-customer__sales-split__card">
-          <p className="admin-customer__sales-split__properties">Total Booking</p>
-          <div className="admin-customer__sales-split__content">
-            <p className="admin-customer__sales-split__content-text">209 Booking</p>
-            <SVGIcon src={Icons.Book} width={20} height={20} className="admin-customer__sales-split__content-icon" />                            
+          <div className="admin-customer__detail-content__action">
+            <button type="button" className="admin-customer__action-button admin-customer__action-button--suspend" data-bs-toggle="modal" data-bs-target="#blockModal">
+              <SVGIcon src={Icons.Disabled} className="admin-customer__detail-header-back--icon" width={20} height={20} color="#FFFFFF"/>
+              <p>Suspend</p>
+            </button>
+            <button type="button" className="admin-customer__action-button admin-customer__action-button--danger">
+              <SVGIcon src={Icons.Trash} className="admin-customer__detail-header-back--icon" width={20} height={20} color="#FFFFFF"/>
+              <p>Delete</p>
+            </button>
+            <button type="button" className='button goform-button goform-button--outline-green goform-button--large-text hotel-registration__button-list-item admin-customer__action-button-edit' data-bs-toggle="modal" data-bs-target="#editModal">Edit</button>
           </div>
         </div>
       </div>
+      <div className="admin-customer__detail-separator"></div>
     </div>
   )
-}
-
-ChartJS.register( CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Filler, Legend);
-export const options = {  
-  maintainAspectRatio: false,  
-  responsive: true,
-  scales: {
-    x: {
-      grid: {display: false}
-    },
-    y:{
-      ticks: {stepSize: 100}
-    }
-  },
-  plugins: {
-    legend: { display: false },
-    title: { display: false },
-    tooltip: { enabled: false },    
-  }
-};
-const getChartData = () => {  
-  return{
-    labels : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-    datasets: [
-      {
-        fill: true,
-        label: "Sales",
-        // data: [350, 150, 320, 240, 100, 250, 50, 290, 310, 190, 110, 290],
-        data: [100, 20, 280, 130, 400, 150],
-        borderColor: '#1CB78D',       
-        borderWidth: 2, 
-        backgroundColor: (context: ScriptableContext<"line">) => {
-          const ctx = context.chart.ctx;
-          const gradient = ctx.createLinearGradient(0, 0, 0, 200);
-          gradient.addColorStop(0.21, "rgba(28, 183, 141, 0.4)");
-          gradient.addColorStop(0.84, "rgba(28, 183, 141, 0)");
-          return gradient;
-        },
-        pointBackgroundColor: '#1CB78D',
-        pointBorderWidth: 2,
-        pointBorderColor: '#FFFFFF',
-        pointRadius: 8,
-        pointHoverRadius: 10
-      },
-    ],    
-  }  
 }
 
 const DashboardTable = () => {
   const data = [
-    { id: '11045211312', type:'Hotel', name: 'Sheraton Makkah Hotel', date: '12 / 06 / 22', status: 'Complete', total: '$120.00' },
-    { id: '11045211312', type:'Flight', name: 'Jakarta to Jeddah', date: '14 / 06 / 22', status: 'Complete', total: '$120.00' },
-    { id: '11045211312', type:'Hotel', name: 'Sheraton Makkah Hotel', date: '22 / 06 / 22', status: 'Complete', total: '$120.00' },
-    { id: '11045211312', type:'Hotel', name: 'Sheraton Madinnah Hotel', date: '30 / 06 / 22', status: 'Complete', total: '$120.00' },
-    { id: '11045211312', type:'Flight', name: 'Jakarta to Madinnah', date: '08 / 06 / 22', status: 'Complete', total: '$120.00' },
-    { id: '11045211312', type:'Hotel', name: 'Sheraton Makkah Hotel', date: '19 / 06 / 22', status: 'Complete', total: '$120.00' },
+    { id: '11045211312', type:'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
+    { id: '11045211312', type:'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
+    { id: '11045211312', type:'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
+    { id: '11045211312', type:'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
+    { id: '11045211312', type:'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
+    { id: '11045211312', type:'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
     
   ]
   return(
     <div className="admin-customer__data">
-      <h5>Recent Booking</h5>
-      <table className="admin-customer__data-table">
-        <thead>
-          <tr className="admin-customer__data-list">
-            <th>No.</th>
-            <th>Order ID</th>
-            <th>Booking type</th>
-            <th>Booking name</th>
-            <th>Date</th>
-            <th className="admin-customer__data-list--center">Booking Status</th>
-            <th>Total</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody>
-        {data.map((d, index) => (
-          <tr key={index} className="admin-customer__data-list">
-            <td>0{index+1}</td>
-            <td>{d.id}</td>
-            <td>{d.type}</td>
-            <td>{d.name}</td>
-            <td>{d.date}</td>
-            <td>
-              {(d.status === "Complete") && (
-               <div className="admin-customer__data-status admin-customer__data-status--paid">Complete</div>
-              )}
-            </td>
-            <td>{d.total}</td>
-            <td><Link href="#" className="admin-customer__data-link">See Details</Link></td>
-          </tr>
-        ))}
-        </tbody>
-      </table>
+      <div className="table-responsive">
+        <table className="admin-customer__data-table">
+          <thead>
+            <tr className="admin-customer__data-list">
+              <th>No.</th>
+              <th>Booking Name</th>
+              <th>Booking Type</th>
+              <th>Date</th>
+              <th className="admin-customer__data-list--center">Status</th>
+              <th>Total</th>
+              <th className="admin-customer__data-list--center">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+          {data.map((d, index) => (
+            <tr key={index} className="admin-customer__data-list">
+              <td>0{index+1}</td>
+              <td>{d.name}</td>
+              <td>{d.type}</td>
+              <td>
+                <div className="admin-customer__table-list--icon">
+                  <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />                
+                  {d.date}
+                </div>
+              </td>
+              <td>
+                {(d.status === "Waiting") && (
+                <div className="admin-customer__data-status admin-customer__data-status--waiting">Complete</div>
+                )}
+              </td>
+              <td>{d.total}</td>
+              <td>
+                <div className="admin-customer__data-list--center">
+                  <button className='button goform-button goform-button--outline-green goform-button--large-text admin-customer__data-button'>Detail</button>
+                </div>
+              </td>
+            </tr>
+          ))}
+          </tbody>
+        </table>
+      </div>
     </div>
+  )
+}
+
+const EditModal = () => {
+  return(
+    <>
+      <div  className="modal fade" id="editModal" tabIndex={-1} aria-labelledby="editModalLabel" aria-hidden="true">
+        <div className="modal-dialog cancelation__modal admin-customer__modal-edit">
+          <div className="modal-content admin-customer__add-modal-content">
+            <div className="admin-customer__modal-edit-wrapper">
+              <h5>Customer Details</h5>
+              <div className="admin-customer__modal-edit-form">
+                <div className="admin-partner__popup-edit-label">
+                  <label className="admin-partner__popup-edit-caption">Full Name</label>
+                  <input type="text" placeholder='John Doe' className="form-control goform-input admin-partner__popup-edit-input" id="category" aria-describedby="categoryHelp"/>
+                </div>
+                <div className="admin-partner__popup-edit-label">
+                  <label className="admin-partner__popup-edit-caption">Email/address</label>
+                  <input type="text" placeholder='Johndoe@gmail.com' className="form-control goform-input admin-partner__popup-edit-input" id="category" aria-describedby="categoryHelp"/>
+                </div>
+                <div className="admin-partner__popup-edit-label admin-partner__popup-edit-label--dropdown">
+                  <label htmlFor="gender" className="admin-partner__popup-edit-caption">Gender</label>
+                  <select className="form-select goform-select admin-partner__popup-edit-dropdown admin-partner__popup-edit-input" aria-label="star rating select">
+                    <option className="" value={0}>Male</option>
+                    <option value={1}>Male</option>
+                    <option value={2}>Female</option>
+                  </select>
+                </div>
+                <div className="admin-partner__popup-edit-label">
+                  <label htmlFor="phoneNumber" className="admin-partner__popup-edit-caption">Phone Number</label>
+                  <div className="input-group goform-dropdown-phone admin-partner__popup-edit-input">
+                    <button className="btn btn-outline-secondary dropdown-toggle admin-partner__popup-edit-input" type="button" data-bs-toggle="dropdown" aria-expanded="false">+966</button>
+                    <ul className="dropdown-menu">
+                      <li><a className="dropdown-item" href="#">+974</a></li>
+                      <li><a className="dropdown-item" href="#">+971</a></li>
+                    </ul>
+                    <input type="text" placeholder='000 0000' className="form-control admin-partner__popup-edit-input" aria-label="Phone Number" />
+                  </div>
+                </div>
+                <div className="admin-partner__popup-edit-label admin-partner__popup-edit-label--dropdown">
+                  <label htmlFor="gender" className="admin-partner__popup-edit-caption">Nationality</label>
+                  <select className="form-select goform-select admin-partner__popup-edit-dropdown admin-partner__popup-edit-input" aria-label="star rating select">
+                    <option className="" value={0}>Saudi arabia</option>
+                    <option value={1}>Saudi arabia</option>
+                    <option value={2}>Saudi arabia</option>
+                  </select>
+                </div>
+                <div className='admin-partner__popup-edit-label'>
+                  <label htmlFor="smookingPolicy" className="admin-partner__popup-edit-caption">Date Of Birth</label>
+                  <input type="text" placeholder='09 / 12 / 2022' className="admin-partner__popup-edit-input form-control goform-select goform-select--date-birth" id="dateOfBirth" aria-describedby="dateOfBirthHelp"/>
+                </div>
+                <div className='admin-customer__popup-edit-input admin-customer__popup-edit-addres'>
+                  <label htmlFor="address" className="admin-partner__popup-edit-caption">Address</label>
+                  <input type="text" placeholder='Your street name and house / apartement number' className="form-control goform-input" id="address" aria-describedby="addressHelp" />
+                </div>
+              </div>
+              <div className="admin-customer__modal-edit-action">
+                <div className="admin-customer__popup-button-bar">
+                  <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--outline-green">
+                    Cancel
+                  </button>
+                  <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--fill-green">
+                    Save
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  )
+}
+
+const BlockModal = () => {
+  return(
+    <>
+      <div  className="modal fade" id="blockModal" tabIndex={-1} aria-labelledby="blockModalLabel" aria-hidden="true">
+        <div className="modal-dialog cancelation__modal admin-customer__modal-block">
+          <div className="modal-content admin-customer__add-modal-content">
+            <div className="admin-customer__modal-block-wrapper">
+              <div className="admin-customer__modal-block-content">
+                <div className="admin-customer__modal-block-image">
+                  <SVGIcon src={Icons.Disabled} width={48} height={48} color="#EECA32" />
+                </div>
+                <div className="admin-customer__modal-block-caption">
+                  <h3>Block this Customer ?</h3>
+                  <p className="admin-customer__modal-block-paragraph">Please give a reason before to continue suspend this booking</p>
+                </div>
+                <div className='admin-customer__modal-block-input w-100'>
+                  <input type="text" placeholder='Give a reason' className="form-control goform-input goform-input--modal-block" id="directionLocation" aria-describedby="directionLocationHelp"/>
+                </div>
+              </div>
+              <div className="admin-customer__modal-edit-action">
+                <div className="admin-customer__popup-button-bar">
+                  <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--outline-green">
+                    Cancel
+                  </button>
+                  <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--fill-green">
+                    Yes, Suspend
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
   )
 }

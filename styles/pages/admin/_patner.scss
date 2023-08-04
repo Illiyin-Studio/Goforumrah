@@ -1103,7 +1103,12 @@
     background-color: $neutral-separator;
   }
 
-  &__popup-edit-{
+  &__popup-edit-input{
+    background-color: $white !important;
+  }
+
+  &__popup-edit
+  {
     color: $neutral-primary;
 
     option{
