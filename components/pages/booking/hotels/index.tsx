@@ -47,7 +47,7 @@ const BookingHotel = (props:HotelRoomProps) => {
     <main className="booking-hotel booking-flight">
       <BookingHeader current={activeStep} handlePreviousStep={handlePreviousStep} />
       {activeStep === 'details' && <BookingDetails handleNextStep={handleNextStep} data={props.data} />}
-      {activeStep === 'payment' && <BookingPayment handleNextStep={handleNextStep} />}
+      {activeStep === 'payment' && <BookingPayment handleNextStep={handleNextStep} data={props.data} />}
       {activeStep === 'confirmation' && <BookingConfirmation />}
     </main>
   )

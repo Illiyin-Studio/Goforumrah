@@ -6,10 +6,12 @@ import HotelBookingSummary from '@/components/pages/booking/hotels/summary'
 import BannerInfo from '@/components/pages/home/bannerInfo'
 
 interface IProps {
-  handleNextStep: () => void
+  handleNextStep: () => void;
+  data: any;
 }
 
 const BookingPayment = (props: IProps) => {
+  const data = props;
   return (
     <>
       <TimerSection />
@@ -20,7 +22,7 @@ const BookingPayment = (props: IProps) => {
             <PaymentSection />
             <FooterSection {...props} />
           </form>
-          <HotelBookingSummary />
+        <HotelBookingSummary data={data.data} />
         </div>
       </div>
     </>
