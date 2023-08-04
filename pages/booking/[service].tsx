@@ -20,13 +20,11 @@ const Booking = (props: IProps) => {
 
   //Retrive Data from API
   const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   
   useEffect(() => {
-    const fetchData = async () => {
-      setLoading(true);
-      
+    const fetchData = async () => {      
       const id_hotel = 1;
       const check_in = '2023-10-01';
       const check_out = '2023-10-03';
