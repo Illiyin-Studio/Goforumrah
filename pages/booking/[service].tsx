@@ -46,13 +46,13 @@ const Booking = (props: IProps) => {
       }
     
       try {
-        const { status, data, ok, error } = await callAPI('/hotel/detail', 'POST', payload)
-        // const { hotel_amenities, hotel_facilities, hotel_layout, hotel_photo, hotel_policies } = data;
-        // if (hotel_amenities.length === 0 || !hotel_facilities || hotel_layout.length === 0 || hotel_photo.length === 0 || !hotel_policies) {
-        //   throw new Error('Data is empty or null');
-        // }
-    
-        setData(data);
+        const { status, data, ok, error } = await callAPI('/hotel/detail', 'POST', payload)    
+        const updatedData = {
+          ...data,
+          checkin,
+          checkout
+        };
+        setData(updatedData);
         setLoading(false);
       } catch (error) {
         setError(error);
