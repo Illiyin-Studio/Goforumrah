@@ -1,5 +1,7 @@
-import React from 'react'
+import React, { use } from 'react'
 import { useState, useEffect } from 'react'
+import { useRouter } from 'next/router'
+import moment from 'moment'
 import { callAPI } from '@/lib/axiosHelper'
 import { Services } from '@/types/enums'
 import { getEnumAsArray } from '@/lib/enumsHelper'
@@ -16,29 +18,41 @@ interface IProps {
 }
 
 const Booking = (props: IProps) => {
-  
+  const router = useRouter();  
 
   //Retrive Data from API
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const { id, checkin, checkout } = router.query;
+  console.log(id, checkin, checkout);
   
   useEffect(() => {
-    const fetchData = async () => {      
-      const id_hotel = 1;
-      const check_in = '2023-10-01';
-      const check_out = '2023-10-03';
+    const fetchData = async () => {     
 
-      const payload = {
-        id_hotel,
-        check_in,
-        check_out
+      const isCheckinValid = moment(checkin, 'YYYY-MM-DD', true).isValid();
+      const isCheckoutValid = moment(checkout, 'YYYY-MM-DD', true).isValid();
+
+      if (!isCheckinValid || !isCheckoutValid) {
+        return {
+          notFound: true,
+        };
       }
-
+    
+      const payload = {
+        id_hotel: id,
+        check_in: checkin.toString(),
+        check_out: checkout.toString()
+      }
+    
       try {
         const { status, data, ok, error } = await callAPI('/hotel/detail', 'POST', payload)
+        // const { hotel_amenities, hotel_facilities, hotel_layout, hotel_photo, hotel_policies } = data;
+        // if (hotel_amenities.length === 0 || !hotel_facilities || hotel_layout.length === 0 || hotel_photo.length === 0 || !hotel_policies) {
+        //   throw new Error('Data is empty or null');
+        // }
+    
         setData(data);
-        // console.log(data);
         setLoading(false);
       } catch (error) {
         setError(error);
@@ -46,7 +60,7 @@ const Booking = (props: IProps) => {
       }
     };
     fetchData();
-  }, []);
+  }, [router.query]);
 
   if (loading) {
     return <div>Loading...</div>;

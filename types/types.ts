@@ -16,6 +16,8 @@ export interface Hotel {
   price: number
   breakfast: string
   facilities: string
+  checkInDate: string
+  checkOutDate: string
 }
 
 export interface HotelPassenger {

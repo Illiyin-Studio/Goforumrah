@@ -15,7 +15,7 @@ const BookingDetails = (props: IProps) => {
   return (
     <div className="container">
       <div className="booking-hotel__wrapper">
-        <form action="#" className="booking-hotel__inner">
+        <form action="#" id="formBookingHotel" className="booking-hotel__inner">
           <BannerSection />
           <ContactSection />
           <GuestSection />

@@ -30,7 +30,7 @@ interface DetailProps {
 const HotelDetails = (props: DetailProps) => {
   const router = useRouter();
   const { hotel } = props;
-
+  console.log(hotel);
   return (
     <Layout>
       <Navbar showCurrency={true} />
@@ -48,7 +48,7 @@ const HotelDetails = (props: DetailProps) => {
               <HotelDetailsDescription hotel_facilities={hotel.hotel_facilities} />
               <HotelDetailsReviews />
               <HotelDetailsLocation hotel_name={hotel.property_name} country={hotel.country} city={hotel.city} street_address={hotel.street_address} />
-              <HotelDetailsRoom hotel_layout={hotel.hotel_layout} hotel_amenities={hotel.hotel_amenities}/>
+              <HotelDetailsRoom id_hotel={hotel.id_hotel} checkin={hotel.check_in} checkout={hotel.check_out} hotel_layout={hotel.hotel_layout} hotel_amenities={hotel.hotel_amenities}/>
               <HotelDetailsFacility hotel_facilities={hotel.hotel_facilities} hotel_amenities={hotel.hotel_amenities} />
               <HotelDetailsGuestReview />
               <HotelDetailsMoreInformation hotel_policies={hotel.hotel_policies} />
@@ -310,6 +310,9 @@ const HotelDetailsLocation = (props:HotelDetailsLocationProps) => {
 
 // Start Of : HotelDetailsRoom
 interface HotelDetailsRoomProps {
+  id_hotel: number;
+  checkin: string;
+  checkout: string;
   hotel_amenities: { amenities_name: string }[];
   hotel_layout: {
     id_hotel_layout: number;
@@ -324,9 +327,7 @@ interface HotelDetailsRoomProps {
     booking_ready: boolean;
   }[];
 }
-const HotelDetailsRoom = (props:HotelDetailsRoomProps) => {
-  console.log(props.hotel_layout);
-  
+const HotelDetailsRoom = (props:HotelDetailsRoomProps) => {  
   const { data: session, status } = useSession();
   return (
     <div className="hotel-details__room">
@@ -355,7 +356,7 @@ const HotelDetailsRoom = (props:HotelDetailsRoomProps) => {
                           {props.hotel_amenities.map((hotel_amenities, index) => (
                             <>
                               <div className="hotel-details__room-detail-facilities__dots"></div>
-                              <div className="hotel-details__room-detail-facilities__item">
+                              <div key={index} className="hotel-details__room-detail-facilities__item">
                                 <SVGIcon src={Icons.FacilitiesRestauran} width={20} height={20} />
                                 <p>{hotel_amenities.amenities_name}</p>
                               </div>
@@ -367,7 +368,7 @@ const HotelDetailsRoom = (props:HotelDetailsRoomProps) => {
                     <div className="hotel-details__room-detail-specification">
                       {hotel_layout.bed_layout.map((bed_layout, index) => (
                         <>
-                        <div className="hotel-details__room-detail-facilities__item">
+                        <div key={index} className="hotel-details__room-detail-facilities__item">
                           <SVGIcon src={Icons.Bed} width={20} height={20} />
                           <p>{bed_layout.amount} {bed_layout.bed_type}</p>
                         </div>
@@ -385,7 +386,7 @@ const HotelDetailsRoom = (props:HotelDetailsRoomProps) => {
                       <p className="hotel-details__room-detail-split__price-type">/ night</p>
                     </div>
                     <div className="hotel-details__room-detail-split__action">
-                      <Link href='/booking/hotel/' className="btn btn-success">Book this Room</Link>
+                      <Link href={`/booking/hotel?id=${props.id_hotel}&checkin=${props.checkin}&checkout=${props.checkout}`} className="btn btn-success">Book this Room</Link>
                       <Link href="#" className="hotel-details__room-detail-split__action-link">See room details</Link>
                     </div>
                   </div>
@@ -428,7 +429,7 @@ const HotelDetailsFacility = (props:HotelDetailsFacilityProps) => {
           <p className="hotel-details__facility-content-title">Amenities</p>
           <div className="hotel-details__facility-content-list hotel-details__facility-content-list--row hotel-details__facility-content-list--border">
             {props.hotel_amenities.map((hotel_amenities, index) => (
-            <div className="hotel-details__facility-content-item">
+            <div key={index} className="hotel-details__facility-content-item">
               <SVGIcon src={Icons.Bed} width={20} height={20} />
               <p>{hotel_amenities.amenities_name}</p>
             </div>
@@ -776,7 +777,11 @@ export async function getServerSideProps(context) {
   if (ok) {
     return {
       props: {
-        hotel: data,
+        hotel: {
+          ...data,
+          check_in,
+          check_out
+        }
       },
     }
   } else {

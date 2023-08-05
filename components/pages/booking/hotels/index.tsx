@@ -15,6 +15,7 @@ interface HotelRoomProps {
 }
 const BookingHotel = (props:HotelRoomProps) => {
   const [activeStep, setActiveStep] = useState<WizardStep>('details')
+  const { data } = props
 
   const handleNextStep = () => {
     const nextSteps = {
@@ -43,11 +44,13 @@ const BookingHotel = (props:HotelRoomProps) => {
     setActiveStep(previousStep)
     window.scrollTo({ top: 0, behavior: 'auto' })
   }
+
+  console.log(data)
   return (
     <main className="booking-hotel booking-flight">
       <BookingHeader current={activeStep} handlePreviousStep={handlePreviousStep} />
-      {activeStep === 'details' && <BookingDetails handleNextStep={handleNextStep} data={props.data} />}
-      {activeStep === 'payment' && <BookingPayment handleNextStep={handleNextStep} data={props.data} />}
+      {activeStep === 'details' && <BookingDetails handleNextStep={handleNextStep} data={data} />}
+      {activeStep === 'payment' && <BookingPayment handleNextStep={handleNextStep} data={data} />}
       {activeStep === 'confirmation' && <BookingConfirmation />}
     </main>
   )

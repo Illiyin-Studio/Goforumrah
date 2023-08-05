@@ -106,7 +106,12 @@ const SearchHotel = ({ }: IProps) => {
 
     const { ok, error, data } = await callAPI('/hotel/show', 'POST', payload)
     if (ok && data) {
-      setData(data?.data)
+      const modifiedData = data.map((hotel) => ({
+        ...hotel,
+        checkInDate,
+        checkOutDate,
+      }))
+      setData(modifiedData)
       setTotalData(data?.total || 0)
       setLastPage(data?.last_page || 1)
     } else {
@@ -119,7 +124,7 @@ const SearchHotel = ({ }: IProps) => {
   useEffect(() => {
     loadHotels()
   }, [search, filters, currentPage])
-
+  console.log(data);
   return (
     <main className="search-hotel">
       <div className="search-hotel__header-form">
@@ -191,8 +196,17 @@ const SearchHotel = ({ }: IProps) => {
             <div className="search-hotel__content-list">
               {loading ? (
                 <div className="text-center">Loading...</div>
-              ) : !!data.length && data.map(({ id_hotel, property_name, street_address, price, star_rating }, index) => (
-                <HotelCard image={Images.Placeholder} name={property_name} location={street_address} price={{ amount: `$${price}`, description: 'night' }} star={star_rating} starDescription={StarDescription[`Rating${Math.round(star_rating || 0)}`]} linkURL={`/hotel/detail?id=${id_hotel}&checkin=2023-08-11&checkout=2023-08-12`} key={index} />
+              ) : !!data.length && data.map(({ id_hotel, property_name, street_address, price, star_rating, checkInDate, checkOutDate }, index) => (
+                <HotelCard
+                  image={Images.Placeholder}
+                  name={property_name}
+                  location={street_address}
+                  price={{ amount: `$${price}`, description: 'night' }}
+                  star={star_rating}
+                  starDescription={StarDescription[`Rating${Math.round(star_rating || 0)}`]}
+                  linkURL={`/hotel/detail?id=${id_hotel}&checkin=${checkInDate}&checkout=${checkOutDate}`}
+                  key={index}
+                />
               ))}
             </div>
             {!loading && (

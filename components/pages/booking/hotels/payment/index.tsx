@@ -121,7 +121,8 @@ const FooterSection = (props: IProps) => {
         <div className="booking-hotel__footer-total">
           <p>Total :</p>
           <div className="booking-hotel__footer-price">
-            <h5>$ {props.data.hotel_layout[0].price}</h5>
+            <h5>$ 
+              {props.data.hotel_layout[0].price}</h5>
             <a href="#" className="booking-hotel__footer-details">See pricing details</a>
           </div>
         </div>
