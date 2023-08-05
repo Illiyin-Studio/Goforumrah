@@ -55,6 +55,16 @@ interface handlePhoneSelectAndInputProps {
 interface handleCheckboxGuestIdentityChangeProps {
   handleCheckboxGuestIdentityChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
 }
+interface AggreementSectionProps {
+  agreementChecked: boolean;
+  handleAgreementChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+}
+interface AggreementCheckedProps {
+  agreementChecked: boolean;
+}
+interface handleSubmitProps{
+  handleSubmit: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
+}
 
 const BookingDetails = (props: IProps) => {
   const data = props;
@@ -83,17 +93,15 @@ const BookingDetails = (props: IProps) => {
 
   console.log('Detail Booking', formData);
   
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     event.preventDefault();
 
     const { status, data, ok, error } = await callAPI('/hotel-booking/store', 'POST', formData)
-    // console.log(status, data, ok, error);
+    console.log(status, data, ok, error);
     if (ok) {
-      // console.log(status, data, ok, error);
-      return { success: true };
+      console.log("success api handle submit detail booking store   ", status, data, ok, error);
     } else {
-      // console.log(status, data, ok, error);
-      return { success: false };
+      console.log("fail to handle submit post api detail booking store   ", status, data, ok, error);
     }
   };
 
@@ -223,12 +231,19 @@ const BookingDetails = (props: IProps) => {
       }));
     }
   };
+  
+  // Add a state for the checkbox
+  const [agreementChecked, setAgreementChecked] = useState(false);
 
+  // Handle the checkbox change event
+  const handleAgreementChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setAgreementChecked(event.target.checked);
+  };
 
   return (
     <div className="container">
       <div className="booking-hotel__wrapper">
-        <form onSubmit={handleSubmit} id="formBookingHotel" className="booking-hotel__inner">
+        <form id="formBookingHotel" className="booking-hotel__inner">
           <BannerSection />
           <ContactSection
             handleInputChange={handleInputChange}
@@ -240,8 +255,8 @@ const BookingDetails = (props: IProps) => {
           <GuestSection handleInputChange={handleInputChange} handleSelectChange={handleSelectChange} handleCheckboxGuestIdentityChange={handleCheckboxGuestIdentityChange} formData={formData}/>
           <SpecialRequestSection handleTextareaChange={handleTextareaChange} handleSpecialRequestChange={handleSpecialRequestChange} formData={formData} />
           <AdditionalServiceSection formData={formData}/>
-          <AggreementSection />
-          <FooterSection {...props} />
+          <AggreementSection agreementChecked={agreementChecked} handleAgreementChange={handleAgreementChange}/>
+          <FooterSection agreementChecked={agreementChecked} handleSubmit={handleSubmit} {...props} />
         </form>
         <HotelBookingSummary data={data.data} />
       </div>
@@ -396,6 +411,12 @@ const GuestSection = (props: formProps & handleInputChangeProps & handleCheckbox
 }
 
 const SpecialRequestSection = (props: formProps & handleTextareaChangeProps & handleSpecialRequestChangeProps) => {
+  const [moreRequest, setMoreRequest] = useState(false);
+
+  const handleMoreRequestToggle = () => {
+    setMoreRequest((prevMoreRequest) => !prevMoreRequest);
+  };
+
   return (
     <div className="booking-hotel__card">
       <div className="booking-hotel__card-header">
@@ -437,8 +458,8 @@ const SpecialRequestSection = (props: formProps & handleTextareaChangeProps & ha
 
 
         <div className="booking-hotel__special-separator"></div>
-        <a className="booking-hotel__special-toggle" data-bs-toggle="collapse" href="#MoreRequestSection" role="button" aria-expanded="false" aria-controls="MoreRequestSection">
-          Hide more requests
+        <a className="booking-hotel__special-toggle" data-bs-toggle="collapse" href="#MoreRequestSection" role="button" aria-expanded="false" aria-controls="MoreRequestSection" onClick={handleMoreRequestToggle}>
+          {moreRequest ? 'Show' : 'Hide'} more requests
           <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
         </a>
         <div className="booking-hotel__special-inner collapse" id="MoreRequestSection">
@@ -536,16 +557,17 @@ const AdditionalServiceSection = (props: formProps) => {
   )
 }
 
-const AggreementSection = () => {
+const AggreementSection = (props : AggreementSectionProps) => {
   return (
     <div className="booking-hotel__aggreement form-check">
-      <input type="checkbox" className="form-check-input" />
+      <input type="checkbox" name="privacy-policy-tos" className="form-check-input" checked={props.agreementChecked} onChange={props.handleAgreementChange}
+      />
       <p>By clicking the button below, you have agreed to our <a href="#" className="booking-hotel__aggreement-link">Privacy Policy</a> and <a href="#" className="booking-hotel__aggreement-link">Terms & Conditions.</a></p>
     </div>
   )
 }
 
-const FooterSection = (props: IProps) => {
+const FooterSection = (props: IProps & AggreementCheckedProps & handleSubmitProps) => {
   return (
     <div className="booking-hotel__card">
       <div className="booking-hotel__footer">
@@ -556,7 +578,18 @@ const FooterSection = (props: IProps) => {
             <a href="#" className="booking-hotel__footer-details">See pricing details</a>
           </div>
         </div>
-        <button onClick={props.handleNextStep} type="button" className="btn btn-lg btn-success">Continue to Payment</button>
+        <button
+          onClick={(event) => {
+            // Call the handleSubmit function from props
+            props.handleSubmit(event);
+            
+            // // Check if the agreement checkbox is checked before proceeding to the next step
+            // if (props.agreementChecked) {
+            //   // Call the handleNextStep function to proceed to the next step
+            //   props.handleNextStep();
+            // }
+          }} type="button" className={`btn btn-lg btn-success ${ !props.agreementChecked ? 'disabled' : '' }`} 
+        disabled={!props.agreementChecked}>Continue to Payment</button>
       </div>
     </div>
   )
