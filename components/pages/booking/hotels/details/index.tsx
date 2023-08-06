@@ -6,10 +6,13 @@ import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
 import HotelBookingSummary from '@/components/pages/booking/hotels/summary'
 import BannerInfo from '@/components/pages/home/bannerInfo'
+import { useSession } from 'next-auth/react'
+import BookingPayment from '../payment'
 
 interface IProps {
   handleNextStep: () => void
   data: any;
+  onDataSubmit: (formData: any) => void; // Add this prop for the callback function
 }
 
 interface formProps{
@@ -68,14 +71,16 @@ interface handleSubmitProps{
 
 const BookingDetails = (props: IProps) => {
   const data = props;
+  const { data: session, status } = useSession()
   
   const [specialReqSmoking, setSpecialReqSmoking] = useState("Non-smoking");
   const [specialReqBed, setSpecialReqBed] = useState("I’d like a large bed");
+  const id_customer = (status === 'authenticated' || session) ? Number(session.user.id) : null;
 
   //Forms
   const [formData, setFormData] = useState({
     id_hotel_booking: null,
-    id_customer: 1,
+    id_customer: id_customer,
     id_hotel: props.data.id_hotel,
     id_hotel_layout: props.data.hotel_layout[0].id_hotel_layout,
     checkin: props.data.checkin,
@@ -96,10 +101,12 @@ const BookingDetails = (props: IProps) => {
   const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     event.preventDefault();
 
-    const { status, data, ok, error } = await callAPI('/hotel-booking/store', 'POST', formData)
+    const { status, data, ok, error } = await callAPI('/hotel-booking/store', 'POST', formData, true)
     console.log(status, data, ok, error);
     if (ok) {
       console.log("success api handle submit detail booking store   ", status, data, ok, error);
+      // Call the callback function with the formData when the API call is successful
+      props.onDataSubmit(data);
     } else {
       console.log("fail to handle submit post api detail booking store   ", status, data, ok, error);
     }
@@ -583,7 +590,7 @@ const FooterSection = (props: IProps & AggreementCheckedProps & handleSubmitProp
             // Call the handleSubmit function from props
             props.handleSubmit(event);
             
-            // // Check if the agreement checkbox is checked before proceeding to the next step
+            // Check if the agreement checkbox is checked before proceeding to the next step
             // if (props.agreementChecked) {
             //   // Call the handleNextStep function to proceed to the next step
             //   props.handleNextStep();

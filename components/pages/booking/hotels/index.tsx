@@ -16,6 +16,8 @@ interface HotelRoomProps {
 const BookingHotel = (props:HotelRoomProps) => {
   const [activeStep, setActiveStep] = useState<WizardStep>('details')
   const { data } = props
+  const [bookingDetailData, setBookingDetailData] = useState<any>(null); // State to store booking data
+  const [bookingPaymentData, setBookingPaymentData] = useState<any>(null); // State to store booking data
 
   const handleNextStep = () => {
     const nextSteps = {
@@ -45,13 +47,41 @@ const BookingHotel = (props:HotelRoomProps) => {
     window.scrollTo({ top: 0, behavior: 'auto' })
   }
 
-  console.log(data)
+
+
+  const handleDataSubmit = (formData: any) => {
+    // This function is called when the child component (BookingDetails) submits the data
+    // You can handle the data here or pass it to the next step (BookingPayment) as needed
+    console.log('Form data submitted from BookingDetails : ', formData);
+
+    // Set the bookingData state to the received formData
+    setBookingDetailData(formData);
+
+    // Move to the next step (BookingPayment)
+    setActiveStep('payment');
+  };
+
+
+
+  const handleDataPaymentSubmit = (formData: any) => {
+    // This function is called when the child component (BookingDetails) submits the data
+    // You can handle the data here or pass it to the next step (BookingPayment) as needed
+    console.log('Form data submitted from BookingPayment : ', formData);
+
+    // Set the bookingData state to the received formData
+    setBookingPaymentData(formData);
+
+    // Move to the next step (BookingPayment)
+    setActiveStep('confirmation');
+  };
+
+  // console.log(data)
   return (
     <main className="booking-hotel booking-flight">
       <BookingHeader current={activeStep} handlePreviousStep={handlePreviousStep} />
-      {activeStep === 'details' && <BookingDetails handleNextStep={handleNextStep} data={data} />}
-      {activeStep === 'payment' && <BookingPayment handleNextStep={handleNextStep} data={data} />}
-      {activeStep === 'confirmation' && <BookingConfirmation />}
+      {activeStep === 'details' && <BookingDetails handleNextStep={handleNextStep} data={data} onDataSubmit={handleDataSubmit} />}
+      {activeStep === 'payment' && <BookingPayment handleNextStep={handleNextStep} data={data} bookingDetailData={bookingDetailData} onDataPaymentSubmit={handleDataPaymentSubmit} />}
+      {activeStep === 'confirmation' && <BookingConfirmation data={data} bookingDetailData={bookingDetailData} bookingPaymentData={bookingPaymentData}  />}
     </main>
   )
 }
