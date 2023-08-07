@@ -10,7 +10,7 @@ import SVGIcon from '@/components/elements/icons'
 import airlineEmiratesAirways from '@/assets/images/airline_partner_emirates.png'
 import Link from 'next/link'
 
-const UserFlightDetails = (props) => {
+const BookingFlightDetails = (props) => {
   const [isStatusCompleted, setIsStatusCompleted] = useState(true)
   const router = useRouter()
 
@@ -24,7 +24,7 @@ const UserFlightDetails = (props) => {
 
   return (
     <Layout>
-      <Navbar showCurrency={true} hideAuthButtons={true} />
+      <Navbar showCurrency={true} />
       <UserLayout activeMenu='booking'>
         <div className="search-hotel">
           <div className="cancelation__list">
@@ -429,4 +429,4 @@ export async function getStaticProps(context) {
   }
 }
 
-export default UserFlightDetails
+export default BookingFlightDetails

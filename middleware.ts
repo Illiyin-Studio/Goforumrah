@@ -4,13 +4,15 @@ import { withAuth } from 'next-auth/middleware'
 export default withAuth(
   // `withAuth` augments your `Request` with the user's token.
   function middleware(req) {
-    console.log(req.nextauth.token)
+    // console.log(req.nextauth.token)
   }, {
   callbacks: {
     authorized({ req, token }) {
       // `/admin` requires admin role
-      if (req.nextUrl.pathname === '/admin') {
-        return token?.userRole === 'admin'
+      if (req.nextUrl.pathname.startsWith('/admin/login')) return !token
+
+      if (req.nextUrl.pathname.startsWith('/admin')) {
+        return token?.role === 'admin'
       }
 
       return !!token
@@ -18,5 +20,4 @@ export default withAuth(
   },
 })
 
-// export const config = { matcher: ['/admin', '/user'] }
-export const config = { matcher: ['/user'] }
+export const config = { matcher: ['/admin', '/admin/(.*)', '/user', '/user/(.*)'] }
