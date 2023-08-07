@@ -51,23 +51,19 @@ const PartnerHotelEditName = () => {
   return (
     <>
       <div className="admin-partner__basic-card">      
-        <p className="admin-partner__basic-card__title">Standard Room</p>
-        <div className="admin-partner__amenities">
-          <div className="admin-partner__amenities-header">
-            <p className="admin-partner__amenities-header-title">
+        <h5>Standard Room</h5>
+        <div className="admin-partner__photos">
+          <div className="admin-partner__photos-header">
+            <p className="admin-partner__photos-header-title">
               Double or Twin Room            
             </p>
-            <button type="button" className="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#facilitesEditModal">Edit</button>
+            <div className="admin-partner__photos-header-buttons">
+              <button type="button" className="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#facilitesEditModal">Remove Photos</button>
+              <button type="button" className="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#facilitesEditModal">Add Photos</button>
+            </div>
           </div>
-          <div className="admin-partner__amenities-list">
-              <HotelAmenitiesItem name="Extra Bed" available={true} />          
-              <HotelAmenitiesItem name="Electric kattle" available={true} />          
-              <HotelAmenitiesItem name="Terrace" available={false} />          
-              <HotelAmenitiesItem name="Air conditioning" available={false} />          
-              <HotelAmenitiesItem name="Balcony" available={true} />          
-              <HotelAmenitiesItem name="Flat-screen TV" available={true} />          
-              <HotelAmenitiesItem name="Spa tub" available={true} />          
-              <HotelAmenitiesItem name="View " available={false} />          
+          <div className="admin-partner__photos-list">
+            
           </div>
         </div>
       </div>                 
@@ -85,21 +81,13 @@ const PartnerHotelEditButtons = () => {
 }
 
 interface HotelAmenitiesItemProps {
-  name: string
-  available: boolean
+  photos: string
+  remove: boolean
 }
 
 const HotelAmenitiesItem = (props: HotelAmenitiesItemProps) => {
-  const {name, available} = props
+  const {photos, remove} = props
   return(
-    <label htmlFor={""} className="admin-partner__amenities-item">
-      {props.available &&
-        <SVGIcon src={Icons.Check} width={20} height={20} className="admin-partner__amenities-item--available" />      
-      }
-      {!props.available &&
-        <SVGIcon src={Icons.Cancel} width={20} height={20} className="admin-partner__amenities-item--unavailable" />      
-      }
-      <p>{name}</p>      
-    </label>
+    <p>{photos}</p>
   )
 }

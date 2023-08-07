@@ -48,7 +48,7 @@ export default function Customer() {
                 </div>
               </div> 
               <div className="admin-customer__content">
-                <div className="table-responsive">
+                <div className="">
                   <table className="admin-customer__table">
                     <thead>
                       <tr className="admin-customer__table-list">

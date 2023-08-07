@@ -767,7 +767,7 @@
     border-radius: toRem(24);    
   }
   &__amenities-header{
-    @include flex(row, center, space-between);    
+    @include flex(row, center, space-between);
   }
   &__amenities-header-title{
     font-size: $font-size-xl;
@@ -793,7 +793,6 @@
       color: $danger-main;
     }
   }
-
   &__amenities-modal{
     @include flex(column, stretch);
     gap: toRem(40);    
@@ -840,6 +839,32 @@
       box-shadow: 0px 12px 44px 0px rgba(5, 44, 71, 0.05);
       border-color: $green-01;
     }
+  }
+
+  &__photos{
+    @include flex(column, stretch);
+    gap: toRem(16);
+    padding: toRem(24);
+    border: toRem(1) solid $neutral-separator;
+    border-radius: toRem(24); 
+  }
+
+  &__photos-header{
+    @include flex(row, center, space-between);
+    gap: toRem(16);
+  }
+  &__photos-header-title{
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $neutral-primary;
+  }
+  &__photos-header-buttons{
+    @include flex(row);
+    gap: toRem(16);
+  }
+  &__photos-list{
+    @include flex(row);
+    gap: toRem(16);
   }
 
   &__policies{    
