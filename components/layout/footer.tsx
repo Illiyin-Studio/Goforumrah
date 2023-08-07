@@ -1,6 +1,9 @@
-import { Icons } from '@/types/enums';
 import React from 'react'
-import { ReactSVG } from 'react-svg';
+import Image from 'next/image';
+import { Icons } from '@/types/enums';
+import SVGIcon from '@/components/elements/icons';
+import logoText from '@/assets/images/logo_text.svg';
+import Link from 'next/link';
 
 interface IProps {
   children?: React.ReactNode
@@ -19,11 +22,11 @@ const Footer = (props: IProps) => {
             <div className="footer-menu">
               <h5 className="footer-menu__title">Explore</h5>
               <div className="footer-menu__links">
-                <a href="#">Hotels</a>
-                <a href="#">Airports</a>
-                <a href="#">Airlines</a>
-                <a href="#">Flights</a>
-                <a href="#">Car Hire</a>
+                <Link href="/search/hotel">Hotels</Link>
+                <Link href="#">Airports</Link>
+                <Link href="#">Airlines</Link>
+                <Link href="/search/flights">Flights</Link>
+                <Link href="/search/book-transfer">Car Hire</Link>
               </div>
             </div>
           </div>
@@ -31,11 +34,11 @@ const Footer = (props: IProps) => {
             <div className="footer-menu">
               <h5 className="footer-menu__title">About Us</h5>
               <div className="footer-menu__links">
-                <a href="#">About Us</a>
-                <a href="#">Careers</a>
-                <a href="#">Contact Us</a>
-                <a href="#">Partners</a>
-                <a href="#">Blogs</a>
+                <Link href="#">About Us</Link>
+                <Link href="#">Contact us</Link>
+                <Link href="/partnership">Partnership</Link>
+                <Link href="#">Travel Agent</Link>
+                <Link href="/blog">Blogs</Link>
               </div>
             </div>
           </div>
@@ -43,9 +46,9 @@ const Footer = (props: IProps) => {
             <div className="footer-menu">
               <h5 className="footer-menu__title">Helps</h5>
               <div className="footer-menu__links">
-                <a href="#">Help</a>
-                <a href="#">Privacy Settings</a>
-                <a href="#">Security</a>
+                <Link href="#">Help</Link>
+                <Link href="#">Privacy Settings</Link>
+                <Link href="#">Security</Link>
               </div>
             </div>
           </div>
@@ -65,31 +68,33 @@ const Footer = (props: IProps) => {
 
         <div className="footer-content-middle">
           <div>
-            <h3 className="footer-brand">GoForUmarah</h3>
+            <div className="footer-brand">
+              <Image src={logoText} alt="GoForUmrah" height={40} />
+            </div>
             <div>© 2022 Umarah LLC All rights reserved.</div>
           </div>
           <div className="socials">
-            <a href="#">
-              <ReactSVG src={Icons.Instagram} style={{ height: 24, width: 24 }} />
-            </a>
-            <a href="#">
-              <ReactSVG src={Icons.Facebook} style={{ height: 24, width: 24 }} />
-            </a>
-            <a href="#">
-              <ReactSVG src={Icons.Twitter} style={{ height: 24, width: 24 }} />
-            </a>
-            <a href="#">
-              <ReactSVG src={Icons.Youtube} style={{ height: 24, width: 24 }} />
-            </a>
+            <Link href="#">
+              <SVGIcon src={Icons.Instagram} width={24} height={24} />
+            </Link>
+            <Link href="#">
+              <SVGIcon src={Icons.Facebook} width={24} height={24} />
+            </Link>
+            <Link href="#">
+              <SVGIcon src={Icons.Twitter} width={24} height={24} />
+            </Link>
+            <Link href="#">
+              <SVGIcon src={Icons.Youtube} width={24} height={24} />
+            </Link>
           </div>
         </div>
 
         <div className="footer-content-bottom">
-          <a href="#">How the site works</a>
-          <a href="#">Cookie consent</a>
-          <a href="#">Site Map</a>
-          <a href="#">Terms of Use</a>
-          <a href="#">Privacy and Cookies Statement</a>
+          <Link href="#">How the site works</Link>
+          <Link href="#">Cookie consent</Link>
+          <Link href="#">Site Map</Link>
+          <Link href="#">Terms of Use</Link>
+          <Link href="#">Privacy and Cookies Statement</Link>
         </div>
       </div>
     </footer>

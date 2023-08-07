@@ -66,10 +66,12 @@
 @mixin flex(
   $flex_direction: row,
   $align_items: flex-start,
-  $justify_content: flex-start
+  $justify_content: flex-start,
+  $flex_wrap: nowrap
 ) {
   display: flex;
   flex-direction: $flex_direction;
   align-items: $align_items;
   justify-content: $justify_content;
+  flex-wrap: $flex_wrap;
 }

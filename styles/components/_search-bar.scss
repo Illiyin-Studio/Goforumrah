@@ -1,0 +1,271 @@
+.search-bar {
+  position: relative;
+  @include flex(row, stretch);
+  gap: toRem(16);
+  padding: toRem(12);
+  background-color: $white;
+  border: 1px solid $neutral-input;
+  border-radius: $border-radius-pill;
+  box-shadow: 0px 12px 44px rgba(5, 44, 71, 0.05);
+  height: 86px;
+
+  &--variant {
+    gap: toRem(32);
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    height: auto;
+  }
+
+  &--single {
+    justify-content: space-between;
+  }
+
+  &--col{
+    flex-direction: column;
+    gap: toRem(32);
+    align-items: stretch;
+    height: auto;
+    border-radius: toRem(12);
+    padding: toRem(40);
+  }
+
+  &__inner{
+    @include flex(row, stretch);
+    gap: toRem(16);
+  }
+
+  &__radio-fields {
+    background-color: $white;
+    position: absolute;
+    top: 0;
+    left: 64px;
+    transform: translateY(-100%);
+    border-radius: $border-radius-lg $border-radius-lg 0 0;
+    border: 1px solid $neutral-input;
+    @include flex(row, center);
+    gap: toRem(24);
+    padding: toRem(12) toRem(24);
+  }
+
+  &__item {
+    position: relative;
+    overflow: hidden;
+    flex: 0 1 auto;
+    width: auto;
+
+    &:last-child {
+      overflow: visible;
+    }
+
+    &--grow {
+      flex: 1 1 auto;
+    }
+
+    &--active {
+      overflow: visible;
+      z-index: $zindex-dropdown;
+    }
+
+    .dropdown {
+      height: 100%;
+    }
+  }
+
+  &__item-title {
+    color: $neutral-subtle;
+    margin-bottom: toRem(12);
+  }
+
+  &__item-content {
+    display: flex;
+    gap: toRem(12);
+    align-items: center;
+  }
+
+  &__field {
+    height: 100%;
+    @include flex(row, center);
+    gap: toRem(12);
+    padding-right: toRem(20);
+    padding-left: toRem(20);
+    @extend .fs-lg;
+    color: $neutral-subtle;
+    overflow: hidden;
+    min-width: 0;
+
+    &--variant {
+      height: auto;
+      padding: 0;
+    }
+
+    &>* {
+      @include text-truncate();
+      min-width: 0;
+    }
+
+    &.has-value {
+      color: $neutral-primary;
+      @extend .fw-semibold;
+
+      input {
+        @extend .fw-semibold;
+      }
+    }
+
+    &--transfer {
+      max-width: toRem(124);
+    }
+  }
+
+  &__input {
+    width: 100%;
+    background-color: transparent;
+    border: none;
+    outline: none;
+
+    &::placeholder {
+      color: $neutral-subtle;
+    }
+  }  
+
+  &__field-bullet {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: $neutral-separator;
+  }
+
+  &__field-bordered{
+    width: 100%;
+    background-color: transparent;
+    border: toRem(1) solid $neutral-input;
+    border-radius: toRem(100);
+    padding: toRem(19) toRem(32);
+    outline: none;    
+  }
+
+  &__separator {
+    align-self: stretch;
+    flex: 0 0 auto;
+    width: 1px;
+    background-color: $neutral-separator;
+  }
+
+  &__search-button {
+    height: 100%;
+    padding-right: toRem(40);
+    padding-left: toRem(40);
+  }
+
+  &__date-split {
+    @include flex(row, center);
+    gap: toRem(40);
+  }
+
+  &__date-night-indicator {
+    @include flex(column, center);
+    text-align: center;
+    @extend .fs-sm;
+    color: $neutral-subtle;
+
+    &>*:first-child {
+      @include flex(row, center);
+      gap: toRem(2);
+    }
+
+    .react-svg {
+      color: $neutral-primary;
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &__date-icon {
+    color: $green-01;
+  }
+
+  &__location-dropdown {
+    width: 100%;
+    max-width: 396px;
+    max-height: 370px;
+    overflow-y: auto;
+  }
+
+  &__passenger-dropdown {
+    width: 100%;
+
+    &--flex {
+      @include flex(row, stretch);
+    }
+  }
+
+  &__passenger-dropdown-column {
+    flex: 0 0 auto;
+    width: 50%;
+  }
+
+  &__passenger-option {
+    position: relative;
+    @include flex(row, center);
+    gap: toRem(12);
+    width: 100%;
+
+    &--checked {
+      &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        right: toRem(20);
+        transform: translateY(-50%);
+        width: toRem(24);
+        height: toRem(24);
+        background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20.25 6.75047L9.75 17.25L4.5 12.0005' stroke='%231CB78D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+    }
+  }
+
+  &__passenger-option-type {
+    @extend .fs-lg;
+    @extend .fw-semibold;
+    flex: 1;
+  }
+
+  &__passenger-option-type-small {
+    @extend .fs-base;
+    @extend .fw-normal;
+  }
+
+  &__passenger-option-type,
+  &__passenger-option-value {
+    @extend .fs-lg;
+    @extend .fw-semibold;
+  }
+
+  &__passenger-option-value {
+    width: 28px;
+    text-align: center;
+  }
+
+  &__passenger-option-button {
+    @include flex(row, center, center);
+    overflow: hidden;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: $green-01;
+    color: $white;
+    border: none;
+    outline: none;
+
+    &[disabled] {
+      cursor: not-allowed;
+      background-color: $neutral-subtle;
+    }
+  }
+}

@@ -1,0 +1,378 @@
+import React, { useState } from 'react'
+import { Icons, Images } from '@/types/enums'
+import { BlurPlaceholderImage } from '@/components/elements/images'
+import SVGIcon from '@/components/elements/icons'
+import HotelBookingSummary from '@/components/pages/booking/hotels/summary'
+import BannerInfo from '@/components/pages/home/bannerInfo'
+import Layout from '@/components/layout'
+import Navbar from '@/components/layout/navbar'
+import Footer from '@/components/layout/footer'
+import BookingHeader from '@/components/pages/booking/header'
+import TourBookingSummary from '../summary'
+
+interface IProps {
+  handleNextStep: () => void
+}
+
+const BookingDetails = (props: IProps) => {
+  return (
+    <>
+      <Layout>
+        <main className="booking-tour">
+          <div className="container">
+            <div className="booking-tour__wrapper">
+              <form action="#" className="booking-tour__inner">
+                <BannerSection />
+                <ContactSection />
+                <AdditionalSection />
+                <GuestSection />
+                <CancellationPolicySection />
+                <DigitalTicketSection />
+                <PaySection />
+                <AggreementSection />
+                <FooterSection {...props} />
+              </form>
+              <TourBookingSummary />
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </Layout>
+    </>
+  )
+}
+
+const BannerSection = () => {
+  const bannerInfo =
+  {
+    title: '',
+    description: 'In response to Coronavirus (COVID-19), additional safety and sanitation measures are in effect at this property.',
+    icon: Icons.FaceMask,
+    linkText: 'Learn More',
+    linkURL: '#'
+  }
+
+  return (
+    <div className="">
+      <BannerInfo {...bannerInfo} />
+    </div>
+  )
+}
+
+const ContactSection = () => {
+  return (
+    <div className="booking-tour__card">
+      <p className="booking-tour__card-title">Contact Details</p>
+      <div className="booking-tour__contact ">
+        <div className="booking-tour__contact-row">
+          <div className="booking-tour__contact-block">
+            <label htmlFor="contact-title">Title</label>
+            <select name="contact-title" id="contact-title" placeholder="Your title">
+              <option value="owner">Owner</option>
+              <option value="manager">Manager</option>
+              <option value="member">Member</option>
+            </select>
+          </div>
+          <div className="booking-tour__contact-block w-100">
+            <label htmlFor="contact-name">Full name</label>
+            <input type="text" name="contact-name" id="contact-name" placeholder="Enter your full name" />
+          </div>
+        </div>
+        <div className="booking-tour__contact-block">
+          <label htmlFor="contact-country">Country/Region</label>
+          <select name="contact-title" id="contact-title" placeholder="Select your country">
+            <option value="asia">Asia</option>
+            <option value="europe">Europe</option>
+            <option value="rusia">Rusia</option>
+          </select>
+        </div>
+        <div className="booking-tour__contact-block">
+          <label htmlFor="contact-phone">Phone Number</label>
+          <div className="booking-tour__contact-combobox">
+            <select name="contact-title" id="contact-title" placeholder="Select your country" defaultValue="us">
+              <option value="id">+62</option>
+              <option value="us">+1</option>
+              <option value="arab">+966</option>
+            </select>
+            <div className="booking-tour__contact-combobox-separator"></div>
+            <input type="number" name="contact-phone" id="contact-phone" placeholder="(888) 888-8888" />
+          </div>
+        </div>
+        <div className="booking-tour__contact-block">
+          <label htmlFor="contact-email">Email Address</label>
+          <input type="email" name="contact-email" id="contact-email" placeholder="Enter your email address" />
+        </div>
+        <div className="booking-tour__contact-banner">
+          <div className="booking-tour__contact-banner-icon">
+            <SVGIcon src={Icons.Lamp} width={20} height={20} />
+          </div>
+          <p className="booking-tour__contact-banner-text">Enjoy special discounts & other benefits! <a href="#" className="booking-tour__contact-banner-link">Log in</a> or <a href="#" className="booking-tour__contact-banner-link">register</a> now.</p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const AdditionalSection = () => {
+  return (
+    <div className="booking-tour__card">
+      <p className="booking-tour__card-title">Additional Details</p>
+      <div className="booking-tour__guest">
+        <div className="booking-tour__guest-row">
+          <div className="booking-tour__guest-block w-100">
+            <label htmlFor="guest-name">Special Requirement</label>
+            <input type="text" name="guest-name" id="guest-name" placeholder="Enter your special requirement" />
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const GuestSection = () => {
+  return (
+    <div className="booking-tour__card">
+      <p className="booking-tour__card-title">Guest Details</p>
+      <div className="booking-tour__guest">
+        <div className="booking-tour__guest-row">
+          <div className="booking-tour__guest-block w-50">
+            <label htmlFor="guest-name">First name</label>
+            <input type="text" name="guest-name" id="guest-name" placeholder="Enter your full name" />
+          </div>
+          <div className="booking-tour__guest-block w-50">
+            <label htmlFor="guest-name">Last name</label>
+            <input type="text" name="guest-name" id="guest-name" placeholder="Enter your full name" />
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const CancellationPolicySection = () => {
+  return (
+    <div className="booking-tour__card">
+      <div className="booking-tour__card-header">
+        <a className="booking-tour__card-header-toggle" data-bs-toggle="collapse" href="#SepecialRequestSection" role="button" aria-expanded="false" aria-controls="SepecialRequestSection">
+          <p>Cancellation policy </p>
+          <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
+        </a>
+        <div className="booking-tour__card-header-desc">You can cancel for free up to 24 hours before the listed start time</div>
+      </div>
+      <div className="booking-tour__special collapse" id="SepecialRequestSection">
+        <div className="booking-tour__special-question">
+          <p className="booking-tour__special-question-title">Do you have a smoking preference?</p>
+          <div className="booking-tour__special-question-row">
+            <div className="booking-tour__special-question-block form-check">
+              <input type="radio" name="special-smoking" id="special-nosmoking" className="form-check-input" defaultChecked />
+              <label htmlFor="special-nosmoking">Non-smoking</label>
+            </div>
+            <div className="booking-tour__special-question-block form-check">
+              <input type="radio" name="special-smoking" id="special-smoking" className="form-check-input" />
+              <label htmlFor="special-smoking">Smoking</label>
+            </div>
+          </div>
+        </div>
+        <div className="booking-tour__special-question">
+          <p className="booking-tour__special-question-title">What bed configuration do you prefer?</p>
+          <div className="booking-tour__special-question-row">
+            <div className="booking-tour__special-question-block form-check">
+              <input type="radio" name="special-bed" id="special-bedLarge" className="form-check-input" defaultChecked />
+              <label htmlFor="special-bedLarge">I’d like a large bed</label>
+            </div>
+            <div className="booking-tour__special-question-block form-check">
+              <input type="radio" name="special-bed" id="special-bedTwin" className="form-check-input" />
+              <label htmlFor="special-bedTwin">I’d like a twin beds</label>
+            </div>
+          </div>
+        </div>
+        <div className="booking-tour__special-separator"></div>
+        <a className="booking-tour__special-toggle" data-bs-toggle="collapse" href="#MoreRequestSection" role="button" aria-expanded="false" aria-controls="MoreRequestSection">
+          Hide more requests
+          <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
+        </a>
+        <div className="booking-tour__special-inner collapse" id="MoreRequestSection">
+          <div className="booking-tour__special-question">
+            <p className="booking-tour__special-question-title">We'll make sure your property or host gets your request quickly.</p>
+            <div className="booking-tour__special-question-row">
+              <div className="booking-tour__special-question-block form-check">
+                <input type="checkbox" name="more-request" id="more-high" className="form-check-input" defaultChecked />
+                <label htmlFor="more-high">I’d like a room on high floor</label>
+              </div>
+              <div className="booking-tour__special-question-block form-check">
+                <input type="checkbox" name="more-request" id="more-coat" className="form-check-input" />
+                <label htmlFor="more-coat">I’d like to have a baby cot (additional charges may apply)</label>
+              </div>
+            </div>
+            <div className="booking-tour__special-question-row">
+              <div className="booking-tour__special-question-block form-check">
+                <input type="checkbox" name="more-request" id="more-quiet" className="form-check-input" />
+                <label htmlFor="more-quiet">I’d like a quiet room</label>
+              </div>
+              <div className="booking-tour__special-question-block form-check">
+                <input type="checkbox" name="more-request" id="more-connecting" className="form-check-input" />
+                <label htmlFor="more-connecting">I’d like connecting room</label>
+              </div>
+            </div>
+          </div>
+          <div className="booking-tour__special-question">
+            <p className="booking-tour__special-question-title">Any personal requests? Let us know in English or Arabic</p>
+            <textarea name="text-request" id="text-request" className="form-control" rows={5} placeholder="Write your request here.."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const DigitalTicketSection = () => {
+  return (
+    <div className="booking-tour__card">
+      <div className="booking-tour__card-header">
+        <a className="booking-tour__card-header-toggle" data-bs-toggle="collapse" href="#DigitalTicketSection" role="button" aria-expanded="false" aria-controls="DigitalTicketSection">
+          <p>Digital ticket </p>
+          <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
+        </a>
+        <div className="booking-tour__card-header-desc">Print tickets at home or show them on your phone at the venue</div>
+      </div>
+      <div className="booking-tour__additional collapse" id="DigitalTicketSection">
+        <div className="booking-tour__additional-question">
+          <p className="booking-tour__additional-question-title">Do you need additional transportation services for your trip?</p>
+          <div className="booking-tour__additional-question-row">
+            <div className="booking-tour__additional-question-block form-check">
+              <input type="radio" name="additional-transportation" id="transportation-need" className="form-check-input" defaultChecked />
+              <label htmlFor="transportation-need">Yes, I do</label>
+            </div>
+            <div className="booking-tour__additional-question-block form-check">
+              <input type="radio" name="additional-transportation" id="transportation-noneed" className="form-check-input" />
+              <label htmlFor="transportation-noneed">No, I do not</label>
+            </div>
+          </div>
+        </div>
+        <div className="booking-tour__additional-banner">
+          <div className="booking-tour__additional-banner-icon">
+            <SVGIcon src={Icons.Car} width={20} height={20} />
+          </div>
+          <p className="booking-tour__additional-banner-text">No transports booked</p>
+          <a href="#" className="booking-tour__additional-banner-link">
+            Book transport
+            <SVGIcon src={Icons.ArrowRight} width={20} height={20} />
+          </a>
+        </div>
+        <div className="booking-tour__additional-question">
+          <p className="booking-tour__additional-question-title">Do you also want to book flights?</p>
+          <div className="booking-tour__additional-question-row">
+            <div className="booking-tour__additional-question-block form-check">
+              <input type="radio" name="additional-flight" id="flight-need" className="form-check-input" defaultChecked />
+              <label htmlFor="flight-need">Yes, I do</label>
+            </div>
+            <div className="booking-tour__additional-question-block form-check">
+              <input type="radio" name="additional-flight" id="flight-noneed" className="form-check-input" />
+              <label htmlFor="flight-noneed">No, I do not</label>
+            </div>
+          </div>
+        </div>
+        <div className="booking-tour__additional-banner">
+          <div className="booking-tour__additional-banner-icon">
+            <SVGIcon src={Icons.Flight} width={20} height={20} />
+          </div>
+          <p className="booking-tour__additional-banner-text">No flight booked</p>
+          <a href="#" className="booking-tour__additional-banner-link">
+            Book flight
+            <SVGIcon src={Icons.ArrowRight} width={20} height={20} />
+          </a>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const PaySection = () => {
+  return (
+    <div className="booking-tour__card">
+      <div className="booking-tour__card-header">
+        <a className="booking-tour__card-header-toggle" data-bs-toggle="collapse" href="#PaySection" role="button" aria-expanded="false" aria-controls="PaySection">
+          <p>You'll pay in US Dollar (USD) </p>
+          <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
+        </a>
+        <div className="booking-tour__card-header-desc">he total price was converted to show the approximate cost in your selected currency. You'll be charged in the attraction's currency (USD).</div>
+      </div>
+      <div className="booking-tour__additional collapse" id="PaySection">
+        <div className="booking-tour__additional-question">
+          <p className="booking-tour__additional-question-title">Do you need additional transportation services for your trip?</p>
+          <div className="booking-tour__additional-question-row">
+            <div className="booking-tour__additional-question-block form-check">
+              <input type="radio" name="additional-transportation" id="transportation-need" className="form-check-input" defaultChecked />
+              <label htmlFor="transportation-need">Yes, I do</label>
+            </div>
+            <div className="booking-tour__additional-question-block form-check">
+              <input type="radio" name="additional-transportation" id="transportation-noneed" className="form-check-input" />
+              <label htmlFor="transportation-noneed">No, I do not</label>
+            </div>
+          </div>
+        </div>
+        <div className="booking-tour__additional-banner">
+          <div className="booking-tour__additional-banner-icon">
+            <SVGIcon src={Icons.Car} width={20} height={20} />
+          </div>
+          <p className="booking-tour__additional-banner-text">No transports booked</p>
+          <a href="#" className="booking-tour__additional-banner-link">
+            Book transport
+            <SVGIcon src={Icons.ArrowRight} width={20} height={20} />
+          </a>
+        </div>
+        <div className="booking-tour__additional-question">
+          <p className="booking-tour__additional-question-title">Do you also want to book flights?</p>
+          <div className="booking-tour__additional-question-row">
+            <div className="booking-tour__additional-question-block form-check">
+              <input type="radio" name="additional-flight" id="flight-need" className="form-check-input" defaultChecked />
+              <label htmlFor="flight-need">Yes, I do</label>
+            </div>
+            <div className="booking-tour__additional-question-block form-check">
+              <input type="radio" name="additional-flight" id="flight-noneed" className="form-check-input" />
+              <label htmlFor="flight-noneed">No, I do not</label>
+            </div>
+          </div>
+        </div>
+        <div className="booking-tour__additional-banner">
+          <div className="booking-tour__additional-banner-icon">
+            <SVGIcon src={Icons.Flight} width={20} height={20} />
+          </div>
+          <p className="booking-tour__additional-banner-text">No flight booked</p>
+          <a href="#" className="booking-tour__additional-banner-link">
+            Book flight
+            <SVGIcon src={Icons.ArrowRight} width={20} height={20} />
+          </a>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const AggreementSection = () => {
+  return (
+    <div className="booking-tour__aggreement form-check">
+      <input type="checkbox" className="form-check-input" />
+      <p>By clicking the button below, you have agreed to our <a href="#" className="booking-tour__aggreement-link">Privacy Policy</a> and <a href="#" className="booking-tour__aggreement-link">Terms & Conditions.</a></p>
+    </div>
+  )
+}
+
+const FooterSection = (props: IProps) => {
+  return (
+    <div className="booking-tour__card">
+      <div className="booking-tour__footer">
+        <div className="booking-tour__footer-total">
+          <p>Total :</p>
+          <div className="booking-tour__footer-price">
+            <h5>$ 2,350.00</h5>
+            <a href="#" className="booking-tour__footer-details">See pricing details</a>
+          </div>
+        </div>
+        <button onClick={props.handleNextStep} type="button" className="btn btn-lg btn-success">Continue to Payment</button>
+      </div>
+    </div>
+  )
+}
+
+export default BookingDetails

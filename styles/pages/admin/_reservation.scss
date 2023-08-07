@@ -1,0 +1,243 @@
+.admin-reservation{
+    &__guest{
+        padding-bottom: toRem(24);
+        border-bottom: 1px solid $neutral-separator;
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: toRem(24);
+
+        @include media-breakpoint-down(md){
+            flex-direction: column;
+            gap: toRem(24);
+        }
+    }
+
+    &__guest-profile{
+        display: flex;
+        gap: toRem(12);
+        align-items: center;
+    }
+
+    &__content-container{
+        width: 100%;
+        padding: toRem(40) 0;
+    }
+
+    &__form{
+        display: grid;
+        grid-template-columns: 65% 35%;
+        gap: toRem(20);
+
+        @include media-breakpoint-down(lg){
+            grid-template-columns: repeat(1, 1fr);
+        }
+    }
+
+    &__form-right{
+        height: fit-content;
+    }
+
+    &__title-content{
+        color: $neutral-subtle;
+        font-weight: $font-weight-semibold;
+        margin-bottom: toRem(12);
+    }
+
+    &__profile{
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__profile-content{
+        display: flex;
+        align-items: center;
+
+        @include media-breakpoint-down(xs-2){
+            flex-direction: column;
+            align-items: start;
+            gap: toRem(16);
+        }
+    }
+
+    &__blur-image{
+        border-radius: toRem(4);
+    }
+
+    &__profile-person{
+        display: flex;
+        align-items: center;
+        gap: toRem(16);
+        padding-right: toRem(24);
+        border-right: 1px solid $neutral-separator;
+        margin-right: toRem(24);
+
+        @include media-breakpoint-down(xs-2){
+            border-right: none;
+            margin-right: 0;
+            padding: 0;
+        }
+    }
+
+    &__profile-region{
+        display: flex;
+        align-items: center;
+        gap: toRem(12);
+    }
+
+    &__booking-id{
+        font-weight: $font-weight-semibold;
+        color: $neutral-primary;
+        @extend .fs-xl;
+    }
+
+    &__date{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: toRem(24);
+
+        @include media-breakpoint-down(md){
+            flex-direction: column;
+            align-items: flex-start;
+            gap: toRem(24);
+        }
+    }
+
+    &__date-check{
+        display: flex;
+        gap: toRem(12);
+    }
+
+    &__date-icon{
+        padding: toRem(10);
+        border-radius: toRem(46);
+        background-color: $neutral-light;
+        height: fit-content;
+    }
+
+    &__date-content{
+        display: flex;
+        align-items: center;
+        gap: toRem(12);
+
+        @include media-breakpoint-down(xs-2){
+            flex-direction: column;
+        }
+    }
+
+    &__title-semibold{
+        color: $neutral-primary;
+        font-weight: $font-weight-semibold;
+        @extend .fs-lg;
+
+        @include media-breakpoint-down(sm){
+            font-size: 14px !important;
+        }
+    }
+
+    &__title-bold{
+        color: $neutral-primary;
+        font-weight: $font-weight-bold;
+        @extend .fs-xl;
+    }
+
+    &__caption-time{
+        color: $neutral-secondary;
+        @extend .fs-lg;
+    }
+
+    &__content{
+        margin-bottom: toRem(24);
+       display: grid;
+       grid-template-columns: repeat(3, 1fr);
+
+       @include media-breakpoint-down(md){
+         grid-template-columns: repeat(2, 1fr);
+       }
+
+       @include media-breakpoint-down(xs-3){
+         grid-template-columns: repeat(1, 1fr);
+       }
+    }
+
+    &__content-card{
+        margin-bottom: toRem(24);
+    }
+
+    &__info-content{
+        display: flex;
+        gap: toRem(12);
+        align-items: center;
+    }
+
+    &__info{
+        padding: toRem(16);
+        border: 1px solid $neutral-separator;
+        border-radius: toRem(12);
+    }
+
+    &__info-title{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: toRem(16);
+
+        &--summary{
+            margin-bottom: toRem(24) !important;
+            
+            @include media-breakpoint-down(xs-3){
+                flex-direction: column;
+            }
+        }
+    }
+
+    &__button-info{
+        border: none;
+        background-color: $white;
+        cursor: pointer;
+        color: $green-01;
+        font-weight: $font-weight-bold;
+
+        &--green{
+            border: none;
+            background-color: $green-06;
+            cursor: pointer;
+            color: $green-01;
+            font-weight: $font-weight-bold;
+        }
+    }
+
+    &__form-reservation{
+        display: flex;
+        flex-direction: column;
+        gap: toRem(24);
+        
+        &:first-child{
+            padding-bottom: toRem(24);
+            border-bottom: 1px solid $neutral-separator;
+            margin-bottom: toRem(24);
+        }
+
+        &--checkin{
+            display: flex;
+            flex-direction: column;
+            gap: toRem(24);
+        }
+    }
+
+    &__button-reservation{
+        width: 100%;
+        @extend .fs-base;
+        font-weight: $font-weight-bold;
+    }
+
+    &__button-center{
+        display: flex;
+        justify-content: center;
+    }
+
+    &__caption-title{
+        color: $neutral-primary;
+        @extend .fs-lg;
+    }
+}

@@ -18,4 +18,5 @@ export default withAuth(
   },
 })
 
-export const config = { matcher: ['/admin', '/user'] }
+// export const config = { matcher: ['/admin', '/user'] }
+export const config = { matcher: ['/user'] }

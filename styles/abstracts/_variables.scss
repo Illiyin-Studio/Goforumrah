@@ -15,7 +15,7 @@ $blue-whale-05: #e6eaed;
 // scss-docs-end brand-color-variables
 
 // scss-docs-start neutral-color-variables
-$neutral-primary: rgba(27, 27, 27, 0.96);
+$neutral-primary: #1b1b1bf5;
 $neutral-secondary: #616161;
 $neutral-subtle: #9e9e9e;
 $neutral-input: #d9e0e4;
@@ -29,8 +29,16 @@ $mantis: #5ebd4e;
 $lime: #bfe359;
 $minion-yellow: #e4de51;
 $raw-sienna: #d98352;
-$carnelian: #d98352;
+$carnelian: #AA2E20;
 // scss-docs-end accent-color-variables
+
+// scss-docs-start success-color-variables
+$success-main: #74cc50;
+$success-surface: #f9fef8;
+$success-border: #d0f3c3;
+$success-hover: #60b63e;
+$success-pressed: #3a6d25;
+// scss-docs-end success-color-variables
 
 // scss-docs-start info-color-variables
 $info-main: #475bca;
@@ -96,6 +104,11 @@ $custom-colors: (
   "minion-yellow": $minion-yellow,
   "raw-sienna": $raw-sienna,
   "carnelian": $carnelian,
+  "success-main": $success-main,
+  "success-surface": $success-surface,
+  "success-border": $success-border,
+  "success-hover": $success-hover,
+  "success-pressed": $success-pressed,
   "info-main": $info-main,
   "info-surface": $info-surface,
   "info-border": $info-border,
@@ -166,7 +179,6 @@ $container-max-widths: (
 // scss-docs-end container-max-widths
 
 // Container padding
-
 $container-padding-x: toRem(40);
 
 // Spacing
@@ -187,7 +199,7 @@ $spacers: (
   6: $spacer * 2,
   7: $spacer * 2.5,
   8: $spacer * 3,
-) !default;
+  ) !default;
 // scss-docs-end spacer-variables-maps
 
 // Body
@@ -217,7 +229,8 @@ $paragraph-margin-bottom: 0;
 
 // scss-docs-start border-variables
 $border-color: $neutral-separator;
-$border-color-translucent: rgba($neutral-primary, 0.175);
+$border-color-translucent: rgba($neutral-primary, 0.175
+);
 // scss-docs-end border-variables
 
 // scss-docs-start border-radius-variables
@@ -249,9 +262,15 @@ $font-weight-semibold: 500;
 $font-weight-bold: 600;
 $font-weight-base: $font-weight-normal;
 
-$line-height-base: 1.5;
+$line-height-base: 1.57;
 $line-height-sm: 1.2;
 $line-height-lg: 1.8;
+
+$line-height-font-xl: 1.44;
+$line-height-font-lg: 1.5;
+$line-height-font-base: 1.57;
+$line-height-font-sm: 1.67;
+$line-height-font-xs: 1.8;
 // scss-docs-end font-variables
 
 // scss-docs-start font-sizes
@@ -314,7 +333,7 @@ $input-btn-padding-x: toRem(28);
 $input-btn-font-size: $font-size-base;
 $input-btn-line-height: $line-height-sm;
 
-$input-btn-padding-y-sm: toRem(10);
+$input-btn-padding-y-sm: toRem(12);
 $input-btn-padding-x-sm: toRem(24);
 $input-btn-font-size-sm: $font-size-sm;
 
@@ -409,7 +428,10 @@ $form-check-radio-border-radius: 50%;
 $form-check-input-focus-border: $input-focus-border-color;
 $form-check-input-focus-box-shadow: unset;
 
-$form-check-radio-checked-bg-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'><circle r='2' fill='#{$primary}'/></svg>") !default;
+$form-check-input-checked-color: $white;
+$form-check-input-checked-bg-color: $green-01;
+$form-check-input-checked-border-color: $green-01;
+$form-check-radio-checked-bg-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'><circle r='2' fill='#{$green-01}'/></svg>") !default;
 // scss-docs-end form-check-variables
 
 // Badges
@@ -422,3 +444,36 @@ $badge-padding-y: toRem(6);
 $badge-padding-x: toRem(8);
 $badge-border-radius: $border-radius-sm;
 // scss-docs-end badge-variables
+
+// Modals
+
+// scss-docs-start modal-variables
+$modal-inner-padding: toRem(32);
+
+$modal-dialog-margin-y-sm-up: toRem(120);
+
+$modal-content-bg: $white;
+$modal-content-border-radius: toRem(12);
+
+$modal-backdrop-bg: #041d2f;
+$modal-backdrop-opacity: 0.4;
+
+$modal-sm: 300px;
+$modal-md: 528px;
+$modal-lg: 930px;
+$modal-xl: 1140px;
+// scss-docs-end modal-variables
+
+// Close
+
+// scss-docs-start close-variables
+$btn-close-width: toRem(20);
+$btn-close-padding-x: 0;
+$btn-close-color: $danger-main;
+$btn-close-bg: url("data:image/svg+xml,<svg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M10.0008 10L14.3699 14.3692M5.63159 14.3692L10.0008 10L5.63159 14.3692ZM14.3699 5.63086L9.99992 10L14.3699 5.63086ZM9.99992 10L5.63159 5.63086L9.99992 10Z' stroke='#{$btn-close-color}' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+$btn-close-bg-neutral-primary: url("data:image/svg+xml,<svg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M10.0008 10L14.3699 14.3692M5.63159 14.3692L10.0008 10L5.63159 14.3692ZM14.3699 5.63086L9.99992 10L14.3699 5.63086ZM9.99992 10L5.63159 5.63086L9.99992 10Z' stroke='#{$neutral-primary}' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+$btn-close-focus-shadow: null;
+// scss-docs-end close-variables
+
+// Negative margin
+$enable-negative-margins: true;

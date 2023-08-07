@@ -1,0 +1,794 @@
+import React from 'react'
+import { callAPI } from '@/lib/axiosHelper'
+import { useRouter } from 'next/router'
+import moment from 'moment'
+import Link from 'next/link'
+import { Icons, Images, Services } from '@/types/enums'
+import { BlurPlaceholderImage } from '@/components/elements/images'
+import { useSession } from 'next-auth/react'
+
+import SVGIcon from '@/components/elements/icons'
+import Layout from '@/components/layout'
+import Navbar from '@/components/layout/navbar'
+import Footer from '@/components/layout/footer'
+import BannerInfo from '@/components/pages/home/bannerInfo'
+import { HotelSearchBar } from '@/components/pages/home/searchBar'
+
+import hotelImagery1 from '@/assets/images/hotel_details_imagery_1.png'
+import hotelImagery2 from '@/assets/images/hotel_details_imagery_2.png'
+import hotelImagery3 from '@/assets/images/hotel_details_imagery_3.png'
+import hotelImagery4 from '@/assets/images/hotel_details_imagery_4.png'
+import hotelImagery5 from '@/assets/images/hotel_details_imagery_5.png'
+import reviewerProfile1 from '@/assets/images/reviewer_profile_1.png'
+import reviewerProfile2 from '@/assets/images/reviewer_profile_2.png'
+import reviewerProfile3 from '@/assets/images/reviewer_profile_3.png'
+
+interface DetailProps {
+  hotel: any
+}
+
+const HotelDetails = (props: DetailProps) => {
+  const router = useRouter();
+  const { hotel } = props;
+  console.log(hotel);
+  return (
+    <Layout>
+      <Navbar showCurrency={true} />
+      <div className="hotel-details">
+        <HotelTopNav />
+        <div className="container">
+          <div className="hotel-details__header">
+            <HotelBreadCrumb />
+            <div className="hotel-details__header-filter">
+              <HotelSearchBar useVariant={true} />
+            </div>
+            <div className="hotel-details__content">
+              <HotelDetailsImagery hotel_photo={hotel.hotel_photo} />
+              <HotelDetailsSummary name={hotel.property_name} street_address={hotel.street_address} price={hotel.price} star_rating={hotel.star_rating} />
+              <HotelDetailsDescription hotel_facilities={hotel.hotel_facilities} />
+              <HotelDetailsReviews />
+              <HotelDetailsLocation hotel_name={hotel.property_name} country={hotel.country} city={hotel.city} street_address={hotel.street_address} />
+              <HotelDetailsRoom id_hotel={hotel.id_hotel} checkin={hotel.check_in} checkout={hotel.check_out} hotel_layout={hotel.hotel_layout} hotel_amenities={hotel.hotel_amenities}/>
+              <HotelDetailsFacility hotel_facilities={hotel.hotel_facilities} hotel_amenities={hotel.hotel_amenities} />
+              <HotelDetailsGuestReview />
+              <HotelDetailsMoreInformation hotel_policies={hotel.hotel_policies} />
+            </div>
+          </div>
+        </div>
+      </div>
+      <Footer />
+    </Layout>
+  )
+}
+
+const HotelTopNav = () => {
+  return (
+    <div className="container hotel-details__nav">
+      <button className="hotel-details__nav-item active">Overview</button>
+      <button className="hotel-details__nav-item">Location</button>
+      <button className="hotel-details__nav-item">Room</button>
+      <button className="hotel-details__nav-item">Facilities</button>
+      <button className="hotel-details__nav-item">Reviews</button>
+      <button className="hotel-details__nav-item">More Information</button>
+    </div>
+  )
+}
+
+const HotelBreadCrumb = () => {
+  return (
+    <div className="hotel-details__header-breadcrumb">
+      <Link className="hotel-details__header-breadcrumb--link" href="#">Home</Link>
+      <p>/</p>
+      <Link className="hotel-details__header-breadcrumb--link" href="#">Search Hotel</Link>
+      <p>/</p>
+      <p className="hotel-details__header-breadcrumb--current">Sheraton Makkah Jabal Al Kaaba Hotel</p>
+    </div>
+  )
+}
+
+interface HotelDetailsImageryProps {
+  hotel_photo: {
+    photo: string;
+  }[];
+};
+const HotelDetailsImagery = (props: HotelDetailsImageryProps) => {
+  const { hotel_photo } = props;
+  const firstPhoto = hotel_photo[0]?.photo;
+  const restPhotos = hotel_photo.slice(1, 5);
+  return (
+    <div className="hotel-details__imagery">
+    <BlurPlaceholderImage className="hotel-details__imagery-featured" src={firstPhoto ?? hotelImagery1} alt="Trending City" width={644} height={468} />
+    <div className="hotel-details__imagery-src">
+      {restPhotos.map((photo, index) => (
+        <BlurPlaceholderImage key={index} src={photo.photo} alt="Trending City" width={230} height={230} />
+      ))}
+    </div>
+    </div>
+  )
+}
+
+interface HotelDetailsSummaryProps {
+  name: string;
+  street_address: string;
+  price: number;
+  star_rating: number;
+}
+const HotelDetailsSummary = (props:HotelDetailsSummaryProps) => {
+  const starRating = props.star_rating;
+
+  let stars = [];  
+  if (starRating >= 1) {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
+  } else {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
+  }
+  if (starRating >= 2) {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
+  } else {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
+  }
+  if (starRating >= 3) {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
+  } else {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
+  }
+  if (starRating >= 4) {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
+  } else {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
+  }
+  if (starRating >= 5) {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
+  } else {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
+  }
+
+  return (
+    <div className="hotel-details__summary">
+      <div className="hotel-details__summary-left">
+        <h3>{props.name}</h3>
+        <div className="hotel-details__summary-left-stars">
+          {stars}
+        </div>
+        <div className="hotel-details__summary-left-location">
+          <SVGIcon src={Icons.MapPin} width={24} height={24} className="" />
+          <p>{props.street_address}</p>
+        </div>
+      </div>
+      <div className="hotel-details__summary-right">
+        <div className="hotel-details__summary-right-price">
+          <p>Starts from</p>
+          <div className="hotel-details__summary-right-total">
+            <h4>$ {props.price}</h4>
+            <p className="hotel-details__summary-right-total--range">/night</p>
+          </div>
+          <button className="btn btn-success">See Rooms</button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+interface HotelDetailsDescriptionProps {
+  hotel_facilities: {
+    parking: string;
+    breakfast: string;
+    breakfast_price: number;
+    languages: string;
+    facilities: string;
+  };
+}
+const HotelDetailsDescription = (props:HotelDetailsDescriptionProps) => {
+  const { hotel_facilities } = props;
+  const facilitiesArray = hotel_facilities.facilities.split(',').slice(0, 3);
+
+  return (
+    <div className="hotel-details__desc">
+      <div className="hotel-details__desc-left">
+        <p className="hotel-details__desc-left-title">Description</p>
+        <p className="hotel-details__desc-left-description">
+          Ideally located in the prime touristic area of Ajyad, ZamZam Pullman Makkah Hotel promises a relaxing and wonderful visit.
+          Featuring a complete list of amenities, guests will find their stay at the property a comfortable one. 24-hour room service,
+          free ... <span className="hotel-details__desc-left-description--button">Read more</span>
+        </p>
+      </div>
+      <div className="hotel-details__desc-right">
+        <p className="hotel-details__desc-right-title">Facilities</p>
+        <div className="hotel-details__desc-facilities">
+          
+          {facilitiesArray.map((facility, index) => (
+            <div key={index} className="hotel-details__desc-facilities-item">
+              {index === 0 && (
+                <SVGIcon src={Icons.CircleTime} width={20} height={20} />
+              )}
+              {index === 1 && (
+                <SVGIcon src={Icons.FacilitiesRestauran} width={20} height={20} />
+              )}
+              {index === 2 && (
+                <SVGIcon src={Icons.FacilitiesWifi} width={20} height={20} />
+              )}
+              <p>{facility}</p>
+            </div>
+          ))}
+          <button className="hotel-details__desc-facilities-more btn btn-lg btn-outline-success text-neutral-primary">See more fasilities</button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const HotelDetailsReviews = () => {
+  return (
+    <div className="hotel-details__reviews">
+      <div className="hotel-details__reviews-header">
+        <p className="">Reviews</p>
+        <div className="hotel-details__reviews-header-overall">
+          <div className="hotel-details__reviews-header-chips">4.9</div>
+          <p className="">Good</p>
+        </div>
+      </div>
+      <div className="hotel-details__reviews-row">
+        <div className="hotel-details__reviews-review">
+          <BlurPlaceholderImage src={reviewerProfile1} alt="reviewer profile" width={48} height={48} />
+          <div className="hotel-details__reviews-review-column">
+            <div className="hotel-details__reviews-review-content">
+              <div className="hotel-details__reviews-review-content--chips">4.5/5</div>
+              <p>“I liked the treatment of all the employees, especially Sister Lina, Salwa, Rival, and employee Hassan.”</p>
+            </div>
+            <div className="hotel-details__reviews-review-customer">
+              <p>Cody Fisher</p>
+              <div className="hotel-details__reviews-review-customer--location">
+                <SVGIcon src={Icons.countryFlagIndonesia} width={16} height={16} />
+                <p>Jakarta, Indonesia</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="hotel-details__reviews-review">
+          <BlurPlaceholderImage src={reviewerProfile2} alt="reviewer profile" width={48} height={48} />
+          <div className="hotel-details__reviews-review-column">
+            <div className="hotel-details__reviews-review-content">
+              <div className="hotel-details__reviews-review-content--chips">4.5/5</div>
+              <p>“I liked the treatment of all the employees, especially Sister Lina, Salwa, Rival, and employee Hassan.”</p>
+            </div>
+            <div className="hotel-details__reviews-review-customer">
+              <p>Robert Fox</p>
+              <div className="hotel-details__reviews-review-customer--location">
+                <SVGIcon src={Icons.countryFlagIndonesia} width={16} height={16} />
+                <p>Jakarta, Indonesia</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="hotel-details__reviews-review">
+          <BlurPlaceholderImage src={reviewerProfile3} alt="reviewer profile" width={48} height={48} />
+          <div className="hotel-details__reviews-review-column">
+            <div className="hotel-details__reviews-review-content">
+              <div className="hotel-details__reviews-review-content--chips">4.5/5</div>
+              <p>“I liked the treatment of all the employees, especially Sister Lina, Salwa, Rival, and employee Hassan.”</p>
+            </div>
+            <div className="hotel-details__reviews-review-customer">
+              <p>Ronald Richards</p>
+              <div className="hotel-details__reviews-review-customer--location">
+                <SVGIcon src={Icons.countryFlagIndonesia} width={16} height={16} />
+                <p>Jakarta, Indonesia</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// Start Of : HotelDetailsLocation
+interface HotelDetailsLocationProps {
+  hotel_name: string;
+  country: string;
+  street_address: string;
+  city: string;
+}
+const HotelDetailsLocation = (props:HotelDetailsLocationProps) => {
+  return (
+    <div className="hotel-details__location">
+      <h4>Location</h4>
+      <iframe src={`https://www.google.com/maps?q=${props.hotel_name}&output=embed`} width="1200" height="330" loading="lazy"></iframe>
+      <div className="hotel-details__location-details">
+        <div className="hotel-details__location-details-header">
+          <p className="hotel-details__location-details-name">{props.city}, {props.country}</p>
+          <div className="hotel-details__location-details-specific">
+            <SVGIcon src={Icons.MapPin} width={24} height={24} className="hotel-details__location-details-specific--pin" />
+            <p>{props.hotel_name} {props.street_address}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+// End Of : HotelDetailsLocation
+
+
+// Start Of : HotelDetailsRoom
+interface HotelDetailsRoomProps {
+  id_hotel: number;
+  checkin: string;
+  checkout: string;
+  hotel_amenities: { amenities_name: string }[];
+  hotel_layout: {
+    id_hotel_layout: number;
+    room_type: string;
+    smoking_policy: string;
+    guest_count: number;
+    room_size: string;
+    price: number;
+    number_of_room: number;
+    bed_layout: { bed_type: string; amount: number }[];
+    available_room: number;
+    booking_ready: boolean;
+  }[];
+}
+const HotelDetailsRoom = (props:HotelDetailsRoomProps) => {  
+  const { data: session, status } = useSession();
+  return (
+    <div className="hotel-details__room">
+      <h4>Room</h4>
+      <div className="hotel-details__room-wrapper">
+        {!(status === 'authenticated' || session) && <BannerSection />}     
+        {props.hotel_layout.map((hotel_layout, index) => (
+          <div key={index} className="hotel-details__room-item">
+            <div className="hotel-details__room-item-preview">
+              <BlurPlaceholderImage src={hotelImagery4} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
+              <div className="hotel-details__room-item-preview-title">
+                <h5>{hotel_layout.room_type}</h5>
+              </div>
+            </div>
+            <div className="hotel-details__room-item-list">
+              {[...Array(hotel_layout.available_room>0?hotel_layout.available_room:0)].map((_, index) => (
+                <div key={index} className="hotel-details__room-detail">
+                  <div className="hotel-details__room-detail-content">
+                    <div className="hotel-details__room-detail-title">
+                      <p>{hotel_layout.room_type}</p>
+                      <div className="hotel-details__room-detail-facilities">
+                        <div className="hotel-details__room-detail-facilities__item">
+                          <SVGIcon src={Icons.FacilitiesDimension} width={20} height={20} />
+                          <p>{hotel_layout.room_size}</p>
+                        </div>
+                          {props.hotel_amenities.map((hotel_amenities, index) => (
+                            <>
+                              <div className="hotel-details__room-detail-facilities__dots"></div>
+                              <div key={index} className="hotel-details__room-detail-facilities__item">
+                                <SVGIcon src={Icons.FacilitiesRestauran} width={20} height={20} />
+                                <p>{hotel_amenities.amenities_name}</p>
+                              </div>
+                            </>
+                          ))}
+                      </div>
+                    </div>
+                    <div className="hotel-details__room-detail-content--separator"></div>
+                    <div className="hotel-details__room-detail-specification">
+                      {hotel_layout.bed_layout.map((bed_layout, index) => (
+                        <>
+                        <div key={index} className="hotel-details__room-detail-facilities__item">
+                          <SVGIcon src={Icons.Bed} width={20} height={20} />
+                          <p>{bed_layout.amount} {bed_layout.bed_type}</p>
+                        </div>
+                        </>
+                      ))}
+                      <div className="hotel-details__room-detail-facilities__item">
+                        <SVGIcon src={Icons.Users} width={20} height={20} />
+                        <p>{hotel_layout.guest_count} guests</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="hotel-details__room-detail-split">
+                    <div className="hotel-details__room-detail-split__price">
+                      <h5>$ 350.00</h5>
+                      <p className="hotel-details__room-detail-split__price-type">/ night</p>
+                    </div>
+                    <div className="hotel-details__room-detail-split__action">
+                      <Link href={`/booking/hotel?id=${props.id_hotel}&checkin=${props.checkin}&checkout=${props.checkout}`} className="btn btn-success">Book this Room</Link>
+                      <Link href="#" className="hotel-details__room-detail-split__action-link">See room details</Link>
+                    </div>
+                  </div>
+                </div>
+              ))}
+              {hotel_layout.available_room > 2 && (
+                <Link href="#" className="hotel-details__room-item-link">
+                  Show more room
+                  <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
+                </Link>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+// End Of : HotelDetailsRoom
+
+// Start Of : HotelDetailsFacility
+
+// Start Of : HotelDetailsFacility
+interface HotelDetailsFacilityProps {
+  hotel_amenities: { amenities_name: string }[];
+  hotel_facilities: {
+    parking: string;
+    breakfast: string;
+    breakfast_price: number;
+    languages: string;
+    facilities: string;
+  };
+}
+const HotelDetailsFacility = (props:HotelDetailsFacilityProps) => {
+  return (
+    <div className="hotel-details__facility">
+      <h4>Amenities and Facilities</h4>
+      <div className="hotel-details__facility-wrapper">
+        <div className="hotel-details__facility-content">
+          <p className="hotel-details__facility-content-title">Amenities</p>
+          <div className="hotel-details__facility-content-list hotel-details__facility-content-list--row hotel-details__facility-content-list--border">
+            {props.hotel_amenities.map((hotel_amenities, index) => (
+            <div key={index} className="hotel-details__facility-content-item">
+              <SVGIcon src={Icons.Bed} width={20} height={20} />
+              <p>{hotel_amenities.amenities_name}</p>
+            </div>
+            ))}
+          </div>
+        </div>
+        <div className="hotel-details__facility-content">
+          <p className="hotel-details__facility-content-title">Facilities</p>
+          <div className="hotel-details__facility-content-list hotel-details__facility-content-list--row hotel-details__facility-content-list--border">
+            {props.hotel_facilities.facilities.split(',').map((facility, index) => (
+              <div key={index} className="hotel-details__facility-content-item">
+                <div className="hotel-details__facility-content-item--dots"></div>
+                <p>{facility}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="hotel-details__facility-content">
+          <p className="hotel-details__facility-content-title">Languages</p>
+          <div className="hotel-details__facility-content-list hotel-details__facility-content-list--row hotel-details__facility-content-list--border">
+            {props.hotel_facilities.languages.split(',').map((languages, index) => (
+              <div key={index} className="hotel-details__facility-content-item">
+                <div className="hotel-details__facility-content-item--dots"></div>
+                <p>{languages}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        {/* <Link href="#" className="hotel-details__facility-link">Show more facilities</Link> */}
+      </div>
+    </div>
+  )
+}
+// End Of : HotelDetailsFacility
+
+const HotelDetailsGuestReview = () => {
+  return (
+    <div className="hotel-details__guest">
+      <h4>Guest Reviews</h4>
+      <div className="hotel-details__guest-header">
+        <div className="hotel-details__guest-header-rating">
+          <div className="hotel-details__guest-header-chips">4.9</div>
+          <p className="hotel-details__guest-header-overall">Good</p>
+          <div className="hotel-details__guest-header-dots"></div>
+          <p>255 reviews</p>
+        </div>
+        <select className="hotel-details__guest-header-filter" name="filterSort" id="filterSort">
+          <option value="highestRating">Sort : Highest Rating</option>
+          <option value="newestRating">Sort : Newest Rating</option>
+          <option value="popularRating">Sort : Popular Rating</option>
+        </select>
+      </div>
+      <div className="hotel-details__guest-wrapper">
+        <div className="hotel-details__guest-summary">
+          <div className="hotel-details__guest-summary-item">
+            <p>Location</p>
+            <div className="hotel-details__guest-summary-rate">
+              <div className="hotel-details__guest-summary-bar">
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "92%" }}></div>
+              </div>
+              <p>4,6</p>
+            </div>
+          </div>
+          <div className="hotel-details__guest-summary-item">
+            <p>Staff</p>
+            <div className="hotel-details__guest-summary-rate">
+              <div className="hotel-details__guest-summary-bar">
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "96%" }}></div>
+              </div>
+              <p>4,8</p>
+            </div>
+          </div>
+          <div className="hotel-details__guest-summary-item">
+            <p>Cleanliness</p>
+            <div className="hotel-details__guest-summary-rate">
+              <div className="hotel-details__guest-summary-bar">
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "98%" }}></div>
+              </div>
+              <p>4,9</p>
+            </div>
+          </div>
+          <div className="hotel-details__guest-summary-item">
+            <p>Comfort</p>
+            <div className="hotel-details__guest-summary-rate">
+              <div className="hotel-details__guest-summary-bar">
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "90%" }}></div>
+              </div>
+              <p>4,5</p>
+            </div>
+          </div>
+          <div className="hotel-details__guest-summary-item">
+            <p>Value for money </p>
+            <div className="hotel-details__guest-summary-rate">
+              <div className="hotel-details__guest-summary-bar">
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "88%" }}></div>
+              </div>
+              <p>4,6</p>
+            </div>
+          </div>
+          <div className="hotel-details__guest-summary-item">
+            <p>Facilities </p>
+            <div className="hotel-details__guest-summary-rate">
+              <div className="hotel-details__guest-summary-bar">
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "98%" }}></div>
+              </div>
+              <p>4,9</p>
+            </div>
+          </div>
+        </div>
+        <div className="hotel-details__guest-content">
+          <div className="hotel-details__guest-review">
+            <div className="hotel-details__guest-review-guest">
+              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
+              <div className="hotel-details__guest-review-guest--bio">
+                <p className="hotel-details__guest-review-guest--name">Jerome Bell</p>
+                <div className="hotel-details__guest-review-guest--location">
+                  <SVGIcon src={Icons.countryFlagIndonesia} width={16} height={16} />
+                  <p>Jakarta, Indonesia</p>
+                </div>
+              </div>
+            </div>
+            <div className="hotel-details__guest-review-content">
+              <div className="hotel-details__guest-review-content--chips">4.5/5</div>
+              <p>“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. “</p>
+              <button className="hotel-details__guest-review-content--reaction">
+                <SVGIcon src={Icons.ThumbsUp} width={16} height={16} />
+                Is this review helpful?
+              </button>
+            </div>
+          </div>
+          <div className="hotel-details__guest-review">
+            <div className="hotel-details__guest-review-guest">
+              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
+              <div className="hotel-details__guest-review-guest--bio">
+                <p className="hotel-details__guest-review-guest--name">Jerome Bell</p>
+                <div className="hotel-details__guest-review-guest--location">
+                  <SVGIcon src={Icons.countryFlagIndonesia} width={16} height={16} />
+                  <p>Jakarta, Indonesia</p>
+                </div>
+              </div>
+            </div>
+            <div className="hotel-details__guest-review-content">
+              <div className="hotel-details__guest-review-content--chips">4.5/5</div>
+              <p>“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. “</p>
+              <button className="hotel-details__guest-review-content--reaction">
+                <SVGIcon src={Icons.ThumbsUp} width={16} height={16} />
+                Is this review helpful?
+              </button>
+            </div>
+          </div>
+          <div className="hotel-details__guest-review">
+            <div className="hotel-details__guest-review-guest">
+              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
+              <div className="hotel-details__guest-review-guest--bio">
+                <p className="hotel-details__guest-review-guest--name">Jerome Bell</p>
+                <div className="hotel-details__guest-review-guest--location">
+                  <SVGIcon src={Icons.countryFlagIndonesia} width={16} height={16} />
+                  <p>Jakarta, Indonesia</p>
+                </div>
+              </div>
+            </div>
+            <div className="hotel-details__guest-review-content">
+              <div className="hotel-details__guest-review-content--chips">4.5/5</div>
+              <p>“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. “</p>
+              <button className="hotel-details__guest-review-content--reaction">
+                <SVGIcon src={Icons.ThumbsUp} width={16} height={16} />
+                Is this review helpful?
+              </button>
+            </div>
+          </div>
+          <div className="hotel-details__guest-review">
+            <div className="hotel-details__guest-review-guest">
+              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
+              <div className="hotel-details__guest-review-guest--bio">
+                <p className="hotel-details__guest-review-guest--name">Jerome Bell</p>
+                <div className="hotel-details__guest-review-guest--location">
+                  <SVGIcon src={Icons.countryFlagIndonesia} width={16} height={16} />
+                  <p>Jakarta, Indonesia</p>
+                </div>
+              </div>
+            </div>
+            <div className="hotel-details__guest-review-content">
+              <div className="hotel-details__guest-review-content--chips">4.5/5</div>
+              <p>“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. “</p>
+              <button className="hotel-details__guest-review-content--reaction">
+                <SVGIcon src={Icons.ThumbsUp} width={16} height={16} />
+                Is this review helpful?
+              </button>
+            </div>
+          </div>
+          <div className="hotel-details__guest-review">
+            <div className="hotel-details__guest-review-guest">
+              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
+              <div className="hotel-details__guest-review-guest--bio">
+                <p className="hotel-details__guest-review-guest--name">Jerome Bell</p>
+                <div className="hotel-details__guest-review-guest--location">
+                  <SVGIcon src={Icons.countryFlagIndonesia} width={16} height={16} />
+                  <p>Jakarta, Indonesia</p>
+                </div>
+              </div>
+            </div>
+            <div className="hotel-details__guest-review-content">
+              <div className="hotel-details__guest-review-content--chips">4.5/5</div>
+              <p>“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. “</p>
+              <button className="hotel-details__guest-review-content--reaction">
+                <SVGIcon src={Icons.ThumbsUp} width={16} height={16} />
+                Is this review helpful?
+              </button>
+            </div>
+          </div>
+          <div className="hotel-details__guest-pagination">
+            <div className="pagination">
+              <button type="button" className="pagination__button pagination__button--arrow">
+                <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
+              </button>
+              <button type="button" className="pagination__button active">1</button>
+              <button type="button" className="pagination__button">2</button>
+              <button type="button" className="pagination__button">3</button>
+              <button type="button" className="pagination__button">...</button>
+              <button type="button" className="pagination__button">12</button>
+              <button type="button" className="pagination__button pagination__button--arrow">
+                <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// Start Of : HotelDetailsMoreInformation
+interface HotelDetailsMoreInformationProps {
+  hotel_policies: {
+    cancellation_day: number;
+    protect_against: number;
+    checkin_from: string;
+    checkin_to: string;
+    checkout_from: string;
+    checkout_to: string;
+    children: number;
+    pets: number;
+  };
+}
+const HotelDetailsMoreInformation = (props: HotelDetailsMoreInformationProps) => {
+  return (
+    <div className="hotel-details__information">
+      <h4>Policies</h4>
+      <div className="hotel-details__information-wrapper">
+        <div className="hotel-details__information-content">
+          <p className="hotel-details__information-content-title">Check - in/out Time</p>
+          <div className="hotel-details__information-content-details">
+            <div className="hotel-details__information-content-clock">
+              <div className="hotel-details__information-content-item">
+                <SVGIcon src={Icons.CircleTime} width={20} height={20} />
+                <p>Check-in Time : </p>
+                <p className="hotel-details__information-content-item--time">{props.hotel_policies.checkin_from}</p>
+              </div>
+              <div className="hotel-details__information-content-item">
+                <SVGIcon src={Icons.CircleTime} width={20} height={20} />
+                <p>Check-out Time : </p>
+                <p className="hotel-details__information-content-item--time">{props.hotel_policies.checkout_to}</p>
+              </div>
+            </div>
+            <div className="hotel-details__information-content-item">
+              <SVGIcon src={Icons.Warning} width={20} height={20} />
+              <p>Guests are required to show a photo identification and credit card upon check-in</p>
+            </div>
+          </div>
+        </div>
+        <div className="hotel-details__information-content">
+          <p className="hotel-details__information-content-title">Cancellation Day</p>
+          <div className="hotel-details__information-content-details">
+            <div className="hotel-details__information-content-desc">
+              <p>{props.hotel_policies.cancellation_day} Day</p>
+            </div>
+          </div>
+        </div>
+        {!(props.hotel_policies.children === 0) && 
+          <div className="hotel-details__information-content">
+            <p className="hotel-details__information-content-title">Children</p>
+            <div className="hotel-details__information-content-details">
+              <div className="hotel-details__information-content-desc">
+                <SVGIcon src={Icons.CheckRoundedGreen} width={20} height={20} />
+              </div>
+            </div>
+          </div>
+        }   
+        {!(props.hotel_policies.pets === 0) && 
+          <div className="hotel-details__information-content">
+            <p className="hotel-details__information-content-title">Pets</p>
+            <div className="hotel-details__information-content-details">
+              <div className="hotel-details__information-content-desc">
+                <SVGIcon src={Icons.CheckRoundedGreen} width={20} height={20} />
+              </div>
+            </div>
+          </div>
+        }   
+        <Link href="#" className="hotel-details__information-link">Show more information</Link>
+      </div>
+    </div>
+  )
+}
+// End Of : HotelDetailsMoreInformation
+
+const BannerSection = () => {
+  const bannerInfo =
+  {
+    title: '',
+    description: 'Enjoy special discounts & other benefits! Log in or register now.',
+    icon: Icons.Lamp,
+    linkText: 'Login or register now',
+    linkURL: '#'
+  }
+
+  return (
+    <div className="">
+      <BannerInfo {...bannerInfo} />
+    </div>
+  )
+}
+
+//Retrive Data from apis
+export async function getServerSideProps(context) {
+  const {id:id_hotel,checkin:check_in,checkout:check_out} = context.query||{};
+
+  const isCheckinValid = moment(check_in, 'YYYY-MM-DD', true).isValid();
+  const isCheckoutValid = moment(check_out, 'YYYY-MM-DD', true).isValid();
+
+  if (!isCheckinValid || !isCheckoutValid) {
+    return {
+      notFound: true,
+    };
+  }
+
+  const payload = {
+    id_hotel,
+    check_in,
+    check_out
+  }
+
+  const { status, data, ok, error } = await callAPI('/hotel/detail', 'POST', payload)
+  // console.log(status, data, ok, error);
+
+  if (ok) {
+    return {
+      props: {
+        hotel: {
+          ...data,
+          check_in,
+          check_out
+        }
+      },
+    }
+  } else {
+    return {
+      notFound: true,
+    }
+  }
+}
+
+export default HotelDetails

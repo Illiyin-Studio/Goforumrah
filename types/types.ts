@@ -1,0 +1,61 @@
+export interface User {
+  id: string;
+  token: string
+}
+
+export interface Hotel {
+  id_hotel: number
+  property_name: string
+  star_rating: number
+  street_address: string
+  country: string
+  city: string
+  postcode: string
+  viewed: number
+  room_type: string
+  price: number
+  breakfast: string
+  facilities: string
+  checkInDate: string
+  checkOutDate: string
+}
+
+export interface HotelPassenger {
+  adult: number
+  children: number
+  room: number
+}
+
+export interface BookTransfer {
+  id_car_business: number
+  id_car_business_fleet: number
+  fuel_type: string
+  car_brand: string
+  model: string
+  edition: string
+  transmission: string
+  aircon: number
+  quantity: number
+  total_car: number
+  price: number
+  rented_count: number
+  company_name: string
+  trading_as: string
+  country: string
+  address_line1: string
+  region: string
+}
+
+export interface FlightSearchList {
+  entityId: string
+  iataCode: string
+  parentId: string
+  name: string
+  countryId: string
+  countryName: string
+  cityName: string
+  location: string
+  hierarchy: string
+  type: string
+  highlighting: (number[])[]
+}

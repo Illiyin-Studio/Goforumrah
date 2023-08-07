@@ -4,6 +4,8 @@ import GoogleProvider from 'next-auth/providers/google'
 import FacebookProvider from 'next-auth/providers/facebook'
 // import EmailProvider from 'next-auth/providers/email'
 
+const BASE_URL = process.env.NEXT_PUBLIC_API_DOMAIN
+
 // For more information on each option (and a full list of options) go to
 // https://next-auth.js.org/configuration/options
 export const authOptions: NextAuthOptions = {
@@ -15,60 +17,44 @@ export const authOptions: NextAuthOptions = {
        }),
     */
     CredentialsProvider({
-      id: 'login',
-      name: 'Login',
+      id: 'credentials',
+      name: 'Credentials',
       type: 'credentials',
       credentials: {
-        username: { label: 'Username', type: 'text', placeholder: 'jsmith' },
+        role: { label: 'User Type', type: 'text' },
+        type: { label: 'Login Type', type: 'text' },
+        phone: { label: 'Phone Number', type: 'text' },
+        code: { label: 'Verification Code', type: 'text' },
+        email: { label: 'Email Address', type: 'email' },
         password: { label: 'Password', type: 'password' }
       },
       async authorize(credentials, req) {
-        // You need to provide your own logic here that takes the credentials
-        // submitted and returns either a object representing a user or value
-        // that is false/null if the credentials are invalid.
-        // e.g. return { id: 1, name: 'J Smith', email: 'jsmith@example.com' }
-        // You can also use the `req` object to obtain additional parameters
-        // (i.e., the request IP address)
-        const res = await fetch('/loginendpoint', {
-          method: 'POST',
-          body: JSON.stringify(credentials),
-          headers: { 'Content-Type': 'application/json' }
-        })
-        const user = await res.json()
+        try {
+          const res = await fetch(`${BASE_URL}/${credentials.role === 'agent' ? 'agent' : 'customer'}/${credentials.type === 'phone' ? 'phone-login-verify' : 'login'}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(credentials.type === 'phone' ? {
+              phone: credentials.phone,
+              code: credentials.code
+            } : {
+              email: credentials.email,
+              password: credentials.password
+            }),
+          })
 
-        // If no error and we have user data, return it
-        if (res.ok && user) {
-          return user
-        }
-        // Return null if user data could not be retrieved
-        return null
-      },
-    }),
-    CredentialsProvider({
-      id: 'signup',
-      name: 'Signup',
-      type: 'credentials',
-      credentials: {
-        username: { label: 'Username', type: 'text', placeholder: 'jsmith' },
-        password: { label: 'Password', type: 'password' }
-      },
-      async authorize(credentials, req) {
-        // Add logic here to look up the user from the credentials supplied
-        const user = { id: '1', name: 'J Smith', email: 'jsmith@example.com' }
-        // const user = {
-        //   name: 'test',
-        //   access_token: 'test', // <-- retrive JWT token from Drupal response
-        // }
-        if (user) {
-          // Any object returned will be saved in `user` property of the JWT
-          return user
-        } else {
-          // If you return null then an error will be displayed advising the user to check their details.
-          return null
+          const { data, errors } = await res.json()
 
-          // You can also Reject this callback with an Error thus the user will be sent to the error page with the error message as a query parameter
+          if (errors) throw errors
+
+          if (res.ok && data) {
+            return data
+          }
+
+          throw 'User not found'
+        } catch (error) {
+          throw new Error(error)
         }
-      }
+      },
     }),
     GoogleProvider({
       clientId: process.env.GOOGLE_ID,
@@ -80,27 +66,62 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
-    async jwt({ token, user, account, profile, isNewUser }) {
-      if (['google', 'facebook'].includes(account.provider)) {
-        const res = await fetch('/loginendpoint', {
-          method: 'POST',
-          body: JSON.stringify({ userId: account.userId }),
-          headers: { 'Content-Type': 'application/json' }
-        })
-        const { token: serverJWT } = await res.json()
-        token.serverJWT = serverJWT
+    async signIn({ user, account, profile, email, credentials }) {
+      if (account?.provider === 'google' || account?.provider === 'facebook') {
+        try {
+          const res = await fetch(BASE_URL + '/customer/social-login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: user.email, social_ids: user.id }),
+          })
+
+          const { data, errors } = await res.json()
+
+          if (errors) throw errors
+
+          if (res.ok && data) {
+            return true
+          }
+
+          throw 'Unknown error'
+        } catch (error) {
+          return false
+        }
       }
 
+      return true
+    },
+    async jwt({ token, user, account, profile, isNewUser }) {
       if (user) {
-        if (account?.accessToken) {
-          token.accessToken = account.accessToken
+        token.id = user.id_customer
+        token.accessToken = user.token
+      }
+
+      if (account?.provider === 'google' || account?.provider === 'facebook') {
+        try {
+          const res = await fetch(BASE_URL + '/customer/social-login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: user.email, [account.provider === 'google' ? 'gsocial_ids' : 'fsocial_ids']: user.id }),
+          })
+
+          const { data, errors } = await res.json()
+
+          if (errors) throw errors
+
+          if (res.ok && data) {
+            token.id = data.id_customer
+            token.accessToken = data?.token
+          }
+        } catch (error) {
+          console.error(error)
         }
       }
 
       return token
     },
     async session({ session, token }) {
-      return { ...session, token }
+      return { user: { ...session.user, accessToken: token.accessToken, id: token.id }, expires: session.expires }
     },
     // async redirect({ url, baseUrl }) {
     //   if (url === '/user') {
@@ -110,12 +131,17 @@ export const authOptions: NextAuthOptions = {
     // }
   },
   pages: {
-    signIn: '/signin',
-    signOut: '/signout',
-    // error: '/auth/error', // Error code passed in query string as ?error=
-    // verifyRequest: '/auth/verify-request', // (used for check email message)
+    signIn: '/', // /signin
+    signOut: '/', // /signout
+    error: '/', // /auth/error Error code passed in query string as ?error=
+    verifyRequest: '/', // /auth/verify-request (used for check email message)
     // newUser: '/?new-user=true' // New users will be directed here on first sign in (leave the property out if not of interest)
-  }
+  },
+  session: {
+    maxAge: 60 * 60 * 24
+  },
+  debug: process.env.NODE_ENV !== 'production',
+  secret: process.env.NEXTAUTH_SECRET
 }
 
 export default NextAuth(authOptions)
