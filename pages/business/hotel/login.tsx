@@ -101,7 +101,7 @@ const Login = () => {
                     <>
                       <label className="form-label goform-label signup-business__form-label">Password</label>
                       <RFHInput register={register('password')} type="password" placeholder="Enter your password" error={errors.password?.message.toString()} />
-                      <p className='signup-business__single-link' style={{ marginTop: 24 }}><Link href='/business/forgot-password'>Forgot Password?</Link></p>
+                      <p className='signup-business__single-link' style={{ marginTop: 24 }}><Link href='/business/hotel/forgot-password'>Forgot Password?</Link></p>
                     </>
                   )}
 
