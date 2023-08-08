@@ -174,9 +174,8 @@ const amenities = () => {
                   </div>
 
                   <div className='hotel-registration__button-list hotel-registration__button-list--draft'>
-                    <a href='#' className='hotel-registration__button-draft'>Save as draft</a>
                     <div className='hotel-registration__button-list-group'>
-                      <button className='button goform-button goform-button--outline-green goform-button--large-text hotel-registration__button-list-item'>Cancel</button>
+                      <button className='button goform-button goform-button--outline-green goform-button--large-text hotel-registration__button-list-item'>Back</button>
                       <Link href='/business/hotel/registration/photos/' className='button goform-button goform-button--fill-green goform-button--large-text hotel-registration__button-list-item'>Continue</Link>
                     </div>
                   </div>

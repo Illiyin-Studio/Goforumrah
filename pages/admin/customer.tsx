@@ -48,27 +48,25 @@ export default function Customer() {
                 </div>
               </div> 
               <div className="admin-customer__content">
-                <div className="table-responsive">
-                  <table className="admin-customer__table">
-                    <thead>
-                      <tr className="admin-customer__table-list">
-                        <th>No.</th>
-                        <th>Customer Name</th>
-                        <th>Email</th>
-                        <th>Location</th>
-                        <th>Number phone</th>
-                        <th className="admin-customer__table-header-center">Status</th>
-                        <th >Last Active</th>                      
-                        <th>Action</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                    {users.map((hotel, index) => (
-                      <CustomerList {...hotel} key={index} />
-                    ))}
-                    </tbody>
-                  </table>
-                </div>
+                <table className="admin-customer__table">
+                  <thead>
+                    <tr className="admin-customer__table-list">
+                      <th>No.</th>
+                      <th>Customer Name</th>
+                      <th>Email</th>
+                      <th>Location</th>
+                      <th>Number phone</th>
+                      <th className="admin-customer__table-header-center">Status</th>
+                      <th >Last Active</th>                      
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                  {users.map((hotel, index) => (
+                    <CustomerList {...hotel} key={index} />
+                  ))}
+                  </tbody>
+                </table>
               </div>
             </div>
           </div>

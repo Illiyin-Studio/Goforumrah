@@ -78,8 +78,13 @@ const policies = () => {
                     <div className='goform-group'>
                       <label htmlFor="propertyName" className="form-label goform-label">How many days in advance can guests cancel free of charge?</label>
                       <select className="form-select goform-select" aria-label="star rating select">
-                        <option value={1}>Day of arrival</option>
-                        <option value={2}>Another reason</option>
+                        <option value={0}>Day of arrival</option>
+                        <option value={1}>6 Hours before check-In</option>
+                        <option value={2}>1 Day before check-In</option>
+                        <option value={3}>2 Day before check-In</option>
+                        <option value={4}>3 Day before check-In</option>
+                        <option value={5}>7 Day before check-In</option>
+                        <option value={6}>14 Day before check-In</option>
                       </select>
                     </div>
                   </div>
@@ -107,8 +112,8 @@ const policies = () => {
                     </div>
                   </div>
 
-                  <div className='hotel-registration__content-slice'>
-                    <div className='hotel-registration__content-slice-col'>
+                  <div className='hotel-registration__content-slice row'>
+                    <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
                       <div className='hotel-registration__content-form'>
                         <p className='hotel-registration__content-form-title'>Check In</p>
                         <div className='goform-group'>
@@ -133,7 +138,7 @@ const policies = () => {
                         </div>
                       </div>
                     </div>
-                    <div className='hotel-registration__content-slice-col'>
+                    <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
                       <div className='hotel-registration__content-form'>
                         <p className='hotel-registration__content-form-title'>Check Out</p>
                         <div className='goform-group'>

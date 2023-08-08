@@ -226,6 +226,10 @@ label {
     padding-bottom: toRem(88);
   }
 
+  &--info-description{
+    padding-bottom: 7.5rem;
+  }
+
   &::placeholder,
   &::-moz-placeholder {
     font-weight: 400;

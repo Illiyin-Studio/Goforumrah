@@ -64,6 +64,10 @@ const basicInfo = () => {
                       <input type="text" placeholder='Enter your property name' className="form-control goform-input" id="propertyName" aria-describedby="propertyNameHelp" />
                       <p className='form-text goform-input-help'>Guests will see this name when they search for a place to stay.</p>
                     </div>
+                    <div className='admin-customer__modal-block-input w-100'>
+                      <label htmlFor="propertyName" className="form-label goform-label">Description</label>
+                      <input type="text" placeholder='Type your tagline here' className="form-control goform-input goform-input--info-description" id="directionLocation" aria-describedby="directionLocationHelp"/>
+                    </div>
                     <div className='goform-group'>
                       <label htmlFor="propertyName" className="form-label goform-label">Star Rating</label>
                       <select className="form-select goform-select" aria-label="star rating select">

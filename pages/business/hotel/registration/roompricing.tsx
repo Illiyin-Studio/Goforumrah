@@ -61,16 +61,27 @@ const roomPricing = () => {
                 <form>
                   <div className='hotel-registration__content-form'>
                     <p className='hotel-registration__content-form-title'>Room Type</p>
-                    <div className='goform-group'>
-                      <label htmlFor="propertyName" className="form-label goform-label">Room type</label>
-                      <select className="form-select goform-select" aria-label="star rating select">
-                        <option value={0}>Select your room type</option>
-                        <option value={1}>1</option>
-                        <option value={2}>2</option>
-                        <option value={3}>3</option>
-                        <option value={4}>4</option>
-                        <option value={5}>5</option>
-                      </select>
+                    <div className='goform-group row'>
+                      <div className="col-xl-6">
+                        <label htmlFor="roomName" className="form-label goform-label">Room name</label>
+                        <select className="form-select goform-select" aria-label="star rating select">
+                          <option value={0}>Select your room name</option>
+                          <option value={1}>Standart room</option>
+                          <option value={2}>Standart room</option>
+                        </select>
+                      </div>
+                      <div className="col-xl-6">
+                        <label htmlFor="propertyName" className="form-label goform-label">Room type</label>
+                        <select className="form-select goform-select" aria-label="star rating select">
+                          <option value={0}>Select your room type</option>
+                          <option value={1}>Single</option>
+                          <option value={2}>Double</option>
+                          <option value={3}>Triple</option>
+                          <option value={4}>Quad</option>
+                          <option value={5}>Family</option>
+                          <option value={6}>Suite</option>
+                        </select>
+                      </div>
                     </div>
                     <div className='goform-group row'>
                       <div className='col-xl-6'>
@@ -94,8 +105,10 @@ const roomPricing = () => {
                         <label htmlFor="bedType" className="form-label goform-label">What kind of beds are available in this room?</label>
                         <select className="form-select goform-select" aria-label="star rating select">
                           <option value={0}>Select your bed type</option>
-                          <option value={1}>Double Bed</option>
-                          <option value={2}>Single Bed</option>
+                          <option value={1}>Single Bed</option>
+                          <option value={2}>Double Bed</option>
+                          <option value={3}>Queen Size Bed</option>
+                          <option value={4}>King Size Bed</option>
                         </select>
                       </div>
                       <div className='col-xl-6'>
