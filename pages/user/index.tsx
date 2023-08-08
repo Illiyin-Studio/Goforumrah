@@ -68,9 +68,12 @@ const MyBooking = () => {
     })()
   }, [status])
 
+  console.log(hotelBookings);
+
+
   return (
     <Layout>
-      <Navbar showCurrency={true} hideAuthButtons={true} />
+      <Navbar showCurrency={true} />
       <UserLayout activeMenu='booking' header={{ title: 'Back', url: '/' }}>
         {loading ? (
           <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">Loading...</div>

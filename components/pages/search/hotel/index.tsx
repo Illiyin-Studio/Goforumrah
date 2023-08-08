@@ -13,6 +13,7 @@ import { callAPI } from '@/lib/axiosHelper'
 import { Range } from 'react-date-range'
 import moment from 'moment'
 import useFetch from '@/hooks/useFetch'
+import { set } from 'react-hook-form'
 
 interface IProps {
 
@@ -89,10 +90,13 @@ const SearchHotel = ({ }: IProps) => {
       }),
     }
 
+    const checkInDate = moment(initialDateRange.startDate).format('YYYY-MM-DD')
+    const checkOutDate = moment(initialDateRange.endDate).format('YYYY-MM-DD')
+
     const payload = {
       city: search,
-      check_in: moment(initialDateRange.startDate).format('YYYY-MM-DD'),
-      check_out: moment(initialDateRange.endDate).format('YYYY-MM-DD'),
+      check_in: checkInDate,
+      check_out: checkOutDate,
       number_of_person: initialPassenger ? initialPassenger.adult : 1,
       sort: selectedSortBy,
       show_per_page: 10,
@@ -101,9 +105,13 @@ const SearchHotel = ({ }: IProps) => {
     }
 
     const { ok, error, data } = await callAPI('/hotel/show', 'POST', payload)
-
     if (ok && data) {
-      setData(data?.data)
+      const modifiedData = data.map((hotel) => ({
+        ...hotel,
+        checkInDate,
+        checkOutDate,
+      }))
+      setData(modifiedData)
       setTotalData(data?.total || 0)
       setLastPage(data?.last_page || 1)
     } else {
@@ -116,7 +124,7 @@ const SearchHotel = ({ }: IProps) => {
   useEffect(() => {
     loadHotels()
   }, [search, filters, currentPage])
-
+  console.log(data);
   return (
     <main className="search-hotel">
       <div className="search-hotel__header-form">
@@ -188,8 +196,17 @@ const SearchHotel = ({ }: IProps) => {
             <div className="search-hotel__content-list">
               {loading ? (
                 <div className="text-center">Loading...</div>
-              ) : !!data.length && data.map(({ property_name, street_address, price, star_rating }, index) => (
-                <HotelCard image={Images.Placeholder} name={property_name} location={street_address} price={{ amount: `$${price}`, description: 'night' }} star={star_rating} starDescription={StarDescription[`Rating${Math.round(star_rating || 0)}`]} linkURL='#' key={index} />
+              ) : !!data.length && data.map(({ id_hotel, property_name, street_address, price, star_rating, checkInDate, checkOutDate }, index) => (
+                <HotelCard
+                  image={Images.Placeholder}
+                  name={property_name}
+                  location={street_address}
+                  price={{ amount: `$${price}`, description: 'night' }}
+                  star={star_rating}
+                  starDescription={StarDescription[`Rating${Math.round(star_rating || 0)}`]}
+                  linkURL={`/hotel/detail?id=${id_hotel}&checkin=${checkInDate}&checkout=${checkOutDate}`}
+                  key={index}
+                />
               ))}
             </div>
             {!loading && (

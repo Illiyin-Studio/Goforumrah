@@ -1,25 +1,26 @@
 import Layout from "@/components/layout"
-import AdminLayout from "@/components/admin/layout_business-account"
+import InnerLayout from "@/components/business/hotel/layout"
 import Navbar from "@/components/layout/navbar"
 import { useState, useEffect } from "react"
 import { useRouter } from "next/router"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
-import DropdownMenu from "@/components/elements/dropdownMenu"
-
 import Link from "next/link"
+import { signOut } from "next-auth/react"
 
 
-export default function MenuSettingBusiness() {
+export default function LinkedDevice() {
     return (
-        <AdminLayout>
-            <div className="container container-menusettings">
-                <div className="admin-settings__wrapper">
-                    <MenuBarSettings />
-                    <ContentLinkedDevice />
+        <Layout>
+            <InnerLayout>
+                <div className="container container-menusettings">
+                    <div className="admin-settings__wrapper">
+                        <MenuBarSettings />
+                        <ContentLinkedDevice />
+                    </div>
                 </div>
-            </div>
-        </AdminLayout>
+            </InnerLayout>
+        </Layout>
     )
 }
 
@@ -32,21 +33,16 @@ const MenuBarSettings = () => {
                     <p className="admin-business-settings__menu-desc">Change Password</p>
                     <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="admin-business-settings__menu-item--arrow" />
                 </Link>
-                <Link href="/business/hotel/account/manage-user" className="admin-business-settings__menu-item">
-                    <SVGIcon className="admin-business-settings__menu-item--icon" src={Icons.UserThreeOutline} width={20} height={20} />
-                    <p className="admin-business-settings__menu-desc">Manage User</p>
-                    <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="admin-business-settings__menu-item--arrow" />
-                </Link>
                 <Link href="/business/hotel/account/linked-device" className="admin-business-settings__menu-item active">
                     <SVGIcon className="admin-business-settings__menu-item--icon" src={Icons.MonitorOutline} width={20} height={20} />
                     <p className="admin-business-settings__menu-desc">Linked Device</p>
                     <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="admin-business-settings__menu-item--arrow" />
                 </Link>
-                <Link href="#" className="admin-business-settings__menu-item">
+                <a type="button" onClick={() => signOut({ redirect: true, callbackUrl: '/business/hotel/login' })} className="admin-business-settings__menu-item">
                     <SVGIcon className="admin-business-settings__menu-item--icon" src={Icons.Logout} width={20} height={20} />
                     <p className="admin-business-settings__menu-desc">Logout</p>
                     <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="admin-business-settings__menu-item--arrow" />
-                </Link>
+                </a>
             </div>
         </div>
     )

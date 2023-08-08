@@ -103,11 +103,26 @@
   &__imagery{
     display: flex;
     gap: toRem(8);
-
+    &-featured{
+      border-top-left-radius: toRem(16);
+      border-bottom-left-radius: toRem(16);
+      overflow: hidden;
+      object-fit: cover;
+    }
     &-src{
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: toRem(8);
+    }
+    &-item{
+      overflow: hidden;
+      object-fit: cover;
+      &:nth-child(2){
+        border-top-right-radius: toRem(16);
+      }
+      &:nth-child(4){
+        border-bottom-right-radius: toRem(16);
+      }
     }
   }
 
@@ -806,6 +821,7 @@
 
       &-facilities{
         display: flex;          
+        flex-wrap: wrap;
         align-items: center;                 
         gap: toRem(20);
 
