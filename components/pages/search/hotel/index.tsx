@@ -106,7 +106,7 @@ const SearchHotel = ({ }: IProps) => {
 
     const { ok, error, data } = await callAPI('/hotel/show', 'POST', payload)
     if (ok && data) {
-      const modifiedData = data.map((hotel) => ({
+      const modifiedData = data?.data.map((hotel) => ({
         ...hotel,
         checkInDate,
         checkOutDate,
