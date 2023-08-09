@@ -590,6 +590,12 @@
       gap: toRem(20);
     }
 
+    .hotel-details__reviews-wrapper{
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: toRem(20);
+    }
+
     &-review{
       display: flex;      
       align-items: flex-start;
@@ -604,6 +610,8 @@
         flex-direction: column;
         gap: toRem(16);
         align-items: flex-start;
+        flex-grow: 1;
+        width: 100%;
       }
 
       &-content{
@@ -1066,6 +1074,7 @@
       flex-direction: column;
       align-items: center;
       gap: toRem(16);      
+      flex-grow: 1;
     }
 
     &-review{
@@ -1076,6 +1085,8 @@
       background: $white;
       border: toRem(1) solid $neutral-separator;
       border-radius: toRem(12);
+      flex-grow: 1;
+      width: 100%;
 
       &-guest{
         display: flex;        
