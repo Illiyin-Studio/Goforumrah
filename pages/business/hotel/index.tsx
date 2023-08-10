@@ -1,3 +1,6 @@
+import React, {useEffect} from "react"
+import { useRouter } from 'next/router'
+import { callAPI } from '@/lib/axiosHelper'
 import Layout from "@/components/layout"
 import InnerLayout from "@/components/business/hotel/layout"
 import { useState } from "react"
@@ -8,25 +11,137 @@ import { Icons, Images } from "@/types/enums"
 import Link from "next/link"
 
 export default function Dashboard() {
-  const tabs = {
+  const router = useRouter();
+  // Retrive Data from API
+  const [dataDeparture, setDataDeparture] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  //For Tabs
+  const [tabs, setTabs] = useState({
     'Departure': [
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guys Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guys Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guys Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: dataDeparture?.guest_fullname, room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: dataDeparture?.guest_fullname, room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: dataDeparture?.guest_fullname, room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
     ],
     'Arrival': [
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guys Hawkins', room: '5 Bedroom', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guys Hawkins', room: '5 Bedroom', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guys Hawkins', room: '5 Bedroom', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: dataDeparture?.guest_fullname, room: '5 Bedroom', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: dataDeparture?.guest_fullname, room: '5 Bedroom', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: dataDeparture?.guest_fullname, room: '5 Bedroom', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
     ],
     'StayOver': [
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guys Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guys Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guys Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: dataDeparture?.guest_fullname, room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: dataDeparture?.guest_fullname, room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: dataDeparture?.guest_fullname, room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
     ],
-  }
+  });
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
+
+  //For Function Formating Data
+  
+
+// Helper function to format date to 'dd Month'
+const formatDateMonth = (dateString) => {
+  const date = new Date(dateString);
+  const day = date.getDate();
+  const month = date.toLocaleString('default', { month: 'long' });
+  return `${day} ${month}`;
+};
+
+// Helper function to format date range to 'dd Mon yyyy'
+const formatDateRange = (startDate, endDate) => {
+  const start = new Date(startDate);
+  const end = new Date(endDate);
+  const formattedStart = `${start.getDate()} ${start.toLocaleString('default', { month: 'short' })} ${start.getFullYear()}`;
+  const formattedEnd = `${end.getDate()} ${end.toLocaleString('default', { month: 'short' })} ${end.getFullYear()}`;
+  return `${formattedStart} - ${formattedEnd}`;
+};
+
+// Helper function to format time to 'h:mm AM/PM'
+const formatArrivalTime = (timeString) => {
+  const time = new Date(`1970-01-01T${timeString}`);
+  const formattedTime = time.toLocaleString('en-US', { hour: 'numeric', minute: 'numeric', hour12: true });
+  return formattedTime;
+};
+  
+  useEffect(() => {
+    const fetchDataDeparture = async () => {         
+      const payload = {
+        id_hotel: 1,
+        reservation_type: 1,
+        date_from: "2023-01-01",
+        date_to: "2023-12-31",
+        search: null
+      }
+    
+      try {
+        const { status, data, ok, error } = await callAPI('/hotel-business-reservation/show', 'POST', payload, true)    
+        setDataDeparture(data);
+        setLoading(false);
+
+        // Update the tabs object with the fetched data
+        const updatedTabs = {
+          'Departure': data.map(item => ({
+            CustomerId: `#${item?.id_hotel_booking}`,
+            night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
+            CustomerName: item?.guest_fullname,
+            room: item?.room_type,
+            date: formatDateMonth(item?.reservation_book_date),
+            arrivalDate: formatDateRange(item?.checkin, item?.checkout),
+            arrivalDesc: `Arrival : ${formatArrivalTime(item?.arrival_checkin)} - ${formatArrivalTime(item?.arrival_checkout)}`,
+            price: `$ ${item?.price_amount}`,
+            status: '0'
+          })),
+          'Arrival': data.map(item => ({
+            CustomerId: `#${item?.id_hotel_booking}`,
+            night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
+            CustomerName: item?.guest_fullname,
+            room: item?.room_type,
+            roomType: item?.room_type,
+            date: formatDateMonth(item?.reservation_book_date),
+            arrivalDate: formatDateRange(item?.checkin, item?.checkout),
+            arrivalDesc: `Arrival : ${formatArrivalTime(item?.arrival_checkin)} - ${formatArrivalTime(item?.arrival_checkout)}`,
+            price: `$ ${item?.price_amount}`,
+            status: '0'
+          })),
+          'StayOver': data.map(item => ({
+            CustomerId: `#${item?.id_hotel_booking}`,
+            night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
+            CustomerName: item?.guest_fullname,
+            room: item?.room_type,
+            date: formatDateMonth(item?.reservation_book_date),
+            arrivalDate: formatDateRange(item?.checkin, item?.checkout),
+            arrivalDesc: `Arrival : ${formatArrivalTime(item?.arrival_checkin)} - ${formatArrivalTime(item?.arrival_checkout)}`,
+            price: `$ ${item?.price_amount}`,
+            status: '0'
+          })),
+        };
+        setTabs(updatedTabs); // Set the updated tabs object
+
+        console.log(status, data, ok, error)
+      } catch (error) {
+        setError(error);
+        setLoading(false);
+        console.log(error)
+      }
+    };
+    fetchDataDeparture();
+  }, []);
+
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  if (error) {
+    return {
+      notFound: true,
+    }
+  }
+
+  console.log('Data Departure Fetch : ', dataDeparture)
+
+
   return (
     <Layout>
       <InnerLayout>
@@ -66,7 +181,10 @@ export default function Dashboard() {
                       key={index}
                       className={`btn admin-business ${tab === selectedTab ? 'active' : ''}`}
                       onClick={() => setSelectedTab(tab)}>
-                      {tab}
+                      {tab} 
+                      <span className={`data-new-total ${tab === 'Arrival' ? 'visible' : 'hidden'}`}>
+                        {tab === 'Arrival' ? 1 : undefined}
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -144,7 +262,7 @@ export default function Dashboard() {
                     </div>
                   </div>
                   <div className="admin-business__departure-date">
-                    <p className="admin-business__departure-date">31 October</p>
+                    <p className="admin-business__departure-date">{departure.date}</p>
                   </div>
                   <div className="admin-business__departure-arrival">
                     <div className="admin-business__departure-arrival--wrapper">
@@ -241,7 +359,7 @@ export default function Dashboard() {
                   </div>
                   <div className="admin-business__arrival-room">
                     <p className="admin-business__arrival-room--number">{arrival.roomNumber}</p>
-                    <p className="admin-business__arrival-room--name">Deluxe Room Super</p>
+                    <p className="admin-business__arrival-room--name">{arrival.roomType}</p>
                   </div>
                   <div className="admin-business__arrival-price">
                     <p className="admin-business__arrival-price">{arrival.price}</p>
@@ -324,7 +442,7 @@ export default function Dashboard() {
                     </div>
                   </div>
                   <div className="admin-business__departure-date">
-                    <p className="admin-business__departure-date">31 October</p>
+                    <p className="admin-business__departure-date">{departure.date}</p>
                   </div>
                   <div className="admin-business__departure-arrival">
                     <div className="admin-business__departure-arrival--wrapper">
