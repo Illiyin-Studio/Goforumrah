@@ -77,7 +77,17 @@ const Pages = () => {
   }, [status])
 
   console.log(hotelBookings);
+  const [idHotelBooking, setIdHotelBooking] = useState<any | null>(null); // State to store selected booking
+  const [idCustomer, setIdCustomer] = useState<any | null>(null); // State to store selected booking
+  const [nameHotel, setNameHotel] = useState<any | null>(null); // State to store selected booking
+  const [imageHotel, setImageHotel] = useState<any | null>(null); // State to store selected booking
 
+  const handleReviewButtonClick = (bookingId: any, customerId: any, nameHotel: any, imageHotel: any) => {
+    setIdHotelBooking(bookingId);
+    setIdCustomer(customerId);
+    setNameHotel(nameHotel);
+    setImageHotel(imageHotel);
+  };
 
   return (
     <Layout>
@@ -93,12 +103,12 @@ const Pages = () => {
                 <h5 className="manage-review__content-header-title">Rate your trips</h5>
               <div className="manage-review__content-header-subtitle">Share with other travelers what you liked most about the places.</div>
             </div>
-            <ManageReview hotelData={hotelBookings} />
+            <ManageReview hotelData={hotelBookings} onReviewButtonClick={handleReviewButtonClick} />
           </div>
         ))}
       </UserLayout>
       <ReviewModal1 />
-      <ReviewModal2 />
+      <ReviewModal2 idHotelBooking={idHotelBooking} idCustomer={idCustomer} nameHotel={nameHotel} imageHotel={imageHotel}/>
       <ReviewModalConfirmation />
       <Footer />
     </Layout>
@@ -182,6 +192,7 @@ const MenuBar = () => {
 
 interface ManageReviewProps{
   hotelData : any;
+  onReviewButtonClick: (idBooking: any, idCustomer: any, nameHotel: any, imageHotel: any) => void; // Callback function
 }
 const ManageReview = (props : ManageReviewProps) => {
   const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled']
@@ -189,9 +200,11 @@ const ManageReview = (props : ManageReviewProps) => {
     {type: Services.Hotel, image: Images.Placeholder, name: { name: 'Sheraton Makkah Jabal Al Kaaba' }, status: 'confirm', location: 'Hotel in Ayjad, Makkah', desc: { date: 'Sun, 27 Oct 2022', people: '2 Guest', duration: '1 Day' }, linkURL: '#' },
   ]
   const managesHotel = props.hotelData.map(data => ({
-    type: Services.Hotel, image: `https://api.goforumrah.com/storage/${data.hotel.hotel_photo[0]?.photo}` || Images.Placeholder, name: data.hotel.property_name , status: bookingStatus[data?.status], location: data.hotel.street_address, desc: { date: data.checkin, people: data.hotel_layout.guest_count, duration: `${Math.ceil(Number(new Date(data?.checkout)) - Number(new Date(data?.checkin))) / (1000 * 60 * 60 * 24)} Day` }, linkURL: '#', id_booking: data.id_hotel_booking
+    type: Services.Hotel, image: `https://api.goforumrah.com/storage/${data.hotel.hotel_photo[0]?.photo}` || Images.Placeholder, name: data.hotel.property_name , status: bookingStatus[data?.status], location: data.hotel.street_address, desc: { date: data.checkin, people: data.hotel_layout.guest_count, duration: `${Math.ceil(Number(new Date(data?.checkout)) - Number(new Date(data?.checkin))) / (1000 * 60 * 60 * 24)} Day` }, linkURL: '#', id_booking: data.id_hotel_booking, id_customer: data.id_customer
   }));
 
+  const [idHotelBooking, setIdHotelBooking] = useState<any | null>(null); // State to store selected booking
+  const [idCustomer, setIdCustomer] = useState<any | null>(null); // State to store selected booking
 
   return (
     <div className="manage-review__content-list">
@@ -226,7 +239,16 @@ const ManageReview = (props : ManageReviewProps) => {
                 </div>
                 <div className="manage-review__buttons-wrapper">
                   <div className="manage-review__buttons">
-                    <button type="button" className="manage-review__buttons btn btn-lg btn-outline-success" data-bs-toggle="modal" data-bs-target="#reviewModal2" data-id-booking={data.id_booking} > Write Review</button>            
+                    <button
+                      type="button"
+                      className="manage-review__buttons btn btn-lg btn-outline-success"
+                      data-bs-toggle="modal"
+                      data-bs-target="#reviewModal2"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        props.onReviewButtonClick(data.id_booking, data.id_customer, data.name, data.image);
+                      }}
+                    >Write Review</button>
                   </div>
                 </div>
               </div>
@@ -275,8 +297,174 @@ const ReviewModal1 = () => {
   )
 }
 
-const ReviewModal2 = () => {
+interface ReviewModal2Props{
+  idHotelBooking ?: number;
+  idCustomer ?: number;
+  nameHotel ?: string;
+  imageHotel ?: string;
+}
+const ReviewModal2 = (props:ReviewModal2Props) => {
   const router = useRouter()
+  console.log(props.idHotelBooking, ' -- ' , props.idCustomer, '--' ,  props.nameHotel, ' -- ' , props.imageHotel);
+  
+  //For Text Description
+  const [reviewDescription, setReviewDescription] = useState<string | null>(null);
+  
+  //For Review Star
+  const [hoverStarOverall, setHoverStarOverall] = useState<number | null>(null);
+  const [activeStarOverall, setActiveStarOverall] = useState<number | null>(null);
+
+  const [hoverStarStaff, setHoverStarStaff] = useState<number | null>(null);
+  const [activeStarStaff, setActiveStarStaff] = useState<number | null>(null);
+
+  const [hoverStarFacilities, setHoverStarFacilities] = useState<number | null>(null);
+  const [activeStarFacilities, setActiveStarFacilities] = useState<number | null>(null);
+
+  const [hoverStarClean, setHoverStarClean] = useState<number | null>(null);
+  const [activeStarClean, setActiveStarClean] = useState<number | null>(null);
+
+  const [hoverStarComfort, setHoverStarComfort] = useState<number | null>(null);
+  const [activeStarComfort, setActiveStarComfort] = useState<number | null>(null);
+
+  const [hoverStarMoney, setHoverStarMoney] = useState<number | null>(null);
+  const [activeStarMoney, setActiveStarMoney] = useState<number | null>(null);
+
+  const [hoverStarLocation, setHoverStarLocation] = useState<number | null>(null);
+  const [activeStarLocation, setActiveStarLocation] = useState<number | null>(null);
+  
+
+  const handleStarHover = (starNumber: number | null, category: string) => {
+    if (starNumber !== null) {
+      switch (category) {
+        case 'ReviewStarOverall':
+          setHoverStarOverall(starNumber);
+          break;
+        case 'ReviewStarStaff':
+          setHoverStarStaff(starNumber);
+          break;
+        case 'ReviewStarFacilities':
+          setHoverStarFacilities(starNumber);
+          break;
+        case 'ReviewStarClean':
+          setHoverStarClean(starNumber);
+          break;
+        case 'ReviewStarComfort':
+          setHoverStarComfort(starNumber);
+          break;
+        case 'ReviewStarMoney':
+          setHoverStarMoney(starNumber);
+          break;
+        case 'ReviewStarLocation':
+          setHoverStarLocation(starNumber);
+          break;
+        default:
+          break;
+      }
+    } else {
+      switch (category) {
+        case 'ReviewStarOverall':
+          setHoverStarOverall(null);
+          break;
+        case 'ReviewStarStaff':
+          setHoverStarStaff(null);
+          break;
+        case 'ReviewStarFacilities':
+          setHoverStarFacilities(null);
+          break;
+        case 'ReviewStarClean':
+          setHoverStarClean(null);
+          break;
+        case 'ReviewStarComfort':
+          setHoverStarComfort(starNumber);
+          break;
+        case 'ReviewStarMoney':
+          setHoverStarMoney(starNumber);
+          break;
+        case 'ReviewStarLocation':
+          setHoverStarLocation(starNumber);
+          break;
+        default:
+          break;
+      }
+    }
+  };
+
+  const handleStarClick = (starNumber: number, category: string) => {
+    switch (category) {
+      case 'ReviewStarOverall':
+        setActiveStarOverall(starNumber);
+        break;
+      case 'ReviewStarStaff':
+        setActiveStarStaff(starNumber);
+        break;
+      case 'ReviewStarFacilities':
+        setActiveStarFacilities(starNumber);
+        break;
+      case 'ReviewStarClean':
+        setActiveStarClean(starNumber);
+        break;
+      case 'ReviewStarComfort':
+        setActiveStarComfort(starNumber);
+        break;
+      case 'ReviewStarMoney':
+        setActiveStarMoney(starNumber);
+        break;
+      case 'ReviewStarLocation':
+        setActiveStarLocation(starNumber);
+        break;
+      default:
+        break;
+    }
+  };
+
+  //for Handle Submit to Submit to Apis Review
+  //Forms
+  const [formData, setFormData] = useState({
+    "id_hotel_review": null,
+    "id_customer": props.idCustomer,
+    "id_hotel_booking": props.idHotelBooking,
+    "star": activeStarOverall,
+    "staff": activeStarStaff,
+    "facilities": activeStarFacilities,
+    "clean": activeStarClean,
+    "comfortable": activeStarComfort,
+    "money": activeStarMoney,
+    "location": activeStarLocation,
+    "description": reviewDescription
+  });
+
+  useEffect(() => {
+    setFormData({
+      "id_hotel_review": null,
+      "id_customer": props.idCustomer,
+      "id_hotel_booking": props.idHotelBooking,
+      "star": activeStarOverall,
+      "staff": activeStarStaff,
+      "facilities": activeStarFacilities,
+      "clean": activeStarClean,
+      "comfortable": activeStarComfort,
+      "money": activeStarMoney,
+      "location": activeStarLocation,
+      "description": reviewDescription
+    });
+    console.log('Updated Form Data : ', formData);
+  }, [props.idCustomer, props.idHotelBooking, activeStarOverall, activeStarStaff, activeStarFacilities, activeStarClean, activeStarComfort, activeStarMoney, activeStarLocation, reviewDescription]);
+  
+
+  
+  const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+      console.log("formdata  : ", formData);
+      event.preventDefault();
+
+    const { status, data, ok, error } = await callAPI('/hotel-review/store', 'POST', formData, true)
+    console.log(status, data, ok, error);
+    if (ok) {
+      console.log("success api handle submit detail booking store   ", status, data, ok, error);
+    } else {
+      console.log("fail to handle submit post api detail booking store   ", status, data, ok, error);
+    }
+  };
+
 
   return(
     <>
@@ -284,117 +472,259 @@ const ReviewModal2 = () => {
         <div className="modal-dialog manage-review__modal">
           <div className="modal-content manage-review__modal-body">
             <div className="manage-review__modal-header">
-            <div>
-              <h5 className="">Rate your reviews</h5>
-            </div>
+              <div>
+                <h5 className="">Rate your reviews</h5>
+              </div>
               <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close" />
             </div>
             <div className="manage-review__modal-desc-question">
-              <BlurPlaceholderImage className="manage-review__modal-desc-question-image" src={Images.Placeholder} alt="Review Image" width={120} height={120} />
+              <BlurPlaceholderImage className="manage-review__modal-desc-question-image" src={props.imageHotel ? props.imageHotel :Images.Placeholder} alt="Review Image" width={120} height={120} />
               <div className="manage-review__modal-review-detail">
                 <div className="manage-review__modal-review-title">
-                  <h4>Sheraton Makkah Jabal Al Kaaba</h4>
+                  <h4>{props.nameHotel}</h4>
                 </div>
                 <div className="manage-review__modal-review-star">
-                  <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                  <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                  <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                  <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                  <SVGIcon src={Icons.StarOutline} width={24} height={24} />
+                  {[1, 2, 3, 4, 5].map((starNumber) => (
+                    <div
+                      className={`modalContentReviewRatingItem
+                        ${hoverStarOverall !== null && starNumber <= hoverStarOverall && 'activeHovered'}
+                        ${activeStarOverall !== null && starNumber <= activeStarOverall && 'activeChecked'}`}
+                      key={starNumber}
+                    >
+                      <input
+                        type="checkbox"
+                        id={`ReviewStarOverall${starNumber}`}
+                        name="ReviewStarOverall"
+                        value={`ReviewStarOverall${starNumber}`}
+                        className="modalContentReviewRatingItemCheck"
+                      />
+                      <label
+                        htmlFor={`ReviewStarOverall${starNumber}`}
+                        className="modalContentReviewRatingItemCheckLabel"
+                        onMouseEnter={() => handleStarHover(starNumber, 'ReviewStarOverall')}
+                        onMouseLeave={() => handleStarHover(null, 'ReviewStarOverall')}
+                        onClick={() => handleStarClick(starNumber, 'ReviewStarOverall')}
+                      >
+                        <SVGIcon className="modalContentReviewRatingItemCheckLabelIcon" src={Icons.StarOutline} width={24} height={24} />
+                      </label>
+                    </div>
+                  ))}
                 </div>
               </div>
-              </div> 
-              <div className="manage-review__modal-review-question-wrapper">
-                <div className="manage-review__modal-review-question">
-                  <span className="manage-review__modal-review-question-title">
-                    How Were The Staff ?
-                  </span>
-                  <div className="manage-review__modal-review-star">
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
+            </div> 
+            <div className="manage-review__modal-review-question-wrapper">
+              <div className="manage-review__modal-review-question">
+                <span className="manage-review__modal-review-question-title">
+                  How Were The Staff ?
+                </span>
+                <div className="manage-review__modal-review-star">
+                  {[1, 2, 3, 4, 5].map((starNumber) => (
+                    <div
+                      className={`modalContentReviewRatingItem
+                        ${hoverStarStaff !== null && starNumber <= hoverStarStaff && 'activeHovered'}
+                        ${activeStarStaff !== null && starNumber <= activeStarStaff && 'activeChecked'}`}
+                      key={starNumber}
+                    >
+                      <input
+                        type="checkbox"
+                        id={`ReviewStarStaff${starNumber}`}
+                        name="ReviewStarStaff"
+                        value={`ReviewStarStaff${starNumber}`}
+                        className="modalContentReviewRatingItemCheck"
+                      />
+                      <label
+                        htmlFor={`ReviewStarStaff${starNumber}`}
+                        className="modalContentReviewRatingItemCheckLabel"
+                        onMouseEnter={() => handleStarHover(starNumber, 'ReviewStarStaff')}
+                        onMouseLeave={() => handleStarHover(null, 'ReviewStarStaff')}
+                        onClick={() => handleStarClick(starNumber, 'ReviewStarStaff')}
+                      >
+                        <SVGIcon className="modalContentReviewRatingItemCheckLabelIcon" src={Icons.StarOutline} width={24} height={24} />
+                      </label>
+                    </div>
+                  ))}
                 </div>
-                </div>
-                <div className="manage-review__modal-review-question">
-                  <span className="manage-review__modal-review-question-title">
-                    How Were The Facilities ?
-                  </span>
-                  <div className="manage-review__modal-review-star">
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                </div>
-                </div>
-                <div className="manage-review__modal-review-question">
-                  <span className="manage-review__modal-review-question-title">
-                    Was it clean ?
-                  </span>
-                  <div className="manage-review__modal-review-star">
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                </div>
-                </div>
-                <div className="manage-review__modal-review-question">
-                  <span className="manage-review__modal-review-question-title">
-                    Was it comfortable ?
-                  </span>
-                  <div className="manage-review__modal-review-star">
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                </div>
-                </div>
-                <div className="manage-review__modal-review-question">
-                  <span className="manage-review__modal-review-question-title">
-                    Was it good value for money ?
-                  </span>
-                  <div className="manage-review__modal-review-star">
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                </div>
-                </div>
-                <div className="manage-review__modal-review-question">
-                  <span className="manage-review__modal-review-question-title">
-                    How was the location ?
-                  </span>
-                  <div className="manage-review__modal-review-star">
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                    <SVGIcon src={Icons.StarOutline} width={24} height={24} />
-                </div>
-                </div>
-                <div className="manage-review__modal-review-question">
-                  <span className="manage-review__modal-review-question-title">
-                    Tell us a litte more
-                  </span>
-                  <div className="manage-review__modal-review-form">
-                    <textarea className="manage-review__modal-review-form-desc" placeholder="Type your taglines here.." name="form-placeholder" rows={6}></textarea>
-                  </div>
-                </div>
-              </div>  
-              <div className="manage-review__modal-footer">
-                  <div className="manage-review__buttons">
-                    <button type="button" className="manage-review__buttons btn btn-lg btn-outline-success" data-bs-toggle="modal" data-bs-target="#reviewModal2" > Cancel</button>            
-                  </div>
-                  <div className="manage-review__buttons">
-                    <button type="button" className="manage-review__buttons btn btn-lg btn-success" data-bs-toggle="modal" data-bs-target="#reviewModalConfirmation" > Save </button>            
-                  </div>
               </div>
+              <div className="manage-review__modal-review-question">
+                <span className="manage-review__modal-review-question-title">
+                  How Were The Facilities ?
+                </span>
+                <div className="manage-review__modal-review-star">
+                  {[1, 2, 3, 4, 5].map((starNumber) => (
+                    <div
+                      className={`modalContentReviewRatingItem
+                        ${hoverStarFacilities !== null && starNumber <= hoverStarFacilities && 'activeHovered'}
+                        ${activeStarFacilities !== null && starNumber <= activeStarFacilities && 'activeChecked'}`}
+                      key={starNumber}
+                    >
+                      <input
+                        type="checkbox"
+                        id={`ReviewStarFacilities${starNumber}`}
+                        name="ReviewStarFacilities"
+                        value={`ReviewStarFacilities${starNumber}`}
+                        className="modalContentReviewRatingItemCheck"
+                      />
+                      <label
+                        htmlFor={`ReviewStarFacilities${starNumber}`}
+                        className="modalContentReviewRatingItemCheckLabel"
+                        onMouseEnter={() => handleStarHover(starNumber, 'ReviewStarFacilities')}
+                        onMouseLeave={() => handleStarHover(null, 'ReviewStarFacilities')}
+                        onClick={() => handleStarClick(starNumber, 'ReviewStarFacilities')}
+                      >
+                        <SVGIcon className="modalContentReviewRatingItemCheckLabelIcon" src={Icons.StarOutline} width={24} height={24} />
+                      </label>
+                    </div>
+                  ))}
+              </div>
+              </div>
+              <div className="manage-review__modal-review-question">
+                <span className="manage-review__modal-review-question-title">
+                  Was it clean ?
+                </span>
+                <div className="manage-review__modal-review-star">
+                  {[1, 2, 3, 4, 5].map((starNumber) => (
+                    <div
+                      className={`modalContentReviewRatingItem
+                        ${hoverStarClean !== null && starNumber <= hoverStarClean && 'activeHovered'}
+                        ${activeStarClean !== null && starNumber <= activeStarClean && 'activeChecked'}`}
+                      key={starNumber}
+                    >
+                      <input
+                        type="checkbox"
+                        id={`ReviewStarClean${starNumber}`}
+                        name="ReviewStarClean"
+                        value={`ReviewStarClean${starNumber}`}
+                        className="modalContentReviewRatingItemCheck"
+                      />
+                      <label
+                        htmlFor={`ReviewStarClean${starNumber}`}
+                        className="modalContentReviewRatingItemCheckLabel"
+                        onMouseEnter={() => handleStarHover(starNumber, 'ReviewStarClean')}
+                        onMouseLeave={() => handleStarHover(null, 'ReviewStarClean')}
+                        onClick={() => handleStarClick(starNumber, 'ReviewStarClean')}
+                      >
+                        <SVGIcon className="modalContentReviewRatingItemCheckLabelIcon" src={Icons.StarOutline} width={24} height={24} />
+                      </label>
+                    </div>
+                  ))}
+              </div>
+              </div>
+              <div className="manage-review__modal-review-question">
+                <span className="manage-review__modal-review-question-title">
+                  Was it comfortable ?
+                </span>
+                <div className="manage-review__modal-review-star">
+                  {[1, 2, 3, 4, 5].map((starNumber) => (
+                    <div
+                      className={`modalContentReviewRatingItem
+                        ${hoverStarComfort !== null && starNumber <= hoverStarComfort && 'activeHovered'}
+                        ${activeStarComfort !== null && starNumber <= activeStarComfort && 'activeChecked'}`}
+                      key={starNumber}
+                    >
+                      <input
+                        type="checkbox"
+                        id={`ReviewStarComfort${starNumber}`}
+                        name="ReviewStarComfort"
+                        value={`ReviewStarComfort${starNumber}`}
+                        className="modalContentReviewRatingItemCheck"
+                      />
+                      <label
+                        htmlFor={`ReviewStarComfort${starNumber}`}
+                        className="modalContentReviewRatingItemCheckLabel"
+                        onMouseEnter={() => handleStarHover(starNumber, 'ReviewStarComfort')}
+                        onMouseLeave={() => handleStarHover(null, 'ReviewStarComfort')}
+                        onClick={() => handleStarClick(starNumber, 'ReviewStarComfort')}
+                      >
+                        <SVGIcon className="modalContentReviewRatingItemCheckLabelIcon" src={Icons.StarOutline} width={24} height={24} />
+                      </label>
+                    </div>
+                  ))}
+              </div>
+              </div>
+              <div className="manage-review__modal-review-question">
+                <span className="manage-review__modal-review-question-title">
+                  Was it good value for money ?
+                </span>
+                <div className="manage-review__modal-review-star">
+                  {[1, 2, 3, 4, 5].map((starNumber) => (
+                    <div
+                      className={`modalContentReviewRatingItem
+                        ${hoverStarMoney !== null && starNumber <= hoverStarMoney && 'activeHovered'}
+                        ${activeStarMoney !== null && starNumber <= activeStarMoney && 'activeChecked'}`}
+                      key={starNumber}
+                    >
+                      <input
+                        type="checkbox"
+                        id={`ReviewStarMoney${starNumber}`}
+                        name="ReviewStarMoney"
+                        value={`ReviewStarMoney${starNumber}`}
+                        className="modalContentReviewRatingItemCheck"
+                      />
+                      <label
+                        htmlFor={`ReviewStarMoney${starNumber}`}
+                        className="modalContentReviewRatingItemCheckLabel"
+                        onMouseEnter={() => handleStarHover(starNumber, 'ReviewStarMoney')}
+                        onMouseLeave={() => handleStarHover(null, 'ReviewStarMoney')}
+                        onClick={() => handleStarClick(starNumber, 'ReviewStarMoney')}
+                      >
+                        <SVGIcon className="modalContentReviewRatingItemCheckLabelIcon" src={Icons.StarOutline} width={24} height={24} />
+                      </label>
+                    </div>
+                  ))}
+              </div>
+              </div>
+              <div className="manage-review__modal-review-question">
+                <span className="manage-review__modal-review-question-title">
+                  How was the location ?
+                </span>
+                <div className="manage-review__modal-review-star">
+                  {[1, 2, 3, 4, 5].map((starNumber) => (
+                    <div
+                      className={`modalContentReviewRatingItem
+                        ${hoverStarLocation !== null && starNumber <= hoverStarLocation && 'activeHovered'}
+                        ${activeStarLocation !== null && starNumber <= activeStarLocation && 'activeChecked'}`}
+                      key={starNumber}
+                    >
+                      <input
+                        type="checkbox"
+                        id={`ReviewStarLocation${starNumber}`}
+                        name="ReviewStarLocation"
+                        value={`ReviewStarLocation${starNumber}`}
+                        className="modalContentReviewRatingItemCheck"
+                      />
+                      <label
+                        htmlFor={`ReviewStarLocation${starNumber}`}
+                        className="modalContentReviewRatingItemCheckLabel"
+                        onMouseEnter={() => handleStarHover(starNumber, 'ReviewStarLocation')}
+                        onMouseLeave={() => handleStarHover(null, 'ReviewStarLocation')}
+                        onClick={() => handleStarClick(starNumber, 'ReviewStarLocation')}
+                      >
+                        <SVGIcon className="modalContentReviewRatingItemCheckLabelIcon" src={Icons.StarOutline} width={24} height={24} />
+                      </label>
+                    </div>
+                  ))}
+              </div>
+              </div>
+              <div className="manage-review__modal-review-question">
+                <span className="manage-review__modal-review-question-title">
+                  Tell us a litte more
+                </span>
+                <div className="manage-review__modal-review-form">
+                  <textarea className="manage-review__modal-review-form-desc" name="ReviewDescription" placeholder="Type your taglines here.." rows={6} onChange={(e) => setReviewDescription(e.target.value)}></textarea>
+                </div>
+              </div>
+            </div>  
+            <div className="manage-review__modal-footer">
+                <div className="manage-review__buttons">
+                  <button type="button" className="manage-review__buttons btn btn-lg btn-outline-success" data-bs-toggle="modal" data-bs-target="#reviewModal2" > Cancel</button>            
+                </div>
+                <div className="manage-review__buttons">
+                  <button type="button" className="manage-review__buttons btn btn-lg btn-success" data-bs-toggle="modal" data-bs-target="#reviewModalConfirmation"
+                  onClick={handleSubmit} // Attach the onClick event handler here
+                  > Save </button>            
+                </div>
             </div>
+          </div>
         </div>
       </div>
     </>

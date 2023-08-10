@@ -512,6 +512,7 @@ const HotelDetailsGuestReview = (props : HotelDetailsGuestReviewProps) => {
   function calculateFillWidth(fillValue) {
     return `${(fillValue / 5) * 100}%`;
   }
+  console.log(props.hotel_review);
   return (
     <div className="hotel-details__guest">
       <h4>Guest Reviews</h4>

@@ -115,7 +115,46 @@
       .react-svg{
         color: $neutral-input;
       }
+      .modalContentReviewRatingItem {
+        &.activeHovered {
+          .modalContentReviewRatingItemCheckLabel {
+            .modalContentReviewRatingItemCheckLabelIcon {
+              path {
+                stroke: $warning-surface;
+                fill: $warning-surface;
+              }
+            }
+          }
+        }
 
+        &.activeChecked {
+          .modalContentReviewRatingItemCheckLabel {
+            .modalContentReviewRatingItemCheckLabelIcon {
+              path {
+                stroke: $warning-surface;
+                fill: $warning-surface;
+              }
+            }
+          }
+        }
+
+        .modalContentReviewRatingItemCheck {
+          display: none;
+        }
+
+        .modalContentReviewRatingItemCheckLabel {
+          cursor: pointer;
+
+          &:hover {
+            .modalContentReviewRatingSrc {
+              path {
+                stroke: $minion-yellow;
+                fill: $minion-yellow;
+              }
+            }
+          }
+        }
+      }
     }
 
     &__modal-review-question-wrapper {
