@@ -8,6 +8,8 @@ import Navbar from '@/components/layout/navbar'
 import Footer from '@/components/layout/footer'
 import BannerInfo from '@/components/pages/home/bannerInfo'
 import { HotelSearchBar } from '@/components/pages/home/searchBar'
+import "~slick-carousel/slick/slick.css"; 
+import "~slick-carousel/slick/slick-theme.css";
 import hotelImagery1 from '@/assets/images/hotel_details_imagery_1.png'
 import hotelImagery2 from '@/assets/images/hotel_details_imagery_2.png'
 import hotelImagery3 from '@/assets/images/hotel_details_imagery_3.png'
