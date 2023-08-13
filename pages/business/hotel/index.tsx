@@ -13,63 +13,74 @@ import Link from "next/link"
 export default function Dashboard() {
   const router = useRouter();
   // Retrive Data from API
-  const [dataDeparture, setDataDeparture] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled'];
 
   //For Tabs
   const [tabs, setTabs] = useState({
     'Departure': [
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: dataDeparture?.guest_fullname, room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: dataDeparture?.guest_fullname, room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: dataDeparture?.guest_fullname, room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Annette Black', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Eleanor Pena', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
     ],
     'Arrival': [
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: dataDeparture?.guest_fullname, room: '5 Bedroom', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: dataDeparture?.guest_fullname, room: '5 Bedroom', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: dataDeparture?.guest_fullname, room: '5 Bedroom', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Annete Black', room: '5 Bedroom', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Eleanor Pena', room: '5 Bedroom', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
     ],
     'StayOver': [
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: dataDeparture?.guest_fullname, room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: dataDeparture?.guest_fullname, room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: dataDeparture?.guest_fullname, room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Annete Black', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Eleanor Pena', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
     ],
+  });
+  const [latestBooking, setLatestBooking] = useState({
+    'data': [
+      { CustomerName: 'Guy Hawkins', night: '1 Nights', room: '5 Bedroom', checkin: '8 Dec 2021', checkout: '9 Dec 2021', status: 'Confirmed' },
+      { CustomerName: 'Guy Hawkins', night: '1 Nights', room: '5 Bedroom', checkin: '8 Dec 2021', checkout: '9 Dec 2021', status: 'Confirmed' },
+      { CustomerName: 'Guy Hawkins', night: '1 Nights', room: '5 Bedroom', checkin: '8 Dec 2021', checkout: '9 Dec 2021', status: 'Confirmed' },
+    ]
   });
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
 
   //For Function Formating Data
-  
+  // Helper function to format date to 'dd Month'
+  const formatDateMonth = (dateString) => {
+    const date = new Date(dateString);
+    const day = date.getDate();
+    const month = date.toLocaleString('default', { month: 'long' });
+    return `${day} ${month}`;
+  };
 
-// Helper function to format date to 'dd Month'
-const formatDateMonth = (dateString) => {
-  const date = new Date(dateString);
-  const day = date.getDate();
-  const month = date.toLocaleString('default', { month: 'long' });
-  return `${day} ${month}`;
-};
+  // Helper function to format date range to 'dd Mon yyyy'
+  const formatDateString = (startDate) => {
+    const date = new Date(startDate);
+    const formattedDate = `${date.getDate()} ${date.toLocaleString('default', { month: 'short' })} ${date.getFullYear()}`;
+    return formattedDate;
+  };
 
-// Helper function to format date range to 'dd Mon yyyy'
-const formatDateRange = (startDate, endDate) => {
-  const start = new Date(startDate);
-  const end = new Date(endDate);
-  const formattedStart = `${start.getDate()} ${start.toLocaleString('default', { month: 'short' })} ${start.getFullYear()}`;
-  const formattedEnd = `${end.getDate()} ${end.toLocaleString('default', { month: 'short' })} ${end.getFullYear()}`;
-  return `${formattedStart} - ${formattedEnd}`;
-};
+  const formatDateRange = (startDate, endDate) => {
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+    const formattedStart = `${start.getDate()} ${start.toLocaleString('default', { month: 'short' })} ${start.getFullYear()}`;
+    const formattedEnd = `${end.getDate()} ${end.toLocaleString('default', { month: 'short' })} ${end.getFullYear()}`;
+    return `${formattedStart} - ${formattedEnd}`;
+  };
 
-// Helper function to format time to 'h:mm AM/PM'
-const formatArrivalTime = (timeString) => {
-  const time = new Date(`1970-01-01T${timeString}`);
-  const formattedTime = time.toLocaleString('en-US', { hour: 'numeric', minute: 'numeric', hour12: true });
-  return formattedTime;
-};
-  
+  // Helper function to format time to 'h:mm AM/PM'
+  const formatArrivalTime = (timeString) => {
+    const time = new Date(`1970-01-01T${timeString}`);
+    const formattedTime = time.toLocaleString('en-US', { hour: 'numeric', minute: 'numeric', hour12: true });
+    return formattedTime;
+  };
+    
   useEffect(() => {
     const fetchDataDeparture = async () => {         
       const payload = {
         id_hotel: 1,
-        reservation_type: 1,
+        reservation_type: null,
         date_from: "2023-01-01",
         date_to: "2023-12-31",
         search: null
@@ -77,49 +88,62 @@ const formatArrivalTime = (timeString) => {
     
       try {
         const { status, data, ok, error } = await callAPI('/hotel-business-reservation/show', 'POST', payload, true)    
-        setDataDeparture(data);
-        setLoading(false);
-
-        // Update the tabs object with the fetched data
-        const updatedTabs = {
-          'Departure': data.map(item => ({
-            CustomerId: `#${item?.id_hotel_booking}`,
-            night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
-            CustomerName: item?.guest_fullname,
-            room: item?.room_type,
-            date: formatDateMonth(item?.reservation_book_date),
-            arrivalDate: formatDateRange(item?.checkin, item?.checkout),
-            arrivalDesc: `Arrival : ${formatArrivalTime(item?.arrival_checkin)} - ${formatArrivalTime(item?.arrival_checkout)}`,
-            price: `$ ${item?.price_amount}`,
-            status: '0'
-          })),
-          'Arrival': data.map(item => ({
-            CustomerId: `#${item?.id_hotel_booking}`,
-            night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
-            CustomerName: item?.guest_fullname,
-            room: item?.room_type,
-            roomType: item?.room_type,
-            date: formatDateMonth(item?.reservation_book_date),
-            arrivalDate: formatDateRange(item?.checkin, item?.checkout),
-            arrivalDesc: `Arrival : ${formatArrivalTime(item?.arrival_checkin)} - ${formatArrivalTime(item?.arrival_checkout)}`,
-            price: `$ ${item?.price_amount}`,
-            status: '0'
-          })),
-          'StayOver': data.map(item => ({
-            CustomerId: `#${item?.id_hotel_booking}`,
-            night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
-            CustomerName: item?.guest_fullname,
-            room: item?.room_type,
-            date: formatDateMonth(item?.reservation_book_date),
-            arrivalDate: formatDateRange(item?.checkin, item?.checkout),
-            arrivalDesc: `Arrival : ${formatArrivalTime(item?.arrival_checkin)} - ${formatArrivalTime(item?.arrival_checkout)}`,
-            price: `$ ${item?.price_amount}`,
-            status: '0'
-          })),
-        };
-        setTabs(updatedTabs); // Set the updated tabs object
-
         console.log(status, data, ok, error)
+        if (data) {
+          // Update the tabs object with the fetched data
+          const updatedTabs = {
+            'Departure': data.map(item => ({
+              CustomerId: `#${item?.id_hotel_booking}`,
+              night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
+              CustomerName: item?.guest_fullname,
+              room: item?.room_type,
+              date: formatDateMonth(item?.reservation_book_date),
+              arrivalDate: formatDateRange(item?.checkin, item?.checkout),
+              arrivalDesc: `Arrival : ${formatArrivalTime(item?.arrival_checkin)} - ${formatArrivalTime(item?.arrival_checkout)}`,
+              price: `$ ${item?.price_amount}`,
+              status: bookingStatus[item?.status] || 'Unknown'
+            })),
+            'Arrival': data.map(item => ({
+              CustomerId: `#${item?.id_hotel_booking}`,
+              night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
+              CustomerName: item?.guest_fullname,
+              room: item?.room_type,
+              roomType: item?.room_type,
+              date: formatDateMonth(item?.reservation_book_date),
+              arrivalDate: formatDateRange(item?.checkin, item?.checkout),
+              arrivalDesc: `Arrival : ${formatArrivalTime(item?.arrival_checkin)} - ${formatArrivalTime(item?.arrival_checkout)}`,
+              price: `$ ${item?.price_amount}`,
+              status: bookingStatus[item?.status] || 'Unknown'
+            })),
+            'StayOver': data.map(item => ({
+              CustomerId: `#${item?.id_hotel_booking}`,
+              night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
+              CustomerName: item?.guest_fullname,
+              room: item?.room_type,
+              date: formatDateMonth(item?.reservation_book_date),
+              arrivalDate: formatDateRange(item?.checkin, item?.checkout),
+              arrivalDesc: `Arrival : ${formatArrivalTime(item?.arrival_checkin)} - ${formatArrivalTime(item?.arrival_checkout)}`,
+              price: `$ ${item?.price_amount}`,
+              status: bookingStatus[item?.status] || 'Unknown'
+            })),
+          };
+          const updatedLatestBooking = {
+            'data': data.map(item => ({
+              CustomerName: item?.guest_fullname,
+              night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
+              room: item?.room_type,
+              checkin: formatDateString(item?.checkin),
+              checkout: formatDateString(item?.checkout),
+              status: bookingStatus[item?.status] || 'Unknown'
+
+              // CustomerName: 'Guy Hawkins', night: '1 Nights', room: '5 Bedroom', checkin: '8 Dec 2021', checkout: '9 Dec 2021', status: 'Confirmed'
+            })),
+          };
+
+          setTabs(updatedTabs); // Set the updated tabs object
+          setLatestBooking(updatedLatestBooking); // Set the updated latest booking object
+        };
+        setLoading(false);
       } catch (error) {
         setError(error);
         setLoading(false);
@@ -138,10 +162,6 @@ const formatArrivalTime = (timeString) => {
       notFound: true,
     }
   }
-
-  console.log('Data Departure Fetch : ', dataDeparture)
-
-
   return (
     <Layout>
       <InnerLayout>
@@ -603,137 +623,52 @@ const formatArrivalTime = (timeString) => {
                 </div>
               </div>
             </div>
-            <div className="admin-latest-business__content">
-              <div className="admin-latest-business__content-img">
-                <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
-              </div>
-              <div className="admin-latest-business__content-customer-wrapper">
-                <h5 className="admin-latest-business__content-customer-name">Kristin Watson</h5>
-                <div className="admin-latest-business__content-desc-wrapper">
-                  <div className="admin-latest-business__content-desc-night">
-                    <SVGIcon src={Icons.Moon} width={20} height={20} />
-                    <p className="admin-latest-business__content-desc-night">1 Night</p>
-                  </div>
-                  <div className="admin-latest-business__content-desc-room">
-                    <SVGIcon src={Icons.Door} width={20} height={20} />
-                    <p className="admin-latest-business__content-desc-room">5 Bedroom</p>
-                  </div>
+            
+            {latestBooking['data'].map((data, index) => (
+              <div className="admin-latest-business__content">
+                <div className="admin-latest-business__content-img">
+                  <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
                 </div>
-              </div>
-              <div className="admin-latest-business__content-arrival">
-                <div className="admin-latest-business__content-arrival-desc">
-                  <p className="admin-latest-business__content-arrival-desc">Check-Out</p>
-                </div>
-                <div className="admin-latest-business__content-arrival-wrapper">
-                  <SVGIcon src={Icons.Calendar} width={20} height={20} />
-                  <p className="admin-latest-business__content-arrival-date">8 Dec 2021</p>
-                </div>
-              </div>
-              <div className="admin-latest-business__content-arrival">
-                <div className="admin-latest-business__content-arrival-desc">
-                  <p className="admin-latest-business__content-arrival-desc">Check-Out</p>
-                </div>
-                <div className="admin-latest-business__content-arrival-wrapper">
-                  <SVGIcon src={Icons.Calendar} width={20} height={20} />
-                  <p className="admin-latest-business__content-arrival-date">8 Dec 2021</p>
-                </div>
-              </div>
-              <div className="admin-latest-business__content-status-wrapper">
-                <p className="admin-latest-business__content-status-wrapper">Status</p>
-                <div className="admin-latest-business__content-status admin-latest-business__content-status--confirmed">Confirmed</div>
-              </div>
-              <div className="admin-latest-business__content-link">
-                <Link href="#" className="admin-latest-business__content-link">See Reservation</Link>
-              </div>
-            </div>
-
-            <div className="admin-latest-business__content">
-              <div className="admin-latest-business__content-img">
-                <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
-              </div>
-              <div className="admin-latest-business__content-customer-wrapper">
-                <h5 className="admin-latest-business__content-customer-name">Kristin Watson</h5>
-                <div className="admin-latest-business__content-desc-wrapper">
-                  <div className="admin-latest-business__content-desc-night">
-                    <SVGIcon src={Icons.Moon} width={20} height={20} />
-                    <p className="admin-latest-business__content-desc-night">1 Night</p>
-                  </div>
-                  <div className="admin-latest-business__content-desc-room">
-                    <SVGIcon src={Icons.Door} width={20} height={20} />
-                    <p className="admin-latest-business__content-desc-room">5 Bedroom</p>
+                <div className="admin-latest-business__content-customer-wrapper">
+                  <h5 className="admin-latest-business__content-customer-name">{data.CustomerName}</h5>
+                  <div className="admin-latest-business__content-desc-wrapper">
+                    <div className="admin-latest-business__content-desc-night">
+                      <SVGIcon src={Icons.Moon} width={20} height={20} />
+                      <p className="admin-latest-business__content-desc-night">{data.night}</p>
+                    </div>
+                    <div className="admin-latest-business__content-desc-room">
+                      <SVGIcon src={Icons.Door} width={20} height={20} />
+                      <p className="admin-latest-business__content-desc-room">{data.room}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div className="admin-latest-business__content-arrival">
-                <div className="admin-latest-business__content-arrival-desc">
-                  <p className="admin-latest-business__content-arrival-desc">Check-Out</p>
-                </div>
-                <div className="admin-latest-business__content-arrival-wrapper">
-                  <SVGIcon src={Icons.Calendar} width={20} height={20} />
-                  <p className="admin-latest-business__content-arrival-date">8 Dec 2021</p>
-                </div>
-              </div>
-              <div className="admin-latest-business__content-arrival">
-                <div className="admin-latest-business__content-arrival-desc">
-                  <p className="admin-latest-business__content-arrival-desc">Check-Out</p>
-                </div>
-                <div className="admin-latest-business__content-arrival-wrapper">
-                  <SVGIcon src={Icons.Calendar} width={20} height={20} />
-                  <p className="admin-latest-business__content-arrival-date">8 Dec 2021</p>
-                </div>
-              </div>
-              <div className="admin-latest-business__content-status-wrapper">
-                <p className="admin-latest-business__content-status-wrapper">Status</p>
-                <div className="admin-latest-business__content-status admin-latest-business__content-status--confirmed">Confirmed</div>
-              </div>
-              <div className="admin-latest-business__content-link">
-                <Link href="#" className="admin-latest-business__content-link">See Reservation</Link>
-              </div>
-            </div>
-
-            <div className="admin-latest-business__content">
-              <div className="admin-latest-business__content-img">
-                <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
-              </div>
-              <div className="admin-latest-business__content-customer-wrapper">
-                <h5 className="admin-latest-business__content-customer-name">Kristin Watson</h5>
-                <div className="admin-latest-business__content-desc-wrapper">
-                  <div className="admin-latest-business__content-desc-night">
-                    <SVGIcon src={Icons.Moon} width={20} height={20} />
-                    <p className="admin-latest-business__content-desc-night">1 Night</p>
+                <div className="admin-latest-business__content-arrival">
+                  <div className="admin-latest-business__content-arrival-desc">
+                    <p className="admin-latest-business__content-arrival-desc">Check-in</p>
                   </div>
-                  <div className="admin-latest-business__content-desc-room">
-                    <SVGIcon src={Icons.Door} width={20} height={20} />
-                    <p className="admin-latest-business__content-desc-room">5 Bedroom</p>
+                  <div className="admin-latest-business__content-arrival-wrapper">
+                    <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                    <p className="admin-latest-business__content-arrival-date">{data.checkin}</p>
                   </div>
                 </div>
-              </div>
-              <div className="admin-latest-business__content-arrival">
-                <div className="admin-latest-business__content-arrival-desc">
-                  <p className="admin-latest-business__content-arrival-desc">Check-Out</p>
+                <div className="admin-latest-business__content-arrival">
+                  <div className="admin-latest-business__content-arrival-desc">
+                    <p className="admin-latest-business__content-arrival-desc">Check-Out</p>
+                  </div>
+                  <div className="admin-latest-business__content-arrival-wrapper">
+                    <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                    <p className="admin-latest-business__content-arrival-date">{data.checkout}</p>
+                  </div>
                 </div>
-                <div className="admin-latest-business__content-arrival-wrapper">
-                  <SVGIcon src={Icons.Calendar} width={20} height={20} />
-                  <p className="admin-latest-business__content-arrival-date">8 Dec 2021</p>
+                <div className="admin-latest-business__content-status-wrapper">
+                  <p className="admin-latest-business__content-status-wrapper">Status</p>
+                  <div className="admin-latest-business__content-status admin-latest-business__content-status--confirmed">{data.status}</div>
                 </div>
-              </div>
-              <div className="admin-latest-business__content-arrival">
-                <div className="admin-latest-business__content-arrival-desc">
-                  <p className="admin-latest-business__content-arrival-desc">Check-Out</p>
-                </div>
-                <div className="admin-latest-business__content-arrival-wrapper">
-                  <SVGIcon src={Icons.Calendar} width={20} height={20} />
-                  <p className="admin-latest-business__content-arrival-date">8 Dec 2021</p>
+                <div className="admin-latest-business__content-link">
+                  <Link href="#" className="admin-latest-business__content-link">See Reservation</Link>
                 </div>
               </div>
-              <div className="admin-latest-business__content-status-wrapper">
-                <p className="admin-latest-business__content-status-wrapper">Status</p>
-                <div className="admin-latest-business__content-status admin-latest-business__content-status--confirmed">Confirmed</div>
-              </div>
-              <div className="admin-latest-business__content-link">
-                <Link href="#" className="admin-latest-business__content-link">See Reservation</Link>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </InnerLayout>
