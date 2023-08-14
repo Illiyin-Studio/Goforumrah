@@ -200,7 +200,7 @@ const ManageReview = (props : ManageReviewProps) => {
     {type: Services.Hotel, image: Images.Placeholder, name: { name: 'Sheraton Makkah Jabal Al Kaaba' }, status: 'confirm', location: 'Hotel in Ayjad, Makkah', desc: { date: 'Sun, 27 Oct 2022', people: '2 Guest', duration: '1 Day' }, linkURL: '#' },
   ]
   const managesHotel = props.hotelData.map(data => ({
-    type: Services.Hotel, image: `https://api.goforumrah.com/storage/${data.hotel.hotel_photo[0]?.photo}` || Images.Placeholder, name: data.hotel.property_name , status: bookingStatus[data?.status], location: data.hotel.street_address, desc: { date: data.checkin, people: data.hotel_layout.guest_count, duration: `${Math.ceil(Number(new Date(data?.checkout)) - Number(new Date(data?.checkin))) / (1000 * 60 * 60 * 24)} Day` }, linkURL: '#', id_booking: data.id_hotel_booking, id_customer: data.id_customer
+    type: Services.Hotel, image: data.hotel.hotel_photo[0]?.photo || Images.Placeholder, name: data.hotel.property_name , status: bookingStatus[data?.status], location: data.hotel.street_address, desc: { date: data.checkin, people: data.hotel_layout.guest_count, duration: `${Math.ceil(Number(new Date(data?.checkout)) - Number(new Date(data?.checkin))) / (1000 * 60 * 60 * 24)} Day` }, linkURL: '#', id_booking: data.id_hotel_booking, id_customer: data.id_customer
   }));
 
   const [idHotelBooking, setIdHotelBooking] = useState<any | null>(null); // State to store selected booking
