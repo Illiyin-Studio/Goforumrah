@@ -247,7 +247,7 @@ const HotelDetailsReviews = (props : HotelDetailsReviewsProps) => {
       </div>
       <div className="hotel-details__reviews-wrapper">         
         {props.hotel_review.slice(0, 3).map((hotel_review, index) => (
-          <div className="hotel-details__reviews-review">
+          <div key={index} className="hotel-details__reviews-review">
             <BlurPlaceholderImage src={reviewerProfile1} alt="reviewer profile" width={48} height={48} />
             <div className="hotel-details__reviews-review-column">
               <div className="hotel-details__reviews-review-content">
@@ -589,7 +589,7 @@ const HotelDetailsGuestReview = (props : HotelDetailsGuestReviewProps) => {
         <div className="hotel-details__guest-content">
                 
           {props.hotel_review.slice(0, 3).map((hotel_review, index) => (
-            <div className="hotel-details__guest-review">
+            <div className="hotel-details__guest-review" key={index}>
               <div className="hotel-details__guest-review-guest">
                 <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
                 <div className="hotel-details__guest-review-guest--bio">
