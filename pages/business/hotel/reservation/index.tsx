@@ -1,6 +1,8 @@
+import React, {useEffect, useState} from "react"
 import Layout from "@/components/layout"
+import { useRouter } from 'next/router'
+import { callAPI } from '@/lib/axiosHelper'
 import InnerLayout from "@/components/business/hotel/layout"
-import { useState } from "react"
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import SVGIcon from "@/components/elements/icons"
 import { BlurPlaceholderImage } from '@/components/elements/images'
@@ -8,7 +10,13 @@ import { Icons, Images } from "@/types/enums"
 import Link from "next/link"
 
 export default function Reservation() {
-  const tabs = {
+  const router = useRouter();
+  // Retrive Data from API
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled'];
+
+  const [tabs, setTabs] = useState({
     'Reservation': [
       { Guest: 'Cody Fisher', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', bookingNumber: '130', booked: '3/4/16', checkIn: '2/11/22', checkOut: '2/12/22', price: '$ 120.00', status: '1' },
       { Guest: 'Kristin Watson', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', bookingNumber: '453', booked: '1/31/14', checkIn: '8/2/22', checkOut: '8/3/22', price: '$ 120.00', status: '1' },
@@ -19,9 +27,71 @@ export default function Reservation() {
       { Guest: 'Bessie Cooper', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', bookingNumber: '826', booked: '4/21/12', checkIn: '8/21/22', checkOut: '8/22/22', price: '$ 120.00', status: '1' },
       { Guest: 'Dianne Russell', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', bookingNumber: '738', booked: '1/15/12', checkIn: '4/5/22', checkOut: '4/6/22', price: '$ 120.00', status: '1' },
     ],
-  }
+  })
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
+
+  //For Function Formating Data
+  // Helper function to format date to 'dd Month'
+  function formatDate(inputDate: string): string {
+    const dateObj = new Date(inputDate);
+    const day = dateObj.getDate();
+    const month = dateObj.getMonth() + 1; // Months are 0-indexed
+    const year = dateObj.getFullYear() % 100; // Getting last two digits of the year
+  
+    return `${month}/${day}/${year}`;
+  }  
+    
+  useEffect(() => {
+    const fetchDataDeparture = async () => {         
+      const payload = {
+        id_hotel: 1,
+        reservation_type: null,
+        date_from: "2023-01-01",
+        date_to: "2023-12-31",
+        search: null
+      }
+    
+      try {
+        const { status, data, ok, error } = await callAPI('/hotel-business-reservation/show', 'POST', payload, true)    
+        console.log(status, data, ok, error)
+        if (data) {
+          // Update the tabs object with the fetched data
+          const updatedTabs = {
+            'Reservation': data.map(item => ({
+              Guest: item?.guest_fullname, 
+              type: item?.room_type, 
+              hotelName: 'Sheraton Hotel', 
+              bookingNumber: `#${item?.id_hotel_booking}`, 
+              booked: formatDate(item?.reservation_book_date), 
+              checkIn: formatDate(item?.checkin), 
+              checkOut: formatDate(item?.checkout), 
+              price: `$ ${item?.price_amount}`,
+              status: item?.status
+            })),
+          };
+          console.log(updatedTabs)
+          setTabs(updatedTabs); // Set the updated tabs object
+        };
+        setLoading(false);
+      } catch (error) {
+        setError(error);
+        console.log(error);
+        setLoading(false);
+      }
+    };
+    fetchDataDeparture();
+  }, []);
+
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  if (error) {
+    return {
+      notFound: true,
+    }
+  }
   return (
     <Layout>
       <InnerLayout>
@@ -39,25 +109,13 @@ export default function Reservation() {
             <div className="admin-booking__header admin-booking__header--reservation">
               <div className="admin-business__dropdown-reservation">
                 <p className="admin-business__content-desc">Type</p>
-                <div className="custom-dropdown">
-                  <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle custom-dropdown-toggle--reservation">
-                    <div style={{ whiteSpace: "nowrap" }}>All Reservation</div>
-                    <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
-                  </div>
-                  <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-booking__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
-                    <div className="custom-dropdown-menu__options">
-                      <Link href="#" className="admin-booking__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                        Today
-                      </Link>
-                      <Link href="#" className="admin-booking__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                        This Week
-                      </Link>
-                      <Link href="#" className="admin-booking__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                        This Month
-                      </Link>
-                    </div>
-                  </DropdownMenu>
-                </div>
+                <select className="form-select" aria-label="Type Reservation">
+                  <option selected>All Reservation</option>
+                  <option value={1}>Single Type</option>
+                  <option value={2}>Double Type</option>
+                  <option value={3}>Deluxe Type</option>
+                  <option value={3}>Kings Type</option>
+                </select>
               </div>
               <div className='company-detail__content-label--reservation'>
                 <label htmlFor="propertyName" className="admin-business__content-desc">Date-from</label>
@@ -127,13 +185,13 @@ export default function Reservation() {
                           </div>
                         </td>
                         <td>
-                          {(hotel.status === '0') && (
+                          {(hotel.status.toString() === '0') && (
                             <div className="admin-booking__table-status admin-booking__table-status--waiting">Waiting</div>
                           )}
-                          {(hotel.status === '1') && (
+                          {(hotel.status.toString() === '1') && (
                             <div className="admin-booking__table-status admin-booking__table-status--paid">Confirmed</div>
                           )}
-                          {(hotel.status === '2') && (
+                          {(hotel.status.toString() === '2') && (
                             <div className="admin-booking__table-status admin-booking__table-status--canceled">Canceled</div>
                           )}
                         </td>
