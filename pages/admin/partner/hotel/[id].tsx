@@ -157,11 +157,15 @@ const PartnerHotelDetailContent = (props: HotelApprovedProps) => {
       </div>
       <div className="admin-partner__detail-split admin-partner__detail-split--right">
           <div className="admin-partner__detail-hotel__action">
-            <Link href="/admin/partner/hotel/edit" className="btn btn-sm btn-warning admin-partner__detail-hotel__content-buttons">
+            <Link href="/admin/partner/hotel/edit" className="admin-partner__detail-hotel__action-button btn btn-md btn-success admin-partner__detail-hotel__content-buttons">
+              <SVGIcon src={Icons.CheckRoundedWhite} width={20} height={20} />
+              Approve
+            </Link>  
+            <Link href="/admin/partner/hotel/edit" className="admin-partner__detail-hotel__action-button btn btn-md btn-warning admin-partner__detail-hotel__content-buttons">
               <SVGIcon src={Icons.Disabled} width={20} height={20} />
               Suspend
             </Link>
-            <Link href="/admin/partner/hotel/edit" className="btn btn-sm btn-danger admin-partner__detail-hotel__content-buttons">
+            <Link href="/admin/partner/hotel/edit" className="admin-partner__detail-hotel__action-button btn btn-md btn-danger admin-partner__detail-hotel__content-buttons">
               <SVGIcon src={Icons.Trash} width={20} height={20} />
               Suspend
             </Link>

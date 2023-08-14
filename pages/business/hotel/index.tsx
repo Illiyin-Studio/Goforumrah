@@ -625,7 +625,7 @@ export default function Dashboard() {
             </div>
             
             {latestBooking['data'].map((data, index) => (
-              <div className="admin-latest-business__content">
+              <div className="admin-latest-business__content" key={index}>
                 <div className="admin-latest-business__content-img">
                   <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
                 </div>

@@ -209,7 +209,7 @@ const ManageReview = (props : ManageReviewProps) => {
   return (
     <div className="manage-review__content-list">
       {managesHotel.map((data, index) => (
-        <div className="manage-review__card">
+        <div key={index} className="manage-review__card">
           <BlurPlaceholderImage className="manage-review__card-image" src={data.image} alt="Booking Image" width={220} height={220} />
           <div className="manage-review__card-content">
             <div className="manage-review__card-title">
