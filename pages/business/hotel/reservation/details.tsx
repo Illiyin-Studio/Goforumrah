@@ -12,179 +12,181 @@ export default function ReservationDetails() {
   return (
     <Layout>
       <InnerLayout>
-        <div className="container">
-          <div className="admin-business__top-header">
-            <div className="admin-business__top-header-wrapper">
-              <h4 className="admin-business__top-header-title">Reservation Details</h4>
+        <div className="admin_business">
+          <div className="container">
+            <div className="admin-business__top-header">
+              <div className="admin-business__top-header-wrapper">
+                <h4 className="admin-business__top-header-title">Reservation Details</h4>
+              </div>
+              <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success">
+                Export
+                <SVGIcon src={Icons.Download} width={18} height={18} />
+              </button>
             </div>
-            <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success">
-              Export
-              <SVGIcon src={Icons.Download} width={18} height={18} />
-            </button>
-          </div>
-          <div className='admin-reservation__content-container'>
-            <div className="">
-              <div className="admin-reservation__form row">
-                <div className="company-detail__content-form admin-reservation__content-form">
-                  <div className="admin-reservation__guest">
-                    <div className="admin-reservation__profile">
-                      <p className="admin-reservation__title-content">Guest name</p>
-                      <div className="admin-reservation__profile-content">
-                        <div className="admin-reservation__profile-person">
-                          <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={40} height={40} />
-                          <h4 className="admin-reservation__title-content--bold">Courtney Henry</h4>
+            <div className='admin-reservation__content-container'>
+              <div className="">
+                <div className="admin-reservation__form row">
+                  <div className="company-detail__content-form admin-reservation__content-form">
+                    <div className="admin-reservation__guest">
+                      <div className="admin-reservation__profile">
+                        <p className="admin-reservation__title-content">Guest name</p>
+                        <div className="admin-reservation__profile-content">
+                          <div className="admin-reservation__profile-person">
+                            <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={40} height={40} />
+                            <h4 className="admin-reservation__title-content--bold">Courtney Henry</h4>
+                          </div>
+                          <div className="admin-reservation__profile-region">
+                            <SVGIcon src={Icons.countryFlagIndonesia} width={20} height={20} />
+                            <p className="admin-reservation__caption-content--black">Indonesia</p>
+                          </div>
                         </div>
-                        <div className="admin-reservation__profile-region">
-                          <SVGIcon src={Icons.countryFlagIndonesia} width={20} height={20} />
-                          <p className="admin-reservation__caption-content--black">Indonesia</p>
+                      </div>
+                      <div className="admin-reservation__booking-number">
+                        <p className="admin-reservation__title-content">Booking number :</p>
+                        <p className="admin-reservation__booking-id">312312312321</p>
+                      </div>
+                    </div>
+                    <div className="admin-reservation__date">
+                      <div className="admin-reservation__date-check">
+                        <div className="admin-reservation__date-icon">
+                          <SVGIcon src={Icons.CalendarGray} width={20} height={20} className="" />
+                        </div>
+                        <div className="admin-reservation__date-wrapper">
+                          <div className="admin-reservation__title-content">Check-in</div>
+                          <div className="admin-reservation__date-content">
+                            <p className="admin-reservation__title-semibold">Fri, Sept 28, 2022</p>
+                            <p className="admin-reservation__caption-time">(06:00) - (21:00)</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="admin-reservation__date-check">
+                        <div className="admin-reservation__date-icon">
+                          <SVGIcon src={Icons.CalendarGray} width={20} height={20} className="" />
+                        </div>
+                        <div className="admin-reservation__date-wrapper">
+                          <div className="admin-reservation__title-content">Check-out</div>
+                          <div className="admin-reservation__date-content">
+                            <p className="admin-reservation__title-semibold">Sat, Sept 29, 2022</p>
+                            <p className="admin-reservation__caption-time">(06:00) - (21:00)</p>
+                          </div>
                         </div>
                       </div>
                     </div>
-                    <div className="admin-reservation__booking-number">
-                      <p className="admin-reservation__title-content">Booking number :</p>
-                      <p className="admin-reservation__booking-id">312312312321</p>
+                    <div className="admin-reservation__content-wrapper">
+                      <div className="admin-reservation__content row">
+                        <div className="admin-reservation__content-card">
+                          <div className="admin-reservation__title-content">Duration</div>
+                          <div className="admin-reservation__info-content">
+                            <SVGIcon src={Icons.Sun} width={20} height={20} />
+                            <p className="admin-reservation__title-semibold">1 day</p>
+                          </div>
+                        </div>
+                        <div className="admin-reservation__content-card">
+                          <div className="admin-reservation__title-content">Room</div>
+                          <div className="admin-reservation__info-content">
+                            <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                            <p className="admin-reservation__title-semibold">1 Room</p>
+                          </div>
+                        </div>
+                        <div className="admin-reservation__content-card">
+                          <div className="admin-reservation__title-content">Guest</div>
+                          <div className="admin-reservation__info-content">
+                            <SVGIcon src={Icons.Users} width={20} height={20} />
+                            <p className="admin-reservation__title-semibold">2 guest</p>
+                          </div>
+                        </div>
+                        <div className="admin-reservation__content-card">
+                          <div className="admin-reservation__title-content">Received</div>
+                          <div className="admin-reservation__info-content">
+                            <p className="admin-reservation__title-semibold">Fri, Sept 28, 2022</p>
+                          </div>
+                        </div>
+                        <div className="admin-reservation__content-card">
+                          <div className="admin-reservation__title-content">Preffered language</div>
+                          <div className="admin-reservation__info-content">
+                            <SVGIcon src={Icons.Globe} width={20} height={20} />
+                            <p className="admin-reservation__title-semibold">English (UK)</p>
+                          </div>
+                        </div>
+                        <div className="admin-reservation__content-card">
+                          <div className="admin-reservation__title-content">Mail/Contact</div>
+                          <div className="admin-reservation__info-content">
+                            <SVGIcon src={Icons.Mail} width={20} height={20} />
+                            <p className="admin-reservation__title-semibold">Courtneyhenry@gmail.com</p>
+                          </div>
+                        </div>
+                        <div className="admin-reservation__content-card">
+                          <div className="admin-reservation__title-content">Channel</div>
+                          <div className="admin-reservation__info-content">
+                            <SVGIcon src={Icons.Mail} width={20} height={20} />
+                            <p className="admin-reservation__title-semibold">Booking.com</p>
+                          </div>
+                        </div>
+                        <div className="admin-reservation__content-card">
+                          <div className="admin-reservation__title-content">Commissionable amount</div>
+                          <div className="admin-reservation__info-content">
+                            <SVGIcon src={Icons.Mail} width={20} height={20} />
+                            <p className="admin-reservation__title-semibold">$. 20.00</p>
+                          </div>
+                        </div>
+                        <div className="admin-reservation__content-card">
+                          <div className="admin-reservation__title-content">Commission</div>
+                          <div className="admin-reservation__info-content">
+                            <SVGIcon src={Icons.Mail} width={20} height={20} />
+                            <p className="admin-reservation__title-semibold">$. 20.00</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="admin-reservation__info">
+                      <div className="admin-reservation__info-title">
+                        <p className="admin-reservation__title-semibold">Additional information</p>
+                        <button type="button" className="admin-reservation__button-info">Edit note</button>
+                      </div>
+                      <div className="admin-reservation__info-content">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</div>
                     </div>
                   </div>
-                  <div className="admin-reservation__date">
-                    <div className="admin-reservation__date-check">
-                      <div className="admin-reservation__date-icon">
-                        <SVGIcon src={Icons.CalendarGray} width={20} height={20} className="" />
+                  <div className="company-detail__content-form admin-reservation__form-right">
+                    <div className="admin-reservation__form-button">
+                      <div className="admin-reservation__form-reservation">
+                        <p className="admin-reservation__title-bold">Update this reservation</p>
+                        <a href="#popup">
+                          <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation"> Mark as Check-in </button>
+                        </a>
+                        <a href="#popupNoShow">
+                          <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation">Mark as no-show</button>
+                        </a>
+                        <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation">Change reservation date & price</button>
+                        <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation">Report guest misconduct</button>
+                        <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation">Print this page</button>
                       </div>
-                      <div className="admin-reservation__date-wrapper">
-                        <div className="admin-reservation__title-content">Check-in</div>
-                        <div className="admin-reservation__date-content">
-                          <p className="admin-reservation__title-semibold">Fri, Sept 28, 2022</p>
-                          <p className="admin-reservation__caption-time">(06:00) - (21:00)</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="admin-reservation__date-check">
-                      <div className="admin-reservation__date-icon">
-                        <SVGIcon src={Icons.CalendarGray} width={20} height={20} className="" />
-                      </div>
-                      <div className="admin-reservation__date-wrapper">
-                        <div className="admin-reservation__title-content">Check-out</div>
-                        <div className="admin-reservation__date-content">
-                          <p className="admin-reservation__title-semibold">Sat, Sept 29, 2022</p>
-                          <p className="admin-reservation__caption-time">(06:00) - (21:00)</p>
-                        </div>
+                      <div className="admin-reservation__form-reservation">
+                        <p className="admin-reservation__title-bold">Update this reservation</p>
+                        <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation">Mark credit card as invalid</button>
+                        <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation">View credit card details</button>
                       </div>
                     </div>
                   </div>
-                  <div className="admin-reservation__content-wrapper">
-                    <div className="admin-reservation__content row">
-                      <div className="admin-reservation__content-card">
-                        <div className="admin-reservation__title-content">Duration</div>
-                        <div className="admin-reservation__info-content">
-                          <SVGIcon src={Icons.Sun} width={20} height={20} />
-                          <p className="admin-reservation__title-semibold">1 day</p>
-                        </div>
-                      </div>
-                      <div className="admin-reservation__content-card">
-                        <div className="admin-reservation__title-content">Room</div>
-                        <div className="admin-reservation__info-content">
-                          <SVGIcon src={Icons.Calendar} width={20} height={20} />
-                          <p className="admin-reservation__title-semibold">1 Room</p>
-                        </div>
-                      </div>
-                      <div className="admin-reservation__content-card">
-                        <div className="admin-reservation__title-content">Guest</div>
-                        <div className="admin-reservation__info-content">
-                          <SVGIcon src={Icons.Users} width={20} height={20} />
-                          <p className="admin-reservation__title-semibold">2 guest</p>
-                        </div>
-                      </div>
-                      <div className="admin-reservation__content-card">
-                        <div className="admin-reservation__title-content">Received</div>
-                        <div className="admin-reservation__info-content">
-                          <p className="admin-reservation__title-semibold">Fri, Sept 28, 2022</p>
-                        </div>
-                      </div>
-                      <div className="admin-reservation__content-card">
-                        <div className="admin-reservation__title-content">Preffered language</div>
-                        <div className="admin-reservation__info-content">
-                          <SVGIcon src={Icons.Globe} width={20} height={20} />
-                          <p className="admin-reservation__title-semibold">English (UK)</p>
-                        </div>
-                      </div>
-                      <div className="admin-reservation__content-card">
-                        <div className="admin-reservation__title-content">Mail/Contact</div>
-                        <div className="admin-reservation__info-content">
-                          <SVGIcon src={Icons.Mail} width={20} height={20} />
-                          <p className="admin-reservation__title-semibold">Courtneyhenry@gmail.com</p>
-                        </div>
-                      </div>
-                      <div className="admin-reservation__content-card">
-                        <div className="admin-reservation__title-content">Channel</div>
-                        <div className="admin-reservation__info-content">
-                          <SVGIcon src={Icons.Mail} width={20} height={20} />
-                          <p className="admin-reservation__title-semibold">Booking.com</p>
-                        </div>
-                      </div>
-                      <div className="admin-reservation__content-card">
-                        <div className="admin-reservation__title-content">Commissionable amount</div>
-                        <div className="admin-reservation__info-content">
-                          <SVGIcon src={Icons.Mail} width={20} height={20} />
-                          <p className="admin-reservation__title-semibold">$. 20.00</p>
-                        </div>
-                      </div>
-                      <div className="admin-reservation__content-card">
-                        <div className="admin-reservation__title-content">Commission</div>
-                        <div className="admin-reservation__info-content">
-                          <SVGIcon src={Icons.Mail} width={20} height={20} />
-                          <p className="admin-reservation__title-semibold">$. 20.00</p>
-                        </div>
-                      </div>
+                </div>
+                <div className="admin-reservation__form row">
+                  <div className="company-detail__content-form admin-reservation__content-form">
+                    <div className="admin-reservation__info-title admin-reservation__info-title--summary">
+                      <h5 className="">Deluxe family room (Five bed room)</h5>
+                      <h5 className="">$ 305.000</h5>
                     </div>
-                  </div>
-                  <div className="admin-reservation__info">
-                    <div className="admin-reservation__info-title">
-                      <p className="admin-reservation__title-semibold">Additional information</p>
+                    <div className="admin-reservation__button-center">
                       <button type="button" className="admin-reservation__button-info">Edit note</button>
                     </div>
-                    <div className="admin-reservation__info-content">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</div>
                   </div>
-                </div>
-                <div className="company-detail__content-form admin-reservation__form-right">
-                  <div className="admin-reservation__form-button">
-                    <div className="admin-reservation__form-reservation">
-                      <p className="admin-reservation__title-bold">Update this reservation</p>
-                      <a href="#popup">
-                        <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation"> Mark as Check-in </button>
-                      </a>
-                      <a href="#popupNoShow">
-                        <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation">Mark as no-show</button>
-                      </a>
-                      <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation">Change reservation date & price</button>
-                      <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation">Report guest misconduct</button>
-                      <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation">Print this page</button>
+                  <div className='goform-tips--mini goform-tips__properties admin-reservation__form-right'>
+                    <div className='goform-tips__icon goform-tips__icon-property'>
+                      <SVGIcon src={Icons.Info} width={24} height={24} />
                     </div>
-                    <div className="admin-reservation__form-reservation">
-                      <p className="admin-reservation__title-bold">Update this reservation</p>
-                      <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation">Mark credit card as invalid</button>
-                      <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation">View credit card details</button>
+                    <div className="goform-tips__text">
+                      <p className='admin-reservation__caption-title'>Guest didn’t show up ?</p>
                     </div>
+                    <button type="button" className="admin-reservation__button-info--green">Edit note</button>
                   </div>
-                </div>
-              </div>
-              <div className="admin-reservation__form row">
-                <div className="company-detail__content-form admin-reservation__content-form">
-                  <div className="admin-reservation__info-title admin-reservation__info-title--summary">
-                    <h5 className="">Deluxe family room (Five bed room)</h5>
-                    <h5 className="">$ 305.000</h5>
-                  </div>
-                  <div className="admin-reservation__button-center">
-                    <button type="button" className="admin-reservation__button-info">Edit note</button>
-                  </div>
-                </div>
-                <div className='goform-tips--mini goform-tips__properties admin-reservation__form-right'>
-                  <div className='goform-tips__icon goform-tips__icon-property'>
-                    <SVGIcon src={Icons.Info} width={24} height={24} />
-                  </div>
-                  <div className="goform-tips__text">
-                    <p className='admin-reservation__caption-title'>Guest didn’t show up ?</p>
-                  </div>
-                  <button type="button" className="admin-reservation__button-info--green">Edit note</button>
                 </div>
               </div>
             </div>

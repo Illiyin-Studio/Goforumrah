@@ -240,4 +240,29 @@
         color: $neutral-primary;
         @extend .fs-lg;
     }
+
+    &__item{
+        width: 100%;
+        padding: 13px 16px;
+        background: $neutral-light;
+        border: 1px solid $neutral-input;
+        border-radius: 10px;
+    }
+
+    &__field{
+        padding: 0 !important;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    &__datepicker{
+        display: flex;
+        flex-direction: column;
+        gap: toRem(8);
+
+        &-label{
+            color: $neutral-secondary;
+            font-weight: 500;
+        }
+    }
 }
