@@ -25,14 +25,14 @@ export default function Reservation() {
 
   const [tabs, setTabs] = useState({
     'Reservation': [
-      { Guest: 'Cody Fisher', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', bookingNumber: '130', booked: '3/4/16', checkIn: '2/11/22', checkOut: '2/12/22', price: '$ 120.00', status: '1' },
-      { Guest: 'Kristin Watson', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', bookingNumber: '453', booked: '1/31/14', checkIn: '8/2/22', checkOut: '8/3/22', price: '$ 120.00', status: '1' },
-      { Guest: 'Theresa Webb', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', bookingNumber: '583', booked: '4/4/18', checkIn: '9/4/22', checkOut: '9/5/22', price: '$ 120.00', status: '1' },
-      { Guest: 'Devon Lane', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', bookingNumber: '357', booked: '8/2/19', checkIn: '3/4/22', checkOut: '3/6/22', price: '$ 120.00', status: '1' },
-      { Guest: 'Esther Howard', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', bookingNumber: '647', booked: '5/19/12', checkIn: '8/15/22', checkOut: '8/17/22', price: '$ 120.00', status: '1' },
-      { Guest: 'Darlene Robertson', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', bookingNumber: '740', booked: '7/18/17', checkIn: '4/21/12', checkOut: '4/22/22', price: '$ 120.00', status: '1' },
-      { Guest: 'Bessie Cooper', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', bookingNumber: '826', booked: '4/21/12', checkIn: '8/21/22', checkOut: '8/22/22', price: '$ 120.00', status: '1' },
-      { Guest: 'Dianne Russell', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', bookingNumber: '738', booked: '1/15/12', checkIn: '4/5/22', checkOut: '4/6/22', price: '$ 120.00', status: '1' },
+      { Guest: 'Cody Fisher', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', bookingNumber: '130', booked: '3/4/16', checkIn: '2/11/22', checkOut: '2/12/22', price: '$ 120.00', status: '1', idBooking: null },
+      { Guest: 'Kristin Watson', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', bookingNumber: '453', booked: '1/31/14', checkIn: '8/2/22', checkOut: '8/3/22', price: '$ 120.00', status: '1' , idBooking: null },
+      { Guest: 'Theresa Webb', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', bookingNumber: '583', booked: '4/4/18', checkIn: '9/4/22', checkOut: '9/5/22', price: '$ 120.00', status: '1' , idBooking: null },
+      { Guest: 'Devon Lane', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', bookingNumber: '357', booked: '8/2/19', checkIn: '3/4/22', checkOut: '3/6/22', price: '$ 120.00', status: '1' , idBooking: null },
+      { Guest: 'Esther Howard', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', bookingNumber: '647', booked: '5/19/12', checkIn: '8/15/22', checkOut: '8/17/22', price: '$ 120.00', status: '1' , idBooking: null },
+      { Guest: 'Darlene Robertson', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', bookingNumber: '740', booked: '7/18/17', checkIn: '4/21/12', checkOut: '4/22/22', price: '$ 120.00', status: '1' , idBooking: null },
+      { Guest: 'Bessie Cooper', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', bookingNumber: '826', booked: '4/21/12', checkIn: '8/21/22', checkOut: '8/22/22', price: '$ 120.00', status: '1' , idBooking: null },
+      { Guest: 'Dianne Russell', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', bookingNumber: '738', booked: '1/15/12', checkIn: '4/5/22', checkOut: '4/6/22', price: '$ 120.00', status: '1' , idBooking: null },
     ],
   })
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
@@ -66,6 +66,7 @@ export default function Reservation() {
           // Update the tabs object with the fetched data
           const updatedTabs = {
             'Reservation': data.map(item => ({
+              idBooking : item?.id_hotel_booking,
               Guest: item?.guest_fullname, 
               type: item?.room_type, 
               hotelName: 'Sheraton Hotel', 
@@ -225,9 +226,9 @@ export default function Reservation() {
                           </div>
                         </td>
                         <td>
-                          <div className="admin-booking__table-list--booking">
+                          <Link href={`/business/hotel/reservation/details?idBooking=${hotel.idBooking}`} className="admin-booking__table-list--booking">
                             {hotel.bookingNumber}
-                          </div>
+                          </Link>
                         </td>
                       </tr>
                     ))}
