@@ -17,6 +17,7 @@ const ReservationDetails = () => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [statusReservation, setStatusReservation] = useState(null);
   const { idBooking } = router.query;
   console.log(idBooking);
 
@@ -60,7 +61,7 @@ const ReservationDetails = () => {
 
   useEffect(() => {
     fetchDataDetailBooking();
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     if (data === null) {
@@ -271,16 +272,44 @@ const ReservationDetails = () => {
             </div>
           </div>
         </div>
-        <PopupCheckIn idHotelBooking={data.id_hotel_booking} />
-        <PopupNoShow idHotelBooking={data.id_hotel_booking} room_type={data.room_type} />
+        <PopupCheckIn idHotelBooking={idBooking ?? 45} onStatusUpdate={(newStatus) => setStatusReservation(newStatus)} statusReservation={statusReservation} />
+        <PopupNoShow idHotelBooking={idBooking ?? 45} room_type={data && data.room_type} onStatusUpdate={(newStatus) => setStatusReservation(newStatus)} statusReservation={statusReservation} />
       </InnerLayout>
     </Layout>
   )
 }
 
 
-const PopupCheckIn = ({ idHotelBooking })  => {
+const PopupCheckIn = ({ idHotelBooking, onStatusUpdate, statusReservation })  => {
   console.log("Pop Up Check In : ", idHotelBooking);
+  
+  //Forms
+  const [formData, setFormData] = useState({
+    id_hotel_booking: idHotelBooking ?? null,
+  });
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    try {
+      const { status, data, ok, error } = await callAPI('/hotel-business-reservation/mark-as-checkin', 'POST', formData, true);
+
+      if (ok) {
+        console.log("Success: Booking marked as checked-in");
+        // Update the status
+        onStatusUpdate('Check-In');
+        console.log("Current Status:", statusReservation); // Log the current status prop value
+      } else {
+        console.log("Error: Failed to mark booking as checked-in");
+        // Handle the error condition if the API call was not successful
+      }
+    } catch (error) {
+      console.log("API Error: ", error);
+      // Handle API error
+    }
+  };
+
+  
   return (
     <div className="company-detail__popup" id='popup'>
       <div className="company-detail__popup-form">
@@ -295,17 +324,43 @@ const PopupCheckIn = ({ idHotelBooking })  => {
           <a href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
             <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Cancel</button>
           </a>
-          <Link href={"/admin_business/reservation-checkin/"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-            <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Yes, Mark as Check-In</button>
-          </Link>
+          <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+            <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form' onClick={handleSubmit}>Yes, Mark as Check-In</button>
+          </div>
         </div>
       </div>
     </div>
   )
 }
 
-const PopupNoShow = ({ idHotelBooking, room_type })  => {
+const PopupNoShow = ({ idHotelBooking, room_type, onStatusUpdate, statusReservation })  => {
   console.log("Pop Up No Show : ", idHotelBooking, "  " , room_type);
+  
+  //Forms
+  const [formData, setFormData] = useState({
+    id_hotel_booking: idHotelBooking ?? null,
+  });
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    try {
+      const { status, data, ok, error } = await callAPI('/hotel-business-reservation/mark-as-noshow', 'POST', formData, true);
+
+      if (ok) {
+        console.log("Success: Booking marked as no-show");
+        // Update the status
+        onStatusUpdate('No-Show');
+        console.log("Current Status:", statusReservation); // Log the current status prop value
+      } else {
+        console.log("Error: Failed to mark booking as no-show");
+        // Handle the error condition if the API call was not successful
+      }
+    } catch (error) {
+      console.log("API Error: ", error);
+      // Handle API error
+    }
+  };
   return (
     <div className="company-detail__popup" id='popupNoShow'>
       <div className="company-detail__popup-form company-detail__popup-form--lg">
@@ -334,12 +389,13 @@ const PopupNoShow = ({ idHotelBooking, room_type })  => {
           <a href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
             <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Cancel</button>
           </a>
-          <Link href={"/admin_business/reservation-checkin/"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-            <button type='button' className='button goform-button goform-button--fill-red goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Yes, Mark as no-show</button>
-          </Link>
+          <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+            <button type='button' className='button goform-button goform-button--fill-red goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form' onClick={handleSubmit}>Yes, Mark as no-show</button>
+          </div>
         </div>
       </div>
     </div>
   )
 }
+
 export default ReservationDetails
