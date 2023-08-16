@@ -113,6 +113,7 @@ const MyBooking = () => {
                   name={{ name: item?.hotel_booking_details?.hotel?.property_name }}
                   status={bookingStatus[item?.status]}
                   location={`Hotel in ${item?.hotel_booking_details?.hotel?.city}, ${item?.hotel_booking_details?.hotel?.country}`}
+                  id_booking={item?.id_hotel_booking}
                   desc={{
                     date: moment(item?.checkin).format('ddd, DD MMM YYYY'),
                     people: `${1} Guest`,
@@ -130,6 +131,7 @@ const MyBooking = () => {
                   name={{ name: `${item?.car_brand} ${item?.edition}` }}
                   status={bookingStatus[item?.status]}
                   tenant={`I don't know :(  :(  :(`}
+                  id_booking={item?.id_car_booking}
                   desc={{
                     date: moment(item?.pickup_date_time).format('ddd, DD MMM YYYY'),
                     vehicle: `${1} Car`,
@@ -149,9 +151,9 @@ const MyBooking = () => {
 
 const ManageList = () => {
   const manages = [
-    { type: Services.Flights, image: Images.Placeholder, orderId: '123456789', name: { from: 'Jakarta', to: 'Jeddah' }, status: 'check-in', tenant: 'Emirates airlines', desc: { date: 'Sun, 27 Oct 2022', time: '16.30', people: '1 Adult' }, linkURL: '#' },
-    { type: Services.Hotel, image: Images.Placeholder, orderId: '123456789', name: { name: 'Sheraton Makkah Jabal Al Kaaba' }, status: 'confirm', location: 'Hotel in Ayjad, Makkah', desc: { date: 'Sun, 27 Oct 2022', people: '2 Guest', duration: '2 Guest' }, linkURL: '#' },
-    { type: Services.BookTransfer, image: Images.Placeholder, orderId: '123456789', name: { name: 'Mercedez-Benz E-Class Estate' }, status: 'check-in', tenant: 'Green Motion Rental', desc: { date: 'Sun, 27 Oct 2022', vehicle: '1 Car', duration: '1 day' }, linkURL: '#' }
+    { type: Services.Flights, image: Images.Placeholder, orderId: '123456789', name: { from: 'Jakarta', to: 'Jeddah' }, status: 'check-in', tenant: 'Emirates airlines', desc: { date: 'Sun, 27 Oct 2022', time: '16.30', people: '1 Adult' }, linkURL: '#', id_booking: 1 },
+    { type: Services.Hotel, image: Images.Placeholder, orderId: '123456789', name: { name: 'Sheraton Makkah Jabal Al Kaaba' }, status: 'confirm', location: 'Hotel in Ayjad, Makkah', desc: { date: 'Sun, 27 Oct 2022', people: '2 Guest', duration: '2 Guest' }, linkURL: '#', id_booking: 1 },
+    { type: Services.BookTransfer, image: Images.Placeholder, orderId: '123456789', name: { name: 'Mercedez-Benz E-Class Estate' }, status: 'check-in', tenant: 'Green Motion Rental', desc: { date: 'Sun, 27 Oct 2022', vehicle: '1 Car', duration: '1 day' }, linkURL: '#', id_booking: 1 }
   ]
 
   return (

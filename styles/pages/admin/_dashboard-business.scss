@@ -385,44 +385,34 @@
     .btn.admin-business {
       min-width: toRem(137);
       overflow: hidden;
+      @include flex(row, center, center);
+      gap: toRem(8);
 
-      &:nth-child(2) {
-        min-width: toRem(165) !important;
+      .data-new-total {
+        background-color: $green-01;
+        color: $white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
         position: relative;
-
-        &::after {
-          content: "1";
-          background-color: $green-01;
-          color: $white;
+        height: toRem(20);
+        width: toRem(20);
+        border-radius: toRem(10);
+        padding: toRem(4) toRem(9);
+        font-weight: $font-weight-bold;
+        font-size: $font-size-sm;
+      
+        &.visible {
           display: flex;
-          justify-content: center;
-          align-items: center;
-          position: absolute;
-          height: toRem(20);
-          width: toRem(20);
-          border-radius: toRem(10);
-          padding: toRem(4) toRem(9);
-          font-weight: $font-weight-bold;
-          font-size: $font-size-sm;
-          left: toRem(110);
-
-          @include media-breakpoint-down(sm) {
-            left: toRem(111.6);
-          }
-
-          @include media-breakpoint-down(xs-3) {
-            left: toRem(88);
-          }
-
-          @include media-breakpoint-down(xs-2) {
-            left: toRem(73.6);
-            
-          }
         }
-
-        @include media-breakpoint-down(sm) {
-          min-width: toRem(98) !important;
+        
+        &.hidden {
+          display: none;
         }
+      }
+
+      @include media-breakpoint-down(sm) {
+        min-width: toRem(98) !important;
       }
 
       @include media-breakpoint-down(sm) {

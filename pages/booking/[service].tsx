@@ -19,6 +19,7 @@ interface IProps {
 
 const Booking = (props: IProps) => {
   const router = useRouter();  
+  const { service } = props
 
   //Retrive Data from API
   const [data, setData] = useState(null);
@@ -28,7 +29,7 @@ const Booking = (props: IProps) => {
   console.log(id, checkin, checkout);
   
   useEffect(() => {
-    const fetchData = async () => {     
+    const fetchDataHotel = async () => {     
 
       const isCheckinValid = moment(checkin, 'YYYY-MM-DD', true).isValid();
       const isCheckoutValid = moment(checkout, 'YYYY-MM-DD', true).isValid();
@@ -59,7 +60,11 @@ const Booking = (props: IProps) => {
         setLoading(false);
       }
     };
-    fetchData();
+    if(service === Services.Hotel){
+      fetchDataHotel();
+    }else{
+      setLoading(false);
+    }
   }, [router.query]);
 
   if (loading) {
@@ -71,9 +76,7 @@ const Booking = (props: IProps) => {
       notFound: true,
     }
   }
-
-
-  const { service } = props
+  
   const pages = {
     [Services.Hotel]: <BookingHotel data={data} />,
     [Services.Flights]: <BookingFlights />,

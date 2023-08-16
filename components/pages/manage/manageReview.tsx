@@ -24,10 +24,11 @@ interface ManageCardProps {
   },
   status: string,
   linkURL: string,
+  id_booking ?: number,
 }
 
 const ManageReview = (props: ManageCardProps) => {
-  const { type, image, tenant, name, location, desc } = props
+  const { type, image, tenant, name, location, desc, id_booking } = props
 
   return (
     <div className="manage-review__card">
@@ -106,11 +107,11 @@ const ManageReview = (props: ManageCardProps) => {
                   </div>
                   </div>
                 </div>
-                  <div className="manage-review__buttons-wrapper">
-                    <div className="manage-review__buttons">
-                      <button type="button" className="manage-review__buttons btn btn-lg btn-outline-success" data-bs-toggle="modal" data-bs-target="#reviewModal2" > Write Review</button>            
-                    </div>
+                <div className="manage-review__buttons-wrapper">
+                  <div className="manage-review__buttons">
+                    <button type="button" className="manage-review__buttons btn btn-lg btn-outline-success" data-bs-toggle="modal" data-bs-target="#reviewModal2" data-id-booking={id_booking} > Write Review</button>            
                   </div>
+                </div>
               </>
               
             )}
