@@ -20,6 +20,15 @@ export interface Hotel {
   checkOutDate: string
 }
 
+export interface HotelCategory {
+  id_hotel_category: number
+  name: string
+  detail: string
+  icon: string
+  icon_name: string
+  soft_delete: boolean
+}
+
 export interface HotelPassenger {
   adult: number
   children: number

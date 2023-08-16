@@ -18,7 +18,7 @@ interface IProps {
 }
 
 const Booking = (props: IProps) => {
-  const router = useRouter();  
+  const router = useRouter();
 
   //Retrive Data from API
   const [data, setData] = useState(null);
@@ -26,9 +26,9 @@ const Booking = (props: IProps) => {
   const [error, setError] = useState(null);
   const { id, checkin, checkout } = router.query;
   console.log(id, checkin, checkout);
-  
+
   useEffect(() => {
-    const fetchData = async () => {     
+    const fetchData = async () => {
 
       const isCheckinValid = moment(checkin, 'YYYY-MM-DD', true).isValid();
       const isCheckoutValid = moment(checkout, 'YYYY-MM-DD', true).isValid();
@@ -38,15 +38,15 @@ const Booking = (props: IProps) => {
           notFound: true,
         };
       }
-    
+
       const payload = {
         id_hotel: id,
         check_in: checkin.toString(),
         check_out: checkout.toString()
       }
-    
+
       try {
-        const { status, data, ok, error } = await callAPI('/hotel/detail', 'POST', payload)    
+        const { status, data, ok, error } = await callAPI('/hotel/detail', 'POST', payload)
         const updatedData = {
           ...data,
           checkin,
