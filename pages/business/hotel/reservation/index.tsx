@@ -211,12 +211,18 @@ export default function Reservation() {
                         </td>
                         <td>
                           {(hotel.status.toString() === '0') && (
-                            <div className="admin-booking__table-status admin-booking__table-status--waiting">Waiting</div>
+                            <div className="admin-booking__table-status admin-booking__table-status--waiting">Need to fill out the Payment Form</div>
                           )}
                           {(hotel.status.toString() === '1') && (
-                            <div className="admin-booking__table-status admin-booking__table-status--paid">Confirmed</div>
+                            <div className="admin-booking__table-status admin-booking__table-status--waiting">Waiting Payment Verification</div>
                           )}
                           {(hotel.status.toString() === '2') && (
+                            <div className="admin-booking__table-status admin-booking__table-status--paid">Confirmed</div>
+                          )}
+                          {(hotel.status.toString() === '3') && (
+                            <div className="admin-booking__table-status admin-booking__table-status--canceled">Rejected</div>
+                          )}
+                          {(hotel.status.toString() === '4') && (
                             <div className="admin-booking__table-status admin-booking__table-status--canceled">Canceled</div>
                           )}
                         </td>
