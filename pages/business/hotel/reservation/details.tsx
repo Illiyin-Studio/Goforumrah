@@ -98,6 +98,17 @@ const ReservationDetails = () => {
                 <SVGIcon src={Icons.Download} width={18} height={18} />
               </button>
             </div>
+            {/* the other one notification is "admin-reservation__notification--danger" */}
+            <div className="admin-reservation__notification admin-reservation__notification--success">
+              <div className="admin-reservation__notification-wrapper">
+                {/* the other one notification icon is "admin-reservation__notification-icon--danger" */}
+                <div className="admin-reservation__notification-icon admin-reservation__notification-icon--success">
+                  <SVGIcon src={Icons.CheckRoundedGreen} width={24} height={24} />
+                </div>
+                {/* add class for danger caption "admin-reservation__notification--danger" */}
+                <p className='admin-reservation__notification-caption'>The guest has checked-in</p>
+              </div>
+            </div>
             <div className='admin-reservation__content-container'>
               <div className="">
                 <div className="admin-reservation__form row">
@@ -230,12 +241,10 @@ const ReservationDetails = () => {
                     <div className="admin-reservation__form-button">
                       <div className="admin-reservation__form-reservation">
                         <p className="admin-reservation__title-bold">Update this reservation</p>
-                        <a href="#popup">
-                          <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation"> Mark as Check-in </button>
-                        </a>
-                        <a href="#popupNoShow">
-                          <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation">Mark as no-show</button>
-                        </a>
+                        <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation admin-reservation__button-reservation--out"> Mark as Check-in </button>
+                        <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation admin-reservation__button-reservation--disabled" disabled> Print this page</button>
+                        <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation" data-bs-toggle="modal" data-bs-target="#CheckInModal"> Mark as Check-in </button>
+                        <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation" data-bs-toggle="modal" data-bs-target="#NoShowModal">Mark as no-show</button>
                         <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation">Change reservation date & price</button>
                         <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation">Report guest misconduct</button>
                         <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation">Print this page</button>
@@ -311,21 +320,25 @@ const PopupCheckIn = ({ idHotelBooking, onStatusUpdate, statusReservation })  =>
 
   
   return (
-    <div className="company-detail__popup" id='popup'>
-      <div className="company-detail__popup-form">
-        <div className="company-detail__popup-form-content">
-          <BlurPlaceholderImage className='' alt='image' src={iconCheck} width={72} height={72} />
-          <div className="company-detail__popup-contents">
-            <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">Mark as Check-In ?</h3>
-            <p className="company-detail__content-caption--popup">You want to mark this booking that the customer has checked-in</p>
+    <div  className="modal fade" id="CheckInModal" tabIndex={-1} aria-labelledby="CheckInModalLabel" aria-hidden="true">
+      <div className="modal-dialog cancelation__modal admin-reservation__modal">
+        <div className="modal-content admin-reservation__modal-content">
+          <div className="admin-reservation__modal-wrapper">
+            <div className="admin-reservation__notification-icon admin-reservation__notification-icon--success">
+              <SVGIcon src={Icons.CheckRoundedGreen} width={48} height={48} />
+            </div>
+            <div className="company-detail__popup-contents">
+              <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">Mark as Check-In ?</h3>
+              <p className="company-detail__content-caption--popup">You want to mark this booking that the customer has checked-in</p>
+            </div>
           </div>
-        </div>
-        <div className='company-detail__button-list-group row'>
-          <a href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-            <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Cancel</button>
-          </a>
-          <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-            <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form' onClick={handleSubmit}>Yes, Mark as Check-In</button>
+          <div className='company-detail__button-list-group row'>
+            <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+              <button type='button' data-bs-dismiss="modal" className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Cancel</button>
+            </div>
+            <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+              <button type='button' data-bs-dismiss="modal" className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form' onClick={handleSubmit}>Yes, Mark as Check-In</button>
+            </div>
           </div>
         </div>
       </div>
@@ -362,12 +375,11 @@ const PopupNoShow = ({ idHotelBooking, room_type, onStatusUpdate, statusReservat
     }
   };
   return (
-    <div className="company-detail__popup" id='popupNoShow'>
-      <div className="company-detail__popup-form company-detail__popup-form--lg">
-        <div className="company-detail__popup-content company-detail__popup-content--border">
+    <div  className="modal fade" id="NoShowModal" tabIndex={-1} aria-labelledby="NoShowModalLabel" aria-hidden="true">
+      <div className="modal-dialog cancelation__modal admin-reservation__modal admin-reservation__modal--noshow">
+        <div className="modal-content admin-reservation__modal-content-noshow">
           <div className="company-detail__popup-header">
-            <h4 className="company-detail__content-title-heading
-            ">Mark No-Show</h4>
+            <h4 className="company-detail__content-title-heading">Mark No-Show</h4>
             <SVGIcon src={Icons.Cancel} width={20} height={20} className="" color="#616161" />
           </div>
           <div className="company-detail__popup-content-form">
@@ -384,13 +396,13 @@ const PopupNoShow = ({ idHotelBooking, room_type, onStatusUpdate, statusReservat
               </div>
             </div>
           </div>
-        </div>
-        <div className='company-detail__button-list-group company-detail__button-list-group--no-show row'>
-          <a href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-            <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Cancel</button>
-          </a>
-          <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-            <button type='button' className='button goform-button goform-button--fill-red goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form' onClick={handleSubmit}>Yes, Mark as no-show</button>
+          <div className='company-detail__button-list-group company-detail__button-list-group--no-show row'>
+            <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+              <button type='button' data-bs-dismiss="modal" className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Cancel</button>
+            </div>
+            <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+              <button type='button' data-bs-dismiss="modal" className='button goform-button goform-button--fill-red goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form' onClick={handleSubmit}>Yes, Mark as no-show</button>
+            </div>
           </div>
         </div>
       </div>

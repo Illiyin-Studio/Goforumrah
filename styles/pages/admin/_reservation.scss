@@ -229,6 +229,25 @@
         width: 100%;
         @extend .fs-base;
         font-weight: $font-weight-bold;
+
+        &--out{
+            color: $white !important;
+            background-color: $neutral-subtle !important;
+            border: 1px solid $neutral-subtle !important;
+
+            &:hover,
+            &:active{
+                background-color: $neutral-subtle !important;
+                border: 1px solid $neutral-subtle !important;
+                opacity: .75;
+            }
+        }
+
+        &--disabled{
+            border: 1.5px solid $neutral-input !important;
+            background-color: $white !important;
+            color: $neutral-subtle !important;
+        }
     }
 
     &__button-center{
@@ -263,6 +282,83 @@
         &-label{
             color: $neutral-secondary;
             font-weight: 500;
+        }
+    }
+
+    // notification
+
+    &__notification{
+        padding: toRem(24);
+        border: 1px solid;
+        border-radius: 12px;
+
+        &--success{
+            background-color: $green-06;
+            border-color: $green-03;
+        }
+
+        &--danger{
+            border-color: $danger-border;
+            background-color: $danger-surface;
+        }
+
+        &-wrapper{
+            display: flex;
+            gap: toRem(20);
+            align-items: center;
+        }
+
+        &-icon{
+            padding: toRem(12);
+            border-radius: 50%;
+            width: fit-content;
+
+            &--success{background-color: $green-05;}
+            &--danger{background-color: $white;}
+        }
+
+        &-caption{
+            @extend .fs-xl;
+            color: $neutral-primary;
+            font-weight: 600;
+            line-height: 26px;
+
+            &--danger{background-color: $danger-main !important;}
+        }
+    }
+
+    //modal
+
+    &__modal{
+        max-width: toRem(604);
+        width: 100%;
+
+        &--noshow{
+            max-width: toRem(642);
+        }
+        
+        &-content{
+            padding: toRem(24);
+            background-color: $white;
+            display: flex;
+            flex-direction: column;
+            gap: toRem(40);
+        }
+
+        &-content-noshow{
+            padding: toRem(24);
+            background-color: $white;
+            display: flex;
+            flex-direction: column;
+            gap: toRem(24);
+        }
+
+        &-wrapper{
+            padding: toRem(24);
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            gap: toRem(32);
         }
     }
 }
