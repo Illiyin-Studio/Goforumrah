@@ -53,6 +53,7 @@ export enum Icons {
   DoubleChevronRight = "/images/icons/double_chevron_right.svg",
   Disabled = "/images/icons/disabled_icon.svg",
   Eye = "/images/icons/eye_icon.svg",
+  EyeSlash = "/images/icons/eye_slash_icon.svg",
   Facebook = "/images/icons/facebook_icon.svg",
   FacebookColored = "/images/icons/facebook_colored_icon.svg",
   FaceMask = "/images/icons/face_mask_icon.svg",
