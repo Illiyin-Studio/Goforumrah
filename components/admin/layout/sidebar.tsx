@@ -73,7 +73,11 @@ const Sidebar = () => {
           <SVGIcon src={Icons.Mail} width={20} height={20} />
           <span>Emails</span>
         </Link>
-        <Link href={'/admin/account-settings'} className={`admin-sidebar-menu ${pathname === '/admin/account-settings' ? 'active' : ''}`}>
+        <Link href={'/admin/blog'} className={`admin-sidebar-menu ${pathname.includes('/admin/blog') ? 'active' : ''}`}>
+          <SVGIcon src={Icons.Articles} width={20} height={20} />
+          <span>Blog</span>
+        </Link>
+        <Link href={'/admin/settings'} className={`admin-sidebar-menu ${pathname === '/admin/settings' ? 'active' : ''}`}>
           <SVGIcon src={Icons.Setting} width={20} height={20} />
           <span>Account Settings</span>
         </Link>
