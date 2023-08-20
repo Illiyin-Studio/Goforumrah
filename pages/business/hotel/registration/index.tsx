@@ -11,41 +11,12 @@ import useFetch from '@/hooks/useFetch'
 import { HotelCategory } from '@/types/types'
 import { useSession } from 'next-auth/react'
 
-import SelectCategory from '@/components/pages/business/hotel/registration'
-import BasicInfo from '@/components/pages/business/hotel/registration/basicInfo'
-import LayoutPricing from '@/components/pages/business/hotel/registration/layoutPricing'
-import Facilities from '@/components/pages/business/hotel/registration/facilities'
-import Amenities from '@/components/pages/business/hotel/registration/amenities'
-import Photos from '@/components/pages/business/hotel/registration/photos'
-import Policies from '@/components/pages/business/hotel/registration/policies'
-import Payment from '@/components/pages/business/hotel/registration/payment'
-
-enum Step {
-  BasicInfo = 'basic-info',
-  Layout = 'layout',
-  Facilities = 'facilities',
-  Amenities = 'amenities',
-  Photo = 'photo',
-  Policies = 'policies',
-  Payment = 'payment',
-}
-
-type StepKey = keyof typeof Step
-type StepValue = typeof Step[StepKey]
-const stepKeys = getEnumAsArray(Step)
-
 interface IProps {
-  step: StepKey
-}
-
-interface FormData {
-  id_hotel_category?: number
 }
 
 const HotelRegistration = (props: IProps) => {
   const router = useRouter()
   const { data, status } = useSession()
-  const currentStep: StepValue = router.query?.s as StepValue
 
   const { ok: isCategoriesOK, data: categories, loading: isCategoriesLoading }: {
     loading: boolean
@@ -55,36 +26,6 @@ const HotelRegistration = (props: IProps) => {
   } = useFetch('/hotel-category/show', 'POST', null, true)
   const [selectedCategory, setSelectedCategory] = useState<number>(-1) // Index of categories
 
-  const formData: FormData = {
-
-  }
-
-  const handlePreviousStep = () => {
-    const currentStepIndex = stepKeys.findIndex(key => Step[key] === currentStep)
-
-    if (!(currentStepIndex > 0)) return
-
-    router.push({
-      pathname: router.pathname,
-      query: currentStepIndex === 0 ? {} : {
-        s: Step[stepKeys[currentStepIndex - 1]]
-      }
-    })
-  }
-
-  const handleNextStep = () => {
-    const currentStepIndex = stepKeys.findIndex((key) => Step[key] === currentStep)
-
-    if (!(currentStepIndex >= -1 && currentStepIndex < stepKeys.length - 1)) return
-
-    router.push({
-      pathname: router.pathname,
-      query: {
-        s: Step[stepKeys[currentStepIndex + 1]]
-      }
-    })
-  }
-
   return (
     <Layout>
       <Navbar showHelp={false} hideAuthButtons={true} />
@@ -92,50 +33,62 @@ const HotelRegistration = (props: IProps) => {
         <div className='d-flex flex-column align-items-center justify-content-center text-center' style={{ minHeight: 'calc(100vh - 80px)' }}>Loading...</div>
       ) : (
         <>
-          {!currentStep ? (
-            <SelectCategory
-              loading={isCategoriesLoading}
-              categories={categories as HotelCategory[] | null}
-              selectedIndex={selectedCategory}
-              onUpdateSelectedIndex={(index) => setSelectedCategory(index)}
-              onSubmit={() => {
-                if (selectedCategory > -1) handleNextStep()
-              }}
-            />
+          {isCategoriesLoading ? (
+            <div className='d-flex flex-column align-items-center justify-content-center text-center' style={{ minHeight: 'calc(100vh - 80px)' }}>Loading...</div>
           ) : (
-            <>
-              {currentStep === Step.BasicInfo && (
-                <BasicInfo
-                  categoryId={selectedCategory > -1 ? categories[selectedCategory].id_hotel_category : -1}
-                  userName={data.user.name}
-                  onCancel={() => handlePreviousStep()}
-                  onSubmit={() => handleNextStep()}
-                />
-              )}
-              {currentStep === Step.Layout && (
-                <LayoutPricing
-                  categoryId={selectedCategory > -1 ? categories[selectedCategory].id_hotel_category : -1}
-                  userName={data.user.name}
-                  onCancel={() => handlePreviousStep()}
-                  onSubmit={() => handleNextStep()}
-                />
-              )}
-              {currentStep === Step.Facilities && (
-                <Facilities />
-              )}
-              {currentStep === Step.Amenities && (
-                <Amenities />
-              )}
-              {currentStep === Step.Photo && (
-                <Photos />
-              )}
-              {currentStep === Step.Policies && (
-                <Policies />
-              )}
-              {currentStep === Step.Payment && (
-                <Payment />
-              )}
-            </>
+            <div className='hotel-dashboard hotel-dashboard--grey-background hotel-dashboard--remove-height hotel-dashboard__select-category'>
+              <div className='hotel-dashboard__select-category-title'>
+                <div className='container'>
+                  <div className='row align-items-center'>
+                    <div className='col-xl-2 col-lg-2 col-md-3'>
+                      <div className='hotel-dashboard__nav'>
+                        <Link className='hotel-dashboard__nav-link' href='/business/hotel/empty'>
+                          <BlurPlaceholderImage className='hotel-dashboard__nav-image' alt='image' src={categoryBack} width={20} height={20} />
+                          Back
+                        </Link>
+                      </div>
+                    </div>
+                    <div className='col-xl-10 col-lg-10 col-md-9'>
+                      <div className='hotel-dashboard__nav-title'>
+                        <h3 className='hotel-dashboard__nav-title-heading'>Select your category</h3>
+                        <p>From the list below, which property category is the best fit for your place?</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className='hotel-dashboard__select-category-list'>
+                <div className='container'>
+                  <div className='row'>
+                    {!!categories?.length && categories.map(({ id_hotel_category, name, icon, detail }, index) => (
+                      <div key={`hotel-category-${index}`} className='col-xl-3 col-lg-3 col-md-6 hotel-category-card'>
+                        <div
+                          onClick={() => setSelectedCategory(index)}
+                          className={`hotel-category-card__box ${index === selectedCategory ? 'selected' : ''}`}
+                          style={{ cursor: 'pointer' }}
+                        >
+                          <div className='hotel-category-card__thumbnail'>
+                            <BlurPlaceholderImage className='hotel-category-card__thumbnail-image' alt={name} src={icon} width={72} height={72} />
+                          </div>
+                          <h5 className='hotel-category-card__title'>{name}</h5>
+                          <p className='hotel-category-card__caption'>{detail}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className='row'>
+                    <div className='col-12'>
+                      <div className='hotel-dashboard__button-list'>
+                        <Link href='/business/hotel/empty' className='button goform-button goform-button--outline-green hotel-dashboard__button-list-item'>Cancel</Link>
+                        <button
+                          onClick={() => selectedCategory > -1 && router.push(`/business/hotel/registration/${categories[selectedCategory].id_hotel_category}`,)}
+                          type='button' className='button goform-button goform-button--fill-green hotel-dashboard__button-list-item'>Continue</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           )}
         </>
       )}

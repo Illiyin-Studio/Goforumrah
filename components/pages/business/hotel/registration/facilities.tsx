@@ -1,31 +1,44 @@
 import React, { useState } from 'react'
 import { BlurPlaceholderImage } from '@/components/elements/images'
-import categoryBack from '@/assets/images/arrow_left_green.svg'
-import hotelImage from '@/assets/images/hotel_category.png'
 import Link from 'next/link'
 import alertInfo from '@/assets/images/alert_info.svg'
-import SVGIcon from '@/components/elements/icons'
-import { Icons } from '@/types/enums'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
-
-import payment1 from '@/assets/images/hotel_payment_image_1.svg'
-import payment2 from '@/assets/images/hotel_payment_image_2.svg'
-import payment3 from '@/assets/images/hotel_payment_image_3.svg'
-import payment4 from '@/assets/images/hotel_payment_image_4.svg'
-import payment5 from '@/assets/images/hotel_payment_image_5.svg'
-import payment6 from '@/assets/images/hotel_payment_image_6.svg'
-import payment7 from '@/assets/images/hotel_payment_image_7.svg'
-import payment8 from '@/assets/images/hotel_payment_image_8.svg'
-import { HotelCategory } from '@/types/types'
-import { RFHInput, RFHSelect, RFHSelectAndInput, RFHTextarea } from '@/components/forms/fields'
-import PhoneInput, { getCountries, getCountryCallingCode, parsePhoneNumber } from 'react-phone-number-input/input'
-import { CountryCode } from 'libphonenumber-js/types'
+import { RFHSelect } from '@/components/forms/fields'
+import { getCountries } from 'react-phone-number-input'
 import countryLabels from 'react-phone-number-input/locale/en.json'
-import { callAPI } from '@/lib/axiosHelper'
+import SVGIcon from '@/components/elements/icons'
+import { Icons } from '@/types/enums'
 
-const Facilities = () => {
+interface FacilitiesProps {
+  id: number
+  onCancel: () => void
+  onSubmit: () => void
+}
+
+const Facilities = ({ id, onCancel, onSubmit }: FacilitiesProps) => {
+  const fieldShapes = {
+    parking: yup.string().required('Parking is required'),
+    breakfast: yup.string().required('Breakfast is required'),
+  }
+
+  const schema = yup.object().shape(fieldShapes)
+
+  const [languages, setLanguages] = useState<string[]>([''])
+
+  const [loading, setLoading] = useState<boolean>(false)
+  const [error, setError] = useState<string>()
+  const { register, handleSubmit, reset, formState: { errors, isValid }, getValues, setValue, clearErrors, setError: setFieldError } = useForm({ resolver: yupResolver(schema) })
+
+  // Submit and validate whether is valid or invalid
+  // We will need more logic because of step method & grouped form
+  const onFormSubmit = async (values) => {
+    // setConfirm(true)
+
+    return onSubmit()
+  }
+
   return (
     <div className='hotel-registration'>
       <div className='hotel-registration__step'>
@@ -34,19 +47,13 @@ const Facilities = () => {
             <div className='col'>
               <ul className="hotel-registration__step-list">
                 <li className="hotel-registration__step-list-item hotel-registration__step-list-item--visited">
-                  <Link href='/business/hotel/registration/basicinfo/'>
-                    <span className='hotel-registration__step-number hotel-registration__step-number--visited'>1</span> Basic info
-                  </Link>
+                  <span className='hotel-registration__step-number hotel-registration__step-number--visited'>1</span> Basic info
                 </li>
                 <li className="hotel-registration__step-list-item hotel-registration__step-list-item--visited">
-                  <Link href='/business/hotel/registration/layoutpricing/'>
-                    <span className='hotel-registration__step-number hotel-registration__step-number--visited'>2</span> Layout
-                  </Link>
+                  <span className='hotel-registration__step-number hotel-registration__step-number--visited'>2</span> Layout
                 </li>
                 <li className="hotel-registration__step-list-item hotel-registration__step-list-item--active">
-                  <Link href='/business/hotel/registration/facilities/'>
-                    <span className='hotel-registration__step-number hotel-registration__step-number--active'>3</span> Facilities
-                  </Link>
+                  <span className='hotel-registration__step-number hotel-registration__step-number--active'>3</span> Facilities
                 </li>
                 <li className="hotel-registration__step-list-item">
                   <span className='hotel-registration__step-number'>4</span> Amenities
@@ -78,7 +85,7 @@ const Facilities = () => {
                 <BlurPlaceholderImage className='goform-alert-image' alt='image' src={alertInfo} width={28} height={28} />
                 <p>After you complete registration you'll be able to make changes to your listing before it goes live</p>
               </div>
-              <form>
+              <form onSubmit={handleSubmit(onFormSubmit, onFormSubmit)}>
                 <div className='hotel-registration__content-form'>
                   <p className='hotel-registration__content-form-title'>Parking</p>
                   <div className='goform-alert hotel-registration__content-alert'>
@@ -87,14 +94,16 @@ const Facilities = () => {
                   </div>
                   <div className='goform-group'>
                     <label htmlFor="propertyName" className="form-label goform-label">Available Parking</label>
-                    <select className="form-select goform-select" aria-label="star rating select">
-                      <option value={0}>---</option>
-                      <option value={1}>10</option>
-                      <option value={2}>20</option>
-                      <option value={3}>30</option>
-                      <option value={4}>40</option>
-                      <option value={5}>50</option>
-                    </select>
+                    <RFHSelect
+                      register={register('parking')}
+                      onChange={(e) => setValue('parking', e.target.value, { shouldValidate: true })}
+                      error={errors.parking?.message.toString()}
+                    >
+                      <option value={''}>---</option>
+                      <option value={'No'}>No</option>
+                      <option value={'Yes, Paid'}>Yes, Paid</option>
+                      <option value={'Yes, Free'}>Yes, Free</option>
+                    </RFHSelect>
                   </div>
                 </div>
 
@@ -102,35 +111,49 @@ const Facilities = () => {
                   <p className='hotel-registration__content-form-title'>Breakfast</p>
                   <div className='goform-group'>
                     <label htmlFor="propertyName" className="form-label goform-label">Available Breakfast</label>
-                    <select className="form-select goform-select" aria-label="star rating select">
-                      <option value={0}>---</option>
-                      <option value={1}>Breads</option>
-                      <option value={2}>French Fries</option>
-                      <option value={3}>Coffee</option>
-                      <option value={4}>Tea</option>
-                      <option value={5}>Fried Rice</option>
-                    </select>
+                    <RFHSelect
+                      register={register('breakfast')}
+                      onChange={(e) => setValue('breakfast', e.target.value, { shouldValidate: true })}
+                      error={errors.breakfast?.message.toString()}
+                    >
+                      <option value={''}>---</option>
+                      <option value={'Yes'}>Yes</option>
+                      <option value={'No'}>No</option>
+                    </RFHSelect>
                   </div>
                 </div>
 
                 <div className='hotel-registration__content-form'>
                   <p className='hotel-registration__content-form-title'>Languages Spoken</p>
-                  <label htmlFor="propertyName" className="form-label goform-label">Languages</label>
-                  <div className='goform-group row hotel-registration__facilities-lang'>
-                    <div className='col hotel-registration__facilities-lang-field'>
-                      <select className="form-select goform-select" aria-label="star rating select">
-                        <option value={0}>---</option>
-                        <option value={1}>Breads</option>
-                        <option value={2}>French Fries</option>
-                        <option value={3}>Coffee</option>
-                        <option value={4}>Tea</option>
-                        <option value={5}>Fried Rice</option>
-                      </select>
+                  {languages.map((value, index) => (
+                    <div key={`language-option-${index}`} className='goform-group row'>
+                      <label htmlFor="propertyName" className="form-label goform-label">Languages</label>
+                      <div className='goform-group row align-items-center hotel-registration__facilities-lang'>
+                        <div className='col hotel-registration__facilities-lang-field'>
+                          <RFHSelect>
+                            {getCountries().map((country) => (
+                              <option key={country} value={country} selected={value === countryLabels[country]}>
+                                {countryLabels[country]}
+                              </option>
+                            ))}
+                          </RFHSelect>
+                        </div>
+                        <div className='col hotel-registration__facilities-lang-colbutton'>
+                          {index !== languages.length - 1 ? (
+                            <div
+                              onClick={() => setLanguages(languages.filter((_, i) => i !== index))}
+                              style={{ cursor: 'pointer' }}>
+                              <SVGIcon src={Icons.Trash} width={22} height={22} color='#CA3232' />
+                            </div>
+                          ) : (
+                            <button
+                              onClick={() => setLanguages([...languages, ''])}
+                              type="button" className='button goform-button goform-button--outline-green hotel-registration__facilities-lang-button'>+ Add another language</button>
+                          )}
+                        </div>
+                      </div>
                     </div>
-                    <div className='col hotel-registration__facilities-lang-colbutton'>
-                      <button className='button goform-button goform-button--outline-green hotel-registration__facilities-lang-button'>+ Add another language</button>
-                    </div>
-                  </div>
+                  ))}
                 </div>
 
                 <div className='hotel-registration__content-form'>

@@ -6,6 +6,8 @@ import SVGIcon from "@/components/elements/icons"
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import { Icons, Images } from "@/types/enums"
 import Link from "next/link"
+import { getSession } from "next-auth/react"
+import { callAPI } from "@/lib/axiosHelper"
 
 export default function Dashboard() {
   const tabs = {
@@ -621,4 +623,21 @@ export default function Dashboard() {
       </InnerLayout>
     </Layout>
   )
+}
+
+export const getServerSideProps = async (ctx) => {
+  const session = await getSession(ctx)
+
+  const { ok, data } = await callAPI('/hotel/list-property', 'POST', { id_hotel_business: session?.user?.id }, true)
+
+  if (ok && data?.length) {
+    return { props: {} }
+  } else {
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/business/hotel/empty',
+      },
+    }
+  }
 }
