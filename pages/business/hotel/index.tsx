@@ -1,6 +1,5 @@
-import React, {useEffect} from "react"
+import React, { useEffect } from "react"
 import { useRouter } from 'next/router'
-import { callAPI } from '@/lib/axiosHelper'
 import Layout from "@/components/layout"
 import InnerLayout from "@/components/business/hotel/layout"
 import { useState } from "react"
@@ -77,9 +76,9 @@ export default function Dashboard() {
     const formattedTime = time.toLocaleString('en-US', { hour: 'numeric', minute: 'numeric', hour12: true });
     return formattedTime;
   };
-    
+
   useEffect(() => {
-    const fetchDataDeparture = async () => {         
+    const fetchDataDeparture = async () => {
       const payload = {
         id_hotel: 1,
         reservation_type: null,
@@ -87,9 +86,9 @@ export default function Dashboard() {
         date_to: "2023-12-31",
         search: null
       }
-    
+
       try {
-        const { status, data, ok, error } = await callAPI('/hotel-business-reservation/show', 'POST', payload, true)    
+        const { status, data, ok, error } = await callAPI('/hotel-business-reservation/show', 'POST', payload, true)
         console.log(status, data, ok, error)
         if (data) {
           // Update the tabs object with the fetched data
@@ -203,7 +202,7 @@ export default function Dashboard() {
                       key={index}
                       className={`btn admin-business ${tab === selectedTab ? 'active' : ''}`}
                       onClick={() => setSelectedTab(tab)}>
-                      {tab} 
+                      {tab}
                       <span className={`data-new-total ${tab === 'Arrival' ? 'visible' : 'hidden'}`}>
                         {tab === 'Arrival' ? 1 : undefined}
                       </span>
@@ -625,7 +624,7 @@ export default function Dashboard() {
                 </div>
               </div>
             </div>
-            
+
             {latestBooking['data'].map((data, index) => (
               <div className="admin-latest-business__content" key={index}>
                 <div className="admin-latest-business__content-img">
