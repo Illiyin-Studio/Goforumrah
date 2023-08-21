@@ -712,6 +712,6 @@ label {
 
   input {
     @extend .form-control;
-    padding-left: toRem(92);
+    padding-left: toRem(92) !important;
   }
 }
