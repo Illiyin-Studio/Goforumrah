@@ -69,6 +69,10 @@ const Sidebar = () => {
           <SVGIcon src={Icons.User} width={20} height={20} />
           <span>Customer</span>
         </Link>
+        <Link href={'/admin/agent'} className={`admin-sidebar-menu ${pathname === '/admin/agent' ? 'active' : ''}`}>
+          <SVGIcon src={Icons.User} width={20} height={20} />
+          <span>Agent</span>
+        </Link>
         <Link href={'/admin/emails'} className={`admin-sidebar-menu ${pathname === '/admin/emails' ? 'active' : ''}`}>
           <SVGIcon src={Icons.Mail} width={20} height={20} />
           <span>Emails</span>
@@ -77,9 +81,9 @@ const Sidebar = () => {
           <SVGIcon src={Icons.Articles} width={20} height={20} />
           <span>Blog</span>
         </Link>
-        <Link href={'/admin/settings'} className={`admin-sidebar-menu ${pathname === '/admin/settings' ? 'active' : ''}`}>
+        <Link href={'/admin/setting'} className={`admin-sidebar-menu ${pathname === '/admin/setting' ? 'active' : ''}`}>
           <SVGIcon src={Icons.Setting} width={20} height={20} />
-          <span>Account Settings</span>
+          <span>Setting</span>
         </Link>
       </div>
     </div>
