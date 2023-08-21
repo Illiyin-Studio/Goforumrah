@@ -42,40 +42,32 @@ const AddLocation = () => {
                         </div>
                       </div>
                     </div>
-                    <div className="add-location__content-form col-xl-8 col-lg-8 col-md-8 col-sm-12">
-                      <p className="add-location__content-title">Your location</p>
+                    <div className="company-detail__content-form col-xl-8 col-lg-8 col-md-8 col-sm-12">
                       <div className='goform-group row'>
-                        <div className='col-xl-12 col-lg-12 col-md-12 col-sm-12 add-location__content-label'>
-                          <label htmlFor="smookingPolicy" className="form-label goform-label">Address Line 1</label>
-                          <input type="text" placeholder='Enter your address line 1' className="form-control goform-input" id="addressLine1" aria-describedby="addressLine1Help" />
+                        <div className='col-xl-5 col-lg-5 col-md-5 col-sm-5 company-detail__content-label'>
+                          <label htmlFor="locationName" className="form-label goform-label">Location name</label>
+                          <input type="text" placeholder='Jeddah' className="form-control goform-input goform-input--active" id="locationName" aria-describedby="locationNameHelp" />
                         </div>
-                        <div className='col-xl-12 col-lg-12 col-md-12 col-sm-12 add-location__content-label'>
-                          <label htmlFor="smookingPolicy" className="form-label goform-label">Address Line 2</label>
-                          <input type="text" placeholder='Enter your address line 2' className="form-control goform-input" id="addressLine2" aria-describedby="addressLine2Help" />
+                        <div className="col-xl-7 col-lg-7 col-md-7 col-sm-7"></div>
+                        <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 company-detail__content-label'>
+                          <label htmlFor="addressLine" className="form-label goform-label">Address line</label>
+                          <input type="text" placeholder='Corniche Street, Al Shatie District' className="form-control goform-input goform-input--active" id="addressLine" aria-describedby="addressLineHelp" />
                         </div>
-                        <div className='col-xl-12 col-lg-12 col-md-12 col-sm-12 add-location__content-label'>
-                          <label htmlFor="smookingPolicy" className="form-label goform-label">Direction to location</label>
-                          <input type="text" placeholder='Ex : Our reception desk is on the left hand side of the car park as you come in the main gate' className="form-control goform-input goform-input__desc" id="directionLocation" aria-describedby="directionLocationHelp" />
+                        <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 company-detail__content-label'>
+                          <label htmlFor="city" className="form-label goform-label">City</label>
+                          <input type="text" placeholder='Jeddah' className="form-control goform-input goform-input--active" id="city" aria-describedby="cityHelp" />
                         </div>
-                        <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 add-location__content-label'>
-                          <label htmlFor="smookingPolicy" className="form-label goform-label">Town/City/Region</label>
-                          <input type="text" placeholder='Enter your Town/City/Region' className="form-control goform-input" id="location" aria-describedby="locationHelp" />
+                        <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 company-detail__content-label'>
+                          <label htmlFor="Passcode" className="form-label goform-label">Passcode</label>
+                          <input type="text" placeholder='23415' className="form-control goform-input goform-input--active" id="passcode" aria-describedby="passcodeHelp" />
                         </div>
-                        <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 add-location__content-label'>
-                          <label htmlFor="smookingPolicy" className="form-label goform-label">Postcode</label>
-                          <input type="text" placeholder='Enter your Postcode' className="form-control goform-input" id="postcode" aria-describedby="postcodeHelp" />
+                        <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 company-detail__content-label'>
+                          <label htmlFor="city" className="form-label goform-label">City</label>
+                          <input type="text" placeholder='Jeddah' className="form-control goform-input goform-input--active" id="city" aria-describedby="cityHelp" />
                         </div>
-                        <div className="col-xl-6 col-lg-6 col-md-6 col-sm-6 add-location__content-label">
-                          <label htmlFor="userName" className="form-label goform-label signup-business__form-label">Phone number</label>
-                          <div className="input-group goform-dropdown-phone signup-business__form-dropdown">
-                            <button className="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">+966</button>
-                            <ul className="dropdown-menu">
-                              <li><a className="dropdown-item" href="#">+974</a></li>
-                              <li><a className="dropdown-item" href="#">+971</a></li>
-                            </ul>
-                            <input type="text" placeholder='(888) 888-8888' className="form-control" aria-label="Phone Number" />
-                          </div>
-                        </div>
+                      </div>
+                      <div className="add-location__map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d475323.9790895042!2d39.2111492!3d21.450123!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c3d01fb1137e59%3A0xe059579737b118db!2sJeddah%20Arab%20Saudi!5e0!3m2!1sid!2sid!4v1686900578131!5m2!1sid!2sid" width="787" height="285" loading="lazy"></iframe>
                       </div>
                     </div>
                     <div className="col-xl-4 col-lg-4 col-md-4 col-sm-12"></div>

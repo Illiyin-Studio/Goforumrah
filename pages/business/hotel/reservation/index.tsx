@@ -8,6 +8,8 @@ import SVGIcon from "@/components/elements/icons"
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import { Icons, Images } from "@/types/enums"
 import Link from "next/link"
+import moment from 'moment';
+import { DateRange, Calendar, Range } from 'react-date-range';
 
 export default function Reservation() {
   const router = useRouter();
@@ -15,6 +17,11 @@ export default function Reservation() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled'];
+
+  const [showDateInDropdown, setShowDateInDropdown] = useState<boolean>(false)
+  const [showDateOutDropdown, setShowDateOutDropdown] = useState<boolean>(false)
+  const [dateIn, setDateIn] = useState<Date>(null)
+  const [dateOut, setDateOut] = useState<Date>(null)
 
   const [tabs, setTabs] = useState({
     'Reservation': [
@@ -93,6 +100,7 @@ export default function Reservation() {
       notFound: true,
     }
   }
+
   return (
     <Layout>
       <InnerLayout>
@@ -118,23 +126,39 @@ export default function Reservation() {
                   <option value={3}>Kings Type</option>
                 </select>
               </div>
-              <div className='company-detail__content-label--reservation'>
-                <label htmlFor="propertyName" className="admin-business__content-desc">Date-from</label>
-                <select className="form-select goform-select goform-select--reservation" aria-label="star rating select">
-                  <option value={0}>Day of arrival</option>
-                  <option value={1}></option>
-                  <option value={2}></option>
-                  <option value={3}></option>
-                </select>
+              <div className="goform-group admin-reservation__datepicker" style={{ margin: 0, width: '100%', maxWidth: 160 }}>
+                <label htmlFor="checkIn" className="admin-reservation__datepicker-label">Check-in</label>
+                <div className={`search-bar__item admin-reservation__item ${showDateInDropdown ? 'search-bar__item--active' : ''}`}>
+                  <div onClick={() => setShowDateInDropdown(true)} className={`search-bar__field admin-reservation__field ${dateIn ? 'has-value' : ''}`} style={{ cursor: 'pointer' }}>
+                    <div>{dateIn ? moment(dateIn).format('ddd, MMM DD') : 'Date'}</div>
+                    <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                  </div>
+                  <DropdownMenu show={showDateInDropdown} setShow={setShowDateInDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+                    <Calendar
+                      months={1}
+                      direction="horizontal"
+                      date={dateIn}
+                      onChange={dateIn => setDateIn(dateIn)}
+                    />
+                  </DropdownMenu>
+                </div>
               </div>
-              <div className='company-detail__content-label--reservation'>
-                <label htmlFor="propertyName" className="admin-business__content-desc">Date-to</label>
-                <select className="form-select goform-select" aria-label="star rating select">
-                  <option value={0}>Day of arrival</option>
-                  <option value={1}></option>
-                  <option value={2}></option>
-                  <option value={3}></option>
-                </select>
+              <div className="goform-group admin-reservation__datepicker" style={{ margin: 0, width: '100%', maxWidth: 160 }}>
+                <label htmlFor="checkIn" className="admin-reservation__datepicker-label">Check-out</label>
+                <div className={`search-bar__item admin-reservation__item ${showDateOutDropdown ? 'search-bar__item--active' : ''}`}>
+                  <div onClick={() => setShowDateOutDropdown(true)} className={`search-bar__field admin-reservation__field ${dateOut ? 'has-value' : ''}`} style={{ cursor: 'pointer' }}>
+                    <div>{dateOut ? moment(dateOut).format('ddd, MMM DD') : 'Date'}</div>
+                    <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                  </div>
+                  <DropdownMenu show={showDateOutDropdown} setShow={setShowDateOutDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+                    <Calendar
+                      months={1}
+                      direction="horizontal"
+                      date={dateOut}
+                      onChange={dateOut => setDateOut(dateOut)}
+                    />
+                  </DropdownMenu>
+                </div>
               </div>
               <div className='company-detail__content-label--reservation-input'>
                 <label htmlFor="search" className="admin-business__content-desc">Search</label>
@@ -187,12 +211,18 @@ export default function Reservation() {
                         </td>
                         <td>
                           {(hotel.status.toString() === '0') && (
-                            <div className="admin-booking__table-status admin-booking__table-status--waiting">Waiting</div>
+                            <div className="admin-booking__table-status admin-booking__table-status--waiting">Need to fill out the Payment Form</div>
                           )}
                           {(hotel.status.toString() === '1') && (
-                            <div className="admin-booking__table-status admin-booking__table-status--paid">Confirmed</div>
+                            <div className="admin-booking__table-status admin-booking__table-status--waiting">Waiting Payment Verification</div>
                           )}
                           {(hotel.status.toString() === '2') && (
+                            <div className="admin-booking__table-status admin-booking__table-status--paid">Confirmed</div>
+                          )}
+                          {(hotel.status.toString() === '3') && (
+                            <div className="admin-booking__table-status admin-booking__table-status--canceled">Rejected</div>
+                          )}
+                          {(hotel.status.toString() === '4') && (
                             <div className="admin-booking__table-status admin-booking__table-status--canceled">Canceled</div>
                           )}
                         </td>

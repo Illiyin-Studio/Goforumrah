@@ -1,4 +1,5 @@
-input, textarea {
+input,
+textarea {
   width: 100%;
   appearance: none;
   border: none;
@@ -64,7 +65,7 @@ label {
 
 // Plus
 
-.goform-plus{
+.goform-plus {
   border: none;
   background-color: $white;
 }
@@ -83,7 +84,7 @@ label {
   }
 
   &__company,
-  &__box{
+  &__box {
     display: flex;
     padding: toRem(16) toRem(20);
     gap: toRem(12);
@@ -101,19 +102,19 @@ label {
 
 // check in
 
-.goform-check{
+.goform-check {
   padding: toRem(24);
   background-color: $green-06;
   border: 1px solid $green-03;
   border-radius: toRem(12);
 
-  &__content{
+  &__content {
     display: flex;
     gap: toRem(20);
     align-items: center;
   }
 
-  &__icon{
+  &__icon {
     background-color: $green-05;
     padding: toRem(12);
     border-radius: toRem(50);
@@ -122,7 +123,7 @@ label {
 
 // Tips
 
-.goform-tips--mini{
+.goform-tips--mini {
   border: 1px solid $green-03;
   background-color: $green-06;
   border-radius: 12px;
@@ -218,15 +219,24 @@ label {
   background-color: $neutral-light;
   font-weight: 400;
 
-  &__desc{
+  &--active {
+    background-color: $white !important;
+
+    &::placeholder {
+      color: $neutral-primary;
+      font-weight: 500;
+    }
+  }
+
+  &__desc {
     padding-bottom: toRem(124);
   }
 
-  &--modal-block{
+  &--modal-block {
     padding-bottom: toRem(88);
   }
 
-  &--info-description{
+  &--info-description {
     padding-bottom: 7.5rem;
   }
 
@@ -236,8 +246,8 @@ label {
     color: $neutral-subtle;
   }
 
-  &__opening{
-    @include media-breakpoint-down(md){
+  &__opening {
+    @include media-breakpoint-down(md) {
       min-width: toRem(180);
     }
   }
@@ -265,11 +275,11 @@ label {
   background-position: calc(100% - 16px) center;
   background-size: toRem(20);
 
-  &--acc-setting{
+  &--acc-setting {
     background-image: url("../../public/images/icons/percent_icon.svg") !important;
   }
 
-  &--date-birth{
+  &--date-birth {
     background-image: url("../../public/images/icons/calendar_icon.svg") !important;
   }
 
@@ -278,7 +288,7 @@ label {
   }
 }
 
-.goform-dollar{
+.goform-dollar {
   @extend .fs-base;
   background-color: $neutral-light;
   padding: 0.3125rem 0.8rem 0.3215rem 0.2rem;
@@ -333,15 +343,15 @@ label {
     @extend .fs-base;
     font-weight: 400;
 
-    &--acc{
-      padding: 0.975rem  1rem !important;
+    &--acc {
+      padding: 0.975rem 1rem !important;
     }
   }
 }
 
 // search input 
 
-.goform-search{
+.goform-search {
   padding: toRem(13) toRem(16) !important;
   background-color: $neutral-light;
   border: none;
@@ -370,11 +380,11 @@ label {
     }
   }
 
-  &--fill-red{
+  &--fill-red {
     background-color: $danger-main;
     color: $white;
 
-    &:hover{
+    &:hover {
       background-color: $danger-hover;
     }
   }
@@ -413,12 +423,12 @@ label {
     }
   }
 
-  &--outline-brown{
+  &--outline-brown {
     background-color: $neutral-subtle;
     color: $white;
     border-color: $neutral-subtle;
 
-    &:hover{
+    &:hover {
       background-color: $neutral-secondary;
       border-color: $neutral-secondary;
       color: $white;
@@ -428,14 +438,14 @@ label {
 
 // icon close
 
-.goform-close{
+.goform-close {
   padding: toRem(12);
   border-radius: 120px;
   background-color: #FFF9F9;
 }
 
 // live 
-.goform-live{
+.goform-live {
   background-color: $white;
   border: 2px solid $green-01;
   padding: toRem(12) toRem(24);
@@ -447,32 +457,32 @@ label {
   height: fit-content;
   width: fit-content;
 
-  &__green{
+  &__green {
     background-color: $green-01;
     padding: toRem(14) toRem(28);
     border: none;
   }
 
-  &--borderless{
+  &--borderless {
     border: none;
     padding: 0 !important;
-    
-    &:hover{
+
+    &:hover {
       background-color: $white !important;
     }
 
-    @include media-breakpoint-down(xs-2){
+    @include media-breakpoint-down(xs-2) {
       gap: 0 !important;
     }
   }
 
-  &:hover{
+  &:hover {
     background-color: $neutral-separator;
   }
 }
 
 //Notification
-.goform_notification{
+.goform_notification {
   background-color: #f8f8fd;
   border: 1px solid $info-border;
   border-radius: 12px;
@@ -483,7 +493,7 @@ label {
 // Info
 
 // Save Button
-.goform-save{
+.goform-save {
   background-color: $green-01;
   padding: toRem(12) toRem(28);
   border-radius: 10px;
@@ -713,5 +723,88 @@ label {
   input {
     @extend .form-control;
     padding-left: toRem(92) !important;
+  }
+}
+
+
+// Select and input field
+.form-control-select-and-input {
+  position: relative;
+  @extend .form-control;
+  @include flex(row, center);
+
+  &:focus-within {
+    color: $neutral-primary;
+    border: 1px solid $green-01;
+    box-shadow: 0px 0px 4px rgba(28, 183, 141, 0.22);
+  }
+
+  .form-control-select {
+    position: relative;
+
+    select {
+      position: absolute;
+      top: 0;
+      right: toRem(12);
+      bottom: 0;
+      left: 0;
+      appearance: none;
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      text-indent: 1px;
+      text-overflow: '';
+      opacity: 0;
+
+      &::-ms-expand {
+        display: none;
+      }
+    }
+
+    .form-control-selected {
+      padding-right: toRem(12);
+      white-space: nowrap;
+      user-select: none;
+      pointer-events: none;
+      @extend .fs-base;
+      @extend .fw-semibold;
+      color: $neutral-subtle;
+      border-right: 1px solid $neutral-input;
+      @include flex(row, center);
+
+      &.has-value {
+        color: $neutral-primary;
+      }
+
+      &::after {
+        content: '';
+        flex: none;
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16.25 7.5L10 13.75L3.75 7.5' stroke='%239E9E9E' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+        margin-left: toRem(12);
+      }
+    }
+  }
+
+  input {
+    @extend .form-control;
+    margin-left: toRem(12);
+    flex: 1;
+    width: 100%;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
   }
 }

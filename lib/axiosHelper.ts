@@ -58,7 +58,8 @@ export const callAPI = async (url: string, method: string, data?: any, authorize
       error: null
     }
   }).catch((error) => {
-    if (error?.response?.data?.status_code == 401 && (error?.response?.data?.error == 'tokenExpired' || error?.response?.data?.error == 'tokenInvalid')) {
+    if (error?.response?.data?.status_code == 401 && (error?.response?.data?.error == 'tokenNotFound' || error?.response?.data?.error == 'tokenExpired' || error?.response?.data?.error == 'tokenInvalid')) {
+      error.status = 'Unauthorized'
       signOut()
     }
 

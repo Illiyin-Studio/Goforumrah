@@ -1,6 +1,5 @@
-import React, {useEffect} from "react"
+import React, { useEffect } from "react"
 import { useRouter } from 'next/router'
-import { callAPI } from '@/lib/axiosHelper'
 import Layout from "@/components/layout"
 import InnerLayout from "@/components/business/hotel/layout"
 import { useState } from "react"
@@ -9,6 +8,8 @@ import SVGIcon from "@/components/elements/icons"
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import { Icons, Images } from "@/types/enums"
 import Link from "next/link"
+import { getSession } from "next-auth/react"
+import { callAPI } from "@/lib/axiosHelper"
 
 export default function Dashboard() {
   const router = useRouter();
@@ -75,9 +76,9 @@ export default function Dashboard() {
     const formattedTime = time.toLocaleString('en-US', { hour: 'numeric', minute: 'numeric', hour12: true });
     return formattedTime;
   };
-    
+
   useEffect(() => {
-    const fetchDataDeparture = async () => {         
+    const fetchDataDeparture = async () => {
       const payload = {
         id_hotel: 1,
         reservation_type: null,
@@ -85,9 +86,9 @@ export default function Dashboard() {
         date_to: "2023-12-31",
         search: null
       }
-    
+
       try {
-        const { status, data, ok, error } = await callAPI('/hotel-business-reservation/show', 'POST', payload, true)    
+        const { status, data, ok, error } = await callAPI('/hotel-business-reservation/show', 'POST', payload, true)
         console.log(status, data, ok, error)
         if (data) {
           // Update the tabs object with the fetched data
@@ -201,7 +202,7 @@ export default function Dashboard() {
                       key={index}
                       className={`btn admin-business ${tab === selectedTab ? 'active' : ''}`}
                       onClick={() => setSelectedTab(tab)}>
-                      {tab} 
+                      {tab}
                       <span className={`data-new-total ${tab === 'Arrival' ? 'visible' : 'hidden'}`}>
                         {tab === 'Arrival' ? 1 : undefined}
                       </span>
@@ -623,7 +624,7 @@ export default function Dashboard() {
                 </div>
               </div>
             </div>
-            
+
             {latestBooking['data'].map((data, index) => (
               <div className="admin-latest-business__content" key={index}>
                 <div className="admin-latest-business__content-img">
@@ -674,4 +675,21 @@ export default function Dashboard() {
       </InnerLayout>
     </Layout>
   )
+}
+
+export const getServerSideProps = async (ctx) => {
+  const session = await getSession(ctx)
+
+  const { ok, data } = await callAPI('/hotel/list-property', 'POST', { id_hotel_business: session?.user?.id }, true)
+
+  if (ok && data?.length) {
+    return { props: {} }
+  } else {
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/business/hotel/empty',
+      },
+    }
+  }
 }
