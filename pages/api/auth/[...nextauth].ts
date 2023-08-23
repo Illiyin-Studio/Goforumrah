@@ -9,7 +9,7 @@ const ROLES = {
   customer: 'customer',
   agent: 'agent',
   admin: 'admin',
-  'admin-hotel': 'admin',
+  'admin-hotel': 'hotel-business',
   'admin-car': 'car-business'
 }
 

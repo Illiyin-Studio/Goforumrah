@@ -16,16 +16,24 @@
       background-repeat: no-repeat;
     }
 
-    .form-control,
-    input,
-    textarea,
-    select {
-      border: 1px solid $danger-main !important;
-      padding-right: toRem(46);
+    &:not(.form-control-select-and-input) {
+
+      .form-control,
+      input,
+      textarea,
+      select {
+        border: 1px solid $danger-main !important;
+        padding-right: toRem(46);
+      }
+
+      .form-control-icon {
+        color: $danger-main;
+      }
     }
 
-    .form-control-icon {
-      color: $danger-main;
+    &.form-control-select-and-input {
+      border: 1px solid $danger-main !important;
+      padding-right: toRem(46);
     }
   }
 
@@ -44,16 +52,24 @@
       background-repeat: no-repeat;
     }
 
-    .form-control,
-    input,
-    textarea,
-    select {
-      border: 1px solid $success-main !important;
-      padding-right: toRem(46);
+    &:not(.form-control-select-and-input) {
+
+      .form-control,
+      input,
+      textarea,
+      select {
+        border: 1px solid $success-main !important;
+        padding-right: toRem(46);
+      }
+
+      .form-control-icon {
+        display: none !important;
+      }
     }
 
-    .form-control-icon {
-      display: none !important;
+    &.form-control-select-and-input {
+      border: 1px solid $success-main !important;
+      padding-right: toRem(46);
     }
   }
 }
@@ -85,7 +101,7 @@
   transform: translateY(-50%);
   cursor: pointer;
 
-  & ~ .form-control-field .form-control {
+  &~.form-control-field .form-control {
     padding-right: toRem(46);
   }
 }
