@@ -20,19 +20,19 @@ export default function Dashboard() {
   //For Tabs
   const [tabs, setTabs] = useState({
     'Departure': [
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Annette Black', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Eleanor Pena', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM',  price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Annette Black', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM',  price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Eleanor Pena', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM',  price: '$100.00', status: '0' },
     ],
     'Arrival': [
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Annete Black', room: '5 Bedroom', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Eleanor Pena', room: '5 Bedroom', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', buttonCheck: "Check-in",  price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Annete Black', room: '5 Bedroom', buttonCheck: "Check-in",  price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Eleanor Pena', room: '5 Bedroom', buttonCheck: "Check-in",  price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
     ],
     'StayOver': [
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Annete Black', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Eleanor Pena', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', buttonCheck: "Check-out", date: '31 October', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Annete Black', room: '5 Bedroom', buttonCheck: "Check-out", date: '31 October', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Eleanor Pena', room: '5 Bedroom', buttonCheck: "Check-out", date: '31 October', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super', price: '$100.00', status: '0' },
     ],
   });
   const [latestBooking, setLatestBooking] = useState({
@@ -384,7 +384,7 @@ export default function Dashboard() {
                   <div className="admin-business__arrival-price">
                     <p className="admin-business__arrival-price">{arrival.price}</p>
                   </div>
-                  <div className="admin-business__arrival-time">
+                  {/* <div className="admin-business__arrival-time">
                     <div className="admin-business__arrival-time--wrapper">
                       <SVGIcon src={Icons.Calendar} width={20} height={20} />
                       <p className="admin-business__arrival-time--date">{arrival.arrivalDate}</p>
@@ -392,7 +392,11 @@ export default function Dashboard() {
                     <div className="admin-business__arrival-time--desc">
                       <p className="admin-business__arrival-time--desc">{arrival.arrivalDesc}</p>
                     </div>
-                  </div>
+                  </div> */}
+                  <button type="button" className="admin-business__arrival-button admin-business__arrival-button--checkin ">
+                    <p className="admin-business__arrival-button-caption">{arrival.buttonCheck}</p>
+                    <SVGIcon src={Icons.Check} width={28} height={28} color="#FFFFFF" />
+                  </button>
                 </div>
               </div>
             ))}
@@ -461,10 +465,10 @@ export default function Dashboard() {
                       </div>
                     </div>
                   </div>
-                  <div className="admin-business__departure-date">
+                  {/* <div className="admin-business__departure-date">
                     <p className="admin-business__departure-date">{departure.date}</p>
-                  </div>
-                  <div className="admin-business__departure-arrival">
+                  </div> */}
+                  {/* <div className="admin-business__departure-arrival">
                     <div className="admin-business__departure-arrival--wrapper">
                       <SVGIcon src={Icons.Calendar} width={20} height={20} />
                       <p className="admin-business__departure-arrival--date">{departure.arrivalDate}</p>
@@ -472,13 +476,21 @@ export default function Dashboard() {
                     <div className="admin-business__departure-arrival--desc">
                       <p className="admin-business__departure-arrival--desc">{departure.arrivalDesc}</p>
                     </div>
+                  </div> */}
+                  <div className="admin-business__arrival-room">
+                    <p className="admin-business__arrival-room--number">{departure.roomNumber}</p>
+                    <p className="admin-business__arrival-room--name">{departure.roomType}</p>
                   </div>
                   <div className="admin-business__departure-price">
                     <p className="admin-business__departure-price">{departure.price}</p>
                   </div>
-                  <div className="admin-business__departure-link">
+                  <button type="button" className="admin-business__arrival-button admin-business__arrival-button--checkout">
+                    <p className="admin-business__arrival-button-caption">{departure.buttonCheck}</p>
+                    <SVGIcon src={Icons.Check} width={28} height={28} color="#FFFFFF" />
+                  </button>
+                  {/* <div className="admin-business__departure-link">
                     <Link href="#" className="admin-business__departure-link">Detail Order</Link>
-                  </div>
+                  </div> */}
                 </div>
               </div>
             ))}

@@ -252,4 +252,48 @@
     flex-direction: column;
     gap: toRem(8);
   }
+
+  //Modal
+
+  &__modal{
+    width: 100%;
+    max-width: toRem(604) !important;
+
+    @include media-breakpoint-down(md){
+      width: 90%;
+    }
+
+    &-content{
+      background-color: $white;
+      padding: toRem(24);
+      display: flex;
+      flex-direction: column;
+      gap: toRem(40);
+    }
+
+    &-wrapper{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: toRem(32);
+      padding: toRem(32) toRem(24) toRem(0) toRem(24);
+    }
+
+    &-text{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: toRem(16);
+
+      h3{
+        text-align: center;
+      }
+    }
+
+    &-caption{
+      @extend .fs-lg;
+      color: $neutral-secondary;
+      font-weight: 400;
+    }
+  }
 }
