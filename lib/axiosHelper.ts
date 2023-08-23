@@ -1,12 +1,16 @@
 /** Import packages */
-import axios, { AxiosHeaders } from "axios"
+import axios, { AxiosHeaders, AxiosRequestConfig } from "axios"
 import https from "https";
-import { getSession } from "next-auth/react";
+import http from "http";
+import { getSession, signOut } from "next-auth/react";
 
 /** Create an HTTPS agent to disable verify the first certificate */
 const httpsAgent = new https.Agent({
   rejectUnauthorized: false,
 })
+
+/** Create an HTTP agent */
+const httpAgent = new http.Agent({})
 
 /** Our contants */
 const BASE_URL = process.env.NEXT_PUBLIC_API_DOMAIN
@@ -43,9 +47,39 @@ export const callAPI = async (url: string, method: string, data?: any, authorize
     method,
     data
   }).then((response) => {
-    const { data: { data, errors, status_code }, status } = response
+    const { data: { data, errors, error, status_code }, status } = response
 
-    if (errors) throw { status: status_code || status, message: errors }
+    if (errors || error) throw { status: status_code || status, message: errors || error }
+
+    return {
+      status,
+      data,
+      ok: true,
+      error: null
+    }
+  }).catch((error) => {
+    if (error?.response?.data?.status_code == 401 && (error?.response?.data?.error == 'tokenNotFound' || error?.response?.data?.error == 'tokenExpired' || error?.response?.data?.error == 'tokenInvalid')) {
+      error.status = 'Unauthorized'
+      signOut()
+    }
+
+    return {
+      status: error.status || 'Unknown status',
+      data: null,
+      ok: false,
+      error: typeof error === 'string' ? error || 'Unknown error' : (error?.message.toString() || error?.response?.data?.detail.toString() || error?.response.toString() || error?.status.toString() || 'Unknown error')
+    }
+  })
+}
+
+export const callSkyscannerAPI = async (config: AxiosRequestConfig): Promise<CallAPIReturn> => {
+  if (!config) return
+
+  return await axios({
+    ...config,
+    url: `/api/skyscanner?url=${config.url}`
+  }).then((response) => {
+    const { data, status } = response
 
     return {
       status,
@@ -58,7 +92,7 @@ export const callAPI = async (url: string, method: string, data?: any, authorize
       status: error.status || 'Unknown status',
       data: null,
       ok: false,
-      error: typeof error === 'string' ? error || 'Unknown error' : (error?.message.toString() || error?.response.toString() || error?.status.toString() || 'Unknown error')
+      error: typeof error === 'string' ? error || 'Unknown error' : (error?.message.toString() || error?.response?.data?.detail.toString() || error?.response.toString() || error?.status.toString() || 'Unknown error')
     }
   })
 }

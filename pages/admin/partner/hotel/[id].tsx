@@ -7,6 +7,7 @@ import { Icons } from "@/types/enums"
 import Link from "next/link"
 import { BlurPlaceholderImage } from "@/components/elements/images"
 import { Images } from "@/types/enums"
+import profilePlaceholder from '@/assets/images/default_profile_64x64.png'
 import hotelImagery1 from '@/assets/images/hotel_details_imagery_1.png'
 import hotelImagery2 from '@/assets/images/hotel_details_imagery_2.png'
 import hotelImagery3 from '@/assets/images/hotel_details_imagery_3.png'
@@ -28,7 +29,7 @@ const PartnerHotelDetail = (props) => {
   return (
     <Layout>
       <Navbar showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
-      <PartnerHotelDetailHeader isStatusApprove={isStatusApprove} />
+      
       <div className="admin-partner__detail">      
         <div className="container">
           <PartnerHotelDetailContent isStatusApprove={isStatusApprove} />
@@ -67,80 +68,156 @@ const PartnerHotelDetailHeader = (props: HotelApprovedProps) => {
 const PartnerHotelDetailContent = (props: HotelApprovedProps) => {
   const tabs = {
     'Overview': '',
-    'Booking': '',
     'Location': '',
     'Room': '',
     'Facilities': '',
-    'Reviews': ''
+    'Reviews': '',
+    'More Information': '',
   }
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
   return(
     <div className="admin-partner__detail-content">
-      {!props.isStatusApprove && (
-      <div className="admin-partner__detail-content__header">
-        <div className="admin-partner__detail-content__header-text">
-          <h4>Sheraton Makkah Hotel</h4>
-          <p className="admin-partner__detail-content__header-text--subtitle">#1291029122</p>
-        </div>
-        <div className="admin-partner__detail-content__header-chips">Waiting Review</div>
+      <div className="admin-partner__detail-split">
+        <div className="admin-partner__detail-hotel">
+          <BlurPlaceholderImage src={hotelImagery1} className="admin-partner__detail-hotel__image" alt="Trending City" width={200} height={193} />
+          <div className="admin-partner__detail-hotel__content">
+            <div className="admin-partner__detail-hotel__row admin-partner__detail-hotel__content-code">
+              <p className="admin-partner__detail-hotel__content-code--text">#1291029122</p> 
+              <div className="admin-partner__detail-hotel__content-code--divider"></div>
+              <p className="admin-partner__detail-hotel__content-code--text">Since 22 June 2022</p> 
+            </div>
+            <h5 className="admin-partner__detail-hotel__name">Sheraton Makkah Hotel</h5>
+            <div className="admin-partner__detail-hotel__row">
+              <div className="admin-partner__detail-hotel__col">
+                <p className="admin-partner__detail-hotel__content-label">Status</p>
+                <div className="admin-partner__detail-content__header-chips">Waiting Review</div>
+              </div>
+              <div className="admin-partner__detail-hotel__col">
+                <p className="admin-partner__detail-hotel__content-label">Star Rating</p>     
+                <div className="admin-partner__detail-hotel__content-inner">
+                  <SVGIcon src={Icons.Star} width={16} height={16} className="" />   
+                  <p className="admin-partner__detail-hotel__content-text">Star Rating</p>
+                </div>           
+              </div>
+              <div className="admin-partner__detail-hotel__col">
+                <p className="admin-partner__detail-hotel__content-label">Last active</p>     
+                <div className="admin-partner__detail-hotel__content-inner">
+                  <SVGIcon src={Icons.CircleTime} width={16} height={16} className="admin-partner__detail-hotel__content-text" />   
+                  <p className="admin-partner__detail-hotel__content-text">24min ago</p>
+                </div>           
+              </div>
+            </div>
+            <div className="admin-partner__detail-hotel__row">
+              <Link href="/admin/partner/hotel/edit" className="btn btn-sm btn-success admin-partner__detail-hotel__content-buttons">Edit</Link>
+              <Link href="/hotel-details" className="btn btn-sm btn-outline-success admin-partner__detail-hotel__content-buttons">Preview</Link>
+            </div>
+          </div>          
+        </div>      
+        <div className="admin-partner__header-tab-menu admin-partner__detail-content__tab">
+          {Object.keys(tabs).map((tab, index) => (
+            <button
+              key={index}
+              className={`btn ${ tab === selectedTab ? 'active' : ''}`}
+              onClick={() => setSelectedTab(tab)}>
+              {tab}
+            </button>
+          ))}
+        </div>        
+        {(selectedTab === 'Overview') && (
+          <div className="admin-partner__detail-content__tab-content">          
+            <HotelDetailsDescription />
+            <HotelDetailsMoreInformation />
+          </div>
+        )}
+        {(selectedTab === 'Location') && (
+          <div className="admin-partner__detail-content__tab-content">
+            <HotelDetailsLocation />
+          </div>
+        )}
+        {(selectedTab === 'Room') && (
+          <div className="admin-partner__detail-content__tab-content">
+            <HotelDetailsRoom />          
+          </div>
+        )}
+        {(selectedTab === 'Facilities') && (
+          <div className="admin-partner__detail-content__tab-content">
+            <HotelDetailsFacility />
+          </div>
+        )}
+        {(selectedTab === 'Reviews') && (
+          <div className="admin-partner__detail-content__tab-content">
+            <HotelDetailsGuestReview />
+          </div>
+        )}    
+        {(selectedTab === 'More Information') && (
+          <div className="admin-partner__detail-content__tab-content">
+            <HotelDetailsRoom />
+          </div>
+        )}  
       </div>
-      )}
-      {props.isStatusApprove && (
-      <div className="admin-partner__detail-content__header">
-        <div className="admin-partner__detail-content__header-text">
-          <h4>Sheraton Makkah Hotel</h4>
-          <p className="admin-partner__detail-content__header-text--subtitle">#1291029122</p>
-        </div>
-        <div className="admin-partner__detail-content__header-divider"></div>
-        <Link href="/hotel-details" className="admin-partner__detail-content__header-link">See property</Link>
-        <Link href="/admin/partner/hotel/edit" className="btn btn-sm btn-outline-success admin-partner__detail-content__header-button">
-          Edit
-          <SVGIcon src={Icons.Pencil} width={20} height={20} className="" />                
-        </Link>
+      <div className="admin-partner__detail-split admin-partner__detail-split--right">
+          <div className="admin-partner__detail-hotel__action">
+            <Link href="/admin/partner/hotel/edit" className="admin-partner__detail-hotel__action-button btn btn-md btn-success admin-partner__detail-hotel__content-buttons">
+              <SVGIcon src={Icons.CheckRoundedWhite} width={20} height={20} />
+              Approve
+            </Link>  
+            <Link href="/admin/partner/hotel/edit" className="admin-partner__detail-hotel__action-button btn btn-md btn-warning admin-partner__detail-hotel__content-buttons">
+              <SVGIcon src={Icons.Disabled} width={20} height={20} />
+              Suspend
+            </Link>
+            <Link href="/admin/partner/hotel/edit" className="admin-partner__detail-hotel__action-button btn btn-md btn-danger admin-partner__detail-hotel__content-buttons">
+              <SVGIcon src={Icons.Trash} width={20} height={20} />
+              Suspend
+            </Link>
+          </div>
+          <div className="admin-partner__detail-hotel__monthly">
+            <h5 className="admin-partner__detail-hotel__monthly-title">Monthly Overview</h5>
+            <div className="admin-partner__detail-hotel__monthly-grid">
+              <div className="admin-partner__detail-hotel__monthly-box">
+                <p className="admin-partner__detail-hotel__monthly-box-label">Transaction</p>
+                <div className="admin-partner__detail-hotel__monthly-box-content">
+                  <p>120.00</p>
+                  <SVGIcon src={Icons.Money} className="admin-partner__detail-hotel__monthly-box-icon" width={20} height={20} />
+                </div>
+              </div>
+              <div className="admin-partner__detail-hotel__monthly-box">
+                <p className="admin-partner__detail-hotel__monthly-box-label">New Booking</p>
+                <div className="admin-partner__detail-hotel__monthly-box-content">
+                  <p>200</p>
+                  <SVGIcon src={Icons.Plus} className="admin-partner__detail-hotel__monthly-box-icon" width={20} height={20} />
+                </div>
+              </div>
+              <div className="admin-partner__detail-hotel__monthly-box">
+                <p className="admin-partner__detail-hotel__monthly-box-label">Complete Booking</p>
+                <div className="admin-partner__detail-hotel__monthly-box-content">
+                  <p>100</p>
+                  <SVGIcon src={Icons.BookingComplete} className="admin-partner__detail-hotel__monthly-box-icon" width={20} height={20} />
+                </div>
+              </div>
+              <div className="admin-partner__detail-hotel__monthly-box">
+                <p className="admin-partner__detail-hotel__monthly-box-label">Cancelled Booking</p>
+                <div className="admin-partner__detail-hotel__monthly-box-content">
+                  <p>50</p>
+                  <SVGIcon src={Icons.BookingCancel} className="admin-partner__detail-hotel__monthly-box-icon admin-partner__detail-hotel__monthly-box-icon--cancel " width={20} height={20} />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="admin-partner__detail-hotel__owner">
+            <div className="admin-partner__detail-hotel__owner-header">
+              <h5 className="admin-partner__detail-hotel__owner-header-title">Owner</h5>
+              <Link href="#" className="admin-partner__detail-hotel__owner-header-link">See Details</Link>
+            </div>        
+            <div className="admin-partner__detail-hotel__owner-content">
+              <BlurPlaceholderImage src={profilePlaceholder} className="admin-partner__detail-hotel__owner-photo" alt="Profile Picture" width={64} height={64} />
+              <div className="admin-partner__detail-hotel__owner-detail">
+                <p className="admin-partner__detail-hotel__owner-detail--name">John Doe</p>
+                <p className="admin-partner__detail-hotel__owner-detail--other">Johndoe@gmail.com</p>
+                <p className="admin-partner__detail-hotel__owner-detail--other">+1 888 888 888</p>
+              </div>
+            </div>    
+          </div>
       </div>
-      )}  
-      <div className="admin-partner__header-tab-menu admin-partner__detail-content__tab">
-        {Object.keys(tabs).map((tab, index) => (
-          <button
-            key={index}
-            className={`btn ${ tab === selectedTab ? 'active' : ''}`}
-            onClick={() => setSelectedTab(tab)}>
-            {tab}
-          </button>
-        ))}
-      </div>
-      <HotelDetailsImagery />
-      {(selectedTab === 'Overview') && (
-        <div className="admin-partner__detail-content__tab-content">          
-          <HotelDetailsDescription />
-          <HotelDetailsMoreInformation />
-        </div>
-      )}
-      {(selectedTab === 'Booking') && (
-        <div className="admin-partner__detail-content__tab-content">
-          <HotelDetailsRoom />
-        </div>
-      )}
-      {(selectedTab === 'Location') && (
-        <div className="admin-partner__detail-content__tab-content">
-          <HotelDetailsLocation />
-        </div>
-      )}
-      {(selectedTab === 'Room') && (
-        <div className="admin-partner__detail-content__tab-content">
-          <HotelDetailsRoom />          
-        </div>
-      )}
-      {(selectedTab === 'Facilities') && (
-        <div className="admin-partner__detail-content__tab-content">
-          <HotelDetailsFacility />
-        </div>
-      )}
-      {(selectedTab === 'Reviews') && (
-        <div className="admin-partner__detail-content__tab-content">
-          <HotelDetailsGuestReview />
-        </div>
-      )}      
     </div>
   )
 }

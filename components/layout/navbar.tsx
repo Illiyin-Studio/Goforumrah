@@ -11,6 +11,7 @@ import { useRouter } from 'next/router';
 import CreateAccountModal from '../modals/createAccount';
 import LoginModal from '../modals/login';
 import { signOut, useSession } from 'next-auth/react';
+import AuthModal from '../modals/auth';
 
 interface IProps {
   children?: React.ReactNode
@@ -41,7 +42,7 @@ const Navbar = (props: IProps) => {
           {lightMode && (
             <Image src={logoTextDark} alt="GoForUmrah" height={26} />
           )}
-          {!lightMode && (            
+          {!lightMode && (
             <Image src={logoText} alt="GoForUmrah" height={26} />
           )}
         </Link>
@@ -58,30 +59,30 @@ const Navbar = (props: IProps) => {
         )}
 
         <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-          <span className="navbar-toggler-icon" />
+          <SVGIcon src={Icons.Sort} height={24} width={24} />
         </button>
 
         <div className="collapse navbar-collapse" id="navbarSupportedContent">
           <div className="ms-auto d-flex gap-5 align-items-center">
             {(showCurrency && isAuthenticated) && (
               <>
-                <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark': ''}`}>
+                <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark' : ''}`}>
                   <div>USD</div>
                 </div>
                 <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>
               </>
             )}
 
-            <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark': ''}`}>
+            <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark' : ''}`}>
               <SVGIcon src={Icons.Globe} height={24} width={24} />
               <div>En</div>
             </div>
 
             {(showNotification && isNotAuthenticated) && (
               <>
-                <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>                
-                <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark': ''}`}>
-                  <SVGIcon src={Icons.Bell} height={24} width={24} />                  
+                <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>
+                <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark' : ''}`}>
+                  <SVGIcon src={Icons.Bell} height={24} width={24} />
                 </div>
               </>
             )}
@@ -92,21 +93,21 @@ const Navbar = (props: IProps) => {
               </>
             )}
 
-            {isNotAuthenticated && (
+            {(isNotAuthenticated && !hideAuthButtons) && (
               <>
                 <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>
-                <button type="button" className="btn btn-sm btn-outline-success text-white" data-bs-toggle="modal" data-bs-target="#login-modal">Login</button>
-                <button type="button" className="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#create-account-modal">Register</button>
+                <button type="button" className="btn btn-sm btn-outline-success text-white" data-bs-toggle="modal" data-bs-target="#auth-modal">Login</button>
+                <button type="button" className="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#auth-modal">Register</button>
               </>
             )}
 
-            {isAuthenticated && (
+            {(isAuthenticated && !hideAuthButtons) && (
               <>
                 <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>
-                <Link className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark': ''}`} href="#">
+                <Link className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark' : ''}`} href="#">
                   <SVGIcon src={Icons.Heart} height={24} width={24} />
                 </Link>
-                <Link className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark': ''}`} href="#">
+                <Link className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark' : ''}`} href="#">
                   <SVGIcon src={Icons.Bell} height={24} width={24} />
                 </Link>
                 <div className="custom-dropdown">
@@ -122,21 +123,21 @@ const Navbar = (props: IProps) => {
                         <p className="navbar__dropdown-text-name">{data?.user.name}</p>
                         <p className="navbar__dropdown-text-email">{data?.user.email}</p>
                       </div>
-                      <Link className="navbar__dropdown-edit" href="#">
+                      <Link className="navbar__dropdown-edit" href="/user/account/personal">
                         <SVGIcon src={Icons.Pencil} height={20} width={20} />
                       </Link>
                     </div>
-                    <Link href="/manage-booking" className="navbar__dropdown-menu-link">
+                    <Link href="/user" className="navbar__dropdown-menu-link">
                       <SVGIcon src={Icons.Box} width={20} height={20} />
                       <p>My booking</p>
                       <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="navbar__dropdown-menu-link--arrow" />
                     </Link>
-                    <Link href="#" className="navbar__dropdown-menu-link">
+                    <Link href="/user/review" className="navbar__dropdown-menu-link">
                       <SVGIcon src={Icons.StarOutline} width={20} height={20} />
                       <p>My review</p>
                       <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="navbar__dropdown-menu-link--arrow" />
                     </Link>
-                    <Link href="/manage-account" className="navbar__dropdown-menu-link">
+                    <Link href="/user/account" className="navbar__dropdown-menu-link">
                       <SVGIcon src={Icons.Setting} width={20} height={20} />
                       <p>Account setting</p>
                       <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="navbar__dropdown-menu-link--arrow" />
@@ -151,8 +152,7 @@ const Navbar = (props: IProps) => {
               </>
             )}
 
-            <LoginModal />
-            <CreateAccountModal />
+            <AuthModal />
           </div>
         </div>
       </div>

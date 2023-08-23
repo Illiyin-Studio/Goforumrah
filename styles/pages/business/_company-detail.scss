@@ -71,8 +71,18 @@
         @extend .fs-lg;
     }
 
+    &__button-reservation{
+        grid-column: 1 / -1;
+    }
+
     &__content-label{
         margin-bottom: toRem(24);
+
+        &--setting{
+            @include media-breakpoint-down(lg){
+                width: 100%;
+            }
+        }
 
         &--reservation{
             width: 100%;
@@ -80,6 +90,10 @@
             display: flex;
             flex-direction: column;
             gap: toRem(8);
+
+            @include media-breakpoint-down(lg){
+                max-width: none;
+            }
         }
 
         &--reservation-input{
@@ -88,6 +102,10 @@
             display: flex;
             flex-direction: column;
             gap: toRem(8);
+
+            @include media-breakpoint-down(lg){
+                max-width: none;
+            }
         }
     }
 
@@ -107,6 +125,10 @@
 
     &__button-list-group {
         display: flex;
+
+        &--no-show{
+            padding-top: toRem(24);
+        }
       }
     
     &__button-list-item {
@@ -125,6 +147,8 @@
             margin-bottom: toRem(16);
         }
     }
+
+    //popup
 
     &__popup{
         height: 100vh;
@@ -149,6 +173,46 @@
         transform: translate(-50%, -50%) scale(1);
     }
 
+    &__popup-content{
+        display: flex;
+        flex-direction: column;
+        gap: toRem(24);
+        padding-bottom: toRem(24);
+
+        &--border{
+            border-bottom: 1px solid $neutral-separator;
+        }
+    }
+
+    &__popup-content-form{
+        display: flex;
+        flex-direction: column;
+        gap: toRem(16);
+    }
+
+    &__popup-header{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__popup-radio{
+        display: flex;
+        align-items: flex-start;
+        gap: toRem(16);
+    }
+
+    &__caption-popup{
+        color: $neutral-primary;
+        font-weight: $font-weight-bold;
+        @extend .fs-xl;
+
+        &--semibold{
+            font-weight: $font-weight-semibold;
+            color: $neutral-primary;
+        }
+    }
+
     &__popup-form {
         position: absolute;
         top: 50%;
@@ -163,9 +227,13 @@
         opacity: 0;
         transform: translate(-50%, -50%) scale(.25);
         transition: all .5s .2s;
+
+        &--lg{
+            width: toRem(642);
+        }
         
         @include media-breakpoint-down(md){
-            width: 85%;
+            width: 85% !important;
         }
     }
 

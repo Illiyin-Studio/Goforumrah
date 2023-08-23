@@ -1,7 +1,7 @@
 import React from 'react'
 import ServiceTabs from '@/components/serviceTabs'
 import { Services } from '@/types/enums'
-import { HotelSearchBar, FlightSearchBar, BookTransferSearchBar, TourPackageSearchBar } from './searchBar'
+import { HotelSearchBar, FlightSearchBar, BookTransferSearchBar, TourPackageSearchBar, SkyscannerSearchBar } from './searchBar'
 
 interface IProps {
   title: string
@@ -43,7 +43,8 @@ const SearchBar = (props: { service: Services }) => {
     [Services.Hotel]: <HotelSearchBar />,
     [Services.Flights]: <FlightSearchBar />,
     [Services.BookTransfer]: <BookTransferSearchBar />,
-    [Services.TourPackage]: <TourPackageSearchBar />
+    [Services.TourPackage]: <TourPackageSearchBar />,
+    [Services.Skyscanner]: <SkyscannerSearchBar />
   }
 
   return searchBars[props.service]

@@ -4,8 +4,14 @@ import styles from './index.module.scss'
 import SVGIcon from '../elements/icons'
 import { Icons } from '@/types/enums'
 
-const CustomDropzone = () => {
-  const [images, setImages] = useState<{ name: string, url: string }[]>([])
+type ImageType = { name: string, url: string }
+
+interface IProps {
+  images: ImageType[]
+  setImages: React.Dispatch<React.SetStateAction<ImageType[]>>
+}
+
+const CustomDropzone = ({ images, setImages }: IProps) => {
   const dropzoneOptions = {
     accept: {
       'image/png': ['.png'],
@@ -43,7 +49,7 @@ const CustomDropzone = () => {
           </div>
           <div className="text-neutral-subtle">Or</div>
           <div>
-            <button className="btn btn-success">
+            <button type="button" className="btn btn-success">
               <SVGIcon src={Icons.Plus} width={24} height={24} />
               <span>Add photos</span>
             </button>

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Icons, Images } from '@/types/enums'
+import { Icons, Images, StarDescription } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
 import HotelCard from '@/components/pages/search/hotel/hotelCard'
@@ -13,6 +13,7 @@ import { callAPI } from '@/lib/axiosHelper'
 import { Range } from 'react-date-range'
 import moment from 'moment'
 import useFetch from '@/hooks/useFetch'
+import { set } from 'react-hook-form'
 
 interface IProps {
 
@@ -25,12 +26,6 @@ interface Filters {
   benefits?: string[]
   room_facilities?: string[]
   property_type?: string[]
-}
-
-interface SortBy {
-  name: string
-  display: string
-  function: () => void
 }
 
 const SearchHotel = ({ }: IProps) => {
@@ -50,42 +45,20 @@ const SearchHotel = ({ }: IProps) => {
   const { data: starRatings }: { data: { rating: string | number, many_hotels: number }[] } = useFetch('/hotel/filters/star-rating', 'POST')
   const { data: regions }: { data: { region: string, many_hotels: number }[] } = useFetch('/hotel/filters/region', 'POST')
   const [data, setData] = useState<Hotel[]>([])
+  const [totalData, setTotalData] = useState<number>(0)
+  const [currentPage, setCurrentPage] = useState<number>(1)
+  const [lastPage, setLastPage] = useState<number>(1)
   const [loading, setLoading] = useState<boolean>(false)
 
-  const sortBy: SortBy[] = [
-    {
-      name: 'recommended',
-      display: 'Recommended',
-      function: () => setData(data.sort((a, b) => {
-        let fa = a.property_name.toLowerCase(),
-          fb = b.property_name.toLowerCase()
-
-        return fa < fb ? -1 : (fa > fb ? 1 : 0)
-      }))
-    },
-    {
-      name: 'price-lowest-first',
-      display: 'Price (lowest first)',
-      function: () => setData(data.sort((a, b) => a.price - b.price))
-    },
-    {
-      name: 'price-highest-first',
-      display: 'Price (highest first)',
-      function: () => setData(data.sort((a, b) => b.price - a.price))
-    },
-    {
-      name: 'rating-highest-first',
-      display: 'Rating (highest first)',
-      function: () => setData(data.sort((a, b) => b.star_rating - a.star_rating))
-    },
-    {
-      name: 'hotel-star-highest-first',
-      display: 'Hotel Star (highest first)',
-      function: () => { }
-    },
+  const sortBy: string[] = [
+    'Recommended',
+    'Price (lowest first)',
+    'Price (highest first)',
+    'Rating (highest first)',
+    'Hotel Star (highest first)',
   ]
 
-  const [selectedSortBy, setSelectedSortBy] = useState<string>(sortBy[0].name)
+  const [selectedSortBy, setSelectedSortBy] = useState<number>(0)
 
   const loadHotels = async () => {
     const savedDateRange = localStorage.getItem('search-hotel-date')
@@ -101,10 +74,10 @@ const SearchHotel = ({ }: IProps) => {
     const updatedFilters = {
       price_range: `${filters.price_range[0]}-${filters.price_range[1]}`,
       ...(filters.star_rating.length && {
-        star_rating: filters.star_rating[0]
+        star_rating: filters.star_rating
       }),
       ...(filters.region.length && {
-        region: filters.region[0]
+        region: filters.region
       }),
       ...(filters.benefits.length && {
         benefits: filters.benefits
@@ -117,19 +90,30 @@ const SearchHotel = ({ }: IProps) => {
       }),
     }
 
+    const checkInDate = moment(initialDateRange.startDate).format('YYYY-MM-DD')
+    const checkOutDate = moment(initialDateRange.endDate).format('YYYY-MM-DD')
+
     const payload = {
       city: search,
-      check_in: moment(initialDateRange.startDate).format('YYYY-MM-DD'),
-      check_out: moment(initialDateRange.endDate).format('YYYY-MM-DD'),
+      check_in: checkInDate,
+      check_out: checkOutDate,
       number_of_person: initialPassenger ? initialPassenger.adult : 1,
+      sort: selectedSortBy,
+      show_per_page: 10,
+      page: currentPage,
       ...updatedFilters,
-      limit: 50
     }
 
     const { ok, error, data } = await callAPI('/hotel/show', 'POST', payload)
-
     if (ok && data) {
-      setData(data)
+      const modifiedData = data?.data.map((hotel) => ({
+        ...hotel,
+        checkInDate,
+        checkOutDate,
+      }))
+      setData(modifiedData)
+      setTotalData(data?.total || 0)
+      setLastPage(data?.last_page || 1)
     } else {
       // TODO: Handle the error
     }
@@ -139,8 +123,8 @@ const SearchHotel = ({ }: IProps) => {
 
   useEffect(() => {
     loadHotels()
-  }, [search, filters])
-
+  }, [search, filters, currentPage])
+  console.log(data);
   return (
     <main className="search-hotel">
       <div className="search-hotel__header-form">
@@ -183,12 +167,15 @@ const SearchHotel = ({ }: IProps) => {
               values: filters.benefits,
               onChange: (benefits) => setFilters(prevState => ({ ...prevState, benefits }))
             }}
-            sortBy={sortBy}
-            selectedSortBy={selectedSortBy}
-            updateSelectedSortBy={(value) => setSelectedSortBy(value)} />
+            sortBy={{
+              values: sortBy,
+              selected: selectedSortBy,
+              onChange: (value) => setSelectedSortBy(value)
+            }}
+          />
           <div className="search-hotel__content">
             <div className="search-hotel__content-header">
-              <div className="search-hotel__content-header-title">Showing 500+ best accomodation with best deals</div>
+              <div className="search-hotel__content-header-title">Showing {totalData} best accomodation with best deals</div>
               <div className="custom-dropdown">
                 <div className="custom-dropdown-toggle" onClick={() => setShowPriceFilterDropdown(true)}>
                   <div>Show Price : {priceFilter}</div>
@@ -209,25 +196,44 @@ const SearchHotel = ({ }: IProps) => {
             <div className="search-hotel__content-list">
               {loading ? (
                 <div className="text-center">Loading...</div>
-              ) : !!data.length && data.map(({ property_name, street_address, price, star_rating }, index) => (
-                <HotelCard image={Images.Placeholder} name={property_name} location={street_address} price={{ amount: `$${price}`, description: 'night' }} star={star_rating} linkURL='#' key={index} />
+              ) : !!data.length && data.map(({ id_hotel, property_name, street_address, price, star_rating, checkInDate, checkOutDate }, index) => (
+                <HotelCard
+                  image={Images.Placeholder}
+                  name={property_name}
+                  location={street_address}
+                  price={{ amount: `$${price}`, description: 'night' }}
+                  star={star_rating}
+                  starDescription={StarDescription[`Rating${Math.round(star_rating || 0)}`]}
+                  linkURL={`/hotel/detail?id=${id_hotel}&checkin=${checkInDate}&checkout=${checkOutDate}`}
+                  key={index}
+                />
               ))}
             </div>
-            <div className="search-hotel__pagination">
-              <div className="pagination">
-                <button type="button" className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(90deg)' }}>
-                  <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
-                </button>
-                <button type="button" className="pagination__button active">1</button>
-                <button type="button" className="pagination__button">2</button>
-                <button type="button" className="pagination__button">3</button>
-                <button type="button" className="pagination__button">...</button>
-                <button type="button" className="pagination__button">12</button>
-                <button type="button" className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(-90deg)' }}>
-                  <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
-                </button>
+            {!loading && (
+              <div className="search-hotel__pagination">
+                <div className="pagination">
+                  <button type="button" onClick={() => currentPage > 1 && setCurrentPage(currentPage - 1)} className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(90deg)', cursor: currentPage === 1 ? 'default' : 'pointer' }}>
+                    <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
+                  </button>
+                  {Array.from({ length: lastPage }, (_, i) => i + 1).map((number) => {
+                    const isCloseToCurrent = number >= currentPage - 2 && number <= currentPage + 2
+                    const hasMoreOnLeft = number !== 1 && number === currentPage - 3
+                    const hasMoreOnRight = number !== lastPage && number === currentPage + 3
+                    const isFirst = number === 1
+                    const isLast = number === lastPage
+
+                    const isVisible = isCloseToCurrent || hasMoreOnLeft || hasMoreOnRight || isFirst || isLast
+
+                    return isVisible && (
+                      <button key={number} onClick={() => !(hasMoreOnLeft || hasMoreOnRight) && setCurrentPage(number)} type="button" className={`pagination__button ${number === currentPage ? 'active' : ''}`} style={{ cursor: hasMoreOnLeft || hasMoreOnRight ? 'default' : 'pointer' }}>{(hasMoreOnLeft || hasMoreOnRight) ? '...' : number}</button>
+                    )
+                  })}
+                  <button type="button" onClick={() => currentPage < lastPage && setCurrentPage(currentPage + 1)} className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(-90deg)', cursor: currentPage === lastPage ? 'default' : 'pointer' }}>
+                    <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </div>
@@ -369,7 +375,7 @@ const HeaderFilters = (props: {
                     {region.regions.map(({ region: name, many_hotels }, index) => (
                       <div key={index} className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
                         <div className="form-check">
-                          <input type="checkbox" id={`hotel-region-${index}`} className="form-check-input" checked={rating.values.includes(name)} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                          <input type="checkbox" id={`hotel-region-${index}`} className="form-check-input" checked={region.values.includes(name)} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                             const checked = e.target.checked
                             let values = region.values
                             if (checked) values = !values.includes(name) ? [...values, name] : values
@@ -574,16 +580,18 @@ const HeaderFilters = (props: {
 }
 
 const Sidebar = (props: {
-  selectedSortBy: string
-  updateSelectedSortBy: (value: string) => void
-  sortBy: SortBy[]
   benefits: {
     values: string[]
     onChange: (values: string[]) => void
   }
+  sortBy: {
+    values: string[]
+    selected: number
+    onChange: (value: number) => void
+  }
 }) => {
   const sidebarFilters = ['Book without credit card', 'Breakfast included', 'Free cancellation', 'All-inclusive', 'Breakfast & dinner included', 'No prepayment']
-  const { sortBy, selectedSortBy, updateSelectedSortBy, benefits } = props
+  const { benefits, sortBy } = props
   const [allBenefits, setAllBenefits] = useState<boolean>(false)
 
   useEffect(() => {
@@ -637,10 +645,10 @@ const Sidebar = (props: {
             <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
           </a>
           <div id="sortFilterCollapse" className="collapse show search-hotel__sidemenu-filter-block">
-            {sortBy.map((item, index) => (
+            {sortBy.values.map((item, index) => (
               <div key={index} className="search-hotel__sidemenu-filter-item form-check">
-                <input type="radio" id={`filter-sort-${item.name}`} name="filter-sort" className="form-check-input" value={item.name} checked={item.name === selectedSortBy} onChange={(e: React.ChangeEvent<HTMLInputElement>) => updateSelectedSortBy(e.target.value)} />
-                <label htmlFor={`filter-sort-${item.name}`} className="form-check-label">{item.display}</label>
+                <input type="radio" id={`filter-sort-${index}`} name="filter-sort" className="form-check-input" value={index} checked={index === sortBy.selected} onChange={(e: React.ChangeEvent<HTMLInputElement>) => sortBy.onChange(index)} />
+                <label htmlFor={`filter-sort-${index}`} className="form-check-label">{item}</label>
               </div>
             ))}
           </div>

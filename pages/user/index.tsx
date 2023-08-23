@@ -1,23 +1,168 @@
-import { useSession } from "next-auth/react"
-import Layout from "@/components/layout"
+import Layout from '@/components/layout'
+import Navbar from '@/components/layout/navbar'
+import Footer from '@/components/layout/footer'
 import UserLayout from '@/components/user/layout'
-import Navbar from "@/components/layout/navbar"
-import SVGIcon from "@/components/elements/icons"
-import { Icons } from "@/types/enums"
-import Footer from "@/components/layout/footer"
+import React, { useEffect, useState } from 'react'
+import SVGIcon from '@/components/elements/icons'
+import { Icons, Images, Services } from '@/types/enums'
+import ManageCard from '@/components/pages/manage/manageCard'
+import { useSession } from 'next-auth/react'
+import { callAPI } from '@/lib/axiosHelper'
+import moment from 'moment'
 
-export default function User() {
-  const { data, status } = useSession()
+const MyBooking = () => {
+  const { data: session, status } = useSession()
+
+  const [loading, setLoading] = useState<boolean>(true)
+  const [hotelBookings, setHotelBookings] = useState<any[]>([])
+  const [carBookings, setCarBookings] = useState<any[]>([])
+  const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled']
+
+  useEffect(() => {
+    setLoading(true)
+
+    if (!(status === 'authenticated') || !session) return
+
+    (async () => {
+      await Promise.all([
+        new Promise(async (resolve, reject) => {
+          try {
+            const { ok, data, error } = await callAPI('/hotel-booking/show', 'POST', { id_customer: session.user.id }, true)
+
+            if (ok && data) {
+              const updatedData = await Promise.all(data.map(async (item) => {
+                const { ok, data: hotel_booking_details, error } = await callAPI('/hotel-booking/detail', 'POST', { id_hotel_booking: item.id_hotel_booking }, true)
+                return ({ ...item, hotel_booking_details })
+              }))
+
+              setHotelBookings(updatedData)
+            }
+
+            // TODO: Add an error exception when the data isn't retrieved or error occurred
+            // console.error(error)
+
+            resolve(true)
+          } catch (error) {
+            reject(error)
+          }
+        }),
+        new Promise(async (resolve, reject) => {
+          try {
+            const { ok, data, error } = await callAPI('/car-business-booking/show-booking', 'POST', { id_customer: session.user.id }, true)
+
+            if (ok && data) {
+              setCarBookings(data)
+            }
+
+            // TODO: Add an error exception when the data isn't retrieved or error occurred
+            // console.error(error)
+
+            resolve(true)
+          } catch (error) {
+            reject(error)
+          }
+        }),
+      ])
+
+      setLoading(false)
+    })()
+  }, [status])
+
+  console.log(hotelBookings);
+
 
   return (
     <Layout>
-      <Layout>
-        <Navbar showCurrency={true} hideAuthButtons={true} />
-        <UserLayout activeMenu='account'>
-          <pre>{JSON.stringify(data, null, 2)}</pre>
-        </UserLayout>
-        <Footer />
-      </Layout>
+      <Navbar showCurrency={true} />
+      <UserLayout activeMenu='booking' header={{ title: 'Back', url: '/' }}>
+        {loading ? (
+          <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">Loading...</div>
+        ) : (!hotelBookings.length ? (
+          <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">You don't have any active booking.</div>
+        ) : (
+          <div className="search-hotel__content">
+            <div className="search-hotel__content-header">
+              <div className="search-hotel__content-header-title">Showing 500+ best accomodation with best deals</div>
+              <div className="d-flex flex-row align-items-center">
+                <div className="pe-2">
+                  <div className="custom-dropdown">
+                    <div className="custom-dropdown-toggle text-nowrap">
+                      <SVGIcon src={Icons.Filter} width={20} height={20} className="me-2 text-neutral-primary" />
+                      <div>Filter</div>
+                      <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+                    </div>
+                  </div>
+                </div>
+                <div className="ps-1">
+                  <div className="custom-dropdown">
+                    <div className="custom-dropdown-toggle text-nowrap">
+                      <div>Sort by: Newest</div>
+                      <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="search-hotel__content-list">
+              {hotelBookings.map((item, index) => (
+                <ManageCard
+                  key={index}
+                  type={Services.Hotel}
+                  image={Images.Placeholder}
+                  orderId={item?.id_hotel_booking}
+                  name={{ name: item?.hotel_booking_details?.hotel?.property_name }}
+                  status={bookingStatus[item?.status]}
+                  location={`Hotel in ${item?.hotel_booking_details?.hotel?.city}, ${item?.hotel_booking_details?.hotel?.country}`}
+                  id_booking={item?.id_hotel_booking}
+                  desc={{
+                    date: moment(item?.checkin).format('ddd, DD MMM YYYY'),
+                    people: `${1} Guest`,
+                    duration: `${moment(item?.checkout).diff(moment(item?.checkin), 'days')} day`
+                  }}
+                  linkURL="#"
+                />
+              ))}
+              {carBookings.map((item, index) => (
+                <ManageCard
+                  key={index}
+                  type={Services.BookTransfer}
+                  image={Images.Placeholder}
+                  orderId={item?.id_car_booking}
+                  name={{ name: `${item?.car_brand} ${item?.edition}` }}
+                  status={bookingStatus[item?.status]}
+                  tenant={`I don't know :(  :(  :(`}
+                  id_booking={item?.id_car_booking}
+                  desc={{
+                    date: moment(item?.pickup_date_time).format('ddd, DD MMM YYYY'),
+                    vehicle: `${1} Car`,
+                    duration: `${item?.total_day_for_rent} day`
+                  }}
+                  linkURL="#"
+                />
+              ))}
+            </div>
+          </div>
+        ))}
+      </UserLayout>
+      <Footer />
     </Layout>
   )
 }
+
+const ManageList = () => {
+  const manages = [
+    { type: Services.Flights, image: Images.Placeholder, orderId: '123456789', name: { from: 'Jakarta', to: 'Jeddah' }, status: 'check-in', tenant: 'Emirates airlines', desc: { date: 'Sun, 27 Oct 2022', time: '16.30', people: '1 Adult' }, linkURL: '#', id_booking: 1 },
+    { type: Services.Hotel, image: Images.Placeholder, orderId: '123456789', name: { name: 'Sheraton Makkah Jabal Al Kaaba' }, status: 'confirm', location: 'Hotel in Ayjad, Makkah', desc: { date: 'Sun, 27 Oct 2022', people: '2 Guest', duration: '2 Guest' }, linkURL: '#', id_booking: 1 },
+    { type: Services.BookTransfer, image: Images.Placeholder, orderId: '123456789', name: { name: 'Mercedez-Benz E-Class Estate' }, status: 'check-in', tenant: 'Green Motion Rental', desc: { date: 'Sun, 27 Oct 2022', vehicle: '1 Car', duration: '1 day' }, linkURL: '#', id_booking: 1 }
+  ]
+
+  return (
+    <div className="search-hotel__content-list">
+      {manages.map((manages, index) => (
+        <ManageCard {...manages} key={index} />
+      ))}
+    </div>
+  )
+}
+
+export default MyBooking

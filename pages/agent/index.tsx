@@ -1,7 +1,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import Layout from "@/components/layout"
-import Navbar from "@/components/layout/navbar"
+import AgentNavbar from "@/components/layout/agentNavbar"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
 import { Chart as ChartJS, ArcElement, CategoryScale, Filler, Legend, LinearScale, LineElement, PointElement, Title, Tooltip, ScriptableContext} from "chart.js";
@@ -12,7 +12,7 @@ const labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 export default function Dashboard() {
   return (
     <Layout>
-      <Navbar showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
+      <AgentNavbar />
       <div className="agent-dashboard">
         <div className="container">
           <div className="agent-dashboard__wrapper">

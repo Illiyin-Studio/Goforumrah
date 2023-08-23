@@ -92,7 +92,12 @@ const header: {
     title: 'Find your best Destination',
     description: 'Search low prices on hotels, homes and much more...',
     cover: headerCoverTourPackage
-  }
+  },
+  [Services.Skyscanner]: {
+    title: 'Find the best flight',
+    description: 'Search low prices on hotels, homes and much more...',
+    cover: headerCoverFlights
+  },
 }
 
 const Home = (props: IProps) => {
@@ -432,6 +437,14 @@ const HotelRecommendationSection = (props: { service: Services }) => {
     }
   }, [loading, data, ok])
 
+  // static ImageUrls, menunggu dinamis fix dari apis
+  const imageUrls = [
+    "https://api.goforumrah.com/storage/hotel_photos/1678507013-NagK7SrYEB.png",
+    "https://api.goforumrah.com/storage/hotel_photos/1686108251-8lkI5LiZuG.png",
+    "https://api.goforumrah.com/storage/hotel_photos/1678507013-NagK7SrYEB.png",
+    "https://api.goforumrah.com/storage/hotel_photos/1686108251-8lkI5LiZuG.png",
+  ];
+  
 
   return hasHotelRecommendationSection && (
     <>
@@ -454,11 +467,14 @@ const HotelRecommendationSection = (props: { service: Services }) => {
               </div>
             </div>
             <div className="homepage__hotels row row-cols-4 g-4">
-              {tabs[selectedTab].length ? tabs[selectedTab].filter((_, index) => index < 4).map(({ id_hotel, property_name, photo, street_address, price_per_night }) => (
-                <div key={`featured-hotel-${id_hotel}`} className="col">
-                  <HotelCard title={property_name} image={photo} location={street_address} price={{ amount: `$ ${price_per_night}`, description: 'night' }} linkURL={`/hotel-details`} />
-                </div>
-              )) : (
+              {tabs[selectedTab].length ? tabs[selectedTab].filter((_, index) => index < 4).map(({ id_hotel, property_name, street_address, price_per_night }) => {
+                const randomImageUrl = imageUrls[Math.floor(Math.random() * imageUrls.length)];
+                return (
+                  <div key={`featured-hotel-${id_hotel}`} className="col">
+                    <HotelCard title={property_name} image={randomImageUrl} location={street_address} price={{ amount: `$ ${price_per_night}`, description: 'night' }} linkURL={`/hotel/detail?id=${id_hotel}`} />
+                  </div>
+                );
+              }) : (
                 <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>We're sorry, but we couldn't find any featured hotels on {selectedTab}. It seems that there are no hotels currently available.</div>
               )}
             </div>

@@ -11,9 +11,13 @@
     min-height: calc(100vh - 92px);
     background-color: $neutral-light;
 
+    @include media-breakpoint-down(xl) {
+      margin-left: unset !important;
+    }
+
     & > .container {
       padding-right: 0;
       padding-left: 0;
-    }
+    }    
   }
 }

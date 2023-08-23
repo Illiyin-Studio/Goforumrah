@@ -5,7 +5,7 @@ import React from 'react'
 const Breadcrumb = () => {
   return (
     <div className="container">
-      <div className="user-layout-breadcrumb">
+      <div className="user-layout-breadcrumb" style={{ marginBottom: 0 }}>
         <a href="#" className="active">My Booking</a>
         <div className="active">/</div>
         <div>Booking history</div>

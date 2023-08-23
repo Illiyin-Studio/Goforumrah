@@ -24,10 +24,11 @@ interface ManageCardProps {
   orderId: string,
   status: string,
   linkURL: string,
+  id_booking?: number,
 }
 
 const ManageCard = (props: ManageCardProps) => {
-  const { type, image, tenant, name, linkURL, location, desc, orderId, status } = props
+  const { type, image, tenant, name, linkURL, location, desc, orderId, status, id_booking } = props
 
   return (
     <div className="manage__card">
@@ -95,6 +96,9 @@ const ManageCard = (props: ManageCardProps) => {
           )}
           {status === 'completed' && (
             <div className="manage__card-status manage__card-status--checkin">Completed</div>
+          )}
+          {!['check-in', 'confirm', 'completed'].includes(status) && (
+            <div className="manage__card-status manage__card-status--confirm">{status}</div>
           )}
         </div>
         <div className="manage__card-desc">
@@ -166,7 +170,7 @@ const ManageCard = (props: ManageCardProps) => {
               </>
             )}
           </div>
-          <Link className="manage__card-desc-link" href={`/user/booking/${type}/test?status=${status}`}>See details</Link>
+          <Link className="manage__card-desc-link" href={`/user/booking/${type}/test?id_booking=${id_booking}&status=${status}`}>See details</Link>
         </div>
       </div>
     </div>

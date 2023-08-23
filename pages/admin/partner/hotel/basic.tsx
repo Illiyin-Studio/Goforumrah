@@ -40,13 +40,14 @@ const PartnerHotelDetailHeader = () => {
 const PartnerHotelEditBasic = () => {
   return (
     <form action="#" className="admin-partner__basic">
-      <div className="admin-partner__basic-headline">
+      {/* <div className="admin-partner__basic-headline">
           <h4 className="admin-partner__basic-headline">Basic Info</h4>
           <p className="admin-partner__basic-headline">Edit property's name, contact details, and address.</p>
-      </div>
+      </div> */}
       <PartnerHotelEditName />
       <PartnerHotelEditContact />
       <PartnerHotelEditLocation />
+      <PartnerHotelEditButtons />
     </form>
   )
 }
@@ -59,6 +60,7 @@ const PartnerHotelEditName = () => {
         <div className="admin-partner__basic-card__block">
           <label htmlFor="basic-property-name">Property Name</label>
           <input className="admin-partner__basic-card__input" type="text" name="property-name" id="basic-property-name" value="Sheraton Hotel" />
+          <p className="admin-partner__basic-card__footer">Guests will see this name when they search for a place to stay.</p>
         </div>
         <div className="admin-partner__basic-card__block">
           <label htmlFor="basic-property-name">Start Rating</label>
@@ -141,16 +143,16 @@ const PartnerHotelEditLocation = () => {
           <input className="admin-partner__basic-card__input" type="text" name="property-address-2" id="basic-property-address-2" placeholder="Enter street address 2" />
         </div>        
       </div>
-      <div className="admin-partner__basic-card__field admin-partner__basic-card__field--third">
-        <div className="admin-partner__basic-card__block">
-          <label htmlFor="basic-property-country">Country/Region</label>
-          <select name="property-country" id="basic-property-country">
-            <option value="">---</option>
-            <option value="ind">IND</option>
-            <option value="sgp">SGP</option>
-            <option value="usa">USA</option>
-          </select>
-        </div>
+      <div className="admin-partner__basic-card__block">
+        <label htmlFor="basic-property-country">Country/Region</label>
+        <select name="property-country" id="basic-property-country">
+          <option value="">---</option>
+          <option value="ind">IND</option>
+          <option value="sgp">SGP</option>
+          <option value="usa">USA</option>
+        </select>
+      </div>
+      <div className="admin-partner__basic-card__field">
         <div className="admin-partner__basic-card__block">
           <label htmlFor="basic-property-city">City</label>
           <input className="admin-partner__basic-card__input" type="text" name="property-city" id="basic-property-city" placeholder="E.g district 12" />
@@ -160,6 +162,15 @@ const PartnerHotelEditLocation = () => {
           <input className="admin-partner__basic-card__input" type="number" name="property-name" id="basic-property-name" placeholder="XXXXXXXX" />
         </div>        
       </div>
+    </div>
+  )
+}
+
+const PartnerHotelEditButtons = () => {
+  return(
+    <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
+        <Link href="/admin/partner/hotel/edit" className="btn btn-lg btn-outline-success">Cancel</Link>
+        <Link href="/admin/partner/hotel/edit" className="btn btn-lg btn-success">Save</Link>
     </div>
   )
 }

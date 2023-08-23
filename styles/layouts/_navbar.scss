@@ -117,6 +117,35 @@
       margin-left: auto;
     }
   }
+
+  &__agent-link{
+    @include flex(column, center);
+    padding: toRem(8);
+    padding-bottom: toRem(4);
+    font-size: $font-size-base;
+    font-weight: $font-weight-base;
+    color: $neutral-light;
+    margin-bottom: toRem(4);
+
+    &:hover{      
+      color: $white;
+    }
+    &.active{
+      font-weight: $font-weight-bold;
+      margin-bottom: toRem(0);
+
+      .navbar__agent-link--dots{
+        display: block;
+        width: toRem(4);
+        height: toRem(4);
+        background: $green-01;
+        border-radius: toRem(100);        
+      }
+    }
+    .navbar__agent-link--dots{
+     display: none;   
+    }
+  }
 }
 
 .navbar-brand {
@@ -129,4 +158,10 @@
 .navbar-services {
   margin-right: toRem(40);
   margin-left: toRem(40);
+}
+
+.navbar-toggler{
+  color: $white;
+  border-color: $green-01;
+  box-shadow: unset;
 }

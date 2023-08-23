@@ -9,30 +9,15 @@
     display: flex;
     flex-direction: column;
     gap: toRem(24);
+    flex-grow: 1;
   }
 
-  &__overview{
+  &__summary{
     display: flex;
-    flex-direction: column;
-    gap: toRem(24);
-    padding: toRem(24);
-    background: $white;
-    border-radius: toRem(12);    
+    gap: toRem(24);  
+    margin-bottom: toRem(24);    
   }
-  &__overview-header{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;    
-  }
-  &__overview-header-title{
-    color: $neutral-primary;
-  }
-
-  &__overview-summary{
-    display: flex;
-    gap: toRem(16);    
-  }
-  &__overview-summary__box{
+  &__summary-box{
     display: flex;
     flex-direction: column;
     padding: toRem(16);
@@ -40,27 +25,28 @@
     background: $white;
     border: toRem(1) solid $neutral-separator;
     border-radius: toRem(12);
+    flex: 1 1 0;
   }
-  &__overview-summary__box-content{
+  &__summary-box-content{
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: toRem(20);
   }
-  &__overview-summary__box-title{
+  &__summary-box-title{
     font-size: $font-size-base;
     font-weight: $font-weight-base;
     color: $neutral-subtle;
   }
-  &__overview-summary__box-icon{    
+  &__summary-box-icon{    
     color: $green-01;
   }
-  &__overview-summary__box-data{    
+  &__summary-box-data{    
     font-size: $font-size-xl;
     font-weight: $font-weight-bold;
     color: $neutral-primary;
   }
-  &__overview-summary__box-recap{
+  &__summary-box-recap{
     display: flex;
     gap: toRem(4);
     align-items: center;
@@ -72,6 +58,31 @@
     &--down{
       color: $danger-main;
     }
+  }
+
+  &__overview{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+    padding: toRem(24);
+    background: $white;
+    border-radius: toRem(12);    
+  }  
+  &__overview-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;    
+  }
+  &__overview-inner{
+    @include flex(column, stretch);
+    gap: toRem(24);
+  }
+  &__overview-header-title{
+    color: $neutral-primary;
+  }
+  &__overview-summary{
+    display: flex;
+    gap: toRem(16);  
   }
   &__overview-page__number{
     display: flex;
@@ -100,13 +111,13 @@
     align-items: center;
     gap: toRem(20);
   }
-  &__calculate-tab{
+  &__tab{
     display: flex;
     flex-direction: column;
     gap: toRem(20);
     align-items: stretch;
   }
-  &__calculate-tabs-menu {
+  &__tabs-menu {
     @include flex(row, stretch, center);
     position: relative;
     z-index: 1;
@@ -277,6 +288,10 @@
       font-size: $font-size-base;
       font-weight: 700;
       color: $neutral-primary;
+      
+      @include media-breakpoint-down(lg){
+        white-space: nowrap;
+      }
     }
     &>td{
       padding: toRem(16) toRem(17);  

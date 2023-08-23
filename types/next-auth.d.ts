@@ -6,6 +6,8 @@ declare module "next-auth" {
    */
   interface User {
     token?: any
+    id_customer?: string | number
+    role?: string
   }
 
   /**
@@ -22,7 +24,7 @@ declare module "next-auth" {
 
   interface JWT {
     /** The user's role */
-    userRole?: 'user' | 'admin'
+    role?: 'user' | 'admin'
     /** The user's access token */
     accessToken?: string
   }

@@ -16,6 +16,17 @@ export interface Hotel {
   price: number
   breakfast: string
   facilities: string
+  checkInDate: string
+  checkOutDate: string
+}
+
+export interface HotelCategory {
+  id_hotel_category: number
+  name: string
+  detail: string
+  icon: string
+  icon_name: string
+  soft_delete: boolean
 }
 
 export interface HotelPassenger {
@@ -42,4 +53,18 @@ export interface BookTransfer {
   country: string
   address_line1: string
   region: string
+}
+
+export interface FlightSearchList {
+  entityId: string
+  iataCode: string
+  parentId: string
+  name: string
+  countryId: string
+  countryName: string
+  cityName: string
+  location: string
+  hierarchy: string
+  type: string
+  highlighting: (number[])[]
 }

@@ -41,11 +41,19 @@
             display: flex;
             align-items: flex-start;
             gap: toRem(40);
+
+            @include media-breakpoint-down(md){
+                flex-direction: column;
+            }
         }
 
         &-bottom {
             display: flex;
             justify-content: flex-end;
+
+            @include media-breakpoint-down(sm){
+                justify-content: flex-start;
+            }
 
             .btn.btn-password {
                 width: 100%;
@@ -101,6 +109,9 @@
         }
 
         &-content {
+            display: flex;
+            flex-direction: column;
+            gap: toRem(4);
             text-align: center;
 
             &-subtitle {
@@ -175,6 +186,7 @@
 
         &-table {
             padding: toRem(24) toRem(8) !important;
+            white-space: nowrap;
 
             &-head {
                 font-weight: $font-weight-semibold;
@@ -293,6 +305,7 @@
             display: flex;
             gap: toRem(16);
             width: 100%;
+            white-space: nowrap;
 
             &-location {
                 display: flex;
@@ -338,5 +351,13 @@
         max-width: toRem(1120);
         padding: 0;
         width: 100%;
+
+        @include media-breakpoint-down(lg){
+            max-width: toRem(720);
+        }
+
+        @include media-breakpoint-down(md){
+            max-width: toRem(540);
+        }
     }
 }
