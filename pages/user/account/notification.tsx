@@ -234,7 +234,7 @@ const AccountNotification = () => {
                           <div key={key} className="manage-account__email form-check">
                             <label htmlFor={key} className="form-check-label manage-account__email-label">{display}</label>
                             <input type="checkbox" id={key} className="form-check-input manage-account__email-checkbox" checked={formData?.[key] === 1} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                              setFormData(prevState => ({ ...prevState, [key]: e.target.checked ? 1 : 0 }))
+                              setFormData(prevState => ({ ...prevState, [key]: e.target.checked ? 1 : '0' }))
                             }} />
                           </div>
                         ))}
@@ -252,7 +252,7 @@ const AccountNotification = () => {
                           <div key={key} className="manage-account__email form-check">
                             <label htmlFor={key} className="form-check-label manage-account__email-label">{display}</label>
                             <input type="checkbox" id={key} className="form-check-input manage-account__email-checkbox" checked={formData?.[key] === 1} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                              setFormData(prevState => ({ ...prevState, [key]: e.target.checked ? 1 : 0 }))
+                              setFormData(prevState => ({ ...prevState, [key]: e.target.checked ? 1 : '0' }))
                             }} />
                           </div>
                         ))}
@@ -270,7 +270,7 @@ const AccountNotification = () => {
                           <div key={key} className="manage-account__email form-check">
                             <label htmlFor={key} className="form-check-label manage-account__email-label">{display}</label>
                             <input type="checkbox" id={key} className="form-check-input manage-account__email-checkbox" checked={formData?.[key] === 1} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                              setFormData(prevState => ({ ...prevState, [key]: e.target.checked ? 1 : 0 }))
+                              setFormData(prevState => ({ ...prevState, [key]: e.target.checked ? 1 : '0' }))
                             }} />
                           </div>
                         ))}
@@ -292,7 +292,7 @@ const AccountNotification = () => {
                                 <p className="manage-account__tab-header-subtitle">{desc}</p>
                               </div>
                               <input type="checkbox" id={key} className="form-check-input manage-account__email-checkbox" checked={formData?.[key] === 1} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                                setFormData(prevState => ({ ...prevState, [key]: e.target.checked ? 1 : 0 }))
+                                setFormData(prevState => ({ ...prevState, [key]: e.target.checked ? 1 : '0' }))
                               }} />
                             </div>                          
                           </>

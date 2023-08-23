@@ -9,6 +9,7 @@ import Sidebar from '@/components/user/account/sidebar'
 import Link from 'next/link'
 import { useSession } from 'next-auth/react'
 import { callAPI } from '@/lib/axiosHelper'
+import { useRouter } from 'next/router'
 
 const AccountSecurity = () => {
   const { data: session, status } = useSession()
@@ -35,6 +36,26 @@ const AccountSecurity = () => {
 
     if (ok) {
 
+    } else {
+      setError(error || 'Unknown error')
+    }
+
+    setLoading(false)
+  }
+
+  const permanentDelete = async () => {
+    setLoading(true)
+
+    const payload = {
+      id_customer: session.user.id
+    }
+
+    const { ok, status, error } = await callAPI('/customer/permanent-delete', 'POST', payload, true)
+    const router = useRouter();
+    
+    if (ok) {
+      // If successful, navigate to the root route
+      router.push('/');
     } else {
       setError(error || 'Unknown error')
     }
