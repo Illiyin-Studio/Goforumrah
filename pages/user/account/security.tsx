@@ -98,7 +98,7 @@ const AccountSecurity = () => {
                       <p className="manage-account__security-text-title">Delete account</p>
                       <p className="manage-account__security-text-desc">Permanently delete your GoForUmrah account</p>
                     </div>
-                    <Link href="#" className="text-end manage-account__security-link--delete">Delete account</Link>
+                    <Link href="#" data-bs-toggle="modal" data-bs-target="#DeleteAccountModal" className="text-end manage-account__security-link--delete">Delete account</Link>
                   </div>
                 </div>
                 {error && (
@@ -109,10 +109,37 @@ const AccountSecurity = () => {
               </div>
             </form>
           )}
+          <PopupDeleteAccount />
         </div>
       </UserLayout>
       <Footer />
     </Layout>
+  )
+}
+
+const PopupDeleteAccount = () => {
+  return(
+    <div  className="modal fade" id="DeleteAccountModal" tabIndex={-1} aria-labelledby="DeleteAccountModalLabel" aria-hidden="true">
+    <div className="modal-dialog cancelation__modal manage-account__modal">
+      <div className="modal-content manage-account__modal-content">
+        <div className="manage-account__modal-wrapper">
+          <SVGIcon src={Icons.CircleCancel} width={72} height={72} color="#FFF9F9" className='goform-close' />
+          <div className="manage-account__modal-text">
+            <h3>Do you want to proceed the deleting account</h3>
+            <p className='manage-account__modal-caption'>Once your delete, it will permanently delete your account</p>
+          </div>
+        </div>
+        <div className='row'>
+          <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+            <button type='button' data-bs-dismiss="modal" className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Cancel</button>
+          </div>
+          <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+            <button type='button' data-bs-dismiss="modal" className='button goform-button goform-button--fill-red goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
   )
 }
 
