@@ -7,12 +7,13 @@ import SVGIcon from '@/components/elements/icons'
 import { Icons, Images, Services } from '@/types/enums'
 import Sidebar from '@/components/user/account/sidebar'
 import Link from 'next/link'
-import { useSession } from 'next-auth/react'
 import { callAPI } from '@/lib/axiosHelper'
 import { useRouter } from 'next/router'
+import { signOut, useSession } from 'next-auth/react';
 
 const AccountSecurity = () => {
   const { data: session, status } = useSession()
+  const router = useRouter();
 
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string>()
@@ -45,21 +46,16 @@ const AccountSecurity = () => {
 
   const permanentDelete = async () => {
     setLoading(true)
-
     const payload = {
       id_customer: session.user.id
     }
-
     const { ok, status, error } = await callAPI('/customer/permanent-delete', 'POST', payload, true)
-    const router = useRouter();
-    
     if (ok) {
       // If successful, navigate to the root route
-      router.push('/');
+      signOut({ redirect: true, callbackUrl: '/' })
     } else {
       setError(error || 'Unknown error')
     }
-
     setLoading(false)
   }
 
@@ -109,37 +105,32 @@ const AccountSecurity = () => {
               </div>
             </form>
           )}
-          <PopupDeleteAccount />
         </div>
       </UserLayout>
       <Footer />
-    </Layout>
-  )
-}
 
-const PopupDeleteAccount = () => {
-  return(
-    <div  className="modal fade" id="DeleteAccountModal" tabIndex={-1} aria-labelledby="DeleteAccountModalLabel" aria-hidden="true">
-    <div className="modal-dialog cancelation__modal manage-account__modal">
-      <div className="modal-content manage-account__modal-content">
-        <div className="manage-account__modal-wrapper">
-          <SVGIcon src={Icons.CircleCancel} width={72} height={72} color="#FFF9F9" className='goform-close' />
-          <div className="manage-account__modal-text">
-            <h3>Do you want to proceed the deleting account</h3>
-            <p className='manage-account__modal-caption'>Once your delete, it will permanently delete your account</p>
+      <div  className="modal fade" id="DeleteAccountModal" tabIndex={-1} aria-labelledby="DeleteAccountModalLabel" aria-hidden="true">
+      <div className="modal-dialog cancelation__modal manage-account__modal">
+        <div className="modal-content manage-account__modal-content">
+          <div className="manage-account__modal-wrapper">
+            <SVGIcon src={Icons.CircleCancel} width={72} height={72} color="#FFF9F9" className='goform-close' />
+            <div className="manage-account__modal-text">
+              <h3>Do you want to proceed the deleting account</h3>
+              <p className='manage-account__modal-caption'>Once your delete, it will permanently delete your account</p>
+            </div>
           </div>
-        </div>
-        <div className='row'>
-          <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-            <button type='button' data-bs-dismiss="modal" className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Cancel</button>
-          </div>
-          <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-            <button type='button' data-bs-dismiss="modal" className='button goform-button goform-button--fill-red goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Delete</button>
+          <div className='row'>
+            <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+              <button type='button' data-bs-dismiss="modal" className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Cancel</button>
+            </div>
+            <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+              <button type='button' onClick={() => permanentDelete()} data-bs-dismiss="modal" className='button goform-button goform-button--fill-red goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Delete</button>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
+    </Layout>
   )
 }
 
