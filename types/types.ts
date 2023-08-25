@@ -13,6 +13,7 @@ export interface Hotel {
   postcode: string
   viewed: number
   room_type: string
+  hotel_photo_thumbnail: string
   price: number
   breakfast: string
   facilities: string
