@@ -205,31 +205,33 @@ const SearchFlights = (props: IProps) => {
       />
       <div className="container">
         <div className="search-hotel__wrapper">
-          <Sidebar
-            stops={{
-              selected: filters.stops,
-              options: filtersData.stops,
-              onChange: (selected) => setFilters(prevState => ({ ...prevState, stops: selected }))
-            }}
-            duration={{
-              min: filtersData.duration[0],
-              max: filtersData.duration[1],
-              values: [filters.duration[0], filters.duration[1]],
-              onChange: (values) => setFilters(prevState => ({ ...prevState, duration: values }))
-            }}
-            carriers={{
-              selected: filters.carriers,
-              options: filtersData.carriers,
-              onChange: (selected) => setFilters(prevState => ({ ...prevState, carriers: selected }))
-            }}
-          />
+          {(!loading && data) && (
+            <Sidebar
+              stops={{
+                selected: filters.stops,
+                options: filtersData.stops,
+                onChange: (selected) => setFilters(prevState => ({ ...prevState, stops: selected }))
+              }}
+              duration={{
+                min: filtersData.duration[0],
+                max: filtersData.duration[1],
+                values: [filters.duration[0], filters.duration[1]],
+                onChange: (values) => setFilters(prevState => ({ ...prevState, duration: values }))
+              }}
+              carriers={{
+                selected: filters.carriers,
+                options: filtersData.carriers,
+                onChange: (selected) => setFilters(prevState => ({ ...prevState, carriers: selected }))
+              }}
+            />
+          )}
           <div className="search-hotel__content">
             {(!loading && data) && (
               <div className="search-hotel__content-header">
                 <div className="search-hotel__content-header-title">Showing {filteredData.length} best flights with best deals{loadingPoll && '. Loading find your best flights...'}</div>
                 <div className="custom-dropdown">
                   <div className="custom-dropdown-toggle" onClick={() => setShowSortByDropdown(true)}>
-                    <div>Show Price : {sortByOptions[sortBy]}</div>
+                    <div>Sort By : {sortByOptions[sortBy]}</div>
                     <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                   </div>
                   <DropdownMenu show={showSortByDropdown} setShow={setShowSortByDropdown} className="search-hotel__filter-dropdown-menu" style={{ width: '100%' }}>

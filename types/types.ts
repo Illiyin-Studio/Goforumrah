@@ -57,6 +57,15 @@ export interface BookTransfer {
 }
 
 export interface FlightSearchList {
+  airportInformation?: {
+    cityId: string
+    countryId: string
+    entityId: string
+    iataCode: string
+    location: string
+    name: string
+    parentId: string
+  }
   entityId: string
   iataCode: string
   parentId: string

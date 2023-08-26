@@ -96,3 +96,28 @@ export const callSkyscannerAPI = async (config: AxiosRequestConfig): Promise<Cal
     }
   })
 }
+
+export const callMystiflyAPI = async (config: AxiosRequestConfig): Promise<CallAPIReturn> => {
+  if (!config) return
+
+  return await axios({
+    ...config,
+    url: `/api/mystifly?url=${config.url}`
+  }).then((response) => {
+    const { data, status } = response
+
+    return {
+      status,
+      data,
+      ok: true,
+      error: null
+    }
+  }).catch((error) => {
+    return {
+      status: error.status || 'Unknown status',
+      data: null,
+      ok: false,
+      error: typeof error === 'string' ? error || 'Unknown error' : (error?.message.toString() || error?.response?.data?.detail.toString() || error?.response.toString() || error?.status.toString() || 'Unknown error')
+    }
+  })
+}
