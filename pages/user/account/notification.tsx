@@ -25,6 +25,8 @@ interface NotificationData {
   res_email: number
   res_upcoming: number
   res_booking: number
+  res_review: number,
+  res_offer: number,
   soft_delete: number
 }
 
@@ -79,7 +81,7 @@ const AccountNotification = () => {
 
   const handleSave = async () => {
     setError('')
-
+    console.log(formData)
     const payload = {
       id_customer: session.user.id,
       ...formData
@@ -154,6 +156,33 @@ const AccountNotification = () => {
         key: 'gt_cars',
         display: 'Cars'
       },
+    ],
+    res: [
+      {
+        key: 'res_email',
+        display: 'Reservation emails',
+        desc: 'Emails you receive after making a reservation. This includes invitations to review the properties you stayed in.'
+      },
+      {
+        key: 'res_upcoming',
+        display: 'Upcoming booking',
+        desc: 'Emails that remind you of your upcoming booking with all the details you need'
+      },
+      {
+        key: 'res_review',
+        display: 'Review invites',
+        desc: 'Emails inviting you to leave a review on the property you stayed at'
+      },
+      {
+        key: 'res_offer',
+        display: 'Offers in confirmation emails',
+        desc: 'Other product deals and upgrades in your confirmation emails.'
+      },
+      {
+        key: 'res_booking',
+        display: 'Booking confirmation emails',
+        desc: 'You are not able to unsubscribe from booking confirmation emails'
+      },
     ]
   }
 
@@ -205,7 +234,7 @@ const AccountNotification = () => {
                           <div key={key} className="manage-account__email form-check">
                             <label htmlFor={key} className="form-check-label manage-account__email-label">{display}</label>
                             <input type="checkbox" id={key} className="form-check-input manage-account__email-checkbox" checked={formData?.[key] === 1} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                              setFormData(prevState => ({ ...prevState, [key]: e.target.checked ? 1 : 0 }))
+                              setFormData(prevState => ({ ...prevState, [key]: e.target.checked ? 1 : '0' }))
                             }} />
                           </div>
                         ))}
@@ -223,7 +252,7 @@ const AccountNotification = () => {
                           <div key={key} className="manage-account__email form-check">
                             <label htmlFor={key} className="form-check-label manage-account__email-label">{display}</label>
                             <input type="checkbox" id={key} className="form-check-input manage-account__email-checkbox" checked={formData?.[key] === 1} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                              setFormData(prevState => ({ ...prevState, [key]: e.target.checked ? 1 : 0 }))
+                              setFormData(prevState => ({ ...prevState, [key]: e.target.checked ? 1 : '0' }))
                             }} />
                           </div>
                         ))}
@@ -241,7 +270,7 @@ const AccountNotification = () => {
                           <div key={key} className="manage-account__email form-check">
                             <label htmlFor={key} className="form-check-label manage-account__email-label">{display}</label>
                             <input type="checkbox" id={key} className="form-check-input manage-account__email-checkbox" checked={formData?.[key] === 1} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                              setFormData(prevState => ({ ...prevState, [key]: e.target.checked ? 1 : 0 }))
+                              setFormData(prevState => ({ ...prevState, [key]: e.target.checked ? 1 : '0' }))
                             }} />
                           </div>
                         ))}
@@ -255,41 +284,19 @@ const AccountNotification = () => {
                   <div className="manage-account__card">
                     <div className="manage-account__tab-content">
                       <div>
-                        <div className="manage-account__email manage-account__email--reservation form-check">
-                          <div className="manage-account__email-reservation">
-                            <label htmlFor="accountEmailPublic" className="form-check-label manage-account__email-label">Public Transport</label>
-                            <p className="manage-account__tab-header-subtitle">Emails you receive after making a reservation. This includes invitations to review the properties you stayed in.</p>
-                          </div>
-                          <input type="checkbox" id="accountEmailPublic" className="form-check-input manage-account__email-checkbox" defaultChecked />
-                        </div>
-                        <div className="manage-account__email manage-account__email--reservation form-check">
-                          <div className="manage-account__email-reservation">
-                            <label htmlFor="accountEmailUpcoming" className="form-check-label manage-account__email-label">Upcoming booking</label>
-                            <p className="manage-account__tab-header-subtitle">Emails that remind you of your upcoming booking with all the details you need</p>
-                          </div>
-                          <input type="checkbox" id="accountEmailUpcoming" className="form-check-input manage-account__email-checkbox" defaultChecked />
-                        </div>
-                        <div className="manage-account__email manage-account__email--reservation form-check">
-                          <div className="manage-account__email-reservation">
-                            <label htmlFor="accountEmailInvites" className="form-check-label manage-account__email-label">Review invites</label>
-                            <p className="manage-account__tab-header-subtitle">Emails inviting you to leave a review on the property you stayed at</p>
-                          </div>
-                          <input type="checkbox" id="accountEmailInvites" className="form-check-input manage-account__email-checkbox" defaultChecked />
-                        </div>
-                        <div className="manage-account__email manage-account__email--reservation form-check">
-                          <div className="manage-account__email-reservation">
-                            <label htmlFor="accountEmailOffers" className="form-check-label manage-account__email-label">Offers in confirmation emails</label>
-                            <p className="manage-account__tab-header-subtitle">Other product deals and upgrades in your confirmation emails.</p>
-                          </div>
-                          <input type="checkbox" id="accountEmailOffers" className="form-check-input manage-account__email-checkbox" defaultChecked />
-                        </div>
-                        <div className="manage-account__email manage-account__email--reservation form-check">
-                          <div className="manage-account__email-reservation">
-                            <label htmlFor="accountEmailBooking" className="form-check-label manage-account__email-label">Booking confirmation emails</label>
-                            <p className="manage-account__tab-header-subtitle">You are not able to unsubscribe from booking confirmation emails</p>
-                          </div>
-                          <input type="checkbox" id="accountEmailBooking" className="form-check-input manage-account__email-checkbox" defaultChecked />
-                        </div>
+                        {groupedForms.res.map(({ key, display, desc }) => (
+                          <>
+                            <div key={key} className="manage-account__email manage-account__email--reservation form-check">
+                              <div className="manage-account__email-reservation">
+                                <label htmlFor={key} className="form-check-label manage-account__email-label">{display}</label>
+                                <p className="manage-account__tab-header-subtitle">{desc}</p>
+                              </div>
+                              <input type="checkbox" id={key} className="form-check-input manage-account__email-checkbox" checked={formData?.[key] === 1} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                                setFormData(prevState => ({ ...prevState, [key]: e.target.checked ? 1 : '0' }))
+                              }} />
+                            </div>                          
+                          </>
+                        ))}
                       </div>
                     </div>
                   </div>

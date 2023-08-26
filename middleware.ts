@@ -1,32 +1,32 @@
-import { withAuth } from 'next-auth/middleware'
+import { getToken } from 'next-auth/jwt'
+import { NextRequest, NextResponse } from 'next/server'
 
-// More on how NextAuth.js middleware works: https://next-auth.js.org/configuration/nextjs#middleware
-export default withAuth(
-  // `withAuth` augments your `Request` with the user's token.
-  function middleware(req) {
-    // console.log(req.nextauth.token)
-  }, {
-  callbacks: {
-    authorized({ req, token }) {
-      // `/admin` requires admin role
-      if (req.nextUrl.pathname.startsWith('/admin/login')) return !token
+export { default } from 'next-auth/middleware'
 
-      if (req.nextUrl.pathname.startsWith('/admin')) {
-        return token?.role === 'admin'
-      }
+export const config = { matcher: ['/user/:path*', '/admin/:path*', '/business/hotel/:path*'] }
 
-      // `/business/hotel` requires admin-hotel role
-      if (req.nextUrl.pathname.startsWith('/business/hotel/login')) return !token
-      if (req.nextUrl.pathname.startsWith('/business/hotel/signup')) return !token
-      if (req.nextUrl.pathname.startsWith('/business/hotel/forgot-password')) return !token
+export async function middleware(req: NextRequest) {
+  const token = await getToken({ req })
+  const origin = req.nextUrl.origin
+  const isUser = token?.role === 'user'
+  const isAgent = token?.role === 'user'
+  const isAdmin = token?.role === 'admin'
+  const isBusinessHotelAdmin = token?.role === 'admin-hotel'
+  const isBusinessCarAdmin = token?.role === 'admin-car'
 
-      if (req.nextUrl.pathname.startsWith('/business/hotel')) {
-        return token?.role === 'admin-hotel'
-      }
 
-      return !!token
-    },
-  },
-})
+  // Customer
+  if (req.nextUrl.pathname.startsWith('/user') && !isUser) return NextResponse.redirect(origin)
 
-export const config = { matcher: ['/admin', '/admin/(.*)', '/business/hotel', '/business/hotel/(.*)', '/user', '/user/(.*)'] }
+  // Agent
+  // TODO: Add the agent middleware when the routes is fixed
+
+  // Administrator
+  if (req.nextUrl.pathname.startsWith('/admin') && !req.nextUrl.pathname.startsWith('/admin/login') && !isAdmin) return NextResponse.redirect(origin + '/admin/login')
+
+  // Business Hotel Admin
+  if (req.nextUrl.pathname.startsWith('/business/hotel') && !['/business/hotel/login', '/business/hotel/signup', '/business/hotel/forgot-password'].filter((excluded) => req.nextUrl.pathname.startsWith(excluded)).length && !isBusinessHotelAdmin) return NextResponse.redirect(origin + '/business/hotel/login')
+
+  // Business Car Admin
+  // TODO: Add the business car admin middleware when the routes is fixed
+}

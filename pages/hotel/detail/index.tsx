@@ -241,7 +241,7 @@ const HotelDetailsReviews = (props : HotelDetailsReviewsProps) => {
       <div className="hotel-details__reviews-header">
         <p className="">Reviews</p>
         <div className="hotel-details__reviews-header-overall">
-          <div className="hotel-details__reviews-header-chips">{props.hotel_review_star_average}</div>
+          <div className="hotel-details__reviews-header-chips">{props.hotel_review_star_average.toFixed(1)}</div>
           <p className="hotel-details__reviews-header-name">
             {props.hotel_review_star_average >= 4.8 ? "Excellent" : (
               props.hotel_review_star_average >= 3.5 ? "Good" : "Normal"
@@ -398,7 +398,7 @@ const HotelDetailsRoom = (props:HotelDetailsRoomProps) => {
               </div>
             </div>
             <div className="hotel-details__room-item-list">
-              {[...Array(hotel_layout.available_room>0?hotel_layout.available_room:0)].map((_, index) => (
+              {[...Array(hotel_layout.available_room > 0 ? hotel_layout.available_room : "")].map((_, index) => (
                 <div key={index} className="hotel-details__room-detail">
                   <div className="hotel-details__room-detail-content">
                     <div className="hotel-details__room-detail-title">
@@ -441,7 +441,15 @@ const HotelDetailsRoom = (props:HotelDetailsRoomProps) => {
                       <p className="hotel-details__room-detail-split__price-type">/ night</p>
                     </div>
                     <div className="hotel-details__room-detail-split__action">
-                      <Link href={`/booking/hotel?id=${props.id_hotel}&checkin=${props.checkin}&checkout=${props.checkout}`} className="btn btn-success">Book this Room</Link>
+                      {hotel_layout.available_room > 0 ? (
+                        <Link href={`/booking/hotel?id=${props.id_hotel}&checkin=${props.checkin}&checkout=${props.checkout}`} className="btn btn-success">
+                          Book this Room
+                        </Link>
+                      ) : (
+                        <button className="btn btn-success" disabled>
+                          Room Unavailable
+                        </button>
+                      )}
                       <Link href="#" className="hotel-details__room-detail-split__action-link">See room details</Link>
                     </div>
                   </div>
@@ -537,7 +545,7 @@ const HotelDetailsGuestReview = (props : HotelDetailsGuestReviewProps) => {
       <h4>Guest Reviews</h4>
       <div className="hotel-details__guest-header">
         <div className="hotel-details__guest-header-rating">
-          <div className="hotel-details__guest-header-chips">{props.hotel_review_star_average}</div>
+          <div className="hotel-details__guest-header-chips">{props.hotel_review_star_average.toFixed(1)}</div>
           <p className="hotel-details__guest-header-overall">Excellent</p>
           <div className="hotel-details__guest-header-dots"></div>
           <p>{props.hotel_review.length} reviews</p>
@@ -554,54 +562,54 @@ const HotelDetailsGuestReview = (props : HotelDetailsGuestReviewProps) => {
             <p>Location</p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: calculateFillWidth(props.hotel_review_staff) }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: calculateFillWidth(props.hotel_review_staff.toFixed(1)) }}></div>
               </div>
-              <p>{props.hotel_review_staff}</p>
+              <p>{props.hotel_review_staff.toFixed(1)}</p>
             </div>
           </div>
           <div className="hotel-details__guest-summary-item">
             <p>Staff</p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: calculateFillWidth(props.hotel_review_staff) }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: calculateFillWidth(props.hotel_review_staff.toFixed(1)) }}></div>
               </div>
-              <p>{props.hotel_review_staff}</p>
+              <p>{props.hotel_review_staff.toFixed(1)}</p>
             </div>
           </div>
           <div className="hotel-details__guest-summary-item">
             <p>Cleanliness</p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: calculateFillWidth(props.hotel_review_clean) }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: calculateFillWidth(props.hotel_review_clean.toFixed(1)) }}></div>
               </div>
-              <p>{props.hotel_review_clean}</p>
+              <p>{props.hotel_review_clean.toFixed(1)}</p>
             </div>
           </div>
           <div className="hotel-details__guest-summary-item">
             <p>Comfort</p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: calculateFillWidth(props.hotel_review_comfortable) }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: calculateFillWidth(props.hotel_review_comfortable.toFixed(1)) }}></div>
               </div>
-              <p>{props.hotel_review_comfortable}</p>
+              <p>{props.hotel_review_comfortable.toFixed(1)}</p>
             </div>
           </div>
           <div className="hotel-details__guest-summary-item">
             <p>Value for money </p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: calculateFillWidth(props.hotel_review_money) }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: calculateFillWidth(props.hotel_review_money.toFixed(1)) }}></div>
               </div>
-              <p>{props.hotel_review_money}</p>
+              <p>{props.hotel_review_money.toFixed(1)}</p>
             </div>
           </div>
           <div className="hotel-details__guest-summary-item">
             <p>Facilities </p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: calculateFillWidth(props.hotel_review_facilities) }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: calculateFillWidth(props.hotel_review_facilities.toFixed(1)) }}></div>
               </div>
-              <p>{props.hotel_review_facilities}</p>
+              <p>{props.hotel_review_facilities.toFixed(1)}</p>
             </div>
           </div>
         </div>
@@ -741,26 +749,32 @@ const BannerSection = () => {
   )
 }
 
-//Retrive Data from apis
+// Retrieve Data from APIs
 export async function getServerSideProps(context) {
-  const {id:id_hotel,checkin:check_in,checkout:check_out} = context.query||{};
+  const { id: id_hotel, checkin: check_in, checkout: check_out } = context.query || {};
 
   const isCheckinValid = moment(check_in, 'YYYY-MM-DD', true).isValid();
   const isCheckoutValid = moment(check_out, 'YYYY-MM-DD', true).isValid();
 
-  if (!isCheckinValid || !isCheckoutValid) {
-    return {
-      notFound: true,
-    };
-  }
+  let tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  
+  let dayAfterTomorrow = new Date(tomorrow);
+  dayAfterTomorrow.setDate(dayAfterTomorrow.getDate() + 1);
+
+  const defaultCheckin = tomorrow.toISOString().split('T')[0];
+  const defaultCheckout = dayAfterTomorrow.toISOString().split('T')[0];
+
+  const checkin = isCheckinValid ? check_in : defaultCheckin;
+  const checkout = isCheckoutValid ? check_out : defaultCheckout;
 
   const payload = {
     id_hotel,
-    check_in,
-    check_out
-  }
+    check_in: checkin,
+    check_out: checkout,
+  };
 
-  const { status, data, ok, error } = await callAPI('/hotel/detail', 'POST', payload)
+  const { status, data, ok, error } = await callAPI('/hotel/detail', 'POST', payload);
   console.log(status, data, ok, error);
 
   if (ok) {
@@ -768,15 +782,15 @@ export async function getServerSideProps(context) {
       props: {
         hotel: {
           ...data,
-          check_in,
-          check_out
-        }
+          check_in: checkin,
+          check_out: checkout,
+        },
       },
-    }
+    };
   } else {
     return {
       notFound: true,
-    }
+    };
   }
 }
 
