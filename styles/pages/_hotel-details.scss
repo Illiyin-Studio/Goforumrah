@@ -1175,6 +1175,10 @@
     padding: toRem(40) 0;
     border-bottom: toRem(1) solid $neutral-separator;
 
+    &-header{
+      @include flex(row, center, space-between);      
+    }
+
     &-wrapper{
       display: flex;
       flex-direction: column;
