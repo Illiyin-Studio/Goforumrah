@@ -164,7 +164,7 @@ const AccountPersonal = () => {
 
   return (
     <Layout>
-      <Navbar showCurrency={true} hideAuthButtons={true} />
+      <Navbar showCurrency={true} />
       <UserLayout hideSidebar={true} header={{ title: 'Account Settings', url: '/user/account' }}>
         <div className="search-hotel__wrapper" style={{ padding: 0 }}>
           <Sidebar activeMenu='personal' />

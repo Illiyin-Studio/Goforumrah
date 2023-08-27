@@ -21,7 +21,7 @@
     display: flex;
     flex-direction: column;
     padding: toRem(16);
-    gap: toRem(46);
+    gap: toRem(20);
     background: $white;
     border-radius: toRem(12);
   }
@@ -349,6 +349,22 @@
     @include flex(row);
     gap: toRem(16);
   }
+
+  &__detail-hotel__action-button{
+    max-width: toRem(125);
+
+    &.btn-success {
+      background-color: $success-main;
+      border: $success-main;
+
+      .react-svg {
+        svg {
+          color: $success-main;
+        }
+      }
+    }
+  }
+
   &__detail-hotel__monthly{
     @include flex(column, stretch);
     padding: toRem(24);

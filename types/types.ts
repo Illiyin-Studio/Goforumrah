@@ -1,5 +1,6 @@
 export interface User {
   id: string;
+  role: string
   token: string
 }
 
@@ -13,11 +14,21 @@ export interface Hotel {
   postcode: string
   viewed: number
   room_type: string
+  hotel_photo_thumbnail: string
   price: number
   breakfast: string
   facilities: string
   checkInDate: string
   checkOutDate: string
+}
+
+export interface HotelCategory {
+  id_hotel_category: number
+  name: string
+  detail: string
+  icon: string
+  icon_name: string
+  soft_delete: boolean
 }
 
 export interface HotelPassenger {
@@ -47,6 +58,15 @@ export interface BookTransfer {
 }
 
 export interface FlightSearchList {
+  airportInformation?: {
+    cityId: string
+    countryId: string
+    entityId: string
+    iataCode: string
+    location: string
+    name: string
+    parentId: string
+  }
   entityId: string
   iataCode: string
   parentId: string

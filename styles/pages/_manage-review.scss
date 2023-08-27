@@ -115,7 +115,46 @@
       .react-svg{
         color: $neutral-input;
       }
+      .modalContentReviewRatingItem {
+        &.activeHovered {
+          .modalContentReviewRatingItemCheckLabel {
+            .modalContentReviewRatingItemCheckLabelIcon {
+              path {
+                stroke: $warning-surface;
+                fill: $warning-surface;
+              }
+            }
+          }
+        }
 
+        &.activeChecked {
+          .modalContentReviewRatingItemCheckLabel {
+            .modalContentReviewRatingItemCheckLabelIcon {
+              path {
+                stroke: $warning-surface;
+                fill: $warning-surface;
+              }
+            }
+          }
+        }
+
+        .modalContentReviewRatingItemCheck {
+          display: none;
+        }
+
+        .modalContentReviewRatingItemCheckLabel {
+          cursor: pointer;
+
+          &:hover {
+            .modalContentReviewRatingSrc {
+              path {
+                stroke: $minion-yellow;
+                fill: $minion-yellow;
+              }
+            }
+          }
+        }
+      }
     }
 
     &__modal-review-question-wrapper {
@@ -334,7 +373,8 @@
     }
   
     &__card{
-      display: flex;
+      display: grid;
+      grid-template-columns: toRem(220) 1fr;
       background: $white;
       border: toRem(1) solid $neutral-input;
       border-radius: toRem(16);
@@ -342,6 +382,7 @@
   
     &__card-image{
       height: 100%;
+      width: 100%;
       object-fit: cover;
       object-position: center;
       border-top-left-radius: toRem(16);
@@ -349,9 +390,10 @@
     }
   
     &__card-content{
+      width: 100%;
       display: flex;
       flex-direction: column;    
-      padding: toRem(24) toRem(24) 0 toRem(24);
+      padding: toRem(24);
       gap: toRem(12);
       border-left: toRem(1) solid $neutral-separator;
       flex: 1 1 0;

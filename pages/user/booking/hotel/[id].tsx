@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
+import { callAPI } from '@/lib/axiosHelper'
 import { Icons, Images } from '@/types/enums'
 import Layout from '@/components/layout'
 import UserLayout from '@/components/user/layout'
@@ -10,10 +11,22 @@ import SVGIcon from '@/components/elements/icons'
 import Link from 'next/link'
 import sheratonHotel from '@/assets/images/hotel_details_imagery_1.png'
 import locationMapImage from '@/assets/images/sidemenu_maps.png'
+import { useSession } from 'next-auth/react'
 
-const UserFlightDetails = (props) => {
+
+
+interface personalAndHotelDataProps {
+  personalAndHotelData: any;
+}
+
+const BookingHotelDetails = (props) => {
   const [isStatusCompleted, setIsStatusCompleted] = useState(true)
+  const { data: session, status } = useSession()
   const router = useRouter()
+  const id_hotel_booking  = router.query?.id_booking;
+  const id_customer = session?.user.id;
+  console.log("id_hotel_booking : ", id_hotel_booking)
+  console.log("id_customer : ", id_customer)
 
   useEffect(() => {
     if (router.query?.status) {
@@ -21,20 +34,82 @@ const UserFlightDetails = (props) => {
       setIsStatusCompleted(router.query.status === 'completed')
     }
   }, [router.query?.status])
+  
+  //Retrive Data from API
+  const [personalData, setPersonalData] = useState(null);
+  const [personalLoading, setPersonalLoading] = useState(true);
+  const [personalError, setPersonalError] = useState(null);
+  const [hotelData, setHotelData] = useState(null);
+  const [hotelLoading, setHotelLoading] = useState(true);
+  const [hotelError, setHotelError] = useState(null);
+  
+  // Define a state to hold the merged data
+  const [personalAndHotelData, setPersonalAndHotelData] = useState(null);
+  
+  useEffect(() => {
+    if(!id_customer || !id_hotel_booking) return
+    const fetchPersonalData = async () => {
+      try {
+        const { status, data, ok, error } = await callAPI('/customer/personal/show','POST',{ id_customer: id_customer },true);
+        setPersonalData(data);
+        setPersonalLoading(false);
+      } catch (error) {
+        setPersonalError(error);
+        setPersonalLoading(false);
+      }
+    };
 
+    const fetchHotelData = async () => {
+      try {
+        const { status, data, ok, error } = await callAPI('/hotel-booking/detail','POST',{ id_hotel_booking: id_hotel_booking },true);
+        setHotelData(data);
+        setHotelLoading(false);
+      } catch (error) {
+        setHotelError(error);
+        setHotelLoading(false);
+      }
+    };
 
+    fetchPersonalData();
+    fetchHotelData();
+  }, [id_customer, id_hotel_booking]);
+
+  // Combine personalData and hotelData when both are available
+  useEffect(() => {
+    if (personalData && hotelData) {
+      const mergedData = {
+        personalData: personalData,
+        hotelData: hotelData
+      };
+      setPersonalAndHotelData(mergedData);
+    }
+  }, [personalData, hotelData]);
+
+  if (personalLoading || hotelLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (personalError || hotelError) {
+    return <div>Error Fetching Data</div>;
+  }
+  
+  console.log("data : ", personalAndHotelData)
   return (
     <Layout>
-      <Navbar showCurrency={true} hideAuthButtons={true} />
+      <Navbar showCurrency={true} />
       <UserLayout activeMenu='booking'>
         <div className="search-hotel">
           <div className="cancelation__list">
-            <Utterance isStatusCompleted={isStatusCompleted} />
-            {!isStatusCompleted && <TicketCombo />}
-            <Payment />
-            <FlightDetail />
-            {!isStatusCompleted && <FlightManage />}
-            <FlightHelp />
+            {personalAndHotelData && (
+              <>
+                <Utterance personalAndHotelData={personalAndHotelData} isStatusCompleted={isStatusCompleted} />
+                {/* {!isStatusCompleted && <TicketCombo />} */}
+                <Payment personalAndHotelData={personalAndHotelData}/>
+                <HotelDetail personalAndHotelData={personalAndHotelData}/>
+              </>
+            )}
+            {/* {!isStatusCompleted && <HotelManage />} */}
+            <HotelHelp />
           </div>
         </div>
       </UserLayout>
@@ -47,7 +122,9 @@ interface UtteranceProps {
   isStatusCompleted?: boolean
 }
 
-const Utterance = (props: UtteranceProps) => {
+const Utterance = (props: UtteranceProps & personalAndHotelDataProps) => {  
+  const personalData = props.personalAndHotelData?.personalData;
+  const hotelData = props.personalAndHotelData?.hotelData;
   return (
     <div className="cancelation__card cancelation__card--row">
       <div className="cancelation__utterance ">
@@ -55,11 +132,11 @@ const Utterance = (props: UtteranceProps) => {
           <SVGIcon src={Icons.CheckRounded} width={48} height={48} />
         </div>
         <div className="cancelation__utterance-subtitile">
-          <p className="cancelation__utterance-subtitile">Thanks Michael</p>
-          <h4>Your booking in Sheraton Makkah Jabal Al Kaaba Hotel is confirmed </h4>
+          <p className="cancelation__utterance-subtitile">Thanks {personalData?.fullname}</p>
+          <h4>Your booking in {hotelData?.hotel?.property_name} is confirmed </h4>
         </div>
       </div>
-      {!props.isStatusCompleted && (
+      {/* {!props.isStatusCompleted && (
         <div className="cancelation__utterance-action">
           <button className="btn btn-lg btn-success">
             <SVGIcon src={Icons.Printer} width={20} height={20} />
@@ -70,7 +147,7 @@ const Utterance = (props: UtteranceProps) => {
             Save File
           </button>
         </div>
-      )}
+      )} */}
     </div>
   )
 }
@@ -99,20 +176,22 @@ const TicketCombo = () => {
   )
 }
 
-const Payment = () => {
+const Payment = ( props : personalAndHotelDataProps ) => {
+  const personalData = props.personalAndHotelData?.personalData;
+  const hotelData = props.personalAndHotelData?.hotelData;
   return (
     <div className="cancelation__card">
       <div className="cancelation__payment">
         <div className="cancelation__payment-flight">
           <div className="cancelation__payment-flight-destination">
-            <h4>Sheraton Makkah Jabal Al Kaaba Hotel</h4>
+            <h4>{ hotelData?.hotel?.property_name }</h4>
           </div>
-          <p className="cancelation__payment-flight">Order ID : 123456789</p>
+          <p className="cancelation__payment-flight">Order ID : { hotelData?.id_hotel_booking }</p>
         </div>
         <hr className="cancelation__card-separator" />
         <div className="cancelation__payment-total">
           <p className="cancelation__payment-total-text">Total payment</p>
-          <h5>$ 120.000</h5>
+          <h5>$ { hotelData?.price_amount }</h5>
         </div>
         <Link className="cancelation__payment-link" href="#">Show More</Link>
       </div>
@@ -120,20 +199,28 @@ const Payment = () => {
   )
 }
 
-const FlightDetail = () => {
+const HotelDetail = ( props : personalAndHotelDataProps ) => {
+  const personalData = props.personalAndHotelData?.personalData;
+  const hotelData = props.personalAndHotelData?.hotelData;
   return (
     <div className="cancelation__card">
       <p className="cancelation__card-title">Booking details</p>
       <div className="cancelation__hotel">
         <div className="cancelation__hotel-summary">
-          <BlurPlaceholderImage className="cancelation__hotel-summary-image" src={sheratonHotel} alt="Hotel Preview" width={120} height={100} />
+          {hotelData?.hotel?.hotel_photo.length > 0 ? (
+            hotelData?.hotel?.hotel_photo.slice(0, 1).map((photo, index) => (
+              <BlurPlaceholderImage key={index} src={`/${photo?.photo}`} className="cancelation__hotel-summary-image" alt="Hotel Preview" width={120} height={100} />
+            ))
+          ) : (
+            <BlurPlaceholderImage className="cancelation__hotel-summary-image" src={sheratonHotel} alt="Hotel Preview" width={120} height={100} />
+          )}
           <div className="cancelation__hotel-summary-text">
-            <p className="cancelation__hotel-summary-name">Sheraton Makkah Jabal Al Kaaba Hotel</p>
-            <p className="cancelation__hotel-summary-desc">Twin Room (Standard)</p>
+            <p className="cancelation__hotel-summary-name">{hotelData?.hotel?.property_name}</p>
+            <p className="cancelation__hotel-summary-desc">{hotelData?.hotel_layout?.room_type}</p>
           </div>
           <div className="cancelation__hotel-summary-confirmation">
             <p className="cancelation__hotel-summary-id">ID confirm :</p>
-            <p className="cancelation__hotel-summary-number">5167623623</p>
+            <p className="cancelation__hotel-summary-number">{hotelData?.payment?.id_hotel_booking_payment}</p>
           </div>
         </div>
         <div className="cancelation__hotel-date">
@@ -144,8 +231,8 @@ const FlightDetail = () => {
             <div>
               <p className="cancelation__hotel-regis-title">Check-in</p>
               <div className="cancelation__hotel-regis-content">
-                <p className="cancelation__hotel-regis-date">Sept 28, 2022</p>
-                <p className="cancelation__hotel-regis-time">(06:00) - (21:00)</p>
+                <p className="cancelation__hotel-regis-date">{new Date(hotelData?.checkin).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</p>
+                {/* <p className="cancelation__hotel-regis-time">(06:00) - (21:00)</p> */}
               </div>
             </div>
           </div>
@@ -156,8 +243,8 @@ const FlightDetail = () => {
             <div>
               <p className="cancelation__hotel-regis-title">Check-out</p>
               <div className="cancelation__hotel-regis-content">
-                <p className="cancelation__hotel-regis-date">Sept 29, 2022</p>
-                <p className="cancelation__hotel-regis-time">(06:00) - (21:00)</p>
+                <p className="cancelation__hotel-regis-date">{new Date(hotelData?.checkout).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</p>
+                {/* <p className="cancelation__hotel-regis-time">(06:00) - (21:00)</p> */}
               </div>
             </div>
           </div>
@@ -168,28 +255,28 @@ const FlightDetail = () => {
             <p className="cancelation__hotel-detail-title">Guest details</p>
             <div className="cancelation__hotel-detail-content">
               <SVGIcon src={Icons.User} className="" width={20} height={20} />
-              <p>Mr. Michael</p>
+              <p>{hotelData?.guest_title} {hotelData?.guest_fullname}</p>
             </div>
           </div>
           <div className="cancelation__hotel-detail-item">
             <p className="cancelation__hotel-detail-title">Duration</p>
             <div className="cancelation__hotel-detail-content">
               <SVGIcon src={Icons.Sun} className="" width={20} height={20} />
-              <p>1 day</p>
+              <p>{Math.ceil(Number(new Date(hotelData?.checkout)) - Number(new Date(hotelData?.checkin))) / (1000 * 60 * 60 * 24)} day</p>
             </div>
           </div>
           <div className="cancelation__hotel-detail-item">
             <p className="cancelation__hotel-detail-title">Room</p>
             <div className="cancelation__hotel-detail-content">
               <SVGIcon src={Icons.Calendar} className="" width={20} height={20} />
-              <p>1 Room</p>
+              <p>{hotelData?.hotel_layout?.number_of_room} Room</p>
             </div>
           </div>
           <div className="cancelation__hotel-detail-item">
             <p className="cancelation__hotel-detail-title">Guest</p>
             <div className="cancelation__hotel-detail-content">
               <SVGIcon src={Icons.Users} className="" width={20} height={20} />
-              <p>2 guest</p>
+              <p>{hotelData?.hotel_layout?.guest_count} guest</p>
             </div>
           </div>
         </div>
@@ -201,14 +288,14 @@ const FlightDetail = () => {
               <div className="cancelation__hotel-location-overlay"></div>
               <button className="cancelation__hotel-location-button btn btn-sm btn-success">
                 <SVGIcon src={Icons.Upload} width={20} height={20} />
-                Upload
+                Show Map
               </button>
             </div>
             <div className="cancelation__hotel-location-text">
-              <p className="cancelation__hotel-location-name">King Abdulaziz International Airport - Jeddah</p>
+              <p className="cancelation__hotel-location-name">{hotelData?.hotel?.city}, {hotelData?.hotel?.country}</p>
               <div className="cancelation__hotel-location-pin">
                 <SVGIcon src={Icons.MapPinOutline} width={20} height={20} />
-                <p>318, Federal circle, JFK Airport, USA 11432</p>
+                <p>{hotelData?.hotel?.street_address}</p>
               </div>
             </div>
           </div>
@@ -239,14 +326,14 @@ const FlightDetail = () => {
       <div className="cancelation__flight">
         <div className="cancelation__flight-information">
           <p className="cancelation__flight-header">Additional Information</p>
-          <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>
+          <p>{hotelData?.note}</p>
         </div>
       </div>
     </div>
   )
 }
 
-const FlightManage = () => {
+const HotelManage = () => {
   return (
     <div className="cancelation__flight border-0">
       <p className="cancelation__card-title">Manage your Booking</p>
@@ -281,7 +368,7 @@ const FlightManage = () => {
   )
 }
 
-const FlightHelp = () => {
+const HotelHelp = () => {
   return (
     <div className="cancelation__flight border-0">
       <p className="cancelation__card-title">Need a help ?</p>
@@ -323,4 +410,4 @@ export async function getStaticProps(context) {
   }
 }
 
-export default UserFlightDetails
+export default BookingHotelDetails

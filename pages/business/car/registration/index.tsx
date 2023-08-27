@@ -1,0 +1,79 @@
+import Layout from '@/components/layout'
+import React from 'react'
+import Navbar from '@/components/layout/navbar'
+import { BlurPlaceholderImage } from '@/components/elements/images'
+import iconCheck from 'assets/images/icon_check_soft.svg'
+import iconCompany from 'assets/images/icon_company-detail.svg'
+import iconMap from 'assets/images/icon_map_pin.svg'
+import iconCar from 'assets/images/icon_car.svg'
+import iconRight from 'assets/images/icon_right.svg'
+import Link from "next/link"
+
+
+const carDashboard = () => {
+  return (
+    <Layout>
+      <Navbar showHelp={false} hideAuthButtons={true} />
+      <div className='car-dashboard'>
+        <div className='container'>
+          <div className='row'>
+            <div className='col'>
+              <div className='car-dashboard__content-container'>
+                <form>
+                  <div className='car-dashboard__content-form car-dashboard__content-form--column-center'>
+                    <BlurPlaceholderImage className='' alt='image' src={iconCheck} width={72} height={72} />
+                    <h3 className="car-dashboard__content-title-heading">
+                      Where you control your prices, allocation and reservation
+                    </h3>
+                    <p className='car-dashboard__content-title-caption'>Hello. It’s great that you’re here. This is your Dashboard where all the action takes place</p>
+                    <p className='car-dashboard__content-title-caption'>Right now through, let’s get you set up. Follow the prompt on the right and you’re on your way to being live on <a className='car-dashboard__content-link' href="#">GoForUmrah.com</a></p>
+                  </div>
+                  <div className='car-dashboard__content-form car-dashboard__content-form--column'>
+                    <h3 className='car-dashboard__content-title-heading'>First let’s sort the basics</h3>
+                    <div className="car-dashboard__step-card row">
+                      <div className='col-xl-4 col-lg-4 col-md-12 col-sm-12'>
+                        <div className="car-dashboard__step-card--page">
+                          <div className="car-dashboard__step-card--left">
+                            <BlurPlaceholderImage className='' alt='image' src={iconCompany} width={40} height={40} />
+                            <p className='car-dashboard__step-card--title'>Add Company Details</p>
+                          </div>
+                          <Link href="/business/book-transfer/company-details/">
+                            <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
+                          </Link>
+                        </div>
+                      </div>
+                      <div className='col-xl-4 col-lg-4 col-md-12 col-sm-12'>
+                        <div className="car-dashboard__step-card--page">
+                          <div className="car-dashboard__step-card--left">
+                            <BlurPlaceholderImage className='' alt='image' src={iconMap} width={40} height={40} />
+                            <p className='car-dashboard__step-card--title'>Add location</p>
+                          </div>
+                          <Link href={"/business/book-transfer/addlocation/"}>
+                            <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
+                          </Link>
+                        </div>
+                      </div>
+                      <div className='col-xl-4 col-lg-4 col-md-12 col-sm-12'>
+                        <div className="car-dashboard__step-card--page">
+                          <div className="car-dashboard__step-card--left">
+                            <BlurPlaceholderImage className='' alt='image' src={iconCar} width={40} height={40} />
+                            <p className='car-dashboard__step-card--title'>Add fleet</p>
+                          </div>
+                          <Link href={"/business/book-transfer/addfleet/"}>
+                            <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Layout>
+  )
+}
+
+export default carDashboard

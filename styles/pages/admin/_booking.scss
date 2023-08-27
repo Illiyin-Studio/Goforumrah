@@ -128,6 +128,9 @@
     color: $green-01;
     font-weight: 600;
     text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   &__table-list--icon {
@@ -140,6 +143,8 @@
 
   &__table-list--room {
     justify-content: center;
+
+    
   }
 
   &__table-list--booking {
@@ -211,12 +216,22 @@
       gap: toRem(24);
       background: $white;
       border-radius: toRem(12);
+
+      @include media-breakpoint-down(xxl) {
+        overflow: auto;
+        overflow-x: scroll;
+      }
     }
 
     &__summary {
       display: grid;
       gap: toRem(16);
       grid-template-columns: repeat(4, 1fr);
+
+      @include media-breakpoint-down(lg) {
+        display: flex;
+        flex-direction: column;
+      }
     }
 
     &__summary-box {
@@ -280,6 +295,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+
+      div.custom-dropdown {
+        @include media-breakpoint-down(xxl) {
+          margin-left: toRem(24);
+        }
+      }
     }
 
     &__header-split {
@@ -380,6 +401,14 @@
         font-size: $font-size-base;
         font-weight: 700;
         color: $neutral-primary;
+
+        @include media-breakpoint-down(xxl) {
+          font-size: $font-size-sm;
+        }
+
+        @include media-breakpoint-down(lg) {
+          padding: toRem(16) toRem(32);
+        }
       }
 
       &>td {
@@ -387,6 +416,10 @@
         font-size: $font-size-base;
         font-weight: $font-weight-semibold;
         color: $neutral-primary;
+
+        @include media-breakpoint-down(xxl) {
+          font-size: $font-size-sm;
+        } 
       }
     }
 
@@ -398,10 +431,24 @@
       display: flex;
       align-items: center;
       gap: toRem(8);
+
+      @include media-breakpoint-down(xxl) {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        gap: toRem(8);
+      }
     }
 
     &__table-list--room {
       justify-content: center;
+
+      @include media-breakpoint-down(xxl) {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        gap: toRem(8);
+      }
     }
 
     &__table-status {
@@ -547,6 +594,11 @@
       gap: toRem(16);
       justify-content: center;
       align-items: center;
+
+      @include media-breakpoint-down(sm) {
+        text-align: center;
+      }
+      
     }
 
     &__popup-content-form {
@@ -571,6 +623,12 @@
       a {
         width: 100%;
         text-align: center;
+      }
+
+      @include media-breakpoint-down(xs-2){
+        display: flex;
+        flex-direction: column;
+        gap: toRem(19);
       }
     }
 
@@ -624,7 +682,7 @@
       gap: toRem(32);
 
       @include media-breakpoint-down(sm) {
-        padding: toRem(4) toRem(12);
+        padding: toRem(4) toRem(12) toRem(32) toRem(12);
         gap: toRem(12);
       }
 
@@ -681,6 +739,10 @@
         color: $neutral-primary;
         font-size: 18px;
         font-weight: 600;
+
+        @include media-breakpoint-down(xs-3) {
+         text-align: center;
+        }
       }
 
       &-subdesc {
@@ -732,10 +794,23 @@
         border-radius: 12px;
         border: 1px solid var(--warning-border, #F9EDBB);
         background: var(--warning-surface, #FEFDF7);
+
+        @include media-breakpoint-down(md) {
+          display: flex;
+          flex-direction: column;
+          text-align: center;
+          gap: toRem(12);
+        }
       }
 
       &-wrapper {
         width: 100%;
+      }
+
+      @include media-breakpoint-down(xs-2) {
+        display: flex;
+        flex-direction: column;
+        gap: toRem(12);
       }
 
     }
@@ -775,6 +850,13 @@
         display: flex;
         flex-direction: row;
         gap: toRem(24);
+
+        @include media-breakpoint-down(sm) {
+          display: flex;
+          align-items: center;
+          flex-direction: column;
+          gap: toRem(24);
+        }
       }
 
       &__content-top-wrapper {
@@ -790,6 +872,12 @@
 
         &.btn.btn-outline-success {
           max-height: toRem(40);
+        }
+
+        @include media-breakpoint-down(sm) {
+          display: flex;
+          flex-direction: column;
+          gap: toRem(16);
         }
       }
 
@@ -849,12 +937,24 @@
           font-weight: $font-weight-semibold;
           gap: toRem(12);
         }
+
+        @include media-breakpoint-down(xs-2) {
+          display: grid;
+          grid-template-columns: repeat(2,1fr);
+          gap: toRem(16);
+        }
       }
 
       &__content-date {
         display: flex;
         flex-direction: row;
         gap: toRem(24);
+
+        @include media-breakpoint-down(sm) {
+          display: flex;
+          gap: toRem(24);
+          flex-direction: column;
+        }
       }
 
       &__content-date-item {
@@ -899,6 +999,13 @@
           font-size: $font-size-lg;
           font-weight: $font-weight-base;
         }
+
+        @include media-breakpoint-down(xs-2) {
+          display: flex;
+          flex-direction: column;
+          gap: toRem(12);
+        }
+
       }
 
       &__content-location {
@@ -911,12 +1018,25 @@
           flex-direction: row;
           align-items: center;
           gap: toRem(12);
+
+          @include media-breakpoint-down(sm) {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: toRem(12);
+          }
         }
 
         &-btn {
           &.btn {
             max-height: toRem(40);
           }
+        }
+
+        @include media-breakpoint-down(sm) {
+          display: flex;
+          flex-direction: column;
+          gap: toRem(12);
         }
       }
 
@@ -990,6 +1110,16 @@
         gap: toRem(24);
         width: 100%;
         max-width: toRem(406);
+
+        @include media-breakpoint-down(lg) {
+          max-width: 100%;
+          align-items: center;
+        }
+
+        @include media-breakpoint-down(lg) {
+          width: 100%;
+          align-items: center;
+        }
       }
 
       &__summary-row {
@@ -1008,6 +1138,12 @@
         display: flex;
         flex-direction: row;
         gap: toRem(16);
+
+        @include media-breakpoint-down(xs-2){
+          display: flex;
+          flex-direction: column;
+          gap: toRem(16);
+        }
       }
 
       &__summary-content-rounded {
@@ -1056,6 +1192,27 @@
               background: $success-hover;
             }
           }
+
+          @include media-breakpoint-down(lg) {
+            max-width: 100%;
+          }
+
+          @include media-breakpoint-down(xs-3) {
+            display: flex;
+            flex-direction: row;
+            gap: toRem(10);
+          }
+        }
+
+        @include media-breakpoint-down(lg) {
+          width: 100%;
+          align-items: center;
+        }
+
+        @include media-breakpoint-down(xs-3) {
+          display: flex;
+          flex-direction: column;
+          gap: toRem(16);
         }
       }
 
@@ -1108,6 +1265,13 @@
           font-weight: $font-weight-semibold;
         }
       }
+
+      @include media-breakpoint-down(lg) {
+        @include flex(column);
+        gap: toRem(32);
+        width: 100%;
+      }
+
     }
   }
 
@@ -1135,12 +1299,22 @@
     gap: toRem(24);
     background: $white;
     border-radius: toRem(12);
+
+    @include media-breakpoint-down(xxl) {
+      overflow: auto;
+      overflow-x: scroll;
+    }
   }
 
   &__summary {
     display: grid;
     gap: toRem(16);
     grid-template-columns: repeat(4, 1fr);
+
+    @include media-breakpoint-down(lg) {
+      display: flex;
+      flex-direction: column;
+    }
   }
 
   &__summary-box {
@@ -1204,6 +1378,12 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+
+    div.custom-dropdown {
+      @include media-breakpoint-down(xxl) {
+        margin-left: toRem(24);
+      }
+    }
   }
 
   &__header-split {
@@ -1304,6 +1484,15 @@
       font-size: $font-size-base;
       font-weight: 700;
       color: $neutral-primary;
+
+      @include media-breakpoint-down(xxl) {
+        font-size: $font-size-sm;
+      }
+
+      @include media-breakpoint-down(lg) {
+        padding: toRem(16) toRem(48);
+      }
+
     }
 
     &>td {
@@ -1311,6 +1500,14 @@
       font-size: $font-size-base;
       font-weight: $font-weight-semibold;
       color: $neutral-primary;
+
+      @include media-breakpoint-down(xxl) {
+        font-size: $font-size-sm;
+      } 
+
+      @include media-breakpoint-down(lg) {
+        text-align: center;
+      } 
     }
 
     &>td:nth-child(2) {
@@ -1346,6 +1543,10 @@
     img {
       border-radius: toRem(4);
     }
+
+    @include media-breakpoint-down(lg) {
+      justify-content: center;
+    } 
   }
 
   &__table-list--return {
@@ -1574,10 +1775,11 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    text-align: center;
     gap: toRem(32);
 
     @include media-breakpoint-down(sm) {
-      padding: toRem(4) toRem(12);
+      padding: toRem(4) toRem(12) toRem(32) toRem(12);
       gap: toRem(12);
     }
 
@@ -1599,99 +1801,116 @@
   }
 
   &__content-banner {
-    display: flex;
-    padding: 24px;
-    align-items: center;
-    gap: 20px;
-    align-self: stretch;
-    margin-bottom: toRem(24);
+      display: flex;
+      padding: 24px;
+      align-items: center;
+      gap: 20px;
+      align-self: stretch;
+      margin-bottom: toRem(24);
 
-    &-action {
-      max-height: 50px;
+      &-action {
+        max-height: 50px;
 
-      &.btn {
-        align-items: center;
-        gap: toRem(10);
-        max-width: toRem(125);
+        &.btn {
+          align-items: center;
+          gap: toRem(10);
+          max-width: toRem(125);
 
-        &.btn-success {
-          background: $success-main;
-          border-color: $success-main;
-          max-width: 156px;
+          &.btn-success {
+            background: $success-main;
+            border-color: $success-main;
+            max-width: 156px;
 
-          .react-svg svg {
-            color: $success-main;
-          }
+            .react-svg svg {
+              color: $success-main;
+            }
 
-          &:hover {
-            background: $success-hover;
+            &:hover {
+              background: $success-hover;
+            }
           }
         }
       }
-    }
 
-    &-desc {
-      color: $neutral-primary;
-      font-size: 18px;
-      font-weight: 600;
-    }
+      &-desc {
+        color: $neutral-primary;
+        font-size: 18px;
+        font-weight: 600;
 
-    &-subdesc {
-      color: $neutral-secondary;
-      font-size: $font-size-lg;
-      font-weight: $font-weight-base;
-    }
+        @include media-breakpoint-down(xs-3) {
+         text-align: center;
+        }
+      }
 
-    &-icon {
-      display: flex;
-      width: 48px;
-      height: 48px;
-      padding: 12px;
-      justify-content: center;
-      align-items: center;
-      border-radius: 50px;
+      &-subdesc {
+        color: $neutral-secondary;
+        font-size: $font-size-lg;
+        font-weight: $font-weight-base;
+      }
+
+      &-icon {
+        display: flex;
+        width: 48px;
+        height: 48px;
+        padding: 12px;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50px;
+
+        &--complete {
+          background: var(--success-main, #74CC50);
+          color: $success-main;
+        }
+
+        &--canceled {
+          color: $danger-main;
+          background: var(--danger-main, #CA3232);
+        }
+
+
+        &--suspended {
+          border-radius: 50px;
+          background: var(--warning-main, #EECA32);
+          color: $white;
+        }
+      }
 
       &--complete {
-        background: var(--success-main, #74CC50);
-        color: $success-main;
+        border-radius: 12px;
+        border: 1px solid var(--success-border, #D0F3C3);
+        background: var(--success-surface, #F9FEF8);
       }
 
       &--canceled {
-        color: $danger-main;
-        background: var(--danger-main, #CA3232);
+        border-radius: 12px;
+        border: 1px solid var(--danger-border, #EDBBBB);
+        background: var(--danger-surface, #FFF9F9);
       }
-
 
       &--suspended {
-        border-radius: 50px;
-        background: var(--warning-main, #EECA32);
-        color: $white;
+        border-radius: 12px;
+        border: 1px solid var(--warning-border, #F9EDBB);
+        background: var(--warning-surface, #FEFDF7);
+
+        @include media-breakpoint-down(md) {
+          display: flex;
+          flex-direction: column;
+          text-align: center;
+          gap: toRem(12);
+        }
       }
-    }
 
-    &--complete {
-      border-radius: 12px;
-      border: 1px solid var(--success-border, #D0F3C3);
-      background: var(--success-surface, #F9FEF8);
-    }
+      &-wrapper {
+        width: 100%;
+      }
 
-    &--canceled {
-      border-radius: 12px;
-      border: 1px solid var(--danger-border, #EDBBBB);
-      background: var(--danger-surface, #FFF9F9);
-    }
+      @include media-breakpoint-down(xs-2) {
+        display: flex;
+        flex-direction: column;
+        gap: toRem(12);
+      }
 
-    &--suspended {
-      border-radius: 12px;
-      border: 1px solid var(--warning-border, #F9EDBB);
-      background: var(--warning-surface, #FEFDF7);
     }
-
-    &-wrapper {
-      width: 100%;
-    }
-
-  }
 
   &-details {
 
@@ -1720,6 +1939,12 @@
           align-items: center;
           justify-content: center;
           gap: toRem(16);
+
+          @include media-breakpoint-down(xs-2){
+            display: flex;
+            flex-direction: column;
+            gap: toRem(16);
+          }
         }
 
         &__route-details {
@@ -1758,6 +1983,11 @@
           font-size: $font-size-xl;
           font-weight: $font-weight-base;
         }
+      }
+
+      @include media-breakpoint-down(lg){
+        @include flex(column, center, center);
+        gap: toRem(24);
       }
     }
 
@@ -1825,6 +2055,11 @@
           flex: 1;
           @include flex(row, flex-start, space-between);
           gap: toRem(32);
+
+          @include media-breakpoint-down(lg){
+            @include flex(column);
+            gap: toRem(32);
+          }
         }
 
         &__time {
@@ -1854,6 +2089,12 @@
           margin-top: toRem(32);
           @include flex(row, center);
           gap: toRem(12);
+
+          @include media-breakpoint-down(lg){
+            @include flex(row);
+            flex-wrap: wrap;
+            gap: toRem(24);
+          }
         }
 
         &__facility {
@@ -1888,6 +2129,13 @@
         &__flight {
           @include flex(row, flex-start);
           gap: toRem(8);
+
+          @include media-breakpoint-down(xs-2){
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: toRem(8);
+          }
         }
 
         &__flight-link {
@@ -2190,6 +2438,16 @@
         flex-direction: row;
         align-items: center;
         gap: toRem(12);
+
+        @include media-breakpoint-down(lg){
+          @include flex(column);
+          gap: toRem(12);
+        }
+
+        @include media-breakpoint-down(xs-2){
+          align-items: stretch;
+        }
+
       }
 
       &-btn {
@@ -2267,6 +2525,11 @@
       gap: toRem(24);
       width: 100%;
       max-width: toRem(406);
+
+      @include media-breakpoint-down(xl){
+        max-width: 100%; 
+      }
+
     }
 
     &__summary-row {
@@ -2334,7 +2597,31 @@
             background: $success-hover;
           }
         }
+
+        @include media-breakpoint-down(lg){
+          max-width: 100%;
+        }
+
+        @include media-breakpoint-down(xs-3){
+          display: flex;
+          flex-direction: row;
+          gap: toRem(16);
+        }
       }
+
+      @include media-breakpoint-down(xl){
+        width: 100%;
+        align-items: center; 
+        justify-content: center;
+      }
+
+      @include media-breakpoint-down(xs-3){
+        display: flex;
+        flex-direction: column;
+        align-items: self-start;
+        gap: toRem(16);
+      }
+      
     }
 
     &__summary-box {
@@ -2401,12 +2688,25 @@
         justify-content: space-between;
         align-items: center;
         width: 100%;
+
+        @include media-breakpoint-down(lg){
+          @include flex(column, center, center);
+          gap: toRem(12);
+        }
       }
 
       &-order {
         color: $neutral-secondary;
         font-size: $font-size-lg;
         font-weight: $font-weight-base
+      }
+
+      @include media-breakpoint-down(xs-2){
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: toRem(16);
       }
     }
 
@@ -2447,7 +2747,14 @@
       font-size: $font-size-xl;
       font-weight: $font-weight-base;
     }
+ 
+    @include media-breakpoint-down(xl){
+      display: flex;
+      flex-direction: column;
+      gap: toRem(32); 
+    }
   }
+  
 
 }
 
@@ -2543,6 +2850,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+
+    
   }
 
   &__header-split {
@@ -3078,6 +3387,8 @@
           align-items: center;
           justify-content: center;
           gap: toRem(16);
+
+          
         }
 
         &__route-details {
@@ -3183,6 +3494,9 @@
           flex: 1;
           @include flex(row, flex-start, space-between);
           gap: toRem(32);
+
+          
+
         }
 
         &__time {

@@ -18,7 +18,8 @@ interface IProps {
 }
 
 const Booking = (props: IProps) => {
-  const router = useRouter();  
+  const router = useRouter();
+  const { service } = props
 
   //Retrive Data from API
   const [data, setData] = useState(null);
@@ -26,9 +27,9 @@ const Booking = (props: IProps) => {
   const [error, setError] = useState(null);
   const { id, checkin, checkout } = router.query;
   console.log(id, checkin, checkout);
-  
+
   useEffect(() => {
-    const fetchData = async () => {     
+    const fetchDataHotel = async () => {
 
       const isCheckinValid = moment(checkin, 'YYYY-MM-DD', true).isValid();
       const isCheckoutValid = moment(checkout, 'YYYY-MM-DD', true).isValid();
@@ -38,15 +39,15 @@ const Booking = (props: IProps) => {
           notFound: true,
         };
       }
-    
+
       const payload = {
         id_hotel: id,
         check_in: checkin.toString(),
         check_out: checkout.toString()
       }
-    
+
       try {
-        const { status, data, ok, error } = await callAPI('/hotel/detail', 'POST', payload)    
+        const { status, data, ok, error } = await callAPI('/hotel/detail', 'POST', payload)
         const updatedData = {
           ...data,
           checkin,
@@ -59,7 +60,11 @@ const Booking = (props: IProps) => {
         setLoading(false);
       }
     };
-    fetchData();
+    if (service === Services.Hotel) {
+      fetchDataHotel();
+    } else {
+      setLoading(false);
+    }
   }, [router.query]);
 
   if (loading) {
@@ -72,8 +77,6 @@ const Booking = (props: IProps) => {
     }
   }
 
-
-  const { service } = props
   const pages = {
     [Services.Hotel]: <BookingHotel data={data} />,
     [Services.Flights]: <BookingFlights />,

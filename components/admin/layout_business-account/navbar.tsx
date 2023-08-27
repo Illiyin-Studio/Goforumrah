@@ -5,11 +5,11 @@ import logoTextDark from '@/assets/images/logo_text_dark.svg';
 import Image from 'next/image';
 import { Icons, Services } from '@/types/enums';
 import ServiceTabs from '@/components/serviceTabs';
-import DropdownMenu from './elements/dropdownMenu';
+import DropdownMenu from '@/components/elements/dropdownMenu';
 import SVGIcon from '@/components/elements/icons';
 import { useRouter } from 'next/router';
-import CreateAccountModal from './modals/createAccount';
-import LoginModal from './modals/login';
+import CreateAccountModal from '@/components/modals/createAccount';
+import LoginModal from '@/components/modals/login';
 import { signOut, useSession } from 'next-auth/react';
 
 interface IProps {
@@ -41,7 +41,7 @@ const Navbar = (props: IProps) => {
           {lightMode && (
             <Image src={logoTextDark} alt="GoForUmrah" height={26} />
           )}
-          {!lightMode && (            
+          {!lightMode && (
             <Image src={logoText} alt="GoForUmrah" height={26} />
           )}
         </Link>
@@ -65,23 +65,23 @@ const Navbar = (props: IProps) => {
           <div className="ms-auto d-flex gap-5 align-items-center">
             {(showCurrency && isAuthenticated) && (
               <>
-                <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark': ''}`}>
+                <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark' : ''}`}>
                   <div>USD</div>
                 </div>
                 <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>
               </>
             )}
 
-            <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark': ''}`}>
+            <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark' : ''}`}>
               <SVGIcon src={Icons.Globe} height={24} width={24} />
               <div>En</div>
             </div>
 
             {(showNotification && isNotAuthenticated) && (
               <>
-                <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>                
-                <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark': ''}`}>
-                  <SVGIcon src={Icons.Bell} height={24} width={24} />                  
+                <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>
+                <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark' : ''}`}>
+                  <SVGIcon src={Icons.Bell} height={24} width={24} />
                 </div>
               </>
             )}
@@ -103,10 +103,10 @@ const Navbar = (props: IProps) => {
             {isAuthenticated && (
               <>
                 <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>
-                <Link className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark': ''}`} href="#">
+                <Link className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark' : ''}`} href="#">
                   <SVGIcon src={Icons.Heart} height={24} width={24} />
                 </Link>
-                <Link className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark': ''}`} href="#">
+                <Link className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark' : ''}`} href="#">
                   <SVGIcon src={Icons.Bell} height={24} width={24} />
                 </Link>
                 <div className="custom-dropdown">

@@ -151,9 +151,9 @@
     margin-left: -.625rem;
     margin-right: -.625rem;
 
-    @include media-breakpoint-down(xs) {
-      flex-direction: column;
-    }
+    // @include media-breakpoint-down(xs) {
+    //   flex-direction: column;
+    // }
   }
 
   &__content-slice-col {

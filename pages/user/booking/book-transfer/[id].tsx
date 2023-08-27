@@ -11,7 +11,7 @@ import Link from 'next/link'
 import sheratonHotel from '@/assets/images/hotel_details_imagery_1.png'
 import locationMapImage from '@/assets/images/sidemenu_maps.png'
 
-const UserFlightDetails = (props) => {
+const BookingCarDetails = (props) => {
   const [isStatusCompleted, setIsStatusCompleted] = useState(true)
   const router = useRouter()
 
@@ -25,7 +25,7 @@ const UserFlightDetails = (props) => {
 
   return (
     <Layout>
-      <Navbar showCurrency={true} hideAuthButtons={true} />
+      <Navbar showCurrency={true} />
       <UserLayout activeMenu='booking'>
         <div className="search-hotel">
           <div className="cancelation__list">
@@ -314,4 +314,4 @@ export async function getStaticProps(context) {
   }
 }
 
-export default UserFlightDetails
+export default BookingCarDetails

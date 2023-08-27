@@ -1,0 +1,394 @@
+import Layout from "@/components/layout"
+import Navbar from "@/components/layout/navbar"
+import AdminLayout from "@/components/admin/layout"
+import { useState, useEffect, useRef } from "react"
+import { useRouter } from "next/router"
+import SVGIcon from "@/components/elements/icons"
+import { Icons } from "@/types/enums"
+import Link from "next/link"
+import { BlurPlaceholderImage } from "@/components/elements/images"
+import DropdownMenu from "@/components/elements/dropdownMenu"
+import { Images } from "@/types/enums"
+import { Chart as ChartJS, ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend, ScriptableContext} from "chart.js";
+import { Bar, Line } from "react-chartjs-2";
+
+ChartJS.register( ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend);
+
+
+export default function AdminCustomerDetail() {    
+  return (
+    <Layout>
+      <AdminLayout>
+        <div className="admin-agent">
+          <div className="container">
+            <div className="admin-agent__details-wrapper row">
+              <div className="admin-agent__detail col-xl-8">
+                <div className="admin-agent__detail-wrapper">
+                  <AdminCustomerDetailContent />
+                  <DashboardTable />
+                </div>          
+              </div>
+              <div className="admin-agent__content-wrapper col-xl-4">
+                <MonthlyOverview />
+              </div>
+            </div>
+          </div>
+          <EditModal />
+          <BlockModal />
+        </div>
+      </AdminLayout>      
+    </Layout>
+  )
+}
+
+export const options = {
+  elements: {
+    bar: {
+      borderRadius: 30,
+      borderSkipped: false,
+      barPercentage: 0.1
+    }
+  },
+  responsive: true,
+  scales: {
+    x: {
+      grid: {
+        display: false
+      }
+    },
+    y:{
+      ticks: {
+        stepSize: 100
+      }
+    }
+  },
+  plugins: {
+    legend: { display: false },
+    title: { display: false },
+    tooltip: { enabled: false },    
+  }
+};
+export const earningOptions = {  
+  maintainAspectRatio: false,  
+  responsive: true,
+  scales: {
+    x: {
+      grid: {display: false}
+    },
+    y:{
+      ticks: {stepSize: 2500}
+    }
+  },
+  plugins: {
+    legend: { display: false },
+    title: { display: false },
+    tooltip: { enabled: false },    
+  }
+};
+
+const getChartData = () => {  
+  return{
+    labels : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    datasets: [
+      {
+        fill: true,
+        label: "Sales",        
+        data: [500, 1100, 500, 3500, 3000, 9000, 8000],
+        borderColor: 'rgba(28, 183, 141, 0.4)',       
+        borderWidth: 1, 
+        backgroundColor: (context: ScriptableContext<"line">) => {
+          const ctx = context.chart.ctx;
+          const gradient = ctx.createLinearGradient(0, 0, 0, 200);
+          gradient.addColorStop(0.21, "rgba(28, 183, 141, 0.4)");
+          gradient.addColorStop(0.42, "rgba(28, 183, 141, 0.3)");
+          gradient.addColorStop(0.63, "rgba(28, 183, 141, 0.2)");
+          gradient.addColorStop(0.84, "rgba(28, 183, 141, 0.1)");
+          gradient.addColorStop(1, "rgba(28, 183, 141, 0)");
+          return gradient;
+        },
+        pointBackgroundColor: '#1CB78D',
+        pointBorderWidth: 2,
+        pointBorderColor: '#FFFFFF',
+        pointRadius: 4,
+        pointHoverRadius: 5
+      },
+    ],    
+  }  
+}
+
+const labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+const AdminCustomerDetailContent = () => {  
+
+  return(
+    <div className="admin-agent__detail-content">
+      <div className="admin-agent__detail-content__header">
+        <BlurPlaceholderImage className="admin-agent__detail-image" src={Images.Placeholder} alt="Review Image" width={154} height={154} />
+        <div className="admin-agent__detail-content__header-right">
+          <div className="admin-agent__detail-content__info">
+            <div className="admin-agent__detail-content__id-wrapper">
+              <div className="admin-agent__detail-content-wrapper">
+                <p className="admin-agent__detail-content__info-id">#5167623623</p>
+                <h5>John Doe</h5>
+                <p className="admin-agent__detail-content__info-gmail">Johndoe@gmail.com</p>
+              </div>
+              <button type="button" className='button goform-button goform-button--outline-green goform-button--large-text hotel-registration__button-list-item admin-agent__action-button-edit' data-bs-toggle="modal" data-bs-target="#editModal">Edit</button>
+            </div>
+            <div className="admin-agent__detail-content__info-profile">
+              <div className="admin-agent__detail-info-wrapper">
+                <div className="admin-agent__detail-content__info-profile-details">
+                  <div className="admin-agent__detail-content__info-profile-wrapper--column">
+                    <p className="">Status</p>
+                    <div className="admin-partner__table-status admin-partner__table-status--paid admin-agent__data-status-detail">Active</div>
+                  </div>
+                  <div className="admin-agent__detail-content__info-profile-wrapper--column">
+                    <p className="">Joined Since</p>
+                    <div className="admin-agent__detail-content__info-profile-time">
+                      <SVGIcon src={Icons.Calendar} className="admin-agent__detail-header-back--icon" width={16} height={16} color="#1B1B1B"/>
+                      <p className="admin-agent__detail-content__info-profile-date">24 Aug 2023</p>
+                    </div>
+                  </div>
+                  <div className="admin-agent__detail-content__info-profile-wrapper--column">
+                    <p className="">Joined Since</p>
+                    <div className="admin-agent__detail-content__info-profile-time">
+                      <SVGIcon src={Icons.CircleTime} className="admin-agent__detail-header-back--icon" width={16} height={16} color="#1B1B1B"/>
+                      <p className="admin-agent__detail-content__info-profile-date">24min ago</p>
+                    </div>
+                  </div>
+                </div> 
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="admin-agent__overview">
+        <div className="admin-agent__overview-header">
+          <h5 className="dashboard__overview-header-title">Sales Overview</h5>
+          <button className="btn btn-sm admin-agent__btn-more">
+            <SVGIcon src={Icons.More} width={16} height={16} />
+          </button>
+        </div>            
+        <div style={{ height: 278 }}>
+          <Line options={earningOptions} data={getChartData()} height={200} />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const DashboardTable = () => {
+  const data = [
+    { id: '11045211312', type:'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
+    { id: '11045211312', type:'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
+    { id: '11045211312', type:'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
+    { id: '11045211312', type:'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
+    { id: '11045211312', type:'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
+    { id: '11045211312', type:'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
+    
+  ]
+  return(
+    <div className="admin-agent__data">
+      <div className="table-responsive">
+        <table className="admin-agent__data-table">
+          <thead>
+            <tr className="admin-agent__data-list">
+              <th>No.</th>
+              <th>Booking Name</th>
+              <th>Booking Type</th>
+              <th>Date</th>
+              <th className="admin-agent__data-list--center">Status</th>
+              <th className="admin-agent__data-list--center">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+          {data.map((d, index) => (
+            <tr key={index} className="admin-agent__data-list">
+              <td>0{index+1}</td>
+              <td>
+                <div className="admin-customer__table-name">
+                  {d.name}
+                </div>
+              </td>
+              <td>{d.type}</td>
+              <td>
+                <div className="admin-agent__table-list--icon">
+                  <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />                
+                  {d.date}
+                </div>
+              </td>
+              <td>
+                {(d.status === "Waiting") && (
+                <div className="admin-agent__data-status admin-agent__data-status--waiting">Waiting</div>
+                )}
+              </td>
+              <td>
+                <div className="admin-agent__data-list--center">
+                  <Link href="#" className="dashboard__data-link">Details</Link>
+                </div>
+              </td>
+            </tr>
+          ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )
+}
+
+const MonthlyOverview = () => {
+  return(
+    <div className="admin-agent__monthly">
+      <div className="admin-agent__monthly-action">
+        <button type="button" className="admin-agent__action-button admin-agent__action-button--suspend" data-bs-toggle="modal" data-bs-target="#blockModal">
+          <SVGIcon src={Icons.Disabled} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#FFFFFF"/>
+          <p>Suspend</p>
+        </button>
+        <button type="button" className="admin-agent__action-button admin-agent__action-button--danger">
+          <SVGIcon src={Icons.Trash} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#FFFFFF"/>
+          <p>Delete</p>
+        </button>
+      </div>
+      <div className="admin-agent__calculate">
+        <h5>Monthly Overview</h5>
+        <div className="admin-agent__calculate-content">
+          <div className="dashboard__calculate-box">
+            <p className="dashboard__calculate-title">Transaction</p>
+            <div className="dashboard__calculate-box-content">
+              <p>120.00</p>
+              <SVGIcon className="dashboard__calculate-box-icon" src={Icons.Money} width={24} height={24} />
+            </div>
+          </div>
+          <div className="dashboard__calculate-box">
+            <p className="dashboard__calculate-title">Total Booking</p>
+            <div className="dashboard__calculate-box-content">
+              <p>28</p>
+              <SVGIcon className="dashboard__calculate-box-icon" src={Icons.Book} width={24} height={24} />
+            </div>
+          </div>
+          <div className="dashboard__calculate-box">
+            <p className="dashboard__calculate-title">Complete Booking</p>
+            <div className="dashboard__calculate-box-content">
+              <p>200</p>
+              <SVGIcon className="dashboard__calculate-box-icon" src={Icons.BookingComplete} width={24} height={24} />
+            </div>
+          </div>
+          <div className="dashboard__calculate-box">
+            <p className="dashboard__calculate-title">Cancelled Booking</p>
+            <div className="dashboard__calculate-box-content">
+              <p>50</p>
+              <SVGIcon className="dashboard__calculate-box-icon" src={Icons.BookingCompleted} width={24} height={24} color="#CA3232"/>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const EditModal = () => {
+  return(
+    <>
+      <div  className="modal fade" id="editModal" tabIndex={-1} aria-labelledby="editModalLabel" aria-hidden="true">
+        <div className="modal-dialog cancelation__modal admin-agent__modal-edit">
+          <div className="modal-content admin-agent__add-modal-content">
+            <div className="admin-agent__modal-edit-wrapper">
+              <h5>Customer Details</h5>
+              <div className="admin-agent__modal-edit-form">
+                <div className="admin-partner__popup-edit-label">
+                  <label className="admin-partner__popup-edit-caption">Full Name</label>
+                  <input type="text" placeholder='John Doe' className="form-control goform-input admin-partner__popup-edit-input" id="category" aria-describedby="categoryHelp"/>
+                </div>
+                <div className="admin-partner__popup-edit-label">
+                  <label className="admin-partner__popup-edit-caption">Email/address</label>
+                  <input type="text" placeholder='Johndoe@gmail.com' className="form-control goform-input admin-partner__popup-edit-input" id="category" aria-describedby="categoryHelp"/>
+                </div>
+                <div className="admin-partner__popup-edit-label admin-partner__popup-edit-label--dropdown">
+                  <label htmlFor="gender" className="admin-partner__popup-edit-caption">Gender</label>
+                  <select className="form-select goform-select admin-partner__popup-edit-dropdown admin-partner__popup-edit-input" aria-label="star rating select">
+                    <option className="" value={0}>Male</option>
+                    <option value={1}>Male</option>
+                    <option value={2}>Female</option>
+                  </select>
+                </div>
+                <div className="admin-partner__popup-edit-label">
+                  <label htmlFor="phoneNumber" className="admin-partner__popup-edit-caption">Phone Number</label>
+                  <div className="input-group goform-dropdown-phone admin-partner__popup-edit-input">
+                    <button className="btn btn-outline-secondary dropdown-toggle admin-partner__popup-edit-input" type="button" data-bs-toggle="dropdown" aria-expanded="false">+966</button>
+                    <ul className="dropdown-menu">
+                      <li><a className="dropdown-item" href="#">+974</a></li>
+                      <li><a className="dropdown-item" href="#">+971</a></li>
+                    </ul>
+                    <input type="text" placeholder='000 0000' className="form-control admin-partner__popup-edit-input" aria-label="Phone Number" />
+                  </div>
+                </div>
+                <div className="admin-partner__popup-edit-label admin-partner__popup-edit-label--dropdown">
+                  <label htmlFor="gender" className="admin-partner__popup-edit-caption">Nationality</label>
+                  <select className="form-select goform-select admin-partner__popup-edit-dropdown admin-partner__popup-edit-input" aria-label="star rating select">
+                    <option className="" value={0}>Saudi arabia</option>
+                    <option value={1}>Saudi arabia</option>
+                    <option value={2}>Saudi arabia</option>
+                  </select>
+                </div>
+                <div className='admin-partner__popup-edit-label'>
+                  <label htmlFor="smookingPolicy" className="admin-partner__popup-edit-caption">Date Of Birth</label>
+                  <input type="text" placeholder='09 / 12 / 2022' className="admin-partner__popup-edit-input form-control goform-select goform-select--date-birth" id="dateOfBirth" aria-describedby="dateOfBirthHelp"/>
+                </div>
+                <div className='admin-agent__popup-edit-input admin-agent__popup-edit-addres'>
+                  <label htmlFor="address" className="admin-partner__popup-edit-caption">Address</label>
+                  <input type="text" placeholder='Your street name and house / apartement number' className="form-control goform-input" id="address" aria-describedby="addressHelp" />
+                </div>
+              </div>
+              <div className="admin-agent__modal-edit-action">
+                <div className="admin-agent__popup-button-bar">
+                  <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--outline-green">
+                    Cancel
+                  </button>
+                  <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--fill-green">
+                    Save
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  )
+}
+
+const BlockModal = () => {
+  return(
+    <>
+      <div  className="modal fade" id="blockModal" tabIndex={-1} aria-labelledby="blockModalLabel" aria-hidden="true">
+        <div className="modal-dialog cancelation__modal admin-agent__modal-block">
+          <div className="modal-content admin-agent__add-modal-content">
+            <div className="admin-agent__modal-block-wrapper">
+              <div className="admin-agent__modal-block-content">
+                <div className="admin-agent__modal-block-image">
+                  <SVGIcon src={Icons.Disabled} width={48} height={48} color="#EECA32" />
+                </div>
+                <div className="admin-agent__modal-block-caption">
+                  <h3>Block this Customer ?</h3>
+                  <p className="admin-agent__modal-block-paragraph">Please give a reason before to continue suspend this booking</p>
+                </div>
+                <div className='admin-agent__modal-block-input w-100'>
+                  <input type="text" placeholder='Give a reason' className="form-control goform-input goform-input--modal-block" id="directionLocation" aria-describedby="directionLocationHelp"/>
+                </div>
+              </div>
+              <div className="admin-agent__modal-edit-action">
+                <div className="admin-agent__popup-button-bar">
+                  <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--outline-green">
+                    Cancel
+                  </button>
+                  <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--fill-green">
+                    Yes, Suspend
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  )
+}

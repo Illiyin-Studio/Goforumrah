@@ -58,7 +58,8 @@ export const callAPI = async (url: string, method: string, data?: any, authorize
       error: null
     }
   }).catch((error) => {
-    if (error?.response?.data?.status_code == 401 && (error?.response?.data?.error == 'tokenExpired' || error?.response?.data?.error == 'tokenInvalid')) {
+    if (error?.response?.data?.status_code == 401 && (error?.response?.data?.error == 'tokenNotFound' || error?.response?.data?.error == 'tokenExpired' || error?.response?.data?.error == 'tokenInvalid')) {
+      error.status = 'Unauthorized'
       signOut()
     }
 
@@ -77,6 +78,31 @@ export const callSkyscannerAPI = async (config: AxiosRequestConfig): Promise<Cal
   return await axios({
     ...config,
     url: `/api/skyscanner?url=${config.url}`
+  }).then((response) => {
+    const { data, status } = response
+
+    return {
+      status,
+      data,
+      ok: true,
+      error: null
+    }
+  }).catch((error) => {
+    return {
+      status: error.status || 'Unknown status',
+      data: null,
+      ok: false,
+      error: typeof error === 'string' ? error || 'Unknown error' : (error?.message.toString() || error?.response?.data?.detail.toString() || error?.response.toString() || error?.status.toString() || 'Unknown error')
+    }
+  })
+}
+
+export const callMystiflyAPI = async (config: AxiosRequestConfig): Promise<CallAPIReturn> => {
+  if (!config) return
+
+  return await axios({
+    ...config,
+    url: `/api/mystifly?url=${config.url}`
   }).then((response) => {
     const { data, status } = response
 
