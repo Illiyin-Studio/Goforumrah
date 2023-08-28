@@ -16,32 +16,8 @@ export default function AccountSettings() {
     <Layout>
       <AdminLayout>
         <div className="container">
-          <div className="admin-settings__wrapper">
-            <div className="admin-settings__menu">      
-              <div className="admin-settings__menu-list">        
-                <Link href="#" className={`admin-settings__menu-item ${showNotificationSetting ? 'active' : '' }`} onClick={() => {setShowNotificationSetting(true); setShowEmailSetting(false);}}>
-                  <SVGIcon className="admin-settings__menu-item--icon" src={Icons.Bell} width={20} height={20} />
-                  <p>Notification settings</p>          
-                </Link>
-                <Link href="#" className={`admin-settings__menu-item ${showEmailSetting ? 'active' : '' }`} onClick={() => {setShowEmailSetting(true); setShowNotificationSetting(false);}}>
-                  <SVGIcon className="admin-settings__menu-item--icon" src={Icons.Mail} width={20} height={20} />
-                  <p>Email Settings</p>          
-                </Link>        
-                <Link href="#" className="admin-settings__menu-item">
-                  <SVGIcon className="admin-settings__menu-item--icon" src={Icons.Logout} width={20} height={20} />
-                  <p>Logout</p>          
-                </Link>        
-              </div>
-            </div>
-            {showNotificationSetting &&
-              <NotificationSettingContent/>
-            }
-            {showEmailSetting &&
-              // <EmailSettingContent/>
-              <EmailSettingContent />
-            }
-          </div>
-        </div>
+          <AdminCustomerDetailContent />
+        </div>        
       </AdminLayout>
     </Layout>
   )
@@ -181,16 +157,11 @@ const AdminCustomerDetailContent = () => {
   const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false)
 
   return(
-    <div className="admin-settings__detail-content">
-      <div className="admin-settings__detail-content__header">
-        <div className="admin-settings__detail-content__header-text">
-          <div className="admin-settings__detail-content__header-row">
-            <h4>Go for Umrah</h4>
-            <div className="admin-settings__detail-content__header-chips">Administrator</div>
-          </div>
-          {/* <div className="admin-settings__detail-content__header-row">
-            <p>User ID : #012</p>            
-          </div>           */}
+    <div className="admin-settings__account-content">
+      <div className="admin-settings__account-content__header">
+        <div className="admin-settings__account-content__header-text">
+          <h4>Go for Umrah</h4>
+          <div className="admin-settings__account-content__header-chips">Administrator</div>                    
         </div>        
         <Link href="/admin/partner/hotel/edit" className="btn btn-sm btn-outline-success" style={{marginLeft: 'auto'}}>
           Edit
@@ -202,15 +173,15 @@ const AdminCustomerDetailContent = () => {
           </div>
           <DropdownMenu show={showFilterDropdown} setShow={setShowFilterDropdown} className="admin-settings__header-dropdown-menu" style={{ marginTop: 8, marginLeft: -80, width: 180 }}>                    
             <div className="custom-dropdown-menu__options">
-              <Link href="/admin/customer-details" className="admin-settings__detail-content__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
+              <Link href="/admin/customer-details" className="admin-settings__account-content__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
                 <SVGIcon src={Icons.Pencil} width={20} height={20} className="" />  
                 Edit detail
               </Link>
-              <Link href="#" className="admin-settings__detail-content__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
+              <Link href="#" className="admin-settings__account-content__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
                 <SVGIcon src={Icons.Block} width={20} height={20} className="" />  
                 Block
               </Link>                      
-              <Link href="#" className="admin-settings__detail-content__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
+              <Link href="#" className="admin-settings__account-content__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
                 <SVGIcon src={Icons.Trash} width={20} height={20} className="" />  
                 Delete
               </Link>                      
@@ -218,33 +189,33 @@ const AdminCustomerDetailContent = () => {
           </DropdownMenu>
         </div> */}
       </div>
-      {/* <div className="admin-settings__detail-content__divider"></div> */}
-      <div className="admin-settings__detail-profile">
-      <BlurPlaceholderImage className="admin-settings__detail-profile__picture" alt="profilePhoto" src={Images.Placeholder} width={180} height={180} />
-        <div className="admin-settings__detail-profile__content">
+      {/* <div className="admin-settings__account-content__divider"></div> */}
+      <div className="admin-settings__account-profile">
+        <BlurPlaceholderImage className="admin-settings__account-profile__picture" alt="profilePhoto" src={Images.Placeholder} width={180} height={180} />
+        <div className="admin-settings__account-profile__content">
           <div>
-            <p className="admin-settings__detail-profile__content-label">Firstname</p>
-            <p className="admin-settings__detail-profile__content-desc">Devon</p>
+            <p className="admin-settings__account-profile__content-label">Firstname</p>
+            <p className="admin-settings__account-profile__content-desc">Devon</p>
           </div>
           <div>
-            <p className="admin-settings__detail-profile__content-label">Lastname</p>
-            <p className="admin-settings__detail-profile__content-desc">Lane</p>
+            <p className="admin-settings__account-profile__content-label">Lastname</p>
+            <p className="admin-settings__account-profile__content-desc">Lane</p>
           </div>                    
           <div>
-            <p className="admin-settings__detail-profile__content-label">Email</p>
-            <p className="admin-settings__detail-profile__content-desc">Admin@Goforumrah.com</p>
+            <p className="admin-settings__account-profile__content-label">Email</p>
+            <p className="admin-settings__account-profile__content-desc">Admin@Goforumrah.com</p>
           </div>
           <div>
-            <p className="admin-settings__detail-profile__content-label">Phone Number</p>
-            <p className="admin-settings__detail-profile__content-desc">+966 11123 4567</p>
+            <p className="admin-settings__account-profile__content-label">Phone Number</p>
+            <p className="admin-settings__account-profile__content-desc">+966 11123 4567</p>
           </div>
           <div>
-            <p className="admin-settings__detail-profile__content-label">Email</p>
-            <p className="admin-settings__detail-profile__content-desc">Admin@Goforumrah.com</p>
+            <p className="admin-settings__account-profile__content-label">Email</p>
+            <p className="admin-settings__account-profile__content-desc">Admin@Goforumrah.com</p>
           </div>
           <div>
-            <p className="admin-settings__detail-profile__content-label">Phone Number</p>
-            <p className="admin-settings__detail-profile__content-desc">+966 11123 4567</p>
+            <p className="admin-settings__account-profile__content-label">Phone Number</p>
+            <p className="admin-settings__account-profile__content-desc">+966 11123 4567</p>
           </div>          
         </div>
       </div>

@@ -1,4 +1,5 @@
 import SVGIcon from '@/components/elements/icons'
+import useFetch from '@/hooks/useFetch'
 import { Icons } from '@/types/enums'
 import { Session } from 'next-auth'
 import { signOut } from 'next-auth/react'
@@ -11,14 +12,16 @@ interface IProps {
 }
 
 const Sidebar = ({ activeMenu, data }: IProps) => {
+  const { data: profile } = useFetch('/customer/personal/show', 'POST', { id_customer: data?.user.id }, true)
+
   return (
     <div className="user-layout-sidebar">
       <div className="profile-card">
         <div className="profile-card__icon-wrapper">
           <SVGIcon src={Icons.User} width={20} height={20} />
         </div>
-        <div className="profile-card__name">{data?.user.name}</div>
-        <div className="profile-card__email">{data?.user.email}</div>
+        <div className="profile-card__name">{profile?.fullname || ''}</div>
+        <div className="profile-card__email">{profile?.email || data?.user.email || ''}</div>
       </div>
 
       <div className="menu">

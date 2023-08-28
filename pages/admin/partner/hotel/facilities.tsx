@@ -90,7 +90,7 @@ const PartnerHotelEditName = () => {
 const PartnerHotelEditContact = () => {
   return (
     <div className="admin-partner__basic-card">
-      <p className="admin-partner__basic-card__title">Detail Facilities</p>\
+      <p className="admin-partner__basic-card__title">Detail Facilities</p>
       <div className="admin-partner__facilites-grid">        
         <HotelFacilityItem name="Free wifi" inputId="facilities-free-wifi" inputValue="facilities-free-wifi" />
         <HotelFacilityItem name="Non smoking room" inputId="facilities-no-smoking" inputValue="facilities-no-smoking" />

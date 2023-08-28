@@ -132,6 +132,7 @@ export enum Icons {
   StarOutline = "/images/icons/star_outline_icon.svg",
   Suitcase = "/images/icons/suitcase_icon.svg",
   SunHorizon = "/images/icons/sun_horizon_icon.svg",
+  Store = "/images/icons/store_icon.svg",
   Telegram = "/images/icons/telegram_fill_icon.svg",
   Trash = "/images/icons/trash_icon.svg",
   TrashOutline = "/images/icons/trash_outline_icon.svg",

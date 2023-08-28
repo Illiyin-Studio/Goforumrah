@@ -1175,6 +1175,10 @@
     padding: toRem(40) 0;
     border-bottom: toRem(1) solid $neutral-separator;
 
+    &-header{
+      @include flex(row, center, space-between);      
+    }
+
     &-wrapper{
       display: flex;
       flex-direction: column;
@@ -1187,13 +1191,16 @@
       align-items: flex-start;
       gap: toRem(16);
       width: 100%;
+      @include media-breakpoint-down(md){
+        flex-direction: column;
+      }
 
       &-title{
         font-size: $font-size-xl;
         font-weight: $font-weight-bold;
         color: $neutral-primary;
         @extend .fs-xl;
-        min-width: toRem(270);
+        min-width: toRem(270);        
       }
 
       &-details{
@@ -1209,6 +1216,13 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: toRem(16);
+
+        @include media-breakpoint-down(sm){
+          display: flex;
+          flex-direction: row;
+          justify-content: space-between;
+          flex-wrap: wrap;
+        }
       }
 
       &-desc{
