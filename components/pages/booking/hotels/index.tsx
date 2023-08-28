@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { getEnumAsArray } from '@/lib/enumsHelper'
 import Layout from '@/components/layout'
 import Navbar from '@/components/layout/navbar'
@@ -74,6 +74,12 @@ const BookingHotel = (props:HotelRoomProps) => {
     // Move to the next step (BookingPayment)
     setActiveStep('confirmation');
   };
+  
+  // Add an effect to scroll to the top whenever activeStep changes
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [activeStep]); // This effect will trigger whenever activeStep changes
+
 
   // console.log(data)
   return (

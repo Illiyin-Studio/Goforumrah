@@ -110,6 +110,7 @@ const SearchHotel = ({ }: IProps) => {
         ...hotel,
         checkInDate,
         checkOutDate,
+        hotel_photo_thumbnail: hotel?.hotel_photo?.[0]?.photo || Images.Placeholder,
       }))
       setData(modifiedData)
       setTotalData(data?.total || 0)
@@ -196,9 +197,9 @@ const SearchHotel = ({ }: IProps) => {
             <div className="search-hotel__content-list">
               {loading ? (
                 <div className="text-center">Loading...</div>
-              ) : !!data.length && data.map(({ id_hotel, property_name, street_address, price, star_rating, checkInDate, checkOutDate }, index) => (
+              ) : !!data.length && data.map(({ id_hotel, property_name, street_address, price, star_rating, checkInDate, checkOutDate, hotel_photo_thumbnail }, index) => (
                 <HotelCard
-                  image={Images.Placeholder}
+                  image={hotel_photo_thumbnail}
                   name={property_name}
                   location={street_address}
                   price={{ amount: `$${price}`, description: 'night' }}

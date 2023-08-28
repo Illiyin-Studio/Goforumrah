@@ -1,5 +1,6 @@
 export interface User {
   id: string;
+  role: string
   token: string
 }
 
@@ -13,6 +14,7 @@ export interface Hotel {
   postcode: string
   viewed: number
   room_type: string
+  hotel_photo_thumbnail: string
   price: number
   breakfast: string
   facilities: string
@@ -56,6 +58,15 @@ export interface BookTransfer {
 }
 
 export interface FlightSearchList {
+  airportInformation?: {
+    cityId: string
+    countryId: string
+    entityId: string
+    iataCode: string
+    location: string
+    name: string
+    parentId: string
+  }
   entityId: string
   iataCode: string
   parentId: string

@@ -398,7 +398,7 @@ const HotelDetailsRoom = (props:HotelDetailsRoomProps) => {
               </div>
             </div>
             <div className="hotel-details__room-item-list">
-              {[...Array(hotel_layout.available_room>0?hotel_layout.available_room:0)].map((_, index) => (
+              {[...Array(hotel_layout.available_room > 0 ? hotel_layout.available_room : "")].map((_, index) => (
                 <div key={index} className="hotel-details__room-detail">
                   <div className="hotel-details__room-detail-content">
                     <div className="hotel-details__room-detail-title">
@@ -441,7 +441,15 @@ const HotelDetailsRoom = (props:HotelDetailsRoomProps) => {
                       <p className="hotel-details__room-detail-split__price-type">/ night</p>
                     </div>
                     <div className="hotel-details__room-detail-split__action">
-                      <Link href={`/booking/hotel?id=${props.id_hotel}&checkin=${props.checkin}&checkout=${props.checkout}`} className="btn btn-success">Book this Room</Link>
+                      {hotel_layout.available_room > 0 ? (
+                        <Link href={`/booking/hotel?id=${props.id_hotel}&checkin=${props.checkin}&checkout=${props.checkout}`} className="btn btn-success">
+                          Book this Room
+                        </Link>
+                      ) : (
+                        <button className="btn btn-success" disabled>
+                          Room Unavailable
+                        </button>
+                      )}
                       <Link href="#" className="hotel-details__room-detail-split__action-link">See room details</Link>
                     </div>
                   </div>
