@@ -24,7 +24,7 @@ const PartnerHotelDetailHeader = () => {
     <div className="admin-partner__detail-header">
       <div className="container">
         <div className="admin-partner__detail-header-row">
-          <Link href="/admin/partner/hotel/edit" className="admin-partner__detail-header-back">
+          <Link href="/admin/partner/car/edit" className="admin-partner__detail-header-back">
             <SVGIcon src={Icons.ArrowLeft} className="admin-partner__detail-header-back--icon" width={20} height={20}/>
             <h4 className="">Hotel Details</h4>
           </Link>          
@@ -74,8 +74,8 @@ const PartnerHotelEditName = () => {
 const PartnerHotelEditButtons = () => {
   return(
     <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
-        <Link href="/admin/partner/hotel/edit" className="btn btn-lg btn-outline-success">Cancel</Link>
-        <Link href="/admin/partner/hotel/edit" className="btn btn-lg btn-success">Save</Link>
+        <Link href="/admin/partner/car/edit" className="btn btn-lg btn-outline-success">Cancel</Link>
+        <Link href="/admin/partner/car/edit" className="btn btn-lg btn-success">Save</Link>
     </div>
   )
 }

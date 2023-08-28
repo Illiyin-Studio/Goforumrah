@@ -27,7 +27,7 @@ const PartnerCarAllocationHeader = () => {
     <div className="admin-partner__detail-header">
       <div className="container">
         <div className="admin-partner__detail-header-row">
-          <Link href="/admin/partner/hotel/edit" className="admin-partner__detail-header-back">
+          <Link href="/admin/partner/car/edit" className="admin-partner__detail-header-back">
             <SVGIcon src={Icons.ArrowLeft} className="admin-partner__detail-header-back--icon" width={20} height={20}/>
             <h4 className="">Allocation</h4>
           </Link>          
@@ -105,6 +105,88 @@ const PartnerCarAllocationList = () => {
         <div className="admin-partner__allocation-list__car-scroll">
           <div className="admin-partner__allocation-list__car-operating">
             <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+          </div>
+        </div>
+      </div>
+      <div className="admin-partner__allocation-list__car">
+        <div className="admin-partner__allocation-list__car-info">
+          <BlurPlaceholderImage src={carImagery1} className="admin-partner__allocation-list__car-image" alt="Trending City" width={56} height={56} />
+          <div className="admin-partner__allocation-list__car-detail">
+            <p className="admin-partner__allocation-list__car-merk">Mercedez-Benz E-Class Estate</p>
+            <Link href="#">Edit</Link>
+          </div>
+        </div>
+        <div className="admin-partner__allocation-list__car-scroll">
+          <div className="admin-partner__allocation-list__car-operating">
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+          </div>
+        </div>
+      </div>
+      <div className="admin-partner__allocation-list__car">
+        <div className="admin-partner__allocation-list__car-info">
+          <BlurPlaceholderImage src={carImagery1} className="admin-partner__allocation-list__car-image" alt="Trending City" width={56} height={56} />
+          <div className="admin-partner__allocation-list__car-detail">
+            <p className="admin-partner__allocation-list__car-merk">Mercedez-Benz E-Class Estate</p>
+            <Link href="#">Edit</Link>
+          </div>
+        </div>
+        <div className="admin-partner__allocation-list__car-scroll">
+          <div className="admin-partner__allocation-list__car-operating">
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
+            <p className="admin-partner__allocation-list__car-amount">5</p>
           </div>
         </div>
       </div>
@@ -138,8 +220,8 @@ const CarAllocationItem = ({month}) => {
 const PartnerCarEditButtons = () => {
   return(
     <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
-        <Link href="/admin/partner/hotel/edit" className="btn btn-lg btn-outline-success">Cancel</Link>
-        <Link href="/admin/partner/hotel/edit" className="btn btn-lg btn-success">Save</Link>
+        <Link href="/admin/partner/car/edit" className="btn btn-lg btn-outline-success">Cancel</Link>
+        <Link href="/admin/partner/car/edit" className="btn btn-lg btn-success">Save</Link>
     </div>
   )
 }

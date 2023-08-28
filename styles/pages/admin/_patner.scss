@@ -1223,6 +1223,7 @@
     background: transparent;
     border: none;
     padding: 0;
+    min-width: toRem(50);
   }
   &__allocation-option__list-item--label{
     font-size: $font-size-sm;
@@ -1250,11 +1251,13 @@
   &__allocation-list__car{
     @include flex(row, stretch);
     gap: toRem(24);
+    border-bottom: toRem(1) solid $neutral-separator;
   }
   &__allocation-list__car-info{
     @include flex(row, center);
     gap: toRem(16);
     padding: toRem(16) 0;
+    min-width: toRem(287);
   }
   &__allocation-list__car-iamge{
     object-fit: cover;
@@ -1272,13 +1275,25 @@
     font-weight: $font-weight-bold;
     color: $neutral-primary;
   }
-  &__allocation-list__car-scroll{
+  &__allocation-list__car-scroll{    
     overflow: hidden;
   }
   &__allocation-list__car-operating{
-    @include  flex(row, stretch);
+    @include  flex(row, center);
     gap: toRem(12);
     overflow: auto;
+    height: 100%;
+    
+    p{
+      @include flex(row, center, center);
+      text-align: center;
+      height: 100%;
+      min-width: toRem(50);
+      flex: 1 1 auto;
+      font-size: $font-size-base;
+      font-weight: $font-weight-semibold;
+      color: $neutral-primary;
+    }
   }
   
 
