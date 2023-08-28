@@ -5,6 +5,7 @@ import { callAPI } from '@/lib/axiosHelper'
 import Link from 'next/link'
 import { Icons, Images } from '@/types/enums'
 import Layout from '@/components/layout'
+import UserLayout from '@/components/user/layout'
 import Navbar from '@/components/layout/navbar'
 import Footer from '@/components/layout/footer'
 import { BlurPlaceholderImage } from "@/components/elements/images"
@@ -122,124 +123,18 @@ export default function Home() {
     <>
       <Layout>
         <Navbar showCurrency={true} />
-        <main className="search-hotel">
-          <BookingHeader personalAndHotelData={personalAndHotelData} />
-          <div className="container">
-            <BreadCrumb personalAndHotelData={personalAndHotelData} activeStep={activeStep} />
-            <div className="search-hotel__wrapper">
-              <MenuBar personalAndHotelData={personalAndHotelData}/>
-              <div className="cancelation__list">                
-                {activeStep === 'reason' && <Reason personalAndHotelData={personalAndHotelData} handleNextStep={handleNextStep}/>}       
-                {activeStep === 'confirm' && <Confirm personalAndHotelData={personalAndHotelData} handleNextStep={handleNextStep}/>}       
-              </div>
+        <UserLayout activeMenu='booking' header={{ title: 'Cancel Booking', url: '/user' }} breadcrumb={[{text:'My Booking',url:'/user'}, {text:'Ipsum'}]}>
+          <div className="search-hotel__wrapper">
+            <div className="cancelation__list">                
+              {activeStep === 'reason' && <Reason personalAndHotelData={personalAndHotelData} handleNextStep={handleNextStep}/>}       
+              {activeStep === 'confirm' && <Confirm personalAndHotelData={personalAndHotelData} handleNextStep={handleNextStep}/>}       
             </div>
           </div>
-        </main>
+        </UserLayout>
         <Footer />  
         {activeStep === 'confirm' && <ConfirmModal personalAndHotelData={personalAndHotelData} handleNextStep={handleNextStep}/>}  
       </Layout>
     </>
-  )
-}
-
-const BookingHeader = (props : personalAndHotelDataProps) => {
-  const personalData = props.personalAndHotelData?.personalData;
-  const hotelData = props.personalAndHotelData?.hotelData;
-  return (
-    <div className="booking-hotel__header">
-      <div className="container">
-        <div className="booking-hotel__header-wrapper">
-          <Link href={`/user/booking/hotel/cancellation?id_booking=${hotelData?.id_hotel_booking}`} className="booking-hotel__header-title">
-            <div className="booking-hotel__header-title-button">
-              <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
-            </div>
-            <h4>Cancel Booking</h4>
-          </Link>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const BreadCrumb = (props: personalAndHotelDataProps & { activeStep: WizardStep }) => {
-  const personalData = props.personalAndHotelData?.personalData;
-  const hotelData = props.personalAndHotelData?.hotelData;
-
-  return (
-    <div className="cancelation__breadcrumb">
-      <Link className="cancelation__breadcrumb--link" href="#">
-        My Booking
-      </Link>
-      <p>/</p>
-      <Link className="cancelation__breadcrumb--link" href="#">
-        {hotelData?.hotel.property_name}
-      </Link>
-      <p>/</p>
-      {props.activeStep === 'reason' && (
-        <p className="cancelation__breadcrumb--current">Cancel booking</p>
-      )}
-      {props.activeStep === 'confirm' && (
-        <>
-          <Link className="cancelation__breadcrumb--link" href="#">
-          Cancel booking
-          </Link>
-          <p>/</p>
-          <p className="cancelation__breadcrumb--current">Confirm cancellation</p>
-        </>
-      )}
-    </div>
-  );
-};
-
-
-const MenuBar = (props : personalAndHotelDataProps) => {
-  console.log("personalAndHotelData : ", props)
-  const personalData = props.personalAndHotelData?.personalData;
-  const hotelData = props.personalAndHotelData?.hotelData;
-  return (
-    <div className="manage__menu">
-      <div className="manage__menu-profile">
-        <div className="manage__menu-avatar">
-          <SVGIcon src={Icons.User} width={20} height={20} />
-        </div>
-        <div className="manage__menu-text">
-          <p className="manage__menu-text-name">{personalData?.fullname}</p>
-          <p className="manage__menu-text-email">{personalData?.email}</p>
-        </div>
-      </div>
-      <div className="manage__menu-list">
-        <Link href="#" className="manage__menu-item">
-          <SVGIcon src={Icons.User} width={20} height={20} />
-          <p>My account</p>
-          <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="manage__menu-item--arrow" />
-        </Link>
-        <Link href="#" className="manage__menu-item active">
-          <SVGIcon src={Icons.Box} width={20} height={20} />
-          <p>My booking</p>
-          <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="manage__menu-item--arrow" />
-        </Link>
-        <Link href="#" className="manage__menu-item">
-          <SVGIcon src={Icons.StarOutline} width={20} height={20} />
-          <p>My review</p>
-          <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="manage__menu-item--arrow" />
-        </Link>
-        <Link href="#" className="manage__menu-item">
-          <SVGIcon src={Icons.Setting} width={20} height={20} />
-          <p>Account setting</p>
-          <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="manage__menu-item--arrow" />
-        </Link>
-        <Link href="#" className="manage__menu-item">
-          <SVGIcon src={Icons.Help} width={20} height={20} />
-          <p>My review</p>
-          <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="manage__menu-item--arrow" />
-        </Link>
-        <Link href="#" className="manage__menu-item">
-          <SVGIcon src={Icons.Logout} width={20} height={20} />
-          <p>Logout</p>
-          <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="manage__menu-item--arrow" />
-        </Link>
-      </div>
-    </div>
   )
 }
 
