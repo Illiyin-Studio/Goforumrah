@@ -12,6 +12,7 @@ import CreateAccountModal from '../modals/createAccount';
 import LoginModal from '../modals/login';
 import { signOut, useSession } from 'next-auth/react';
 import AuthModal from '../modals/auth';
+import useFetch from '@/hooks/useFetch';
 
 interface IProps {
   children?: React.ReactNode
@@ -35,6 +36,8 @@ const Navbar = (props: IProps) => {
   const { selectedServiceTab, showCurrency, showHelp, showSearch, showNotification, hideAuthButtons, loggedIn, lightMode } = props
   // const [loggedIn, setLoggedIn] = useState(false)
   const [showRatingDropdown, setShowRatingDropdown] = useState<boolean>(false)
+
+  const { data: profile } = useFetch('/customer/personal/show', 'POST', { id_customer: data?.user.id }, true)
 
   return (
     <nav className={`navbar navbar-expand-lg ${lightMode ? 'navbar--light' : ''}`}>
@@ -121,8 +124,8 @@ const Navbar = (props: IProps) => {
                         <SVGIcon src={Icons.User} width={20} height={20} />
                       </div>
                       <div className="navbar__dropdown-text">
-                        <p className="navbar__dropdown-text-name">{data?.user.name}</p>
-                        <p className="navbar__dropdown-text-email">{data?.user.email}</p>
+                        <p className="navbar__dropdown-text-name">{profile?.fullname || ''}</p>
+                        <p className="navbar__dropdown-text-email">{profile?.email || data?.user.email || ''}</p>
                       </div>
                       <Link className="navbar__dropdown-edit" href="/user/account/personal">
                         <SVGIcon src={Icons.Pencil} height={20} width={20} />
