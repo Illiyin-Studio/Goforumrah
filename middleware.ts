@@ -8,8 +8,8 @@ export const config = { matcher: ['/user/:path*', '/admin/:path*', '/business/ho
 export async function middleware(req: NextRequest) {
   const token = await getToken({ req })
   const origin = req.nextUrl.origin
-  const isUser = token?.role === 'user'
-  const isAgent = token?.role === 'user'
+  const isUser = token?.role === 'customer'
+  const isAgent = token?.role === 'agent'
   const isAdmin = token?.role === 'admin'
   const isBusinessHotelAdmin = token?.role === 'admin-hotel'
   const isBusinessCarAdmin = token?.role === 'admin-car'
