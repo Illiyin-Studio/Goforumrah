@@ -2,6 +2,7 @@ import { useState } from "react"
 import Link from "next/link"
 import Layout from "@/components/layout"
 import AdminLayout from "@/components/admin/layout"
+import DropdownMenu from "@/components/elements/dropdownMenu"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
 import { Chart as ChartJS, ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend, ScriptableContext} from "chart.js";
@@ -667,6 +668,26 @@ const DashboardTable = () => {
         ))}
         </tbody>
       </table>
+    </div>
+  )
+}
+
+const DashboardList = () => {
+  const data = [
+    { id: '11045211312', date: '7/Sept/2022', name:'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+    { id: '11045211312', date: '7/Sept/2022', name:'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+    { id: '11045211312', date: '7/Sept/2022', name:'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+    { id: '11045211312', date: '7/Sept/2022', name:'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+    { id: '11045211312', date: '7/Sept/2022', name:'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+    { id: '11045211312', date: '7/Sept/2022', name:'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+  ]
+  return(
+    <div className="dashboard__list">
+      <div className="dashboard__list-header">Order ID</div>
+      
+        <div className="dashboard__list-item custom-dropdown">
+
+        </div>
     </div>
   )
 }

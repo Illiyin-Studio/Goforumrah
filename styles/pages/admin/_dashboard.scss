@@ -4,6 +4,10 @@
     display: flex;
     gap: toRem(24);
     margin-bottom: toRem(24);
+    @include media-breakpoint-down(lg){
+      flex-direction: column;
+      gap: toRem(32);
+    }
   }
   &__content-split{
     display: flex;
@@ -16,6 +20,15 @@
     display: flex;
     gap: toRem(24);  
     margin-bottom: toRem(24);    
+    @include media-breakpoint-down(md){
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @include media-breakpoint-down(xs-3){
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: toRem(16);
+    }
   }
   &__summary-box{
     display: flex;
@@ -31,7 +44,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: toRem(20);
+    gap: toRem(12);
+    white-space: nowrap;
   }
   &__summary-box-title{
     font-size: $font-size-base;
@@ -83,6 +97,16 @@
   &__overview-summary{
     display: flex;
     gap: toRem(16);  
+
+    @include media-breakpoint-down(xl-1){
+      flex-direction: column;
+    }
+    @include media-breakpoint-down(lg){
+      flex-direction: row;
+    }
+    @include media-breakpoint-down(md){
+      flex-direction: column;
+    }
   }
   &__overview-page__number{
     display: flex;
@@ -104,6 +128,10 @@
     padding: toRem(24);
     background: $white;
     border-radius: toRem(12);
+    min-width: toRem(420);
+    @include media-breakpoint-down(sm){
+      min-width: unset;
+    }
   }
   &__calculate-header{
     display: flex;
@@ -143,7 +171,11 @@
       font-size: $font-size-base;
       font-weight: $font-weight-base;
       color: $blue-whale-01;
-      flex-grow: 1;
+      flex: 1 1 auto;
+
+      @include media-breakpoint-down(sm){
+        padding: toRem(12) toRem(16);
+      }
 
       &:not(.active):hover {
         background-color: shade-color(transparent, $btn-hover-bg-shade-amount);
@@ -160,6 +192,9 @@
     display: grid;
     gap: toRem(20);
     grid-template-columns: repeat(2, 1fr);
+    @include media-breakpoint-down(xs-3){
+      grid-template-columns: repeat(1, 1fr);
+    }
   }
   &__calculate-box{
     display: flex;
@@ -324,5 +359,22 @@
   }
   &__data-link{
     color: $green-01;
+  }
+
+  &__list{
+    display: none;
+    padding: toRem(20);
+    border-radius: toRem(12);
+    background-color: $white;
+
+    @include media-breakpoint-down(lg){
+      display: block;
+    }
+  }
+  &__list-header{
+    padding: toRem(16);
+    font-size: $font-size-base;
+    font-weight: $font-weight-bold;
+    color: $neutral-primary;
   }
 }
