@@ -1,7 +1,8 @@
 import { BlurPlaceholderImage } from '@/components/elements/images'
-import React from 'react'
+import React, { useState } from 'react'
 import defaultProfileImage from '@/assets/images/default_profile_64x64.png'
 import SVGIcon from '@/components/elements/icons'
+import DropdownMenu from '@/components/elements/dropdownMenu'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
@@ -9,6 +10,8 @@ import { Icons } from '@/types/enums'
 import logoText from '@/assets/images/logo_text_dark.svg';
 
 const Header = () => {
+  const [showNotificationDropdown, setShowNotificationDropdown] = useState<boolean>(false)
+  const [showUserDropdown, setShowUserDropdown] = useState<boolean>(false)
   return (
     <div className="admin-header">
       <div className='admin-header__title-wrapper'>
@@ -22,11 +25,59 @@ const Header = () => {
           <input type="text" className="form-control" placeholder="Search" />
           <SVGIcon src={Icons.Search} width={20} height={20} />
         </div>
-        <div className="admin-header__notification">
-          <SVGIcon src={Icons.Bell} width={24} height={24} className="admin-header__notification-toggle admin-header__notification-toggle--has-dot" />
+        <div className="custom-dropdown">
+          <div className="admin-header__notification" onClick={() => setShowNotificationDropdown(true)}>
+            <SVGIcon src={Icons.Bell} width={24} height={24} className="admin-header__notification-toggle admin-header__notification-toggle--has-dot" />
+          </div>
+          <DropdownMenu show={showNotificationDropdown} setShow={setShowNotificationDropdown} className="admin-header__notification-dropdown" style={{ marginTop: 16, width: 336 }}>
+            <div className="admin-header__notification-dropdown__header">
+              <p>Notification</p>
+            </div>
+            <div className="admin-header__notification-dropdown__list">
+              <Link href="#" className="admin-header__notification-dropdown__list-item">
+                <div className="admin-header__notification-dropdown__list-content">
+                  <p className="admin-header__notification-dropdown__list-content-title">
+                    New messages from <b>Johndoe@gmail.com</b>
+                  </p>
+                  <p className="admin-header__notification-dropdown__list-content-time">2min ago</p>
+                </div>
+                <div className="admin-header__notification-dropdown__list-profile">
+                  <BlurPlaceholderImage src={defaultProfileImage} alt="Administrator" width={48} height={48} className="" />
+                  <div className="admin-header__notification-dropdown__list-profile--dot"></div>
+                </div>
+              </Link>
+              <Link href="#" className="admin-header__notification-dropdown__list-item">
+                <div className="admin-header__notification-dropdown__list-content">
+                  <p className="admin-header__notification-dropdown__list-content-title">
+                    New messages from <b>Johndoe@gmail.com</b>
+                  </p>
+                  <p className="admin-header__notification-dropdown__list-content-time">2min ago</p>
+                </div>
+                <div className="admin-header__notification-dropdown__list-profile">
+                  <BlurPlaceholderImage src={defaultProfileImage} alt="Administrator" width={48} height={48} className="" />
+                  <div className="admin-header__notification-dropdown__list-profile--dot"></div>
+                </div>
+              </Link>
+              <Link href="#" className="admin-header__notification-dropdown__list-item">
+                <div className="admin-header__notification-dropdown__list-content">
+                  <p className="admin-header__notification-dropdown__list-content-title">
+                    New messages from <b>Johndoe@gmail.com</b>
+                  </p>
+                  <p className="admin-header__notification-dropdown__list-content-time">2min ago</p>
+                </div>
+                <div className="admin-header__notification-dropdown__list-profile">
+                  <BlurPlaceholderImage src={defaultProfileImage} alt="Administrator" width={48} height={48} className="" />
+                  <div className="admin-header__notification-dropdown__list-profile--dot"></div>
+                </div>
+              </Link>              
+            </div>
+            <div >
+              <Link href="#" className="admin-header__notification-dropdown__footer">View All Notification</Link>
+            </div>
+          </DropdownMenu> 
         </div>
-        <div className="admin-header__user">
-          <div className="admin-header__user-toggle">
+        <div className="admin-header__user custom-dropdown">
+          <div className="admin-header__user-toggle" onClick={() => setShowUserDropdown(true)}>
             <BlurPlaceholderImage src={defaultProfileImage} alt="Administrator" width={64} height={64} className="admin-header__user-image" />
             <div className="admin-header__user-group">
               <div className="admin-header__user-name">John Doe</div>
@@ -34,6 +85,16 @@ const Header = () => {
             </div>
             <SVGIcon src={Icons.ArrowDown} width={20} height={20} className="admin-header__user-arrow" />
           </div>
+          <DropdownMenu show={showUserDropdown} setShow={setShowUserDropdown} className="admin-header__user-dropdown" style={{ marginTop: 16, width: 202 }}>
+            <Link href={'/admin/account-setting'} className="admin-header__user-dropdown__link">
+              <SVGIcon src={Icons.Setting} width={20} height={20} className="" />
+              Accout Setting
+            </Link>
+            <Link href="#" className="admin-header__user-dropdown__link">
+              <SVGIcon src={Icons.Logout} width={20} height={20} className="" />
+              Logout
+            </Link>
+          </DropdownMenu>
         </div>
       </div>      
       <AdminOffCanvas />

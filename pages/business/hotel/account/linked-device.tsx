@@ -5,39 +5,59 @@ import { useState, useEffect } from "react"
 import { useRouter } from "next/router"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
-import Link from "next/link"
 import { signOut } from "next-auth/react"
+import Link from "next/link"
 
+const SidebarMenus = [
+    {
+        id: 1,
+        URL:
+            "/business/hotel/account",
+        name: "Account Setting",
+        icon: Icons.User,
+    },
+    {
+        id: 2,
+        URL:
+            "/business/hotel/account/business",
+        name: "Business Setting",
+        icon: Icons.Store,
+    },
+    {
+        id: 3,
+        name: "Change Password",
+        URL:
+            "/business/hotel/account/change-password",
+        icon: Icons.Lock,
+    },
+    {
+        id: 4,
+        name: "Linked Device",
+        URL:
+            "/business/hotel/account/linked-device",
+        icon: Icons.MonitorOutline,
+    },
+];
 
-export default function LinkedDevice() {
+const SidebarMenu = (settings) => {
+    const { pathname } = useRouter()
     return (
-        <Layout>
-            <InnerLayout>
-                <div className="container container-menusettings">
-                    <div className="admin-settings__wrapper">
-                        <MenuBarSettings />
-                        <ContentLinkedDevice />
-                    </div>
-                </div>
-            </InnerLayout>
-        </Layout>
+        <div className="admin-business-settings__menu-list">
+            <Link href={`${settings.URL}`} className={`admin-business-settings__menu-item ${pathname === settings.URL ? 'active' : ''}`}>
+                <SVGIcon className="admin-business-settings__menu-item--icon" src={`${settings.icon}`} width={20} height={20} />
+                <p className="admin-business-settings__menu-desc">{settings.name}</p>
+                <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="admin-business-settings__menu-item--arrow" />
+            </Link>
+        </div>
     )
 }
 
-const MenuBarSettings = () => {
+const SidebarSettings = () => {
+    const { pathname } = useRouter()
     return (
         <div className="admin-business-settings__menu">
             <div className="admin-business-settings__menu-list">
-                <Link href="/business/hotel/account/change-password" className="admin-business-settings__menu-item ">
-                    <SVGIcon className="admin-business-settings__menu-item--icon" src={Icons.Lock} width={20} height={20} />
-                    <p className="admin-business-settings__menu-desc">Change Password</p>
-                    <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="admin-business-settings__menu-item--arrow" />
-                </Link>
-                <Link href="/business/hotel/account/linked-device" className="admin-business-settings__menu-item active">
-                    <SVGIcon className="admin-business-settings__menu-item--icon" src={Icons.MonitorOutline} width={20} height={20} />
-                    <p className="admin-business-settings__menu-desc">Linked Device</p>
-                    <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="admin-business-settings__menu-item--arrow" />
-                </Link>
+                {SidebarMenus.map(SidebarMenu)}
                 <a type="button" onClick={() => signOut({ redirect: true, callbackUrl: '/business/hotel/login' })} className="admin-business-settings__menu-item">
                     <SVGIcon className="admin-business-settings__menu-item--icon" src={Icons.Logout} width={20} height={20} />
                     <p className="admin-business-settings__menu-desc">Logout</p>
@@ -47,7 +67,6 @@ const MenuBarSettings = () => {
         </div>
     )
 }
-
 
 const ContentLinkedDevice = () => {
     return (
@@ -95,5 +114,20 @@ const ContentLinkedDevice = () => {
                 </div>
             </div>
         </div>
+    )
+}
+
+export default function LinkedDevice() {
+    return (
+        <Layout>
+            <InnerLayout>
+                <div className="container container-menusettings">
+                    <div className="admin-settings__wrapper">
+                        <SidebarSettings />
+                        <ContentLinkedDevice />
+                    </div>
+                </div>
+            </InnerLayout>
+        </Layout>
     )
 }

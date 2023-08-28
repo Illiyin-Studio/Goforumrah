@@ -13,7 +13,7 @@
   &__menu {
     display: flex;
     flex-direction: column;
-    padding: toRem(16);
+    padding: toRem(24);
     background: $white;
     border-radius: toRem(16);
     max-width: toRem(326);
@@ -257,6 +257,59 @@
       background: $neutral-light;
     }
   }
+
+  &__account-content{
+    margin: 0 auto;
+    padding: toRem(24);
+    border-radius: toRem(16);
+    background: $white;
+    max-width: toRem(812);
+  }
+  &__account-content__header{
+    @include flex(row, flex-start, space-between);
+    gap: toRem(24);
+  }
+  &__account-content__header-text{
+    @include flex(row, center);
+    gap: toRem(16);
+
+    h4{
+      color: $neutral-primary;
+    }
+  }
+  &__account-content__header-chips{
+    padding: toRem(3) toRem(16);
+    @include flex(row, center, center);
+    border-radius: toRem(32);
+    background: $success-main;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $white;
+  }
+  &__account-profile{
+    @include flex(row, flex-start);
+    gap: toRem(24);
+    padding: toRem(24) 0;
+  }
+  &__account-profile__picture{
+    border-radius: toRem(16);
+  }
+  &__account-profile__content{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: toRem(16);
+    flex-grow: 1;
+  }
+  &__account-profile__content-label{
+    font-size: $font-size-base;
+    font-weight: $font-weight-base;
+    color: $neutral-subtle;
+  }
+  &__account-profile__content-desc{
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $neutral-primary;
+  }
 }
 
 
@@ -354,7 +407,7 @@
       color: $blue-whale-01;
 
       .admin-business-settings__menu-item--icon {
-        color: $blue-whale-01;
+        color: $green-01 !important;
       }
     }
 
