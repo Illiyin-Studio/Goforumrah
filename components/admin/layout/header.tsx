@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { Icons } from '@/types/enums'
 import logoText from '@/assets/images/logo_text_dark.svg';
+import { signOut } from 'next-auth/react'
 
 const Header = () => {
   const [showNotificationDropdown, setShowNotificationDropdown] = useState<boolean>(false)
@@ -69,12 +70,12 @@ const Header = () => {
                   <BlurPlaceholderImage src={defaultProfileImage} alt="Administrator" width={48} height={48} className="" />
                   <div className="admin-header__notification-dropdown__list-profile--dot"></div>
                 </div>
-              </Link>              
+              </Link>
             </div>
             <div >
               <Link href="#" className="admin-header__notification-dropdown__footer">View All Notification</Link>
             </div>
-          </DropdownMenu> 
+          </DropdownMenu>
         </div>
         <div className="admin-header__user custom-dropdown">
           <div className="admin-header__user-toggle" onClick={() => setShowUserDropdown(true)}>
@@ -90,13 +91,13 @@ const Header = () => {
               <SVGIcon src={Icons.Setting} width={20} height={20} className="" />
               Accout Setting
             </Link>
-            <Link href="#" className="admin-header__user-dropdown__link">
+            <a type="button" onClick={() => signOut()} className="admin-header__user-dropdown__link">
               <SVGIcon src={Icons.Logout} width={20} height={20} className="" />
               Logout
-            </Link>
+            </a>
           </DropdownMenu>
         </div>
-      </div>      
+      </div>
       <AdminOffCanvas />
     </div>
   )
@@ -105,7 +106,7 @@ const Header = () => {
 const AdminOffCanvas = () => {
   const { pathname } = useRouter()
 
-  return(
+  return (
     <div className="offcanvas offcanvas-start admin-sidebar-offcanvas" tabIndex={-1} id="offcanvasLeft" aria-labelledby="offcanvasLeftLabel">
       <div className="offcanvas-header admin-sidebar-offcanvas__header">
         <Image src={logoText} alt="GoForUmrah" width={146} height={26} />
@@ -115,68 +116,68 @@ const AdminOffCanvas = () => {
         </button>
       </div>
       <div className="offcanvas-body admin-sidebar-offcanvas__body">
-      <div className="admin-sidebar-menu-wrapper">
-        <Link href={'/admin'} className={`admin-sidebar-menu ${pathname === '/admin' ? 'active' : ''}`}>
-          <SVGIcon src={Icons.SquaresFor} width={20} height={20} />
-          <span>Dashboard</span>
-        </Link>
-        <div>
-          <a className={`admin-sidebar-menu ${pathname.includes('/admin/booking/') ? 'active' : 'collapsed'}`} data-bs-toggle="collapse" href="#sidebar-booking-menu" role="button" aria-expanded={!!pathname.includes('/admin/booking/')} aria-controls="sidebar-booking-menu">
-            <SVGIcon src={Icons.Book} width={20} height={20} />
-            <span>Booking</span>
-            <SVGIcon src={Icons.ArrowDown} width={20} height={20} className="admin-sidebar-menu__arrow" />
-          </a>
-          <div id="sidebar-booking-menu" className={`admin-sidebar-menu-children collapse ${pathname.includes('/admin/booking/') ? 'show' : ''}`}>
-            <Link href={'/admin/booking/hotel'} className={`admin-sidebar-menu ${pathname === '/admin/booking/hotel' ? 'active' : ''}`}>
-              <SVGIcon src={Icons.DownRight} width={20} height={20} />
-              <span>Hotel</span>
-            </Link>
-            <Link href={'/admin/booking/flight'} className={`admin-sidebar-menu ${pathname === '/admin/booking/flight' ? 'active' : ''}`}>
-              <SVGIcon src={Icons.DownRight} width={20} height={20} />
-              <span>Flight</span>
-            </Link>
-            <Link href={'/admin/booking/car'} className={`admin-sidebar-menu ${pathname === '/admin/booking/car' ? 'active' : ''}`}>
-              <SVGIcon src={Icons.DownRight} width={20} height={20} />
-              <span>Car</span>
-            </Link>
+        <div className="admin-sidebar-menu-wrapper">
+          <Link href={'/admin'} className={`admin-sidebar-menu ${pathname === '/admin' ? 'active' : ''}`}>
+            <SVGIcon src={Icons.SquaresFor} width={20} height={20} />
+            <span>Dashboard</span>
+          </Link>
+          <div>
+            <a className={`admin-sidebar-menu ${pathname.includes('/admin/booking/') ? 'active' : 'collapsed'}`} data-bs-toggle="collapse" href="#sidebar-booking-menu" role="button" aria-expanded={!!pathname.includes('/admin/booking/')} aria-controls="sidebar-booking-menu">
+              <SVGIcon src={Icons.Book} width={20} height={20} />
+              <span>Booking</span>
+              <SVGIcon src={Icons.ArrowDown} width={20} height={20} className="admin-sidebar-menu__arrow" />
+            </a>
+            <div id="sidebar-booking-menu" className={`admin-sidebar-menu-children collapse ${pathname.includes('/admin/booking/') ? 'show' : ''}`}>
+              <Link href={'/admin/booking/hotel'} className={`admin-sidebar-menu ${pathname === '/admin/booking/hotel' ? 'active' : ''}`}>
+                <SVGIcon src={Icons.DownRight} width={20} height={20} />
+                <span>Hotel</span>
+              </Link>
+              <Link href={'/admin/booking/flight'} className={`admin-sidebar-menu ${pathname === '/admin/booking/flight' ? 'active' : ''}`}>
+                <SVGIcon src={Icons.DownRight} width={20} height={20} />
+                <span>Flight</span>
+              </Link>
+              <Link href={'/admin/booking/car'} className={`admin-sidebar-menu ${pathname === '/admin/booking/car' ? 'active' : ''}`}>
+                <SVGIcon src={Icons.DownRight} width={20} height={20} />
+                <span>Car</span>
+              </Link>
+            </div>
           </div>
-        </div>
-        <div>
-          <a className={`admin-sidebar-menu ${pathname.includes('/admin/partner/') ? 'active' : 'collapsed'}`} data-bs-toggle="collapse" href="#sidebar-partner-menu" role="button" aria-expanded={!!pathname.includes('/admin/partner/')} aria-controls="sidebar-partner-menu">
-            <SVGIcon src={Icons.Suitcase} width={20} height={20} />
-            <span>Partner</span>
-            <SVGIcon src={Icons.ArrowDown} width={20} height={20} className="admin-sidebar-menu__arrow" />
-          </a>
-          <div id="sidebar-partner-menu" className={`admin-sidebar-menu-children collapse ${pathname.includes('/admin/partner/') ? 'show' : ''}`}>
-            <Link href={'/admin/partner/hotel'} className={`admin-sidebar-menu ${pathname === '/admin/partner/hotel' ? 'active' : ''}`}>
-              <SVGIcon src={Icons.DownRight} width={20} height={20} />
-              <span>Hotel</span>
-            </Link>
-            <Link href={'/admin/partner/flight'} className={`admin-sidebar-menu ${pathname === '/admin/partner/flight' ? 'active' : ''}`}>
-              <SVGIcon src={Icons.DownRight} width={20} height={20} />
-              <span>Flight</span>
-            </Link>
-            <Link href={'/admin/partner/car'} className={`admin-sidebar-menu ${pathname === '/admin/partner/car' ? 'active' : ''}`}>
-              <SVGIcon src={Icons.DownRight} width={20} height={20} />
-              <span>Car</span>
-            </Link>
+          <div>
+            <a className={`admin-sidebar-menu ${pathname.includes('/admin/partner/') ? 'active' : 'collapsed'}`} data-bs-toggle="collapse" href="#sidebar-partner-menu" role="button" aria-expanded={!!pathname.includes('/admin/partner/')} aria-controls="sidebar-partner-menu">
+              <SVGIcon src={Icons.Suitcase} width={20} height={20} />
+              <span>Partner</span>
+              <SVGIcon src={Icons.ArrowDown} width={20} height={20} className="admin-sidebar-menu__arrow" />
+            </a>
+            <div id="sidebar-partner-menu" className={`admin-sidebar-menu-children collapse ${pathname.includes('/admin/partner/') ? 'show' : ''}`}>
+              <Link href={'/admin/partner/hotel'} className={`admin-sidebar-menu ${pathname === '/admin/partner/hotel' ? 'active' : ''}`}>
+                <SVGIcon src={Icons.DownRight} width={20} height={20} />
+                <span>Hotel</span>
+              </Link>
+              <Link href={'/admin/partner/flight'} className={`admin-sidebar-menu ${pathname === '/admin/partner/flight' ? 'active' : ''}`}>
+                <SVGIcon src={Icons.DownRight} width={20} height={20} />
+                <span>Flight</span>
+              </Link>
+              <Link href={'/admin/partner/car'} className={`admin-sidebar-menu ${pathname === '/admin/partner/car' ? 'active' : ''}`}>
+                <SVGIcon src={Icons.DownRight} width={20} height={20} />
+                <span>Car</span>
+              </Link>
+            </div>
           </div>
+          <Link href={'/admin/customer'} className={`admin-sidebar-menu ${pathname === '/admin/customer' ? 'active' : ''}`}>
+            <SVGIcon src={Icons.User} width={20} height={20} />
+            <span>Customer</span>
+          </Link>
+          <Link href={'/admin/emails'} className={`admin-sidebar-menu ${pathname === '/admin/emails' ? 'active' : ''}`}>
+            <SVGIcon src={Icons.Mail} width={20} height={20} />
+            <span>Emails</span>
+          </Link>
+          <Link href={'/admin/account-settings'} className={`admin-sidebar-menu ${pathname === '/admin/account-settings' ? 'active' : ''}`}>
+            <SVGIcon src={Icons.Setting} width={20} height={20} />
+            <span>Account Settings</span>
+          </Link>
         </div>
-        <Link href={'/admin/customer'} className={`admin-sidebar-menu ${pathname === '/admin/customer' ? 'active' : ''}`}>
-          <SVGIcon src={Icons.User} width={20} height={20} />
-          <span>Customer</span>
-        </Link>
-        <Link href={'/admin/emails'} className={`admin-sidebar-menu ${pathname === '/admin/emails' ? 'active' : ''}`}>
-          <SVGIcon src={Icons.Mail} width={20} height={20} />
-          <span>Emails</span>
-        </Link>
-        <Link href={'/admin/account-settings'} className={`admin-sidebar-menu ${pathname === '/admin/account-settings' ? 'active' : ''}`}>
-          <SVGIcon src={Icons.Setting} width={20} height={20} />
-          <span>Account Settings</span>
-        </Link>
-      </div> 
 
-      </div>      
+      </div>
     </div>
   )
 }
