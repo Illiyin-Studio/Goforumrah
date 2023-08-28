@@ -13,7 +13,7 @@
   &__menu {
     display: flex;
     flex-direction: column;
-    padding: toRem(16);
+    padding: toRem(24);
     background: $white;
     border-radius: toRem(16);
     max-width: toRem(326);
@@ -407,7 +407,7 @@
       color: $blue-whale-01;
 
       .admin-business-settings__menu-item--icon {
-        color: $blue-whale-01;
+        color: $green-01 !important;
       }
     }
 
