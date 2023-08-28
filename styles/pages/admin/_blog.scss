@@ -16,6 +16,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: toRem(12);
 
     @include media-breakpoint-down(lg){
       flex-direction: column;
@@ -28,13 +29,13 @@
     align-items: center;
     gap: toRem(24);
 
-    @include media-breakpoint-down(lg){
-      flex-direction: column;
+    @include media-breakpoint-down(lg){      
       align-items: flex-start;
       gap: toRem(16);
     }
-
+    
     @include media-breakpoint-down(md){
+      flex-direction: column;
       width: 100%;
     }
   }
@@ -54,6 +55,7 @@
 
     @include media-breakpoint-down(md){
       overflow-x: scroll;
+      justify-content: flex-start;
     }
 
     &::before {
@@ -98,7 +100,8 @@
 
     input {
       height: 40px;
-      width: 320px;
+      max-width: 320px;
+      width: 100%;
       padding-left: toRem(46);
       background: $neutral-light;
     }
@@ -129,6 +132,11 @@
     border-radius: toRem(12);
     background: $white;
     padding: toRem(24);
+
+    @include media-breakpoint-down(lg){
+      flex-wrap: wrap;
+      gap: toRem(16);
+    }
   }
   &__list-item__header{
     @include flex(row, flex-start);
@@ -196,6 +204,10 @@
   &__edit-header{
     @include flex(row, center);
     gap: toRem(24);
+    @include media-breakpoint-down(md){
+      flex-direction: column;
+      align-items: stretch;
+    }
   }
   &__edit-header__thumbnail{
     @include flex(row, center, center);
@@ -206,6 +218,10 @@
     background: $white;
     max-width: toRem(398);
     width: 100%;
+
+    @include media-breakpoint-down(md){
+      max-width: unset;
+    }
   }
   &__edit-header__thumbnail-image{
     border-radius: toRem(12);
@@ -239,6 +255,11 @@
   }
   &__edit-footer{
     @include flex(row, center, space-between);    
+    @include media-breakpoint-down(md){
+      flex-direction: column;
+      align-items: flex-start;
+      gap: toRem(16);
+    }
   }
   &__edit-footer__attatchment{
     @include flex(row, center);
@@ -251,6 +272,11 @@
 
     a{
       color: $green-01;
+    }
+    @include media-breakpoint-down(xs-3);
+    flex-wrap: wrap;
+    button{
+      width: 100%;
     }
   }
 
