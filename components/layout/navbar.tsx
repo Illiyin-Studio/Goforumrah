@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Link from 'next/link';
 import logoText from '@/assets/images/logo_text.svg';
 import logoTextDark from '@/assets/images/logo_text_dark.svg';
@@ -13,6 +13,7 @@ import LoginModal from '../modals/login';
 import { signOut, useSession } from 'next-auth/react';
 import AuthModal from '../modals/auth';
 import useFetch from '@/hooks/useFetch';
+import { callAPI } from '@/lib/axiosHelper';
 
 interface IProps {
   children?: React.ReactNode
@@ -37,7 +38,17 @@ const Navbar = (props: IProps) => {
   // const [loggedIn, setLoggedIn] = useState(false)
   const [showRatingDropdown, setShowRatingDropdown] = useState<boolean>(false)
 
-  const { data: profile } = useFetch('/customer/personal/show', 'POST', { id_customer: data?.user.id }, true)
+  const [profile, setProfile] = useState<any>(null)
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      (async () => {
+        const { data: profile } = isAuthenticated && await callAPI('/customer/personal/show', 'POST', { id_customer: data?.user.id }, true)
+        setProfile(profile)
+      })()
+    }
+  }, [isAuthenticated])
+
 
   return (
     <nav className={`navbar navbar-expand-lg ${lightMode ? 'navbar--light' : ''}`}>
