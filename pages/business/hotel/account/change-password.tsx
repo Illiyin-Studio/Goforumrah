@@ -9,35 +9,56 @@ import Link from "next/link"
 import { signOut } from "next-auth/react"
 
 
-export default function ChangePassword() {
+const SidebarMenus = [
+  {
+    id: 1,
+    URL:
+      "/business/hotel/account",
+    name: "Account Setting",
+    icon: Icons.User,
+  },
+  {
+    id: 2,
+    URL:
+      "/business/hotel/account/business",
+    name: "Business Setting",
+    icon: Icons.Store,
+  },
+  {
+    id: 3,
+    name: "Change Password",
+    URL:
+      "/business/hotel/account/change-password",
+    icon: Icons.Lock,
+  },
+  {
+    id: 4,
+    name: "Linked Device",
+    URL:
+      "/business/hotel/account/linked-device",
+    icon: Icons.MonitorOutline,
+  },
+];
+
+const SidebarMenu = (settings) => {
+  const { pathname } = useRouter()
   return (
-    <Layout>
-      <InnerLayout>
-        <div className="container-menusettings container">
-          <div className="admin-settings__wrapper">
-            <MenuBarSettings />
-            <ContentChangePassword />
-          </div>
-        </div>
-      </InnerLayout>
-    </Layout>
+    <div className="admin-business-settings__menu-list">
+      <Link href={`${settings.URL}`} className={`admin-business-settings__menu-item ${pathname === settings.URL ? 'active' : ''}`}>
+        <SVGIcon className="admin-business-settings__menu-item--icon" src={`${settings.icon}`} width={20} height={20} />
+        <p className="admin-business-settings__menu-desc">{settings.name}</p>
+        <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="admin-business-settings__menu-item--arrow" />
+      </Link>
+    </div>
   )
 }
 
-const MenuBarSettings = () => {
+const SidebarSettings = () => {
+  const { pathname } = useRouter()
   return (
     <div className="admin-business-settings__menu">
       <div className="admin-business-settings__menu-list">
-        <Link href="/business/hotel/account/change-password" className="admin-business-settings__menu-item active">
-          <SVGIcon className="admin-business-settings__menu-item--icon" src={Icons.Lock} width={20} height={20} />
-          <p className="admin-business-settings__menu-desc">Change Password</p>
-          <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="admin-business-settings__menu-item--arrow" />
-        </Link>
-        <Link href="/business/hotel/account/linked-device" className="admin-business-settings__menu-item ">
-          <SVGIcon className="admin-business-settings__menu-item--icon" src={Icons.MonitorOutline} width={20} height={20} />
-          <p className="admin-business-settings__menu-desc">Linked Device</p>
-          <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="admin-business-settings__menu-item--arrow" />
-        </Link>
+        {SidebarMenus.map(SidebarMenu)}
         <a type="button" onClick={() => signOut({ redirect: true, callbackUrl: '/business/hotel/login' })} className="admin-business-settings__menu-item">
           <SVGIcon className="admin-business-settings__menu-item--icon" src={Icons.Logout} width={20} height={20} />
           <p className="admin-business-settings__menu-desc">Logout</p>
@@ -77,11 +98,11 @@ const ContentChangePassword = () => {
         <div className="booking-tour__contact w-100">
           <div className="booking-tour__contact-block w-100">
             <label htmlFor="contact-name">New Password</label>
-            <input type="text" name="contact-name" id="contact-name" placeholder="Enter your current password" />
+            <input type="password" name="contact-name" id="contact-name" placeholder="Enter your current password" />
           </div>
           <div className="booking-tour__contact-block w-100">
-            <label htmlFor="contact-name">Confirm New Password</label>
-            <input type="text" name="contact-name" id="contact-name" placeholder="Confirm new password" />
+            <label htmlFor="contact-name">Confirm new password</label>
+            <input type="password" name="contact-name" id="contact-name" placeholder="Confirm new password" />
           </div>
         </div>
       </div>
@@ -89,5 +110,20 @@ const ContentChangePassword = () => {
         <Link href="/business/hotel/account/success" type="button" className="btn btn-lg btn-password btn-success">Save</Link>
       </div>
     </div >
+  )
+}
+
+export default function ChangePassword() {
+  return (
+    <Layout>
+      <InnerLayout>
+        <div className="container-menusettings container">
+          <div className="admin-settings__wrapper">
+            <SidebarSettings />
+            <ContentChangePassword />
+          </div>
+        </div>
+      </InnerLayout>
+    </Layout>
   )
 }
