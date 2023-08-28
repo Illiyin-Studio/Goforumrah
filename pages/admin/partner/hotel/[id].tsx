@@ -90,7 +90,7 @@ const PartnerHotelDetailContent = (props: HotelApprovedProps) => {
             <div className="admin-partner__detail-hotel__row">
               <div className="admin-partner__detail-hotel__col">
                 <p className="admin-partner__detail-hotel__content-label">Status</p>
-                <div className="admin-partner__detail-content__header-chips">Waiting Review</div>
+                <div className="admin-partner__detail-content__header-chips admin-partner__detail-content__header-chips--review">Waiting Review</div>
               </div>
               <div className="admin-partner__detail-hotel__col">
                 <p className="admin-partner__detail-hotel__content-label">Star Rating</p>     
@@ -156,16 +156,12 @@ const PartnerHotelDetailContent = (props: HotelApprovedProps) => {
         )}  
       </div>
       <div className="admin-partner__detail-split admin-partner__detail-split--right">
-          <div className="admin-partner__detail-hotel__action">
-            <Link href="/admin/partner/hotel/edit" className="admin-partner__detail-hotel__action-button btn btn-md btn-success admin-partner__detail-hotel__content-buttons">
-              <SVGIcon src={Icons.CheckRoundedWhite} width={20} height={20} />
-              Approve
-            </Link>  
-            <Link href="/admin/partner/hotel/edit" className="admin-partner__detail-hotel__action-button btn btn-md btn-warning admin-partner__detail-hotel__content-buttons">
+          <div className="admin-partner__detail-hotel__action">            
+            <Link href="#" className="admin-partner__detail-hotel__action-button btn btn-md btn-warning admin-partner__detail-hotel__content-buttons">
               <SVGIcon src={Icons.Disabled} width={20} height={20} />
               Suspend
             </Link>
-            <Link href="/admin/partner/hotel/edit" className="admin-partner__detail-hotel__action-button btn btn-md btn-danger admin-partner__detail-hotel__content-buttons">
+            <Link href="#" className="admin-partner__detail-hotel__action-button btn btn-md btn-danger admin-partner__detail-hotel__content-buttons">
               <SVGIcon src={Icons.Trash} width={20} height={20} />
               Suspend
             </Link>
