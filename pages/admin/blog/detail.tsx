@@ -89,6 +89,7 @@ export default function PartnerHotel() {
                 </div>
                 <div className="admin-blog__edit-footer__buttons">
                   <Link href="#">Preview Post</Link>
+                  <button type="button" className="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#scheduleModal">Save as Draft</button>
                   <button type="button" className="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#scheduleModal">Schedule</button>
                   <button type="button" className="btn btn-success" data-bs-toggle="modal" data-bs-target="#postModal">Post</button>
                 </div>
