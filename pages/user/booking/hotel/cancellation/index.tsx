@@ -119,11 +119,26 @@ export default function Home() {
     window.scrollTo({ top: 0, behavior: 'auto' })
   }
 
+  const reasonBreadcrumb = [
+    { text: 'My Booking', url: '/user' },
+    { text: personalAndHotelData?.hotelData?.hotel?.property_name, url: '/user' },
+    { text: 'Cancel booking' },
+  ];
+  
+  const confirmBreadcrumb = [
+    { text: 'My Booking', url: '/user' },
+    { text: personalAndHotelData?.hotelData?.hotel?.property_name, url: '/user' },
+    { text: 'Cancel booking', url: '/user' },
+    { text: 'Confirm Cancellation' },
+  ];
+
+  const breadcrumbArray = activeStep === 'reason' ? reasonBreadcrumb : confirmBreadcrumb;
+
   return (
     <>
       <Layout>
         <Navbar showCurrency={true} />
-        <UserLayout activeMenu='booking' header={{ title: 'Cancel Booking', url: '/user' }} breadcrumb={[{text:'My Booking',url:'/user'}, {text:'Ipsum'}]}>
+        <UserLayout activeMenu='booking' header={{ title: 'Cancel Booking', url: '/user' }} breadcrumb={breadcrumbArray}>
           <div className="search-hotel__wrapper">
             <div className="cancelation__list">                
               {activeStep === 'reason' && <Reason personalAndHotelData={personalAndHotelData} handleNextStep={handleNextStep}/>}       
