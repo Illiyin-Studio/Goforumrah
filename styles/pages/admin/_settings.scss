@@ -18,6 +18,10 @@
     border-radius: toRem(16);
     max-width: toRem(326);
     width: 100%;
+
+    @include media-breakpoint-down(lg){
+      max-width: none;
+    }
   }
 
   &__menu-profile {
@@ -101,10 +105,19 @@
     padding: toRem(24);
     border-radius: toRem(16);
     border: toRem(1) solid $neutral-separator;
+
+    @include media-breakpoint-down(xs-3){
+      padding: toRem(16);
+      gap: toRem(12);
+    }
   }
   &__detail-content__notif-toggle {
     display: flex;
     gap: toRem(24);
+
+    @include media-breakpoint-down(xs-3){
+      margin-top: toRem(12);
+    }
 
     input[type="checkbox"] {
       padding: 0;

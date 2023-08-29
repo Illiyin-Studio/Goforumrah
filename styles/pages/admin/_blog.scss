@@ -267,16 +267,26 @@
     color: $neutral-primary;
   }
   &__edit-footer__buttons{
-    @include flex(row, center);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
     gap: toRem(16);    
+    white-space: nowrap;
+    flex-wrap: nowrap;
 
     a{
       color: $green-01;
     }
-    @include media-breakpoint-down(xs-3);
-    flex-wrap: wrap;
-    button{
-      width: 100%;
+    @include media-breakpoint-down(md){
+      flex-wrap: wrap;
+      button{
+        flex: 1 1 auto;
+      }
+    }
+    @include media-breakpoint-down(xs-3){
+      button{
+        width: 100%;
+      }
     }
   }
 
