@@ -61,7 +61,7 @@ export default function PartnerHotel() {
 
   return (
     <Layout>
-      <AdminLayout>
+      <AdminLayout pageTitle="Blog Post">
         <div className="container">
           <div className="admin-blog">            
             <div className="admin-blog__wrapper">

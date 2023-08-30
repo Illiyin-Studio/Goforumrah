@@ -1,48 +1,29 @@
 import Layout from "@/components/layout"
-import Navbar from "@/components/layout/navbar"
+import AdminLayout from "@/components/admin/layout"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
 import Link from "next/link"
-import { dv } from "@fullcalendar/core/internal-common"
 
 
-export default function PartnerCarDetail()  {    
+export default function PartnerCarFleet()  {    
   return (
     <Layout>
-      <Navbar showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
-      <PartnerCarDetailHeader />
-      <div className="admin-partner__detail">      
-        <div className="container">    
-          <PartnerCarEditBasic />
+      <AdminLayout enableBack={true} pageTitle="Fleet">
+        <div className="admin-partner__detail">      
+          <div className="container">    
+            <PartnerCarEditContent />
+          </div>
         </div>
-      </div>      
+      </AdminLayout>
     </Layout>
   )
 }
 
-const PartnerCarDetailHeader = () => {
-  return (
-    <div className="admin-partner__detail-header">
-      <div className="container">
-        <div className="admin-partner__detail-header-row">
-          <Link href="/admin/partner/car/edit" className="admin-partner__detail-header-back">
-            <SVGIcon src={Icons.ArrowLeft} className="admin-partner__detail-header-back--icon" width={20} height={20}/>
-            <h4 className="">Car Details</h4>
-          </Link>          
-          <div className="admin-partner__detail-header-buttons">            
-            <button type="button" className="btn btn-sm btn-success">Save</button>
-          </div>          
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const PartnerCarEditBasic = () => {
+const PartnerCarEditContent = () => {
   return (
     <form action="#" className="admin-partner__fleet">      
       <PartnerCarFleetHead />
-      <PartnerCarFleetBody />      
+      <PartnerCarFleetBody />
       <PartnerCarEditButtons />
     </form>
   )

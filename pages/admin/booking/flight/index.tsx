@@ -11,17 +11,7 @@ import { Images } from "@/types/enums"
 
 export default function BookingHotel() {
   const tabs = {
-    'All': [
-      { id: '01', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '12 / 06 / 22', total: '2 Room', status: '3', linkURL: '#' },
-      { id: '02', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '13 / 06 / 22', total: '4 Room', status: '3', linkURL: '#' },
-      { id: '03', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '14 / 06 / 22', total: '1 Room', status: '3', linkURL: '#' },
-      { id: '04', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '14 / 06 / 22', total: '2 Room', status: '3', linkURL: '#' },
-      { id: '05', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '15 / 06 / 22', total: '1 Room', status: '3', linkURL: '#' },
-      { id: '06', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '16 / 06 / 22', total: '1 Room', status: '3', linkURL: '#' },
-      { id: '07', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '17 / 06 / 22', total: '2 Room', status: '3', linkURL: '#' },
-      { id: '08', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '19 / 06 / 22', total: '3 Room', status: '3', linkURL: '#' },
-    ],
-    'Ongoing': [
+    'All': [      
       { id: '01', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '12 / 06 / 22', total: '2 Room', status: '2', linkURL: '#' },
       { id: '02', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '13 / 06 / 22', total: '4 Room', status: '2', linkURL: '#' },
       { id: '03', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '14 / 06 / 22', total: '1 Room', status: '1', linkURL: '#' },
@@ -30,6 +20,16 @@ export default function BookingHotel() {
       { id: '06', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '16 / 06 / 22', total: '1 Room', status: '0', linkURL: '#' },
       { id: '07', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '17 / 06 / 22', total: '2 Room', status: '2', linkURL: '#' },
       { id: '08', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '19 / 06 / 22', total: '3 Room', status: '1', linkURL: '#' },
+    ],
+    'Ongoing': [
+      { id: '01', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '12 / 06 / 22', total: '2 Room', status: '3', linkURL: '#' },
+      { id: '02', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '13 / 06 / 22', total: '4 Room', status: '3', linkURL: '#' },
+      { id: '03', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '14 / 06 / 22', total: '1 Room', status: '3', linkURL: '#' },
+      { id: '04', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '14 / 06 / 22', total: '2 Room', status: '3', linkURL: '#' },
+      { id: '05', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '15 / 06 / 22', total: '1 Room', status: '3', linkURL: '#' },
+      { id: '06', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '16 / 06 / 22', total: '1 Room', status: '3', linkURL: '#' },
+      { id: '07', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '17 / 06 / 22', total: '2 Room', status: '3', linkURL: '#' },
+      { id: '08', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '19 / 06 / 22', total: '3 Room', status: '3', linkURL: '#' },
     ],
     'Complete': [
       { id: '01', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '12 / 06 / 22', total: '2 Room', status: '1', linkURL: '#' },

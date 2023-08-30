@@ -10,20 +10,20 @@ import Link from "next/link"
 export default function BookingHotel() {
   const tabs = {
     'All': [
-      { id: '01', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '3', linkURL: '#' },
-      { id: '02', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '3', linkURL: '#' },
-      { id: '03', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '3', linkURL: '#' },
-      { id: '04', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '3', linkURL: '#' },
-      { id: '05', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '3', linkURL: '#' },
-      { id: '06', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '3', linkURL: '#' },
-    ],
-    'Ongoing': [
       { id: '01', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '2', linkURL: '#' },
       { id: '02', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '2', linkURL: '#' },
       { id: '03', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '1', linkURL: '#' },
       { id: '04', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '0', linkURL: '#' },
       { id: '05', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '1', linkURL: '#' },
       { id: '06', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '0', linkURL: '#' },
+    ],
+    'Ongoing': [      
+      { id: '01', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '3', linkURL: '#' },
+      { id: '02', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '3', linkURL: '#' },
+      { id: '03', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '3', linkURL: '#' },
+      { id: '04', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '3', linkURL: '#' },
+      { id: '05', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '3', linkURL: '#' },
+      { id: '06', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '3', linkURL: '#' },
     ],
     'Complete': [
       { id: '01', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '1', linkURL: '#' },

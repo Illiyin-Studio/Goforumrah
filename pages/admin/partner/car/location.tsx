@@ -1,41 +1,23 @@
 import React, {useState} from "react"
 import Layout from "@/components/layout"
-import Navbar from "@/components/layout/navbar"
+import AdminLayout from "@/components/admin/layout"
 import SVGIcon from "@/components/elements/icons"
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import { Icons } from "@/types/enums"
 import Link from "next/link"
 
 
-export default function PartnerCarDetail()  {    
+export default function PartnerCarEdit()  {    
   return (
-    <Layout>
-      <Navbar showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
-      <PartnerCarDetailHeader />
-      <div className="admin-partner__detail">      
-        <div className="container">
-          <PartnerCarEditLocation />
+    <Layout>      
+      <AdminLayout pageTitle="Location" enableBack={true}>
+        <div className="admin-partner__detail">      
+          <div className="container">
+            <PartnerCarEditLocation />
+          </div>
         </div>
-      </div>      
+      </AdminLayout>
     </Layout>
-  )
-}
-
-const PartnerCarDetailHeader = () => {
-  return (
-    <div className="admin-partner__detail-header">
-      <div className="container">
-        <div className="admin-partner__detail-header-row">
-          <Link href="/admin/partner/hotel/edit" className="admin-partner__detail-header-back">
-            <SVGIcon src={Icons.ArrowLeft} className="admin-partner__detail-header-back--icon" width={20} height={20}/>
-            <h4 className="">Hotel Details</h4>
-          </Link>          
-          <div className="admin-partner__detail-header-buttons">            
-            <button type="button" className="btn btn-sm btn-success">Save</button>
-          </div>          
-        </div>
-      </div>
-    </div>
   )
 }
 

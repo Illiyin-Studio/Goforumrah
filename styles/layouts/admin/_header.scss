@@ -28,6 +28,17 @@
   &__title {
     color: $neutral-primary;
   }
+  &__title-back{
+    @include flex(row, center);
+    gap: toRem(16);
+    background: none;
+    border: none;
+    padding: 0;
+
+    svg{
+      padding: toRem(2);
+    }
+  }
   &__title-wrapper{
     @include flex(row, center);
     gap: toRem(16);

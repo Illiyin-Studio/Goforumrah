@@ -1,5 +1,5 @@
 import Layout from "@/components/layout"
-import Navbar from "@/components/layout/navbar"
+import AdminLayout from "@/components/admin/layout"
 import { useState, useEffect } from "react"
 import { useRouter } from "next/router"
 import SVGIcon from "@/components/elements/icons"
@@ -27,14 +27,14 @@ const PartnerHotelDetail = (props) => {
   }, [router.query?.status])
 
   return (
-    <Layout>
-      <Navbar showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
-      
-      <div className="admin-partner__detail">      
-        <div className="container">
-          <PartnerHotelDetailContent isStatusApprove={isStatusApprove} />
+    <Layout>      
+      <AdminLayout pageTitle="Hotel Details" enableBack={true}>
+        <div className="admin-partner__detail">      
+          <div className="container">
+            <PartnerHotelDetailContent isStatusApprove={isStatusApprove} />
+          </div>
         </div>
-      </div>
+      </AdminLayout>
       <ConfirmModal />
     </Layout>
   )
