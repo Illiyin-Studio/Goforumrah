@@ -1,5 +1,5 @@
 import Layout from "@/components/layout"
-import Navbar from "@/components/layout/navbar"
+import AdminLayout from "@/components/admin/layout"
 import { useState, useEffect } from "react"
 import { useRouter } from "next/router"
 import SVGIcon from "@/components/elements/icons"
@@ -10,11 +10,6 @@ import { Images } from "@/types/enums"
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import profilePlaceholder from '@/assets/images/default_profile_64x64.png'
 import hotelImagery1 from '@/assets/images/hotel_details_imagery_1.png'
-import hotelImagery2 from '@/assets/images/hotel_details_imagery_2.png'
-import hotelImagery3 from '@/assets/images/hotel_details_imagery_3.png'
-import hotelImagery4 from '@/assets/images/hotel_details_imagery_4.png'
-import hotelImagery5 from '@/assets/images/hotel_details_imagery_5.png'
-import BannerInfo from '@/components/pages/home/bannerInfo'
 import { Chart as ChartJS, ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend, ScriptableContext} from "chart.js";
 import { Bar, Line } from "react-chartjs-2";
 
@@ -98,13 +93,13 @@ const PartnerCarDetail = (props) => {
 
   return (
     <Layout>
-      <Navbar showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
-      
-      <div className="admin-partner__detail">      
-        <div className="container">
-          <PartnerCarDetailContent isStatusActive={isStatusActive} isStatusReview={isStatusReview} isStatusNotActive={isStatusNotActive} isStatusDeclined={isStatusDeclined} />
+      <AdminLayout enableBack={true} pageTitle="Car Details">
+        <div className="admin-partner__detail">      
+          <div className="container">
+            <PartnerCarDetailContent isStatusActive={isStatusActive} isStatusReview={isStatusReview} isStatusNotActive={isStatusNotActive} isStatusDeclined={isStatusDeclined} />
+          </div>
         </div>
-      </div>
+      </AdminLayout>
       <ConfirmModal />
     </Layout>
   )
