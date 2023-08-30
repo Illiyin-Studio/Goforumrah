@@ -65,7 +65,7 @@ export default function BookingHotel() {
 
   return (
     <Layout>
-      <AdminLayout>
+      <AdminLayout pageTitle="Hotel Booking">
         <div className="container">
           <div className="admin-booking-hotel">
             <BookingSummary />

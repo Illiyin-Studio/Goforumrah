@@ -12,7 +12,7 @@ import { useRouter } from 'next/router'
 export default function PartnerHotel() {
   return (
     <Layout>
-      <AdminLayout>
+      <AdminLayout pageTitle="Room Type" enableBack={true}>
         <div className="container admin-partner__container-room">
           <div className="admin-partner">
             <div className="admin-partner__content-room">

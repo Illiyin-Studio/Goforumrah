@@ -35,21 +35,6 @@ export default function AdminCustomerDetail() {
   )
 }
 
-const AdminCustomerDetailHeader = () => {
-  return (
-    <div className="admin-customer__detail-header">
-      <div className="container">
-        <div className="admin-customer__detail-header-row">
-          <Link href="/admin/customer" className="admin-customer__detail-header-back">
-            <SVGIcon src={Icons.ArrowLeft} className="admin-customer__detail-header-back--icon" width={20} height={20}/>
-            <h4 className="">Customer Details</h4>
-          </Link>          
-        </div>
-      </div>
-    </div>
-  )
-}
-
 const BannerBlocked = () => {
   return(
     <div className="admin-customer__banner-blocked">

@@ -1,5 +1,4 @@
 import Layout from "@/components/layout"
-import Navbar from "@/components/layout/navbar"
 import AdminLayout from "@/components/admin/layout"
 import { useState, useEffect } from "react"
 import { useRouter } from "next/router"

@@ -26,19 +26,19 @@ const Sidebar = () => {
             <SVGIcon src={Icons.ArrowDown} width={20} height={20} className="admin-sidebar-menu__arrow" />
           </a>
           <div id="sidebar-booking-menu" className={`admin-sidebar-menu-children collapse ${pathname.startsWith('/admin/booking/') ? 'show' : ''}`}>
-            <Link href={'/admin/booking/hotel'} className={`admin-sidebar-menu ${pathname === '/admin/booking/hotel' ? 'active' : ''}`}>
+            <Link href={'/admin/booking/hotel'} className={`admin-sidebar-menu ${pathname.startsWith('/admin/booking/hotel') ? 'active' : ''}`}>
               <SVGIcon src={Icons.DownRight} width={20} height={20} />
               <span>Hotel</span>
             </Link>
-            <Link href={'/admin/booking/flight'} className={`admin-sidebar-menu ${pathname === '/admin/booking/flight' ? 'active' : ''}`}>
+            <Link href={'/admin/booking/flight'} className={`admin-sidebar-menu ${pathname.startsWith('/admin/booking/flight') ? 'active' : ''}`}>
               <SVGIcon src={Icons.DownRight} width={20} height={20} />
               <span>Flight</span>
             </Link>
-            <Link href={'/admin/booking/car'} className={`admin-sidebar-menu ${pathname === '/admin/booking/car' ? 'active' : ''}`}>
+            <Link href={'/admin/booking/car'} className={`admin-sidebar-menu ${pathname.startsWith('/admin/booking/car') ? 'active' : ''}`}>
               <SVGIcon src={Icons.DownRight} width={20} height={20} />
               <span>Car</span>
             </Link>
-            <Link href={'/admin/booking/tour-booking'} className={`admin-sidebar-menu ${pathname === '/admin/booking/tour-booking' ? 'active' : ''}`}>
+            <Link href={'/admin/booking/tour-booking'} className={`admin-sidebar-menu ${pathname.startsWith('/admin/booking/tour-booking') ? 'active' : ''}`}>
               <SVGIcon src={Icons.DownRight} width={20} height={20} />
               <span>Tour Package</span>
             </Link>
