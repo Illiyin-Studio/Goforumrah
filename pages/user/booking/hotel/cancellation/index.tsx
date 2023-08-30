@@ -121,13 +121,13 @@ export default function Home() {
 
   const reasonBreadcrumb = [
     { text: 'My Booking', url: '/user' },
-    { text: personalAndHotelData?.hotelData?.hotel?.property_name, url: '/user' },
+    { text: personalAndHotelData?.hotelData?.hotel?.property_name, url: `/user/booking/hotel/${personalAndHotelData?.hotelData?.id_hotel_booking}` },
     { text: 'Cancel booking' },
   ];
   
   const confirmBreadcrumb = [
     { text: 'My Booking', url: '/user' },
-    { text: personalAndHotelData?.hotelData?.hotel?.property_name, url: '/user' },
+    { text: personalAndHotelData?.hotelData?.hotel?.property_name, url: `/user/booking/hotel/${personalAndHotelData?.hotelData?.id_hotel_booking}` },
     { text: 'Cancel booking', url: '/user' },
     { text: 'Confirm Cancellation' },
   ];

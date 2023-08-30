@@ -20,20 +20,14 @@ interface personalAndHotelDataProps {
 }
 
 const BookingHotelDetails = (props) => {
-  const [isStatusCompleted, setIsStatusCompleted] = useState(true)
+  const [isStatusCompleted, setIsStatusCompleted] = useState(false)
   const { data: session, status } = useSession()
   const router = useRouter()
-  const id_hotel_booking  = router.query?.id_booking;
+  const id_hotel_booking  = props.id ?? null;
   const id_customer = session?.user.id;
+  const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled']
   console.log("id_hotel_booking : ", id_hotel_booking)
   console.log("id_customer : ", id_customer)
-
-  useEffect(() => {
-    if (router.query?.status) {
-      console.log(router.query.status === 'Confirmed');
-      setIsStatusCompleted(router.query.status === 'Confirmed')
-    }
-  }, [router.query?.status])
   
   //Retrive Data from API
   const [personalData, setPersonalData] = useState(null);
@@ -63,6 +57,9 @@ const BookingHotelDetails = (props) => {
       try {
         const { status, data, ok, error } = await callAPI('/hotel-booking/detail','POST',{ id_hotel_booking: id_hotel_booking },true);
         setHotelData(data);
+        if (data?.status >= 2) {
+          setIsStatusCompleted(true);
+        }
         setHotelLoading(false);
       } catch (error) {
         setHotelError(error);
@@ -396,7 +393,7 @@ const HotelHelp = () => {
 
 export async function getStaticPaths() {
   return {
-    paths: [{ params: { id: 'test' } }],
+    paths: [{ params: { id: '50' } }],
     fallback: false
   }
 }
