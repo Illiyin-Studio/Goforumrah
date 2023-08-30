@@ -2,6 +2,7 @@ import Layout from "@/components/layout"
 import Navbar from "@/components/layout/navbar"
 import { useState, useEffect, useRef } from "react"
 import { useRouter } from "next/router"
+import AdminLayout from "@/components/admin/layout"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
 import Link from "next/link"
@@ -14,38 +15,23 @@ import { Chart, Line } from "react-chartjs-2"
 
 export default function AdminCustomerDetail() {    
   return (
-    <Layout>
-      <Navbar showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
-      <AdminCustomerDetailHeader />
-      <div className="admin-customer">
-        <div className="container">
-          <BannerBlocked />
-          <div className="admin-customer__detail">
-            <div className="admin-customer__detail-wrapper">
-              <AdminCustomerDetailContent />
-              <DashboardTable />
-            </div>          
+    <Layout>      
+      <AdminLayout pageTitle="Customer Details" enableBack={true}>
+        <div className="admin-customer">
+          <div className="container">
+            <BannerBlocked />
+            <div className="admin-customer__detail">
+              <div className="admin-customer__detail-wrapper">
+                <AdminCustomerDetailContent />
+                <DashboardTable />
+              </div>          
+            </div>
           </div>
-        </div>
-        <EditModal />
-        <BlockModal />
-      </div>      
+          <EditModal />
+          <BlockModal />
+        </div>      
+      </AdminLayout>      
     </Layout>
-  )
-}
-
-const AdminCustomerDetailHeader = () => {
-  return (
-    <div className="admin-customer__detail-header">
-      <div className="container">
-        <div className="admin-customer__detail-header-row">
-          <Link href="/admin/customer" className="admin-customer__detail-header-back">
-            <SVGIcon src={Icons.ArrowLeft} className="admin-customer__detail-header-back--icon" width={20} height={20}/>
-            <h4 className="">Customer Details</h4>
-          </Link>          
-        </div>
-      </div>
-    </div>
   )
 }
 

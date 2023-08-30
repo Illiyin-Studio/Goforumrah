@@ -569,9 +569,7 @@
     &__popup-form-note {
       display: flex;
       flex-direction: column;
-      gap: toRem(40);
-      max-width: toRem(429) !important;
-      padding: toRem(24) !important;
+      gap: toRem(40);      
 
       textarea {
         padding: toRem(12) toRem(16);
@@ -580,12 +578,16 @@
           color: $neutral-subtle;
         }
       }
-
+      
       &-header {
         display: flex;
         flex-direction: column;
         gap: toRem(16);
       }
+    }
+    &__popup-form-note__wrapper{
+      max-width: toRem(429) !important;
+      margin: 0 auto;
     }
 
     &__popup-contents {
@@ -649,21 +651,13 @@
       }
     }
 
-    &__popup-form {
-      position: absolute;
-      top: 50%;
-      left: 50%;
+    &__popup-form {      
       width: 100%;
       max-width: toRem(604);
-      background-color: $white;
-      border-radius: 16px;
+      background-color: $white;      
       display: flex;
       flex-direction: column;
-      overflow: hidden;
-      padding: toRem(24);
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(.25);
-      transition: all .5s .2s;
+      overflow: hidden;      
 
       &--lg {
         width: toRem(604);
@@ -1745,21 +1739,13 @@
     }
   }
 
-  &__popup-form {
-    position: absolute;
-    top: 50%;
-    left: 50%;
+  &__popup-form {    
     width: 100%;
     max-width: toRem(604);
-    background-color: $white;
-    border-radius: 16px;
+    background-color: $white;    
     display: flex;
     flex-direction: column;
-    overflow: hidden;
-    padding: toRem(24);
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(.25);
-    transition: all .5s .2s;
+    overflow: hidden;    
 
     &--lg {
       width: toRem(604);
@@ -3262,21 +3248,13 @@
     }
   }
 
-  &__popup-form {
-    position: absolute;
-    top: 50%;
-    left: 50%;
+  &__popup-form {    
     width: 100%;
     max-width: toRem(604);
-    background-color: $white;
-    border-radius: 16px;
+    background-color: $white;    
     display: flex;
     flex-direction: column;
-    overflow: hidden;
-    padding: toRem(24);
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(.25);
-    transition: all .5s .2s;
+    overflow: hidden;    
 
     &--lg {
       width: toRem(604);

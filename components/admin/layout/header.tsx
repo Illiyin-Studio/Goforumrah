@@ -10,16 +10,28 @@ import { Icons } from '@/types/enums'
 import logoText from '@/assets/images/logo_text_dark.svg';
 import { signOut } from 'next-auth/react'
 
-const Header = () => {
+interface HeaderProps {
+  pageTitle? : string,
+  enableBack?: Boolean
+}
+const Header = (props: HeaderProps) => {
   const [showNotificationDropdown, setShowNotificationDropdown] = useState<boolean>(false)
   const [showUserDropdown, setShowUserDropdown] = useState<boolean>(false)
+  const router = useRouter();
   return (
     <div className="admin-header">
       <div className='admin-header__title-wrapper'>
         <button className="admin-header__sidemenu-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasLeft" aria-controls="offcanvasLeft">
           <SVGIcon src={Icons.Sort} width={24} height={24} />
         </button>
-        <h4 className="admin-header__title">Dashboard</h4>
+        {props.enableBack ? (          
+            <button type='button' className="admin-header__title-back" onClick={() => router.back()}>
+              <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
+              <h4 className="admin-header__title">{props.pageTitle ? `${props.pageTitle}` : 'Dashboard'}</h4>
+            </button>          
+        ): (
+          <h4 className="admin-header__title">{props.pageTitle ? `${props.pageTitle}` : 'Dashboard'}</h4>
+        )}
       </div>
       <div className="admin-header__right-content">
         <div className="admin-header__search">

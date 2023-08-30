@@ -65,7 +65,7 @@ export default function PartnerHotel() {
 
   return (
     <Layout>
-      <AdminLayout>
+      <AdminLayout pageTitle="Hotel Partner">
         <div className="container">
           <div className="admin-partner">
             <PartnerSummary />
@@ -239,17 +239,21 @@ const PartnerList = (props: PartnerListProps) => {
           <div onClick={() => setShowActionDropdown(true)} className="custom-dropdown-toggle admin-partner__table-dropdown">
             <SVGIcon src={Icons.More} width={20} height={20} className="" />                
           </div>
-          <DropdownMenu show={showActionDropdown} setShow={setShowActionDropdown} className="admin-partner__header-dropdown-menu" style={{ marginTop: 8, marginLeft: -80, width: 180 }}>                    
+          <DropdownMenu show={showActionDropdown} setShow={setShowActionDropdown} className="admin-booking-hotel__header-dropdown-menu" style={{ marginTop: 8, marginLeft: -110, width: 155 }}>
             <div className="custom-dropdown-menu__options">
-              <Link href="/admin/partner/hotel/details?status=review" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
-                View Details
+              <Link href='/admin/partner/hotel/details?status=review' className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                <div className="admin-booking-hotel__dropdown-menu-option-details">
+                  <SVGIcon src={Icons.Eye} width={20} height={20} className="" />
+                  <p>See Details</p>
+                </div>
               </Link>
-              <Link href="/admin/partner/hotel/details?status=approve" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
-                Edit
-              </Link>                      
-              <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
-                Delete
-              </Link>                      
+              <div className="admin-customer__dropdown-separator"></div>              
+              <Link href="#" className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                <div className="admin-booking-hotel__dropdown-menu-option-delete">
+                  <SVGIcon src={Icons.Trash} width={20} height={20} className="" />
+                  <p>Delete</p>
+                </div>
+              </Link>
             </div>
           </DropdownMenu>
         </div>

@@ -14,7 +14,7 @@ export default function AccountSettings() {
   const [showEmailSetting, setShowEmailSetting] = useState<boolean>(false)
   return (
     <Layout>
-      <AdminLayout>
+      <AdminLayout pageTitle="Settings">
         <div className="container">
           <div className="admin-settings__wrapper">
             <div className="admin-settings__menu">      

@@ -10,13 +10,19 @@ import { Icons, Images } from "@/types/enums"
 export default function Customer() {
   const users = [
     { id: '01', name: 'John Doe', phone:'+966 11123 4567', email: 'johndoe@gmail.com', location: 'Saudi Arabia', lastActive: '2min ago', status: '1' },    
+    { id: '02', name: 'John Doe', phone:'+966 11123 4567', email: 'johndoe@gmail.com', location: 'Saudi Arabia', lastActive: '2min ago', status: '1' },    
+    { id: '03', name: 'John Doe', phone:'+966 11123 4567', email: 'johndoe@gmail.com', location: 'Saudi Arabia', lastActive: '2min ago', status: '1' },    
+    { id: '04', name: 'John Doe', phone:'+966 11123 4567', email: 'johndoe@gmail.com', location: 'Saudi Arabia', lastActive: '2min ago', status: '1' },    
+    { id: '05', name: 'John Doe', phone:'+966 11123 4567', email: 'johndoe@gmail.com', location: 'Saudi Arabia', lastActive: '2min ago', status: '1' },    
+    { id: '06', name: 'John Doe', phone:'+966 11123 4567', email: 'johndoe@gmail.com', location: 'Saudi Arabia', lastActive: '2min ago', status: '1' },    
+    { id: '07', name: 'John Doe', phone:'+966 11123 4567', email: 'johndoe@gmail.com', location: 'Saudi Arabia', lastActive: '2min ago', status: '1' },    
   ]
 
   const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false)
   
   return (
     <Layout>
-      <AdminLayout>
+      <AdminLayout pageTitle="Customer">
         <div className="container">
           <div className="admin-customer">
             <CustomerSummary />
@@ -183,7 +189,7 @@ const CustomerList = (props: CustomerListProps) => {
           </div>
           <DropdownMenu show={showActionDropdown} setShow={setShowActionDropdown} className="admin-booking-hotel__header-dropdown-menu" style={{ marginTop: 8, marginLeft: -110, width: 155 }}>
             <div className="custom-dropdown-menu__options">
-              <Link href="#" className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+              <Link href='/admin/customer/details' className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                 <div className="admin-booking-hotel__dropdown-menu-option-details">
                   <SVGIcon src={Icons.Eye} width={20} height={20} className="" />
                   <p>See Details</p>
