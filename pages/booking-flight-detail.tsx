@@ -19,7 +19,7 @@ const BookingFlightDetails = () => {
       <UserLayout activeMenu='booking'>
         <div className="search-hotel">
           <div className="cancelation__list">
-            <Utterance  />
+            <Utterance />
             <Payment />
             <FlightDetail />
             <FlightHelp />
