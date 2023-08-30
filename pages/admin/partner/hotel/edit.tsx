@@ -1,5 +1,6 @@
 import Layout from "@/components/layout"
 import Navbar from "@/components/layout/navbar"
+import AdminLayout from "@/components/admin/layout"
 import { useState, useEffect } from "react"
 import { useRouter } from "next/router"
 import SVGIcon from "@/components/elements/icons"
@@ -21,13 +22,13 @@ import BannerInfo from '@/components/pages/home/bannerInfo'
 export default function PartnerHotelDetail()  {    
   return (
     <Layout>
-      <Navbar showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
-      <PartnerHotelDetailHeader />
-      <div className="admin-partner__detail">      
-        <div className="container">    
-          <PartnerHotelEdit />
-        </div>
-      </div>      
+      <AdminLayout pageTitle="Edit Details Hotel" enableBack={true}>
+        <div className="admin-partner__detail">      
+          <div className="container">    
+            <PartnerHotelEdit />
+          </div>
+        </div>      
+      </AdminLayout>
     </Layout>
   )
 }
