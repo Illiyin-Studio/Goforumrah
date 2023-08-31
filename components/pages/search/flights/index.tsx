@@ -298,9 +298,6 @@ const SearchFlights = () => {
 
   const pageCounts = Math.ceil(filteredData.length / itemsPerPage)
 
-  console.log(data);
-
-
   return (
     <main className="search-hotel search-flight">
       <SearchForm
@@ -310,7 +307,7 @@ const SearchFlights = () => {
         adults={parseInt((adt || '0') as string)}
         childrens={parseInt((chd || '0') as string)}
         baby={parseInt((inf || '0') as string)}
-        date={[moment(`${dyear}-${dmonth}-${dday}`).format('ddd, D MMM'), ...((ryear && rmonth && rday) ? [moment(`${ryear}-${rmonth}-${rday}`).format('ddd, D MMM')] : [])]}
+        date={[...((dyear && dmonth && dday) ? [moment(`${dyear}-${('0' + dmonth).slice(-2)}-${('0' + dday).slice(-2)}`).format('ddd, D MMM')] : []), ...((ryear && rmonth && rday) ? [moment(`${ryear}-${('0' + rmonth).slice(-2)}-${('0' + rday).slice(-2)}`).format('ddd, D MMM')] : [])]}
         cabinClass={MYSTIFLY_CABIN_CLASSES[(cabin || '') as string]}
       />
       <div className="container">
@@ -374,7 +371,7 @@ const SearchFlights = () => {
                       fareSourceCode={data?.fareSourceCode}
                       price={data?.price}
                       priceBreakdowns={data?.priceBreakdowns}
-                      date={[moment(`${dyear}-${dmonth}-${dday}`).format('ddd, D MMM'), ...((ryear && rmonth && rday) ? [moment(`${ryear}-${rmonth}-${rday}`).format('ddd, D MMM')] : [])]}
+                      date={[...((dyear && dmonth && dday) ? [moment(`${dyear}-${('0' + dmonth).slice(-2)}-${('0' + dday).slice(-2)}`).format('ddd, D MMM')] : []), ...((ryear && rmonth && rday) ? [moment(`${ryear}-${('0' + rmonth).slice(-2)}-${('0' + rday).slice(-2)}`).format('ddd, D MMM')] : [])]}
                       id={`mystifly-flight-${index}`}
                       firstLeg={{
                         departureDateTime: data?.firstLegDepartureDateTime,
@@ -767,7 +764,7 @@ const FlightCard = (props: FlightCardProps) => {
             </div>
             <div className="flight-card__details-price">
               <div>$ {(price.amount / (priceUnits[price.unit] || 1)).toFixed(2)}</div>
-              <div>(Total price)</div>
+              <div>/ pax</div>
             </div>
           </div>
           <div className="flight-card__details-buttons">
@@ -1005,7 +1002,7 @@ const FlightCard = (props: FlightCardProps) => {
                   <div className="price__description">Includes taxes and charges</div>
                 </div>
               </div>
-              <Link href={`/booking/flights/${fareSourceCode}`} target="_blank" rel="noreferrer" className="btn btn-success">Select</Link>
+              <Link href={`/booking/flights/${fareSourceCode}`} data-bs-dismiss='modal' className="btn btn-success">Select</Link>
             </div>
           </div>
         </div>
