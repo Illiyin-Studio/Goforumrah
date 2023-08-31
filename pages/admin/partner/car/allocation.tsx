@@ -1,6 +1,6 @@
 import React from "react"
 import Layout from "@/components/layout"
-import Navbar from "@/components/layout/navbar"
+import AdminLayout from "@/components/admin/layout"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
 import Link from "next/link"
@@ -10,43 +10,21 @@ import carImagery1 from '@/assets/images/car_details_image_2.png'
 
 export default function PartnerCarAllocation()  {    
   return (
-    <Layout>
-      <Navbar showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
-      <PartnerCarAllocationHeader />
-      <div className="admin-partner__detail">      
-        <div className="container">
-          <PartnerCarEditBasic />
+    <Layout>      
+      <AdminLayout pageTitle="Allocation" enableBack={true}>
+        <div className="admin-partner__detail">      
+          <div className="container">
+            <PartnerCarEditContent />
+          </div>
         </div>
-      </div>      
+      </AdminLayout>
     </Layout>
   )
 }
 
-const PartnerCarAllocationHeader = () => {
+const PartnerCarEditContent = () => {
   return (
-    <div className="admin-partner__detail-header">
-      <div className="container">
-        <div className="admin-partner__detail-header-row">
-          <Link href="/admin/partner/car/edit" className="admin-partner__detail-header-back">
-            <SVGIcon src={Icons.ArrowLeft} className="admin-partner__detail-header-back--icon" width={20} height={20}/>
-            <h4 className="">Allocation</h4>
-          </Link>          
-          <div className="admin-partner__detail-header-buttons">
-            <button type="button" className="btn btn-sm btn-success">Save</button>
-          </div>          
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const PartnerCarEditBasic = () => {
-  return (
-    <form action="#" className="admin-partner__car-edit">
-      {/* <div className="admin-partner__basic-headline">
-          <h4 className="admin-partner__basic-headline">Basic Info</h4>
-          <p className="admin-partner__basic-headline">Edit property's name, contact details, and address.</p>
-      </div> */}
+    <form action="#" className="admin-partner__car-edit">      
       <PartnerCarAllocationOption />
       <PartnerCarAllocationList />
       <PartnerCarEditButtons />

@@ -16,7 +16,7 @@ ChartJS.register( ArcElement, CategoryScale, LinearScale, BarElement, PointEleme
 export default function AdminCustomerDetail() {    
   return (
     <Layout>
-      <AdminLayout>
+      <AdminLayout pageTitle="Emails">
         <div className="admin-email">
           <div className="container">
             <div className="admin-email__content-wrapper">

@@ -200,7 +200,7 @@ const SearchFlights = (props: IProps) => {
         arrival={destination as string}
         adults={parseInt((adults || '0') as string)}
         childrens={parseInt((childrens || '0') as string)}
-        date={[moment(`${dyear}-${dmonth}-${dday}`).format('ddd, D MMM'), ...((ryear && rmonth && rday) ? [moment(`${ryear}-${rmonth}-${rday}`).format('ddd, D MMM')] : [])]}
+        date={[...((dyear && dmonth && dday) ? [moment(`${dyear}-${('0' + dmonth).slice(-2)}-${('0' + dday).slice(-2)}`).format('ddd, D MMM')] : []), ...((ryear && rmonth && rday) ? [moment(`${ryear}-${('0' + rmonth).slice(-2)}-${('0' + rday).slice(-2)}`).format('ddd, D MMM')] : [])]}
         cabinClass={((cabinClass || '') as string).toLowerCase().replace('cabin_class_', '').replaceAll('_', ' ')}
       />
       <div className="container">

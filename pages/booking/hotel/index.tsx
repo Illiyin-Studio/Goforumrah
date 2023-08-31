@@ -14,12 +14,11 @@ import BookingBookTransfer from '@/components/pages/booking/book-transfer'
 import BookingTourPackage from '@/components/pages/booking/tour'
 
 interface IProps {
-  service: Services
 }
 
 const Booking = (props: IProps) => {
   const router = useRouter();
-  const { service } = props
+  const service = Services.Hotel
 
   //Retrive Data from API
   const [data, setData] = useState(null);
@@ -77,33 +76,13 @@ const Booking = (props: IProps) => {
     }
   }
 
-  const pages = {
-    [Services.Hotel]: <BookingHotel data={data} />,
-    [Services.Flights]: <BookingFlights />,
-    [Services.BookTransfer]: <BookingBookTransfer />,
-    [Services.TourPackage]: <BookingTourPackage />,
-  }
-
   return (
     <Layout>
       <Navbar showCurrency={true} selectedServiceTab={service} />
-      {pages[service]}
+      <BookingHotel data={data} />
       <Footer />
     </Layout>
   )
-}
-
-export async function getStaticPaths() {
-  return {
-    paths: getEnumAsArray(Services).map((key) => ({ params: { service: Services[key] } })),
-    fallback: false
-  }
-}
-
-export async function getStaticProps(context) {
-  return {
-    props: { service: context.params.service },
-  }
 }
 
 export default Booking

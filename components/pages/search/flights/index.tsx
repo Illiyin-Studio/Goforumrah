@@ -115,16 +115,16 @@ const SearchFlights = () => {
       Target: "Test",
     }
 
-    // const { ok, data, status, error } = await callMystiflyAPI({
-    //   url: 'https://restapidemo.myfarebox.com/api/v1/search/flight',
-    //   method: 'POST',
-    //   data: payload
-    // })
+    const { ok, data, status, error } = await callMystiflyAPI({
+      url: 'https://restapidemo.myfarebox.com/api/v1/search/flight',
+      method: 'POST',
+      data: payload
+    })
 
-    const data = mystiflyResponseExample
+    // const data = mystiflyResponseExample
+    // if (data) {
 
-    // if (ok && data) {
-    if (data) {
+    if (ok && data) {
       const itineraries = data?.Data?.PricedItineraries
 
       const newFormattedData = (itineraries || []).map((data, index) => {
@@ -266,8 +266,6 @@ const SearchFlights = () => {
     loadFlights()
   }, [router.query])
 
-  console.log(data);
-
   const filteredData = data.filter(data => {
     const isFilteredStops = !!(filters.stops.filter((key) => (key === 'moreThanOneStop' ? (data?.firstLegStopCount > 1 || data?.secondLegStopCount > 1) : (key === 'oneStop' ? (data?.firstLegStopCount === 1 || data?.secondLegStopCount === 1) : (data?.firstLegStopCount === 0 || data?.secondLegStopCount === 0)))).length)
 
@@ -309,7 +307,7 @@ const SearchFlights = () => {
         adults={parseInt((adt || '0') as string)}
         childrens={parseInt((chd || '0') as string)}
         baby={parseInt((inf || '0') as string)}
-        date={[moment(`${dyear}-${dmonth}-${dday}`).format('ddd, D MMM'), ...((ryear && rmonth && rday) ? [moment(`${ryear}-${rmonth}-${rday}`).format('ddd, D MMM')] : [])]}
+        date={[...((dyear && dmonth && dday) ? [moment(`${dyear}-${('0' + dmonth).slice(-2)}-${('0' + dday).slice(-2)}`).format('ddd, D MMM')] : []), ...((ryear && rmonth && rday) ? [moment(`${ryear}-${('0' + rmonth).slice(-2)}-${('0' + rday).slice(-2)}`).format('ddd, D MMM')] : [])]}
         cabinClass={MYSTIFLY_CABIN_CLASSES[(cabin || '') as string]}
       />
       <div className="container">
@@ -373,6 +371,7 @@ const SearchFlights = () => {
                       fareSourceCode={data?.fareSourceCode}
                       price={data?.price}
                       priceBreakdowns={data?.priceBreakdowns}
+                      date={[...((dyear && dmonth && dday) ? [moment(`${dyear}-${('0' + dmonth).slice(-2)}-${('0' + dday).slice(-2)}`).format('ddd, D MMM')] : []), ...((ryear && rmonth && rday) ? [moment(`${ryear}-${('0' + rmonth).slice(-2)}-${('0' + rday).slice(-2)}`).format('ddd, D MMM')] : [])]}
                       id={`mystifly-flight-${index}`}
                       firstLeg={{
                         departureDateTime: data?.firstLegDepartureDateTime,
@@ -603,6 +602,7 @@ interface FlightCardProps {
     label: string
     amount: string
   }[]
+  date: string[]
   firstLeg: {
     departureDateTime: string
     arrivalDateTime: string
@@ -654,7 +654,7 @@ interface FlightCardProps {
 }
 
 const FlightCard = (props: FlightCardProps) => {
-  const { id, fareSourceCode, price, priceBreakdowns, firstLeg } = props
+  const { id, fareSourceCode, price, priceBreakdowns, date, firstLeg } = props
   const priceUnits = {
     PRICE_UNIT_UNSPECIFIED: 1,
     PRICE_UNIT_WHOLE: 1,
@@ -683,7 +683,7 @@ const FlightCard = (props: FlightCardProps) => {
             )}
             <div className="flight-card__routes" style={{ flex: '1', justifyContent: 'center' }}>
               <div>
-                <div className="flight-card__route-time">{moment(firstLeg.departureDateTime).format('hh:mm')}</div>
+                <div className="flight-card__route-time">{moment(firstLeg.departureDateTime).format('HH:mm')}</div>
                 <div className="flight-card__route-code">{firstLeg.segments[0].originIata}</div>
               </div>
               <div className="flight-card__route-details">
@@ -704,7 +704,7 @@ const FlightCard = (props: FlightCardProps) => {
                 <SVGIcon src={Icons.Airplane} width={16} height={16} className="flight-card__route-details-icon" />
               </div>
               <div>
-                <div className="flight-card__route-time">{moment(firstLeg.arrivalDateTime).format('hh:mm')}</div>
+                <div className="flight-card__route-time">{moment(firstLeg.arrivalDateTime).format('HH:mm')}</div>
                 <div className="flight-card__route-code">{firstLeg.segments[firstLeg.segments.length - 1].destinationIata}</div>
               </div>
             </div>
@@ -724,7 +724,7 @@ const FlightCard = (props: FlightCardProps) => {
               )}
               <div className="flight-card__routes" style={{ flex: '1', justifyContent: 'center' }}>
                 <div>
-                  <div className="flight-card__route-time">{moment(props.secondLeg.departureDateTime).format('hh:mm')}</div>
+                  <div className="flight-card__route-time">{moment(props.secondLeg.departureDateTime).format('HH:mm')}</div>
                   <div className="flight-card__route-code">{props.secondLeg.segments[0].originIata}</div>
                 </div>
                 <div className="flight-card__route-details">
@@ -745,7 +745,7 @@ const FlightCard = (props: FlightCardProps) => {
                   <SVGIcon src={Icons.Airplane} width={16} height={16} className="flight-card__route-details-icon" />
                 </div>
                 <div>
-                  <div className="flight-card__route-time">{moment(props.secondLeg.arrivalDateTime).format('hh:mm')}</div>
+                  <div className="flight-card__route-time">{moment(props.secondLeg.arrivalDateTime).format('HH:mm')}</div>
                   <div className="flight-card__route-code">{props.secondLeg.segments[props.secondLeg.segments.length - 1].destinationIata}</div>
                 </div>
               </div>
@@ -756,7 +756,9 @@ const FlightCard = (props: FlightCardProps) => {
           <div className="flight-card__details-top">
             <div className="flight-card__details-facilities">
               <SVGIcon src={Icons.Suitcase} width={20} height={20} />
-              <SVGIcon src={Icons.ForkKnife} width={20} height={20} />
+              {(!!firstLeg?.segments.filter(({ mealCode }) => mealCode).length || !!props?.secondLeg?.segments.filter(({ mealCode }) => mealCode).length) && (
+                <SVGIcon src={Icons.ForkKnife} width={20} height={20} />
+              )}
               <SVGIcon src={Icons.WifiHigh} width={20} height={20} />
               <div>3+</div>
             </div>
@@ -767,7 +769,7 @@ const FlightCard = (props: FlightCardProps) => {
           </div>
           <div className="flight-card__details-buttons">
             <button className="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target={`#modal-${id}`}>See Details</button>
-            <Link href={`/booking/flights/${fareSourceCode}`} className="btn btn-sm btn-success">Select</Link>
+            <Link href={`/booking/flights/${fareSourceCode}`} target="_blank" rel="noreferrer" className="btn btn-sm btn-success">Select</Link>
           </div>
         </div>
       </div>
@@ -779,10 +781,10 @@ const FlightCard = (props: FlightCardProps) => {
               <div>
                 <div className="modal-title">
                   <h4>{firstLeg.segments[0].originName} ({firstLeg.segments[0].originIata})</h4>
-                  <SVGIcon src={Icons.ArrowLeftRight} width={20} height={20} />
+                  <SVGIcon src={props?.secondLeg ? Icons.ArrowLeftRight : Icons.ArrowRight} width={20} height={20} />
                   <h4>{firstLeg.segments[firstLeg.segments.length - 1].destinationName} ({firstLeg.segments[firstLeg.segments.length - 1].destinationIata})</h4>
                 </div>
-                <div className="flight-details-modal__header-caption">Wed, 5 Oct 2022</div>
+                <div className="flight-details-modal__header-caption">{date.join(' - ')}</div>
               </div>
               <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close" />
             </div>
@@ -799,11 +801,11 @@ const FlightCard = (props: FlightCardProps) => {
                     onClick={() => setActiveTab('price-details')}>
                     Price Details
                   </button>
-                  <button
+                  {/* <button
                     className={`btn ${activeTab === 'other-information' ? 'active' : ''}`}
                     onClick={() => setActiveTab('other-information')}>
                     Other Information
-                  </button>
+                  </button> */}
                 </div>
                 <div className="tabs-content">
                   {activeTab === 'flight-details' && (
@@ -817,8 +819,8 @@ const FlightCard = (props: FlightCardProps) => {
                           <Fragment key={`flight-segment-details-${index}`}>
                             <div className="flight-details__item flight-details__item--solid-line">
                               <div className="flight-details__item-left">
-                                <div className="flight-details__time">{moment(departureDateTime).format('hh:mm')}</div>
-                                <div className="flight-details__date">{moment(departureDateTime).format('HH MMM')}</div>
+                                <div className="flight-details__time">{moment(departureDateTime).format('HH:mm')}</div>
+                                <div className="flight-details__date">{moment(departureDateTime).format('D MMM')}</div>
                               </div>
                               <div className="flight-details__item-right">
                                 <div>
@@ -832,8 +834,8 @@ const FlightCard = (props: FlightCardProps) => {
                             <div className="flight-details__item" style={{ paddingBottom: 48 }}>
                               <div className="flight-details__item-left">
 
-                                <div className="flight-details__time">{moment(arrivalDateTime).format('hh:mm')}</div>
-                                <div className="flight-details__date">{moment(arrivalDateTime).format('HH MMM')}</div>
+                                <div className="flight-details__time">{moment(arrivalDateTime).format('HH:mm')}</div>
+                                <div className="flight-details__date">{moment(arrivalDateTime).format('D MMM')}</div>
                               </div>
                               <div className="flight-details__item-right">
                                 <div>
@@ -842,14 +844,16 @@ const FlightCard = (props: FlightCardProps) => {
                                     <div className="flight-details__airport-description">{destinationName}</div>
                                   </div>
                                   <div className="flight-details__facilities">
-                                    <div className="flight-details__facility">
+                                    {/* <div className="flight-details__facility">
                                       <SVGIcon src={Icons.Suitcase} width={20} height={20} />
                                       <div>Baggage: 35 kg, without cabin</div>
-                                    </div>
-                                    <div className="flight-details__facility">
-                                      <SVGIcon src={Icons.ForkKnife} width={20} height={20} />
-                                      <div>Meals: {mealCode}</div>
-                                    </div>
+                                    </div> */}
+                                    {mealCode && (
+                                      <div className="flight-details__facility">
+                                        <SVGIcon src={Icons.ForkKnife} width={20} height={20} />
+                                        <div>Meals: {mealCode}</div>
+                                      </div>
+                                    )}
                                   </div>
                                 </div>
                                 <div className="flight-details__flight">
@@ -876,8 +880,8 @@ const FlightCard = (props: FlightCardProps) => {
                             <Fragment key={`flight-segment-details-${index}`}>
                               <div className="flight-details__item flight-details__item--solid-line">
                                 <div className="flight-details__item-left">
-                                  <div className="flight-details__time">{moment(departureDateTime).format('hh:mm')}</div>
-                                  <div className="flight-details__date">{moment(departureDateTime).format('HH MMM')}</div>
+                                  <div className="flight-details__time">{moment(departureDateTime).format('HH:mm')}</div>
+                                  <div className="flight-details__date">{moment(departureDateTime).format('D MMM')}</div>
                                 </div>
                                 <div className="flight-details__item-right">
                                   <div>
@@ -891,8 +895,8 @@ const FlightCard = (props: FlightCardProps) => {
                               <div className="flight-details__item">
                                 <div className="flight-details__item-left">
 
-                                  <div className="flight-details__time">{moment(arrivalDateTime).format('hh:mm')}</div>
-                                  <div className="flight-details__date">{moment(arrivalDateTime).format('HH MMM')}</div>
+                                  <div className="flight-details__time">{moment(arrivalDateTime).format('HH:mm')}</div>
+                                  <div className="flight-details__date">{moment(arrivalDateTime).format('D MMM')}</div>
                                 </div>
                                 <div className="flight-details__item-right">
                                   <div>
@@ -901,18 +905,16 @@ const FlightCard = (props: FlightCardProps) => {
                                       <div className="flight-details__airport-description">{destinationName}</div>
                                     </div>
                                     <div className="flight-details__facilities">
-                                      <div className="flight-details__facility">
+                                      {/* <div className="flight-details__facility">
                                         <SVGIcon src={Icons.Suitcase} width={20} height={20} />
                                         <div>Baggage: 35 kg, without cabin</div>
-                                      </div>
-                                      <div className="flight-details__facility">
-                                        <SVGIcon src={Icons.ForkKnife} width={20} height={20} />
-                                        <div>Meals: {mealCode}</div>
-                                      </div>
-                                    </div>
-                                    <div className="flight-details__optional-description">
-                                      <SVGIcon src={Icons.CircleTime} width={20} height={20} />
-                                      <div>Layover 6h 25m</div>
+                                      </div> */}
+                                      {mealCode && (
+                                        <div className="flight-details__facility">
+                                          <SVGIcon src={Icons.ForkKnife} width={20} height={20} />
+                                          <div>Meals: {mealCode}</div>
+                                        </div>
+                                      )}
                                     </div>
                                   </div>
                                   <div className="flight-details__flight">

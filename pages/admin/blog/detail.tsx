@@ -27,7 +27,7 @@ export default function PartnerHotel() {
 
   return (
     <Layout>
-      <AdminLayout>
+      <AdminLayout pageTitle="Edit Blog Post" enableBack={true}>
         <div className="container">
           <div className="admin-blog">
             <div className="admin-blog__wrapper">
