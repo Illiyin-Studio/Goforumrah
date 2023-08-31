@@ -170,7 +170,7 @@ const ManageCard = (props: ManageCardProps) => {
               </>
             )}
           </div>
-          <Link className="manage__card-desc-link" href={`/user/booking/${type}/detail?id_booking=${id_booking}`}>See details</Link>
+          <Link className="manage__card-desc-link" href={`/user/booking/${type}/${id_booking}`}>See details</Link>
         </div>
       </div>
     </div>
