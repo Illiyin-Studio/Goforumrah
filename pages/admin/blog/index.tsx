@@ -34,13 +34,28 @@ export default function PartnerHotel() {
 
   const [currentPage, setCurrentPage] = useState(1)
   const [postPerPage] = useState(4)
-
   const indexOfLastPost = currentPage * postPerPage
   const indexOfFirstPost = indexOfLastPost - postPerPage
+  const npage = Math.ceil(data.length / postPerPage)
+
+  const [search, setSearch] = useState('')
+
+  function prevPage() {
+    if (currentPage !== 1) {
+      setCurrentPage(currentPage - 1)
+    }
+  }
+
+  function nextPage() {
+    if (currentPage !== npage) {
+      setCurrentPage(currentPage + 1)
+    }
+  }
 
   if (ok) {
 
     const currentPosts = data.slice(indexOfFirstPost, indexOfLastPost)
+    
 
     return (
       <Layout>
@@ -62,7 +77,7 @@ export default function PartnerHotel() {
                     </div>
                     <div className="admin-blog__header-separator"></div>
                     <div className="admin-blog__header-search">
-                      <input type="text" className="form-control" placeholder="Search" />
+                      <input type="text" className="form-control" placeholder="Search" onChange={(e) => setSearch(e.target.value)} />
                       <SVGIcon src={Icons.Search} width={20} height={20} />
                     </div>
                   </div>                
@@ -70,12 +85,24 @@ export default function PartnerHotel() {
                     <SVGIcon src={Icons.Plus} width={20} height={20} className="" />                
                     Add New
                   </button>
-                </div>            
+                </div>       
+        
                 <div className="admin-blog__list">
-                  {currentPosts.map(item => (
-                    <PartnerList title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMMM YYYY')} status={item.featured}/>
-                  ))}
-                  <Pagination postPerPage={postPerPage} totalPosts={data.length} paginate={paginate} />
+                  {search === '' 
+                    ? currentPosts.map(item => (
+                      <PartnerList title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured}/>
+                    )) 
+                    : data
+                      .filter((item) => {
+                        return search.toLocaleLowerCase() === ''
+                          ? item
+                          : item.title.toLowerCase().includes(search)
+                        })
+                      .map(item => (
+                        <PartnerList title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured}/>
+                      ))
+                  }
+                  <Pagination postPerPage={postPerPage} totalPosts={data.length} paginate={paginate} prevPage={prevPage} nextPage={nextPage} />
                 </div>
               </div>
             </div>
@@ -120,10 +147,10 @@ const PartnerList = ({title, category, thumbnail, published, status}) => {
         {status === 0 && (
           <span className="admin-blog__list-item__status admin-blog__list-item__status--draft">Draft</span>
         )}
-        {status === 1 && (
+        {status === 2 && (
           <span className="admin-blog__list-item__status admin-blog__list-item__status--scheduled">Scheduled</span>
           )}
-        {status === 2 && (
+        {status === 1 && (
           <span className="admin-blog__list-item__status admin-blog__list-item__status--published">Published</span>
         )}        
       </div>
@@ -137,7 +164,7 @@ const PartnerList = ({title, category, thumbnail, published, status}) => {
   )
 }
 
-const Pagination = ({ postPerPage, totalPosts, paginate }) => {
+const Pagination = ({ postPerPage, totalPosts, paginate, prevPage, nextPage }) => {
   const pageNumbers = []
 
   for (let i = 1; i <= Math.ceil(totalPosts / postPerPage); i++) {
@@ -149,7 +176,7 @@ const Pagination = ({ postPerPage, totalPosts, paginate }) => {
     <nav aria-label="Page navigation example">
       <ul className="pagination justify-content-center">
         <li className="page-item">
-          <a className="page-link" aria-label="Previous">
+          <a onClick={prevPage} className="page-link" aria-label="Previous">
             <span aria-hidden="true">&laquo;</span>
           </a>
         </li>
@@ -161,7 +188,7 @@ const Pagination = ({ postPerPage, totalPosts, paginate }) => {
           </li>
         ))}
         <li className="page-item">
-          <a className="page-link" aria-label="Next">
+          <a onClick={nextPage} className="page-link" aria-label="Next">
             <span aria-hidden="true">&raquo;</span>
           </a>
         </li>
