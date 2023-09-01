@@ -1,4 +1,7 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
+import { useRouter } from 'next/router'
+import { callAPI } from '@/lib/axiosHelper'
+import { useSession } from 'next-auth/react'
 import Link from 'next/link'
 import { Icons, Images } from '@/types/enums'
 import Layout from '@/components/layout'
@@ -7,8 +10,88 @@ import Footer from '@/components/layout/footer'
 import { BlurPlaceholderImage } from "@/components/elements/images"
 import SVGIcon from '@/components/elements/icons'
 import sheratonHotel from '@/assets/images/hotel_details_imagery_1.png'
+interface personalAndHotelDataProps {
+  personalAndHotelData: any;
+}
 
 export default function Home() {
+  
+  const { data: session, status } = useSession()
+  const router = useRouter()
+  const id_hotel_booking  = router.query.id_booking ?? null;
+  const idHotelBooking = id_hotel_booking;
+  const id_customer = session?.user.id;
+  const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled']
+  console.log("id_hotel_booking : ", id_hotel_booking)
+  console.log("id_customer : ", id_customer)
+  
+  //Retrive Data from API
+  const [personalData, setPersonalData] = useState(null);
+  const [personalLoading, setPersonalLoading] = useState(true);
+  const [personalError, setPersonalError] = useState(null);
+  const [hotelData, setHotelData] = useState(null);
+  const [hotelLoading, setHotelLoading] = useState(true);
+  const [hotelError, setHotelError] = useState(null);
+  
+  // Define a state to hold the merged data
+  const [personalAndHotelData, setPersonalAndHotelData] = useState(null);
+  
+  useEffect(() => {
+    if(!id_customer || !id_hotel_booking) return
+  
+    // Check if personalData or hotelData is already available
+    if (personalData || hotelData) return;
+
+    const fetchPersonalData = async () => {
+      try {
+        const { status, data, ok, error } = await callAPI('/customer/personal/show','POST',{ id_customer: id_customer },true);
+        setPersonalData(data);
+        setPersonalLoading(false);
+      } catch (error) {
+        setPersonalError(error);
+        setPersonalLoading(false);
+      }
+    };
+
+    const fetchHotelData = async () => {
+      try {
+        const { status, data, ok, error } = await callAPI('/hotel-booking/detail','POST',{ id_hotel_booking: id_hotel_booking },true);
+        setHotelData(data);
+        setHotelLoading(false);
+      } catch (error) {
+        setHotelError(error);
+        setHotelLoading(false);
+      }
+    };
+
+    fetchPersonalData();
+    fetchHotelData();
+  }, [id_customer, id_hotel_booking]);
+
+  // Combine personalData and hotelData when both are available
+  useEffect(() => {
+    // Check if personalAndHotelData is already available
+    if (personalAndHotelData) return;
+
+    if (personalData && hotelData) {
+      const mergedData = {
+        personalData: personalData,
+        hotelData: hotelData,
+        id_hotel_booking: id_hotel_booking
+      };
+      setPersonalAndHotelData(mergedData);
+    }
+  }, [personalData, hotelData]);
+
+  if (personalLoading || hotelLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (personalError || hotelError) {
+    return <div>Error Fetching Data</div>;
+  }
+  
+  console.log("data : ", personalAndHotelData)
   return (
     <>
       <Layout>
@@ -18,7 +101,7 @@ export default function Home() {
           <div className="container">
             <div className="search-hotel__wrapper">
               <div className="cancelation__list">                
-                <Done />
+                <Done personalAndHotelData={personalAndHotelData} />
               </div>
             </div>
           </div>
@@ -46,7 +129,11 @@ const BookingHeader = () => {
   )
 }
 
-const Done = () => {
+const Done = ( props : personalAndHotelDataProps ) => {
+  const personalData = props.personalAndHotelData?.personalData;
+  const hotelData = props.personalAndHotelData?.hotelData;
+  console.log("personalData : ", personalData)
+  console.log("hotelData : ", hotelData)
   return(
     <>
       <div className="cancelation__confirmation">
@@ -65,28 +152,28 @@ const Done = () => {
             <Link href="/search/hotel/" className="btn btn-lg btn-outline-success">              
               <span>Find another hotel</span>
             </Link>
-            <button className="btn btn-lg btn-success">
+            <Link href={"/"} className="btn btn-lg btn-success">
               <span>Back to home</span>
-            </button>
+            </Link>
           </div>
         </div>
         <div className="cancelation__confirmation-separator"></div>        
         <div className="cancelation__confirmation-wrapper">
           <div className="cancelation__confirmation-preview-image cancelation__confirmation-preview-image--hotel">
-            <BlurPlaceholderImage  src={sheratonHotel} alt="Flight Logo" width={92} height={92} />
+            <BlurPlaceholderImage src={hotelData?.hotel?.hotel_photo[0]?.photo || sheratonHotel} alt="Flight Logo" width={92} height={92} />
           </div>
           <div className="cancelation__confirmation-preview-text">
-            <p className="cancelation__confirmation-preview-name">Sheraton Makkah Jabal Al Kaaba Hotel</p>
-            <p className="cancelation__confirmation-preview-detail">1x Twin Room (Standard)</p>
+            <p className="cancelation__confirmation-preview-name">{hotelData?.hotel?.property_name}</p>
+            <p className="cancelation__confirmation-preview-detail">{hotelData?.hotel_layout?.room_type}</p>
             <div className="cancelation__confirmation-preview-information">
               <div className="cancelation__confirmation-preview-information">
                 <SVGIcon src={Icons.Sun} width={20} height={20} />
-                <p>1 Day</p>
+                <p>{Math.ceil(Number(new Date(hotelData?.checkout)) - Number(new Date(hotelData?.checkin))) / (1000 * 60 * 60 * 24)} Day</p>
               </div>
               <div className="cancelation__confirmation-preview-dot"></div>
               <div className="cancelation__confirmation-preview-information">
                 <SVGIcon src={Icons.Users} width={20} height={20} />
-                <p>2 guest</p>
+                <p>{hotelData?.hotel_layout?.guest_count} guest</p>
               </div>
             </div>
           </div>
@@ -99,8 +186,8 @@ const Done = () => {
                 <SVGIcon className="cancelation__confirmation-content__info-icon" src={Icons.Check} width={20} height={20} />
                 <div className="cancelation__confirmation-content__info-text">
                   We’ve sent your confirmation email to
-                  <span className="cancelation__confirmation-content__info-text--highlighted"> johnmaulana@gmail.com.</span>
-                  <Link href="#" className="cancelation__confirmation-content__info-text--link"> Change email</Link>
+                  <span className="cancelation__confirmation-content__info-text--highlighted"> {personalData?.email}.</span>
+                  <Link href="/user/account/personal" className="cancelation__confirmation-content__info-text--link"> Change email</Link>
                 </div>
               </div>
               <div className="cancelation__confirmation-content__info-rows">

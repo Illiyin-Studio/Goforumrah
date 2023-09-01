@@ -72,12 +72,12 @@ export const callAPI = async (url: string, method: string, data?: any, authorize
   })
 }
 
-export const callSkyscannerAPI = async (config: AxiosRequestConfig): Promise<CallAPIReturn> => {
+export const callSkyscannerAPI = async (config: AxiosRequestConfig, origin?: string): Promise<CallAPIReturn> => {
   if (!config) return
 
   return await axios({
     ...config,
-    url: `/api/skyscanner?url=${config.url}`
+    url: (origin || '') + `/api/skyscanner?url=${config.url}`
   }).then((response) => {
     const { data, status } = response
 
@@ -97,12 +97,12 @@ export const callSkyscannerAPI = async (config: AxiosRequestConfig): Promise<Cal
   })
 }
 
-export const callMystiflyAPI = async (config: AxiosRequestConfig): Promise<CallAPIReturn> => {
+export const callMystiflyAPI = async (config: AxiosRequestConfig, origin?: string): Promise<CallAPIReturn> => {
   if (!config) return
 
   return await axios({
     ...config,
-    url: `/api/mystifly?url=${config.url}`
+    url: (origin || '') + `/api/mystifly?url=${config.url}`
   }).then((response) => {
     const { data, status } = response
 
