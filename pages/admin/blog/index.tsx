@@ -156,7 +156,6 @@ const Pagination = ({data, totalPosts, currentPage, postPerPage, setCurrentPage 
 
   for (let i = 1; i <= Math.ceil(totalPosts / postPerPage); i++) {
     pageNumbers.push(i)
-    
   }
 
   function prevPage() {
@@ -173,25 +172,23 @@ const Pagination = ({data, totalPosts, currentPage, postPerPage, setCurrentPage 
 
   return (
     <nav aria-label="Page navigation example">
-      <ul className="pagination justify-content-center">
-        <li className="page-item">
-          <a onClick={prevPage} className="page-link" aria-label="Previous">
-            <span aria-hidden="true">&laquo;</span>
-          </a>
-        </li>
-        {pageNumbers.map(number => (
-          <li key={number} className="page-item">
-            <a onClick={() => paginate(number)} className="page-link">
-              {number}
-            </a>
-          </li>
-        ))}
-        <li className="page-item">
-          <a onClick={nextPage} className="page-link" aria-label="Next">
-            <span aria-hidden="true">&raquo;</span>
-          </a>
-        </li>
-      </ul>
+
+      <div className="search-transfer__pagination">
+        <div className="pagination">
+          <button onClick={prevPage} type="button" className="pagination__button pagination__button--arrow">
+            <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
+          </button>
+
+          {pageNumbers.map(number => (
+            <button key={number} onClick={() => paginate(number)} type="button" className={`pagination__button ${currentPage === number ? 'active' : ''}`}>{number}</button>
+          ))}
+          
+          <button onClick={nextPage} type="button" className="pagination__button pagination__button--arrow">
+            <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
+          </button>
+        </div>
+      </div>
+      
     </nav>
     
   )
