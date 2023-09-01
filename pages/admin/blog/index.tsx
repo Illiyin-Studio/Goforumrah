@@ -27,8 +27,6 @@ export default function PartnerHotel() {
 
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
   // const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
-
-  const paginate = (pageNumber) => setCurrentPage(pageNumber)
   
   const {loading, data, ok, error} = useFetch('/blog/show', 'POST', null, false) 
 
@@ -36,26 +34,11 @@ export default function PartnerHotel() {
   const [postPerPage] = useState(4)
   const indexOfLastPost = currentPage * postPerPage
   const indexOfFirstPost = indexOfLastPost - postPerPage
-  const npage = Math.ceil(data.length / postPerPage)
-
   const [search, setSearch] = useState('')
-
-  function prevPage() {
-    if (currentPage !== 1) {
-      setCurrentPage(currentPage - 1)
-    }
-  }
-
-  function nextPage() {
-    if (currentPage !== npage) {
-      setCurrentPage(currentPage + 1)
-    }
-  }
 
   if (ok) {
 
     const currentPosts = data.slice(indexOfFirstPost, indexOfLastPost)
-    
 
     return (
       <Layout>
@@ -102,7 +85,7 @@ export default function PartnerHotel() {
                         <PartnerList title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured}/>
                       ))
                   }
-                  <Pagination postPerPage={postPerPage} totalPosts={data.length} paginate={paginate} prevPage={prevPage} nextPage={nextPage} />
+                  <Pagination totalPosts={data.length} data={data} currentPage={currentPage} postPerPage={postPerPage} setCurrentPage={setCurrentPage} />
                 </div>
               </div>
             </div>
@@ -142,7 +125,7 @@ const PartnerList = ({title, category, thumbnail, published, status}) => {
           <p>{published}</p>
         </div>
       </div>
-      <div>
+      <div className="admin-blog__list-item__status-wrapper">
         <p className="admin-blog__list-item__label">Status</p>
         {status === 0 && (
           <span className="admin-blog__list-item__status admin-blog__list-item__status--draft">Draft</span>
@@ -164,12 +147,28 @@ const PartnerList = ({title, category, thumbnail, published, status}) => {
   )
 }
 
-const Pagination = ({ postPerPage, totalPosts, paginate, prevPage, nextPage }) => {
+const Pagination = ({data, totalPosts, currentPage, postPerPage, setCurrentPage }) => {
   const pageNumbers = []
+
+  const paginate = (pageNumber) => setCurrentPage(pageNumber)
+
+  const npage = Math.ceil(data.length / postPerPage)
 
   for (let i = 1; i <= Math.ceil(totalPosts / postPerPage); i++) {
     pageNumbers.push(i)
     
+  }
+
+  function prevPage() {
+    if (currentPage !== 1) {
+      setCurrentPage(currentPage - 1)
+    }
+  }
+
+  function nextPage() {
+    if (currentPage !== npage) {
+      setCurrentPage(currentPage + 1)
+    }
   }
 
   return (
