@@ -142,7 +142,7 @@ export default function Page({
     expiryDate: null
   })))
 
-  // Form FUCKING Handling
+  // Form Handling
   const fieldShapes = {
     title: yup.string().notRequired(),
     fullName: yup.string().required('Full name is required'),
@@ -172,13 +172,9 @@ export default function Page({
     clearErrors(['phone'])
     if (!phone?.length) return setFieldError('phone', { message: 'Phone number is required', type: 'required' })
 
-    // console.log(errors);
-
     if (!(!errors.title && !errors.fullName && !errors.country && !errors.phone && !errors.email && !errors.postcode)) return
 
     let isError = null
-
-    // console.log(passengerForm);
 
     passengerForm.map(({ passengerCode, sectionTitle, title, firstName, lastName, nationality, birth, passport, issuedDate, issuedCountry, expiryDate }) => {
       if (!firstName || !lastName || !nationality || !birth || !passport || !issuedDate || !issuedCountry || !expiryDate) isError = 'Please fill out all fields'
