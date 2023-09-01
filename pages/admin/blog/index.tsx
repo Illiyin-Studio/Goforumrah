@@ -7,117 +7,166 @@ import { Icons } from "@/types/enums"
 import Link from "next/link"
 import { BlurPlaceholderImage } from "@/components/elements/images"
 import { StaticImageData } from "next/image"
+import useFetch from "@/hooks/useFetch"
+import { Images } from "@/types/enums"
+import { format } from 'date-fns';
 import blogThumbnail1 from '@/assets/images/blog_thumbnail_1.png'
 import blogThumbnail2 from '@/assets/images/blog_thumbnail_2.png'
 import blogThumbnail3 from '@/assets/images/blog_thumbnail_3.png'
 import blogThumbnail4 from '@/assets/images/blog_thumbnail_4.png'
-import useFetch from "@/hooks/useFetch"
-import { callAPI } from "@/lib/axiosHelper"
+import moment from "moment"
 
 
 export default function PartnerHotel() {
-  // const tabs = {
-  //   'All': [
-  //     { thumbnail: blogThumbnail1, title: 'Three Festivals to Experience in Saudi Arabia', category:'Travel Tips', published: '24 Aug 2023',  status: '0', linkURL: '#' },
-  //     { thumbnail: blogThumbnail2, title: 'The top 10 places to celebrate Islamic New year', category:'Travel Tips', published: '24 Aug 2023',  status: '1', linkURL: '#' },
-  //     { thumbnail: blogThumbnail3, title: '8 things to know before visiting Saudi Arabia', category:'Travel Tips', published: '24 Aug 2023',  status: '0', linkURL: '#' },
-  //     { thumbnail: blogThumbnail4, title: 'The 9 most beautiful cities for autumn travel', category:'Travel Tips', published: '24 Aug 2023',  status: '1', linkURL: '#' },
-  //     { thumbnail: blogThumbnail1, title: 'Three Festivals to Experience in Saudi Arabia', category:'Travel Tips', published: '24 Aug 2023',  status: '2', linkURL: '#' },
-  //     { thumbnail: blogThumbnail2, title: 'The top 10 places to celebrate Islamic New year', category:'Travel Tips', published: '24 Aug 2023',  status: '2', linkURL: '#' },
-  //     { thumbnail: blogThumbnail3, title: '8 things to know before visiting Saudi Arabia', category:'Travel Tips', published: '24 Aug 2023',  status: '1', linkURL: '#' },
-  //     { thumbnail: blogThumbnail4, title: 'The 9 most beautiful cities for autumn travel', category:'Travel Tips', published: '24 Aug 2023',  status: '0', linkURL: '#' },
-  //   ],
-  //   'Draft': [
-  //     { thumbnail: blogThumbnail1, title: 'Three Festivals to Experience in Saudi Arabia', category:'Travel Tips', published: '24 Aug 2023',  status: '0', linkURL: '#' },
-  //     { thumbnail: blogThumbnail2, title: 'The top 10 places to celebrate Islamic New year', category:'Travel Tips', published: '24 Aug 2023',  status: '0', linkURL: '#' },
-  //     { thumbnail: blogThumbnail3, title: '8 things to know before visiting Saudi Arabia', category:'Travel Tips', published: '24 Aug 2023',  status: '0', linkURL: '#' },
-  //     { thumbnail: blogThumbnail4, title: 'The 9 most beautiful cities for autumn travel', category:'Travel Tips', published: '24 Aug 2023',  status: '0', linkURL: '#' },
-  //     { thumbnail: blogThumbnail1, title: 'Three Festivals to Experience in Saudi Arabia', category:'Travel Tips', published: '24 Aug 2023',  status: '0', linkURL: '#' },
-  //     { thumbnail: blogThumbnail2, title: 'The top 10 places to celebrate Islamic New year', category:'Travel Tips', published: '24 Aug 2023',  status: '0', linkURL: '#' },
-  //     { thumbnail: blogThumbnail3, title: '8 things to know before visiting Saudi Arabia', category:'Travel Tips', published: '24 Aug 2023',  status: '0', linkURL: '#' },
-  //     { thumbnail: blogThumbnail4, title: 'The 9 most beautiful cities for autumn travel', category:'Travel Tips', published: '24 Aug 2023',  status: '0', linkURL: '#' },
-  //   ],
-  //   'Schedule': [
-  //     { thumbnail: blogThumbnail1, title: 'Three Festivals to Experience in Saudi Arabia', category:'Travel Tips', published: '24 Aug 2023',  status: '1', linkURL: '#' },
-  //     { thumbnail: blogThumbnail2, title: 'The top 10 places to celebrate Islamic New year', category:'Travel Tips', published: '24 Aug 2023',  status: '1', linkURL: '#' },
-  //     { thumbnail: blogThumbnail3, title: '8 things to know before visiting Saudi Arabia', category:'Travel Tips', published: '24 Aug 2023',  status: '1', linkURL: '#' },
-  //     { thumbnail: blogThumbnail4, title: 'The 9 most beautiful cities for autumn travel', category:'Travel Tips', published: '24 Aug 2023',  status: '1', linkURL: '#' },
-  //     { thumbnail: blogThumbnail1, title: 'Three Festivals to Experience in Saudi Arabia', category:'Travel Tips', published: '24 Aug 2023',  status: '1', linkURL: '#' },
-  //     { thumbnail: blogThumbnail2, title: 'The top 10 places to celebrate Islamic New year', category:'Travel Tips', published: '24 Aug 2023',  status: '1', linkURL: '#' },
-  //     { thumbnail: blogThumbnail3, title: '8 things to know before visiting Saudi Arabia', category:'Travel Tips', published: '24 Aug 2023',  status: '1', linkURL: '#' },
-  //     { thumbnail: blogThumbnail4, title: 'The 9 most beautiful cities for autumn travel', category:'Travel Tips', published: '24 Aug 2023',  status: '1', linkURL: '#' },
-  //   ],
-  //   'Published': [
-  //     { thumbnail: blogThumbnail1, title: 'Three Festivals to Experience in Saudi Arabia', category:'Travel Tips', published: '24 Aug 2023',  status: '2', linkURL: '#' },
-  //     { thumbnail: blogThumbnail2, title: 'The top 10 places to celebrate Islamic New year', category:'Travel Tips', published: '24 Aug 2023',  status: '2', linkURL: '#' },
-  //     { thumbnail: blogThumbnail3, title: '8 things to know before visiting Saudi Arabia', category:'Travel Tips', published: '24 Aug 2023',  status: '2', linkURL: '#' },
-  //     { thumbnail: blogThumbnail4, title: 'The 9 most beautiful cities for autumn travel', category:'Travel Tips', published: '24 Aug 2023',  status: '2', linkURL: '#' },
-  //     { thumbnail: blogThumbnail1, title: 'Three Festivals to Experience in Saudi Arabia', category:'Travel Tips', published: '24 Aug 2023',  status: '2', linkURL: '#' },
-  //     { thumbnail: blogThumbnail2, title: 'The top 10 places to celebrate Islamic New year', category:'Travel Tips', published: '24 Aug 2023',  status: '2', linkURL: '#' },
-  //     { thumbnail: blogThumbnail3, title: '8 things to know before visiting Saudi Arabia', category:'Travel Tips', published: '24 Aug 2023',  status: '2', linkURL: '#' },
-  //     { thumbnail: blogThumbnail4, title: 'The 9 most beautiful cities for autumn travel', category:'Travel Tips', published: '24 Aug 2023',  status: '2', linkURL: '#' },
-  //   ],    
-  // }
+  const tabs = {
+    'All': [],
+    'Draft': [],
+    'Schedule': [],
+    'Published': [],    
+  }
 
-  // const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
+  const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
   // const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
 
-  // use fetch
+  const paginate = (pageNumber) => setCurrentPage(pageNumber)
   
-  const payload = {
-    limit: 1
-  }
+  const {loading, data, ok, error} = useFetch('/blog/show', 'POST', null, false) 
 
-  const {loading, data, ok, error} = useFetch('/blog/show', 'POST', payload, false)
+  const [currentPage, setCurrentPage] = useState(1)
+  const [postPerPage] = useState(4)
 
-  if (loading) {
-    return <h1>LOADING ...</h1>
-  }
+  const indexOfLastPost = currentPage * postPerPage
+  const indexOfFirstPost = indexOfLastPost - postPerPage
 
   if (ok) {
+
+    const currentPosts = data.slice(indexOfFirstPost, indexOfLastPost)
+
     return (
       <Layout>
-        <AdminLayout>
-        <div>
-            {data.map(item => (
-              <div className="admin-blog__list-item">
-              <div className="admin-blog__list-item__header">
-                <BlurPlaceholderImage className="admin-blog__list-item__header-image" alt="profilePhoto" src={blogThumbnail1} width={80} height={80} />
-                <div>
-                  <p className="admin-blog__list-item__header-title">{item.title}</p>
-                  <p className="admin-blog__list-item__label">{item.category}</p>
-                </div>
-              </div>
-              <div className="admin-blog__list-item__published">
-                <p className="admin-blog__list-item__label">Publised</p>
-                <div className="admin-blog__list-item__published-date">
-                  <SVGIcon src={Icons.Calendar} width={16} height={16} className="" />
-                  <p>{item.updated_at}</p>
-                </div>
-              </div>
-              <div>
-                <p className="admin-blog__list-item__label">Status</p>
-                {item.featured === 0 && (
-                  <span className="admin-blog__list-item__status admin-blog__list-item__status--draft">Draft</span>
-                )}
-                {item.featured === 1 && (
-                  <span className="admin-blog__list-item__status admin-blog__list-item__status--scheduled">Scheduled</span>
-                  )}
-                {item.featured === 2 && (
-                  <span className="admin-blog__list-item__status admin-blog__list-item__status--published">Published</span>
-                )}        
-              </div>
-              <div className="admin-blog__list-item__action">
-                  <button className="admin-blog__list-item__action-delete">
-                    <SVGIcon src={Icons.Trash} width={16} height={16} className="" />
+        <AdminLayout pageTitle="Blog Post">
+          <div className="container">
+            <div className="admin-blog">            
+              <div className="admin-blog__wrapper">
+                <div className="admin-blog__header">
+                  <div className="admin-blog__header-split">
+                    <div className="admin-blog__header-tab-menu">
+                      {Object.keys(tabs).map((tab, index) => (
+                        <button
+                          key={index}
+                          className={`btn ${ tab === selectedTab ? 'active' : ''}`}
+                          onClick={() => setSelectedTab(tab)}>
+                          {tab}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="admin-blog__header-separator"></div>
+                    <div className="admin-blog__header-search">
+                      <input type="text" className="form-control" placeholder="Search" />
+                      <SVGIcon src={Icons.Search} width={20} height={20} />
+                    </div>
+                  </div>                
+                  <button type="button" className="btn btn-sm btn-outline-success">
+                    <SVGIcon src={Icons.Plus} width={20} height={20} className="" />                
+                    Add New
                   </button>
-                  <Link href="/admin/blog/detail" className="btn btn-outline-success">Edit</Link>
+                </div>            
+                <div className="admin-blog__list">
+                  {currentPosts.map(item => (
+                    <PartnerList title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMMM YYYY')} status={item.featured}/>
+                  ))}
+                  <Pagination postPerPage={postPerPage} totalPosts={data.length} paginate={paginate} />
+                </div>
               </div>
             </div>
-            ))}
           </div>
         </AdminLayout>
       </Layout>
-    ) 
+    )  
   }
+}
+
+const PartnerList = ({title, category, thumbnail, published, status}) => {
+
+  return(
+    <div className="admin-blog__list-item">
+      <div className="admin-blog__list-item__header">
+        <BlurPlaceholderImage className="admin-blog__list-item__header-image" alt="profilePhoto" src={thumbnail} width={80} height={80} />
+        <div>
+          <p className="admin-blog__list-item__header-title">{title}</p>
+          {category === 1 && (
+            <p className="admin-blog__list-item__label">Travel Tips</p>
+          )}
+          {category === 2 && (
+            <p className="admin-blog__list-item__label">Destination</p>
+          )}
+          {category === 3 && (
+            <p className="admin-blog__list-item__label">Festival</p>
+          )}
+          {category === 4 && (
+            <p className="admin-blog__list-item__label">Makkah And Madinah Travel</p>
+          )}
+        </div>
+      </div>
+      <div className="admin-blog__list-item__published">
+        <p className="admin-blog__list-item__label">Publised</p>
+        <div className="admin-blog__list-item__published-date">
+          <SVGIcon src={Icons.Calendar} width={16} height={16} className="" />
+          <p>{published}</p>
+        </div>
+      </div>
+      <div>
+        <p className="admin-blog__list-item__label">Status</p>
+        {status === 0 && (
+          <span className="admin-blog__list-item__status admin-blog__list-item__status--draft">Draft</span>
+        )}
+        {status === 1 && (
+          <span className="admin-blog__list-item__status admin-blog__list-item__status--scheduled">Scheduled</span>
+          )}
+        {status === 2 && (
+          <span className="admin-blog__list-item__status admin-blog__list-item__status--published">Published</span>
+        )}        
+      </div>
+      <div className="admin-blog__list-item__action">
+          <button className="admin-blog__list-item__action-delete">
+            <SVGIcon src={Icons.Trash} width={16} height={16} className="" />
+          </button>
+          <Link href="/admin/blog/detail" className="btn btn-outline-success">Edit</Link>
+      </div>
+    </div>
+  )
+}
+
+const Pagination = ({ postPerPage, totalPosts, paginate }) => {
+  const pageNumbers = []
+
+  for (let i = 1; i <= Math.ceil(totalPosts / postPerPage); i++) {
+    pageNumbers.push(i)
+    
+  }
+
+  return (
+    <nav aria-label="Page navigation example">
+      <ul className="pagination justify-content-center">
+        <li className="page-item">
+          <a className="page-link" aria-label="Previous">
+            <span aria-hidden="true">&laquo;</span>
+          </a>
+        </li>
+        {pageNumbers.map(number => (
+          <li key={number} className="page-item">
+            <a onClick={() => paginate(number)} className="page-link">
+              {number}
+            </a>
+          </li>
+        ))}
+        <li className="page-item">
+          <a className="page-link" aria-label="Next">
+            <span aria-hidden="true">&raquo;</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+  )
 }
