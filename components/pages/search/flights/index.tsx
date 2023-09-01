@@ -141,6 +141,7 @@ const SearchFlights = () => {
             destinationName: geoData.places[destinationKey]?.name || '',
             departureDateTime: segment?.DepartureDateTime,
             arrivalDateTime: segment?.ArrivalDateTime,
+            journeyDuration: segment?.JourneyDuration || 0,
             cabinClass: segment?.CabinClassType,
             airline: {
               code: segment?.MarketingAirlineCode,
@@ -175,6 +176,7 @@ const SearchFlights = () => {
             destinationName: geoData.places[destinationKey]?.name || '',
             departureDateTime: segment?.DepartureDateTime,
             arrivalDateTime: segment?.ArrivalDateTime,
+            journeyDuration: segment?.JourneyDuration || 0,
             cabinClass: segment?.CabinClassType,
             airline: {
               code: segment?.MarketingAirlineCode,
@@ -310,7 +312,7 @@ const SearchFlights = () => {
         adults={parseInt((adt || '0') as string)}
         childrens={parseInt((chd || '0') as string)}
         baby={parseInt((inf || '0') as string)}
-        date={[moment(`${dyear}-${dmonth}-${dday}`).format('ddd, D MMM'), ...((ryear && rmonth && rday) ? [moment(`${ryear}-${rmonth}-${rday}`).format('ddd, D MMM')] : [])]}
+        date={[...((dyear && dmonth && dday) ? [moment(`${dyear}-${('0' + dmonth).slice(-2)}-${('0' + dday).slice(-2)}`).format('ddd, D MMM')] : []), ...((ryear && rmonth && rday) ? [moment(`${ryear}-${('0' + rmonth).slice(-2)}-${('0' + rday).slice(-2)}`).format('ddd, D MMM')] : [])]}
         cabinClass={MYSTIFLY_CABIN_CLASSES[(cabin || '') as string]}
       />
       <div className="container">
@@ -374,7 +376,7 @@ const SearchFlights = () => {
                       fareSourceCode={data?.fareSourceCode}
                       price={data?.price}
                       priceBreakdowns={data?.priceBreakdowns}
-                      date={[moment(`${dyear}-${dmonth}-${dday}`).format('ddd, D MMM'), ...((ryear && rmonth && rday) ? [moment(`${ryear}-${rmonth}-${rday}`).format('ddd, D MMM')] : [])]}
+                      date={[...((dyear && dmonth && dday) ? [moment(`${dyear}-${('0' + dmonth).slice(-2)}-${('0' + dday).slice(-2)}`).format('ddd, D MMM')] : []), ...((ryear && rmonth && rday) ? [moment(`${ryear}-${('0' + rmonth).slice(-2)}-${('0' + rday).slice(-2)}`).format('ddd, D MMM')] : [])]}
                       id={`mystifly-flight-${index}`}
                       firstLeg={{
                         departureDateTime: data?.firstLegDepartureDateTime,
@@ -622,6 +624,7 @@ interface FlightCardProps {
       destinationName: string
       departureDateTime: string
       arrivalDateTime: string
+      journeyDuration: number
       cabinClass: string
       airline: {
         code: string
@@ -646,6 +649,7 @@ interface FlightCardProps {
       destinationName: string
       departureDateTime: string
       arrivalDateTime: string
+      journeyDuration: number
       cabinClass: string
       airline: {
         code: string
@@ -767,7 +771,7 @@ const FlightCard = (props: FlightCardProps) => {
             </div>
             <div className="flight-card__details-price">
               <div>$ {(price.amount / (priceUnits[price.unit] || 1)).toFixed(2)}</div>
-              <div>(Total price)</div>
+              <div>/ pax</div>
             </div>
           </div>
           <div className="flight-card__details-buttons">
@@ -818,7 +822,7 @@ const FlightCard = (props: FlightCardProps) => {
                           <div className="flight-details__airport-name">Flight to {firstLeg.segments[firstLeg.segments.length - 1].destinationName} ({firstLeg.segments[firstLeg.segments.length - 1].destinationIata})</div>
                           <div className="flight-details__airport-description">{firstLeg.stopCount > 0 ? `${firstLeg.stopCount} Transit` : 'Direct'} - {Math.floor(firstLeg.durationInMinutes / 60)}h {moment.duration(firstLeg.durationInMinutes, 'minutes').minutes()}m</div>
                         </div>
-                        {firstLeg.segments.map(({ originIata, originName, destinationIata, destinationName, departureDateTime, arrivalDateTime, airline, cabinClass, mealCode }, index) => (
+                        {firstLeg.segments.map(({ originIata, originName, destinationIata, destinationName, departureDateTime, arrivalDateTime, journeyDuration, airline, cabinClass, mealCode }, index) => (
                           <Fragment key={`flight-segment-details-${index}`}>
                             <div className="flight-details__item flight-details__item--solid-line">
                               <div className="flight-details__item-left">
@@ -832,11 +836,20 @@ const FlightCard = (props: FlightCardProps) => {
                                     <div className="flight-details__airport-description">{originName}</div>
                                   </div>
                                 </div>
+                                <div className="flight-details__flight">
+                                  <div className="flight-details__flight-brand">
+                                    <BlurPlaceholderImage src={Images.Placeholder} alt={airline.code} width={160} height={48} />
+                                  </div>
+                                  <div>
+                                    <div className="flight-details__flight-code">{airline.code}-{airline.flightNumber}</div>
+                                    <div className="flight-details__flight-class">{cabinClass}</div>
+                                    <div className="flight-details__flight-class">Flight time {moment(arrivalDateTime).diff(moment(departureDateTime), 'hours')}h {moment.utc(moment(arrivalDateTime, 'HH:mm:ss').diff(moment(departureDateTime, 'HH:mm:ss'))).format('m')}m</div>
+                                  </div>
+                                </div>
                               </div>
                             </div>
                             <div className="flight-details__item" style={{ paddingBottom: 48 }}>
                               <div className="flight-details__item-left">
-
                                 <div className="flight-details__time">{moment(arrivalDateTime).format('HH:mm')}</div>
                                 <div className="flight-details__date">{moment(arrivalDateTime).format('D MMM')}</div>
                               </div>
@@ -857,15 +870,6 @@ const FlightCard = (props: FlightCardProps) => {
                                         <div>Meals: {mealCode}</div>
                                       </div>
                                     )}
-                                  </div>
-                                </div>
-                                <div className="flight-details__flight">
-                                  <div className="flight-details__flight-brand">
-                                    <BlurPlaceholderImage src={Images.Placeholder} alt={airline.code} width={160} height={48} />
-                                  </div>
-                                  <div>
-                                    <div className="flight-details__flight-code">{airline.code}-{airline.flightNumber}</div>
-                                    <div className="flight-details__flight-class">{cabinClass}</div>
                                   </div>
                                 </div>
                               </div>
@@ -893,11 +897,20 @@ const FlightCard = (props: FlightCardProps) => {
                                       <div className="flight-details__airport-description">{originName}</div>
                                     </div>
                                   </div>
+                                  <div className="flight-details__flight">
+                                    <div className="flight-details__flight-brand">
+                                      <BlurPlaceholderImage src={Images.Placeholder} alt={airline.code} width={160} height={48} />
+                                    </div>
+                                    <div>
+                                      <div className="flight-details__flight-code">{airline.code}-{airline.flightNumber}</div>
+                                      <div className="flight-details__flight-class">{cabinClass}</div>
+                                      <div className="flight-details__flight-class">Flight time {moment(arrivalDateTime).diff(moment(departureDateTime), 'hours')}h {moment.utc(moment(arrivalDateTime, 'HH:mm:ss').diff(moment(departureDateTime, 'HH:mm:ss'))).format('m')}m</div>
+                                    </div>
+                                  </div>
                                 </div>
                               </div>
                               <div className="flight-details__item">
                                 <div className="flight-details__item-left">
-
                                   <div className="flight-details__time">{moment(arrivalDateTime).format('HH:mm')}</div>
                                   <div className="flight-details__date">{moment(arrivalDateTime).format('D MMM')}</div>
                                 </div>
@@ -918,15 +931,6 @@ const FlightCard = (props: FlightCardProps) => {
                                           <div>Meals: {mealCode}</div>
                                         </div>
                                       )}
-                                    </div>
-                                  </div>
-                                  <div className="flight-details__flight">
-                                    <div className="flight-details__flight-brand">
-                                      <BlurPlaceholderImage src={Images.Placeholder} alt={airline.code} width={160} height={48} />
-                                    </div>
-                                    <div>
-                                      <div className="flight-details__flight-code">{airline.code}-{airline.flightNumber}</div>
-                                      <div className="flight-details__flight-class">{cabinClass}</div>
                                     </div>
                                   </div>
                                 </div>
@@ -1005,7 +1009,7 @@ const FlightCard = (props: FlightCardProps) => {
                   <div className="price__description">Includes taxes and charges</div>
                 </div>
               </div>
-              <Link href={`/booking/flights/${fareSourceCode}`} target="_blank" rel="noreferrer" className="btn btn-success">Select</Link>
+              <Link href={`/booking/flights/${fareSourceCode}`} data-bs-dismiss='modal' className="btn btn-success">Select</Link>
             </div>
           </div>
         </div>
