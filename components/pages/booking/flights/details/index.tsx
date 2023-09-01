@@ -1,38 +1,15 @@
-import React, { Fragment, useState } from 'react'
+import React, { useState } from 'react'
 import { Icons, Images } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
 import BookingSummary from '@/components/pages/booking/flights/summary'
 import BannerInfo from '@/components/pages/home/bannerInfo'
-import moment from 'moment'
 
 interface IProps {
-  data: any
   handleNextStep: () => void
 }
 
 const BookingDetails = (props: IProps) => {
-  const { data, handleNextStep } = props
-  const firstLeg = data?.flights?.OriginDestinationOptions?.length ? data?.flights?.OriginDestinationOptions[0] : null
-  const secondLeg = data?.flights?.OriginDestinationOptions?.length > 1 ? data?.flights?.OriginDestinationOptions[1] : null
-
-  // firsleg origin & destination, secondleg origin & destination 
-  const firstLegOrigin = firstLeg?.FlightSegments?.length ? firstLeg?.FlightSegments[0] : null
-  const firstLegDestination = firstLeg?.FlightSegments?.length ? firstLeg?.FlightSegments[firstLeg?.FlightSegments.length - 1] : null
-  const secondLegOrigin = secondLeg ? (secondLeg?.FlightSegments?.length ? secondLeg?.FlightSegments[0] : null) : null
-  const secondLegDestination = secondLeg ? (secondLeg?.FlightSegments?.length ? secondLeg?.FlightSegments[secondLeg?.FlightSegments.length - 1] : null) : null
-
-  const firstLegOriginKey = Object.keys(data?.airports || {}).find(key => data?.airports[key]?.iata === firstLegOrigin?.DepartureAirportLocationCode)
-  const firstLegDestinationKey = Object.keys(data?.airports || {}).find(key => data?.airports[key]?.iata === firstLegDestination?.ArrivalAirportLocationCode)
-  const secondLegOriginKey = Object.keys(data?.airports || {}).find(key => data?.airports[key]?.iata === secondLegOrigin?.DepartureAirportLocationCode)
-  const secondLegDestinationKey = Object.keys(data?.airports || {}).find(key => data?.airports[key]?.iata === secondLegDestination?.ArrivalAirportLocationCode)
-
-  const firstLegOriginName = data?.airports?.[firstLegOriginKey]?.name
-  const firstLegDestinationName = data?.airports?.[firstLegDestinationKey]?.name
-  const secondLegOriginName = data?.airports?.[secondLegOriginKey]?.name
-  const secondLegDestinationName = data?.airports?.[secondLegDestinationKey]?.name
-
-  console.log({ data })
 
   return (
     <div className="container">
@@ -41,59 +18,9 @@ const BookingDetails = (props: IProps) => {
           <ContactSection />
           <PassengerSection />
           <AggreementSection />
-          <div className="booking-hotel__card">
-            <div className="booking-hotel__footer">
-              <div className="booking-hotel__footer-total">
-                <p>Total :</p>
-                <div className="booking-hotel__footer-price">
-                  <h5>{data?.flights?.AirItineraryPricingInfo?.ItinTotalFare?.TotalFare?.Amount} {data?.flights?.AirItineraryPricingInfo?.ItinTotalFare?.TotalFare?.CurrencyCode}</h5>
-                </div>
-              </div>
-              <button onClick={handleNextStep} type="button" className="btn btn-lg btn-success">Continue to Payment</button>
-            </div>
-          </div>
+          <FooterSection {...props} />
         </form>
-        <div className="booking-hotel__summary" style={{ flex: 'none', width: 360, whiteSpace: 'normal' }}>
-          <div className="booking-hotel__summary-title">Flight Details</div>
-          <div className="booking-flight__summary-item">
-            <div className="booking-flight__summary-item-brand" style={{ flex: 'none' }}>
-              <BlurPlaceholderImage src={Images.Placeholder} alt="Qatar Airways" width={160} height={48} />
-            </div>
-            <div>
-              <div className="booking-flight__summary-item-title">{[`${firstLegOriginName} ${firstLegOrigin?.DepartureAirportLocationCode && `(${firstLegOrigin.DepartureAirportLocationCode})`}`, `${firstLegDestinationName} ${firstLegDestination?.ArrivalAirportLocationCode && `(${firstLegDestination.ArrivalAirportLocationCode})`}`].join(' - ')}</div>
-              <div className="booking-flight__summary-item-details">
-                <div>{moment(firstLegOrigin?.DepartureDateTime).format('ddd, DD MMM YY')}</div>
-                <div className="booking-flight__summary-item-details-bullet" />
-                <div>{moment(firstLegOrigin?.DepartureDateTime).format('HH:mm')}</div>
-              </div>
-            </div>
-          </div>
-          {secondLeg && (
-            <>
-              <div className="booking-hotel__summary-separator"></div>
-              <div className="booking-flight__summary-item">
-                <div className="booking-flight__summary-item-brand" style={{ flex: 'none' }}>
-                  <BlurPlaceholderImage src={Images.Placeholder} alt="Qatar Airways" width={160} height={48} />
-                </div>
-                <div>
-                  <div className="booking-flight__summary-item-title">{[`${secondLegOriginName} ${secondLegOrigin?.DepartureAirportLocationCode && `(${secondLegOrigin.DepartureAirportLocationCode})`}`, `${secondLegDestinationName} ${secondLegDestination?.ArrivalAirportLocationCode && `(${secondLegDestination.ArrivalAirportLocationCode})`}`].join(' - ')}</div>
-                  <div className="booking-flight__summary-item-details">
-                    <div>{moment(secondLegOrigin?.DepartureDateTime).format('ddd, DD MMM YY')}</div>
-                    <div className="booking-flight__summary-item-details-bullet" />
-                    <div>{moment(secondLegOrigin?.DepartureDateTime).format('HH:mm')}</div>
-                  </div>
-                </div>
-              </div>
-            </>
-          )}
-          <div className="booking-hotel__summary-separator"></div>
-          <div className="booking-hotel__summary-total">
-            <div className="booking-hotel__summary-total-title">Total</div>
-            <div className="booking-hotel__summary-total-price">
-              <div className="booking-hotel__summary-total-price--text">{data?.flights?.AirItineraryPricingInfo?.ItinTotalFare?.TotalFare?.Amount} {data?.flights?.AirItineraryPricingInfo?.ItinTotalFare?.TotalFare?.CurrencyCode}</div>
-            </div>
-          </div>
-        </div>
+        <BookingSummary />
       </div>
     </div>
   )

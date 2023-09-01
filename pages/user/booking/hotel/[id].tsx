@@ -18,22 +18,20 @@ import { useSession } from 'next-auth/react'
 interface personalAndHotelDataProps {
   personalAndHotelData: any;
 }
+interface idHotelBookingProps {
+  idHotelBooking: any;
+}
 
 const BookingHotelDetails = (props) => {
-  const [isStatusCompleted, setIsStatusCompleted] = useState(true)
+  const [isStatusCompleted, setIsStatusCompleted] = useState(false)
   const { data: session, status } = useSession()
   const router = useRouter()
-  const id_hotel_booking  = router.query?.id_booking;
+  const id_hotel_booking  = props.id ?? null;
+  const idHotelBooking = id_hotel_booking;
   const id_customer = session?.user.id;
+  const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled']
   console.log("id_hotel_booking : ", id_hotel_booking)
   console.log("id_customer : ", id_customer)
-
-  useEffect(() => {
-    if (router.query?.status) {
-      console.log(router.query.status === 'Confirmed');
-      setIsStatusCompleted(router.query.status === 'Confirmed')
-    }
-  }, [router.query?.status])
   
   //Retrive Data from API
   const [personalData, setPersonalData] = useState(null);
@@ -48,6 +46,10 @@ const BookingHotelDetails = (props) => {
   
   useEffect(() => {
     if(!id_customer || !id_hotel_booking) return
+  
+    // Check if personalData or hotelData is already available
+    if (personalData || hotelData) return;
+
     const fetchPersonalData = async () => {
       try {
         const { status, data, ok, error } = await callAPI('/customer/personal/show','POST',{ id_customer: id_customer },true);
@@ -63,6 +65,9 @@ const BookingHotelDetails = (props) => {
       try {
         const { status, data, ok, error } = await callAPI('/hotel-booking/detail','POST',{ id_hotel_booking: id_hotel_booking },true);
         setHotelData(data);
+        if (data?.status >= 2) {
+          setIsStatusCompleted(true);
+        }
         setHotelLoading(false);
       } catch (error) {
         setHotelError(error);
@@ -76,10 +81,14 @@ const BookingHotelDetails = (props) => {
 
   // Combine personalData and hotelData when both are available
   useEffect(() => {
+    // Check if personalAndHotelData is already available
+    if (personalAndHotelData) return;
+    
     if (personalData && hotelData) {
       const mergedData = {
         personalData: personalData,
-        hotelData: hotelData
+        hotelData: hotelData,
+        id_hotel_booking: id_hotel_booking
       };
       setPersonalAndHotelData(mergedData);
     }
@@ -108,7 +117,7 @@ const BookingHotelDetails = (props) => {
                 <HotelDetail personalAndHotelData={personalAndHotelData}/>
               </>
             )}
-            {!isStatusCompleted && <HotelManage personalAndHotelData={personalAndHotelData}/>}
+            {!isStatusCompleted && <HotelManage idHotelBooking={id_hotel_booking} personalAndHotelData={personalAndHotelData}/>}
             <HotelHelp />
           </div>
         </div>
@@ -330,7 +339,7 @@ const HotelDetail = ( props : personalAndHotelDataProps ) => {
   )
 }
 
-const HotelManage = ( props : personalAndHotelDataProps ) => {
+const HotelManage = ( props : idHotelBookingProps & personalAndHotelDataProps ) => {
   const personalData = props.personalAndHotelData?.personalData;
   const hotelData = props.personalAndHotelData?.hotelData;
   return (
@@ -357,7 +366,7 @@ const HotelManage = ( props : personalAndHotelDataProps ) => {
           <p>Change your room</p>
           <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
         </Link>
-        <Link href={`/user/booking/hotel/cancellation?id_booking=${hotelData?.id_hotel_booking}`} className="cancelation__flight-manage cancelation__flight-manage--cancel">
+        <Link href={`/user/booking/hotel/cancellation?id_booking=${props?.idHotelBooking}`} className="cancelation__flight-manage cancelation__flight-manage--cancel">
           <SVGIcon src={Icons.Cancel} width={24} height={24} />
           <p>Cancel booking</p>
           <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
@@ -396,7 +405,7 @@ const HotelHelp = () => {
 
 export async function getStaticPaths() {
   return {
-    paths: [{ params: { id: 'test' } }],
+    paths: [{ params: { id: '50' } }],
     fallback: false
   }
 }

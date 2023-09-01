@@ -6,11 +6,7 @@ import BookingPayment from '@/components/pages/booking/flights/payment'
 
 type WizardStep = 'details' | 'payment' | 'confirmation'
 
-interface IProps {
-  data: any
-}
-
-const BookingFlights = ({ data }: IProps) => {
+const BookingFlights = () => {
   const [activeStep, setActiveStep] = useState<WizardStep>('details')
 
   const handleNextStep = () => {
@@ -44,7 +40,7 @@ const BookingFlights = ({ data }: IProps) => {
   return (
     <main className="booking-hotel">
       <BookingHeader current={activeStep} handlePreviousStep={handlePreviousStep} />
-      {activeStep === 'details' && <BookingDetails data={data} handleNextStep={handleNextStep} />}
+      {activeStep === 'details' && <BookingDetails handleNextStep={handleNextStep} />}
       {activeStep === 'payment' && <BookingPayment handleNextStep={handleNextStep} />}
       {activeStep === 'confirmation' && <BookingConfirmation />}
     </main>
