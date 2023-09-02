@@ -233,8 +233,8 @@ export default function Page({
     console.log({ ok, response, status, error });
 
 
-    if (ok && response?.Data && response?.Success) {
-      router.push(router.asPath + '/payment')
+    if (ok && response?.Data && response?.Data?.UniqueID && response?.Success) {
+      router.push(router.asPath + '/' + response.Data.UniqueID)
     } else {
       setError(response?.Message || error || 'Unknown error')
     }
@@ -242,7 +242,7 @@ export default function Page({
 
   return (
     <Layout>
-      <Navbar showCurrency={true} selectedServiceTab={Services.Flights} />
+      <Navbar showCurrency={true} />
       <main className="booking-hotel">
         <BookingHeader current={'details'} handlePreviousStep={() => { }} />
         <div className="container">
@@ -363,7 +363,7 @@ export default function Page({
                       <h5>{data?.flights?.AirItineraryPricingInfo?.ItinTotalFare?.TotalFare?.Amount} {data?.flights?.AirItineraryPricingInfo?.ItinTotalFare?.TotalFare?.CurrencyCode}</h5>
                     </div>
                   </div>
-                  <button type="submit" className="btn btn-lg btn-success">{loading ? 'Please wait...' : 'Continue to Payment'}</button>
+                  <button disabled={loading} type="submit" className="btn btn-lg btn-success">{loading ? 'Please wait...' : 'Continue to Payment'}</button>
                 </div>
               </div>
             </form>
