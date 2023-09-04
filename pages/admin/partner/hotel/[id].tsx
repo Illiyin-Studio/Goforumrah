@@ -6,6 +6,7 @@ import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
 import Link from "next/link"
 import { BlurPlaceholderImage } from "@/components/elements/images"
+import DropdownMenu from "@/components/elements/dropdownMenu"
 import { Images } from "@/types/enums"
 import profilePlaceholder from '@/assets/images/default_profile_64x64.png'
 import hotelImagery1 from '@/assets/images/hotel_details_imagery_1.png'
@@ -14,7 +15,64 @@ import hotelImagery3 from '@/assets/images/hotel_details_imagery_3.png'
 import hotelImagery4 from '@/assets/images/hotel_details_imagery_4.png'
 import hotelImagery5 from '@/assets/images/hotel_details_imagery_5.png'
 import BannerInfo from '@/components/pages/home/bannerInfo'
+import { Chart as ChartJS, ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend, ScriptableContext} from "chart.js";
+import { Bar, Line } from "react-chartjs-2";
 
+ChartJS.register( ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend);
+
+export const options = {
+  elements: {
+    bar: {
+      borderRadius: 30,
+      borderSkipped: false,
+      barPercentage: 0.1
+    }
+  },
+  responsive: true,
+  scales: {
+    x: {
+      grid: {
+        display: false
+      }
+    },
+    y:{
+      ticks: {
+        stepSize: 100
+      }
+    }
+  },
+  plugins: {
+    legend: { display: false },
+    title: { display: false },
+    tooltip: { enabled: false },    
+  }
+};
+
+const labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+export const dataOverview = {
+  labels,
+  datasets: [
+    {
+      label: "Earnings",
+      data: [180, 350, 340, 240, 100, 250, 50, 290, 310, 190, 110, 290],
+      backgroundColor: "#1CB78D",
+      barThickness: 6
+    },
+    {
+      label: "Booking",
+      data: [100, 310, 240, 140, 370, 120, 220, 350, 160, 180, 330, 70],
+      backgroundColor: "#8DDBC6",
+      barThickness: 6
+    },
+    {
+      label: "User",
+      data: [50, 220, 340, 160, 230, 370, 190, 140, 330, 270, 210, 150],
+      backgroundColor: "#E8F8F4",
+      barThickness: 6
+    }
+  ]
+};
 
 const PartnerHotelDetail = (props) => {  
   const [isStatusApprove, setisStatusApprove] = useState(true)
@@ -44,26 +102,6 @@ interface HotelApprovedProps {
   isStatusApprove?: boolean
 }
 
-const PartnerHotelDetailHeader = (props: HotelApprovedProps) => {
-  return (
-    <div className="admin-partner__detail-header">
-      <div className="container">
-        <div className="admin-partner__detail-header-row">
-          <Link href="/admin/partner/hotel" className="admin-partner__detail-header-back">
-            <SVGIcon src={Icons.ArrowLeft} className="admin-partner__detail-header-back--icon" width={20} height={20}/>
-            <h4 className="">Hotel Details</h4>
-          </Link>
-          {!props.isStatusApprove && (
-          <div className="admin-partner__detail-header-buttons">
-            <button type="button" className="btn btn-sm btn-danger" >Reject</button>
-            <button type="button" className="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#confirmationModal" >Approve</button>
-          </div>
-          )}
-        </div>
-      </div>
-    </div>
-  )
-}
 
 const PartnerHotelDetailContent = (props: HotelApprovedProps) => {
   const tabs = {
@@ -125,8 +163,7 @@ const PartnerHotelDetailContent = (props: HotelApprovedProps) => {
         </div>        
         {(selectedTab === 'Overview') && (
           <div className="admin-partner__detail-content__tab-content">          
-            <HotelDetailsDescription />
-            <HotelDetailsMoreInformation />
+            <HotelDetailsDescription />            
           </div>
         )}
         {(selectedTab === 'Location') && (
@@ -218,31 +255,34 @@ const PartnerHotelDetailContent = (props: HotelApprovedProps) => {
   )
 }
 
-const HotelDetailsImagery = () => {
-  return (
-    <div className="hotel-details__imagery">
-      <BlurPlaceholderImage src={hotelImagery1} alt="Trending City" width={644} height={468} />
-      <div className="hotel-details__imagery-src">
-        <BlurPlaceholderImage src={hotelImagery2} alt="Trending City" width={230} height={230} />
-        <BlurPlaceholderImage src={hotelImagery3} alt="Trending City" width={230} height={230} />
-        <BlurPlaceholderImage src={hotelImagery4} alt="Trending City" width={230} height={230} />
-        <BlurPlaceholderImage src={hotelImagery5} alt="Trending City" width={230} height={230} />
-      </div>
-    </div>
-  )
-}
-
 const HotelDetailsDescription = () => {
+  const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
   return (
-    <div className="hotel-details__desc">
-      <div className="hotel-details__desc-right">
-        <p className="hotel-details__desc-left-title">Description</p>
-        <p className="hotel-details__desc-left-description">
-          Ideally located in the prime touristic area of Ajyad, ZamZam Pullman Makkah Hotel promises a relaxing and wonderful visit.
-          Featuring a complete list of amenities, guests will find their stay at the property a comfortable one. 24-hour room service,
-          free ... <span className="hotel-details__desc-left-description--button">Read more</span>
-        </p>
-      </div>      
+    <div className="hotel-details__information admin-partner__detail-content__inner">
+      <div className="hotel-details__information-header">
+        <h4>Total Revenue</h4>
+        <div className="custom-dropdown">
+          <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
+            <SVGIcon src={Icons.Filter} width={20} height={20} />
+            <div style={{ whiteSpace: "nowrap" }}>This Month</div>
+            <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+          </div>
+          <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-partner__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>                    
+            <div className="custom-dropdown-menu__options">
+              <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
+                Today
+              </Link>
+              <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
+                This Week
+              </Link>                      
+              <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
+                This Month
+              </Link>                      
+            </div>
+          </DropdownMenu>
+        </div>
+      </div>
+      <Bar options={options} data={dataOverview} />      
     </div>
   )
 }
@@ -582,7 +622,7 @@ const HotelDetailsLocation = () => {
   return (
     <div className="hotel-details__location">
       <h4>Location</h4>
-      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d237685.0692940347!2d39.70646057504093!3d21.43595714304669!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c21b4ced818775%3A0x98ab2469cf70c9ce!2sMekkah%20Arab%20Saudi!5e0!3m2!1sid!2sid!4v1679911288419!5m2!1sid!2sid" width="1200" height="330" loading="lazy"></iframe>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d237685.0692940347!2d39.70646057504093!3d21.43595714304669!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c21b4ced818775%3A0x98ab2469cf70c9ce!2sMekkah%20Arab%20Saudi!5e0!3m2!1sid!2sid!4v1679911288419!5m2!1sid!2sid" height="330" loading="lazy"></iframe>
       <div className="hotel-details__location-details">
         <div className="hotel-details__location-details-header">
           <p className="hotel-details__location-details-name">Mecca, Makkah Province, Saudi Arabia</p>
@@ -591,6 +631,7 @@ const HotelDetailsLocation = () => {
             <p>Abraj Al Bait Complex, King Abdel Aziz Endowment</p>
           </div>
         </div>
+        <Link href="#" className="btn btn-sm btn-success admin-partner__detail-hotel__content-buttons">Open in Google maps</Link>
       </div>
     </div>
   )
