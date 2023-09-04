@@ -13,6 +13,7 @@ import { Images } from "@/types/enums"
 import { format } from 'date-fns';
 import moment from "moment"
 import { callAPI } from "@/lib/axiosHelper"
+import { number } from "yup"
 
 
 export default function PartnerHotel() {
@@ -24,140 +25,94 @@ export default function PartnerHotel() {
 
   //For Tabs
   const [tabs, setTabs] = useState({
-    'All': [
-      { id: '01', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '0', lastActive: '2min', linkURL: '#' },
-      { id: '02', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '1', lastActive: '2min', linkURL: '#' },
-      { id: '03', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '0', lastActive: '2min', linkURL: '#' },
-      { id: '04', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '1', lastActive: '2min', linkURL: '#' },
-      { id: '05', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '3', lastActive: '2min', linkURL: '#' },
-      { id: '06', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '2', lastActive: '2min', linkURL: '#' },
-      { id: '07', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '1', lastActive: '2min', linkURL: '#' },
-      { id: '08', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '3', lastActive: '2min', linkURL: '#' },
-    ],
-    'Need Review': [
-      { id: '01', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '0', lastActive: '2min', linkURL: '#' },
-      { id: '02', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '0', lastActive: '2min', linkURL: '#' },
-      { id: '03', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '0', lastActive: '2min', linkURL: '#' },
-      { id: '04', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '0', lastActive: '2min', linkURL: '#' },
-      { id: '05', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '0', lastActive: '2min', linkURL: '#' },
-      { id: '06', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '0', lastActive: '2min', linkURL: '#' },
-      { id: '07', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '0', lastActive: '2min', linkURL: '#' },
-      { id: '08', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '0', lastActive: '2min', linkURL: '#' },
-    ],
-    'Active': [
-      { id: '01', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '1', lastActive: '2min', linkURL: '#' },
-      { id: '02', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '1', lastActive: '2min', linkURL: '#' },
-      { id: '03', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '1', lastActive: '2min', linkURL: '#' },
-      { id: '04', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '1', lastActive: '2min', linkURL: '#' },
-      { id: '05', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '1', lastActive: '2min', linkURL: '#' },
-      { id: '06', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '1', lastActive: '2min', linkURL: '#' },
-      { id: '07', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '1', lastActive: '2min', linkURL: '#' },
-      { id: '08', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '1', lastActive: '2min', linkURL: '#' },
-    ],
-    'Not Active': [
-      { id: '01', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '2', lastActive: '2min', linkURL: '#' },
-      { id: '02', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '2', lastActive: '2min', linkURL: '#' },
-      { id: '03', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '2', lastActive: '2min', linkURL: '#' },
-      { id: '04', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '2', lastActive: '2min', linkURL: '#' },
-      { id: '05', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '2', lastActive: '2min', linkURL: '#' },
-      { id: '06', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '2', lastActive: '2min', linkURL: '#' },
-      { id: '07', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '2', lastActive: '2min', linkURL: '#' },
-      { id: '08', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '2', lastActive: '2min', linkURL: '#' },
-    ],
-    'Declined': [
-      { id: '01', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '3', lastActive: '2min', linkURL: '#' },
-      { id: '02', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '3', lastActive: '2min', linkURL: '#' },
-      { id: '03', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '3', lastActive: '2min', linkURL: '#' },
-      { id: '04', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '3', lastActive: '2min', linkURL: '#' },
-      { id: '05', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '3', lastActive: '2min', linkURL: '#' },
-      { id: '06', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '3', lastActive: '2min', linkURL: '#' },
-      { id: '07', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '3', lastActive: '2min', linkURL: '#' },
-      { id: '08', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '3', lastActive: '2min', linkURL: '#' },
-    ]
+    'All': [],
+    'Need Review': [],
+    'Active': [],
+    'Not Active': [],
+    'Declined': []
   });
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
   const [dataHotel, setDataHotel] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const itemsPerPage = 10; // Number of items per page
 
   useEffect(() => {
-    // Check if personalData or hotelData is already available
-    if (dataHotel) return;
-    const fetchDataDeparture = async () => {
-      const payload = {
-        status: null,
-        show_per_page: 100
-      }
+    fetchData(currentPage);
+  }, [currentPage]); // Trigger the fetch when the currentPage changes
 
-      try {
-        const { status, data, ok, error } = await callAPI('/admin-hotel-business/hotel-partner', 'POST', payload, true)
-        console.log(status, data, ok, error)
-        setDataHotel(data);
-        
-        const hotelData = data.partner.data;
-        const updatedTabs = {
-          'All': hotelData.map(hotel => ({
-            id: hotel.id_hotel,
-            businessName: hotel.property_name,
-            ownerName: 'John Doe', // Example owner name
-            location: `${hotel.city}, ${hotel.country}`,
-            type: 'Hotel',
-            status: Math.floor(Math.random() * 4), // Assuming customer_rating indicates active status
-            lastActive: '2min', // Example last active time
-            linkURL: '/admin/partner/hotel' // Example link URL
-          })),
-          'Need Review': hotelData.map(hotel => ({
-            id: hotel.id_hotel,
-            businessName: hotel.property_name,
-            ownerName: 'John Doe', // Example owner name
-            location: `${hotel.city}, ${hotel.country}`,
-            type: 'Hotel',
-            status: 0, // Assuming customer_rating indicates active status
-            lastActive: '2min', // Example last active time
-            linkURL: '/admin/partner/hotel' // Example link URL
-          })),
-          'Active': hotelData.map(hotel => ({
-            id: hotel.id_hotel,
-            businessName: hotel.property_name,
-            ownerName: 'John Doe', // Example owner name
-            location: `${hotel.city}, ${hotel.country}`,
-            type: 'Hotel',
-            status: 1, // Assuming customer_rating indicates active status
-            lastActive: '2min', // Example last active time
-            linkURL: '/admin/partner/hotel' // Example link URL
-          })),
-          'Not Active': hotelData.map(hotel => ({
-            id: hotel.id_hotel,
-            businessName: hotel.property_name,
-            ownerName: 'John Doe', // Example owner name
-            location: `${hotel.city}, ${hotel.country}`,
-            type: 'Hotel',
-            status: 2, // Assuming customer_rating indicates active status
-            lastActive: '2min', // Example last active time
-            linkURL: '/admin/partner/hotel' // Example link URL
-          })),
-          'Declined': hotelData.map(hotel => ({
-            id: hotel.id_hotel,
-            businessName: hotel.property_name,
-            ownerName: 'John Doe', // Example owner name
-            location: `${hotel.city}, ${hotel.country}`,
-            type: 'Hotel',
-            status: 3, // Assuming customer_rating indicates active status
-            lastActive: '2min', // Example last active time
-            linkURL: '/admin/partner/hotel' // Example link URL
-          })),
-        };
-    
-        setTabs(updatedTabs);
-        console.log("Updated Tabs : ", updatedTabs);
-        setLoading(false);
-      } catch (error) {
-        setError(error);
-        setLoading(false);
-        console.log(error)
-      }
+  const fetchData = async (page) => {
+    const payloadAll = {
+      status: null,
+      show_per_page: itemsPerPage
     };
-    fetchDataDeparture();
-  }, []);
+    const payloadNeedReview = {
+      status: 0,
+      show_per_page: itemsPerPage
+    };
+    const payloadNotActive = {
+      status: 1,
+      show_per_page: itemsPerPage
+    };
+    const payloadActive = {
+      status: 2,
+      show_per_page: itemsPerPage
+    };
+    const payloadDeclined = {
+      status: 3,
+      show_per_page: itemsPerPage
+    };
+
+    try {
+      // Fetch data for all tabs using Promise.all
+      const [dataAll, dataNeedReview, dataActive, dataNotActive, dataDeclined] = await Promise.all([
+        callAPI(`/admin-hotel-business/hotel-partner?page=${page}`, 'POST', payloadAll, true),
+        callAPI(`/admin-hotel-business/hotel-partner?page=${page}`, 'POST', payloadNeedReview, true),
+        callAPI(`/admin-hotel-business/hotel-partner?page=${page}`, 'POST', payloadActive, true),
+        callAPI(`/admin-hotel-business/hotel-partner?page=${page}`, 'POST', payloadNotActive, true),
+        callAPI(`/admin-hotel-business/hotel-partner?page=${page}`, 'POST', payloadDeclined, true),
+      ]);
+
+      setDataHotel(dataAll.data);
+      // Process data for each tab
+      const updatedTabs = {
+        'All': formatHotelData(dataAll.data.partner.data),
+        'Need Review': formatHotelData(dataNeedReview.data.partner.data),
+        'Active': formatHotelData(dataActive.data.partner.data),
+        'Not Active': formatHotelData(dataNotActive.data.partner.data),
+        'Declined': formatHotelData(dataDeclined.data.partner.data),
+      };
+
+      // Calculate the total number of pages based on the total count and items per page
+      const totalCount = dataAll.data.partner.total; // You can choose any of the data objects; they should have the same total count.
+      const totalPages = Math.ceil(totalCount / itemsPerPage);
+      // Set the total pages in the state
+      setTotalPages(totalPages);
+
+      setTabs(updatedTabs);
+      setLoading(false);
+    } catch (error) {
+      setError(error);
+      setLoading(false);
+      console.log(error);
+    }
+  };
+  
+  const formatHotelData = (hotelData) => {
+    return hotelData.map((hotel, index) => ({
+      number: index + 1,
+      id: hotel.id_hotel,
+      businessName: hotel.property_name,
+      ownerName: 'John Doe',
+      location: `${hotel.city}, ${hotel.country}`,
+      type: 'Hotel',
+      status: Math.floor(Math.random() * 4),
+      lastActive: '2min',
+      linkURL: '/admin/partner/hotel'
+    }));
+  };
+
 
   if (loading) {
     return <div>Loading...</div>;
@@ -242,6 +197,38 @@ export default function PartnerHotel() {
               </div>
             </div>
           </div>
+          <nav aria-label="Page navigation example">
+            <div className="search-transfer__pagination">
+              <div className="pagination">
+                <button
+                  type="button"
+                  className="pagination__button pagination__button--arrow"
+                  onClick={() => setCurrentPage(currentPage - 1)}
+                  disabled={currentPage === 1}
+                >
+                  <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
+                </button>
+                {Array.from({ length: totalPages }, (_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    className={`pagination__button ${i + 1 === currentPage ? 'active' : ''}`}
+                    onClick={() => setCurrentPage(i + 1)}
+                  >
+                    {i + 1}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  className="pagination__button pagination__button--arrow"
+                  onClick={() => setCurrentPage(currentPage + 1)}
+                  disabled={currentPage === totalPages}
+                >
+                  <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
+                </button>
+              </div>
+            </div>
+          </nav>
         </div>
       </AdminLayout>
     </Layout>
@@ -253,6 +240,7 @@ interface PartnerSummaryProps {
 }
 const PartnerSummary = (props: PartnerSummaryProps) => {
   const { partnerData } = props;
+  console.log('partnerData : ', partnerData);
   return(
     <div className="admin-partner__summary">
       <div className="admin-partner__summary-box">
@@ -299,6 +287,7 @@ const PartnerSummary = (props: PartnerSummaryProps) => {
 }
 
 interface PartnerListProps {
+  number: number,
   id: string,
   businessName: string,
   ownerName: string,
@@ -309,12 +298,12 @@ interface PartnerListProps {
   linkURL: string,
 }
 const PartnerList = (props: PartnerListProps) => {
-  const { id, businessName, ownerName, location, type, status, lastActive, linkURL } = props
+  const { number, id, businessName, ownerName, location, type, status, lastActive, linkURL } = props
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
   return(
     <tr className="admin-partner__table-list">
-      <td>{id}</td>
+      <td>{number}</td>
       <td>{businessName}</td>
       <td>{ownerName}</td>
       <td>
