@@ -138,10 +138,15 @@
       gap: toRem(16);
     }
   }
+  &__list-item__status-wrapper{
+    max-width: 84px;
+    width: 100%
+  }
   &__list-item__header{
     @include flex(row, flex-start);
     gap: toRem(16);
     max-width: toRem(380);
+    width: 100%;
   }
   &__list-item__header-image{
     border-radius: toRem(8);

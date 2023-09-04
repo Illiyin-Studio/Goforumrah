@@ -1,14 +1,29 @@
 import Layout from "@/components/layout"
 import AdminLayout from "@/components/admin/layout"
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { useRouter } from 'next/router'
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
 import Link from "next/link"
+import { BlurPlaceholderImage } from "@/components/elements/images"
+import { StaticImageData } from "next/image"
+import useFetch from "@/hooks/useFetch"
+import { Images } from "@/types/enums"
+import { format } from 'date-fns';
+import moment from "moment"
+import { callAPI } from "@/lib/axiosHelper"
 
 
 export default function PartnerHotel() {
-  const tabs = {
+  const router = useRouter();
+  // Retrive Data from API
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const hotelStatus = ['Need Review', 'Active', 'Not Active', 'Declined'];
+
+  //For Tabs
+  const [tabs, setTabs] = useState({
     'All': [
       { id: '01', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '0', lastActive: '2min', linkURL: '#' },
       { id: '02', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '1', lastActive: '2min', linkURL: '#' },
@@ -59,16 +74,107 @@ export default function PartnerHotel() {
       { id: '07', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '3', lastActive: '2min', linkURL: '#' },
       { id: '08', businessName: 'Sheraton Makkah Jabal Al Kaaba Hotel', ownerName:'John Doe', location: 'Riyadh, Saudi Arabia', type: 'Hotel', status: '3', lastActive: '2min', linkURL: '#' },
     ]
-  }
+  });
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
+  const [dataHotel, setDataHotel] = useState(null);
+
+  useEffect(() => {
+    // Check if personalData or hotelData is already available
+    if (dataHotel) return;
+    const fetchDataDeparture = async () => {
+      const payload = {
+        status: null,
+        show_per_page: 100
+      }
+
+      try {
+        const { status, data, ok, error } = await callAPI('/admin-hotel-business/hotel-partner', 'POST', payload, true)
+        console.log(status, data, ok, error)
+        setDataHotel(data);
+        
+        const hotelData = data.partner.data;
+        const updatedTabs = {
+          'All': hotelData.map(hotel => ({
+            id: hotel.id_hotel,
+            businessName: hotel.property_name,
+            ownerName: 'John Doe', // Example owner name
+            location: `${hotel.city}, ${hotel.country}`,
+            type: 'Hotel',
+            status: Math.floor(Math.random() * 4), // Assuming customer_rating indicates active status
+            lastActive: '2min', // Example last active time
+            linkURL: '/admin/partner/hotel' // Example link URL
+          })),
+          'Need Review': hotelData.map(hotel => ({
+            id: hotel.id_hotel,
+            businessName: hotel.property_name,
+            ownerName: 'John Doe', // Example owner name
+            location: `${hotel.city}, ${hotel.country}`,
+            type: 'Hotel',
+            status: 0, // Assuming customer_rating indicates active status
+            lastActive: '2min', // Example last active time
+            linkURL: '/admin/partner/hotel' // Example link URL
+          })),
+          'Active': hotelData.map(hotel => ({
+            id: hotel.id_hotel,
+            businessName: hotel.property_name,
+            ownerName: 'John Doe', // Example owner name
+            location: `${hotel.city}, ${hotel.country}`,
+            type: 'Hotel',
+            status: 1, // Assuming customer_rating indicates active status
+            lastActive: '2min', // Example last active time
+            linkURL: '/admin/partner/hotel' // Example link URL
+          })),
+          'Not Active': hotelData.map(hotel => ({
+            id: hotel.id_hotel,
+            businessName: hotel.property_name,
+            ownerName: 'John Doe', // Example owner name
+            location: `${hotel.city}, ${hotel.country}`,
+            type: 'Hotel',
+            status: 2, // Assuming customer_rating indicates active status
+            lastActive: '2min', // Example last active time
+            linkURL: '/admin/partner/hotel' // Example link URL
+          })),
+          'Declined': hotelData.map(hotel => ({
+            id: hotel.id_hotel,
+            businessName: hotel.property_name,
+            ownerName: 'John Doe', // Example owner name
+            location: `${hotel.city}, ${hotel.country}`,
+            type: 'Hotel',
+            status: 3, // Assuming customer_rating indicates active status
+            lastActive: '2min', // Example last active time
+            linkURL: '/admin/partner/hotel' // Example link URL
+          })),
+        };
+    
+        setTabs(updatedTabs);
+        console.log("Updated Tabs : ", updatedTabs);
+        setLoading(false);
+      } catch (error) {
+        setError(error);
+        setLoading(false);
+        console.log(error)
+      }
+    };
+    fetchDataDeparture();
+  }, []);
+
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  if (error) {
+    return {
+      notFound: true,
+    }
+  }
 
   return (
     <Layout>
       <AdminLayout pageTitle="Hotel Partner">
         <div className="container">
           <div className="admin-partner">
-            <PartnerSummary />
+            <PartnerSummary partnerData={dataHotel} />
             <div className="admin-partner__wrapper">
               <div className="admin-partner__header">
                 <div className="admin-partner__header-split">
@@ -142,7 +248,11 @@ export default function PartnerHotel() {
   )
 }
 
-const PartnerSummary = () => {
+interface PartnerSummaryProps {
+  partnerData: any
+}
+const PartnerSummary = (props: PartnerSummaryProps) => {
+  const { partnerData } = props;
   return(
     <div className="admin-partner__summary">
       <div className="admin-partner__summary-box">
@@ -151,9 +261,9 @@ const PartnerSummary = () => {
           <SVGIcon src={Icons.Hotel} width={20} height={20} className="admin-partner__summary-header-icon" />
         </div>
         <div className="admin-partner__summary-row">
-          <p className="admin-partner__summary-content-value">302</p>
+          <p className="admin-partner__summary-content-value">{partnerData?.listed_partner}</p>
           <div className="admin-partner__summary-content-recap admin-partner__summary-content-recap--success">
-            <p className="admin-partner__summary-content-recap--text">20%</p>
+            <p className="admin-partner__summary-content-recap--text">{partnerData?.listed_partner_percentage}%</p>
             <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-partner__summary-header-icon" />
           </div>
         </div>
@@ -164,9 +274,9 @@ const PartnerSummary = () => {
           <SVGIcon src={Icons.UserPlus} width={20} height={20} className="admin-partner__summary-header-icon" />
         </div>
         <div className="admin-partner__summary-row">
-          <p className="admin-partner__summary-content-value">182</p>
+          <p className="admin-partner__summary-content-value">{partnerData?.new_partner}</p>
           <div className="admin-partner__summary-content-recap admin-partner__summary-content-recap--success">
-            <p className="admin-partner__summary-content-recap--text">20%</p>
+            <p className="admin-partner__summary-content-recap--text">{partnerData?.new_partner_percentage}%</p>
             <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-partner__summary-header-icon" />
           </div>
         </div>
@@ -177,9 +287,9 @@ const PartnerSummary = () => {
           <SVGIcon src={Icons.UserFocus} width={20} height={20} className="admin-partner__summary-header-icon" />
         </div>
         <div className="admin-partner__summary-row">
-          <p className="admin-partner__summary-content-value">200</p>
+          <p className="admin-partner__summary-content-value">{partnerData?.active_partner}</p>
           <div className="admin-partner__summary-content-recap admin-partner__summary-content-recap--success">
-            <p className="admin-partner__summary-content-recap--text">20%</p>
+            <p className="admin-partner__summary-content-recap--text">{partnerData?.active_partner_percentage}%</p>
             <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-partner__summary-header-icon" />
           </div>
         </div>
@@ -195,7 +305,7 @@ interface PartnerListProps {
   location: string,
   lastActive: string,  
   type: string,
-  status: string,
+  status: number,
   linkURL: string,
 }
 const PartnerList = (props: PartnerListProps) => {
@@ -215,16 +325,16 @@ const PartnerList = (props: PartnerListProps) => {
       </td>
       <td>{type}</td>
       <td>
-        {(status === '0') && (
+        {(status === 0) && (
           <div className="admin-partner__table-status admin-partner__table-status--waiting">Need Review</div>
         )}  
-        {(status === '1') && (
+        {(status === 1) && (
           <div className="admin-partner__table-status admin-partner__table-status--paid">Active</div>
         )}
-        {(status === '2') && (
+        {(status === 2) && (
           <div className="admin-partner__table-status admin-partner__table-status--ongoing">Not Active</div>
         )}
-        {(status === '3') && (
+        {(status === 3) && (
           <div className="admin-partner__table-status admin-partner__table-status--canceled">Declined</div>
         )}
       </td>
