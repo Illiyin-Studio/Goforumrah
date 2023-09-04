@@ -26,7 +26,8 @@ const BookingHotelDetails = (props) => {
   const [isStatusCompleted, setIsStatusCompleted] = useState(false)
   const { data: session, status } = useSession()
   const router = useRouter()
-  const id_hotel_booking  = props.id ?? null;
+  const { id } = router.query;
+  const id_hotel_booking  = props.id ?? id;
   const idHotelBooking = id_hotel_booking;
   const id_customer = session?.user.id;
   const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled']

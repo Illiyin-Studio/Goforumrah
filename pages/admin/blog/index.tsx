@@ -22,13 +22,13 @@ export default function PartnerHotel() {
     'All': [],
     'Draft': [],
     'Schedule': [],
-    'Published': [],    
+    'Published': [],
   }
 
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
   // const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
-  
-  const {loading, data, ok, error} = useFetch('/blog/show', 'POST', null, false) 
+
+  const { loading, data, ok, error } = useFetch('/blog/show', 'POST', null, false)
 
   const [currentPage, setCurrentPage] = useState(1)
   const [postPerPage] = useState(4)
@@ -44,7 +44,7 @@ export default function PartnerHotel() {
       <Layout>
         <AdminLayout pageTitle="Blog Post">
           <div className="container">
-            <div className="admin-blog">            
+            <div className="admin-blog">
               <div className="admin-blog__wrapper">
                 <div className="admin-blog__header">
                   <div className="admin-blog__header-split">
@@ -52,7 +52,7 @@ export default function PartnerHotel() {
                       {Object.keys(tabs).map((tab, index) => (
                         <button
                           key={index}
-                          className={`btn ${ tab === selectedTab ? 'active' : ''}`}
+                          className={`btn ${tab === selectedTab ? 'active' : ''}`}
                           onClick={() => setSelectedTab(tab)}>
                           {tab}
                         </button>
@@ -63,9 +63,9 @@ export default function PartnerHotel() {
                       <input type="text" className="form-control" placeholder="Search" onChange={(e) => setSearch(e.target.value)} />
                       <SVGIcon src={Icons.Search} width={20} height={20} />
                     </div>
-                  </div>                
+                  </div>
                   <button type="button" className="btn btn-sm btn-outline-success">
-                    <SVGIcon src={Icons.Plus} width={20} height={20} className="" />                
+                    <SVGIcon src={Icons.Plus} width={20} height={20} className="" />
                     Add New
                   </button>
                 </div>       
@@ -92,13 +92,13 @@ export default function PartnerHotel() {
           </div>
         </AdminLayout>
       </Layout>
-    )  
+    )
   }
 }
 
-const PartnerList = ({title, category, thumbnail, published, status}) => {
+const PartnerList = ({ title, category, thumbnail, published, status }) => {
 
-  return(
+  return (
     <div className="admin-blog__list-item">
       <div className="admin-blog__list-item__header">
         <BlurPlaceholderImage className="admin-blog__list-item__header-image" alt="profilePhoto" src={thumbnail} width={80} height={80} />
@@ -135,13 +135,13 @@ const PartnerList = ({title, category, thumbnail, published, status}) => {
           )}
         {status === 1 && (
           <span className="admin-blog__list-item__status admin-blog__list-item__status--published">Published</span>
-        )}        
+        )}
       </div>
       <div className="admin-blog__list-item__action">
-          <button className="admin-blog__list-item__action-delete">
-            <SVGIcon src={Icons.Trash} width={16} height={16} className="" />
-          </button>
-          <Link href="/admin/blog/detail" className="btn btn-outline-success">Edit</Link>
+        <button className="admin-blog__list-item__action-delete">
+          <SVGIcon src={Icons.Trash} width={16} height={16} className="" />
+        </button>
+        <Link href="/admin/blog/detail" className="btn btn-outline-success">Edit</Link>
       </div>
     </div>
   )
@@ -190,6 +190,6 @@ const Pagination = ({data, totalPosts, currentPage, postPerPage, setCurrentPage 
       </div>
       
     </nav>
-    
+
   )
 }
