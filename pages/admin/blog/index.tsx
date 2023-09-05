@@ -18,17 +18,6 @@ import moment from "moment"
 
 
 export default function PartnerHotel() {
-  const tabs = {
-    'All': [],
-    'Draft': [],
-    'Schedule': [],
-    'Published': [],    
-  }
-
-  const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
-  // const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
-  
-  const {loading, data, ok, error} = useFetch('/blog/show', 'POST', null, false) 
 
   const [currentPage, setCurrentPage] = useState(1)
   const [postPerPage] = useState(4)
@@ -36,9 +25,31 @@ export default function PartnerHotel() {
   const indexOfFirstPost = indexOfLastPost - postPerPage
   const [search, setSearch] = useState('')
 
-  if (ok) {
+  const tabs = {
+    'All': [],
+    'Draft': [],
+    'Published': [],
+    'Schedule': [],    
+  }
 
-    const currentPosts = data.slice(indexOfFirstPost, indexOfLastPost)
+  // const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
+  const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
+  // const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
+  
+  const {loading, data : blogsData, ok, error} = useFetch('/blog/show', 'POST', null, false) 
+
+  if (ok) {
+    
+    const currentPosts = blogsData.slice(indexOfFirstPost, indexOfLastPost)
+
+    const filteredBlogs = blogsData.filter((item) => {
+      return (
+        (selectedTab === 'Draft' && item.featured === 0) ||
+        (selectedTab === 'Published' && item.featured === 1)
+      ) && (search.toLocaleLowerCase() === '' || item.title.toLowerCase().includes(search));
+    })
+
+    const currentFilteredBlogs = filteredBlogs.slice(indexOfFirstPost, indexOfLastPost)
 
     return (
       <Layout>
@@ -71,21 +82,34 @@ export default function PartnerHotel() {
                 </div>       
         
                 <div className="admin-blog__list">
-                  {search === '' 
+                  {/* {currentPosts.map(item => (
+                    item.featured == 1
+                      ? <PartnerList key={item.id_blog} title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured}/>
+                      : 'Data tidak ada'
+                  ))
+                  } */}
+                  {search === '' && selectedTab === 'All'
                     ? currentPosts.map(item => (
-                      <PartnerList title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured}/>
+                      <PartnerList key={item.id_blog} title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured}/>
                     )) 
-                    : data
+                    : currentFilteredBlogs
                       .filter((item) => {
                         return search.toLocaleLowerCase() === ''
                           ? item
                           : item.title.toLowerCase().includes(search)
                         })
                       .map(item => (
-                        <PartnerList title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured}/>
+                        item.featured == 0 && selectedTab === 'Draft'
+                        ? <PartnerList key={item.id_blog} title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured}/>
+                        : item.featured == 1 && selectedTab === 'Published'
+                        ? <PartnerList key={item.id_blog} title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured}/>
+                        : ''
                       ))
-                  }
-                  <Pagination totalPosts={data.length} data={data} currentPage={currentPage} postPerPage={postPerPage} setCurrentPage={setCurrentPage} />
+                    }
+                    { selectedTab === 'All'
+                      ?<Pagination totalPosts={blogsData.length} data={blogsData} currentPage={currentPage} postPerPage={postPerPage} setCurrentPage={setCurrentPage} />
+                      :<Pagination totalPosts={filteredBlogs.length} data={filteredBlogs} currentPage={currentPage} postPerPage={postPerPage} setCurrentPage={setCurrentPage} />
+                    }
                 </div>
               </div>
             </div>
