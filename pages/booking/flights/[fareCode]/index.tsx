@@ -164,6 +164,15 @@ export default function Page({
 
   const [agreement, setAgreement] = useState<boolean>(false)
 
+  const [tktTimeLimit, setTktTimeLimit] = useState<string>()
+
+  useEffect(() => {
+    if (tktTimeLimit) {
+      localStorage.setItem('tktTimeLimit', tktTimeLimit)
+    }
+  }, [tktTimeLimit])
+
+
   // Submit and validate whether is valid or invalid
   // We will need more logic because of step method & grouped form
   const onFormSubmit = async (values) => {
@@ -234,6 +243,7 @@ export default function Page({
 
 
     if (ok && response?.Data && response?.Data?.UniqueID && response?.Success) {
+      if (response?.Data?.TktTimeLimit) setTktTimeLimit(response.Data.TktTimeLimit)
       router.push(router.asPath + '/' + response.Data.UniqueID)
     } else {
       setError(response?.Message || error || 'Unknown error')
