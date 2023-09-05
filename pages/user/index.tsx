@@ -7,16 +7,36 @@ import SVGIcon from '@/components/elements/icons'
 import { Icons, Images, Services } from '@/types/enums'
 import ManageCard from '@/components/pages/manage/manageCard'
 import { useSession } from 'next-auth/react'
-import { callAPI } from '@/lib/axiosHelper'
+import { callAPI, callMystiflyAPI } from '@/lib/axiosHelper'
 import moment from 'moment'
 
 const MyBooking = () => {
   const { data: session, status } = useSession()
 
   const [loading, setLoading] = useState<boolean>(true)
+  const [mystiflyBookings, setMystiflyBookings] = useState<any[]>([])
+  // TODO: Get the mystifly MFRef IDs from our database
+  const [mystiflyBookingIDs, setMystiflyBookingIDs] = useState<string[]>(['MF24151823'])
   const [hotelBookings, setHotelBookings] = useState<any[]>([])
   const [carBookings, setCarBookings] = useState<any[]>([])
   const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled']
+
+  useEffect(() => {
+    if (!mystiflyBookingIDs.length) return
+
+    (async () => {
+      const bookings = await Promise.all(mystiflyBookingIDs.map(async (MFRef) => {
+        const { ok, data, status, error } = await callMystiflyAPI({
+          url: 'https://restapidemo.myfarebox.com/api/TripDetails/' + MFRef,
+          method: 'GET'
+        })
+
+        return ok && data?.Data ? data.Data : null
+      }).filter((value) => value))
+
+      setMystiflyBookings(bookings)
+    })()
+  }, [mystiflyBookingIDs])
 
   useEffect(() => {
     setLoading(true)
@@ -68,9 +88,6 @@ const MyBooking = () => {
     })()
   }, [status])
 
-  console.log(hotelBookings);
-
-
   return (
     <Layout>
       <Navbar showCurrency={true} />
@@ -104,6 +121,28 @@ const MyBooking = () => {
               </div>
             </div>
             <div className="search-hotel__content-list">
+              {!!mystiflyBookings.length && mystiflyBookings.map((data, index) => {
+                const itineraries = data?.TripDetailsResult?.TravelItinerary?.Itineraries[0]?.ItineraryInfo?.ReservationItems
+
+                return (
+                  <ManageCard
+                    key={index}
+                    type={Services.Flights}
+                    image={Images.Placeholder}
+                    orderId={data?.TripDetailsResult?.TravelItinerary?.MFRef || ''}
+                    name={{ from: data?.TripDetailsResult?.TravelItinerary?.Origin || '', to: data?.TripDetailsResult?.TravelItinerary?.Destination || '' }}
+                    status={data?.TripDetailsResult?.TravelItinerary?.BookingStatus || ''}
+                    tenant={itineraries.length ? itineraries.map((itinerary) => itinerary?.MarketingAirlineCode || itinerary?.OperatingAirlineCode || null).filter((value, index, array) => value && array.indexOf(value) === index).join(', ') : ''}
+                    desc={{
+                      date: (itineraries.length && itineraries[0]?.DepartureDateTime) ? moment(itineraries[0].DepartureDateTime).format('ddd, DD MMM YYYY') : '',
+                      time: (itineraries.length && itineraries[0]?.DepartureDateTime) ? moment(itineraries[0].DepartureDateTime).format('HH:mm') : '',
+                      people: data?.TripDetailsResult?.TravelItinerary?.PassengerInfos?.length ? `${data?.TripDetailsResult?.TravelItinerary?.PassengerInfos?.length} passenger` : '',
+                    }}
+                    linkURL="#"
+                  />
+                )
+              })}
+
               {hotelBookings.map((item, index) => (
                 <ManageCard
                   key={index}
@@ -122,6 +161,7 @@ const MyBooking = () => {
                   linkURL="#"
                 />
               ))}
+
               {carBookings.map((item, index) => (
                 <ManageCard
                   key={index}
