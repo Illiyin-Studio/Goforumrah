@@ -1,6 +1,6 @@
 import Layout from "@/components/layout"
 import AdminLayout from "@/components/admin/layout"
-import { useEffect, useState } from "react"
+import { useEffect, useState, useMemo } from "react"
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
@@ -11,9 +11,6 @@ import useFetch from "@/hooks/useFetch"
 import { Images } from "@/types/enums"
 import { format } from 'date-fns';
 import blogThumbnail1 from '@/assets/images/blog_thumbnail_1.png'
-import blogThumbnail2 from '@/assets/images/blog_thumbnail_2.png'
-import blogThumbnail3 from '@/assets/images/blog_thumbnail_3.png'
-import blogThumbnail4 from '@/assets/images/blog_thumbnail_4.png'
 import moment from "moment"
 
 
@@ -26,27 +23,24 @@ export default function PartnerHotel() {
   const [search, setSearch] = useState('')
 
   const tabs = {
-    'All': [],
-    'Draft': [],
-    'Published': [],
-    'Schedule': [],    
+    'All': null,
+    'Draft': 0,
+    'Published': 1,
+    'Schedule': 2,
   }
 
-  // const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
-  // const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
-  
-  const {loading, data : blogsData, ok, error} = useFetch('/blog/show', 'POST', null, false) 
+
+  const { loading, data: blogsData, ok, error } = useFetch('/blog/show', 'POST', null, false)
 
   if (ok) {
-    
-    const currentPosts = blogsData.slice(indexOfFirstPost, indexOfLastPost)
 
     const filteredBlogs = blogsData.filter((item) => {
       return (
-        (selectedTab === 'Draft' && item.featured === 0) ||
-        (selectedTab === 'Published' && item.featured === 1)
-      ) && (search.toLocaleLowerCase() === '' || item.title.toLowerCase().includes(search));
+        selectedTab === 'All' || item.featured === tabs[selectedTab]
+      ) && (
+          search.toLocaleLowerCase() === '' || item.title.toLowerCase().includes(search)
+        );
     })
 
     const currentFilteredBlogs = filteredBlogs.slice(indexOfFirstPost, indexOfLastPost)
@@ -55,7 +49,7 @@ export default function PartnerHotel() {
       <Layout>
         <AdminLayout pageTitle="Blog Post">
           <div className="container">
-            <div className="admin-blog">            
+            <div className="admin-blog">
               <div className="admin-blog__wrapper">
                 <div className="admin-blog__header">
                   <div className="admin-blog__header-split">
@@ -63,7 +57,7 @@ export default function PartnerHotel() {
                       {Object.keys(tabs).map((tab, index) => (
                         <button
                           key={index}
-                          className={`btn ${ tab === selectedTab ? 'active' : ''}`}
+                          className={`btn ${tab === selectedTab ? 'active' : ''}`}
                           onClick={() => setSelectedTab(tab)}>
                           {tab}
                         </button>
@@ -74,55 +68,32 @@ export default function PartnerHotel() {
                       <input type="text" className="form-control" placeholder="Search" onChange={(e) => setSearch(e.target.value)} />
                       <SVGIcon src={Icons.Search} width={20} height={20} />
                     </div>
-                  </div>                
+                  </div>
                   <button type="button" className="btn btn-sm btn-outline-success">
-                    <SVGIcon src={Icons.Plus} width={20} height={20} className="" />                
+                    <SVGIcon src={Icons.Plus} width={20} height={20} className="" />
                     Add New
                   </button>
-                </div>       
-        
+                </div>
+
                 <div className="admin-blog__list">
-                  {/* {currentPosts.map(item => (
-                    item.featured == 1
-                      ? <PartnerList key={item.id_blog} title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured}/>
-                      : 'Data tidak ada'
-                  ))
-                  } */}
-                  {search === '' && selectedTab === 'All'
-                    ? currentPosts.map(item => (
-                      <PartnerList key={item.id_blog} title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured}/>
-                    )) 
-                    : currentFilteredBlogs
-                      .filter((item) => {
-                        return search.toLocaleLowerCase() === ''
-                          ? item
-                          : item.title.toLowerCase().includes(search)
-                        })
-                      .map(item => (
-                        item.featured == 0 && selectedTab === 'Draft'
-                        ? <PartnerList key={item.id_blog} title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured}/>
-                        : item.featured == 1 && selectedTab === 'Published'
-                        ? <PartnerList key={item.id_blog} title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured}/>
-                        : ''
-                      ))
-                    }
-                    { selectedTab === 'All'
-                      ?<Pagination totalPosts={blogsData.length} data={blogsData} currentPage={currentPage} postPerPage={postPerPage} setCurrentPage={setCurrentPage} />
-                      :<Pagination totalPosts={filteredBlogs.length} data={filteredBlogs} currentPage={currentPage} postPerPage={postPerPage} setCurrentPage={setCurrentPage} />
-                    }
+                  {currentFilteredBlogs.map(item => (
+                    <PartnerList key={item.id_blog} title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured} />
+                  ))}
+
+                  <Pagination totalPosts={filteredBlogs.length} data={filteredBlogs} currentPage={currentPage} postPerPage={postPerPage} setCurrentPage={setCurrentPage} />
                 </div>
               </div>
             </div>
           </div>
         </AdminLayout>
       </Layout>
-    )  
+    )
   }
 }
 
-const PartnerList = ({title, category, thumbnail, published, status}) => {
+const PartnerList = ({ title, category, thumbnail, published, status }) => {
 
-  return(
+  return (
     <div className="admin-blog__list-item">
       <div className="admin-blog__list-item__header">
         <BlurPlaceholderImage className="admin-blog__list-item__header-image" alt="profilePhoto" src={thumbnail} width={80} height={80} />
@@ -156,22 +127,22 @@ const PartnerList = ({title, category, thumbnail, published, status}) => {
         )}
         {status === 2 && (
           <span className="admin-blog__list-item__status admin-blog__list-item__status--scheduled">Scheduled</span>
-          )}
+        )}
         {status === 1 && (
           <span className="admin-blog__list-item__status admin-blog__list-item__status--published">Published</span>
-        )}        
+        )}
       </div>
       <div className="admin-blog__list-item__action">
-          <button className="admin-blog__list-item__action-delete">
-            <SVGIcon src={Icons.Trash} width={16} height={16} className="" />
-          </button>
-          <Link href="/admin/blog/detail" className="btn btn-outline-success">Edit</Link>
+        <button className="admin-blog__list-item__action-delete">
+          <SVGIcon src={Icons.Trash} width={16} height={16} className="" />
+        </button>
+        <Link href="/admin/blog/detail" className="btn btn-outline-success">Edit</Link>
       </div>
     </div>
   )
 }
 
-const Pagination = ({data, totalPosts, currentPage, postPerPage, setCurrentPage }) => {
+const Pagination = ({ data, totalPosts, currentPage, postPerPage, setCurrentPage }) => {
   const pageNumbers = []
 
   const paginate = (pageNumber) => setCurrentPage(pageNumber)
@@ -196,7 +167,6 @@ const Pagination = ({data, totalPosts, currentPage, postPerPage, setCurrentPage 
 
   return (
     <nav aria-label="Page navigation example">
-
       <div className="search-transfer__pagination">
         <div className="pagination">
           <button onClick={prevPage} type="button" className="pagination__button pagination__button--arrow">
@@ -206,14 +176,13 @@ const Pagination = ({data, totalPosts, currentPage, postPerPage, setCurrentPage 
           {pageNumbers.map(number => (
             <button key={number} onClick={() => paginate(number)} type="button" className={`pagination__button ${currentPage === number ? 'active' : ''}`}>{number}</button>
           ))}
-          
+
           <button onClick={nextPage} type="button" className="pagination__button pagination__button--arrow">
             <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
           </button>
         </div>
       </div>
-      
     </nav>
-    
   )
 }
+
