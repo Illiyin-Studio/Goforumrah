@@ -5,12 +5,30 @@
         background-color: $white;
         padding: toRem(24);
         border-radius: toRem(24);
+
+        &--mail{
+            display: flex;
+            gap: toRem(24);
+            align-items: flex-start;
+
+            @include media-breakpoint-down(lg){
+                flex-direction: column;
+            }
+
+            @include media-breakpoint-down(md){
+                width: 100% !important;
+            }
+        }
     }
 
     &__email-content{
         display: flex;
         gap: toRem(24);
         align-items: flex-start;
+
+        @include media-breakpoint-down(md){
+            flex-direction: column;
+        }
     }
 
     &__menu{
@@ -19,6 +37,10 @@
         gap: toRem(16);
         max-width: toRem(170);
         width: 100%;
+
+        @include media-breakpoint-down(md){
+            max-width: none;
+        }
     }
 
     &__action-button{
@@ -99,13 +121,24 @@
         max-height: toRem(752);
         height: 100%;
         width: 100%;
-        overflow-y: auto;
-        overflow-x: hidden;
+        overflow: auto;
         border-left: 1px solid $neutral-separator;
         padding-left: toRem(24);
 
         &::-webkit-scrollbar{
             display: none;
+        }
+
+        &-wrapper{
+            display: flex;
+            flex-direction: column;
+            gap: toRem(16);
+            list-style-type: none;
+            padding: 0 !important;
+
+            @include media-breakpoint-down(lg){
+                flex-direction: row;
+            }
         }
 
         &-list{
@@ -160,6 +193,16 @@
             font-weight: 400;
         }
 
+        @include media-breakpoint-down(xxl){
+            max-height: 57rem;
+        }
+        @include media-breakpoint-down(lg){
+            max-width: none;
+            max-height: none;
+            border: none;
+            padding: 0;
+        }
+
     }
 
     &__content{
@@ -173,6 +216,11 @@
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
+
+        @include media-breakpoint-down(sm){
+            flex-direction: column;
+            gap: toRem(16);
+        }
         
     }
 
@@ -211,6 +259,11 @@
         margin-bottom: toRem(136);
     }
 
+    &__content-action-header{
+        display: flex;
+        gap: toRem(16);
+    }
+
     &__content-action{
         display: flex;
         justify-content: flex-end;
@@ -232,6 +285,11 @@
             &:hover{
                 opacity: (.5);
             }
+        }
+
+        @include media-breakpoint-down(xs-2){
+            flex-direction: column;
+            justify-content: flex-start;
         }
     }
 
