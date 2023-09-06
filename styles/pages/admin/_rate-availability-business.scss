@@ -4,6 +4,11 @@
         flex-direction: row;
         justify-content: space-between;
 
+        @include media-breakpoint-down(sm){
+            flex-direction: column;
+            gap: toRem(24);
+        }
+
         &-header {
             display: flex;
             flex-direction: row;
@@ -18,6 +23,10 @@
         gap: toRem(24);
         max-width: toRem(294);
         width: 100%;
+
+        @include media-breakpoint-down(sm){
+            max-width: none;
+        }
 
         &-date {
             display: flex;
@@ -188,5 +197,9 @@
         display: flex;
         gap: toRem(24);
         width: 100%;
+
+        @include media-breakpoint-down(sm){
+            flex-direction: column;
+        }
     }
 }

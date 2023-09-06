@@ -33,7 +33,7 @@ const carFinishing = () => {
                         </div>
                       </div>
                       <button className='add-fleet__button-car'>
-                        <Link href={'/business/book-transfer/allocatefleet/'} className="car-finishing__button-caption">Setup Allocate</Link>
+                        <Link href={'/business/car/setup/fleet'} className="car-finishing__button-caption">Setup Allocate</Link>
                         <BlurPlaceholderImage className='' alt='image' src={iconRight} width={24} height={24} />
                       </button>
                     </div>
@@ -48,7 +48,7 @@ const carFinishing = () => {
                         </div>
                       </div>
                       <button className='add-fleet__button-car'>
-                        <Link href={'/business/book-transfer/gettingpricing/'} className="car-finishing__button-caption">Setup pricing</Link>
+                        <Link href={'/business/car/setup/pricing'} className="car-finishing__button-caption">Setup pricing</Link>
                         <BlurPlaceholderImage className='' alt='image' src={iconRight} width={24} height={24} />
                       </button>
                     </div>
@@ -63,7 +63,7 @@ const carFinishing = () => {
                         </div>
                       </div>
                       <button className='add-fleet__button-car'>
-                        <Link href={'/business/book-transfer/setpolicies/'} className="car-finishing__button-caption">Upload document</Link>
+                        <Link href={'/business/car/setup/policies '} className="car-finishing__button-caption">Upload document</Link>
                         <BlurPlaceholderImage className='' alt='image' src={iconRight} width={24} height={24} />
                       </button>
                     </div>

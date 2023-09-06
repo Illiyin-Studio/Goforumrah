@@ -338,6 +338,8 @@
 
     &__button-list-group{
         display: flex;
+        flex-direction: column;
+        gap: toRem(24);
     }
 
     &__map{

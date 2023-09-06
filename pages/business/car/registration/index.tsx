@@ -37,7 +37,7 @@ const carDashboard = () => {
                             <BlurPlaceholderImage className='' alt='image' src={iconCompany} width={40} height={40} />
                             <p className='car-dashboard__step-card--title'>Add Company Details</p>
                           </div>
-                          <Link href="/business/book-transfer/company-details/">
+                          <Link href="/business/car/registration/company">
                             <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
                           </Link>
                         </div>
@@ -48,7 +48,7 @@ const carDashboard = () => {
                             <BlurPlaceholderImage className='' alt='image' src={iconMap} width={40} height={40} />
                             <p className='car-dashboard__step-card--title'>Add location</p>
                           </div>
-                          <Link href={"/business/book-transfer/addlocation/"}>
+                          <Link href={"/business/car/registration/location"}>
                             <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
                           </Link>
                         </div>
@@ -59,7 +59,7 @@ const carDashboard = () => {
                             <BlurPlaceholderImage className='' alt='image' src={iconCar} width={40} height={40} />
                             <p className='car-dashboard__step-card--title'>Add fleet</p>
                           </div>
-                          <Link href={"/business/book-transfer/addfleet/"}>
+                          <Link href={"/business/car/registration/fleet"}>
                             <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
                           </Link>
                         </div>
