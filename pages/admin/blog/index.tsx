@@ -75,12 +75,18 @@ export default function PartnerHotel() {
                   </button>
                 </div>
 
-                <div className="admin-blog__list">
-                  {currentFilteredBlogs.map(item => (
-                    <PartnerList key={item.id_blog} title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured} />
-                  ))}
 
-                  <Pagination totalPosts={filteredBlogs.length} data={filteredBlogs} currentPage={currentPage} postPerPage={postPerPage} setCurrentPage={setCurrentPage} />
+
+                <div className="admin-blog__list">
+                  {loading ? (
+                    <div className="text-center">Loading...</div>
+                  ) : (!filteredBlogs.length ? (
+                    <div className="text-center">Sorry, there aren't any blogs that match your filter.</div>
+                  ) : currentFilteredBlogs.map(item => (
+                    <Blog key={item.id_blog} title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured} />
+                  )))}
+
+                  <Pagination data={filteredBlogs} currentPage={currentPage} postPerPage={postPerPage} setCurrentPage={setCurrentPage} />
                 </div>
               </div>
             </div>
@@ -91,7 +97,7 @@ export default function PartnerHotel() {
   }
 }
 
-const PartnerList = ({ title, category, thumbnail, published, status }) => {
+const Blog = ({ title, category, thumbnail, published, status }) => {
 
   return (
     <div className="admin-blog__list-item">
@@ -142,47 +148,35 @@ const PartnerList = ({ title, category, thumbnail, published, status }) => {
   )
 }
 
-const Pagination = ({ data, totalPosts, currentPage, postPerPage, setCurrentPage }) => {
-  const pageNumbers = []
+const Pagination = ({ currentPage, setCurrentPage, data, postPerPage }) => {
 
-  const paginate = (pageNumber) => setCurrentPage(pageNumber)
-
-  const npage = Math.ceil(data.length / postPerPage)
-
-  for (let i = 1; i <= Math.ceil(totalPosts / postPerPage); i++) {
-    pageNumbers.push(i)
-  }
-
-  function prevPage() {
-    if (currentPage !== 1) {
-      setCurrentPage(currentPage - 1)
-    }
-  }
-
-  function nextPage() {
-    if (currentPage !== npage) {
-      setCurrentPage(currentPage + 1)
-    }
-  }
+  const pageCounts = Math.ceil(data.length / postPerPage)
 
   return (
     <nav aria-label="Page navigation example">
       <div className="search-transfer__pagination">
         <div className="pagination">
-          <button onClick={prevPage} type="button" className="pagination__button pagination__button--arrow">
-            <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
+          <button type="button" onClick={() => currentPage > 1 && setCurrentPage(currentPage - 1)} className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(90deg)', cursor: currentPage === 1 ? 'default' : 'pointer' }}>
+            <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
           </button>
+          {Array.from({ length: pageCounts }, (_, i) => i + 1).map((number) => {
+            const isCloseToCurrent = number >= currentPage - 2 && number <= currentPage + 2
+            const hasMoreOnLeft = number !== 1 && number === currentPage - 3
+            const hasMoreOnRight = number !== pageCounts && number === currentPage + 3
+            const isFirst = number === 1
+            const isLast = number === pageCounts
 
-          {pageNumbers.map(number => (
-            <button key={number} onClick={() => paginate(number)} type="button" className={`pagination__button ${currentPage === number ? 'active' : ''}`}>{number}</button>
-          ))}
+            const isVisible = isCloseToCurrent || hasMoreOnLeft || hasMoreOnRight || isFirst || isLast
 
-          <button onClick={nextPage} type="button" className="pagination__button pagination__button--arrow">
-            <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
+            return isVisible && (
+              <button key={number} onClick={() => !(hasMoreOnLeft || hasMoreOnRight) && setCurrentPage(number)} type="button" className={`pagination__button ${number === currentPage ? 'active' : ''}`} style={{ cursor: hasMoreOnLeft || hasMoreOnRight ? 'default' : 'pointer' }}>{(hasMoreOnLeft || hasMoreOnRight) ? '...' : number}</button>
+            )
+          })}
+          <button type="button" onClick={() => currentPage < pageCounts && setCurrentPage(currentPage + 1)} className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(-90deg)', cursor: currentPage === pageCounts ? 'default' : 'pointer' }}>
+            <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
           </button>
         </div>
       </div>
     </nav>
   )
 }
-
