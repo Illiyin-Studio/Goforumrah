@@ -34,6 +34,7 @@ export default function PartnerHotel() {
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
   const [dataHotel, setDataHotel] = useState(null);
+  const [dataStatisticPartner, setDataStatisticPartner] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const itemsPerPage = 10; // Number of items per page
@@ -66,26 +67,28 @@ export default function PartnerHotel() {
 
     try {
       // Fetch data for all tabs using Promise.all
-      const [dataAll, dataNeedReview, dataActive, dataNotActive, dataDeclined] = await Promise.all([
+      const [dataAll, dataNeedReview, dataActive, dataNotActive, dataDeclined, dataStatisticPartner] = await Promise.all([
         callAPI(`/admin-hotel-business/hotel-partner?page=${page}`, 'POST', payloadAll, true),
         callAPI(`/admin-hotel-business/hotel-partner?page=${page}`, 'POST', payloadNeedReview, true),
         callAPI(`/admin-hotel-business/hotel-partner?page=${page}`, 'POST', payloadActive, true),
         callAPI(`/admin-hotel-business/hotel-partner?page=${page}`, 'POST', payloadNotActive, true),
         callAPI(`/admin-hotel-business/hotel-partner?page=${page}`, 'POST', payloadDeclined, true),
+        callAPI(`/admin-hotel-business/hotel-partner-statistic`, 'GET', true),
       ]);
 
       setDataHotel(dataAll.data);
+      setDataStatisticPartner(dataStatisticPartner.data);
       // Process data for each tab
       const updatedTabs = {
-        'All': formatHotelData(dataAll.data.partner.data),
-        'Need Review': formatHotelData(dataNeedReview.data.partner.data),
-        'Active': formatHotelData(dataActive.data.partner.data),
-        'Not Active': formatHotelData(dataNotActive.data.partner.data),
-        'Declined': formatHotelData(dataDeclined.data.partner.data),
+        'All': formatHotelData(dataAll.data.data),
+        'Need Review': formatHotelData(dataNeedReview.data.data),
+        'Active': formatHotelData(dataActive.data.data),
+        'Not Active': formatHotelData(dataNotActive.data.data),
+        'Declined': formatHotelData(dataDeclined.data.data),
       };
 
       // Calculate the total number of pages based on the total count and items per page
-      const totalCount = dataAll.data.partner.total; // You can choose any of the data objects; they should have the same total count.
+      const totalCount = dataAll.data.total; // You can choose any of the data objects; they should have the same total count.
       const totalPages = Math.ceil(totalCount / itemsPerPage);
       // Set the total pages in the state
       setTotalPages(totalPages);
@@ -129,7 +132,7 @@ export default function PartnerHotel() {
       <AdminLayout pageTitle="Hotel Partner">
         <div className="container">
           <div className="admin-partner">
-            <PartnerSummary partnerData={dataHotel} />
+            <PartnerSummary partnerData={dataStatisticPartner} />
             <div className="admin-partner__wrapper">
               <div className="admin-partner__header">
                 <div className="admin-partner__header-split">
