@@ -69,10 +69,10 @@ export default function PartnerHotel() {
                       <SVGIcon src={Icons.Search} width={20} height={20} />
                     </div>
                   </div>
-                  <button type="button" className="btn btn-sm btn-outline-success">
+                  <Link href="/admin/blog/create" type="button" className="btn btn-sm btn-outline-success">
                     <SVGIcon src={Icons.Plus} width={20} height={20} className="" />
                     Add New
-                  </button>
+                  </Link>
                 </div>
 
 
