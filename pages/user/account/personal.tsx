@@ -186,9 +186,9 @@ const AccountPersonal = () => {
                         customClasses=''
                         onChange={(e) => setValue('title', e.target.value, { shouldValidate: true })}
                       >
-                        <option value="owner">Owner</option>
-                        <option value="manager">Manager</option>
-                        <option value="member">Member</option>
+                        <option value="" selected disabled>Your title</option>
+                        <option value="Mr">Mr</option>
+                        <option value="Mrs">Mrs</option>
                       </RFHSelect>
                     </div>
                     <div className="manage-account__form-block w-100">

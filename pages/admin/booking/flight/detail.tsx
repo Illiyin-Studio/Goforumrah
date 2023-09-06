@@ -19,20 +19,20 @@ export default function BookingHotelDetails() {
 
     return (
         <Layout>
-            <AdminLayout>
+            <AdminLayout pageTitle="Booking Details" enableBack={true}>
                 <div className="container admin-booking-flight-details__container">
                     {isComplete && <BannerComplete />}
                     {isSuspended && <BannerSuspended />}
                     {isCanceled && <BannerCanceled />}
                     <div className="admin-booking-flight-details">
-                        <HotelBookingDetails />
-                        <BookingHotelDetailsSummary isComplete={isComplete} isSuspended={isSuspended} isCanceled={isCanceled} />
+                        <FlightBookingDetails />
+                        <BookingFlightDetailsSummary isComplete={isComplete} isSuspended={isSuspended} isCanceled={isCanceled} />
                     </div>
                 </div>
             </AdminLayout>
-            <PopupComplete handleComplete={() => setIsComplete(true)} />
-            <PopupSuspend handleSuspended={() => setIsSuspended(true)} />
-            <PopupCancel handleCanceled={() => setIsCanceled(true)} />
+            <PopupComplete handleComplete={() => {setIsComplete(true); setIsSuspended(false); setIsCanceled(false);}} />
+            <PopupSuspend handleSuspended={() => {setIsSuspended(true); setIsComplete(false); setIsCanceled(false);}} />
+            <PopupCancel handleCanceled={() => {setIsCanceled(true); setIsSuspended(false); setIsComplete(false);}} />
             <PopupNote />
         </Layout>
 
@@ -40,7 +40,7 @@ export default function BookingHotelDetails() {
     )
 }
 
-const HotelBookingDetails = () => {
+const FlightBookingDetails = () => {
     const [isShow, setIsShow] = useState<boolean>(false);
 
     return (
@@ -299,24 +299,24 @@ const HotelBookingDetails = () => {
     )
 }
 
-const BookingHotelDetailsSummary = ({ isComplete, isSuspended, isCanceled }: { isComplete: boolean, isSuspended: boolean, isCanceled: boolean }) => {
+const BookingFlightDetailsSummary = ({ isComplete, isSuspended, isCanceled }: { isComplete: boolean, isSuspended: boolean, isCanceled: boolean }) => {
 
     return (
         <div className="admin-booking-flight-details__summary">
             {(!isComplete && !isSuspended && !isCanceled) && (
                 <div className="admin-booking-flight-details__summary-action">
-                    <a href="#popUpComplete" className="admin-booking-flight-details__summary-action btn btn-md btn-success">
+                    <button type="button"className="admin-booking-hotel-details__summary-action btn btn-md btn-success" data-bs-toggle="modal" data-bs-target="#popUpComplete">
                         <SVGIcon src={Icons.CheckRoundedWhite} width={20} height={20} />
                         Complete
-                    </a>
-                    <a href="#popUpSuspend" className="admin-booking-flight-details__summary-action btn btn-md btn-warning">
+                    </button>               
+                    <button type="button" className="admin-booking-hotel-details__summary-action btn btn-md btn-warning" data-bs-toggle="modal" data-bs-target="#popUpSuspend">
                         <SVGIcon src={Icons.Disabled} width={20} height={20} />
                         Pending
-                    </a>
-                    <a href="#popUpCancel" className="admin-booking-flight-details__summary-action btn btn-md btn-danger">
+                    </button>
+                    <button type="button" className="admin-booking-hotel-details__summary-action btn btn-md btn-danger" data-bs-toggle="modal" data-bs-target="#popUpCancel">
                         <SVGIcon src={Icons.Cancel} width={20} height={20} />
                         Cancel
-                    </a>
+                    </button>
                 </div>
             )
             }
@@ -352,40 +352,49 @@ const BookingHotelDetailsSummary = ({ isComplete, isSuspended, isCanceled }: { i
 
 const PopupComplete = ({ handleComplete }: { handleComplete: () => void }) => {
     return (
-        <div className="admin-booking-flight__popup" id='popUpComplete'>
-            <div className="admin-booking-flight__popup-form">
-                <div className="admin-booking-flight__popup-form-content">
-                    <BlurPlaceholderImage className='' alt='image' src={iconCheck} width={72} height={72} />
-                    <div className="admin-booking-flight__popup-contents">
-                        <h3 className="admin-booking-flight__content-title-heading admin-booking-flight__content-title-heading--popup">Complete this Booking ?</h3>
-                        <p className="admin-booking-flight__content-caption--popup">You want to mark this booking that the customer has checked-in</p>
+        <>            
+            <div  className="modal fade" id="popUpComplete" tabIndex={-1} aria-labelledby="popUpCompleteLabel" aria-hidden="true">
+                <div className="modal-dialog cancelation__modal admin-customer__modal-block">
+                    <div className="modal-content admin-customer__add-modal-content">
+                        <div className="admin-booking-hotel__popup-form">
+                            <div className="admin-booking-hotel__popup-form-content">
+                                <BlurPlaceholderImage className='' alt='image' src={iconCheck} width={72} height={72} />
+                                <div className="admin-booking-hotel__popup-contents">
+                                    <h3 className="admin-booking-hotel__content-title-heading admin-booking-hotel__content-title-heading--popup">Complete this Booking ?</h3>
+                                    <p className="admin-booking-hotel__content-caption--popup">You want to mark this booking that the customer has checked-in</p>
+                                </div>
+                            </div>
+                            <div className="admin-booking-hotel__popup-footer">
+                                <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text admin-booking-hotel__button-list-item' data-bs-dismiss="modal">Cancel</button>
+                                <button type='button' onClick={handleComplete} className='btn btn-md btn-success' data-bs-dismiss="modal">Yes, Complete</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div className="admin-booking-flight__popup-footer">
-                    <a href="#" type='button' className='button goform-button goform-button--outline-grey goform-button--large-text admin-booking-flight__button-list-item'>Cancel</a>
-                    <a href="#" type='button' onClick={handleComplete} className='btn btn-md btn-success'>Yes, Complete</a>
-                </div>
             </div>
-        </div>
+        </>
     )
 }
 
-
 const PopupSuspend = ({ handleSuspended }: { handleSuspended: () => void }) => {
     return (
-        <div className="admin-booking-flight__popup" id='popUpSuspend'>
-            <div className="admin-booking-flight__popup-form">
-                <div className="admin-booking-flight__popup-form-content">
-                    <BlurPlaceholderImage className='' alt='image' src={iconSuspended} width={72} height={72} />
-                    <div className="admin-booking-flight__popup-contents">
-                        <h3 className="admin-booking-flight__content-title-heading admin-booking-flight__content-title-heading--popup">Suspend this Booking ?</h3>
-                        <p className="admin-booking-flight__content-caption--popup">Please give a reason before to continue suspend this booking</p>
-                    </div>
-                    <textarea name="#" id="#" cols={10} rows={4} placeholder="Give me a reason"></textarea>
-                </div>
-                <div className="admin-booking-flight__popup-footer">
-                    <a href="#" type='button' className='button goform-button goform-button--outline-grey goform-button--large-text admin-booking-flight__button-list-item'>Cancel</a>
-                    <a href="#" type='button' onClick={handleSuspended} className='btn btn-md btn-success' >Yes, Complete</a>
+        <div className="modal fade" id="popUpSuspend" tabIndex={-1} aria-labelledby="popUpSuspendLabel" aria-hidden="true">
+            <div className="modal-dialog cancelation__modal admin-customer__modal-block">
+                <div className="modal-content admin-customer__add-modal-content">
+                    <div className="admin-booking-hotel__popup-form">
+                        <div className="admin-booking-hotel__popup-form-content">
+                            <BlurPlaceholderImage className='' alt='image' src={iconSuspended} width={72} height={72} />
+                            <div className="admin-booking-hotel__popup-contents">
+                                <h3 className="admin-booking-hotel__content-title-heading admin-booking-hotel__content-title-heading--popup">Suspend this Booking ?</h3>
+                                <p className="admin-booking-hotel__content-caption--popup">Please give a reason before to continue suspend this booking</p>
+                            </div>
+                            <textarea name="#" id="#" cols={10} rows={4} placeholder="Give me a reason"></textarea>
+                        </div>
+                        <div className="admin-booking-hotel__popup-footer">
+                            <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text admin-booking-hotel__button-list-item' data-bs-dismiss="modal">Cancel</button>
+                            <button type='button' onClick={handleSuspended} className='btn btn-md btn-success' data-bs-dismiss="modal">Yes, Suspend</button>
+                        </div>
+                    </div>                
                 </div>
             </div>
         </div>
@@ -393,15 +402,19 @@ const PopupSuspend = ({ handleSuspended }: { handleSuspended: () => void }) => {
 }
 
 const PopupNote = () => {
-    return (
-        <div className="admin-booking-flight__popup" id='popUpNote'>
-            <div className="admin-booking-flight__popup-form admin-booking-flight__popup-form-note">
-                <div className="admin-booking-flight__popup-form-note-header">
-                    <h5>Note</h5>
-                    <textarea name="#" id="#" cols={10} rows={4}></textarea>
-                </div>
-                <div className="admin-booking-flight__popup-footer">
-                    <a href="#" className='btn btn-sm btn-success' >Cancel</a>
+    return (        
+        <div  className="modal fade" id="popUpNote" tabIndex={-1} aria-labelledby="popUpNoteLabel" aria-hidden="true">
+            <div className="modal-dialog cancelation__modal admin-customer__modal-block">
+                <div className="modal-content admin-customer__add-modal-content admin-booking-hotel__popup-form-note__wrapper">
+                    <div className="admin-booking-hotel__popup-form admin-booking-hotel__popup-form-note">
+                        <div className="admin-booking-hotel__popup-form-note-header">
+                            <h5>Note</h5>
+                            <textarea name="#" id="#" cols={10} rows={4}>This order is having a little problem, just waiting for approval from superiors</textarea>
+                        </div>
+                        <div className="admin-booking-hotel__popup-footer">
+                            <button className='btn btn-sm btn-success' data-bs-dismiss="modal">Cancel</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -409,19 +422,23 @@ const PopupNote = () => {
 }
 
 const PopupCancel = ({ handleCanceled }: { handleCanceled: () => void }) => {
-    return (
-        <div className="admin-booking-flight__popup" id='popUpCancel'>
-            <div className="admin-booking-flight__popup-form">
-                <div className="admin-booking-flight__popup-form-content">
-                    <BlurPlaceholderImage className='' alt='image' src={iconCancel} width={72} height={72} />
-                    <div className="admin-booking-flight__popup-contents">
-                        <h3 className="admin-booking-flight__content-title-heading admin-booking-flight__content-title-heading--popup">Cancel this Booking ?</h3>
-                        <p className="admin-booking-flight__content-caption--popup">Booking that have been cancelled cannot be returned again</p>
-                    </div>
-                </div>
-                <div className="admin-booking-flight__popup-footer">
-                    <a href="#" type='button' className='button goform-button goform-button--outline-grey goform-button--large-text admin-booking-flight__button-list-item'>Cancel</a>
-                    <a href="#" onClick={handleCanceled} type='button' className='btn btn-md btn-success'>Yes, Complete</a>
+    return (        
+        <div className="modal fade" id="popUpCancel" tabIndex={-1} aria-labelledby="popUpCancelLabel" aria-hidden="true">
+            <div className="modal-dialog cancelation__modal admin-customer__modal-block">
+                <div className="modal-content admin-customer__add-modal-content">
+                    <div className="admin-booking-hotel__popup-form">
+                        <div className="admin-booking-hotel__popup-form-content">
+                            <BlurPlaceholderImage className='' alt='image' src={iconCancel} width={72} height={72} />
+                            <div className="admin-booking-hotel__popup-contents">
+                                <h3 className="admin-booking-hotel__content-title-heading admin-booking-hotel__content-title-heading--popup">Cancel this Booking ?</h3>
+                                <p className="admin-booking-hotel__content-caption--popup">Booking that have been cancelled cannot be returned again</p>
+                            </div>
+                        </div>
+                        <div className="admin-booking-hotel__popup-footer">
+                            <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text admin-booking-hotel__button-list-item' data-bs-dismiss="modal">Cancel</button>
+                            <button onClick={handleCanceled} type='button' className='btn btn-md btn-success' data-bs-dismiss="modal">Yes, Cancel</button>
+                        </div>
+                    </div>                
                 </div>
             </div>
         </div>
@@ -461,11 +478,11 @@ const BannerSuspended = () => {
                 <p className="admin-booking-flight__content-banner-desc">Booking has been suspended</p>
                 <p className="admin-booking-flight__content-banner-subdesc">You can reactivate it by pressing the “set active” button</p>
             </div>
-            <a className="admin-booking-flight__content-banner-action btn btn-md btn-outline-success">View Note</a>
-            <a href="#popUpComplete" className="admin-booking-flight__content-banner-action btn btn-md btn-success">
+            <button type="button" data-bs-toggle="modal" data-bs-target="#popUpNote" className="admin-booking-hotel__content-banner-action btn btn-md btn-outline-success">View Note</button>
+            <button type="button" data-bs-toggle="modal" data-bs-target="#popUpComplete" className="admin-booking-hotel__content-banner-action btn btn-md btn-success">
                 <SVGIcon src={Icons.CheckRoundedWhite} width={20} height={20} />
                 Set Active
-            </a>
+            </button>
         </div>
     )
 }

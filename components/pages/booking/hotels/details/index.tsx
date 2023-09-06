@@ -8,6 +8,7 @@ import HotelBookingSummary from '@/components/pages/booking/hotels/summary'
 import BannerInfo from '@/components/pages/home/bannerInfo'
 import { useSession } from 'next-auth/react'
 import BookingPayment from '../payment'
+import { useRouter } from 'next/router'
 
 interface IProps {
   handleNextStep: () => void
@@ -70,9 +71,14 @@ interface handleSubmitProps{
 }
 
 const BookingDetails = (props: IProps) => {
+  const router = useRouter();
   const data = props;
-  const { data: session, status } = useSession()
   
+  const { id, checkin, checkout } = router.query;
+  const queryParams = `id=${id}&checkin=${checkin}&checkout=${checkout}`;
+  console.log(queryParams)
+
+  const { data: session, status } = useSession()
   const [specialReqSmoking, setSpecialReqSmoking] = useState("Non-smoking");
   const [specialReqBed, setSpecialReqBed] = useState("I’d like a large bed");
   const id_customer = (status === 'authenticated' || session) ? Number(session.user.id) : null;
@@ -109,6 +115,10 @@ const BookingDetails = (props: IProps) => {
       props.onDataSubmit(data);
     } else {
       console.log("fail to handle submit post api detail booking store   ", status, data, ok, error);
+      if (status === 400) {
+        // Redirect back to the booking details page with the query parameters
+        router.push(`/hotel/detail?${queryParams}`);
+      }
     }
   };
 
@@ -298,9 +308,9 @@ const ContactSection = (props: formProps & handleInputChangeProps & handleSelect
           <div className="booking-hotel__contact-block">
             <label htmlFor="contact-title">Title</label>
             <select name="title" id="contact-title" placeholder="Your title" onChange={props.handleSelectChange}>
-              <option value="owner">Owner</option>
-              <option value="manager">Manager</option>
-              <option value="member">Member</option>
+              <option value="mr">Mr</option>
+              <option value="mrs">Mrs</option>
+              <option value="-">-</option>
             </select>
           </div>
           <div className="booking-hotel__contact-block w-100">
@@ -379,9 +389,9 @@ const GuestSection = (props: formProps & handleInputChangeProps & handleCheckbox
             <div className="booking-hotel__guest-block">
               <label htmlFor="guest_title">Title</label>
               <select name="guest_title" id="guest_title" placeholder="Your title" value={guestTitle}>
-                <option value="owner">Owner</option>
-                <option value="manager">Manager</option>
-                <option value="member">Member</option>
+                <option value="mr">Mr</option>
+                <option value="mrs">Mrs</option>
+                <option value="-">-</option>
               </select>
             </div>
             <div className="booking-hotel__guest-block w-100">

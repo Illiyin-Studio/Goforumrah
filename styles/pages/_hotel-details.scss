@@ -671,6 +671,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: toRem(64);
 
       &-header{
         display: flex;
@@ -1175,6 +1176,10 @@
     padding: toRem(40) 0;
     border-bottom: toRem(1) solid $neutral-separator;
 
+    &-header{
+      @include flex(row, center, space-between);      
+    }
+
     &-wrapper{
       display: flex;
       flex-direction: column;
@@ -1187,13 +1192,16 @@
       align-items: flex-start;
       gap: toRem(16);
       width: 100%;
+      @include media-breakpoint-down(md){
+        flex-direction: column;
+      }
 
       &-title{
         font-size: $font-size-xl;
         font-weight: $font-weight-bold;
         color: $neutral-primary;
         @extend .fs-xl;
-        min-width: toRem(270);
+        min-width: toRem(270);        
       }
 
       &-details{
@@ -1209,6 +1217,13 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: toRem(16);
+
+        @include media-breakpoint-down(sm){
+          display: flex;
+          flex-direction: row;
+          justify-content: space-between;
+          flex-wrap: wrap;
+        }
       }
 
       &-desc{
@@ -1277,6 +1292,71 @@
       font-weight: $font-weight-bold;
       color: $green-01;
       @extend .fs-lg;
+    }
+  }
+
+  &__slider-wrapper{
+    max-width: toRem(265);
+    width: 100%;
+
+    .slick-prev,
+    .slick-next{
+      padding: toRem(20);
+      background: $green-06 !important;
+      border-radius: 8px;
+      opacity: 1;
+
+      &:hover,
+      &:active{
+        background-color: $green-06 !important;
+        opacity: .75;
+      }
+    }
+
+    .slick-prev:before, 
+    .slick-next:before{
+      font-family: unset;
+      opacity: 1;
+      color: $green-01;
+      position: absolute;
+      left: 38%;
+      top: -10%;
+      font-size: 40px;
+    }
+    .slick-prev{
+      left: 4%;
+      z-index: 999;
+    }
+    .slick-next{
+      right: 4%;
+      z-index: 999;
+    }
+    .slick-prev:before{
+      content: '‹';
+    }
+    .slick-next:before{
+      content: '›';
+    }
+
+    .slick-dots{
+      bottom: 2% !important;
+
+    }
+
+    .slick-dots li{
+      margin: 0;
+    }
+
+    .slick-dots li button:before {
+      color: $green-05;
+      opacity: 1;
+      font-size: 8px;
+    }
+
+    .slick-dots li.slick-active button:before{
+      color: $green-01;
+      opacity: 1;
+      font-size: 8px;
     }
   }
 }

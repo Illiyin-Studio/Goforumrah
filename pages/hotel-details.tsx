@@ -8,6 +8,9 @@ import Navbar from '@/components/layout/navbar'
 import Footer from '@/components/layout/footer'
 import BannerInfo from '@/components/pages/home/bannerInfo'
 import { HotelSearchBar } from '@/components/pages/home/searchBar'
+import Slider from 'react-slick'
+import 'slick-carousel/slick/slick.css'
+import 'slick-carousel/slick/slick-theme.css'
 import hotelImagery1 from '@/assets/images/hotel_details_imagery_1.png'
 import hotelImagery2 from '@/assets/images/hotel_details_imagery_2.png'
 import hotelImagery3 from '@/assets/images/hotel_details_imagery_3.png'
@@ -235,6 +238,15 @@ const HotelDetailsLocation = () => {
 }
 
 const HotelDetailsRoom = () => {
+  
+  const settings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1
+  };
+
   return (
     <div className="hotel-details__room">
       <h4>Room</h4>
@@ -242,7 +254,13 @@ const HotelDetailsRoom = () => {
         <BannerSection />
         <div className="hotel-details__room-item">
           <div className="hotel-details__room-item-preview">
-            <BlurPlaceholderImage src={hotelImagery4} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
+            <Slider {...settings} className='hotel-details__slider-wrapper'>
+                <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
+                <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
+                <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
+                <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
+                <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
+            </Slider>
             <div className="hotel-details__room-item-preview-title">
               <h5>Standard Room</h5>
             </div>
@@ -352,7 +370,13 @@ const HotelDetailsRoom = () => {
         </div>
         <div className="hotel-details__room-item">
           <div className="hotel-details__room-item-preview">
-            <BlurPlaceholderImage src={hotelImagery4} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
+            <Slider {...settings} className='hotel-details__slider-wrapper'>
+                <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
+                <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
+                <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
+                <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
+                <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
+            </Slider>
             <div className="hotel-details__room-item-preview-title">
               <h5>Standard Room</h5>
             </div>

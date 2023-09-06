@@ -302,7 +302,7 @@
   &__top-header {
     display: flex;
     justify-content: space-between;
-    margin-bottom: toRem(24);
+    // margin-bottom: toRem(24);
 
     &-wrapper {
       display: flex;
@@ -489,6 +489,11 @@
     padding: toRem(24);
     border-bottom: toRem(1) solid $neutral-separator;
 
+    @include media-breakpoint-up(xxl){
+      justify-content: space-between;
+      gap: 0;
+    }
+
     &-arrival {
       display: flex;
       flex-direction: column;
@@ -583,6 +588,11 @@
     gap: toRem(40);
     padding: toRem(24);
     border-bottom: toRem(1) solid $neutral-separator;
+
+    @include media-breakpoint-up(xxl){
+      justify-content: space-between;
+      gap: 0;
+    }
 
     &-header {
       &--wrapper {
@@ -693,6 +703,29 @@
     @include media-breakpoint-down(sm) {
       display: none;
 
+    }
+
+    &-button{
+      padding: toRem(16) toRem(32);
+      border-radius: 10px;
+      border: none;
+      display: flex;
+      gap: toRem(12);
+      transition: all .2s ease;
+      white-space: nowrap;
+
+      &:hover{
+        opacity: (0.75);
+      }
+
+      &-caption{
+        @extend .fs-lg;
+        font-weight: 600;
+        color: $white;
+      }
+
+      &--checkin{background-color: $green-01;}
+      &--checkout{background-color: $danger-main;}
     }
 
   }

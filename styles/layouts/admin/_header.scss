@@ -28,6 +28,17 @@
   &__title {
     color: $neutral-primary;
   }
+  &__title-back{
+    @include flex(row, center);
+    gap: toRem(16);
+    background: none;
+    border: none;
+    padding: 0;
+
+    svg{
+      padding: toRem(2);
+    }
+  }
   &__title-wrapper{
     @include flex(row, center);
     gap: toRem(16);
@@ -71,7 +82,6 @@
       display: none;
     }  
   }
-
   &__notification-toggle {
     position: relative;
     width: 24px;
@@ -92,6 +102,68 @@
         border: 2px solid $white;
       }
     }
+  }
+  &__notification-dropdown{
+    border-radius: toRem(20);
+    max-width: toRem(336);
+    left: toRem(-140) !important;
+  }
+  &__notification-dropdown__header{
+    padding: toRem(20);
+    padding-bottom: toRem(16);
+    border-bottom: toRem(1) solid $neutral-separator;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $neutral-primary;
+  }
+  &__notification-dropdown__list{
+    padding: 0 toRem(16);    
+    @include flex(column, stretch);    
+  }
+  &__notification-dropdown__list-item{
+    padding: toRem(16) 0;
+    @include flex(row, flex-start);
+    gap: toRem(8);
+    border-bottom: toRem(1) solid $neutral-separator;
+  }
+  &__notification-dropdown__list-content{    
+    @include flex(column, flex-start);
+    gap: toRem(8);
+  }
+  &__notification-dropdown__list-content-title{    
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $neutral-primary;
+    b{
+      font-weight: $font-weight-bold;
+    }
+  }
+  &__notification-dropdown__list-content-time{
+    font-size: $font-size-sm;
+    font-weight: $font-weight-base;
+    color: $neutral-subtle;
+  }
+  &__notification-dropdown__list-profile{
+    position: relative;
+    width: toRem(48);
+    height: toRem(48);
+    border-radius: toRem(100);
+  }
+  &__notification-dropdown__list-profile--dot{
+    position: absolute;
+    width: toRem(8);
+    height: toRem(8);
+    background: $green-01;
+    border-radius: toRem(100);
+    top: toRem(3);
+    right: toRem(3);
+  }
+  &__notification-dropdown__footer{
+    padding: toRem(16);
+    @include flex(row, center, center);    
+    font-size: $font-size-base;
+    font-weight: $font-weight-bold;
+    color: $green-01;
   }
 
   &__user {
@@ -137,4 +209,19 @@
     width: 20px;
     height: 20px;
   }  
+
+  &__user-dropdown{
+    border-radius: toRem(16);
+    max-width: toRem(202);
+    padding: toRem(8);
+    left: toRem(-56) !important;
+  }
+  &__user-dropdown__link{
+    padding: toRem(12) toRem(16);
+    @include flex(row, center);
+    gap: toRem(12);
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $neutral-primary;
+  }
 }

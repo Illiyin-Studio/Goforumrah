@@ -266,19 +266,53 @@
     display: flex;
     flex-direction: column;
     gap: toRem(32);
+
+    &--order{
+      gap: 0 !important;
+    }
   }
 
   &__flight-details {
     display: flex;
     align-items: flex-start;
-    gap: toRem(32);
+    justify-content: space-between;
+
+    &--order{
+      display: flex;
+      align-items: flex-start;
+    }
   }
 
   &__flight-details-title {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: toRem(8);
+
+    &--order{
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: toRem(64);
+      width: 100%;
+      gap: toRem(8);
+    }
+
+    &--order:after{
+      content: "";
+      position: absolute;
+      z-index: 2;
+      right: 0;
+      top: 0;
+      transform: translateX(50%);
+      border-radius: 50%;
+      background: $green-01;
+      border: 1px $green-01 solid;
+      width: .5rem;
+      height: .5rem;
+    }
 
     &--time {
       font-size: $font-size-xl;
@@ -298,6 +332,32 @@
     flex-direction: column;
     gap: toRem(16);
     flex: 1 1 0;
+
+    &--order{
+      display: flex;
+      flex-direction: column;
+      gap: toRem(16);
+      flex: 1 1 0;
+      position: relative;
+      padding: 0 toRem(24) toRem(32) toRem(24);
+    }
+
+    &--order-layover::before{
+      border-left: 1px dashed $green-01 !important;
+    }
+
+    &--order::before{
+      content: "";
+      position: absolute;
+      z-index: 1;
+      left: 0;
+      height: 100%;
+      border-left: 1px $green-01 solid;
+    }
+
+    &--order-last::before{
+      border-left: none !important;
+    }
   }
 
   &__flight-details-airport {
@@ -323,6 +383,17 @@
     display: flex;
     align-items: center;
     gap: toRem(12);
+
+    &--layover{
+      display: flex;
+      gap: toRem(8);
+
+      p{
+        color: $neutral-subtle;
+        @extend .fs-sm;
+        font-weight: 400;
+      }
+    }
 
     &--item {
       display: flex;

@@ -1,5 +1,5 @@
 import Layout from "@/components/layout"
-import Navbar from "@/components/layout/navbar"
+import AdminLayout from "@/components/admin/layout"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
 import Link from "next/link"
@@ -8,13 +8,13 @@ import Link from "next/link"
 export default function PartnerHotelDetail()  {    
   return (
     <Layout>
-      <Navbar showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
-      <PartnerHotelDetailHeader />
-      <div className="admin-partner__detail">      
-        <div className="container">    
-          <PartnerHotelEditBasic />
+      <AdminLayout pageTitle="Facilities" enableBack={true}>
+        <div className="admin-partner__detail">      
+          <div className="container">    
+            <PartnerHotelEditBasic />
+          </div>
         </div>
-      </div>      
+      </AdminLayout>
     </Layout>
   )
 }
@@ -90,7 +90,7 @@ const PartnerHotelEditName = () => {
 const PartnerHotelEditContact = () => {
   return (
     <div className="admin-partner__basic-card">
-      <p className="admin-partner__basic-card__title">Detail Facilities</p>\
+      <p className="admin-partner__basic-card__title">Detail Facilities</p>
       <div className="admin-partner__facilites-grid">        
         <HotelFacilityItem name="Free wifi" inputId="facilities-free-wifi" inputValue="facilities-free-wifi" />
         <HotelFacilityItem name="Non smoking room" inputId="facilities-no-smoking" inputValue="facilities-no-smoking" />

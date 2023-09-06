@@ -18,22 +18,21 @@ import { useSession } from 'next-auth/react'
 interface personalAndHotelDataProps {
   personalAndHotelData: any;
 }
+interface idHotelBookingProps {
+  idHotelBooking: any;
+}
 
 const BookingHotelDetails = (props) => {
-  const [isStatusCompleted, setIsStatusCompleted] = useState(true)
+  const [isStatusCompleted, setIsStatusCompleted] = useState(false)
   const { data: session, status } = useSession()
   const router = useRouter()
-  const id_hotel_booking  = router.query?.id_booking;
+  const { id } = router.query;
+  const id_hotel_booking  = props.id ?? id;
+  const idHotelBooking = id_hotel_booking;
   const id_customer = session?.user.id;
+  const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled']
   console.log("id_hotel_booking : ", id_hotel_booking)
   console.log("id_customer : ", id_customer)
-
-  useEffect(() => {
-    if (router.query?.status) {
-      console.log(router.query.status === 'completed');
-      setIsStatusCompleted(router.query.status === 'completed')
-    }
-  }, [router.query?.status])
   
   //Retrive Data from API
   const [personalData, setPersonalData] = useState(null);
@@ -48,6 +47,10 @@ const BookingHotelDetails = (props) => {
   
   useEffect(() => {
     if(!id_customer || !id_hotel_booking) return
+  
+    // Check if personalData or hotelData is already available
+    if (personalData || hotelData) return;
+
     const fetchPersonalData = async () => {
       try {
         const { status, data, ok, error } = await callAPI('/customer/personal/show','POST',{ id_customer: id_customer },true);
@@ -63,6 +66,9 @@ const BookingHotelDetails = (props) => {
       try {
         const { status, data, ok, error } = await callAPI('/hotel-booking/detail','POST',{ id_hotel_booking: id_hotel_booking },true);
         setHotelData(data);
+        if (data?.status >= 2) {
+          setIsStatusCompleted(true);
+        }
         setHotelLoading(false);
       } catch (error) {
         setHotelError(error);
@@ -76,10 +82,14 @@ const BookingHotelDetails = (props) => {
 
   // Combine personalData and hotelData when both are available
   useEffect(() => {
+    // Check if personalAndHotelData is already available
+    if (personalAndHotelData) return;
+    
     if (personalData && hotelData) {
       const mergedData = {
         personalData: personalData,
-        hotelData: hotelData
+        hotelData: hotelData,
+        id_hotel_booking: id_hotel_booking
       };
       setPersonalAndHotelData(mergedData);
     }
@@ -103,12 +113,12 @@ const BookingHotelDetails = (props) => {
             {personalAndHotelData && (
               <>
                 <Utterance personalAndHotelData={personalAndHotelData} isStatusCompleted={isStatusCompleted} />
-                {/* {!isStatusCompleted && <TicketCombo />} */}
+                {!isStatusCompleted && <TicketCombo />}
                 <Payment personalAndHotelData={personalAndHotelData}/>
                 <HotelDetail personalAndHotelData={personalAndHotelData}/>
               </>
             )}
-            {/* {!isStatusCompleted && <HotelManage />} */}
+            {!isStatusCompleted && <HotelManage idHotelBooking={id_hotel_booking} personalAndHotelData={personalAndHotelData}/>}
             <HotelHelp />
           </div>
         </div>
@@ -123,8 +133,12 @@ interface UtteranceProps {
 }
 
 const Utterance = (props: UtteranceProps & personalAndHotelDataProps) => {  
+  const statusReservationValue = ['Need to fill out the payment form', 'Waiting Payment Verification', 'Confirmed', 'Rejected', 'Cancelled'];
   const personalData = props.personalAndHotelData?.personalData;
   const hotelData = props.personalAndHotelData?.hotelData;
+  
+  const statusIndex = hotelData?.status || 0; // Default to 0 if status is not available
+  const statusMessage = statusReservationValue[statusIndex];
   return (
     <div className="cancelation__card cancelation__card--row">
       <div className="cancelation__utterance ">
@@ -133,10 +147,10 @@ const Utterance = (props: UtteranceProps & personalAndHotelDataProps) => {
         </div>
         <div className="cancelation__utterance-subtitile">
           <p className="cancelation__utterance-subtitile">Thanks {personalData?.fullname}</p>
-          <h4>Your booking in {hotelData?.hotel?.property_name} is confirmed </h4>
+          <h4>Your booking in {hotelData?.hotel?.property_name} is {statusMessage}</h4>
         </div>
       </div>
-      {/* {!props.isStatusCompleted && (
+      {!props.isStatusCompleted && (
         <div className="cancelation__utterance-action">
           <button className="btn btn-lg btn-success">
             <SVGIcon src={Icons.Printer} width={20} height={20} />
@@ -147,7 +161,7 @@ const Utterance = (props: UtteranceProps & personalAndHotelDataProps) => {
             Save File
           </button>
         </div>
-      )} */}
+      )}
     </div>
   )
 }
@@ -209,7 +223,7 @@ const HotelDetail = ( props : personalAndHotelDataProps ) => {
         <div className="cancelation__hotel-summary">
           {hotelData?.hotel?.hotel_photo.length > 0 ? (
             hotelData?.hotel?.hotel_photo.slice(0, 1).map((photo, index) => (
-              <BlurPlaceholderImage key={index} src={`/${photo?.photo}`} className="cancelation__hotel-summary-image" alt="Hotel Preview" width={120} height={100} />
+              <BlurPlaceholderImage key={index} src={`${photo?.photo}`} className="cancelation__hotel-summary-image" alt="Hotel Preview" width={120} height={100} />
             ))
           ) : (
             <BlurPlaceholderImage className="cancelation__hotel-summary-image" src={sheratonHotel} alt="Hotel Preview" width={120} height={100} />
@@ -303,23 +317,16 @@ const HotelDetail = ( props : personalAndHotelDataProps ) => {
         <div className="cancelation__hotel-facility">
           <p className="cancelation__hotel-facility">Facility</p>
           <div className="cancelation__hotel-facility-list">
-            <div className="cancelation__hotel-facility-item">
-              <SVGIcon src={Icons.CircleTime} width={20} height={20} />
-              <p>4 Seats</p>
-            </div>
-            <div className="cancelation__hotel-facility-item">
-              <SVGIcon src={Icons.WifiHigh} width={20} height={20} />
-              <p>4 Doors</p>
-            </div>
-            <div className="cancelation__hotel-facility-item">
-              <SVGIcon src={Icons.AirConditioner} width={20} height={20} />
-              <p>Manual</p>
-            </div>
-            <div className="cancelation__hotel-facility-item">
-              <SVGIcon src={Icons.Barbel} width={20} height={20} />
-              <p>Air Conditioning</p>
-            </div>
-            <button className="cancelation__hotel-facility-button btn btn-lg btn-outline-success text-neutral-primary">See more fasilities</button>
+            {hotelData?.hotel_amenities.slice(0, 4).map((amenity, index) => (
+              <div className="cancelation__hotel-facility-item" key={index}>
+                {/* You might need an appropriate icon based on the amenity */}
+                <SVGIcon src={Icons.CircleTime} width={20} height={20} />
+                <p>{amenity.amenities_name}</p>
+              </div>
+            ))}
+            {hotelData?.hotel_amenities.length > 4 && (
+              <button className="cancelation__hotel-facility-button btn btn-lg btn-outline-success text-neutral-primary">See more facilities</button>
+            )}
           </div>
         </div>
       </div>
@@ -333,7 +340,9 @@ const HotelDetail = ( props : personalAndHotelDataProps ) => {
   )
 }
 
-const HotelManage = () => {
+const HotelManage = ( props : idHotelBookingProps & personalAndHotelDataProps ) => {
+  const personalData = props.personalAndHotelData?.personalData;
+  const hotelData = props.personalAndHotelData?.hotelData;
   return (
     <div className="cancelation__flight border-0">
       <p className="cancelation__card-title">Manage your Booking</p>
@@ -358,7 +367,7 @@ const HotelManage = () => {
           <p>Change your room</p>
           <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
         </Link>
-        <Link href="/cancelation/hotel/reason" className="cancelation__flight-manage cancelation__flight-manage--cancel">
+        <Link href={`/user/booking/hotel/cancellation?id_booking=${props?.idHotelBooking}`} className="cancelation__flight-manage cancelation__flight-manage--cancel">
           <SVGIcon src={Icons.Cancel} width={24} height={24} />
           <p>Cancel booking</p>
           <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
@@ -397,7 +406,7 @@ const HotelHelp = () => {
 
 export async function getStaticPaths() {
   return {
-    paths: [{ params: { id: 'test' } }],
+    paths: [{ params: { id: '50' } }],
     fallback: false
   }
 }

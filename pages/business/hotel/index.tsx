@@ -1,6 +1,5 @@
-import React, {useEffect} from "react"
+import React, { useEffect } from "react"
 import { useRouter } from 'next/router'
-import { callAPI } from '@/lib/axiosHelper'
 import Layout from "@/components/layout"
 import InnerLayout from "@/components/business/hotel/layout"
 import { useState } from "react"
@@ -9,6 +8,8 @@ import SVGIcon from "@/components/elements/icons"
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import { Icons, Images } from "@/types/enums"
 import Link from "next/link"
+import { getSession } from "next-auth/react"
+import { callAPI } from "@/lib/axiosHelper"
 
 export default function Dashboard() {
   const router = useRouter();
@@ -20,19 +21,19 @@ export default function Dashboard() {
   //For Tabs
   const [tabs, setTabs] = useState({
     'Departure': [
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Annette Black', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Eleanor Pena', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM',  price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Annette Black', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM',  price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Eleanor Pena', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM',  price: '$100.00', status: '0' },
     ],
     'Arrival': [
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Annete Black', room: '5 Bedroom', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Eleanor Pena', room: '5 Bedroom', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', buttonCheck: "Check-in",  price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Annete Black', room: '5 Bedroom', buttonCheck: "Check-in",  price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Eleanor Pena', room: '5 Bedroom', buttonCheck: "Check-in",  price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
     ],
     'StayOver': [
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Annete Black', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Eleanor Pena', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', buttonCheck: "Check-out", date: '31 October', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Annete Black', room: '5 Bedroom', buttonCheck: "Check-out", date: '31 October', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Eleanor Pena', room: '5 Bedroom', buttonCheck: "Check-out", date: '31 October', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super', price: '$100.00', status: '0' },
     ],
   });
   const [latestBooking, setLatestBooking] = useState({
@@ -75,9 +76,9 @@ export default function Dashboard() {
     const formattedTime = time.toLocaleString('en-US', { hour: 'numeric', minute: 'numeric', hour12: true });
     return formattedTime;
   };
-    
+
   useEffect(() => {
-    const fetchDataDeparture = async () => {         
+    const fetchDataDeparture = async () => {
       const payload = {
         id_hotel: 1,
         reservation_type: null,
@@ -85,9 +86,9 @@ export default function Dashboard() {
         date_to: "2023-12-31",
         search: null
       }
-    
+
       try {
-        const { status, data, ok, error } = await callAPI('/hotel-business-reservation/show', 'POST', payload, true)    
+        const { status, data, ok, error } = await callAPI('/hotel-business-reservation/show', 'POST', payload, true)
         console.log(status, data, ok, error)
         if (data) {
           // Update the tabs object with the fetched data
@@ -201,7 +202,7 @@ export default function Dashboard() {
                       key={index}
                       className={`btn admin-business ${tab === selectedTab ? 'active' : ''}`}
                       onClick={() => setSelectedTab(tab)}>
-                      {tab} 
+                      {tab}
                       <span className={`data-new-total ${tab === 'Arrival' ? 'visible' : 'hidden'}`}>
                         {tab === 'Arrival' ? 1 : undefined}
                       </span>
@@ -384,7 +385,7 @@ export default function Dashboard() {
                   <div className="admin-business__arrival-price">
                     <p className="admin-business__arrival-price">{arrival.price}</p>
                   </div>
-                  <div className="admin-business__arrival-time">
+                  {/* <div className="admin-business__arrival-time">
                     <div className="admin-business__arrival-time--wrapper">
                       <SVGIcon src={Icons.Calendar} width={20} height={20} />
                       <p className="admin-business__arrival-time--date">{arrival.arrivalDate}</p>
@@ -392,7 +393,11 @@ export default function Dashboard() {
                     <div className="admin-business__arrival-time--desc">
                       <p className="admin-business__arrival-time--desc">{arrival.arrivalDesc}</p>
                     </div>
-                  </div>
+                  </div> */}
+                  <button type="button" className="admin-business__arrival-button admin-business__arrival-button--checkin ">
+                    <p className="admin-business__arrival-button-caption">{arrival.buttonCheck}</p>
+                    <SVGIcon src={Icons.Check} width={28} height={28} color="#FFFFFF" />
+                  </button>
                 </div>
               </div>
             ))}
@@ -461,10 +466,10 @@ export default function Dashboard() {
                       </div>
                     </div>
                   </div>
-                  <div className="admin-business__departure-date">
+                  {/* <div className="admin-business__departure-date">
                     <p className="admin-business__departure-date">{departure.date}</p>
-                  </div>
-                  <div className="admin-business__departure-arrival">
+                  </div> */}
+                  {/* <div className="admin-business__departure-arrival">
                     <div className="admin-business__departure-arrival--wrapper">
                       <SVGIcon src={Icons.Calendar} width={20} height={20} />
                       <p className="admin-business__departure-arrival--date">{departure.arrivalDate}</p>
@@ -472,13 +477,21 @@ export default function Dashboard() {
                     <div className="admin-business__departure-arrival--desc">
                       <p className="admin-business__departure-arrival--desc">{departure.arrivalDesc}</p>
                     </div>
+                  </div> */}
+                  <div className="admin-business__arrival-room">
+                    <p className="admin-business__arrival-room--number">{departure.roomNumber}</p>
+                    <p className="admin-business__arrival-room--name">{departure.roomType}</p>
                   </div>
                   <div className="admin-business__departure-price">
                     <p className="admin-business__departure-price">{departure.price}</p>
                   </div>
-                  <div className="admin-business__departure-link">
+                  <button type="button" className="admin-business__arrival-button admin-business__arrival-button--checkout">
+                    <p className="admin-business__arrival-button-caption">{departure.buttonCheck}</p>
+                    <SVGIcon src={Icons.Check} width={28} height={28} color="#FFFFFF" />
+                  </button>
+                  {/* <div className="admin-business__departure-link">
                     <Link href="#" className="admin-business__departure-link">Detail Order</Link>
-                  </div>
+                  </div> */}
                 </div>
               </div>
             ))}
@@ -623,7 +636,7 @@ export default function Dashboard() {
                 </div>
               </div>
             </div>
-            
+
             {latestBooking['data'].map((data, index) => (
               <div className="admin-latest-business__content" key={index}>
                 <div className="admin-latest-business__content-img">
@@ -674,4 +687,21 @@ export default function Dashboard() {
       </InnerLayout>
     </Layout>
   )
+}
+
+export const getServerSideProps = async (ctx) => {
+  const session = await getSession(ctx)
+
+  const { ok, data } = await callAPI('/hotel/list-property', 'POST', { id_hotel_business: session?.user?.id }, true)
+
+  if (ok && data?.length) {
+    return { props: {} }
+  } else {
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/business/hotel/empty',
+      },
+    }
+  }
 }

@@ -25,7 +25,7 @@ const Layout = ({ children, activeMenu, header, breadcrumb, hideSidebar }: IProp
   ) : (
     <div className="bg-neutral-light">
       <Header {...header} />
-      {!!breadcrumb?.length && <Breadcrumb />}
+      {!!breadcrumb?.length && <Breadcrumb breadcrumb={breadcrumb} />}
       <div className="container">
         <div className="user-layout">
           {!hideSidebar && (
