@@ -76,13 +76,23 @@
     padding: toRem(72) 0 toRem(32);
     gap: 30px;
   }
+  
   &__showcase-main{
     display: flex;
     gap: toRem(32);
+    @include media-breakpoint-down (lg) {
+      display: contents;
+    }
   }
   &__showcase-main-imagery{
     border-radius: toRem(16);
     object-fit: cover;
+    width: toRem(692);
+    height: toRem(288);
+    @include media-breakpoint-down (lg) {
+      width: 100%;
+    }
+    // width={692} height={288}
   }
   &__showcase-main-content{
     display: flex;
@@ -121,6 +131,11 @@
     position: relative;
     z-index: 1;
     width: 100%;
+    margin-top: toRem(24);
+
+    @include media-breakpoint-down (md) {
+      display: grid;
+    }
 
     &::before {
       content: "";
@@ -179,6 +194,10 @@
     padding: toRem(64);
     background: $blue-whale-01;
     border-radius: toRem(20);
+    overflow: hidden;
+    @include media-breakpoint-down (sm) {
+      padding: toRem(32);
+    }
     
   }
   &__cta-text{
@@ -189,6 +208,9 @@
   }
   &__cta-text-title{
     color: $white;
+    @include media-breakpoint-down (sm) {
+      font-size: $h3-font-size;
+    }
   }
   &__cta-text-subtitle{
     font-size: $font-size-xl;
@@ -203,6 +225,10 @@
     z-index: -1;
     right: 0;
     bottom: 0;
+
+    @include media-breakpoint-down (md) {
+      transform: translateX(toRem(50));
+    }
   }
 }
 
@@ -232,6 +258,14 @@
   &__thumbnail{
     border-radius: toRem(12);
     object-fit: cover;
+    width: toRem(794);
+    height: toRem(412);
+    @include media-breakpoint-down (lg) {
+      width: 100%;
+      height: 60%;
+    }
+
+    // width={794} height={412}
   }
   &__header{
     display: flex;

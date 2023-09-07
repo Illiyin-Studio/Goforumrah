@@ -71,24 +71,29 @@ const BlogHero = () => {
 const BlogShowcase = () => {
   const {loading, data, ok, error} = useFetch('/blog/show', 'POST', {'limit': 5}, false)
   if (loading) {
-    return <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>Loading...</div>
+    return <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>Loading Blog Showcase...</div>
   }
   if (error) {
     return <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>{error}</div>
   }
   if (ok) {
     const blogShowcaseList = data.slice(1)
+
+    const words = data[0].content.split(' ')
+    const getText = words.slice(0, 15).join(' ')
+    const excerpt = `${getText}...`
+
     return (
       <section>
         <div className="container">
           <div className="blog__showcase">
 
             <div className="blog__showcase-main" key={data[0].index}>
-              <BlurPlaceholderImage className="blog__showcase-main-imagery" src={data[0].title_icon || placeholder} width={692} height={288} alt="Main Blog Thumbnail" /> 
+              <BlurPlaceholderImage className="blog__showcase-main-imagery" src={data[0].title_icon || placeholder} alt="Main Blog Thumbnail" /> 
               <div className="blog__showcase-main-content">
                 <div className="blog__showcase-main-text">
                   <h3 className="blog__showcase-main-title">{data[0].title}</h3>
-                  <p className="blog__showcase-main-subtitle">{data[0].content}</p>
+                  <p className="blog__showcase-main-subtitle">{excerpt}</p>
                 </div>
                 <Link className="blog__showcase-main-button" href={`/blog/detail?id=${data[0].id_blog}`}>Read more</Link>
               </div>
@@ -96,7 +101,7 @@ const BlogShowcase = () => {
             
             <div className="blog__showcase-list row gx-4 gy-5">
               {blogShowcaseList.map((item, index) => (  
-                <div className="col-3" key={index}>
+                <div className="col-lg-3 col-md-6 col-sm-12" key={index}>
                   <ArticleCard
                     image={item.title_icon || placeholder}
                     title={item.title}              
@@ -124,7 +129,7 @@ const ExploreCategories = () => {
   const [tabs, setTabs] = useState({});
 
   if (categoriesLoading || blogsLoading) {
-    return <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>Loading...</div>
+    return <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>Loading Blog Categories...</div>
   }
   if (categoriesError || blogsError) {
     return <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>{blogsError}</div>
@@ -170,9 +175,9 @@ const ExploreCategories = () => {
               </div>
             </div>
           </div>
-          <div className="blog__articles row row-cols-4 g-4">
+          <div className="blog__articles row g-4">
             {tabs[selectedTab]?.length > 0 ? (tabs[selectedTab]?.map((blog, index) => (
-              <div key={index} className="col">
+              <div key={index} className="col-lg-3 col-md-6 col-sm-12">
                 <ArticleCard {...blog} />    
               </div>
             ))

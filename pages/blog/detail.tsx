@@ -31,12 +31,20 @@ const Home = ({blogData, relatedArticles}) => {
 }
 
 const BlogDetail = ({blogData}) => {
+
+  // URL yang dibagikan (tidak dapat menggunakan url localhost:3000)
+  const shareUrl = `https://goforumara-git-dev-illiyinstudio.vercel.app/blog/detail?id=${blogData.id_blog}`;
+
+  const shareToTwitter = () => {
+
+    const tweetText = 'Lihat artikel keren ini!';
+    const twitterShareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(tweetText)}`;
+
+    window.open(twitterShareUrl, '_blank');
+  }
+
   const shareToFacebook = () => {
 
-    // URL yang dibagikan (tidak dapat menggunakan url localhost:3000)
-    const shareUrl = `https://goforumara-git-dev-illiyinstudio.vercel.app/blog/detail?id=${blogData.id_blog}`;
-
-    // Membuat URL berbagi Facebook
     const facebookShareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
 
     window.open(facebookShareUrl, '_blank');
@@ -58,8 +66,8 @@ const BlogDetail = ({blogData}) => {
               <p className="blog-detail__header-subtitle">{blogData.formattedDate}</p>
             </div>
             <div className="blog-detail__header-social">
-              <Link href="#" className="blog-detail__header-social-item"><SVGIcon src={Icons.Instagram} width={18} height={18} /></Link>
-              <Link href="#" className="blog-detail__header-social-item"><SVGIcon src={Icons.Twitter} width={18} height={18} /></Link>
+              <Link hidden href="#" className="blog-detail__header-social-item"><SVGIcon src={Icons.Instagram} width={18} height={18} /></Link>
+              <Link onClick={shareToTwitter} href="#" className="blog-detail__header-social-item"><SVGIcon src={Icons.Twitter} width={18} height={18} /></Link>
               <Link onClick={shareToFacebook} href="#" className="blog-detail__header-social-item"><SVGIcon src={Icons.Facebook} width={18} height={18} /></Link>
             </div>
           </div>
@@ -81,7 +89,7 @@ const RelatedArticles = ({relatedArticles}) => {
         <div className="blog-detail__related-list row gx-4 gy-5">
 
           {relatedArticles.map((item, index) => (
-            <div className="col-3" key={index}>
+            <div className="col-lg-3 col-md-6" key={index}>
               <ArticleCard
                 image={item.title_icon || placeholder}
                 title={item.title}
