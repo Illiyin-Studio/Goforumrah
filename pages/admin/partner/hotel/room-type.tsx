@@ -249,10 +249,14 @@ const PopupAdd = () => {
             className="form-select goform-select admin-partner__popup-edit-dropdown"
             aria-label={`Bed type for Room ${room.id}`}
           >
-            <option value={"Single Bed"}>Single Bed</option>
-            <option value={"Double Bed"}>Double Bed</option>
-            <option value={"Queen Bed"}>Queen Bed</option>
-            <option value={"King Bed"}>King Bed</option>
+            <option value={"Single"}>Single</option>
+            <option value={"Double"}>Double</option>
+            <option value={"Twin"}>Twin</option>
+            <option value={"Twin/Double"}>Twin/Double</option>
+            <option value={"Triple"}>Triple</option>
+            <option value={"Quad"}>Quad</option>
+            <option value={"Family"}>Family</option>
+            <option value={"Suite"}>Suite</option>
           </select>
         </div>
         <div className="admin-partner__popup-edit-label admin-partner__popup-edit-label--dropdown">
@@ -280,10 +284,14 @@ const PopupAdd = () => {
               className="form-select goform-select admin-partner__popup-edit-dropdown"
               aria-label={`Bed type for Room ${room.id}`}
             >
-              <option value={"Single Bed"}>Single Bed</option>
-              <option value={"Double Bed"}>Double Bed</option>
-              <option value={"Queen Bed"}>Queen Bed</option>
-              <option value={"King Bed"}>King Bed</option>
+              <option value={"Single"}>Single</option>
+              <option value={"Double"}>Double</option>
+              <option value={"Twin"}>Twin</option>
+              <option value={"Twin/Double"}>Twin/Double</option>
+              <option value={"Triple"}>Triple</option>
+              <option value={"Quad"}>Quad</option>
+              <option value={"Family"}>Family</option>
+              <option value={"Suite"}>Suite</option>
             </select>
           </div>
           <div className="admin-partner__popup-edit-label admin-partner__popup-edit-label--dropdown">
@@ -334,6 +342,21 @@ const PopupAdd = () => {
                       <input type="text" placeholder='Double or Twin Room' className="form-control goform-input admin-partner__popup-edit-input" id={`room_type_${room.id}`} name={`room_type_${room.id}`}/>
                     </div>
                     <div className="admin-partner__popup-edit-separator"></div>
+                    <div className="admin-partner__popup-add-label">
+                      <label htmlFor={`room_type_${room.id}_total`} className="admin-partner__popup-edit-caption">Number of Room</label>
+                      <input type="number" min={0} placeholder='15' className="form-control goform-input admin-partner__popup-edit-input" id={`room_type_${room.id}_total`} name={`room_type_${room.id}_total`}/>
+                    </div>
+                    <div className="admin-partner__popup-edit-separator"></div>
+                    <div className="admin-partner__popup-add-label">
+                      <label htmlFor={`room_type_${room.id}_size`} className="admin-partner__popup-edit-caption">Room Size</label>
+                      <input type="text" min={0} placeholder='20 meters' className="form-control goform-input admin-partner__popup-edit-input" id={`room_type_${room.id}_size`} name={`room_type_${room.id}_size`}/>
+                    </div>
+                    <div className="admin-partner__popup-edit-separator"></div>
+                    <div className="admin-partner__popup-add-label">
+                      <label htmlFor={`room_type_${room.id}_price`} className="admin-partner__popup-edit-caption">Price</label>
+                      <input type="number" min={0} placeholder='200' className="form-control goform-input admin-partner__popup-edit-input" id={`room_type_${room.id}_price`} name={`room_type_${room.id}_price`}/>
+                    </div>
+                    <div className="admin-partner__popup-edit-separator"></div>
                     {/* Render the bed sections for this room */}
                     {renderBedSections(room.id)}
                     {/* Button to add a new bed section for this room */}
@@ -369,7 +392,7 @@ const PopupAdd = () => {
                 <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--outline-green">
                   Cancel
                 </button>
-                <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--fill-green">
+                <button type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--fill-green">
                   Save
                 </button>
               </div>
