@@ -35,6 +35,10 @@
 
     &--row {
       flex-direction: row;
+
+      @include media-breakpoint-down(md){
+        flex-direction: column;
+      }
     }
   }
 
@@ -114,6 +118,10 @@
     background: $white;
     border: toRem(1) solid $neutral-input;
     border-radius: toRem(12);
+
+    @include media-breakpoint-down(xs-3){
+      flex-direction: column;
+    }
   }
 
   &__ticket-icon {
@@ -544,6 +552,10 @@
   &__flight-help {
     display: flex;
     gap: toRem(16);
+
+    @include media-breakpoint-down(xs-3){
+      flex-direction: column;
+    }
   }
 
   &__flight-help-card {
@@ -600,7 +612,12 @@
 
   &__hotel-summary {
     display: flex;
+    flex-direction: row;
     gap: toRem(16);
+
+    @include media-breakpoint-down(xs-3){
+      flex-direction: column;
+    }
   }
 
   &__hotel-summary-image {
@@ -632,6 +649,10 @@
     flex-direction: column;
     align-items: flex-end;
     gap: toRem(4);
+
+    @include media-breakpoint-down(xs-3){
+      align-items: flex-start;
+    }
   }
 
   &__hotel-summary-id {
@@ -651,6 +672,10 @@
     display: flex;
     align-items: flex-start;
     gap: toRem(24);
+
+    @include media-breakpoint-down(xs-2){
+      flex-direction: column;
+    }
   }
 
   &__hotel-regis {
@@ -695,6 +720,11 @@
     display: flex;
     align-items: flex-start;
     gap: toRem(24);
+
+    @include media-breakpoint-down(md){
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 
   &__hotel-detail-item {
@@ -735,6 +765,11 @@
     display: flex;
     align-items: center;
     gap: toRem(16);
+
+    @include media-breakpoint-down(md){
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 
   &__hotel-location-text {
@@ -797,6 +832,10 @@
   &__hotel-facility-list {
     display: flex;
     gap: toRem(12);
+
+    @include media-breakpoint-down(xs-3){
+      flex-direction: column;
+    }
   }
 
   &__hotel-facility-item {
