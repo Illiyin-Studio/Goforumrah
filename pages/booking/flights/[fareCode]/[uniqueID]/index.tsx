@@ -89,6 +89,7 @@ export default function Page({
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    setError('')
 
     const payload = {
       UniqueID: uniqueID,

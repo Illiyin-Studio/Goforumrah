@@ -89,14 +89,8 @@ export default function Page({
   const fareBreakdowns = tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns?.length ? tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0] : {}
   const passengers = tripDetails?.TravelItinerary?.PassengerInfos?.length ? tripDetails?.TravelItinerary?.PassengerInfos : []
 
-  useEffect(() => {
-    if (router.query?.status) {
-      console.log(router.query.status === 'completed');
-      setIsStatusCompleted(router.query.status === 'completed')
-    }
-  }, [router.query?.status])
-
-  // console.log({ tripDetails, airports, uniqueID })
+  const isBeforeDeparture = moment(origin?.DepartureDateTime).isBefore()
+  const cancelAllowed = (fareBreakdowns?.AirRefundCharges?.[isBeforeDeparture ? 'IsRefundableBeforeDeparture' : 'IsRefundableAfterDeparture'] || '').toLowerCase() === 'yes'
 
   return (
     <Layout>
@@ -388,9 +382,9 @@ export default function Page({
                   <p>Reschedule</p>
                   <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
                 </Link> */}
-                <Link href={`/user/booking/flights/${uniqueID}/cancel`} className="cancelation__flight-manage cancelation__flight-manage--cancel">
+                <Link href={cancelAllowed ? `/user/booking/flights/${uniqueID}/cancel` : `/user/booking/flights/${uniqueID}`} className="cancelation__flight-manage cancelation__flight-manage--cancel">
                   <SVGIcon src={Icons.Cancel} width={24} height={24} />
-                  <p>Cancel booking</p>
+                  <p>Cancel booking {!cancelAllowed && '(Not allowed)'}</p>
                   <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
                 </Link>
               </div>
