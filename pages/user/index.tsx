@@ -139,6 +139,7 @@ const MyBooking = () => {
                       people: data?.TripDetailsResult?.TravelItinerary?.PassengerInfos?.length ? `${data?.TripDetailsResult?.TravelItinerary?.PassengerInfos?.length} passenger` : '',
                     }}
                     linkURL="#"
+                    id_booking={data?.TripDetailsResult?.TravelItinerary?.MFRef || ''}
                   />
                 )
               })}
