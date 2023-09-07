@@ -86,7 +86,10 @@ export default function PartnerHotel() {
                     <Blog key={item.id_blog} title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured} />
                   )))}
 
-                  <Pagination data={filteredBlogs} currentPage={currentPage} postPerPage={postPerPage} setCurrentPage={setCurrentPage} />
+                  {!!currentFilteredBlogs.length
+                    ? <Pagination data={filteredBlogs} currentPage={currentPage} postPerPage={postPerPage} setCurrentPage={setCurrentPage} />
+                    : ''
+                  }
                 </div>
               </div>
             </div>
@@ -99,53 +102,52 @@ export default function PartnerHotel() {
 
 const Blog = ({ title, category, thumbnail, published, status }) => {
 
-  return (
-    <div className="admin-blog__list-item">
-      <div className="admin-blog__list-item__header">
-        <BlurPlaceholderImage className="admin-blog__list-item__header-image" alt="profilePhoto" src={thumbnail} width={80} height={80} />
-        <div>
-          <p className="admin-blog__list-item__header-title">{title}</p>
-          {category === 1 && (
-            <p className="admin-blog__list-item__label">Travel Tips</p>
+  const { loading, data: categoryData, ok, error } = useFetch('/blog-category/show', 'POST')
+
+  if (ok) {
+    return (
+      <div className="admin-blog__list-item">
+        <div className="admin-blog__list-item__header">
+          <BlurPlaceholderImage className="admin-blog__list-item__header-image" alt="profilePhoto" src={thumbnail} width={80} height={80} />
+          <div>
+            <p className="admin-blog__list-item__header-title">{title}</p>
+
+            {categoryData.map(item => (
+              category === item.id_blog_category && (
+                <p className="admin-blog__list-item__label">{item.name}</p>
+              )
+            ))}
+
+          </div>
+        </div>
+        <div className="admin-blog__list-item__published">
+          <p className="admin-blog__list-item__label">Publised</p>
+          <div className="admin-blog__list-item__published-date">
+            <SVGIcon src={Icons.Calendar} width={16} height={16} className="" />
+            <p>{published}</p>
+          </div>
+        </div>
+        <div className="admin-blog__list-item__status-wrapper">
+          <p className="admin-blog__list-item__label">Status</p>
+          {status === 0 && (
+            <span className="admin-blog__list-item__status admin-blog__list-item__status--draft">Draft</span>
           )}
-          {category === 2 && (
-            <p className="admin-blog__list-item__label">Destination</p>
+          {status === 2 && (
+            <span className="admin-blog__list-item__status admin-blog__list-item__status--scheduled">Scheduled</span>
           )}
-          {category === 3 && (
-            <p className="admin-blog__list-item__label">Festival</p>
-          )}
-          {category === 4 && (
-            <p className="admin-blog__list-item__label">Makkah And Madinah Travel</p>
+          {status === 1 && (
+            <span className="admin-blog__list-item__status admin-blog__list-item__status--published">Published</span>
           )}
         </div>
-      </div>
-      <div className="admin-blog__list-item__published">
-        <p className="admin-blog__list-item__label">Publised</p>
-        <div className="admin-blog__list-item__published-date">
-          <SVGIcon src={Icons.Calendar} width={16} height={16} className="" />
-          <p>{published}</p>
+        <div className="admin-blog__list-item__action">
+          <button className="admin-blog__list-item__action-delete">
+            <SVGIcon src={Icons.Trash} width={16} height={16} className="" />
+          </button>
+          <Link href="/admin/blog/detail" className="btn btn-outline-success">Edit</Link>
         </div>
       </div>
-      <div className="admin-blog__list-item__status-wrapper">
-        <p className="admin-blog__list-item__label">Status</p>
-        {status === 0 && (
-          <span className="admin-blog__list-item__status admin-blog__list-item__status--draft">Draft</span>
-        )}
-        {status === 2 && (
-          <span className="admin-blog__list-item__status admin-blog__list-item__status--scheduled">Scheduled</span>
-        )}
-        {status === 1 && (
-          <span className="admin-blog__list-item__status admin-blog__list-item__status--published">Published</span>
-        )}
-      </div>
-      <div className="admin-blog__list-item__action">
-        <button className="admin-blog__list-item__action-delete">
-          <SVGIcon src={Icons.Trash} width={16} height={16} className="" />
-        </button>
-        <Link href="/admin/blog/detail" className="btn btn-outline-success">Edit</Link>
-      </div>
-    </div>
-  )
+    )
+  }
 }
 
 const Pagination = ({ currentPage, setCurrentPage, data, postPerPage }) => {
