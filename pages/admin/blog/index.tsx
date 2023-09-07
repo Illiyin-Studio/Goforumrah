@@ -1,6 +1,6 @@
 import Layout from "@/components/layout"
 import AdminLayout from "@/components/admin/layout"
-import { useEffect, useState } from "react"
+import { useEffect, useState, useMemo } from "react"
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
@@ -11,24 +11,10 @@ import useFetch from "@/hooks/useFetch"
 import { Images } from "@/types/enums"
 import { format } from 'date-fns';
 import blogThumbnail1 from '@/assets/images/blog_thumbnail_1.png'
-import blogThumbnail2 from '@/assets/images/blog_thumbnail_2.png'
-import blogThumbnail3 from '@/assets/images/blog_thumbnail_3.png'
-import blogThumbnail4 from '@/assets/images/blog_thumbnail_4.png'
 import moment from "moment"
 
 
 export default function PartnerHotel() {
-  const tabs = {
-    'All': [],
-    'Draft': [],
-    'Schedule': [],
-    'Published': [],
-  }
-
-  const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
-  // const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
-
-  const { loading, data, ok, error } = useFetch('/blog/show', 'POST', null, false)
 
   const [currentPage, setCurrentPage] = useState(1)
   const [postPerPage] = useState(4)
@@ -36,9 +22,28 @@ export default function PartnerHotel() {
   const indexOfFirstPost = indexOfLastPost - postPerPage
   const [search, setSearch] = useState('')
 
+  const tabs = {
+    'All': null,
+    'Draft': 0,
+    'Published': 1,
+    'Schedule': 2,
+  }
+
+  const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
+
+  const { loading, data: blogsData, ok, error } = useFetch('/blog/show', 'POST', null, false)
+
   if (ok) {
 
-    const currentPosts = data.slice(indexOfFirstPost, indexOfLastPost)
+    const filteredBlogs = blogsData.filter((item) => {
+      return (
+        selectedTab === 'All' || item.featured === tabs[selectedTab]
+      ) && (
+          search.toLocaleLowerCase() === '' || item.title.toLowerCase().includes(search)
+        );
+    })
+
+    const currentFilteredBlogs = filteredBlogs.slice(indexOfFirstPost, indexOfLastPost)
 
     return (
       <Layout>
@@ -64,28 +69,24 @@ export default function PartnerHotel() {
                       <SVGIcon src={Icons.Search} width={20} height={20} />
                     </div>
                   </div>
-                  <button type="button" className="btn btn-sm btn-outline-success">
+                  <Link href="/admin/blog/create" type="button" className="btn btn-sm btn-outline-success">
                     <SVGIcon src={Icons.Plus} width={20} height={20} className="" />
                     Add New
-                  </button>
-                </div>       
-        
+                  </Link>
+                </div>
+
+
+
                 <div className="admin-blog__list">
-                  {search === '' 
-                    ? currentPosts.map(item => (
-                      <PartnerList title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured}/>
-                    )) 
-                    : data
-                      .filter((item) => {
-                        return search.toLocaleLowerCase() === ''
-                          ? item
-                          : item.title.toLowerCase().includes(search)
-                        })
-                      .map(item => (
-                        <PartnerList title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured}/>
-                      ))
-                  }
-                  <Pagination totalPosts={data.length} data={data} currentPage={currentPage} postPerPage={postPerPage} setCurrentPage={setCurrentPage} />
+                  {loading ? (
+                    <div className="text-center">Loading...</div>
+                  ) : (!filteredBlogs.length ? (
+                    <div className="text-center">Sorry, there aren't any blogs that match your filter.</div>
+                  ) : currentFilteredBlogs.map(item => (
+                    <Blog key={item.id_blog} title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured} />
+                  )))}
+
+                  <Pagination data={filteredBlogs} currentPage={currentPage} postPerPage={postPerPage} setCurrentPage={setCurrentPage} />
                 </div>
               </div>
             </div>
@@ -96,7 +97,7 @@ export default function PartnerHotel() {
   }
 }
 
-const PartnerList = ({ title, category, thumbnail, published, status }) => {
+const Blog = ({ title, category, thumbnail, published, status }) => {
 
   return (
     <div className="admin-blog__list-item">
@@ -132,7 +133,7 @@ const PartnerList = ({ title, category, thumbnail, published, status }) => {
         )}
         {status === 2 && (
           <span className="admin-blog__list-item__status admin-blog__list-item__status--scheduled">Scheduled</span>
-          )}
+        )}
         {status === 1 && (
           <span className="admin-blog__list-item__status admin-blog__list-item__status--published">Published</span>
         )}
@@ -147,49 +148,35 @@ const PartnerList = ({ title, category, thumbnail, published, status }) => {
   )
 }
 
-const Pagination = ({data, totalPosts, currentPage, postPerPage, setCurrentPage }) => {
-  const pageNumbers = []
+const Pagination = ({ currentPage, setCurrentPage, data, postPerPage }) => {
 
-  const paginate = (pageNumber) => setCurrentPage(pageNumber)
-
-  const npage = Math.ceil(data.length / postPerPage)
-
-  for (let i = 1; i <= Math.ceil(totalPosts / postPerPage); i++) {
-    pageNumbers.push(i)
-  }
-
-  function prevPage() {
-    if (currentPage !== 1) {
-      setCurrentPage(currentPage - 1)
-    }
-  }
-
-  function nextPage() {
-    if (currentPage !== npage) {
-      setCurrentPage(currentPage + 1)
-    }
-  }
+  const pageCounts = Math.ceil(data.length / postPerPage)
 
   return (
     <nav aria-label="Page navigation example">
-
       <div className="search-transfer__pagination">
         <div className="pagination">
-          <button onClick={prevPage} type="button" className="pagination__button pagination__button--arrow">
-            <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
+          <button type="button" onClick={() => currentPage > 1 && setCurrentPage(currentPage - 1)} className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(90deg)', cursor: currentPage === 1 ? 'default' : 'pointer' }}>
+            <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
           </button>
+          {Array.from({ length: pageCounts }, (_, i) => i + 1).map((number) => {
+            const isCloseToCurrent = number >= currentPage - 2 && number <= currentPage + 2
+            const hasMoreOnLeft = number !== 1 && number === currentPage - 3
+            const hasMoreOnRight = number !== pageCounts && number === currentPage + 3
+            const isFirst = number === 1
+            const isLast = number === pageCounts
 
-          {pageNumbers.map(number => (
-            <button key={number} onClick={() => paginate(number)} type="button" className={`pagination__button ${currentPage === number ? 'active' : ''}`}>{number}</button>
-          ))}
-          
-          <button onClick={nextPage} type="button" className="pagination__button pagination__button--arrow">
-            <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
+            const isVisible = isCloseToCurrent || hasMoreOnLeft || hasMoreOnRight || isFirst || isLast
+
+            return isVisible && (
+              <button key={number} onClick={() => !(hasMoreOnLeft || hasMoreOnRight) && setCurrentPage(number)} type="button" className={`pagination__button ${number === currentPage ? 'active' : ''}`} style={{ cursor: hasMoreOnLeft || hasMoreOnRight ? 'default' : 'pointer' }}>{(hasMoreOnLeft || hasMoreOnRight) ? '...' : number}</button>
+            )
+          })}
+          <button type="button" onClick={() => currentPage < pageCounts && setCurrentPage(currentPage + 1)} className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(-90deg)', cursor: currentPage === pageCounts ? 'default' : 'pointer' }}>
+            <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
           </button>
         </div>
       </div>
-      
     </nav>
-
   )
 }
