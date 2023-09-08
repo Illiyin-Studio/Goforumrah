@@ -110,25 +110,27 @@ export default function PartnerCar() {
                 </div>
               </div>            
               <div className="admin-partner__content">
-                <table className="admin-partner__table">
-                  <thead>
-                    <tr className="admin-partner__table-list">
-                      <th>No.</th>
-                      <th>Business Name</th>
-                      <th>Owner Name</th>
-                      <th>Location</th>
-                      <th>Fleet</th>
-                      <th className="admin-partner__table-list--center">Status</th>                      
-                      <th>Last Active</th>
-                      <th>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                  {tabs[selectedTab].map((car, index) => (
-                    <PartnerList {...car} key={index} />
-                  ))}
-                  </tbody>
-                </table>
+                <div className="table-responsive">
+                  <table className="admin-partner__table w-100">
+                    <thead>
+                      <tr className="admin-partner__table-list">
+                        <th>No.</th>
+                        <th>Business Name</th>
+                        <th>Owner Name</th>
+                        <th>Location</th>
+                        <th>Fleet</th>
+                        <th className="admin-partner__table-list--center">Status</th>                      
+                        <th>Last Active</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                    {tabs[selectedTab].map((car, index) => (
+                      <PartnerList {...car} key={index} />
+                    ))}
+                    </tbody>
+                  </table>  
+                </div>
               </div>
             </div>
           </div>
