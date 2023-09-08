@@ -1,20 +1,23 @@
 import Layout from "@/components/layout"
 import AdminLayout from "@/components/admin/layout"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Editor } from '@tinymce/tinymce-react';
-import { Calendar} from 'react-date-range';
+import { Calendar } from 'react-date-range';
 import moment from 'moment';
+import { useRouter } from 'next/router'
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
 import Link from "next/link"
+import useFetch from "@/hooks/useFetch"
 import { BlurPlaceholderImage } from "@/components/elements/images"
 import { StaticImageData } from "next/image"
 import blogThumbnail1 from '@/assets/images/blog_thumbnail_1.png'
+import { callAPI } from "@/lib/axiosHelper";
 
 
 
-export default function PartnerHotel() {    
+export default function PartnerHotel() {
   const times = ['00:00', '00:30', '01:00', '01:30', '02:00', '02:30', '03:00', '03:30', '04:00', '04:30', '05:00', '05:30', '06:00', '06:30', '07:00', '07:30', '08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '12:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30', '22:00', '22:30', '23:00', '23:30']
   const [showDateDropdown, setShowDateDropdown] = useState<boolean>(false)
   const [showPickupTimeDropdown, setShowPickupTimeDropdown] = useState<boolean>(false)
@@ -25,162 +28,72 @@ export default function PartnerHotel() {
     setShowPickupTimeDropdown(false)
   }
 
-  return (
-    <Layout>
-      <AdminLayout pageTitle="Create Blog Post" enableBack={true}>
-        <div className="container">
-          <div className="admin-blog">
-            <div className="admin-blog__wrapper">
-              <div className="admin-blog__edit-header">
-                {/* <div className="admin-blog__edit-header__thumbnail">
-                  <BlurPlaceholderImage className="admin-blog__edit-header__thumbnail-image" alt="profilePhoto" src={blogThumbnail1} width={80} height={80} />
-                  <div className="admin-blog__edit-header__thumbnail-text">
-                    <p>Image.jpeg</p>
-                    <Link href="">Change Image</Link>
-                    <input type="file" />
-                  </div>
-                </div> */}
-                <ImageUploader />
-                <div className="admin-blog__edit-header__detail">
-                  <div className="admin-blog__edit-header__detail-group">
-                    <label htmlFor="blogTitle" className="admin-blog__edit-header__detail-label">Title</label>
-                    <input type="text" name="blogTitle" id="blogTitle" className="admin-blog__edit-header__detail-input" />
-                  </div>
-                  <div className="admin-blog__edit-header__detail-group">
-                    <label htmlFor="blogCategory" className="admin-blog__edit-header__detail-label">Category</label>
-                    <select name="blogCategory" id="blogCategory" className="admin-blog__edit-header__detail-input">
-                      <option value="travel">Travel Tips</option>
-                      <option value="Finance">Finance</option>
-                      <option value="technology">Technology</option>
-                    </select>
-                  </div>
-                </div>
-              </div>  
-              <Editor
-                
-                initialValue=""
-                init={{
-                  height: 500,
-                  menubar: false,
-                  plugins: [
-                    'advlist autolink lists link image charmap print preview anchor',
-                    'searchreplace visualblocks code fullscreen',
-                    'insertdatetime media table paste code help wordcount'
-                  ],
-                  toolbar: 'undo redo | formatselect | ' +
-                  'bold italic backcolor | alignleft aligncenter ' +
-                  'alignright alignjustify | bullist numlist outdent indent | ' +
-                  'removeformat | help',
-                  content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:14px }'
-                }}
-              />
-              <div className="admin-blog__edit-footer">
-                <div className="admin-blog__edit-footer__attatchment">
-                  <Link href="#">
-                    <SVGIcon src={Icons.Attatch} width={16} height={16} className="" />
-                  </Link>
-                  <Link href="#">
-                    <SVGIcon src={Icons.Link} width={16} height={16} className="" />
-                  </Link>
-                  <Link href="#">
-                    <SVGIcon src={Icons.Image} width={16} height={16} className="" />
-                  </Link>
-                  <Link href="#">
-                    <SVGIcon src={Icons.TrashOutline} width={16} height={16} className="" />
-                  </Link>
-                </div>
-                <div className="admin-blog__edit-footer__buttons">
-                  <Link href="#">Preview Post</Link>
-                  <button type="button" className="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#scheduleModal">Save as Draft</button>
-                  <button type="button" className="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#scheduleModal">Schedule</button>
-                  <button type="button" className="btn btn-success" data-bs-toggle="modal" data-bs-target="#postModal">Post</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </AdminLayout>
-      <div className="modal fade" id="postModal" tabIndex={-1} aria-labelledby="postLabel" aria-hidden="true">
-        <div className="modal-dialog admin-blog__modal">
-          <div className="modal-content admin-blog__modal-body">
-            <div className="admin-blog__modal-content">
-              <div className="admin-blog__modal-image">
-                <SVGIcon src={Icons.CheckRounded} width={48} height={48} />
-              </div>
-              <div className="admin-blog__modal-text">
-                  <h3>Post this Blog</h3>
-                  <p className="admin-blog__modal-desc">Do you really want to post this blog?</p>
-              </div>
-            </div>
-            <div className="admin-blog__modal-footer">
-              <button type="button" className="btn btn-outline-secondary admin-blog__modal-button" data-bs-dismiss="modal">Cancel</button>
-              <button type="button" className="btn btn-success admin-blog__modal-button" data-bs-dismiss="modal">Yes, Post</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="modal fade" id="scheduleModal" tabIndex={-1} aria-labelledby="scheduleLabel" aria-hidden="true">
-        <div className="modal-dialog admin-blog__modal">
-          <div className="modal-content admin-blog__modal-body">
-            <div className="admin-blog__modal-content">
-              <div className="admin-blog__modal-image">
-                <SVGIcon src={Icons.CalendarWithDate} width={48} height={48} />
-              </div>
-              <div className="admin-blog__modal-text">
-                  <h3>Schedule Blog Post</h3>
-              </div>
-              <div className="admin-blog__modal-row">
-                <div className="admin-blog__modal-group">
-                  <label htmlFor="">Date</label>
-                  <div className="custom-dropdown">
-                    <div onClick={() => setShowDateDropdown(true)} className={`admin-blog__modal-input`} style={{ cursor: 'pointer' }}>
-                      <div>{departureOnly ? moment(departureOnly).format('ddd, MMM DD') : 'Departure'}</div>
-                      <SVGIcon src={Icons.Calendar} width={20} height={20} />
-                    </div>
-                    <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 8, overflow: 'hidden' }}>
-                      <Calendar
-                        months={1}
-                        direction="horizontal"
-                        date={departureOnly}
-                        onChange={date => setDepartureOnly(date)}
-                      />
-                    </DropdownMenu>
-                  </div>
-                </div>
-                <div className="admin-blog__modal-group">
-                  <label htmlFor="">Time</label>
-                  <div className="custom-dropdown">
-                    <div onClick={() => setShowPickupTimeDropdown(true)} className={`admin-blog__modal-input`} style={{ cursor: 'pointer' }}>
-                      <div>{pickupTime || 'Pick-up Time'}</div>
-                      <SVGIcon src={Icons.CircleTime} width={20} height={20} />
-                    </div>
-                    <DropdownMenu show={showPickupTimeDropdown} setShow={setShowPickupTimeDropdown} style={{ marginTop: 8 }}>
-                      <div className="custom-dropdown-menu__options">
-                        {times.map((value, index) => (
-                          <div key={index} onClick={() => { handleClickPickupTimeOption(value) }} className="custom-dropdown-menu__option">
-                            <div className="custom-dropdown-menu__option-title">{value}</div>
-                          </div>
-                        ))}
-                      </div>
-                    </DropdownMenu>
-                  </div>
-                </div>
+  const router = useRouter()
 
-              </div>
-            </div>
-            <div className="admin-blog__modal-footer">
-              <button type="button" className="btn btn-outline-secondary admin-blog__modal-button" data-bs-dismiss="modal">Cancel</button>
-              <button type="button" className="btn btn-success admin-blog__modal-button" data-bs-dismiss="modal">Scheduled Post</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </Layout>
-  )
-}
+  const [formData, setFormData] = useState({
+    id_blog_category: 1,
+    title: "",
+    content: "",
+    soft_delete: 0,
+    title_icon: "base_64string",
+    datetime: moment().format("YYYY-MM-DD"),
+    featured: 1,
+  })
 
-const ImageUploader = () => {
-  const [image, setImage] = useState(null);
+  const {
+    id_blog_category,
+    title,
+    title_icon,
+    datetime,
+    content,
+    featured,
+    soft_delete,
+  } = formData
+
+  const { loading, data: categoryData, ok: okCategory, error } = useFetch('/blog-category/show', 'POST')
+
+  const onSubmit = async (e) => {
+
+    e.preventDefault()
+
+    const formDataCopy = {
+      ...formData
+    }
+
+    console.log(formDataCopy);
+
+    const { ok, error } = await callAPI('/blog/store', 'POST', formDataCopy, true)
+    if (ok) {
+      router.push(`/admin/blog`)
+      console.log('Success')
+    } else if (title === "") {
+      console.log('title : ', title);
+      alert('Waduh')
+    }
+    else {
+      console.log('Gagal Upload')
+      console.log(error)
+    }
+  }
+
+  const [image, setImage] = useState(null)
+
+  const onMutate = (e) => {
+    let boolean = null
+
+    if (e.target.value === 'true') {
+      boolean = true
+    }
+    if (e.target.value === 'false') {
+      boolean = false
+    }
+
+    setFormData((prevState) => ({
+      ...prevState,
+      [e.target.id]: boolean ?? e.target.value,
+      title_icon: image
+    }))
+  }
 
   const handleDrop = (e) => {
     e.preventDefault();
@@ -190,29 +103,199 @@ const ImageUploader = () => {
       reader.onload = () => {
         setImage(reader.result);
       };
+      reader.onabort = () => console.log('file reading was aborted')
+      reader.onerror = () => console.log('file reading has failed')
       reader.readAsDataURL(file);
     }
+
   };
 
   const handleDragOver = (e) => {
     e.preventDefault();
   };
 
-  const handleFileChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        setImage(reader.result);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
+  const ImageUploader = () => {
 
-  return (
-    <div className="admin-blog__edit-header__thumbnail" onDrop={handleDrop} onDragOver={handleDragOver}>      
-      <input type="file" accept="image/*" onChange={handleFileChange} />      
-      {image ? <img src={image} alt="Uploaded" /> : <p>Drag &amp; drop an image or choose a file</p>}
-    </div>
-  );
-};
+    // const handleFileChange = (e) => {
+    //   const file = e.target.files[0];
+    //   if (file) {
+    //     const reader = new FileReader();
+    //     reader.onload = () => {
+    //       setImage(reader.result);
+    //     };
+    //     reader.readAsDataURL(file);
+    //   }
+    // };
+
+    return (
+      <div className="admin-blog__edit-header__thumbnail" onDrop={handleDrop} onDragOver={handleDragOver}>
+        <input type="file" accept="image/*" />
+        {image ? <img src={image} alt="Uploaded" /> : <p>Drag &amp; drop an image or choose a file</p>}
+      </div>
+    )
+  }
+
+  if (okCategory) {
+    return (
+      <Layout>
+        <form onSubmit={onSubmit}>
+          <AdminLayout pageTitle="Create Blog Post" enableBack={true}>
+            <div className="container">
+              <div className="admin-blog">
+                <div className="admin-blog__wrapper">
+                  <div className="admin-blog__edit-header">
+                    {/* <div className="admin-blog__edit-header__thumbnail">
+                      <BlurPlaceholderImage className="admin-blog__edit-header__thumbnail-image" alt="profilePhoto" src={blogThumbnail1} width={80} height={80} />
+                      <div className="admin-blog__edit-header__thumbnail-text">
+                        <p>Image.jpeg</p>
+                        <Link href="">Change Image</Link>
+                        <input type="file" />
+                      </div>
+                    </div> */}
+                    <ImageUploader />
+                    <div className="admin-blog__edit-header__detail">
+                      <div className="admin-blog__edit-header__detail-group">
+                        <label htmlFor="title" className="admin-blog__edit-header__detail-label">Title</label>
+                        <input type="text" onChange={onMutate} name="title" id="title" className="admin-blog__edit-header__detail-input" />
+                      </div>
+                      <div className="admin-blog__edit-header__detail-group">
+                        <label htmlFor="blogCategory" className="admin-blog__edit-header__detail-label">Category</label>
+                        <select name="blogCategory" id="blogCategory" className="admin-blog__edit-header__detail-input">
+                          {categoryData.map(item => (
+                            <option onClick={onMutate} value={item.id_blog_category}>{item.name}</option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <Editor
+                    onEditorChange={(newValue, editor) => {
+                      setFormData((prevState) => ({
+                        ...prevState,
+                        content: editor.getContent({ format: 'text' })
+                      }))
+                    }}
+                    initialValue=""
+                    init={{
+                      height: 200,
+                      menubar: false,
+                      plugins: [
+                        'advlist autolink lists link image charmap print preview anchor',
+                        'searchreplace visualblocks code fullscreen',
+                        'insertdatetime media table paste code help wordcount'
+                      ],
+                      toolbar: 'undo redo | formatselect | ' +
+                        'bold italic backcolor | alignleft aligncenter ' +
+                        'alignright alignjustify | bullist numlist outdent indent | ' +
+                        'removeformat | help',
+                      content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:14px }'
+                    }}
+                  />
+                  <div className="admin-blog__edit-footer">
+                    <div className="admin-blog__edit-footer__attatchment">
+                      <Link href="#">
+                        <SVGIcon src={Icons.Attatch} width={16} height={16} className="" />
+                      </Link>
+                      <Link href="#">
+                        <SVGIcon src={Icons.Link} width={16} height={16} className="" />
+                      </Link>
+                      <Link href="#">
+                        <SVGIcon src={Icons.Image} width={16} height={16} className="" />
+                      </Link>
+                      <Link href="#">
+                        <SVGIcon src={Icons.TrashOutline} width={16} height={16} className="" />
+                      </Link>
+                    </div>
+                    <div className="admin-blog__edit-footer__buttons">
+                      <Link href="#">Preview Post</Link>
+                      <button type="button" className="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#scheduleModal">Save as Draft</button>
+                      <button type="button" className="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#scheduleModal">Schedule</button>
+                      <button type="button" className="btn btn-success" data-bs-toggle="modal" data-bs-target="#postModal">Post</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </AdminLayout>
+
+          <div className="modal fade" id="postModal" tabIndex={-1} aria-labelledby="postLabel" aria-hidden="true">
+            <div className="modal-dialog admin-blog__modal">
+              <div className="modal-content admin-blog__modal-body">
+                <div className="admin-blog__modal-content">
+                  <div className="admin-blog__modal-image">
+                    <SVGIcon src={Icons.CheckRounded} width={48} height={48} />
+                  </div>
+                  <div className="admin-blog__modal-text">
+                    <h3>Post this Blog</h3>
+                    <p className="admin-blog__modal-desc">Do you really want to post this blog?</p>
+                  </div>
+                </div>
+                <div className="admin-blog__modal-footer">
+                  <button type="button" className="btn btn-outline-secondary admin-blog__modal-button" data-bs-dismiss="modal">Cancel</button>
+                  <button type="submit" className="btn btn-success admin-blog__modal-button" data-bs-dismiss="modal">Yes, Post</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="modal fade" id="scheduleModal" tabIndex={-1} aria-labelledby="scheduleLabel" aria-hidden="true">
+            <div className="modal-dialog admin-blog__modal">
+              <div className="modal-content admin-blog__modal-body">
+                <div className="admin-blog__modal-content">
+                  <div className="admin-blog__modal-image">
+                    <SVGIcon src={Icons.CalendarWithDate} width={48} height={48} />
+                  </div>
+                  <div className="admin-blog__modal-text">
+                    <h3>Schedule Blog Post</h3>
+                  </div>
+                  <div className="admin-blog__modal-row">
+                    <div className="admin-blog__modal-group">
+                      <label htmlFor="">Date</label>
+                      <div className="custom-dropdown">
+                        <div onClick={() => setShowDateDropdown(true)} className={`admin-blog__modal-input`} style={{ cursor: 'pointer' }}>
+                          <div>{departureOnly ? moment(departureOnly).format('ddd, MMM DD') : 'Departure'}</div>
+                          <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                        </div>
+                        <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 8, overflow: 'hidden' }}>
+                          <Calendar
+                            months={1}
+                            direction="horizontal"
+                            date={departureOnly}
+                            onChange={date => setDepartureOnly(date)}
+                          />
+                        </DropdownMenu>
+                      </div>
+                    </div>
+                    <div className="admin-blog__modal-group">
+                      <label htmlFor="">Time</label>
+                      <div className="custom-dropdown">
+                        <div onClick={() => setShowPickupTimeDropdown(true)} className={`admin-blog__modal-input`} style={{ cursor: 'pointer' }}>
+                          <div>{pickupTime || 'Pick-up Time'}</div>
+                          <SVGIcon src={Icons.CircleTime} width={20} height={20} />
+                        </div>
+                        <DropdownMenu show={showPickupTimeDropdown} setShow={setShowPickupTimeDropdown} style={{ marginTop: 8 }}>
+                          <div className="custom-dropdown-menu__options">
+                            {times.map((value, index) => (
+                              <div key={index} onClick={() => { handleClickPickupTimeOption(value) }} className="custom-dropdown-menu__option">
+                                <div className="custom-dropdown-menu__option-title">{value}</div>
+                              </div>
+                            ))}
+                          </div>
+                        </DropdownMenu>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+                <div className="admin-blog__modal-footer">
+                  <button type="button" className="btn btn-outline-secondary admin-blog__modal-button" data-bs-dismiss="modal">Cancel</button>
+                  <button type="button" className="btn btn-success admin-blog__modal-button" data-bs-dismiss="modal">Scheduled Post</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </Layout>
+    )
+  }
+}
