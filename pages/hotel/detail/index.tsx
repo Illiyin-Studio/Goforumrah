@@ -241,7 +241,7 @@ const HotelDetailsReviews = (props : HotelDetailsReviewsProps) => {
       <div className="hotel-details__reviews-header">
         <p className="">Reviews</p>
         <div className="hotel-details__reviews-header-overall">
-          <div className="hotel-details__reviews-header-chips">{props.hotel_review_star_average.toFixed(1)}</div>
+          <div className="hotel-details__reviews-header-chips"> {props?.hotel_review_star_average !== null && props?.hotel_review_star_average !== null ? props?.hotel_review_star_average.toFixed(1) : 'N/A'}</div>
           <p className="hotel-details__reviews-header-name">
             {props.hotel_review_star_average >= 4.8 ? "Excellent" : (
               props.hotel_review_star_average >= 3.5 ? "Good" : "Normal"
@@ -545,10 +545,12 @@ const HotelDetailsGuestReview = (props : HotelDetailsGuestReviewProps) => {
       <h4>Guest Reviews</h4>
       <div className="hotel-details__guest-header">
         <div className="hotel-details__guest-header-rating">
-          <div className="hotel-details__guest-header-chips">{props.hotel_review_star_average.toFixed(1)}</div>
+          <div className="hotel-details__guest-header-chips">
+            {props?.hotel_review_star_average !== null ? props?.hotel_review_star_average.toFixed(1) : 'N/A'}
+          </div>
           <p className="hotel-details__guest-header-overall">Excellent</p>
           <div className="hotel-details__guest-header-dots"></div>
-          <p>{props.hotel_review.length} reviews</p>
+          <p>{props?.hotel_review?.length} reviews</p>
         </div>
         <select className="hotel-details__guest-header-filter" name="filterSort" id="filterSort">
           <option value="highestRating">Sort : Highest Rating</option>
@@ -562,60 +564,59 @@ const HotelDetailsGuestReview = (props : HotelDetailsGuestReviewProps) => {
             <p>Location</p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: calculateFillWidth(props.hotel_review_staff.toFixed(1)) }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: props?.hotel_review_star_average !== null ? props?.hotel_review_star_average.toFixed(1) : '0%' }}></div>
               </div>
-              <p>{props.hotel_review_staff.toFixed(1)}</p>
+              <p>{props?.hotel_review_staff !== null ? props?.hotel_review_staff.toFixed(1) : 'N/A'}</p>
             </div>
           </div>
           <div className="hotel-details__guest-summary-item">
             <p>Staff</p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: calculateFillWidth(props.hotel_review_staff.toFixed(1)) }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: props?.hotel_review_star_average !== null ? props?.hotel_review_star_average.toFixed(1) : '0%' }}></div>
               </div>
-              <p>{props.hotel_review_staff.toFixed(1)}</p>
+              <p>{props?.hotel_review_staff !== null ? props?.hotel_review_staff.toFixed(1) : 'N/A'}</p>
             </div>
           </div>
           <div className="hotel-details__guest-summary-item">
             <p>Cleanliness</p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: calculateFillWidth(props.hotel_review_clean.toFixed(1)) }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: props?.hotel_review_clean !== null ? props?.hotel_review_clean.toFixed(1) : '0%' }}></div>
               </div>
-              <p>{props.hotel_review_clean.toFixed(1)}</p>
+              <p>{props?.hotel_review_clean !== null ? props?.hotel_review_clean.toFixed(1) : 'N/A'}</p>
             </div>
           </div>
           <div className="hotel-details__guest-summary-item">
             <p>Comfort</p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: calculateFillWidth(props.hotel_review_comfortable.toFixed(1)) }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: props?.hotel_review_comfortable !== null ? props?.hotel_review_comfortable.toFixed(1) : '0%' }}></div>
               </div>
-              <p>{props.hotel_review_comfortable.toFixed(1)}</p>
+              <p>{props?.hotel_review_comfortable !== null ? props?.hotel_review_comfortable.toFixed(1) : 'N/A'}</p>
             </div>
           </div>
           <div className="hotel-details__guest-summary-item">
             <p>Value for money </p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: calculateFillWidth(props.hotel_review_money.toFixed(1)) }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: props?.hotel_review_money !== null ? props?.hotel_review_money.toFixed(1) : '0%' }}></div>
               </div>
-              <p>{props.hotel_review_money.toFixed(1)}</p>
+              <p>{props?.hotel_review_money !== null ? props?.hotel_review_money.toFixed(1) : 'N/A'}</p>
             </div>
           </div>
           <div className="hotel-details__guest-summary-item">
             <p>Facilities </p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: calculateFillWidth(props.hotel_review_facilities.toFixed(1)) }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: props?.hotel_review_facilities !== null ? props?.hotel_review_facilities.toFixed(1) : '0%' }}></div>
               </div>
-              <p>{props.hotel_review_facilities.toFixed(1)}</p>
+              <p>{props?.hotel_review_facilities !== null ? props?.hotel_review_facilities.toFixed(1) : 'N/A'}</p>
             </div>
           </div>
         </div>
         <div className="hotel-details__guest-content">
-                
-          {props.hotel_review.slice(0, 3).map((hotel_review, index) => (
+          {props?.hotel_review.slice(0, 3).map((hotel_review, index) => (
             <div className="hotel-details__guest-review" key={index}>
               <div className="hotel-details__guest-review-guest">
                 <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
@@ -683,12 +684,12 @@ const HotelDetailsMoreInformation = (props: HotelDetailsMoreInformationProps) =>
               <div className="hotel-details__information-content-item">
                 <SVGIcon src={Icons.CircleTime} width={20} height={20} />
                 <p>Check-in Time : </p>
-                <p className="hotel-details__information-content-item--time">{props.hotel_policies.checkin_from}</p>
+                <p className="hotel-details__information-content-item--time">{props?.hotel_policies?.checkin_from}</p>
               </div>
               <div className="hotel-details__information-content-item">
                 <SVGIcon src={Icons.CircleTime} width={20} height={20} />
                 <p>Check-out Time : </p>
-                <p className="hotel-details__information-content-item--time">{props.hotel_policies.checkout_to}</p>
+                <p className="hotel-details__information-content-item--time">{props?.hotel_policies?.checkout_to}</p>
               </div>
             </div>
             <div className="hotel-details__information-content-item">
@@ -701,11 +702,11 @@ const HotelDetailsMoreInformation = (props: HotelDetailsMoreInformationProps) =>
           <p className="hotel-details__information-content-title">Cancellation Day</p>
           <div className="hotel-details__information-content-details">
             <div className="hotel-details__information-content-desc">
-              <p>{props.hotel_policies.cancellation_day} Day</p>
+              <p>{props?.hotel_policies?.cancellation_day} Day</p>
             </div>
           </div>
         </div>
-        {!(props.hotel_policies.children === 0) && 
+        {!(props?.hotel_policies?.children === 0) && 
           <div className="hotel-details__information-content">
             <p className="hotel-details__information-content-title">Children</p>
             <div className="hotel-details__information-content-details">
@@ -715,7 +716,7 @@ const HotelDetailsMoreInformation = (props: HotelDetailsMoreInformationProps) =>
             </div>
           </div>
         }   
-        {!(props.hotel_policies.pets === 0) && 
+        {!(props?.hotel_policies?.pets === 0) && 
           <div className="hotel-details__information-content">
             <p className="hotel-details__information-content-title">Pets</p>
             <div className="hotel-details__information-content-details">
