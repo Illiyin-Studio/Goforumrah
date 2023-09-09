@@ -201,6 +201,29 @@ const PopupEdit = () => {
 }
 
 const PopupAdd = () => {
+  const router = useRouter()
+  const { id_hotel } = router.query;
+
+  //Forms
+  const [formData, setFormData] = useState([
+    {
+      id_hotel_layout: null,
+      id_hotel: id_hotel,
+      room_name: '',
+      room_type: '',
+      number_of_room: '',
+      smoking_policy: '-',
+      guest_count: 1,
+      room_size: '',
+      price: '',
+      hotel_bed: [{
+        bed_type: '',
+        amount: 1
+      }]
+    }
+  ]);
+  
+
   // State to track the rooms and their corresponding bed counts
   const [rooms, setRooms] = useState([{ id: 1, bedCount: 1 }]);
 
@@ -321,7 +344,7 @@ const PopupAdd = () => {
                 <h5>Add New</h5>
                 <div className="admin-partner__popup-add-label">
                   <label htmlFor="room_name" className="admin-partner__popup-edit-caption">Category Name</label>
-                  <input itemID="room_name" name="room_name" type="text" placeholder='Standard Room' className="form-control goform-input admin-partner__popup-edit-input" id="category" aria-describedby="categoryHelp"/>
+                  <input name="room_name" type="text" placeholder='Standard Room' className="form-control goform-input admin-partner__popup-edit-input" id="room_name"/>
                 </div>
                 {rooms.map((room) => (
                   <div className="admin-partner__popup-edit-wrapper" key={`room_${room.id}`}>
