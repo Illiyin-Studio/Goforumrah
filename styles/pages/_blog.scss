@@ -134,7 +134,9 @@
     margin-top: toRem(24);
 
     @include media-breakpoint-down (md) {
-      display: grid;
+      overflow-x: auto;
+      white-space: nowrap;
+      justify-content: left;
     }
 
     &::before {
@@ -225,9 +227,14 @@
     z-index: -1;
     right: 0;
     bottom: 0;
+    height: 80%;
 
+    @include media-breakpoint-down (lg) {
+      height: 60%;
+      transform: translateX(toRem(100));
+    }
     @include media-breakpoint-down (md) {
-      transform: translateX(toRem(50));
+      display: none;
     }
   }
 }

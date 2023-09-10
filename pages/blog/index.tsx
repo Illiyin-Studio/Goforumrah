@@ -101,7 +101,7 @@ const BlogShowcase = () => {
             
             <div className="blog__showcase-list row gx-4 gy-5">
               {blogShowcaseList.map((item, index) => (  
-                <div className="col-lg-3 col-md-6 col-sm-12" key={index}>
+                <div className="col-lg-3 col-md-4 col-sm-12" key={index}>
                   <ArticleCard
                     image={item.title_icon || placeholder}
                     title={item.title}              
@@ -177,7 +177,7 @@ const ExploreCategories = () => {
           </div>
           <div className="blog__articles row g-4">
             {tabs[selectedTab]?.length > 0 ? (tabs[selectedTab]?.map((blog, index) => (
-              <div key={index} className="col-lg-3 col-md-6 col-sm-12">
+              <div key={index} className="col-lg-3 col-md-4 col-sm-12">
                 <ArticleCard {...blog} />    
               </div>
             ))
