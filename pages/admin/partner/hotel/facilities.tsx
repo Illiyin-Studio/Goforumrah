@@ -18,6 +18,30 @@ export default function PartnerHotelDetail()  {
   const [hotelLoading, setHotelLoading] = useState(true);
   const [hotelError, setHotelError] = useState(null);
 
+  ///SELECTED Languages
+  // State to keep track of selected languages
+  const [selectedLanguages, setSelectedLanguages] = useState([]);
+
+  // Function to add a new language field
+  const addLanguageField = () => {
+    setSelectedLanguages([...selectedLanguages, ""]);
+  };
+
+  // Function to remove a language field
+  const removeLanguageField = (index) => {
+    if (selectedLanguages.length > 1) {
+      const updatedLanguages = [...selectedLanguages];
+      updatedLanguages.splice(index, 1);
+      setSelectedLanguages(updatedLanguages);
+
+      // Remove the corresponding language from formData
+      setFormData((prevData) => ({
+        ...prevData,
+        languages: prevData.languages.filter((_, i) => i !== index),
+      }));
+    }
+  };
+
   //Forms
   const [formData, setFormData] = useState({
     id_hotel_facilities: '',
@@ -25,7 +49,7 @@ export default function PartnerHotelDetail()  {
     parking: 'no',
     breakfast: 'no',
     breakfast_price: 0,
-    languages: [],
+    languages: selectedLanguages,
     facilities: [],
   });
   
@@ -66,6 +90,14 @@ export default function PartnerHotelDetail()  {
 
     fetchHotelData();
   }, [id_hotel]);
+
+  useEffect(() => {
+    // When the component mounts, split the fetched languages and set them as initial selectedLanguages
+    if (hotelData && hotelData.length > 0 && selectedLanguages.length === 0) {
+      const fetchedLanguages = hotelData[0].languages.split(',');
+      setSelectedLanguages(fetchedLanguages);
+    }
+  }, [hotelData, selectedLanguages]); // Remove the selectedLanguages from the dependency array to stop useEffect
   
 
   if (hotelLoading) {
@@ -155,7 +187,7 @@ export default function PartnerHotelDetail()  {
     "Free wifi",
     "Non smoking room",
     "Restaurant",
-    "Airport suffle",
+    "Airport Suffle",
     "Room service",
     "Family room",
     "Bar",
@@ -171,6 +203,19 @@ export default function PartnerHotelDetail()  {
     "Terrace",
     "Rooftop"
   ];
+  
+  const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+    event.preventDefault();
+    const { status, data, ok, error } = await callAPI('/hotel-facilities/store', 'POST', formData, true)
+    console.log(status, data, ok, error);
+    if (ok) {
+      console.log("success api handle submit detail booking store ", status, data, ok, error);
+      // redirect to 
+      router.push(`/admin/partner/hotel/${id_hotel}`);
+    } else {
+      console.log("fail to handle submit post api detail booking store   ", status, data, ok, error);
+    }
+  };
   
   console.log("formData : ", formData)
   console.log("data : ", hotelData)
@@ -202,17 +247,52 @@ export default function PartnerHotelDetail()  {
                     <div className="admin-partner__facilites-language">
                       <div className="admin-partner__basic-card__block">
                         <label>Languages</label>
-                        {hotelData.languages.split(',').map((data, index) => (
-                          <>                        
-                          <select key={index} name={`languages_${index}`} defaultValue={data}>
-                            {languages.map((language, indexLanguages) => (
-                              <option key={indexLanguages} value={language}>{language}</option>
-                            ))}
-                          </select>
-                          </>
+                        {selectedLanguages.map((language, index) => (
+                          <div key={index} className="language-field">
+                            <select
+                              name={`languages_${index}`}
+                              value={language}
+                              onChange={(e) => {
+                                const value = e.target.value;
+                                setSelectedLanguages((prevLanguages) =>
+                                  prevLanguages.map((prevLang, i) =>
+                                    i === index ? value : prevLang
+                                  )
+                                );
+
+                                // Update formData directly within the onChange handler
+                                setFormData((prevData) => ({
+                                  ...prevData,
+                                  languages: prevData.languages.map((prevLang, i) =>
+                                    i === index ? value : prevLang
+                                  ),
+                                }));
+                              }}
+                            >
+                              <option value="" disabled>Select a language</option>
+                              {languages.map((lang, langIndex) => (
+                                <option key={langIndex} value={lang}>
+                                  {lang}
+                                </option>
+                              ))}
+                            </select>
+                            <button
+                              className="btn btn-outline-success"
+                              onClick={() => removeLanguageField(index)}
+                              disabled={selectedLanguages.length === 1}
+                            >
+                              Remove
+                            </button>
+                          </div>
                         ))}
                       </div>
-                      <button className="btn btn-outline-success">
+                      <button className="btn btn-outline-success" onClick={(e) => { e.preventDefault(); addLanguageField();
+                          // Update formData when adding a language field
+                          setFormData((prevData) => ({
+                            ...prevData,
+                            languages: [...prevData.languages, ""], // Add an empty language
+                          }));
+                        }} >
                         <SVGIcon src={Icons.Plus} width={20} height={20} />
                         Add another language
                       </button>
@@ -245,7 +325,7 @@ export default function PartnerHotelDetail()  {
               ))}
               <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
                   <Link href="/admin/partner/hotel/edit" className="btn btn-lg btn-outline-success">Cancel</Link>
-                  <Link href="/admin/partner/hotel/edit" className="btn btn-lg btn-success">Save</Link>
+                  <button onClick={handleSubmit} className="btn btn-lg btn-success">Save</button>
               </div>
             </form>
           </div>

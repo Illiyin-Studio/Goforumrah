@@ -796,6 +796,12 @@
     flex-direction: column;
     gap: toRem(8);
     flex: 1 1 0;    
+    .language-field{
+      display: grid;
+      grid-template-columns: 1fr max-content;
+      gap: toRem(24);
+      align-items: center;
+    }
   }
   &__basic-card__input{
     padding: toRem(13) toRem(16);
