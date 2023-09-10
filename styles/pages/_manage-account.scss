@@ -142,6 +142,12 @@
     justify-content: space-between;
     padding: toRem(24) 0;
     gap: toRem(40);
+
+    @include media-breakpoint-down(xs-3) {
+      flex-direction: column;
+      gap: toRem(12);
+      align-items: flex-start;
+    }
   }
   &__security-text {
     display: flex;
@@ -175,6 +181,7 @@
     position: relative;
     z-index: 1;
     width: 100%;
+    overflow: auto;
 
     &::before {
       content: "";

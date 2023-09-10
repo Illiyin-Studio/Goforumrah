@@ -110,26 +110,28 @@ export default function BookingHotel() {
                 </div>
               </div>
               <div className="admin-booking-hotel__content">
-                <table className="admin-booking-hotel__table">
-                  <thead>
-                    <tr className="admin-booking-hotel__table-list">
-                      <th>No.</th>
-                      <th>Customer Name</th>
-                      <th>Hotel name</th>
-                      <th>Room type</th>
-                      <th>Location</th>
-                      <th>Date </th>
-                      <th className="admin-booking-hotel__table-list--center">Total Room</th>
-                      <th className="admin-booking-hotel__table-list--center">Status</th>
-                      <th>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {tabs[selectedTab].map((hotel, index) => (
-                      <PartnerList {...hotel} key={index} />
-                    ))}
-                  </tbody>
-                </table>
+                <div className="table-responsive">
+                  <table className="admin-booking-hotel__table w-100">
+                    <thead>
+                      <tr className="admin-booking-hotel__table-list">
+                        <th>No.</th>
+                        <th>Customer Name</th>
+                        <th>Hotel name</th>
+                        <th>Room type</th>
+                        <th>Location</th>
+                        <th>Date </th>
+                        <th className="admin-booking-hotel__table-list--center">Total Room</th>
+                        <th className="admin-booking-hotel__table-list--center">Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {tabs[selectedTab].map((hotel, index) => (
+                        <PartnerList {...hotel} key={index} />
+                      ))}
+                    </tbody>
+                  </table>  
+                </div>
               </div>
               <div className="admin-booking-hotel__pagination">
                 <div className="pagination">
