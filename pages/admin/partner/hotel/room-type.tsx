@@ -201,10 +201,9 @@ const PopupEdit = () => {
 }
 
 const PopupAdd = () => {
-  const router = useRouter()
+  const router = useRouter();
   const { id_hotel } = router.query;
 
-  //Forms
   const [formData, setFormData] = useState([
     {
       id_hotel_layout: null,
@@ -213,78 +212,140 @@ const PopupAdd = () => {
       room_type: '',
       number_of_room: '',
       smoking_policy: '-',
-      guest_count: 1,
+      guest_count: '',
       room_size: '',
       price: '',
-      hotel_bed: [{
-        bed_type: '',
-        amount: 1
-      }]
-    }
+      hotel_bed: [
+        { bed_type: 'Single', amount: 1 }, // Initialize with default values
+      ],
+    },
   ]);
   
-
-  // State to track the rooms and their corresponding bed counts
+  
   const [rooms, setRooms] = useState([{ id: 1, bedCount: 1 }]);
 
-  // Function to add a new room
+  // Define bedTypeOptions array with bed type options
+  const bedTypeOptions = [
+    'Single',
+    'Double',
+    'Twin',
+    'Twin/Double',
+    'Triple',
+    'Quad',
+    'Family',
+    'Suite',
+  ];
+
   const addNewRoom = () => {
     const newRoomId = rooms.length + 1;
     setRooms([...rooms, { id: newRoomId, bedCount: 1 }]);
+
+    // Add a new entry to the formData array for the new room
+    setFormData((prevData) => [
+      ...prevData,
+      {
+        id_hotel_layout: null,
+        id_hotel: id_hotel,
+        room_name: '',
+        room_type: '',
+        number_of_room: '',
+        smoking_policy: '-',
+        guest_count: '',
+        room_size: '',
+        price: '',
+        hotel_bed: [
+          { bed_type: 'Single', amount: 1 }, // Initialize with default values
+        ],
+      },
+    ]);
   };
 
-  // Function to remove a room (except the first room)
+  const updateFormData = (roomId, data) => {
+    setFormData((prevData) =>
+      prevData.map((item, index) =>
+        index === roomId - 1 ? { ...item, ...data } : item
+      )
+    );
+
+    console.log('updated formData : ', formData);
+  };
+
   const removeRoom = (roomId) => {
     if (roomId === 1) {
-      // Prevent removing the first room
       return;
     }
     const updatedRooms = rooms.filter((room) => room.id !== roomId);
     setRooms(updatedRooms);
   };
 
-  // Function to add a bed section for a specific room
   const addBedSection = (roomId) => {
-    const updatedRooms = rooms.map((room) => {
-      if (room.id === roomId) {
-        return { ...room, bedCount: room.bedCount + 1 };
-      }
-      return room;
-    });
-    setRooms(updatedRooms);
+    setFormData((prevData) =>
+      prevData.map((roomData, index) =>
+        index === roomId - 1
+          ? {
+              ...roomData,
+              hotel_bed: [
+                ...(roomData.hotel_bed || []),
+                { bed_type: 'Single', amount: 1 }, // Initialize with default values
+              ],
+            }
+          : roomData
+      )
+    );
   };
 
-  // Function to render bed sections for a specific room
+  const updateHotelBedData = (roomId, bedIndex, data) => {
+    setFormData((prevData) =>
+      prevData.map((roomData, index) =>
+        index === roomId - 1
+          ? {
+              ...roomData,
+              hotel_bed: roomData.hotel_bed.map((bedData, i) =>
+                i === bedIndex ? { ...bedData, ...data } : bedData
+              ),
+            }
+          : roomData
+      )
+    );
+  };
+
   const renderBedSections = (roomId) => {
-    const room = rooms.find((r) => r.id === roomId);
-    if (!room) return null;
+    const roomData = formData[roomId - 1];
+    if (!roomData) return null;
 
-    const bedSections = [];
-
-    // Always render at least one bed section
-    bedSections.push(
-      <div className="admin-partner__popup-edit-label--wrapper" key={`bed_1`}>
+    return roomData.hotel_bed.map((bedData, bedIndex) => (
+      <div className="admin-partner__popup-edit-label--wrapper" key={`bed_${bedIndex}`}>
         <div className="admin-partner__popup-edit-label admin-partner__popup-edit-label--dropdown">
-          <label htmlFor={`room_type_${room.id}_bed_type_1`} className="admin-partner__popup-edit-caption">Bed type</label>
+          <label htmlFor={`room_type_${roomId}_bed_type_${bedIndex + 1}`} className="admin-partner__popup-edit-caption">
+            Bed type
+          </label>
           <select
-            id={`room_type_${room.id}_bed_type_1`}
-            name={`room_type_${room.id}_bed_type_1`}
+            id={`room_type_${roomId}_bed_type_${bedIndex + 1}`}
+            name={`room_type_${roomId}_bed_type_${bedIndex + 1}`}
             className="form-select goform-select admin-partner__popup-edit-dropdown"
-            aria-label={`Bed type for Room ${room.id}`}
+            aria-label={`Bed type for Room ${roomId}`}
+            value={bedData.bed_type}
+            onChange={(e) => updateHotelBedData(roomId, bedIndex, { bed_type: e.target.value })}
           >
-            <option value={"Single"}>Single</option>
-            <option value={"Double"}>Double</option>
-            <option value={"Twin"}>Twin</option>
-            <option value={"Twin/Double"}>Twin/Double</option>
-            <option value={"Triple"}>Triple</option>
-            <option value={"Quad"}>Quad</option>
-            <option value={"Family"}>Family</option>
-            <option value={"Suite"}>Suite</option>
+            {bedTypeOptions.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
           </select>
         </div>
         <div className="admin-partner__popup-edit-label admin-partner__popup-edit-label--dropdown">
-          <label htmlFor={`room_type_${room.id}_amount_1`} className="admin-partner__popup-edit-caption">Number of bed</label>
-          <select id={`room_type_${room.id}_amount_1`} name={`room_type_${room.id}_amount_1`} className="form-select goform-select" aria-label="star rating select">
+          <label htmlFor={`room_type_${roomId}_amount_${bedIndex + 1}`} className="admin-partner__popup-edit-caption">
+            Number of bed
+          </label>
+          <select
+            id={`room_type_${roomId}_amount_${bedIndex + 1}`}
+            name={`room_type_${roomId}_amount_${bedIndex + 1}`}
+            className="form-select goform-select"
+            aria-label="star rating select"
+            value={bedData.amount}
+            onChange={(e) => updateHotelBedData(roomId, bedIndex, { amount: e.target.value })}
+          >
             {Array.from({ length: 10 }, (_, index) => (
               <option key={index + 1} value={index + 1}>
                 {index + 1}
@@ -293,47 +354,9 @@ const PopupAdd = () => {
           </select>
         </div>
       </div>
-    );
-  
-
-    for (let i = 2; i <= room.bedCount; i++) {
-      bedSections.push(
-        <div className="admin-partner__popup-edit-label--wrapper" key={`bed_${i}`}>
-          <div className="admin-partner__popup-edit-label admin-partner__popup-edit-label--dropdown">
-            <label htmlFor={`room_type_${room.id}_bed_type_${i}`} className="admin-partner__popup-edit-caption">Bed type</label>
-            <select
-              id={`room_type_${room.id}_bed_type_${i}`}
-              name={`room_type_${room.id}_bed_type_${i}`}
-              className="form-select goform-select admin-partner__popup-edit-dropdown"
-              aria-label={`Bed type for Room ${room.id}`}
-            >
-              <option value={"Single"}>Single</option>
-              <option value={"Double"}>Double</option>
-              <option value={"Twin"}>Twin</option>
-              <option value={"Twin/Double"}>Twin/Double</option>
-              <option value={"Triple"}>Triple</option>
-              <option value={"Quad"}>Quad</option>
-              <option value={"Family"}>Family</option>
-              <option value={"Suite"}>Suite</option>
-            </select>
-          </div>
-          <div className="admin-partner__popup-edit-label admin-partner__popup-edit-label--dropdown">
-            <label htmlFor={`room_type_${room.id}_amount_${i}`} className="admin-partner__popup-edit-caption">Number of bed</label>
-            <select id={`room_type_${room.id}_amount_${i}`} name={`room_type_${room.id}_amount_${i}`} className="form-select goform-select" aria-label="star rating select">
-              {Array.from({ length: 10 }, (_, index) => (
-                <option key={index + 1} value={index + 1}>
-                  {index + 1}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-      );
-    }
-
-    return bedSections;
+    ));
   };
-
+  
   return (
     <>
       <div className="modal fade" id="addModal" tabIndex={-1} aria-labelledby="addModalLabel" aria-hidden="true">
@@ -344,53 +367,49 @@ const PopupAdd = () => {
                 <h5>Add New</h5>
                 <div className="admin-partner__popup-add-label">
                   <label htmlFor="room_name" className="admin-partner__popup-edit-caption">Category Name</label>
-                  <input name="room_name" type="text" placeholder='Standard Room' className="form-control goform-input admin-partner__popup-edit-input" id="room_name"/>
+                  <input name="room_name" type="text" placeholder="Standard Room" className="form-control goform-input admin-partner__popup-edit-input" id="room_name" />
                 </div>
                 {rooms.map((room) => (
                   <div className="admin-partner__popup-edit-wrapper" key={`room_${room.id}`}>
                     <div className="admin-partner__popup-edit-title">
                       <p className="admin-partner__property-content-title--md">Room {room.id}</p>
                       {room.id !== 1 && ( // Allow removal of rooms except the first one
-                        <button
-                          type="button"
-                          className="admin-partner__popup-btn-delete"
-                          onClick={() => removeRoom(room.id)}
-                        >
+                        <button type="button" className="admin-partner__popup-btn-delete" onClick={() => removeRoom(room.id)} >
                           Delete
                         </button>
                       )}
                     </div>
                     <div className="admin-partner__popup-add-label">
                       <label htmlFor={`room_type_${room.id}`} className="admin-partner__popup-edit-caption">Room Name</label>
-                      <input type="text" placeholder='Double or Twin Room' className="form-control goform-input admin-partner__popup-edit-input" id={`room_type_${room.id}`} name={`room_type_${room.id}`}/>
+                      <input type="text" placeholder="Double or Twin Room" className="form-control goform-input  admin-partner__popup-edit-input" id={`room_type_${room.id}`} name={`room_type_${room.id}`} value={formData[room.id - 1].room_type} onChange={(e) => updateFormData(room.id, { room_type: e.target.value }) }/>
                     </div>
                     <div className="admin-partner__popup-edit-separator"></div>
                     <div className="admin-partner__popup-add-label">
                       <label htmlFor={`room_type_${room.id}_total`} className="admin-partner__popup-edit-caption">Number of Room</label>
-                      <input type="number" min={0} placeholder='15' className="form-control goform-input admin-partner__popup-edit-input" id={`room_type_${room.id}_total`} name={`room_type_${room.id}_total`}/>
+                      <input type="number" min={0} placeholder="15" className="form-control goform-input admin-partner__popup-edit-input" id={`room_type_${room.id}_total`} name={`room_type_${room.id}_total`} value={formData[room.id - 1].number_of_room} onChange={(e) => updateFormData(room.id, { number_of_room: e.target.value }) } />
                     </div>
                     <div className="admin-partner__popup-edit-separator"></div>
                     <div className="admin-partner__popup-add-label">
                       <label htmlFor={`room_type_${room.id}_size`} className="admin-partner__popup-edit-caption">Room Size</label>
-                      <input type="text" min={0} placeholder='20 meters' className="form-control goform-input admin-partner__popup-edit-input" id={`room_type_${room.id}_size`} name={`room_type_${room.id}_size`}/>
+                      <input type="text" min={0} placeholder="20 meters" className="form-control goform-input  admin-partner__popup-edit-input" id={`room_type_${room.id}_size`} name={`room_type_${room.id}_size`} value={formData[room.id - 1].room_size} onChange={(e) => updateFormData(room.id, { room_size: e.target.value }) }/>
                     </div>
                     <div className="admin-partner__popup-edit-separator"></div>
                     <div className="admin-partner__popup-add-label">
                       <label htmlFor={`room_type_${room.id}_price`} className="admin-partner__popup-edit-caption">Price</label>
-                      <input type="number" min={0} placeholder='200' className="form-control goform-input admin-partner__popup-edit-input" id={`room_type_${room.id}_price`} name={`room_type_${room.id}_price`}/>
+                      <input type="number" min={0} placeholder="200" className="form-control goform-input admin-partner__popup-edit-input" id={`room_type_${room.id}_price`} name={`room_type_${room.id}_price`} value={formData[room.id - 1].price} onChange={(e) => updateFormData(room.id, { price: e.target.value }) } />
                     </div>
                     <div className="admin-partner__popup-edit-separator"></div>
                     {/* Render the bed sections for this room */}
                     {renderBedSections(room.id)}
                     {/* Button to add a new bed section for this room */}
-                    <button type="button" className="admin-partner__popup-add-btn" onClick={() => addBedSection(room.id)} >
+                    <button type="button" className="admin-partner__popup-add-btn" onClick={() => addBedSection(room.id)}>
                       <SVGIcon src={Icons.Plus} width={16} height={16} className="admin-partner__summary-header-icon" color="#1CB78D" />
                       <p className="admin-partner__popup-add-btn-text">Add bed</p>
                     </button>
                     <div className="admin-partner__popup-edit-separator"></div>
                     <div className="admin-partner__popup-edit-label">
                       <label htmlFor={`room_type_${room.id}_guest_count`} className="admin-partner__popup-edit-caption">Guest Number</label>
-                      <select id={`room_type_${room.id}_guest_count`} name={`room_type_${room.id}_guest_count`} className="form-select goform-select" aria-label="star rating select">
+                      <select id={`room_type_${room.id}_guest_count`} name={`room_type_${room.id}_guest_count`} className="form-select goform-select" aria-label="star rating select" value={formData[room.id - 1].guest_count} onChange={(e) => updateFormData(room.id, { guest_count: e.target.value }) }>
                         {Array.from({ length: 10 }, (_, index) => (
                           <option key={index + 1} value={index + 1}>
                             {index + 1}
@@ -406,7 +425,7 @@ const PopupAdd = () => {
                   </div>
                 ))}
                 {/* Button to add a new room */}
-                <button type="button" className="admin-partner__popup-add-btn admin-partner__popup-add-btn--center" onClick={addNewRoom} >
+                <button type="button" className="admin-partner__popup-add-btn admin-partner__popup-add-btn--center" onClick={addNewRoom}>
                   <SVGIcon src={Icons.Plus} width={16} height={16} className="admin-partner__summary-header-icon" color="#1CB78D" />
                   <p className="admin-partner__popup-add-btn-text">Add new room</p>
                 </button>
