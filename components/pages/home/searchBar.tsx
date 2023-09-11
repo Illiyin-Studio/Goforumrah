@@ -23,6 +23,7 @@ interface TourPackagePassenger {
 }
 
 interface HotelSearchBarProps {
+  homepage?: boolean
   useVariant?: boolean
   search?: string
   onSearchChange?: () => void
@@ -31,7 +32,7 @@ interface HotelSearchBarProps {
 
 // Start:: Home Page Search Bar & Each Service Header Search Bar
 export const HotelSearchBar = (props: HotelSearchBarProps) => {
-  const { useVariant, onSearchChange } = props
+  const { useVariant, homepage, onSearchChange } = props
   const router = useRouter()
   const [search, setSearch] = useState<string>(props.search || '')
   const [showSearchDropdown, setShowSearchDropdown] = useState<boolean>(false)
@@ -115,7 +116,7 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
   }, [search])
 
   return (
-    <div className={`search-bar ${useVariant ? 'search-bar--variant' : ''}`}>
+    <div className={`search-bar ${useVariant ? 'search-bar--variant' : ''} ${homepage ? 'search-bar--homepage' : ''}`}>
       <div className={`search-bar__item search-bar__item--grow ${showSearchDropdown ? 'search-bar__item--active' : ''}`}>
         {useVariant && (
           <div className="search-bar__item-title">Destination</div>
@@ -298,7 +299,10 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
             pathname: '/search/hotel',
             query: { search }
           })
-        }} className="btn btn-success rounded-pill search-bar__search-button">{useVariant ? 'Change Search' : 'Search Hotel'}</button>
+        }} className="btn btn-success rounded-pill search-bar__search-button">
+          <p className="search-bar__search-button--text">{useVariant ? 'Change Search' : 'Search Hotel'}</p>
+          <SVGIcon src={Icons.Search} width={20} height={20} className="search-bar__search-button--icon" />
+        </button>
       </div>
     </div>
   )

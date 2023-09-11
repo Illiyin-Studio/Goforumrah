@@ -638,36 +638,38 @@ const DashboardTable = () => {
   ]
   return(
     <div className="dashboard__data">
-      <table className="dashboard__data-table">
-        <thead>
-          <tr className="dashboard__data-list">
-            <th>Order ID</th>
-            <th>Date</th>
-            <th>Name</th>
-            <th>Address</th>
-            <th className="dashboard__data-list--center">Payment status</th>
-            <th>Total</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody>
-        {data.map((d, index) => (
-          <tr key={index} className="dashboard__data-list">
-            <td>{d.id}</td>
-            <td>{d.date}</td>
-            <td>{d.name}</td>
-            <td>{d.address}</td>
-            <td>
-              {(d.status === "paid") && (
-               <div className="dashboard__data-status dashboard__data-status--paid">paid</div>
-              )}
-            </td>
-            <td>{d.total}</td>
-            <td><Link href="#" className="dashboard__data-link">See Details</Link></td>
-          </tr>
-        ))}
-        </tbody>
-      </table>
+      <div className="table-responsive">
+        <table className="dashboard__data-table w-100">
+          <thead>
+            <tr className="dashboard__data-list">
+              <th>Order ID</th>
+              <th>Date</th>
+              <th>Name</th>
+              <th>Address</th>
+              <th className="dashboard__data-list--center">Payment status</th>
+              <th>Total</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+          {data.map((d, index) => (
+            <tr key={index} className="dashboard__data-list">
+              <td>{d.id}</td>
+              <td>{d.date}</td>
+              <td>{d.name}</td>
+              <td>{d.address}</td>
+              <td>
+                {(d.status === "paid") && (
+                <div className="dashboard__data-status dashboard__data-status--paid">paid</div>
+                )}
+              </td>
+              <td>{d.total}</td>
+              <td><Link href="#" className="dashboard__data-link">See Details</Link></td>
+            </tr>
+          ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   )
 }

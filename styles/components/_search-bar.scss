@@ -9,6 +9,14 @@
   box-shadow: 0px 12px 44px rgba(5, 44, 71, 0.05);
   height: 86px;
 
+  &--homepage{
+    @include media-breakpoint-down(md){
+      flex-direction: column;
+      height: unset;
+      border-radius: toRem(16);
+    }
+  }
+
   &--variant {
     gap: toRem(32);
     padding: 0;
@@ -158,6 +166,27 @@
     height: 100%;
     padding-right: toRem(40);
     padding-left: toRem(40);
+
+    @include media-breakpoint-down(lg){
+      padding-right: toRem(24);
+      padding-left: toRem(24);
+    }
+    @include media-breakpoint-down(md){
+      width: 100%;
+    }
+
+    &--text{
+      display: block;
+      @include media-breakpoint-down(lg){
+        display: none;
+      }
+    }
+    &--icon{
+      display: none !important;
+      @include media-breakpoint-down(lg){
+        display: flex !important;
+      }
+    }
   }
 
   &__date-split {
