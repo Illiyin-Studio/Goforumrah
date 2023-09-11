@@ -11,6 +11,8 @@ import { getCountries, getCountryCallingCode } from 'react-phone-number-input/in
 import { CountryCode } from 'libphonenumber-js/types'
 import countryLabels from 'react-phone-number-input/locale/en.json'
 import PhoneInput from 'react-phone-number-input/input'
+import useFetch from "@/hooks/useFetch"
+import { callAPI } from "@/lib/axiosHelper"
 
 
 const SidebarMenus = [
@@ -73,60 +75,143 @@ const SidebarSettings = () => {
     )
 }
 
+
+
 const ContentAccount = () => {
     const [phoneCountry, setPhoneCountry] = useState<string>()
     const [phone, setPhone] = useState<string>()
     const defaultPhoneCountry = 'GB';
-    return (
-        <div className="admin-menu-settings__content">
-            <div className="admin-account">
-                <div className="admin-account__content-form col-xl-12 col-lg-8 col-md-8 col-sm-12">
-                    <div className='goform-group row'>
-                        <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 admin-account__content-label'>
-                            <label htmlFor="addressLine" className="form-label goform-label">First Name</label>
-                            <input type="text" placeholder='John' className="form-control goform-input goform-input--active" id="addressLine" aria-describedby="addressLineHelp" />
-                        </div>
-                        <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 admin-account__content-label'>
-                            <label htmlFor="city" className="form-label goform-label">Last Name</label>
-                            <input type="text" placeholder='Doe' className="form-control goform-input goform-input--active" id="city" aria-describedby="cityHelp" />
-                        </div>
-                        <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 admin-account__content-label'>
-                            <label htmlFor="Passcode" className="form-label goform-label">Username</label>
-                            <input type="text" placeholder='Johndoe' className="form-control goform-input goform-input--active" id="passcode" aria-describedby="passcodeHelp" />
-                        </div>
-                        <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 admin-account__content-label'>
-                            <label htmlFor="Passcode" className="form-label goform-label">Phone Number</label>
-                            <div className="PhoneInput form-control-wrapper">
-                                <div className={`form-control-field`}>
-                                    <div className="PhoneInputCountry">
-                                        <select
-                                            value={phoneCountry}
-                                            onChange={event => setPhoneCountry(event.target.value || null)}
-                                            name="phone-code">
-                                            {getCountries().map((country) => (
-                                                <option key={country} value={country}>
-                                                    {countryLabels[country]} +{getCountryCallingCode(country)}
-                                                </option>
-                                            ))}
-                                        </select>
-                                        <div className={`PhoneInputSelectedValue ${phoneCountry ? 'HasValue' : ''}`}>+{getCountryCallingCode((phoneCountry || defaultPhoneCountry) as CountryCode)}</div>
+
+    const router = useRouter()
+
+    const {data, ok, error} = useFetch(`/hotel-account-menu/account-setting/show`, 'POST', {"id_hotel_business": 2}, true)
+
+    const [dataSubmit, setDataSubmit] = useState({
+        'id_hotel_business': 2,
+        'firstname': '',
+        'lastname': '',
+        'username': '',
+        'phone':'',
+        'email': ''
+    })
+
+    if (ok) {
+
+        const handleSubmit = async (e) => {
+            e.preventDefault();
+            console.log(dataSubmit)
+            console.log(phoneCountry)
+            
+            // const {ok, error} = await callAPI(`/hotel-account-menu/account-setting/update`, 'POST', dataSubmit, true)
+            // if (ok) {
+            //     router.push('/business/hotel/account/success')
+            // }
+            // if (error) {
+            //     console.log(error)
+            // }
+        }
+        return (
+            <div className="admin-menu-settings__content">
+                <div className="admin-account">
+                    <form onSubmit={handleSubmit} className="admin-account__content-form col-xl-12 col-lg-8 col-md-8 col-sm-12">
+                        <div className='goform-group row'>
+                            <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 admin-account__content-label'>
+                                <label htmlFor="addressLine" className="form-label goform-label">First Name</label>
+                                <input 
+                                    type="text" 
+                                    placeholder={data.firstname}
+                                    className="form-control goform-input goform-input--active"
+                                    id="addressLine"
+                                    aria-describedby="addressLineHelp"
+                                    value={dataSubmit.firstname}
+                                    onChange={(e) => setDataSubmit({ ...dataSubmit, firstname: e.target.value })}
+                                />
+                            </div>
+                            <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 admin-account__content-label'>
+                                <label htmlFor="city" className="form-label goform-label">Last Name</label>
+                                <input 
+                                    type="text" 
+                                    placeholder={data.lastname}
+                                    className="form-control goform-input goform-input--active" 
+                                    id="city" 
+                                    aria-describedby="cityHelp"
+                                    value={dataSubmit.lastname}
+                                    onChange={(e) => setDataSubmit({ ...dataSubmit, lastname: e.target.value })}
+                                />
+                            </div>
+                            <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 admin-account__content-label'>
+                                <label htmlFor="Passcode" className="form-label goform-label">Username</label>
+                                <input 
+                                    type="text" 
+                                    placeholder={data.username}
+                                    className="form-control goform-input goform-input--active" 
+                                    id="passcode" 
+                                    aria-describedby="passcodeHelp"
+                                    value={dataSubmit.username}
+                                    onChange={(e) => setDataSubmit({ ...dataSubmit, username: e.target.value })}
+                                />
+                            </div>
+
+
+                            <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 admin-account__content-label'>
+                                <label htmlFor="Passcode" className="form-label goform-label">Phone Number</label>
+                                <div className="PhoneInput form-control-wrapper">
+                                    <div className={`form-control-field`}>
+                                        <div className="PhoneInputCountry">
+                                            <select
+                                                value={phoneCountry}
+                                                onChange={e => setPhoneCountry(e.target.value || null)}
+                                                name="phone-code">
+                                                {getCountries().map((country) => (
+                                                    <option key={country} value={country}>
+                                                        {countryLabels[country]} +{getCountryCallingCode(country)}
+                                                    </option>
+                                                ))}
+                                            </select>
+                                            <div className={`PhoneInputSelectedValue ${phoneCountry ? 'HasValue' : ''}`}>+{getCountryCallingCode((phoneCountry || defaultPhoneCountry) as CountryCode)}</div>
+                                        </div>
+                                        <PhoneInput
+                                            international={true} 
+                                            country={(phoneCountry || defaultPhoneCountry) as CountryCode} 
+                                            value={phone} 
+                                            onChange={(value) => {
+                                                setPhone(value)
+                                                setDataSubmit({...dataSubmit, phone: value})
+                                            }} 
+                                            placeholder="(888) 888-8888" 
+                                        />
                                     </div>
-                                    <PhoneInput international={true} country={(phoneCountry || defaultPhoneCountry) as CountryCode} value={phone} onChange={setPhone} placeholder="(888) 888-8888" />
                                 </div>
                             </div>
+
+
+                            <div className='col-xl-12 col-lg-5 col-md-5 col-sm-5'>
+                                <label htmlFor="locationName" className="form-label goform-label">Email address</label>
+                                <input 
+                                    type="text" 
+                                    placeholder={data.email}
+                                    className="form-control goform-input goform-input--active" 
+                                    id="locationName" 
+                                    aria-describedby="locationNameHelp" 
+                                    value={dataSubmit.email}
+                                    onChange={(e) => setDataSubmit({ ...dataSubmit, email: e.target.value })}
+                                />
+                            </div>
                         </div>
-                        <div className='col-xl-12 col-lg-5 col-md-5 col-sm-5'>
-                            <label htmlFor="locationName" className="form-label goform-label">Email address</label>
-                            <input type="text" placeholder='Johndoe@gmail.com' className="form-control goform-input goform-input--active" id="locationName" aria-describedby="locationNameHelp" />
+                        <div className="admin-change-password__content-bottom">
+                            <button 
+                                // href="/business/hotel/account/success" 
+                                type="submit" 
+                                className="btn btn-lg btn-password btn-success"
+                            >
+                                Save
+                            </button>
                         </div>
-                    </div>
-                    <div className="admin-change-password__content-bottom">
-                        <Link href="/business/hotel/account/success" type="button" className="btn btn-lg btn-password btn-success">Save</Link>
-                    </div>
+                    </form>
                 </div>
             </div>
-        </div>
-    )
+        )
+    }
 }
 
 export default function LinkedDevice() {
