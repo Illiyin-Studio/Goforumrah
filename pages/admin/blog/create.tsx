@@ -14,8 +14,8 @@ import { BlurPlaceholderImage } from "@/components/elements/images"
 import { StaticImageData } from "next/image"
 import blogThumbnail1 from '@/assets/images/blog_thumbnail_1.png'
 import { callAPI } from "@/lib/axiosHelper";
-
-
+import * as yup from 'yup'
+import { yupResolver } from "@hookform/resolvers/yup";
 
 export default function PartnerHotel() {
   const times = ['00:00', '00:30', '01:00', '01:30', '02:00', '02:30', '03:00', '03:30', '04:00', '04:30', '05:00', '05:30', '06:00', '06:30', '07:00', '07:30', '08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '12:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30', '22:00', '22:30', '23:00', '23:30']
@@ -35,48 +35,60 @@ export default function PartnerHotel() {
     title: "",
     content: "",
     soft_delete: 0,
-    title_icon: "base_64string",
+    title_icon: "",
     datetime: moment().format("YYYY-MM-DD"),
     featured: 1,
   })
 
-  const {
-    id_blog_category,
-    title,
-    title_icon,
-    datetime,
-    content,
-    featured,
-    soft_delete,
-  } = formData
+  const [image, setImage] = useState(null)
 
-  const { loading, data: categoryData, ok: okCategory, error } = useFetch('/blog-category/show', 'POST')
+  const [error, setError] = useState({
+    imageValidation: '',
+    titleValidation: '',
+    contentValidation: ''
+  })
 
-  const onSubmit = async (e) => {
-
-    e.preventDefault()
-
-    const formDataCopy = {
-      ...formData
+  const handleDrop = (e) => {
+    e.preventDefault();
+    const file = e.dataTransfer.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        setImage(reader.result);
+      };
+      reader.readAsDataURL(file);
     }
 
-    console.log(formDataCopy);
+  };
 
-    const { ok, error } = await callAPI('/blog/store', 'POST', formDataCopy, true)
-    if (ok) {
-      router.push(`/admin/blog`)
-      console.log('Success')
-    } else if (title === "") {
-      console.log('title : ', title);
-      alert('Waduh')
-    }
-    else {
-      console.log('Gagal Upload')
-      console.log(error)
-    }
+  const handleDragOver = (e) => {
+    e.preventDefault();
   }
 
-  const [image, setImage] = useState(null)
+  // const handleFileChange = (e) => {
+  //   const file = e.target.files[0];
+  //   if (file) {
+  //     const reader = new FileReader();
+  //     reader.onload = () => {
+  //       setImage(reader.result);
+  //     };
+  //     reader.readAsDataURL(file);
+  //   }
+  // }
+
+  const ImageUploader = () => {
+    return (
+      <div>
+        <div className="admin-blog__edit-header__thumbnail" onDrop={handleDrop} onDragOver={handleDragOver}>
+          <input type="file" accept="image/*" onChange={onMutate} />
+          {image ? <img src={image} alt="Uploaded" /> : <p>Drag &amp; drop an image or choose a file</p>}
+        </div>
+        <div className="form-control-message form-control-message--error">
+          {error.imageValidation}
+        </div>
+      </div>
+    )
+  }
 
   const onMutate = (e) => {
     let boolean = null
@@ -95,44 +107,60 @@ export default function PartnerHotel() {
     }))
   }
 
-  const handleDrop = (e) => {
-    e.preventDefault();
-    const file = e.dataTransfer.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        setImage(reader.result);
-      };
-      reader.onabort = () => console.log('file reading was aborted')
-      reader.onerror = () => console.log('file reading has failed')
-      reader.readAsDataURL(file);
+  const {
+    id_blog_category,
+    title,
+    title_icon,
+    datetime,
+    content,
+    featured,
+    soft_delete,
+  } = formData
+
+  const { loading, data: categoryData, ok: okCategory, error: errorCategory } = useFetch('/blog-category/show', 'POST')
+
+  const onSubmit = async (e) => {
+
+    e.preventDefault()
+
+    const formDataCopy = {
+      ...formData
     }
 
-  };
+    console.log('Formdatacopy: ', formDataCopy);
 
-  const handleDragOver = (e) => {
-    e.preventDefault();
-  };
+    const { ok: okStore, error: errorStore } = await callAPI('/blog/store', 'POST', formDataCopy, true)
+    if (okStore) {
+      router.push(`/admin/blog`)
+      console.log('Success')
+    }
+    else {
+      console.log('Gagal Upload')
+      // console.log(errorStore)
+      // setErrorMessage(errorStore)
+    }
 
-  const ImageUploader = () => {
+    const { titleValidation, contentValidation } = error
 
-    // const handleFileChange = (e) => {
-    //   const file = e.target.files[0];
-    //   if (file) {
-    //     const reader = new FileReader();
-    //     reader.onload = () => {
-    //       setImage(reader.result);
-    //     };
-    //     reader.readAsDataURL(file);
-    //   }
-    // };
+    if (image == null || image === '') {
+      error.imageValidation = 'Image Required'
+    } else {
+      error.imageValidation = ''
+    }
 
-    return (
-      <div className="admin-blog__edit-header__thumbnail" onDrop={handleDrop} onDragOver={handleDragOver}>
-        <input type="file" accept="image/*" />
-        {image ? <img src={image} alt="Uploaded" /> : <p>Drag &amp; drop an image or choose a file</p>}
-      </div>
-    )
+    if (!titleValidation || title === '') {
+      error.titleValidation = 'Title is required';
+    } else {
+      error.titleValidation = '';
+    }
+
+    if (!content || content === '') {
+      error.contentValidation = 'Content is required';
+    } else {
+      error.contentValidation = '';
+    }
+
+    setError({ contentValidation: error.contentValidation, imageValidation: error.imageValidation, titleValidation: error.titleValidation })
   }
 
   if (okCategory) {
@@ -144,19 +172,14 @@ export default function PartnerHotel() {
               <div className="admin-blog">
                 <div className="admin-blog__wrapper">
                   <div className="admin-blog__edit-header">
-                    {/* <div className="admin-blog__edit-header__thumbnail">
-                      <BlurPlaceholderImage className="admin-blog__edit-header__thumbnail-image" alt="profilePhoto" src={blogThumbnail1} width={80} height={80} />
-                      <div className="admin-blog__edit-header__thumbnail-text">
-                        <p>Image.jpeg</p>
-                        <Link href="">Change Image</Link>
-                        <input type="file" />
-                      </div>
-                    </div> */}
                     <ImageUploader />
                     <div className="admin-blog__edit-header__detail">
                       <div className="admin-blog__edit-header__detail-group">
                         <label htmlFor="title" className="admin-blog__edit-header__detail-label">Title</label>
                         <input type="text" onChange={onMutate} name="title" id="title" className="admin-blog__edit-header__detail-input" />
+                        <div className="form-control-message form-control-message--error">
+                          {error.titleValidation}
+                        </div>
                       </div>
                       <div className="admin-blog__edit-header__detail-group">
                         <label htmlFor="blogCategory" className="admin-blog__edit-header__detail-label">Category</label>
@@ -191,6 +214,9 @@ export default function PartnerHotel() {
                       content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:14px }'
                     }}
                   />
+                  <div className="form-control-message form-control-message--error">
+                    {error.contentValidation}
+                  </div>
                   <div className="admin-blog__edit-footer">
                     <div className="admin-blog__edit-footer__attatchment">
                       <Link href="#">
