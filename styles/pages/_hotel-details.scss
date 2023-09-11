@@ -842,7 +842,7 @@
           font-weight: $font-weight-base;
           color: $neutral-secondary;
           @extend .fs-base;
-        }
+        } 
 
         &__dots{
           width: toRem(5);
@@ -1357,6 +1357,33 @@
       color: $green-01;
       opacity: 1;
       font-size: 8px;
+    }
+  }
+}
+
+.admin-partner__hotel-details{
+  .hotel-details__facility-content-title{
+    min-width: toRem(160);
+  }
+  .hotel-details__room-detail-content-price{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: toRem(12);
+    padding: toRem(24);
+
+    .hotel-details__room-detail-content-price__price{
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: toRem(4);       
+      color: $neutral-primary;
+
+      .hotel-details__room-detail-content-price-type{
+        font-size: $font-size-base;
+        font-weight: $font-weight-base;            
+        @extend .fs-base;
+      }
     }
   }
 }

@@ -293,6 +293,10 @@
         flex-direction: column;
         gap: toRem(8);
 
+        @include media-breakpoint-down(lg){
+            max-width: none !important;
+        }
+
         &-label{
             color: $neutral-secondary;
             font-weight: 500;
