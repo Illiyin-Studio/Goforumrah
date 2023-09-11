@@ -125,6 +125,10 @@
   &__details {
     @extend %card-details;
     gap: toRem(24);
+
+    @include media-breakpoint-down(sm){
+      text-align: center;
+    }
   }
 
   &__location {
@@ -152,6 +156,10 @@
   &__bottom-content {
     @include flex(row, center, space-between);
     gap: toRem(8);
+
+    @include media-breakpoint-down(sm){
+      flex-direction: column;
+    }
   }
 
   &__duration {

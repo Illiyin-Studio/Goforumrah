@@ -71,32 +71,37 @@ const BlogHero = () => {
 const BlogShowcase = () => {
   const {loading, data, ok, error} = useFetch('/blog/show', 'POST', {'limit': 5}, false)
   if (loading) {
-    return <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>Loading...</div>
+    return <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>Loading Blog Showcase...</div>
   }
   if (error) {
     return <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>{error}</div>
   }
   if (ok) {
     const blogShowcaseList = data.slice(1)
+
+    const words = data[0].content.split(' ')
+    const getText = words.slice(0, 15).join(' ')
+    const excerpt = `${getText}...`
+
     return (
       <section>
         <div className="container">
           <div className="blog__showcase">
 
-            <div className="blog__showcase-main" key={data[1].index}>
-              <BlurPlaceholderImage className="blog__showcase-main-imagery" src={data[1].title_icon || placeholder} width={692} height={288} alt="Main Blog Thumbnail" /> 
+            <div className="blog__showcase-main" key={data[0].index}>
+              <BlurPlaceholderImage className="blog__showcase-main-imagery" src={data[0].title_icon || placeholder} alt="Main Blog Thumbnail" /> 
               <div className="blog__showcase-main-content">
                 <div className="blog__showcase-main-text">
-                  <h3 className="blog__showcase-main-title">{data[1].title}</h3>
-                  <p className="blog__showcase-main-subtitle">{data[1].content}</p>
+                  <h3 className="blog__showcase-main-title">{data[0].title}</h3>
+                  <p className="blog__showcase-main-subtitle">{excerpt}</p>
                 </div>
-                <Link className="blog__showcase-main-button" href={`/blog/detail?id=${data[1].id_blog}`}>Read more</Link>
+                <Link className="blog__showcase-main-button" href={`/blog/detail?id=${data[0].id_blog}`}>Read more</Link>
               </div>
             </div>
             
             <div className="blog__showcase-list row gx-4 gy-5">
               {blogShowcaseList.map((item, index) => (  
-                <div className="col-3" key={index}>
+                <div className="col-lg-3 col-md-4 col-sm-12" key={index}>
                   <ArticleCard
                     image={item.title_icon || placeholder}
                     title={item.title}              
@@ -114,98 +119,6 @@ const BlogShowcase = () => {
 
 
 
-// const ExploreCategories = () => {  
-  
-//   const tabs = {
-//     'All': [
-//       { image: exploreCategories1, title: 'A massive guide to travel in Saudi Arabia', linkURL: '/blog/detail/' },
-//       { image: exploreCategories2, title: 'Things to do in Riyadh in 3 Days', linkURL: '/blog/detail/' },
-//       { image: exploreCategories3, title: 'The 9 most beautiful cities for autumn travel', linkURL: '/blog/detail/' },
-//       { image: exploreCategories4, title: 'The top 10 places to celebrate Islamic New year', linkURL: '/blog/detail/' },
-//       { image: exploreCategories5, title: 'Experience Riyadh Season', linkURL: '/blog/detail/' },
-//       { image: exploreCategories6, title: 'The most beautiful things in this world', linkURL: '/blog/detail/' },
-//       { image: exploreCategories7, title: '11 places to visit in Makkah During Umrah', linkURL: '/blog/detail/' },
-//       { image: exploreCategories8, title: 'Things To Do In Madinah! ', linkURL: '/blog/detail/' },
-//     ],
-//     'Travel Tips': [
-//       { image: exploreCategories4, title: 'The top 10 places to celebrate Islamic New year', linkURL: '/blog/detail/' },
-//       { image: exploreCategories1, title: 'A massive guide to travel in Saudi Arabia', linkURL: '/blog/detail/' },
-//       { image: exploreCategories6, title: 'The most beautiful things in this world', linkURL: '/blog/detail/' },
-//       { image: exploreCategories2, title: 'Things to do in Riyadh in 3 Days', linkURL: '/blog/detail/' },
-//       { image: exploreCategories8, title: 'Things To Do In Madinah! ', linkURL: '/blog/detail/' },
-//       { image: exploreCategories3, title: 'The 9 most beautiful cities for autumn travel', linkURL: '/blog/detail/' },
-//       { image: exploreCategories5, title: 'Experience Riyadh Season', linkURL: '/blog/detail/' },
-//       { image: exploreCategories7, title: '11 places to visit in Makkah During Umrah', linkURL: '/blog/detail/' },
-//     ],
-//     'Destination': [
-//       { image: exploreCategories8, title: 'Things To Do In Madinah! ', linkURL: '/blog/detail/' },
-//       { image: exploreCategories2, title: 'Things to do in Riyadh in 3 Days', linkURL: '/blog/detail/' },
-//       { image: exploreCategories4, title: 'The top 10 places to celebrate Islamic New year', linkURL: '/blog/detail/' },
-//       { image: exploreCategories3, title: 'The 9 most beautiful cities for autumn travel', linkURL: '/blog/detail/' },
-//       { image: exploreCategories5, title: 'Experience Riyadh Season', linkURL: '/blog/detail/' },
-//       { image: exploreCategories6, title: 'The most beautiful things in this world', linkURL: '/blog/detail/' },
-//       { image: exploreCategories7, title: '11 places to visit in Makkah During Umrah', linkURL: '/blog/detail/' },
-//       { image: exploreCategories1, title: 'A massive guide to travel in Saudi Arabia', linkURL: '/blog/detail/' },
-//     ],
-//     'Festival': [
-//       { image: exploreCategories7, title: '11 places to visit in Makkah During Umrah', linkURL: '/blog/detail/' },
-//       { image: exploreCategories8, title: 'Things To Do In Madinah! ', linkURL: '/blog/detail/' },
-//       { image: exploreCategories3, title: 'The 9 most beautiful cities for autumn travel', linkURL: '/blog/detail/' },
-//       { image: exploreCategories6, title: 'The most beautiful things in this world', linkURL: '/blog/detail/' },
-//       { image: exploreCategories2, title: 'Things to do in Riyadh in 3 Days', linkURL: '/blog/detail/' },
-//       { image: exploreCategories4, title: 'The top 10 places to celebrate Islamic New year', linkURL: '/blog/detail/' },
-//       { image: exploreCategories1, title: 'A massive guide to travel in Saudi Arabia', linkURL: '/blog/detail/' },
-//       { image: exploreCategories5, title: 'Experience Riyadh Season', linkURL: '/blog/detail/' },
-//     ],
-//     'Family Travel': [
-//       { image: exploreCategories3, title: 'The 9 most beautiful cities for autumn travel', linkURL: '/blog/detail/' },
-//       { image: exploreCategories4, title: 'The top 10 places to celebrate Islamic New year', linkURL: '/blog/detail/' },
-//       { image: exploreCategories8, title: 'Things To Do In Madinah! ', linkURL: '/blog/detail/' },
-//       { image: exploreCategories7, title: '11 places to visit in Makkah During Umrah', linkURL: '/blog/detail/' },
-//       { image: exploreCategories6, title: 'The most beautiful things in this world', linkURL: '/blog/detail/' },
-//       { image: exploreCategories1, title: 'A massive guide to travel in Saudi Arabia', linkURL: '/blog/detail/' },
-//       { image: exploreCategories5, title: 'Experience Riyadh Season', linkURL: '/blog/detail/' },
-//       { image: exploreCategories2, title: 'Things to do in Riyadh in 3 Days', linkURL: '/blog/detail/' },
-//     ]
-//   }
-//   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
-
-//   return (
-//     <section className="blog__explore">
-//       <div className="container">
-//         <div className="section-heading">
-//           <h3 className="section-heading__title">Explore Your Categories</h3>
-//           <div className="section-heading__description">Know your destination like your own city.</div>
-//           <div className="section-heading_description section-heading_description--mt-lg align-self-stretch">
-//             <div className="blog__explore-tabs-menu">
-//               {Object.keys(tabs).map((tab, index) => (
-//                 <button
-//                   key={index}
-//                   className={`btn ${tab === selectedTab ? 'active' : ''}`}
-//                   onClick={() => setSelectedTab(tab)}>
-//                   {tab}
-//                 </button>
-//               ))}
-//             </div>
-//           </div>
-//         </div>
-//         <div className="blog__articles row row-cols-4 g-4">
-//           {tabs[selectedTab].map((hotel, index) => (
-//             <div key={index} className="col">
-//               <ArticleCard {...hotel} />
-//             </div>
-//           ))}
-//         </div>
-//         <div className="blog__explore-button">
-//           <Link href="#" className="link-green-01">
-//             <div>Read all blogs</div>
-//             <SVGIcon src={Icons.ArrowCircleRight} width={24} height={24} />
-//           </Link>
-//         </div>
-//       </div>
-//     </section>
-//   )
-// }
 
 const ExploreCategories = () => {
   
@@ -216,7 +129,7 @@ const ExploreCategories = () => {
   const [tabs, setTabs] = useState({});
 
   if (categoriesLoading || blogsLoading) {
-    return <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>Loading...</div>
+    return <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>Loading Blog Categories...</div>
   }
   if (categoriesError || blogsError) {
     return <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>{blogsError}</div>
@@ -262,9 +175,9 @@ const ExploreCategories = () => {
               </div>
             </div>
           </div>
-          <div className="blog__articles row row-cols-4 g-4">
+          <div className="blog__articles row g-4">
             {tabs[selectedTab]?.length > 0 ? (tabs[selectedTab]?.map((blog, index) => (
-              <div key={index} className="col">
+              <div key={index} className="col-lg-3 col-md-4 col-sm-12">
                 <ArticleCard {...blog} />    
               </div>
             ))

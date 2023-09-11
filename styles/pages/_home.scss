@@ -105,9 +105,13 @@
 
   // Plan trip section
   &__plan-trip {
+    // @include media-breakpoint-down(lg){
+    //   display: grid;
+    //   grid-template-columns: repeat(2, 1fr);        
+    // }
     .plan-trip {
       @include flex(column, center);
-      text-align: center;
+      text-align: center;      
 
       &__image {
         width: 100%;
@@ -145,6 +149,11 @@
     position: relative;
     z-index: 1;
     width: 100%;
+
+    @include media-breakpoint-down(md){
+      overflow: auto;
+      justify-content: flex-start;
+    }
 
     &::before {
       content: "";
