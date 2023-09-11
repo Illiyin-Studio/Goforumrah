@@ -31,7 +31,7 @@ export default function PartnerHotel() {
   const router = useRouter()
 
   const [formData, setFormData] = useState({
-    id_blog_category: 1,
+    id_blog_category: '',
     title: "",
     content: "",
     soft_delete: 0,
@@ -45,7 +45,8 @@ export default function PartnerHotel() {
   const [error, setError] = useState({
     imageValidation: '',
     titleValidation: '',
-    contentValidation: ''
+    contentValidation: '',
+    categoryValidation: ''
   })
 
   const handleDrop = (e) => {
@@ -100,6 +101,8 @@ export default function PartnerHotel() {
       boolean = false
     }
 
+    console.log('category', id_blog_category);
+
     setFormData((prevState) => ({
       ...prevState,
       [e.target.id]: boolean ?? e.target.value,
@@ -126,6 +129,8 @@ export default function PartnerHotel() {
     const formDataCopy = {
       ...formData
     }
+
+    console.log(formDataCopy);
 
     const { ok: okStore, error: errorStore } = await callAPI('/blog/store', 'POST', formDataCopy, true)
     if (okStore) {
@@ -156,7 +161,18 @@ export default function PartnerHotel() {
       error.contentValidation = '';
     }
 
-    setError({ contentValidation: error.contentValidation, imageValidation: error.imageValidation, titleValidation: error.titleValidation })
+    if (id_blog_category === '') {
+      error.categoryValidation = 'Category is required';
+    } else {
+      error.categoryValidation = '';
+    }
+
+    setError({
+      contentValidation: error.contentValidation,
+      imageValidation: error.imageValidation,
+      titleValidation: error.titleValidation,
+      categoryValidation: error.categoryValidation
+    })
   }
 
   if (okCategory) {
@@ -178,12 +194,16 @@ export default function PartnerHotel() {
                         </div>
                       </div>
                       <div className="admin-blog__edit-header__detail-group">
-                        <label htmlFor="blogCategory" className="admin-blog__edit-header__detail-label">Category</label>
-                        <select name="blogCategory" id="blogCategory" className="admin-blog__edit-header__detail-input">
+                        <label htmlFor="id_blog_category" className="admin-blog__edit-header__detail-label">Category</label>
+                        <select onClick={onMutate} name="id_blog_category" id="id_blog_category" className="admin-blog__edit-header__detail-input">
+                          <option disabled selected>--- Select Category ---</option>
                           {categoryData.map(item => (
-                            <option onClick={onMutate} value={item.id_blog_category}>{item.name}</option>
+                            <option key={item.id_blog_category} value={item.id_blog_category}>{item.name}</option>
                           ))}
                         </select>
+                        <div className="form-control-message form-control-message--error">
+                          {error.categoryValidation}
+                        </div>
                       </div>
                     </div>
                   </div>
