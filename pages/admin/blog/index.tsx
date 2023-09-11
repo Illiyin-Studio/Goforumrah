@@ -83,7 +83,7 @@ export default function PartnerHotel() {
                   ) : (!filteredBlogs.length ? (
                     <div className="text-center">Sorry, there aren't any blogs that match your filter.</div>
                   ) : currentFilteredBlogs.map(item => (
-                    <Blog key={item.id_blog} title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured} />
+                    <Blog blog_id={item.id_blog} key={item.id_blog} title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured} />
                   )))}
 
                   {!!currentFilteredBlogs.length
@@ -100,7 +100,7 @@ export default function PartnerHotel() {
   }
 }
 
-const Blog = ({ title, category, thumbnail, published, status }) => {
+const Blog = ({ title, category, thumbnail, published, status, blog_id }) => {
 
   const { loading, data: categoryData, ok, error } = useFetch('/blog-category/show', 'POST')
 
@@ -143,9 +143,9 @@ const Blog = ({ title, category, thumbnail, published, status }) => {
           <button className="admin-blog__list-item__action-delete">
             <SVGIcon src={Icons.Trash} width={16} height={16} className="" />
           </button>
-          <Link href="/admin/blog/detail" className="btn btn-outline-success">Edit</Link>
+          <Link href={`/admin/blog/detail?id=${blog_id}`} className="btn btn-outline-success">Edit</Link>
         </div>
-      </div>
+      </div >
     )
   }
 }
