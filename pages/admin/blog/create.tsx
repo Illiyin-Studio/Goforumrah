@@ -127,17 +127,13 @@ export default function PartnerHotel() {
       ...formData
     }
 
-    console.log('Formdatacopy: ', formDataCopy);
-
     const { ok: okStore, error: errorStore } = await callAPI('/blog/store', 'POST', formDataCopy, true)
     if (okStore) {
       router.push(`/admin/blog`)
       console.log('Success')
     }
     else {
-      console.log('Gagal Upload')
-      // console.log(errorStore)
-      // setErrorMessage(errorStore)
+      console.log(errorStore)
     }
 
     const { titleValidation, contentValidation } = error
