@@ -1009,7 +1009,7 @@ const FlightCard = (props: FlightCardProps) => {
                   <div className="price__description">Includes taxes and charges</div>
                 </div>
               </div>
-              <Link href={`/booking/flights/${fareSourceCode}`} data-bs-dismiss='modal' className="btn btn-success">Select</Link>
+              <Link href={`/booking/flights/${fareSourceCode}`} target="_blank" className="btn btn-success">Select</Link>
             </div>
           </div>
         </div>
