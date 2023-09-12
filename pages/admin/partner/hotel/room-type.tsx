@@ -19,6 +19,23 @@ export default function PartnerHotel() {
   const [hotelData, setHotelData] = useState(null);
   const [hotelLoading, setHotelLoading] = useState(true);
   const [hotelError, setHotelError] = useState(null);
+  
+
+  // HotelLayout Modal
+  const [hotelLayoutToDelete, setHotelLayoutToDelete] = useState(null);
+  const [hotelLayoutToEdit, setHotelLayoutToEdit] = useState(null);
+  
+
+  const fetchHotelData = async () => {
+    try {
+      const { status, data, ok, error } = await callAPI('/hotel-layout/show','POST',{ id_hotel: id_hotel },true);
+      setHotelData(data);
+      setHotelLoading(false);
+    } catch (error) {
+      setHotelError(error);
+      setHotelLoading(false);
+    }
+  };
 
   
   useEffect(() => {
@@ -27,19 +44,25 @@ export default function PartnerHotel() {
     // Check if personalData or hotelData is already available
     if (hotelData) return;
 
-    const fetchHotelData = async () => {
-      try {
-        const { status, data, ok, error } = await callAPI('/hotel-layout/show','POST',{ id_hotel: id_hotel },true);
-        setHotelData(data);
-        setHotelLoading(false);
-      } catch (error) {
-        setHotelError(error);
-        setHotelLoading(false);
-      }
-    };
-
     fetchHotelData();
   }, [id_hotel]);
+  
+  const onDeleteConfirmed = async () => {
+    // Close the PopupDelete modal
+    // ...
+  
+    // Perform the delete operation
+    try {
+      const { status, data, ok, error } = await callAPI('/hotel-layout/show', 'POST', { id_hotel: id_hotel }, true);
+      // Handle the delete operation...
+  
+      // Call the fetchHotelData function to refetch data
+      fetchHotelData();
+    } catch (error) {
+      // Handle errors...
+    }
+  };
+  
   
 
   if (hotelLoading) {
@@ -49,6 +72,16 @@ export default function PartnerHotel() {
   if (hotelError) {
     return <div>Error Fetching Data</div>;
   }
+
+const openPopupDelete = (hotelLayout) => {
+  setHotelLayoutToDelete(hotelLayout);
+  // Code to open the cancel modal here
+};
+
+const openEditModal = (hotelLayout) => {
+  setHotelLayoutToEdit(hotelLayout);
+  // Code to open the edit modal here
+};
   
   console.log("data : ", hotelData)
   return (
@@ -63,10 +96,10 @@ export default function PartnerHotel() {
                   <div className="admin-partner__property-room-title">
                     <h5>{hotel_layout?.room_name}</h5>
                     <div className="admin-partner__property-room-button">
-                      <button type="button" className="admin-partner__room-btn btn btn-md btn-outline-danger" data-bs-toggle="modal" data-bs-target="#cancelationModal">
+                      <button type="button" className="admin-partner__room-btn btn btn-md btn-outline-danger" data-bs-toggle="modal" data-bs-target="#cancelationModal" onClick={() => openPopupDelete(hotel_layout)}>
                         Delete
                       </button>
-                      <button type="button" className="admin-partner__room-btn btn btn-md btn-outline-success" data-bs-toggle="modal" data-bs-target="#editModal">
+                      <button type="button" className="admin-partner__room-btn btn btn-md btn-outline-success" data-bs-toggle="modal" data-bs-target="#editModal" onClick={() => openEditModal(hotel_layout)}>
                         Edit
                       </button>
                     </div>
@@ -105,8 +138,8 @@ export default function PartnerHotel() {
               </div>
             </div>
           </div>
-          <CancelModal />
-          <PopupEdit />
+          <PopupDelete hotelLayout={hotelLayoutToDelete} onDeleteConfirmed={onDeleteConfirmed} />
+          <PopupEdit hotelLayout={hotelLayoutToEdit} />
           <PopupAdd />
         </div>
       </AdminLayout>
@@ -114,7 +147,7 @@ export default function PartnerHotel() {
   )
 }
 
-const PopupEdit = () => {
+const PopupEdit = ({ hotelLayout }) => {
   return(
     <>
       <div  className="modal fade" id="editModal" tabIndex={-1} aria-labelledby="editModalLabel" aria-hidden="true">
@@ -446,8 +479,28 @@ const PopupAdd = () => {
   );
 };
 
-const CancelModal = () => {
-  const router = useRouter()
+const PopupDelete = ({ hotelLayout, onDeleteConfirmed }) => {
+  console.log("hotelLayout Cancel Modal : ", hotelLayout);
+  
+  const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+    event.preventDefault();
+  
+    //Forms Data for Delete Room Layout
+    const formDataDelete = {
+      id_hotel_layout: hotelLayout?.id_hotel_layout,
+      soft_delete: 1,
+    };
+
+    const { status, data, ok, error } = await callAPI('/hotel-layout/store', 'POST', formDataDelete, true)
+    console.log(status, data, ok, error);
+    if (ok) {
+      console.log("success api handle submit delete room layout store ", status, data, ok, error);
+      // Call the onDeleteConfirmed callback here
+      onDeleteConfirmed();
+    } else {
+      console.log("fail to handle submit post api delete room layout store   ", status, data, ok, error);
+    }
+  };
 
   return(
     <>
@@ -465,7 +518,7 @@ const CancelModal = () => {
             </div>
             <div className="cancelation__modal-footer">
               <button data-bs-dismiss="modal" className="btn btn-lg btn-outline-secondary cancelation__modal-button">Cancel</button>
-              <button data-bs-dismiss="modal" className="btn btn-lg goform-button--fill-red cancelation__modal-button">Yes, Cancel</button>
+              <button data-bs-dismiss="modal" onClick={handleSubmit} className="btn btn-lg goform-button--fill-red cancelation__modal-button">Confirm Delete</button>
             </div>            
           </div>
         </div>
