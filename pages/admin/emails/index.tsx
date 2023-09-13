@@ -45,13 +45,15 @@ export default function AdminCustomerDetail() {
 const SuccessToast = ({show}) => {
   return(
       <div className="position-fixed bottom-0 end-0 p-3" style={{ zIndex: 11}}>
-        <div id="liveToast" className={`toast fade ${show ? 'show' : 'hide'} align-items-center text-white bg-primary border-0`} role="alert" aria-live="assertive" aria-atomic="true">
-          <div className="d-flex">
+        <div id="liveToast" className={`toast admin-email__toast fade ${show ? 'show' : 'hide'}`} role="alert" aria-live="assertive" aria-atomic="true">
             <div className="toast-body">
-              Hello, world! This is a toast message.
+              Message sent.
             </div>
-            <button type="button" className="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-          </div>
+            <div className="admin-email__toast-action">
+              <button type="button" className="admin-email__toast-undo">UNDO</button>
+              <div className="admin-email__toast-separator" data-bs-dismiss="toast" aria-label="Close"></div>
+              <button type="button" className="btn-close btn-close-white me-2 m-auto admin-email__toast-close" data-bs-dismiss="toast" aria-label="Close"></button>          
+            </div>
         </div>
       </div>
   )
