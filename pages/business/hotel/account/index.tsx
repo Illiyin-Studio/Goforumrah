@@ -5,7 +5,7 @@ import { useState, useEffect } from "react"
 import { useRouter } from "next/router"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
-import { signOut } from "next-auth/react"
+import { getSession, signOut } from "next-auth/react"
 import Link from "next/link"
 import { getCountries, getCountryCallingCode } from 'react-phone-number-input/input'
 import { CountryCode } from 'libphonenumber-js/types'
@@ -75,16 +75,21 @@ const SidebarSettings = () => {
     )
 }
 
-
-
 const ContentAccount = () => {
     const [phoneCountry, setPhoneCountry] = useState<string>()
     const [phone, setPhone] = useState<string>()
     const defaultPhoneCountry = 'GB';
 
     const router = useRouter()
-
+    
     const {data, ok, error} = useFetch(`/hotel-account-menu/account-setting/show`, 'POST', {"id_hotel_business": 2}, true)
+
+    // Ambil data id_hotel_business
+    const AdminSession = async() => {
+        const adminn = await getSession()
+        adminn && console.log(adminn)
+    }
+    AdminSession()
 
     const [dataSubmit, setDataSubmit] = useState({
         'id_hotel_business': 2,
@@ -95,20 +100,80 @@ const ContentAccount = () => {
         'email': ''
     })
 
+    const [validationErrors, setValidationErrors] = useState({
+        firstname: '',
+        lastname: '',
+        username: '',
+        email: ''
+    });
+
+    if (error) {
+        <h1>Error: {error}</h1>
+    }
+    
     if (ok) {
 
         const handleSubmit = async (e) => {
             e.preventDefault();
-            console.log(dataSubmit)
-            console.log(phoneCountry)
             
-            // const {ok, error} = await callAPI(`/hotel-account-menu/account-setting/update`, 'POST', dataSubmit, true)
-            // if (ok) {
-            //     router.push('/business/hotel/account/success')
-            // }
-            // if (error) {
-            //     console.log(error)
-            // }
+            // Validasi firstname
+            if (dataSubmit.firstname.trim() !== '') {
+                if (!/^[A-Za-z\s]+$/.test(dataSubmit.firstname)) {
+                    setValidationErrors((prevState) => ({
+                    ...prevState,
+                    firstname: 'Firstname should contain only letters and spaces.',
+                    }));
+                    return;
+                }
+                if (dataSubmit.firstname.length < 2 || dataSubmit.firstname.length > 25) {
+                    setValidationErrors((prevState) => ({
+                      ...prevState,
+                      firstname: 'Firstname should be between 2 to 25 characters.',
+                    }));
+                    return;
+                }
+            }
+
+            // Validasi lastname
+            if (dataSubmit.firstname.trim() !== '') {
+
+                if (!/^[A-Za-z\s]+$/.test(dataSubmit.lastname)) {
+                    setValidationErrors((prevState) => ({
+                    ...prevState,
+                    lastname: 'Lastname should contain only letters and spaces.',
+                    }));
+                    return;
+                }
+                if (dataSubmit.lastname.length < 2 || dataSubmit.lastname.length > 25) {
+                    setValidationErrors((prevState) => ({
+                      ...prevState,
+                      lastname: 'Lastname should be between 2 to 25 characters.',
+                    }));
+                    return;
+                }
+            }
+
+
+
+            console.log(dataSubmit)
+            
+            
+            const {ok, error} = await callAPI(`/hotel-account-menu/account-setting/update`, 'POST', dataSubmit, true)
+            if (ok) {
+                router.push('/business/hotel/account/success')
+            }
+            if (error == "Username is already used.") {
+                setValidationErrors((prevState) => ({
+                    ...prevState,
+                    username: error,
+                }));
+            } 
+            if (error == "Email is already used.") {
+                setValidationErrors((prevState) => ({
+                    ...prevState,
+                    email: error,
+                }));
+            }
         }
         return (
             <div className="admin-menu-settings__content">
@@ -124,8 +189,15 @@ const ContentAccount = () => {
                                     id="addressLine"
                                     aria-describedby="addressLineHelp"
                                     value={dataSubmit.firstname}
-                                    onChange={(e) => setDataSubmit({ ...dataSubmit, firstname: e.target.value })}
+                                    // onChange={(e) => setDataSubmit({ ...dataSubmit, firstname: e.target.value })}
+                                    onChange={(e) => {
+                                        setDataSubmit({...dataSubmit, firstname: e.target.value})
+                                        setValidationErrors((prevState) => ({...prevState, firstname: ''}))
+                                    }}
                                 />
+
+                                {validationErrors.firstname && <p className="text-danger mt-1">{validationErrors.firstname}</p>}
+
                             </div>
                             <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 admin-account__content-label'>
                                 <label htmlFor="city" className="form-label goform-label">Last Name</label>
@@ -136,8 +208,13 @@ const ContentAccount = () => {
                                     id="city" 
                                     aria-describedby="cityHelp"
                                     value={dataSubmit.lastname}
-                                    onChange={(e) => setDataSubmit({ ...dataSubmit, lastname: e.target.value })}
+                                    onChange={(e) => {
+                                        setDataSubmit({...dataSubmit, lastname: e.target.value})
+                                        setValidationErrors((prevState) => ({...prevState, lastname: ''}))
+                                    }}
                                 />
+
+                                {validationErrors.lastname && <p className="text-danger mt-1">{validationErrors.lastname}</p>}
                             </div>
                             <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 admin-account__content-label'>
                                 <label htmlFor="Passcode" className="form-label goform-label">Username</label>
@@ -148,8 +225,14 @@ const ContentAccount = () => {
                                     id="passcode" 
                                     aria-describedby="passcodeHelp"
                                     value={dataSubmit.username}
-                                    onChange={(e) => setDataSubmit({ ...dataSubmit, username: e.target.value })}
+                                    // onChange={(e) => setDataSubmit({ ...dataSubmit, username: e.target.value })}
+                                    onChange={(e) => {
+                                        setDataSubmit({ ...dataSubmit, username: e.target.value });
+                                        setValidationErrors((prevState) => ({ ...prevState, username: '' }));
+                                    }}
                                 />
+                                {validationErrors.username && <p className="text-danger mt-1">{validationErrors.username}</p>}
+
                             </div>
 
 
@@ -194,8 +277,13 @@ const ContentAccount = () => {
                                     id="locationName" 
                                     aria-describedby="locationNameHelp" 
                                     value={dataSubmit.email}
-                                    onChange={(e) => setDataSubmit({ ...dataSubmit, email: e.target.value })}
+                                    // onChange={(e) => setDataSubmit({ ...dataSubmit, email: e.target.value })}
+                                    onChange={(e) => {
+                                        setDataSubmit({ ...dataSubmit, email: e.target.value });
+                                        setValidationErrors((prevState) => ({ ...prevState, email: '' }));
+                                    }}
                                 />
+                                {validationErrors.email && <p className="text-danger mt-1">{validationErrors.email}</p>}
                             </div>
                         </div>
                         <div className="admin-change-password__content-bottom">
@@ -214,7 +302,8 @@ const ContentAccount = () => {
     }
 }
 
-export default function LinkedDevice() {
+const LinkedDevice = () => {
+
     return (
         <Layout>
             <InnerLayout>
@@ -228,3 +317,5 @@ export default function LinkedDevice() {
         </Layout>
     )
 }
+
+export default LinkedDevice
