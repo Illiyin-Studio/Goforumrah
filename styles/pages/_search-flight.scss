@@ -131,12 +131,22 @@
     @include flex(row, stretch);
     border: 1px solid $neutral-input;
     border-radius: toRem(16);
+    background: $white;
+
+    @include media-breakpoint-down(xl){
+      @include flex(column, stretch);
+    }
 
     &__brand {
       padding: toRem(24);
       @include flex(column, center);
       gap: toRem(8);
       border-right: 1px solid $neutral-input;
+      width: toRem(200);
+
+      @include media-breakpoint-down(xxl){
+        width: unset;
+      }
     }
 
     &__brand-name {
@@ -159,6 +169,10 @@
       padding: toRem(24) toRem(40);
       @include flex(row, center);
       gap: toRem(40);
+
+      @include media-breakpoint-down(xl){
+        padding: toRem(24);
+      }
     }
 
     &__route-details {
@@ -216,6 +230,13 @@
       @include flex(column, stretch, center);
       gap: toRem(20);
       border-left: 1px solid $neutral-input;
+      width: toRem(320);
+
+      @include media-breakpoint-down(xl){
+        width: unset;
+        border-left: unset;
+        border-top: 1px solid $neutral-input;
+      }
     }
 
     &__details-top {

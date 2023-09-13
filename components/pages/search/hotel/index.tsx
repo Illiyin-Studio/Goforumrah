@@ -612,7 +612,7 @@ const Sidebar = (props: {
         </button>
       </div> */}
       <div className="search-hotel__sidemenu-filter">
-        <div className="search-hotel__sidemenu-filter-block">
+        <div className="search-hotel__sidemenu-filter-block search-hotel__sidemenu-filter-block--dropdown">
           <a className="search-hotel__sidemenu-filter-head" data-bs-toggle="collapse" href="#popularFilterCollapse" role="button" aria-expanded="true" aria-controls="popularFilterCollapse">
             <div className="search-hotel__sidemenu-filter-head--title">Popular filters</div>
             <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
@@ -640,7 +640,7 @@ const Sidebar = (props: {
             ))}
           </div>
         </div>
-        <div className="search-hotel__sidemenu-filter-block">
+        <div className="search-hotel__sidemenu-filter-block search-hotel__sidemenu-filter-block--dropdown">
           <a className="search-hotel__sidemenu-filter-head" data-bs-toggle="collapse" href="#sortFilterCollapse" role="button" aria-expanded="true" aria-controls="sortFilterCollapse">
             <div className="search-hotel__sidemenu-filter-head--title">Sort By</div>
             <SVGIcon src={Icons.ArrowDown} width={24} height={24} />

@@ -11,64 +11,64 @@ import { useRouter } from "next/router"
 export default function PartnerHotel() {
   const tabs = {
     'All': [
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
     ],
     'Upcoming': [
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '0', padiOn: '20/02/23', linkURL: 'details?status=' },
     ],
     'Active': [
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '1', padiOn: '20/02/23', linkURL: 'details?status=' },
     ],
     'Completed': [
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '2', padiOn: '20/02/23', linkURL: 'details?status=' },
     ],
     'Unpaid': [
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '3', padiOn: '20/02/23', linkURL: 'details?status=' },
     ],
     'Cancelled': [
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
-      { id: '1122334455', name: 'Eleanor Pena', hotel:'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
+      { id: '1122334455', name: 'Eleanor Pena', hotel: 'Sheraton Makkah Jabal Al Kaaba Hotel', price: '100.00', checkin: '25 Oct 2023', checkout: '27 Oct 2023', status: '4', padiOn: '20/02/23', linkURL: 'details?status=' },
     ],
   }
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
@@ -91,43 +91,44 @@ export default function PartnerHotel() {
           <div className="agent-report__header-wrapper">
             <h3 className="agent-report__header-title">Report</h3>
             <div className="agent-report__header-split">
-              <div className="agent-report__menu">                
-                  <button                    
-                    className={`btn ${ 'hotel' === selectedMenu ? 'active' : ''}`}
-                    onClick={() => setSelectedMenu('hotel')}>
-                      Hotel
-                      <SVGIcon src={Icons.Hotel} width={20} height={20} className="" />                
-                  </button>
-                  <button                    
-                    className={`btn ${ 'flight' === selectedMenu ? 'active' : ''}`}
-                    onClick={() => setSelectedMenu('flight')}>
-                      Flight
-                      <SVGIcon src={Icons.Flight} width={20} height={20} className="" />                
-                  </button>
-                  <button                    
-                    className={`btn ${ 'car' === selectedMenu ? 'active' : ''}`}
-                    onClick={() => setSelectedMenu('car')}>
-                      Book Transfer
-                      <SVGIcon src={Icons.Car} width={20} height={20} className="" />                
-                  </button>
-                  <button                    
-                    className={`btn ${ 'tour' === selectedMenu ? 'active' : ''}`}
-                    onClick={() => setSelectedMenu('tour')}>
-                      Tour Package
-                      <SVGIcon src={Icons.SunHorizon} width={20} height={20} className="" />                
-                  </button>
-                
+              <div className="agent-report__menu">
+                <button
+                  className={`btn ${'hotel' === selectedMenu ? 'active' : ''}`}
+                  onClick={() => setSelectedMenu('hotel')}>
+                  Hotel
+                  <SVGIcon src={Icons.Hotel} width={20} height={20} className="" />
+                </button>
+                <button
+                  className={`btn ${'flight' === selectedMenu ? 'active' : ''}`}
+                  onClick={() => setSelectedMenu('flight')}>
+                  Flight
+                  <SVGIcon src={Icons.Flight} width={20} height={20} className="" />
+                </button>
+                <button
+                  className={`btn ${'car' === selectedMenu ? 'active' : ''}`}
+                  onClick={() => setSelectedMenu('car')}>
+                  Book Transfer
+                  <SVGIcon src={Icons.Car} width={20} height={20} className="" />
+                </button>
+                <button
+                  className={`btn ${'tour' === selectedMenu ? 'active' : ''}`}
+                  onClick={() => setSelectedMenu('tour')}>
+                  Tour Package
+                  <SVGIcon src={Icons.SunHorizon} width={20} height={20} className="" />
+                </button>
+
               </div>
-              <button name="button" className="btn btn-sm btn-success">
+              <label htmlFor="export" className="btn btn-sm btn-success">
                 Export
-                <SVGIcon src={Icons.Upload} width={18} height={18} className="" />                
-              </button>
+                <SVGIcon src={Icons.Upload} width={18} height={18} className="" />
+              </label>
+              <input type="file" id="export" hidden />
             </div>
             <div className="agent-report__menu tabs">
               {Object.keys(tabs).map((tab, index) => (
                 <button
                   key={index}
-                  className={`btn ${ tab === selectedTab ? 'active' : ''}`}
+                  className={`btn ${tab === selectedTab ? 'active' : ''}`}
                   onClick={() => setSelectedTab(tab)}>
                   {tab}
                 </button>
@@ -154,42 +155,42 @@ export default function PartnerHotel() {
                       <div style={{ whiteSpace: "nowrap" }}>Filter</div>
                       <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                     </div>
-                    <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-partner__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>                    
+                    <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-partner__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
                       <div className="custom-dropdown-menu__options">
-                        <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
+                        <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                           Today
                         </Link>
-                        <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
+                        <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                           This Week
-                        </Link>                      
-                        <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
+                        </Link>
+                        <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                           This Month
-                        </Link>                      
+                        </Link>
                       </div>
                     </DropdownMenu>
                   </div>
-                </div>  
+                </div>
                 <div className="custom-dropdown">
                   <div onClick={() => setShowSortDropdown(true)} className="custom-dropdown-toggle">
                     <SVGIcon src={Icons.Filter} width={20} height={20} />
                     <div style={{ whiteSpace: "nowrap" }}>Sort</div>
                     <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                   </div>
-                  <DropdownMenu show={showSortDropdown} setShow={setShowSortDropdown} className="admin-partner__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>                    
+                  <DropdownMenu show={showSortDropdown} setShow={setShowSortDropdown} className="admin-partner__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
                     <div className="custom-dropdown-menu__options">
-                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
+                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         Status
                       </Link>
-                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
+                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         Price
-                      </Link>                      
-                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
+                      </Link>
+                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         checkin
-                      </Link>                      
+                      </Link>
                     </div>
                   </DropdownMenu>
-                </div>            
-              </div>            
+                </div>
+              </div>
               <div className="admin-partner__content">
                 <table className="agent-report__table">
                   <thead>
@@ -199,15 +200,15 @@ export default function PartnerHotel() {
                       <th>Hotel</th>
                       <th>Price</th>
                       <th>Check-in</th>
-                      <th>Check-out</th>                      
-                      <th className="agent-report__table-list--center">Status</th>                      
+                      <th>Check-out</th>
+                      <th className="agent-report__table-list--center">Status</th>
                       <th>Paid on</th>
                     </tr>
                   </thead>
                   <tbody>
-                  {tabs[selectedTab].map((hotel, index) => (
-                    <PartnerList {...hotel} key={index} />
-                  ))}
+                    {tabs[selectedTab].map((hotel, index) => (
+                      <PartnerList {...hotel} key={index} />
+                    ))}
                   </tbody>
                 </table>
               </div>
@@ -235,7 +236,7 @@ interface PartnerListProps {
   name: string,
   hotel: string,
   price: string,
-  checkin: string,  
+  checkin: string,
   checkout: string,
   status: string,
   padiOn: string,
@@ -249,7 +250,7 @@ const PartnerList = (props: PartnerListProps) => {
     router.push(`/agent/report/${link}${status}`);
   }
 
-  return(
+  return (
     <tr className="agent-report__table-list" onClick={() => handleRowClick(linkURL)} >
       <td>{id}</td>
       <td>{name}</td>
@@ -260,19 +261,19 @@ const PartnerList = (props: PartnerListProps) => {
         </div>
       </td>
       <td>
-        <div>          
+        <div>
           {checkin}
         </div>
       </td>
       <td>
-        <div>          
+        <div>
           {checkout}
         </div>
       </td>
       <td>
         {(status === '0') && (
           <div className="agent-report__table-status agent-report__table-status--upcoming">Upcoming</div>
-        )}  
+        )}
         {(status === '1') && (
           <div className="agent-report__table-status agent-report__table-status--active">Active</div>
         )}
@@ -286,7 +287,7 @@ const PartnerList = (props: PartnerListProps) => {
           <div className="agent-report__table-status agent-report__table-status--cancelled">Cancelled</div>
         )}
       </td>
-      <td>                        
+      <td>
         {padiOn}
       </td>
     </tr>

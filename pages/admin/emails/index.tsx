@@ -14,19 +14,46 @@ ChartJS.register( ArcElement, CategoryScale, LinearScale, BarElement, PointEleme
 
 
 export default function AdminCustomerDetail() {    
+  const [showSuccessToast, setShowSuccessToast] = useState(false);
+  const handleSendEmailClick = () => {    
+    setTimeout(() => {
+      setShowSuccessToast(true);
+    }, 500); 
+    setTimeout(() => {
+      setShowSuccessToast(false);
+    }, 10000); 
+
+  };
+
   return (
     <Layout>
       <AdminLayout pageTitle="Emails">
         <div className="admin-email">
           <div className="container">
             <div className="admin-email__content-wrapper">
-              <AdminEmailContent />
+              <AdminEmailContent />                            
             </div>
           </div>
         </div>
       </AdminLayout>
-      <NewMessageModal />      
+      <NewMessageModal handleSent={() => handleSendEmailClick()} />
+      <SuccessToast show={showSuccessToast} />
     </Layout>
+  )
+}
+
+const SuccessToast = ({show}) => {
+  return(
+      <div className="position-fixed bottom-0 end-0 p-3" style={{ zIndex: 11}}>
+        <div id="liveToast" className={`toast fade ${show ? 'show' : 'hide'} align-items-center text-white bg-primary border-0`} role="alert" aria-live="assertive" aria-atomic="true">
+          <div className="d-flex">
+            <div className="toast-body">
+              Hello, world! This is a toast message.
+            </div>
+            <button type="button" className="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+          </div>
+        </div>
+      </div>
   )
 }
 
@@ -230,7 +257,7 @@ const AdminEmailContent = () => {
               </div>
               <div className="admin-email__reply-btn-wrapper">
                 <button onClick={toggleReply} type="button" className="admin-email__reply-footer-button admin-email__reply-footer-button--outline-green">Cancel</button>
-                <button type="button" className="admin-email__reply-footer-button admin-email__reply-footer-button--fill-green">Send</button>
+                <button type="button" id="liveToastBtn" className="admin-email__reply-footer-button admin-email__reply-footer-button--fill-green">Send</button>
               </div>
             </div>
           </div>
@@ -288,7 +315,7 @@ const AdminEmailContent = () => {
   )
 }
 
-const NewMessageModal = () => {
+const NewMessageModal = ({handleSent}) => {
   const [textValue, setTextValue] = useState('');
   const alphabetCount = textValue.length;
   const characterLimit = 50;
@@ -349,7 +376,7 @@ const NewMessageModal = () => {
               </div>
               <div className="admin-email__reply-btn-wrapper">
                 <button data-bs-dismiss="modal" type="button" className="admin-email__reply-footer-button admin-email__reply-footer-button--outline-green">Cancel</button>
-                <button data-bs-dismiss="modal" type="button" className="admin-email__reply-footer-button admin-email__reply-footer-button--fill-green">Send</button>
+                <button data-bs-dismiss="modal" type="button" onClick={handleSent} className="admin-email__reply-footer-button admin-email__reply-footer-button--fill-green">Send</button>
               </div>
             </div>
           </div>
