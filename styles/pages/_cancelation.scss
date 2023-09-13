@@ -70,6 +70,10 @@
     display: flex;
     justify-content: flex-end;
     gap: 1.5rem;
+
+    @include media-breakpoint-down(xs-3){
+      flex-direction: column;
+    }
   }
 
   // Utterance Section
@@ -673,7 +677,7 @@
     align-items: flex-start;
     gap: toRem(24);
 
-    @include media-breakpoint-down(xs-2){
+    @include media-breakpoint-down(xs-3){
       flex-direction: column;
     }
   }
@@ -872,6 +876,10 @@
   &__car-summary {
     display: flex;
     gap: toRem(16);
+
+    @include media-breakpoint-down(xs-3){
+      flex-direction: column;
+    }
   }
 
   &__car-summary-image {
@@ -930,6 +938,10 @@
     display: flex;
     align-items: flex-start;
     gap: toRem(24);
+
+    @include media-breakpoint-down(md){
+      flex-direction: column;
+    }
   }
 
   &__car-regis {
@@ -981,6 +993,10 @@
     display: flex;
     align-items: flex-start;
     gap: toRem(24);
+
+    @include media-breakpoint-down(xs-3){
+      flex-direction: column;
+    }
   }
 
   &__car-detail-item {
@@ -1084,6 +1100,10 @@
   &__car-facility-list {
     display: flex;
     gap: toRem(12);
+
+    @include media-breakpoint-down(md){
+      flex-direction: column;
+    }
   }
 
   &__car-facility-item {
@@ -1269,6 +1289,11 @@
     display: flex;
     align-items: center;
     gap: toRem(16);
+
+    @include media-breakpoint-down(xs-3){
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 
   // Modal
@@ -1277,6 +1302,11 @@
     top: 50%;
     max-width: toRem(604);
     transform: translateY(-50%) !important;
+
+    @include media-breakpoint-down(sm){
+      max-width: none;
+      width: 80%;
+    }
   }
 
   &__modal-body {
@@ -1316,6 +1346,10 @@
   &__modal-footer {
     display: flex;
     gap: toRem(20);
+
+    @include media-breakpoint-down(xs-3){
+      flex-direction: column;
+    }
   }
 
   &__modal-button {
@@ -1339,6 +1373,10 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: toRem(32);
+
+      @include media-breakpoint-down(md){
+        flex-direction: column;
+      }
 
       &-header {
         display: flex;
@@ -1374,6 +1412,10 @@
       &-buttons {
         display: flex;
         gap: toRem(12);
+
+        @include media-breakpoint-down(xs-3){
+          flex-direction: column;
+        }
       }
 
       &-tag {
@@ -1573,6 +1615,11 @@
     display: flex;
     align-items: center;
     gap: toRem(16);
+
+    @include media-breakpoint-down(xs-2){
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 
   &__confirmation-item-brand {
