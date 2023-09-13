@@ -872,6 +872,10 @@
   &__car-summary {
     display: flex;
     gap: toRem(16);
+
+    @include media-breakpoint-down(xs-3){
+      flex-direction: column;
+    }
   }
 
   &__car-summary-image {
@@ -930,6 +934,10 @@
     display: flex;
     align-items: flex-start;
     gap: toRem(24);
+
+    @include media-breakpoint-down(md){
+      flex-direction: column;
+    }
   }
 
   &__car-regis {
@@ -981,6 +989,10 @@
     display: flex;
     align-items: flex-start;
     gap: toRem(24);
+
+    @include media-breakpoint-down(xs-3){
+      flex-direction: column;
+    }
   }
 
   &__car-detail-item {
@@ -1084,6 +1096,10 @@
   &__car-facility-list {
     display: flex;
     gap: toRem(12);
+
+    @include media-breakpoint-down(md){
+      flex-direction: column;
+    }
   }
 
   &__car-facility-item {
