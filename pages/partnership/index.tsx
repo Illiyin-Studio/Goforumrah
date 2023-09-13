@@ -445,64 +445,67 @@ const PartnershipSteps = () => {
       <div className="container partnership-steps__container">
         <div className="partnership-steps__content">
           <h3 className='partnership-steps__content-title'>Start a Partnership in easy steps</h3>
-          <div className="partnership-steps__content-item-wrapper">
-            <div className="partnership-steps__content-item">
-              <div className="partnership-steps__content-number">
-                <h5 className="partnership-steps__content-number">1</h5>
-              </div>
-              <div className="partnership-steps__content-card">
-                <div className="partnership-steps__content-card-icon">
-                  <SVGIcon src={Icons.HeartFull} width={28} height={28} />
+          <div className="partnership-steps__content-item-container">
+            <div className="partnership-steps__content-item-wrapper">
+              <div className="partnership-steps__content-item">
+                <div className="partnership-steps__content-number">
+                  <h5 className="partnership-steps__content-number">1</h5>
                 </div>
-                <div className="partnership-steps__content-card-info">
-                  <h5>Express your interest</h5>
-                  <p>Reach us through one of our partnership PICs</p>
-                </div>
-              </div>
-            </div>
-            <div className="partnership-steps__content-item">
-              <div className="partnership-steps__content-number">
-                <h5 className="partnership-steps__content-number">2</h5>
-              </div>
-              <div className="partnership-steps__content-card">
-                <div className="partnership-steps__content-card-icon">
-                  <SVGIcon src={Icons.PhoneFull} width={28} height={28} />
-                </div>
-                <div className="partnership-steps__content-card-info">
-                  <h5>Let’s discuss</h5>
-                  <p>Explore & then decide on the partnership scheme that best suit your needs.</p>
+                <div className="partnership-steps__content-card">
+                  <div className="partnership-steps__content-card-icon">
+                    <SVGIcon src={Icons.HeartFull} width={28} height={28} />
+                  </div>
+                  <div className="partnership-steps__content-card-info">
+                    <h5>Express your interest</h5>
+                    <p>Reach us through one of our partnership PICs</p>
+                  </div>
                 </div>
               </div>
-            </div>
-            <div className="partnership-steps__content-item">
-              <div className="partnership-steps__content-number">
-                <h5 className="partnership-steps__content-number">3</h5>
-              </div>
-              <div className="partnership-steps__content-card">
-                <div className="partnership-steps__content-card-icon">
-                  <SVGIcon src={Icons.SettingFull} width={28} height={28} />
+              <div className="partnership-steps__content-item">
+                <div className="partnership-steps__content-number">
+                  <h5 className="partnership-steps__content-number">2</h5>
                 </div>
-                <div className="partnership-steps__content-card-info">
-                  <h5>Set up the program</h5>
-                  <p>Finalize the partnership agreement, so we can begin setting up the program.</p>
+                <div className="partnership-steps__content-card">
+                  <div className="partnership-steps__content-card-icon">
+                    <SVGIcon src={Icons.PhoneFull} width={28} height={28} />
+                  </div>
+                  <div className="partnership-steps__content-card-info">
+                    <h5>Let’s discuss</h5>
+                    <p>Explore & then decide on the partnership scheme that best suit your needs.</p>
+                  </div>
                 </div>
               </div>
             </div>
-            <div className="partnership-steps__content-item">
-              <div className="partnership-steps__content-number">
-                <h5 className="partnership-steps__content-number">4</h5>
-              </div>
-              <div className="partnership-steps__content-card">
-                <div className="partnership-steps__content-card-icon">
-                  <SVGIcon src={Icons.CheckRoundedGreen} width={28} height={28} />
+            <div className="partnership-steps__content-item-wrapper">
+              <div className="partnership-steps__content-item">
+                <div className="partnership-steps__content-number">
+                  <h5 className="partnership-steps__content-number">3</h5>
                 </div>
-                <div className="partnership-steps__content-card-info">
-                  <h5>Program is now live!</h5>
-                  <p>Time to let the magic of our partnership happen.</p>
+                <div className="partnership-steps__content-card">
+                  <div className="partnership-steps__content-card-icon">
+                    <SVGIcon src={Icons.SettingFull} width={28} height={28} />
+                  </div>
+                  <div className="partnership-steps__content-card-info">
+                    <h5>Set up the program</h5>
+                    <p>Finalize the partnership agreement, so we can begin setting up the program.</p>
+                  </div>
+                </div>
+              </div>
+              <div className="partnership-steps__content-item">
+                <div className="partnership-steps__content-number">
+                  <h5 className="partnership-steps__content-number">4</h5>
+                </div>
+                <div className="partnership-steps__content-card">
+                  <div className="partnership-steps__content-card-icon">
+                    <SVGIcon src={Icons.CheckRoundedGreen} width={28} height={28} />
+                  </div>
+                  <div className="partnership-steps__content-card-info">
+                    <h5>Program is now live!</h5>
+                    <p>Time to let the magic of our partnership happen.</p>
+                  </div>
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </div>

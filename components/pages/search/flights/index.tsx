@@ -397,7 +397,7 @@ const SearchFlights = () => {
                     />
                   )
                 })
-              )}
+              )}              
             </div>
             {(!loading && !!filteredData.length) && (
               <div className="search-hotel__pagination">
@@ -676,7 +676,7 @@ const FlightCard = (props: FlightCardProps) => {
     <>
       <div className="flight-card">
         <div className="flex-grow-1 d-flex flex-column align-items-stretch">
-          <div className="d-flex flex-row align-items-stretch">
+          <div className="d-flex flex-column flex-sm-row align-items-stretch">
             {!!firstLeg.carriers.length && (
               <div className="flight-card__brand" style={{ flex: 'none', width: 200, textAlign: 'center' }}>
                 <div className="flight-card__brand-name">{firstLeg.carriers[0].name}</div>
@@ -719,7 +719,7 @@ const FlightCard = (props: FlightCardProps) => {
           {props?.secondLeg && (
             <div className="d-flex flex-row align-items-stretch">
               {!!props.secondLeg.carriers.length && (
-                <div className="flight-card__brand" style={{ flex: 'none', width: 200, textAlign: 'center' }}>
+                <div className="flight-card__brand" style={{ flex: 'none', textAlign: 'center' }}>
                   <div className="flight-card__brand-name">{props.secondLeg.carriers[0].name}</div>
                   <div className="flight-card__brand-image">
                     <BlurPlaceholderImage src={props.secondLeg.carriers[0].imageUrl || Images.Placeholder} alt={props.secondLeg.carriers[0].name} width={160} height={48} />
@@ -759,7 +759,7 @@ const FlightCard = (props: FlightCardProps) => {
             </div>
           )}
         </div>
-        <div className="flight-card__details" style={{ flex: 'none', width: 320 }}>
+        <div className="flight-card__details" style={{ flex: 'none' }}>
           <div className="flight-card__details-top">
             <div className="flight-card__details-facilities">
               <SVGIcon src={Icons.Suitcase} width={20} height={20} />
@@ -1009,7 +1009,7 @@ const FlightCard = (props: FlightCardProps) => {
                   <div className="price__description">Includes taxes and charges</div>
                 </div>
               </div>
-              <Link href={`/booking/flights/${fareSourceCode}`} data-bs-dismiss='modal' className="btn btn-success">Select</Link>
+              <Link href={`/booking/flights/${fareSourceCode}`} target="_blank" className="btn btn-success">Select</Link>
             </div>
           </div>
         </div>
