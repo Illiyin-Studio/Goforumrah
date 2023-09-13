@@ -1899,7 +1899,7 @@ export const CarSearchBar = () => {
   )
 }
 
-export const BlogPageSearchBar = () => {
+export const BBlogPageSearchBar = () => {
   return (
     <div className="search-bar">
       <div className="search-bar__item search-bar__item--grow">
@@ -1922,21 +1922,164 @@ export const BlogPageSearchBar = () => {
   )
 }
 
-export const CareerPageSearchBar = () => {
+export const BlogPageSearchBar = () => {
+  const filter = ['Travel Tips', 'Destination', 'Festival', 'Family Travel']
+  const [search, setSearch] = useState<string>('')
+  const [showSearchDropdown, setShowSearchDropdown] = useState<boolean>(false)
+  const [showPickupTimeDropdown, setShowPickupTimeDropdown] = useState<boolean>(false)
+  const [pickupTime, setPickupTime] = useState<string>('')
+  const handleClickPickupTimeOption = (pickupTime: string) => {
+    setPickupTime(pickupTime)
+    setShowPickupTimeDropdown(false)
+  }
+  const handleClickLocationOption = (search: string) => {
+    setSearch(search)
+    setShowSearchDropdown(false)
+  }
   return (
     <div className="search-bar">
-      <div className="search-bar__item search-bar__item--grow">
-        <div className="search-bar__field">
+      <div className={`search-bar__item search-bar__item--grow ${showSearchDropdown ? 'search-bar__item--active' : ''}`}>
+        <div className={`search-bar__field ${search ? 'has-value' : ''} `}>
           <SVGIcon src={Icons.Search} width={20} height={20} />
-          <input className="career__search-bar-input" type="text" placeholder="Search for jobs by title or keyboard" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.currentTarget.value)}
+            onFocus={() => setShowSearchDropdown(true)}
+            onClick={() => setShowSearchDropdown(true)}
+            className="search-bar__input"
+            placeholder="Search your articles" />          
         </div>
+        <DropdownMenu show={showSearchDropdown} setShow={setShowSearchDropdown} className="search-bar__location-dropdown" style={{ marginTop: 24, width: 396 }}>                      
+          <div className="custom-dropdown-menu__header">
+            <div className="custom-dropdown-menu__title">Popular Blog</div>
+          </div>
+          <div className="custom-dropdown-menu__options">
+            <div onClick={() => { handleClickLocationOption('Three Festivals to Experience in Saudi Arabia') }} className="custom-dropdown-menu__option">
+              <SVGIcon src={Icons.Search} width={16} height={16} />
+              <div>
+                <div className="custom-dropdown-menu__option-title">Three Festivals to Experience in Saudi Arabia</div>                
+              </div>
+            </div>
+            <div onClick={() => { handleClickLocationOption('8 things to know before visiting Saudi Arabia') }} className="custom-dropdown-menu__option">
+              <SVGIcon src={Icons.Search} width={16} height={16} />
+              <div>
+                <div className="custom-dropdown-menu__option-title">8 things to know before visiting Saudi Arabia</div>                
+              </div>
+            </div>
+            <div onClick={() => { handleClickLocationOption('Things To Do In Madinah! ') }} className="custom-dropdown-menu__option">
+              <SVGIcon src={Icons.Search} width={16} height={16} />
+              <div>
+                <div className="custom-dropdown-menu__option-title">Things To Do In Madinah! </div>                
+              </div>
+            </div>
+            <div onClick={() => { handleClickLocationOption('The top 10 places to celebrate Islamic New year') }} className="custom-dropdown-menu__option">
+              <SVGIcon src={Icons.Search} width={16} height={16} />
+              <div>
+                <div className="custom-dropdown-menu__option-title">The top 10 places to celebrate Islamic New year</div>                
+              </div>
+            </div>
+            <div onClick={() => { handleClickLocationOption('Makkah 2023 Top Things to Do') }} className="custom-dropdown-menu__option">
+              <SVGIcon src={Icons.Search} width={16} height={16} />
+              <div>
+                <div className="custom-dropdown-menu__option-title">Makkah 2023 Top Things to Do</div>                
+              </div>
+            </div>
+          </div>            
+        </DropdownMenu>
+      </div>      
+      <div className="search-bar__separator"></div>      
+      <div className={`search-bar__item ${showPickupTimeDropdown ? 'search-bar__item--active' : ''}`}>
+        <div onClick={() => setShowPickupTimeDropdown(true)} className={`search-bar__field ${pickupTime ? 'has-value' : ''} `} style={{ cursor: 'pointer', marginLeft: 8 }}>
+          <SVGIcon src={Icons.Filter} width={20} height={20} />
+          <div>{pickupTime || 'Filter'}</div>
+        </div>
+        <DropdownMenu show={showPickupTimeDropdown} setShow={setShowPickupTimeDropdown} style={{ marginTop: 36 }}>
+          <div className="custom-dropdown-menu__options">
+            {filter.map((value, index) => (
+              <div key={index} onClick={() => { handleClickPickupTimeOption(value) }} className="custom-dropdown-menu__option">
+                <SVGIcon src={Icons.Filter} width={16} height={16} />
+                <div className="custom-dropdown-menu__option-title">{value}</div>
+              </div>
+            ))}
+          </div>
+        </DropdownMenu>
       </div>
-      <div className="search-bar__separator"></div>
       <div className="search-bar__item">
-        <div className="search-bar__field">
-          <SVGIcon src={Icons.MapPinOutline} width={20} height={20} />
-          <div>Location</div>
+        <button className="btn btn-success rounded-pill search-bar__search-button">Search Jobs</button>
+      </div>
+    </div>
+  )
+}
+export const CareerPageSearchBar = () => {
+  const jobLocation = ['Dubai, UAE', 'Istanbul, Turkey', 'Singapore, Singapore', 'Mumbai, India', 'Sydney, Australia', 'London, UK', 'Amsterdam, Netherland']
+  const [search, setSearch] = useState<string>('')
+  const [showSearchDropdown, setShowSearchDropdown] = useState<boolean>(false)
+  const [showJobLocationDropdown, setShowJobLocationDropdown] = useState<boolean>(false)
+  const [pickupTime, setPickupTime] = useState<string>('')
+  const handleClickPickupTimeOption = (pickupTime: string) => {
+    setPickupTime(pickupTime)
+    setShowJobLocationDropdown(false)
+  }
+  const handleClickLocationOption = (search: string) => {
+    setSearch(search)
+    setShowSearchDropdown(false)
+  }
+  return (
+    <div className="search-bar">
+      <div className={`search-bar__item search-bar__item--grow ${showSearchDropdown ? 'search-bar__item--active' : ''}`}>
+        <div className={`search-bar__field ${search ? 'has-value' : ''} `}>
+          <SVGIcon src={Icons.Search} width={20} height={20} />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.currentTarget.value)}
+            onFocus={() => setShowSearchDropdown(true)}
+            onClick={() => setShowSearchDropdown(true)}
+            className="search-bar__input"
+            placeholder="Search for jobs by title or keyboard" />          
         </div>
+        <DropdownMenu show={showSearchDropdown} setShow={setShowSearchDropdown} className="search-bar__location-dropdown" style={{ marginTop: 24, width: 396 }}>                      
+          <div className="custom-dropdown-menu__header">
+            <div className="custom-dropdown-menu__title">Popular Jobs</div>
+          </div>
+          <div className="custom-dropdown-menu__options">
+            <div onClick={() => { handleClickLocationOption('Software Engineer') }} className="custom-dropdown-menu__option">              
+              <div>
+                <div className="custom-dropdown-menu__option-title">Software Engineer</div>
+                <div className="custom-dropdown-menu__option-description">Microsoft - Technology</div>
+              </div>
+            </div>
+            <div onClick={() => { handleClickLocationOption('Customer Support') }} className="custom-dropdown-menu__option">              
+              <div>
+                <div className="custom-dropdown-menu__option-title">Customer Support</div>
+                <div className="custom-dropdown-menu__option-description">Netflix - Entertainment</div>
+              </div>
+            </div>
+            <div onClick={() => { handleClickLocationOption('Sales Associate') }} className="custom-dropdown-menu__option">              
+              <div>
+                <div className="custom-dropdown-menu__option-title">Sales Associate</div>
+                <div className="custom-dropdown-menu__option-description">Coca-Cola - Beverage</div>
+              </div>
+            </div>
+          </div>            
+        </DropdownMenu>
+      </div>      
+      <div className="search-bar__separator"></div>      
+      <div className={`search-bar__item ${showJobLocationDropdown ? 'search-bar__item--active' : ''}`}>
+        <div onClick={() => setShowJobLocationDropdown(true)} className={`search-bar__field ${pickupTime ? 'has-value' : ''} `} style={{ cursor: 'pointer', marginLeft: 8 }}>
+          <SVGIcon src={Icons.MapPinOutline} width={20} height={20} />
+          <div>{pickupTime || 'Location'}</div>
+        </div>
+        <DropdownMenu show={showJobLocationDropdown} setShow={setShowJobLocationDropdown} style={{ marginTop: 36 }}>
+          <div className="custom-dropdown-menu__options">
+            {jobLocation.map((value, index) => (
+              <div key={index} onClick={() => { handleClickPickupTimeOption(value) }} className="custom-dropdown-menu__option">
+                <div className="custom-dropdown-menu__option-title">{value}</div>
+              </div>
+            ))}
+          </div>
+        </DropdownMenu>
       </div>
       <div className="search-bar__item">
         <button className="btn btn-success rounded-pill search-bar__search-button">Search Jobs</button>
