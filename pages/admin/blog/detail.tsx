@@ -28,12 +28,24 @@ export default function PartnerHotel() {
 
   const router = useRouter()
   const id_blog = router.query.id
-  const payloadDetail = {
-    "id_blog": id_blog
-  }
 
+  // Retrive Data from API
+  const [blogData, setBlogData] = useState(null)
+  const [blogLoading, setBlogLoading] = useState(true)
+  const [blogError, setBlogError] = useState(true)
+  const [blogOk, setBlogOk] = useState(null)
+
+  const [categoryData, setCategoryData] = useState(null)
+  const [categoryLoading, setCategoryLoading] = useState(null)
+  const [categoryError, setCategoryError] = useState(null)
+  const [categoryOk, setCategoryOk] = useState(null)
+
+  const [image, setImage] = useState(null)
+
+  // Forms
   const [formData, setFormData] = useState({
-    id_blog_category: '',
+    id_blog: id_blog,
+    id_blog_category: null,
     title: "",
     content: "",
     soft_delete: 0,
@@ -42,85 +54,62 @@ export default function PartnerHotel() {
     featured: 1,
   })
 
-  const [image, setImage] = useState(null)
+  // const [errorMessage, setErrorMessage] = useState({
+  //   imageValidation: '',
+  //   titleValidation: '',
+  //   contentValidation: '',
+  //   categoryValidation: ''
+  // })
 
-  const [error, setError] = useState({
-    imageValidation: '',
-    titleValidation: '',
-    contentValidation: '',
-    categoryValidation: ''
-  })
+  useEffect(() => {
+    if (!id_blog) return
 
-  const handleDrop = (e) => {
-    e.preventDefault();
-    const file = e.dataTransfer.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        setImage(reader.result);
-      };
-      reader.readAsDataURL(file);
+    if (blogData && categoryData) return
+
+    // Fetch Blog Data
+    const fetchBlogData = async () => {
+      const { status, data: itemBlog, ok: okBlog, error: errorBlog } = await callAPI('/blog/show', 'POST', { "id_blog": id_blog }, true);
+      if (errorBlog) {
+        setBlogError(true)
+        setBlogLoading(true)
+      } else {
+        setBlogData(itemBlog)
+
+        if (okBlog && itemBlog) {
+          const blogData = itemBlog
+
+          setFormData((prevData) => ({
+            id_blog: id_blog,
+            id_blog_category: blogData.id_blog_category,
+            title: blogData.title,
+            content: blogData.content,
+            soft_delete: 0,
+            title_icon: blogData.title_icon,
+            datetime: moment().format("YYYY-MM-DD"),
+            featured: 1,
+          }))
+        }
+      }
+      setBlogOk(okBlog)
+      setBlogLoading(false)
     }
 
-  };
-
-  const handleDragOver = (e) => {
-    e.preventDefault();
-  }
-
-  // const handleFileChange = (e) => {
-  //   const file = e.target.files[0];
-  //   if (file) {
-  //     const reader = new FileReader();
-  //     reader.onload = () => {
-  //       setImage(reader.result);
-  //     };
-  //     reader.readAsDataURL(file);
-  //   }
-  // }
-
-  const ImageUploader = () => {
-    return (
-      <div>
-        <div className="admin-blog__edit-header__thumbnail" onDrop={handleDrop} onDragOver={handleDragOver}>
-          <input type="file" accept="image/*" onChange={onMutate} />
-          {image ? <img src={image} alt="Uploaded" /> : <p>Drag &amp; drop an image or choose a file</p>}
-        </div>
-        <div className="form-control-message form-control-message--error">
-          {error.imageValidation}
-        </div>
-      </div>
-    )
-  }
-
-  const onMutate = (e) => {
-    let boolean = null
-
-    if (e.target.value === 'true') {
-      boolean = true
-    }
-    if (e.target.value === 'false') {
-      boolean = false
+    // Fetch Category Data
+    const fetchCategoryData = async () => {
+      const { status, data: itemCategory, ok: okCategory, error: errorCategory } = await callAPI('/blog-category/show', 'POST', true);
+      if (errorCategory) {
+        setCategoryError(true)
+        setCategoryLoading(true)
+      } else {
+        setCategoryData(itemCategory)
+        setCategoryLoading(false)
+        setCategoryOk(okCategory)
+      }
     }
 
-    setFormData((prevState) => ({
-      ...prevState,
-      [e.target.id]: boolean ?? e.target.value,
-      title_icon: image
-    }))
-
-    console.log('title', title);
-  }
-
-  const {
-    id_blog_category,
-    title,
-    title_icon,
-    datetime,
-    content,
-    featured,
-    soft_delete,
-  } = formData
+    fetchBlogData()
+    fetchCategoryData()
+  }, [id_blog])
 
   const onSubmit = async (e) => {
 
@@ -130,7 +119,7 @@ export default function PartnerHotel() {
       ...formData
     }
 
-    console.log(formDataCopy);
+    console.log('Submit Data : ', formDataCopy);
 
     const { ok: okStore, error: errorStore } = await callAPI('/blog/store', 'POST', formDataCopy, true)
     if (okStore) {
@@ -141,44 +130,85 @@ export default function PartnerHotel() {
       console.log(errorStore)
     }
 
-    const { titleValidation, contentValidation } = error
+    // const { titleValidation, contentValidation } = errorMessage
 
-    if (image == null || image === '') {
-      error.imageValidation = 'Image Required'
-    } else {
-      error.imageValidation = ''
-    }
+    // if (image == null || image === '') {
+    //   error.imageValidation = 'Image Required'
+    // } else {
+    //   error.imageValidation = ''
+    // }
 
-    if (!titleValidation || title === '') {
-      error.titleValidation = 'Title is required';
-    } else {
-      error.titleValidation = '';
-    }
+    // if (!titleValidation || title === '') {
+    //   error.titleValidation = 'Title is required';
+    // } else {
+    //   error.titleValidation = '';
+    // }
 
-    if (!content || content === '') {
-      error.contentValidation = 'Content is required';
-    } else {
-      error.contentValidation = '';
-    }
+    // if (!content || content === '') {
+    //   error.contentValidation = 'Content is required';
+    // } else {
+    //   error.contentValidation = '';
+    // }
 
-    if (id_blog_category === '') {
-      error.categoryValidation = 'Category is required';
-    } else {
-      error.categoryValidation = '';
-    }
+    // if (id_blog_category === '') {
+    //   error.categoryValidation = 'Category is required';
+    // } else {
+    //   error.categoryValidation = '';
+    // }
 
-    setError({
-      contentValidation: error.contentValidation,
-      imageValidation: error.imageValidation,
-      titleValidation: error.titleValidation,
-      categoryValidation: error.categoryValidation
-    })
+    // setErrorMessage({
+    //   contentValidation: errorMessage.contentValidation,
+    //   imageValidation: errorMessage.imageValidation,
+    //   titleValidation: errorMessage.titleValidation,
+    //   categoryValidation: errorMessage.categoryValidation
+    // })
   }
 
-  const { loading: loadingData, data: blogData, ok: okData, error: errorData } = useFetch('/blog/show', 'POST', payloadDetail)
-  const { loading: loadingCategory, data: categoryData, ok: okCategory, error: errorCategory } = useFetch('/blog-category/show', 'POST')
+  const ImageUploader = () => {
 
-  if (okData && okCategory) {
+    const handleFileChange = (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          setImage(reader.result);
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    console.log('Image : ', image);
+
+
+    return (
+      <div>
+        <input type="file" accept="image/*" className="form-control" />
+        {image
+          ? <img src={image} alt="Uploaded" />
+          : <div>
+            <p>Image</p>
+            <label htmlFor="formFile" className="form-label">Change Image</label>
+            <input
+              type="file"
+              className="form-control"
+              id="formFile"
+              accept='.jpg,.png,.jpeg'
+              onChange={handleFileChange}
+            />
+          </div>
+        }
+        {/* <div className="form-control-message form-control-message--error">
+          {error.imageValidation}
+        </div> */}
+      </div>
+    )
+  }
+
+  if (blogLoading && categoryLoading) {
+    return <div className="text-center">Loading...</div>
+  }
+
+  if (blogOk && categoryOk) {
     return (
       <Layout>
         <form onSubmit={onSubmit}>
@@ -193,18 +223,26 @@ export default function PartnerHotel() {
                         : <BlurPlaceholderImage className="admin-blog__edit-header__thumbnail-image" alt="profilePhoto" src={blogData.title_icon} width={80} height={80} />}
                       <div className="admin-blog__edit-header__thumbnail-text">
 
-                        {/* <p>{blogData.title_icon}</p> */}
+                        {/* <p>{blog.title_icon}</p> */}
 
-                        <div className="mb-3">
-                          <label htmlFor="formFile" className="form-label">Change File</label>
-                          <input
-                            type="file"
-                            className="form-control"
-                            id="formFile"
-                            onChange={onMutate}
-                            accept='.jpg,.png,.jpeg'
-                          />
-                        </div>
+                        <ImageUploader />
+
+                        {/* <div className="mb-3">
+                            <label htmlFor="formFile" className="form-label">Change File</label>
+                            <input
+                              type="file"
+                              className="form-control"
+                              id="formFile"
+                              accept='.jpg,.png,.jpeg'
+                              onChange={(e) => {
+                                const newValue = e.target.value
+                                setFormData((prevData) => ({
+                                  ...prevData,
+                                  title_icon: newValue,
+                                }))
+                              }}
+                            />
+                          </div> */}
                       </div>
                     </div>
                     <div className="admin-blog__edit-header__detail">
@@ -215,15 +253,33 @@ export default function PartnerHotel() {
                           name="title"
                           id="title"
                           className="admin-blog__edit-header__detail-input"
-                          value={blogData.title}
-                          onChange={onMutate}
+                          value={formData.title}
+                          onChange={(e) => {
+                            const newValue = e.target.value
+                            setFormData((prevData) => ({
+                              ...prevData,
+                              title: newValue,
+                            }))
+                          }}
                         />
                       </div>
                       <div className="admin-blog__edit-header__detail-group">
                         <label htmlFor="blogCategory" className="admin-blog__edit-header__detail-label">Category</label>
-                        <select name="blogCategory" id="blogCategory" className="admin-blog__edit-header__detail-input">
-                          {categoryData.map(item => (
-                            <option value={item.id_blog_category} selected={blogData.id_blog_category == item.id_blog_category} onChange={onMutate}>{item.name}</option>
+                        <select
+                          name="blogCategory"
+                          id="blogCategory"
+                          className="admin-blog__edit-header__detail-input"
+                          value={formData.id_blog_category}
+                          onChange={(e) => {
+                            const value = e.target.value
+                            setFormData((prevData) => ({
+                              ...prevData,
+                              id_blog_category: value,
+                            }))
+                          }}
+                        >
+                          {categoryData.map((item, index) => (
+                            <option key={index} value={item.id_blog_category}>{item.name}</option>
                           ))}
                         </select>
                       </div>
