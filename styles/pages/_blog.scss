@@ -237,6 +237,101 @@
       display: none;
     }
   }
+
+  // Search Result
+  &__result{
+    padding-top: toRem(68);
+    padding-bottom: toRem(80);
+  }
+  &__result-wrapper{
+    @include flex(column, stretch);
+    gap: toRem(30);
+  }
+  &__result-summary{
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $neutral-primary;
+    padding-bottom: toRem(24);
+    border-bottom: toRem(1) solid $neutral-separator;
+
+    strong{
+      font-weight: $font-weight-bold;
+    }
+  }
+  &__result-card{
+    @include flex(row, stretch);
+    background: $white;
+    border: toRem(1) solid $neutral-light;
+    border-radius: toRem(24);
+
+    @include media-breakpoint-down(md){
+      @include flex(column, stretch);
+    }
+  }
+  &__result-card__thumbnail{
+    border-top-left-radius: toRem(24);
+    border-bottom-left-radius: toRem(24);
+    object-fit: cover;
+    object-position: center;
+    max-width: toRem(247);    
+
+    @include media-breakpoint-down(lg){
+      max-width: toRem(220);
+    }
+    @include media-breakpoint-down(md){
+      max-width: unset;
+      width: 100%;
+      border-bottom-left-radius: unset;
+      border-top-right-radius: toRem(24);
+    }
+  }
+  &__result-card__content{
+    @include flex(row, flex-start);
+    gap: toRem(40);
+    padding: toRem(24);
+    padding-left: toRem(40);    
+
+    @include media-breakpoint-down(lg){
+      gap: toRem(24);
+      padding: toRem(24);
+    }
+    @include media-breakpoint-down(md){
+      flex-direction: column;
+    }
+  }
+  &__result-card__content-inner{
+    @include flex(column, flex-start);
+    gap: toRem(12);    
+  }
+  &__result-card__content-label{
+    @include flex(row, center, center);
+    padding: toRem(4) toRem(12);
+    background: $green-06;
+    border: toRem(1) solid $green-01;
+    border-radius: toRem(30);
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $green-01;
+  }
+  &__result-card__content-title{
+    color: $neutral-primary;
+  }
+  &__result-card__content-description{
+    font-size: $font-size-lg;
+    font-weight: $font-weight-base;
+    color: $neutral-subtle;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 2; /* Number of lines to show */
+    max-height: calc($line-height-font-lg * 2);
+    line-height: $line-height-font-lg;
+  }
+  &__result-card__content-link{
+    white-space: nowrap;
+    color: $green-01;
+  }
 }
 
 .blog-detail{
