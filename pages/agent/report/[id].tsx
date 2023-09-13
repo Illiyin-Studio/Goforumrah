@@ -11,29 +11,29 @@ import { BlurPlaceholderImage } from "@/components/elements/images"
 import hotelMapLocation from '@/assets/images/sidemenu_maps.png'
 
 
-const PartnerHotel = (props) => {  
+const PartnerHotel = (props) => {
   const [isStatusCancelled, setisStatusCancelled] = useState(true)
   const [isStatusCompleted, setisStatusCompleted] = useState(true)
   const router = useRouter()
 
   useEffect(() => {
-    if (router.query?.status) {      
+    if (router.query?.status) {
       setisStatusCancelled(router.query.status === '4')
     }
-    if (router.query?.status) {      
+    if (router.query?.status) {
       setisStatusCompleted(router.query.status === '2')
     }
-  }, [router.query?.status])  
+  }, [router.query?.status])
   return (
     <Layout>
       <AgentNavbar />
       <div className="agent-booking">
-        <div className="container">        
-        <Breadcrumb />  
-        <BookingHeader isStatusCancelled={isStatusCancelled} isStatusCompleted={isStatusCompleted} />
-        <BookingContent isStatusCancelled={isStatusCancelled} isStatusCompleted={isStatusCompleted} />
+        <div className="container">
+          <Breadcrumb />
+          <BookingHeader isStatusCancelled={isStatusCancelled} isStatusCompleted={isStatusCompleted} />
+          <BookingContent isStatusCancelled={isStatusCancelled} isStatusCompleted={isStatusCompleted} />
         </div>
-      </div> 
+      </div>
       <BookingOffCanvas />
       <ConfirmModal />
     </Layout>
@@ -49,7 +49,7 @@ const Breadcrumb = () => {
   return (
     <div className="hotel-details__header-breadcrumb">
       <Link className="hotel-details__header-breadcrumb--link" href="/agent/report">Report</Link>
-      <p>/</p>      
+      <p>/</p>
       <p className="hotel-details__header-breadcrumb--current">Booking Details</p>
     </div>
   )
@@ -71,41 +71,41 @@ const BookingHeader = (props: BookingCancelledProps) => {
         <div className="agent-booking__summary-list-item">
           <p className="agent-booking__summary-list-label">Booking ID</p>
           <p className="agent-booking__summary-list-text">#1122334455</p>
-        </div>  
+        </div>
         <div className="agent-booking__summary-list-item">
           <p className="agent-booking__summary-list-label">Guest name</p>
           <p className="agent-booking__summary-list-text">Eleanor Pena</p>
-        </div>  
+        </div>
         <div className="agent-booking__summary-list-item">
           <p className="agent-booking__summary-list-label">Email</p>
           <p className="agent-booking__summary-list-text">Devomelane@gmail.com</p>
-        </div>  
+        </div>
         <div className="agent-booking__summary-list-item">
           <p className="agent-booking__summary-list-label">Phone Number</p>
           <p className="agent-booking__summary-list-text">+966 11123 4567</p>
-        </div>  
+        </div>
         <div className="agent-booking__summary-list-item">
           <p className="agent-booking__summary-list-label">Status</p>
           {props.isStatusCompleted && (
-            <p className="agent-booking__summary-list-chips agent-booking__summary-list-chips--completed">Complete</p>          
+            <p className="agent-booking__summary-list-chips agent-booking__summary-list-chips--completed">Complete</p>
           )}
           {props.isStatusCancelled && (
-            <p className="agent-booking__summary-list-chips agent-booking__summary-list-chips--cancelled">Cancelled</p>          
+            <p className="agent-booking__summary-list-chips agent-booking__summary-list-chips--cancelled">Cancelled</p>
           )}
           {!props.isStatusCancelled && !props.isStatusCompleted && (
-            <p className="agent-booking__summary-list-chips agent-booking__summary-list-chips--completed">Complete</p>          
+            <p className="agent-booking__summary-list-chips agent-booking__summary-list-chips--completed">Complete</p>
           )}
-        </div>  
+        </div>
         <div className="agent-booking__summary-list-item">
           <p className="agent-booking__summary-list-label">Paid on</p>
           <p className="agent-booking__summary-list-text">20/02/23</p>
-        </div>  
+        </div>
       </div>
     </div>
   )
 }
-const BookingContent = (props: BookingCancelledProps) => { 
-  return(
+const BookingContent = (props: BookingCancelledProps) => {
+  return (
     <div className="agent-booking__content">
       <div className="agent-booking__wrapper">
         <div className="agent-booking__hotel">
@@ -181,10 +181,11 @@ const BookingContent = (props: BookingCancelledProps) => {
               <div className="agent-booking__location-map">
                 <BlurPlaceholderImage src={hotelMapLocation} alt="Trending City" width={240} height={117} />
                 <div className="agent-booking__location-map-overlay"></div>
-                <button className="agent-booking__location-map-button btn btn-sm btn-success">
+                <label htmlFor="export" className="agent-booking__location-map-button btn btn-sm btn-success">
                   <SVGIcon src={Icons.Upload} width={20} height={20} />
                   Upload
-                </button>
+                </label>
+                <input type="file" id="export" hidden />
               </div>
               <div className="agent-booking__location-text">
                 <p>King Abdulaziz International Airport - Jeddah</p>
@@ -241,7 +242,7 @@ const BookingContent = (props: BookingCancelledProps) => {
               <SVGIcon src={Icons.SandClock} className="agent-booking__manage-list-icon" width={24} height={24} />
               <p>Reschedule</p>
               <SVGIcon src={Icons.ArrowRight} className="agent-booking__manage-list-arrow" width={24} height={24} />
-            </Link>          
+            </Link>
             <Link href="#" className="agent-booking__manage-list agent-booking__manage-list--cancel" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">
               <SVGIcon src={Icons.Cancel} width={24} height={24} />
               <p>Cancel booking</p>
@@ -265,7 +266,7 @@ const BookingContent = (props: BookingCancelledProps) => {
               <SVGIcon src={Icons.SandClock} className="agent-booking__manage-list-icon" width={24} height={24} />
               <p>Reschedule</p>
               <SVGIcon src={Icons.ArrowRight} className="agent-booking__manage-list-arrow" width={24} height={24} />
-            </div>          
+            </div>
             <div className="agent-booking__manage-list agent-booking__manage-list--cancel agent-booking__manage-list--disable">
               <SVGIcon src={Icons.Cancel} width={24} height={24} />
               <p>Cancel booking</p>
@@ -274,12 +275,12 @@ const BookingContent = (props: BookingCancelledProps) => {
           </div>
         )}
       </div>
-    </div>  
+    </div>
   )
 }
 
 const BookingOffCanvas = (props: BookingCancelledProps) => {
-  return(
+  return (
     <div className="offcanvas offcanvas-end" tabIndex={-1} id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
       <div className="offcanvas-header agent-booking__offcanvas-header">
         <h4 id="offcanvasRightLabel">Cancel Booking</h4>
@@ -335,7 +336,7 @@ const BookingOffCanvas = (props: BookingCancelledProps) => {
 const ConfirmModal = () => {
   const router = useRouter()
 
-  return(
+  return (
     <>
       <div className="modal fade" id="confirmationModal" tabIndex={-1} aria-labelledby="confirmationModalLabel" aria-hidden="true">
         <div className="modal-dialog cancelation__modal">
@@ -352,7 +353,7 @@ const ConfirmModal = () => {
             <div className="cancelation__modal-footer">
               <button data-bs-dismiss="modal" className="btn btn-lg btn-outline-secondary cancelation__modal-button">Cancel</button>
               <a type='button' onClick={() => router.push('/agent/report/details?status=4')} className="btn btn-lg btn-success cancelation__modal-button" data-bs-dismiss="modal">Request to cancel</a>
-            </div>            
+            </div>
           </div>
         </div>
       </div>
