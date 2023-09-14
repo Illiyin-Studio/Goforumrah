@@ -10,6 +10,7 @@ import { StaticImageData } from "next/image"
 import useFetch from "@/hooks/useFetch"
 import { Images } from "@/types/enums"
 import { format } from 'date-fns';
+import { callAPI } from "@/lib/axiosHelper"
 import blogThumbnail1 from '@/assets/images/blog_thumbnail_1.png'
 import moment from "moment"
 
@@ -31,11 +32,11 @@ export default function PartnerHotel() {
 
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
 
-  const { loading, data: blogsData, ok, error } = useFetch('/blog/show', 'POST', null, false)
+  const { loading: loadingBlog, data: dataBlog, ok: okBlog, error: errorBlog } = useFetch('/blog/show', 'POST', null, false)
+  const { loading: loadingCategory, data: dataCategory, ok: okCategory, error: errorCategory } = useFetch('/blog-category/show', 'POST')
 
-  if (ok) {
-
-    const filteredBlogs = blogsData.filter((item) => {
+  if (okBlog && okCategory) {
+    const filteredBlogs = dataBlog.filter((item) => {
       return (
         selectedTab === 'All' || item.featured === tabs[selectedTab]
       ) && (
@@ -75,17 +76,16 @@ export default function PartnerHotel() {
                   </Link>
                 </div>
 
-
-
                 <div className="admin-blog__list">
-                  {loading ? (
-                    <div className="text-center">Loading...</div>
-                  ) : (!filteredBlogs.length ? (
-                    <div className="text-center">Sorry, there aren't any blogs that match your filter.</div>
-                  ) : currentFilteredBlogs.map(item => (
-                    <Blog blog_id={item.id_blog} key={item.id_blog} title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured} />
-                  )))}
-
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', height: `calc((123.33px * ${postPerPage} ) + 1rem * ${postPerPage - 1})` }}>
+                    {loadingBlog ? (
+                      <div className="text-center">Loading...</div>
+                    ) : (!filteredBlogs.length ? (
+                      <div className="text-center">Sorry, there aren't any blogs that match your filter.</div>
+                    ) : currentFilteredBlogs.map(item => (
+                      <Blog okCategory={okCategory} dataCategory={dataCategory} blog_id={item.id_blog} key={item.id_blog} title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured} />
+                    )))}
+                  </div>
                   {!!currentFilteredBlogs.length
                     ? <Pagination data={filteredBlogs} currentPage={currentPage} postPerPage={postPerPage} setCurrentPage={setCurrentPage} />
                     : ''
@@ -95,16 +95,14 @@ export default function PartnerHotel() {
             </div>
           </div>
         </AdminLayout>
-      </Layout>
+      </Layout >
     )
   }
 }
 
-const Blog = ({ title, category, thumbnail, published, status, blog_id }) => {
+const Blog = ({ title, category, thumbnail, published, status, blog_id, okCategory, dataCategory }) => {
 
-  const { loading, data: categoryData, ok, error } = useFetch('/blog-category/show', 'POST')
-
-  if (ok) {
+  if (okCategory) {
     return (
       <div className="admin-blog__list-item">
         <div className="admin-blog__list-item__header">
@@ -112,7 +110,7 @@ const Blog = ({ title, category, thumbnail, published, status, blog_id }) => {
           <div>
             <p className="admin-blog__list-item__header-title">{title}</p>
 
-            {categoryData.map(item => (
+            {dataCategory.map(item => (
               category === item.id_blog_category && (
                 <p className="admin-blog__list-item__label">{item.name}</p>
               )
