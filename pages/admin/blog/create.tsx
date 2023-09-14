@@ -59,36 +59,57 @@ export default function PartnerHotel() {
       };
       reader.readAsDataURL(file);
     }
-
   };
+
+  const handleFileChange = (e) => {
+    e.preventDefault()
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        setImage(reader.result);
+      };
+      reader.readAsDataURL(file);
+    }
+  }
 
   const handleDragOver = (e) => {
     e.preventDefault();
   }
 
-  // const handleFileChange = (e) => {
-  //   const file = e.target.files[0];
-  //   if (file) {
-  //     const reader = new FileReader();
-  //     reader.onload = () => {
-  //       setImage(reader.result);
-  //     };
-  //     reader.readAsDataURL(file);
-  //   }
-  // }
-
   const ImageUploader = () => {
+    const fileInputRef = useRef(null);
+
+    // const handleFileChange = (e) => {
+    //   const selectedFile = e.target.files[0];
+    //   // Lakukan sesuatu dengan file yang dipilih
+    //   console.log('File yang dipilih:', selectedFile);
+    // };
+
     return (
       <div>
-        <div className="admin-blog__edit-header__thumbnail" onDrop={handleDrop} onDragOver={handleDragOver}>
-          <input type="file" accept="image/*" onChange={onMutate} />
-          {image ? <img src={image} alt="Uploaded" /> : <p>Drag &amp; drop an image or choose a file</p>}
+        <input
+          type="file"
+          id="title_icon"
+          name="title_icon"
+          accept="image/*"
+          ref={fileInputRef}
+          style={{ display: 'none' }}
+          onChange={handleFileChange}
+        />
+        <div
+          onClick={() => fileInputRef.current.click()} // Ketika div diklik, klik juga pada elemen input file tersembunyi
+          className="admin-blog__edit-header__thumbnail"
+          onDrop={handleDrop}
+          onDragOver={handleDragOver}
+        >
+          {image ? <img src={image} alt="Uploaded" /> : <p>Drag &amp; drop an image or Choose a File </p>}
         </div>
         <div className="form-control-message form-control-message--error">
           {error.imageValidation}
         </div>
       </div>
-    )
+    );
   }
 
   const onMutate = (e) => {
@@ -149,7 +170,7 @@ export default function PartnerHotel() {
       error.imageValidation = ''
     }
 
-    if (!titleValidation || title === '') {
+    if (title === '' || title == null) {
       error.titleValidation = 'Title is required';
     } else {
       error.titleValidation = '';
