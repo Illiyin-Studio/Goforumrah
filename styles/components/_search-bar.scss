@@ -43,6 +43,11 @@
   &__inner{
     @include flex(row, stretch);
     gap: toRem(16);
+
+    @include media-breakpoint-down(lg) {
+        @include flex(column);
+        gap: toRem(32);
+    }
   }
 
   &__radio-fields {
@@ -79,6 +84,10 @@
 
     .dropdown {
       height: 100%;
+    }
+
+    @include media-breakpoint-down(lg) {
+      width: 100%;
     }
   }
 

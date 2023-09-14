@@ -34,7 +34,6 @@ export default function PartnerHotel() {
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
   const [dataHotel, setDataHotel] = useState(null);
-  const [dataStatisticPartner, setDataStatisticPartner] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const itemsPerPage = 10; // Number of items per page
@@ -67,17 +66,15 @@ export default function PartnerHotel() {
 
     try {
       // Fetch data for all tabs using Promise.all
-      const [dataAll, dataNeedReview, dataActive, dataNotActive, dataDeclined, dataStatisticPartner] = await Promise.all([
+      const [dataAll, dataNeedReview, dataActive, dataNotActive, dataDeclined] = await Promise.all([
         callAPI(`/admin-hotel-business/hotel-partner?page=${page}`, 'POST', payloadAll, true),
         callAPI(`/admin-hotel-business/hotel-partner?page=${page}`, 'POST', payloadNeedReview, true),
         callAPI(`/admin-hotel-business/hotel-partner?page=${page}`, 'POST', payloadActive, true),
         callAPI(`/admin-hotel-business/hotel-partner?page=${page}`, 'POST', payloadNotActive, true),
         callAPI(`/admin-hotel-business/hotel-partner?page=${page}`, 'POST', payloadDeclined, true),
-        callAPI(`/admin-hotel-business/hotel-partner-statistic`, 'GET', true),
       ]);
 
       setDataHotel(dataAll.data);
-      setDataStatisticPartner(dataStatisticPartner.data);
       // Process data for each tab
       const updatedTabs = {
         'All': formatHotelData(dataAll.data.data),
@@ -132,7 +129,7 @@ export default function PartnerHotel() {
       <AdminLayout pageTitle="Hotel Partner">
         <div className="container">
           <div className="admin-partner">
-            <PartnerSummary partnerData={dataStatisticPartner} />
+            <PartnerSummary/>
             <div className="admin-partner__wrapper">
               <div className="admin-partner__header">
                 <div className="admin-partner__header-split">
@@ -237,14 +234,22 @@ export default function PartnerHotel() {
     </Layout>
   )
 }
+const PartnerSummary = () => {
+  const [partnerData, setPartnerData] = useState(null);
 
-interface PartnerSummaryProps {
-  partnerData: any
-}
-const PartnerSummary = (props: PartnerSummaryProps) => {
-  const { partnerData } = props;
+  useEffect(() => {
+    // Check if personalData or hotelData is already available
+    if (partnerData) return;
+    const fetchStatistic = async () => {
+      const { status, data, ok, error } = await callAPI('/admin-hotel-business/hotel-partner-statistic','GET', null ,true);
+      setPartnerData(data);
+    };
+
+    fetchStatistic();
+  }, []);
   console.log('partnerData : ', partnerData);
-  return(
+
+  return( 
     <div className="admin-partner__summary">
       <div className="admin-partner__summary-box">
         <div className="admin-partner__summary-row">
