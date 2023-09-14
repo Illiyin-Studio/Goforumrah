@@ -84,7 +84,7 @@ const AdminCustomerDetailContent = () => {
                 <div className="admin-customer__detail-content__info-profile-details">
                   <div className="admin-customer__detail-content__info-profile-wrapper--column">
                     <p className="">Status</p>
-                    <div className="admin-partner__table-status admin-partner__table-status--paid admin-customer__data-status-detail">Active</div>
+                    <div className="admin-customer__table-status admin-customer__table-status--paid admin-customer__data-status-detail">Active</div>
                   </div>
                   <div className="admin-customer__detail-content__info-profile-wrapper--column">
                     <p className="">Joined Since</p>
@@ -187,57 +187,70 @@ const EditModal = () => {
           <div className="modal-content admin-customer__add-modal-content">
             <div className="admin-customer__modal-edit-wrapper">
               <h5>Customer Details</h5>
-              <div className="admin-customer__modal-edit-form">
-                <div className="admin-partner__popup-edit-label">
-                  <label className="admin-partner__popup-edit-caption">Full Name</label>
-                  <input type="text" placeholder='John Doe' className="form-control goform-input admin-partner__popup-edit-input" id="category" aria-describedby="categoryHelp"/>
+              <div className="admin-customer__modal-edit-group--info">
+                <div className="admin-customer__popup-edit-label">
+                  <label htmlFor="userDetailsTitle" className="admin-customer__popup-edit-caption">Title</label>
+                  <select className="form-select goform-select admin-customer__popup-edit-dropdown admin-customer__popup-edit-input" id="userDetailsTitle" aria-label="star rating select">
+                    <option value={0}>CEO</option>
+                    <option value={1}>Marketing</option>
+                    <option value={2}>Developer</option>
+                  </select>
                 </div>
-                <div className="admin-partner__popup-edit-label">
-                  <label className="admin-partner__popup-edit-caption">Email/address</label>
-                  <input type="text" placeholder='Johndoe@gmail.com' className="form-control goform-input admin-partner__popup-edit-input" id="category" aria-describedby="categoryHelp"/>
+                <div className="admin-customer__popup-edit-label admin-customer__popup-edit-full">
+                  <label htmlFor="customerDetailsFullName" className="admin-customer__popup-edit-caption">Full Name</label>
+                  <input type="text" placeholder='Customer Full Name' defaultValue={'John Doe'} className="form-control goform-input admin-customer__popup-edit-input" id="customerDetailsFullName" aria-describedby="categoryHelp"/>
                 </div>
-                <div className="admin-partner__popup-edit-label admin-partner__popup-edit-label--dropdown">
-                  <label htmlFor="gender" className="admin-partner__popup-edit-caption">Gender</label>
-                  <select className="form-select goform-select admin-partner__popup-edit-dropdown admin-partner__popup-edit-input" aria-label="star rating select">
-                    <option className="" value={0}>Male</option>
+              </div>
+              <div className='admin-customer__popup-edit-input admin-customer__popup-edit-addres'>
+                <label htmlFor="customerDetailsAddress" className="admin-customer__popup-edit-caption">Address</label>
+                <input type="text" placeholder='Your street name and house / apartement number' className="form-control goform-input" id="customerDetailsAddress" aria-describedby="addressHelp" />
+              </div>
+              <div className="admin-customer__modal-edit-group--email">
+                <div className="admin-customer__popup-edit-label admin-customer__popup-edit-full">
+                  <label htmlFor="customerDetailsEmail" className="admin-customer__popup-edit-caption ">Email/address</label>
+                  <input type="email" defaultValue={'Johndoe@gmail.com'} placeholder='Enter your title here' className="form-control goform-input admin-customer__popup-edit-input" id="customerDetailsEmail" aria-describedby="categoryHelp"/>
+                </div>
+                <button type="button" className="admin-customer__room-btn--popup btn btn-md goform-button--fill-green">Verify</button>
+              </div>
+              <div className="admin-customer__modal-edit-form">                
+                <div className="admin-customer__popup-edit-label admin-customer__popup-edit-label--dropdown">
+                  <label htmlFor="customerDetailsNationality" className="admin-customer__popup-edit-caption">Nationality</label>
+                  <select id="customerDetailsNationality" className="form-select goform-select admin-customer__popup-edit-dropdown admin-customer__popup-edit-input" aria-label="nationalitySelect">
+                    <option className="" value={0}>Indonesian</option>
+                    <option value={1}>Arabian</option>
+                    <option value={2}>American</option>
+                  </select>
+                </div>
+                <div className='admin-customer__popup-edit-label'>
+                  <label htmlFor="customerDetailsBirth" className="admin-customer__popup-edit-caption">Date Of Birth</label>
+                  <input type="text" placeholder='09 / 12 / 2022' className="admin-customer__popup-edit-input form-control goform-select goform-select--date-birth" id="customerDetailsBirth" aria-describedby="dateOfBirthHelp"/>
+                </div>
+                <div className="admin-customer__popup-edit-label admin-customer__popup-edit-label--dropdown">
+                  <label htmlFor="customerDetailsRegion" className="admin-customer__popup-edit-caption">Country / region</label>
+                  <select id="customerDetailsRegion" className="form-select goform-select admin-customer__popup-edit-dropdown admin-customer__popup-edit-input" aria-label="countrySelect">
+                    <option className="" value={0}>Select your Country</option>
+                    <option value={1}>Jakarta</option>
+                    <option value={2}>Saudi arabia</option>
+                  </select>
+                </div>
+                <div className="admin-customer__popup-edit-label admin-customer__popup-edit-label--dropdown">
+                  <label htmlFor="gender" className="admin-customer__popup-edit-caption">Gender</label>
+                  <select className="form-select goform-select admin-customer__popup-edit-dropdown admin-customer__popup-edit-input" aria-label="genderSelect">                    
                     <option value={1}>Male</option>
                     <option value={2}>Female</option>
                   </select>
                 </div>
-                <div className="admin-partner__popup-edit-label">
-                  <label htmlFor="phoneNumber" className="admin-partner__popup-edit-caption">Phone Number</label>
-                  <div className="input-group goform-dropdown-phone admin-partner__popup-edit-input">
-                    <button className="btn btn-outline-secondary dropdown-toggle admin-partner__popup-edit-input" type="button" data-bs-toggle="dropdown" aria-expanded="false">+966</button>
-                    <ul className="dropdown-menu">
-                      <li><a className="dropdown-item" href="#">+974</a></li>
-                      <li><a className="dropdown-item" href="#">+971</a></li>
-                    </ul>
-                    <input type="text" placeholder='000 0000' className="form-control admin-partner__popup-edit-input" aria-label="Phone Number" />
-                  </div>
-                </div>
-                <div className="admin-partner__popup-edit-label admin-partner__popup-edit-label--dropdown">
-                  <label htmlFor="gender" className="admin-partner__popup-edit-caption">Nationality</label>
-                  <select className="form-select goform-select admin-partner__popup-edit-dropdown admin-partner__popup-edit-input" aria-label="star rating select">
-                    <option className="" value={0}>Saudi arabia</option>
-                    <option value={1}>Saudi arabia</option>
-                    <option value={2}>Saudi arabia</option>
-                  </select>
-                </div>
-                <div className='admin-partner__popup-edit-label'>
-                  <label htmlFor="smookingPolicy" className="admin-partner__popup-edit-caption">Date Of Birth</label>
-                  <input type="text" placeholder='09 / 12 / 2022' className="admin-partner__popup-edit-input form-control goform-select goform-select--date-birth" id="dateOfBirth" aria-describedby="dateOfBirthHelp"/>
-                </div>
-                <div className='admin-customer__popup-edit-input admin-customer__popup-edit-addres'>
-                  <label htmlFor="address" className="admin-partner__popup-edit-caption">Address</label>
-                  <input type="text" placeholder='Your street name and house / apartement number' className="form-control goform-input" id="address" aria-describedby="addressHelp" />
-                </div>
+              </div>
+              <div className='admin-customer__popup-edit-input admin-customer__popup-edit-addres'>
+                <label htmlFor="customerDetailsZipcode" className="admin-customer__popup-edit-caption">Zipcode</label>
+                <input type="text" placeholder='Enter your zipcode' className="form-control goform-input" id="customerDetailsZipcode" aria-describedby="zipcodeHelp" />
               </div>
               <div className="admin-customer__modal-edit-action">
                 <div className="admin-customer__popup-button-bar">
-                  <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--outline-green">
+                  <button data-bs-dismiss="modal" type="button" className="admin-customer__room-btn--popup btn btn-md goform-button--outline-green">
                     Cancel
                   </button>
-                  <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--fill-green">
+                  <button data-bs-dismiss="modal" type="button" className="admin-customer__room-btn--popup btn btn-md goform-button--fill-green">
                     Save
                   </button>
                 </div>
@@ -271,10 +284,10 @@ const BlockModal = () => {
               </div>
               <div className="admin-customer__modal-edit-action">
                 <div className="admin-customer__popup-button-bar">
-                  <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--outline-green">
+                  <button data-bs-dismiss="modal" type="button" className="admin-customer__room-btn--popup btn btn-md goform-button--outline-green">
                     Cancel
                   </button>
-                  <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--fill-green">
+                  <button data-bs-dismiss="modal" type="button" className="admin-customer__room-btn--popup btn btn-md goform-button--fill-green">
                     Yes, Suspend
                   </button>
                 </div>

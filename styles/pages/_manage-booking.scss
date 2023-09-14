@@ -117,14 +117,18 @@
   }
 
   &__card-image{
-    height: 100%;
+    // height: 100%;
     object-fit: cover;
     object-position: center;
     border-top-left-radius: toRem(16);
     border-bottom-left-radius: toRem(16);
 
+    @include media-breakpoint-down(xl){
+      height: inherit;
+    }
     @include media-breakpoint-down(md){
       width: 100%;
+      height: toRem(220);
     }
   }
 
