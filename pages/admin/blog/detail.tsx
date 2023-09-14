@@ -32,12 +32,12 @@ export default function PartnerHotel() {
   // Retrive Data from API
   const [blogData, setBlogData] = useState(null)
   const [blogLoading, setBlogLoading] = useState(true)
-  const [blogError, setBlogError] = useState(true)
+  const [blogError, setBlogError] = useState(false)
   const [blogOk, setBlogOk] = useState(null)
 
   const [categoryData, setCategoryData] = useState(null)
-  const [categoryLoading, setCategoryLoading] = useState(null)
-  const [categoryError, setCategoryError] = useState(null)
+  const [categoryLoading, setCategoryLoading] = useState(true)
+  const [categoryError, setCategoryError] = useState(false)
   const [categoryOk, setCategoryOk] = useState(null)
 
   const [image, setImage] = useState(null)
@@ -88,6 +88,7 @@ export default function PartnerHotel() {
             datetime: moment().format("YYYY-MM-DD"),
             featured: 1,
           }))
+          setImage(blogData.title_icon)
         }
       }
       setBlogOk(okBlog)
@@ -164,43 +165,66 @@ export default function PartnerHotel() {
     // })
   }
 
-  const ImageUploader = () => {
-
-    const handleFileChange = (e) => {
-      const file = e.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = () => {
-          setImage(reader.result);
-        };
-        reader.readAsDataURL(file);
-      }
+  const handleDrop = (e) => {
+    e.preventDefault();
+    const file = e.dataTransfer.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        setImage(reader.result);
+      };
+      reader.readAsDataURL(file);
     }
+  }
 
-    console.log('Image : ', image);
+  const handleDragOver = (e) => {
+    e.preventDefault();
+  }
 
 
+  const handleFileChange = (e) => {
+    e.preventDefault()
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        setImage(reader.result);
+        setFormData((prevState) => ({
+          ...prevState,
+          title_icon: reader.result.toString(),
+        }))
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  console.log('Image : ', image);
+  console.log('Data : ', blogData);
+
+  const ImageUploader = () => {
     return (
-      <div>
-        <input type="file" accept="image/*" className="form-control" />
-        {image
-          ? <img src={image} alt="Uploaded" />
-          : <div>
+      <>
+        <div className="admin-blog__edit-header__thumbnail" onDrop={handleDrop} onDragOver={handleDragOver}>
+          <div>
+            {image ? <img src={image} alt="Uploaded" /> : <p>Drag &amp; drop an image or choose a file</p>}
+          </div>
+          <div>
             <p>Image</p>
-            <label htmlFor="formFile" className="form-label">Change Image</label>
+            <label htmlFor="title_icon" className="form-label">Change Image</label>
             <input
               type="file"
               className="form-control"
-              id="formFile"
-              accept='.jpg,.png,.jpeg'
+              id="title_icon"
+              name="title_icon"
+              accept="image/*"
               onChange={handleFileChange}
             />
           </div>
-        }
+        </div>
         {/* <div className="form-control-message form-control-message--error">
           {error.imageValidation}
         </div> */}
-      </div>
+      </>
     )
   }
 
@@ -217,34 +241,7 @@ export default function PartnerHotel() {
               <div className="admin-blog">
                 <div className="admin-blog__wrapper">
                   <div className="admin-blog__edit-header">
-                    <div className="admin-blog__edit-header__thumbnail">
-                      {image
-                        ? image
-                        : <BlurPlaceholderImage className="admin-blog__edit-header__thumbnail-image" alt="profilePhoto" src={blogData.title_icon} width={80} height={80} />}
-                      <div className="admin-blog__edit-header__thumbnail-text">
-
-                        {/* <p>{blog.title_icon}</p> */}
-
-                        <ImageUploader />
-
-                        {/* <div className="mb-3">
-                            <label htmlFor="formFile" className="form-label">Change File</label>
-                            <input
-                              type="file"
-                              className="form-control"
-                              id="formFile"
-                              accept='.jpg,.png,.jpeg'
-                              onChange={(e) => {
-                                const newValue = e.target.value
-                                setFormData((prevData) => ({
-                                  ...prevData,
-                                  title_icon: newValue,
-                                }))
-                              }}
-                            />
-                          </div> */}
-                      </div>
-                    </div>
+                    <ImageUploader />
                     <div className="admin-blog__edit-header__detail">
                       <div className="admin-blog__edit-header__detail-group">
                         <label htmlFor="title" className="admin-blog__edit-header__detail-label">Title</label>
