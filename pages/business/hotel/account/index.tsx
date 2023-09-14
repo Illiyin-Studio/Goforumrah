@@ -80,6 +80,8 @@ const ContentAccount = () => {
     const [phoneCountry, setPhoneCountry] = useState<string>()
     const [phone, setPhone] = useState<string>()
     const defaultPhoneCountry = 'GB';
+    const [errorUsername, setErrorUsername] = useState('')
+    const [errorEmail, setErrorEmail] = useState('')
 
     const router = useRouter()
 
@@ -89,7 +91,7 @@ const ContentAccount = () => {
     const {data, ok, error} = useFetch(`/hotel-account-menu/account-setting/show`, 'POST', {"id_hotel_business": id_hotel_business}, true)
 
     const [dataSubmit, setDataSubmit] = useState({
-        'id_hotel_business': null,
+        'id_hotel_business': id_hotel_business,
         'firstname': '',
         'lastname': '',
         'username': '',
@@ -97,81 +99,94 @@ const ContentAccount = () => {
         'email': ''
     })
 
-    const [validationErrors, setValidationErrors] = useState({
+    const [validations, setValidations] = useState({
         firstname: '',
         lastname: '',
         username: '',
         email: ''
     });
 
+    const validateInput = (fieldName, value) => {
+        const validations = {
+            firstname: {
+                required: false,
+                pattern: /^[a-zA-Z\s]{2,25}$/,
+                errorMessage: "Only use letters and spaces, consisting of 2 to 25 characters"
+            },
+            lastname: {
+                required: false,
+                pattern: /^[a-zA-Z\s]{2,25}$/,
+                errorMessage: "Only use letters and spaces, consisting of 2 to 25 characters"
+            },
+            username: {
+                required: false,
+                pattern: /^[a-zA-Z0-9]{4,12}$/,
+                errorMessage: "Only use letters and numbers, consisting of 4 to 12 characters"
+            },
+            email: {
+                required: false,
+                pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                errorMessage: "Invalid email format"
+            }
+        }
+
+        const validation = validations[fieldName]
+        if (validation) {
+            if (!value && validation.required) {
+                return validation.errorMessage
+            }
+            if (value && !validation.pattern.test(value)) {
+                return validation.errorMessage
+            }
+        }
+
+        return ""
+    }
+
+    const handleChange = (fieldName, value) => {
+        setDataSubmit(prevData => ({
+            ...prevData,
+            [fieldName]: value
+        }))
+
+        setValidations(prevValidations => ({
+            ...prevValidations,
+            [fieldName]: validateInput(fieldName, value)
+        }));
+    }
+
     if (error) {
-        <h1>Error: {error}</h1>
+        console.log(error)
     }
     
     if (ok) {
-
         const handleSubmit = async (e) => {
             e.preventDefault();
             
-            // Validasi firstname
-            if (dataSubmit.firstname.trim() !== '') {
-                if (!/^[A-Za-z\s]+$/.test(dataSubmit.firstname)) {
-                    setValidationErrors((prevState) => ({
-                    ...prevState,
-                    firstname: 'Firstname should contain only letters and spaces.',
-                    }));
-                    return;
-                }
-                if (dataSubmit.firstname.length < 2 || dataSubmit.firstname.length > 25) {
-                    setValidationErrors((prevState) => ({
-                      ...prevState,
-                      firstname: 'Firstname should be between 2 to 25 characters.',
-                    }));
-                    return;
-                }
-            }
-
-            // Validasi lastname
-            if (dataSubmit.firstname.trim() !== '') {
-
-                if (!/^[A-Za-z\s]+$/.test(dataSubmit.lastname)) {
-                    setValidationErrors((prevState) => ({
-                    ...prevState,
-                    lastname: 'Lastname should contain only letters and spaces.',
-                    }));
-                    return;
-                }
-                if (dataSubmit.lastname.length < 2 || dataSubmit.lastname.length > 25) {
-                    setValidationErrors((prevState) => ({
-                      ...prevState,
-                      lastname: 'Lastname should be between 2 to 25 characters.',
-                    }));
-                    return;
-                }
-            }
-
-
-
             console.log(dataSubmit)
-            
+
+            if (validations.firstname || validations.lastname || validations.username || validations.email) {
+                return;
+            }
             
             const {ok, error} = await callAPI(`/hotel-account-menu/account-setting/update`, 'POST', dataSubmit, true)
             if (ok) {
                 router.push('/business/hotel/account/success')
             }
-            if (error == "Username is already used.") {
-                setValidationErrors((prevState) => ({
-                    ...prevState,
-                    username: error,
-                }));
-            } 
-            if (error == "Email is already used.") {
-                setValidationErrors((prevState) => ({
-                    ...prevState,
-                    email: error,
-                }));
+            if (error) {
+                console.log(error);
+                if (error === 'Username is already used.') {                    
+                    setErrorUsername('Username is already used.')
+                    setErrorEmail('')
+                }
+                if (error === 'Email is already used.') {                    
+                    setErrorEmail('Email is already used.')
+                    setErrorUsername('')
+                }
             }
+            
         }
+
         return (
             <div className="admin-menu-settings__content">
                 <div className="admin-account">
@@ -186,14 +201,9 @@ const ContentAccount = () => {
                                     id="addressLine"
                                     aria-describedby="addressLineHelp"
                                     value={dataSubmit.firstname}
-                                    // onChange={(e) => setDataSubmit({ ...dataSubmit, firstname: e.target.value })}
-                                    onChange={(e) => {
-                                        setDataSubmit({...dataSubmit, firstname: e.target.value})
-                                        setValidationErrors((prevState) => ({...prevState, firstname: ''}))
-                                    }}
+                                    onChange={(e) => handleChange('firstname', e.target.value)}
                                 />
-
-                                {validationErrors.firstname && <p className="text-danger mt-1">{validationErrors.firstname}</p>}
+                                {validations.firstname && <p className="text-danger mt-1">{validations.firstname}</p>}
 
                             </div>
                             <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 admin-account__content-label'>
@@ -205,13 +215,10 @@ const ContentAccount = () => {
                                     id="city" 
                                     aria-describedby="cityHelp"
                                     value={dataSubmit.lastname}
-                                    onChange={(e) => {
-                                        setDataSubmit({...dataSubmit, lastname: e.target.value})
-                                        setValidationErrors((prevState) => ({...prevState, lastname: ''}))
-                                    }}
+                                    onChange={(e) => handleChange('lastname', e.target.value)}
                                 />
+                                {validations.lastname && <p className="text-danger mt-1">{validations.lastname}</p>}
 
-                                {validationErrors.lastname && <p className="text-danger mt-1">{validationErrors.lastname}</p>}
                             </div>
                             <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 admin-account__content-label'>
                                 <label htmlFor="Passcode" className="form-label goform-label">Username</label>
@@ -222,14 +229,10 @@ const ContentAccount = () => {
                                     id="passcode" 
                                     aria-describedby="passcodeHelp"
                                     value={dataSubmit.username}
-                                    // onChange={(e) => setDataSubmit({ ...dataSubmit, username: e.target.value })}
-                                    onChange={(e) => {
-                                        setDataSubmit({ ...dataSubmit, username: e.target.value });
-                                        setValidationErrors((prevState) => ({ ...prevState, username: '' }));
-                                    }}
+                                    onChange={(e) => handleChange('username', e.target.value)}
                                 />
-                                {validationErrors.username && <p className="text-danger mt-1">{validationErrors.username}</p>}
-
+                                {validations.username && <p className="text-danger mt-1">{validations.username}</p>}
+                                <p className="text-danger mt-1">{errorUsername}</p>
                             </div>
 
 
@@ -268,19 +271,16 @@ const ContentAccount = () => {
                             <div className='col-xl-12 col-lg-5 col-md-5 col-sm-5'>
                                 <label htmlFor="locationName" className="form-label goform-label">Email address</label>
                                 <input 
-                                    type="text" 
+                                    type="email" 
                                     placeholder={data.email}
                                     className="form-control goform-input goform-input--active" 
                                     id="locationName" 
                                     aria-describedby="locationNameHelp" 
                                     value={dataSubmit.email}
-                                    // onChange={(e) => setDataSubmit({ ...dataSubmit, email: e.target.value })}
-                                    onChange={(e) => {
-                                        setDataSubmit({ ...dataSubmit, email: e.target.value });
-                                        setValidationErrors((prevState) => ({ ...prevState, email: '' }));
-                                    }}
+                                    onChange={(e) => handleChange('email', e.target.value)}
                                 />
-                                {validationErrors.email && <p className="text-danger mt-1">{validationErrors.email}</p>}
+                                {validations.email && <p className="text-danger mt-1">{validations.email}</p>}
+                                <p className="text-danger mt-1">{errorEmail}</p>
                             </div>
                         </div>
                         <div className="admin-change-password__content-bottom">
