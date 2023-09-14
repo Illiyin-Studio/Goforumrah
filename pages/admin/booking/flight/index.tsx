@@ -21,6 +21,8 @@ export default function BookingHotel() {
   const [selectedTab, setSelectedTab] = useState<string>('All')
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
 
+  const [search, setSearch] = useState<string>('')
+
   const [loading, setLoading] = useState<boolean>(true)
   const [data, setData] = useState<any[]>([])
   // TODO: Get the mystifly MFRef IDs from our database
@@ -122,7 +124,9 @@ export default function BookingHotel() {
   const filteredData = data.filter(item => {
     const isFilteredTabs = !!(selectedTab === 'All' ? true : (item?.TripDetailsResult?.TravelItinerary?.BookingStatus === selectedTab))
 
-    return isFilteredTabs
+    const isSearch = search ? (item?.name?.toLowerCase().includes(search.toLowerCase()) || item?.originName?.toLowerCase().includes(search.toLowerCase()) || item?.originKey?.toLowerCase().includes(search.toLowerCase()) || item?.returnOriginName?.toLowerCase().includes(search.toLowerCase()) || item?.returnOriginKey?.toLowerCase().includes(search.toLowerCase())) : true
+
+    return isFilteredTabs && isSearch
   })
 
   const pageCounts = Math.ceil(filteredData.length / itemsPerPage)
@@ -133,7 +137,7 @@ export default function BookingHotel() {
       <AdminLayout>
         <div className="container">
           <div className="admin-booking-flight">
-            <BookingSummary />
+            {/* <BookingSummary /> */}
             <div className="admin-booking-flight__wrapper">
               <div className="admin-booking-flight__header">
                 <div className="admin-booking-flight__header-split">
@@ -154,11 +158,11 @@ export default function BookingHotel() {
                   </div>
                   <div className="admin-booking-flight__header-separator"></div>
                   <div className="admin-header__search">
-                    <input type="text" className="form-control" placeholder="Search" />
+                    <input value={search} onChange={(e) => setSearch(e.target.value)} type="text" className="form-control" placeholder="Search" />
                     <SVGIcon src={Icons.Search} width={20} height={20} />
                   </div>
                 </div>
-                <div className="custom-dropdown">
+                {/* <div className="custom-dropdown">
                   <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
                     <SVGIcon src={Icons.Filter} width={20} height={20} />
                     <div style={{ whiteSpace: "nowrap" }}>This Month</div>
@@ -177,7 +181,7 @@ export default function BookingHotel() {
                       </Link>
                     </div>
                   </DropdownMenu>
-                </div>
+                </div> */}
               </div>
               <div className="admin-booking-flight__content">
                 {loading ? (
