@@ -6,7 +6,7 @@ import { useRouter } from "next/router"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
 import Link from "next/link"
-import { signOut } from "next-auth/react"
+import { signOut, useSession } from "next-auth/react"
 import { callAPI } from "@/lib/axiosHelper"
 
 
@@ -75,65 +75,53 @@ const ContentChangePassword = () => {
 
   const [newPassword, setNewPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
-  const [validationErrors, setValidationErrors] = useState({
-    isLengthValid: false,
-    upperCase: false,
-    lowerCase: false,
-    // number: false
+  const [validations, setValidations] = useState({
+    length: false,
+    uppercase: false,
+    lowercase: false,
+    number: false
   })
 
-  const resetValidation = () => {
-    setValidationErrors({
-      isLengthValid: false,
-      upperCase: false,
-      lowerCase: false,
-    });
-  };
+  const { data: session, status } = useSession()
+  const id_hotel_business = (status === 'authenticated' || session) ? Number(session.user.id) : null;
+  console.log(id_hotel_business)
 
-  const handleNewPasswordChange = (e) => {
-    setNewPassword(e.target.value);
-    resetValidation();
-  };
+  const handleValidation = (value) => {
+    const length = value.length >= 8;
+    const uppercase = /[A-Z]/.test(value);
+    const lowercase = (value.match(/[a-z]/g) || []).length >= 8;
+    const number = /\d/.test(value);
 
-  
+    setValidations({
+      length,
+      uppercase,
+      lowercase,
+      number,
+    })
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
     console.log(newPassword, confirmPassword)
 
-    if (newPassword.length >= 8) {
-      setValidationErrors((prevState) => ({
-        ...prevState,
-        isLengthValid: true,
-      }));
-    }
-    if (/[A-Z]/.test(newPassword)) {
-      setValidationErrors((prevState) => ({
-        ...prevState,
-        upperCase: true,
-      }));
-    }
-    if (
-      /[a-z]/.test(newPassword) &&
-      newPassword.split('').filter((char) => /[a-z]/.test(char)).length >= 8
-    ) {
-      setValidationErrors((prevState) => ({
-        ...prevState,
-        lowerCase: true,
-      }));
-    }
+    // Validation newPassword
+    handleValidation(newPassword)
+
     if (newPassword !== confirmPassword) {
-      alert("New password confirmation does not match")
-      return
+      alert('Passwords do not match.');
+      return;
     }
 
-    // const {ok, error} = await callAPI(`/hotel-account-menu/account-setting/update`, 'POST', {"id_hotel_business": 2,'password': newPassword}, true)
-    // if (ok) {
-    //   alert("Success")
-    // }
-    // if (error) {
-    //   console.log(error)
-    // }
-    
+    if (Object.values(validations).every(Boolean)) {
+      const {ok, error} = await callAPI(`/hotel-account-menu/account-setting/update`, 'POST', {"id_hotel_business": id_hotel_business,'password': newPassword}, true)
+      if (ok) {
+        alert("Success")
+      }
+      if (error) {
+        console.log(error)
+      }
+      return
+    }
   }
 
   return (
@@ -143,32 +131,19 @@ const ContentChangePassword = () => {
           <p className="admin-change-password__content-require-desc">Password must contain:</p>
           <div className="admin-change-password__content-require-wrapper">
             <div className="admin-change-password__content-require-item">
-              {validationErrors.isLengthValid ? (
-                <SVGIcon src={Icons.Check} width={20} height={20} className="admin-change-password__content-require-item--icon" />
-              ) : (
-                <SVGIcon src={Icons.Cancel} width={20} height={20} className="admin-change-password__content-require-item--icon" />
-              )}
-              
+              {validations.length && <SVGIcon src={Icons.Check} width={20} height={20} className="admin-change-password__content-require-item--icon" />}
               <p>At least 8 character</p>
             </div>
             <div className="admin-change-password__content-require-item">
-              {validationErrors.upperCase ? (
-                <SVGIcon src={Icons.Check} width={20} height={20} className="admin-change-password__content-require-item--icon" />
-              ):(
-                <SVGIcon src={Icons.Cancel} width={20} height={20} className="admin-change-password__content-require-item--icon" />
-              )}
+              {validations.uppercase && <SVGIcon src={Icons.Check} width={20} height={20} className="admin-change-password__content-require-item--icon" />}
               <p>At least 1 Uppercase Letter</p>
             </div>
             <div className="admin-change-password__content-require-item">
-              {validationErrors.lowerCase ? (
-                <SVGIcon src={Icons.Check} width={20} height={20} className="admin-change-password__content-require-item--icon" />
-              ):(
-                <SVGIcon src={Icons.Cancel} width={20} height={20} className="admin-change-password__content-require-item--icon" />
-              )}
+              {validations.lowercase && <SVGIcon src={Icons.Check} width={20} height={20} className="admin-change-password__content-require-item--icon" />}
               <p>At least 8 Lowercase Letter</p>
             </div>
             <div className="admin-change-password__content-require-item">
-              <SVGIcon src={Icons.Check} width={20} height={20} className="admin-change-password__content-require-item--icon" />
+              {validations.number && <SVGIcon src={Icons.Check} width={20} height={20} className="admin-change-password__content-require-item--icon" />}
               <p>At least 1 Number</p>
             </div>
           </div>
@@ -182,7 +157,10 @@ const ContentChangePassword = () => {
               id="contact-name" 
               placeholder="Enter your current password" 
               value={newPassword}
-              onChange={handleNewPasswordChange}
+              onChange={(e) => {
+                setNewPassword(e.target.value);
+                handleValidation(e.target.value);
+              }}
             />
           </div>
           <div className="booking-tour__contact-block w-100">
@@ -193,7 +171,10 @@ const ContentChangePassword = () => {
               id="contact-name" 
               placeholder="Confirm new password" 
               value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
+              onChange={(e) => {
+                setConfirmPassword(e.target.value);
+              }}
+              
             />
           </div>
         </div>
