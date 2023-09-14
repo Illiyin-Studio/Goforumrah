@@ -1,59 +1,132 @@
 import Layout from "@/components/layout"
 import AdminLayout from "@/components/admin/layout"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
 import Link from "next/link"
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import { Images } from "@/types/enums"
+import { useSession } from "next-auth/react"
+import { callAPI, callMystiflyAPI, callSkyscannerAPI } from "@/lib/axiosHelper"
+import moment from "moment"
 
 
 export default function BookingHotel() {
-  const tabs = {
-    'All': [      
-      { id: '01', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '12 / 06 / 22', total: '2 Room', status: '2', linkURL: '#' },
-      { id: '02', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '13 / 06 / 22', total: '4 Room', status: '2', linkURL: '#' },
-      { id: '03', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '14 / 06 / 22', total: '1 Room', status: '1', linkURL: '#' },
-      { id: '04', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '14 / 06 / 22', total: '2 Room', status: '0', linkURL: '#' },
-      { id: '05', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '15 / 06 / 22', total: '1 Room', status: '1', linkURL: '#' },
-      { id: '06', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '16 / 06 / 22', total: '1 Room', status: '0', linkURL: '#' },
-      { id: '07', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '17 / 06 / 22', total: '2 Room', status: '2', linkURL: '#' },
-      { id: '08', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '19 / 06 / 22', total: '3 Room', status: '1', linkURL: '#' },
-    ],
-    'Ongoing': [
-      { id: '01', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '12 / 06 / 22', total: '2 Room', status: '3', linkURL: '#' },
-      { id: '02', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '13 / 06 / 22', total: '4 Room', status: '3', linkURL: '#' },
-      { id: '03', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '14 / 06 / 22', total: '1 Room', status: '3', linkURL: '#' },
-      { id: '04', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '14 / 06 / 22', total: '2 Room', status: '3', linkURL: '#' },
-      { id: '05', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '15 / 06 / 22', total: '1 Room', status: '3', linkURL: '#' },
-      { id: '06', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '16 / 06 / 22', total: '1 Room', status: '3', linkURL: '#' },
-      { id: '07', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '17 / 06 / 22', total: '2 Room', status: '3', linkURL: '#' },
-      { id: '08', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '19 / 06 / 22', total: '3 Room', status: '3', linkURL: '#' },
-    ],
-    'Complete': [
-      { id: '01', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '12 / 06 / 22', total: '2 Room', status: '1', linkURL: '#' },
-      { id: '02', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '13 / 06 / 22', total: '4 Room', status: '1', linkURL: '#' },
-      { id: '03', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '14 / 06 / 22', total: '1 Room', status: '1', linkURL: '#' },
-      { id: '04', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '14 / 06 / 22', total: '2 Room', status: '1', linkURL: '#' },
-      { id: '05', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '15 / 06 / 22', total: '1 Room', status: '1', linkURL: '#' },
-      { id: '06', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '16 / 06 / 22', total: '1 Room', status: '1', linkURL: '#' },
-      { id: '07', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '17 / 06 / 22', total: '2 Room', status: '1', linkURL: '#' },
-      { id: '08', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '19 / 06 / 22', total: '3 Room', status: '1', linkURL: '#' },
-    ],
-    'Canceled': [
-      { id: '01', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '12 / 06 / 22', total: '2 Room', status: '2', linkURL: '#' },
-      { id: '02', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '13 / 06 / 22', total: '4 Room', status: '2', linkURL: '#' },
-      { id: '03', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '14 / 06 / 22', total: '1 Room', status: '2', linkURL: '#' },
-      { id: '04', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '14 / 06 / 22', total: '2 Room', status: '2', linkURL: '#' },
-      { id: '05', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '15 / 06 / 22', total: '1 Room', status: '2', linkURL: '#' },
-      { id: '06', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '16 / 06 / 22', total: '1 Room', status: '2', linkURL: '#' },
-      { id: '07', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '17 / 06 / 22', total: '2 Room', status: '2', linkURL: '#' },
-      { id: '08', customerName: 'John Doe', airline: 'Emirates', departure: 'Jakarta (JKTC)', departureDate: 'Fri, 05 Oct 22', returnFrom: 'Jeddah (JED)', returnDate: 'Fri, 12 Oct 22', date: '19 / 06 / 22', total: '3 Room', status: '2', linkURL: '#' },
-    ]
-  }
-  const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
+  const { data: session, status } = useSession()
+
+  const itemsPerPage = 10
+
+  const [statusOptions, setStatusOptions] = useState<string[]>([])
+  const [selectedTab, setSelectedTab] = useState<string>('All')
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
+
+  const [loading, setLoading] = useState<boolean>(true)
+  const [data, setData] = useState<any[]>([])
+  // TODO: Get the mystifly MFRef IDs from our database
+  const [mystiflyBookingIDs, setMystiflyBookingIDs] = useState<{ name: string, MFRef: string }[]>([])
+
+  const [currentPage, setCurrentPage] = useState<number>(1)
+
+  useEffect(() => {
+    setLoading(true)
+
+    if (!(status === 'authenticated') || !session) return
+
+    (async () => {
+      const { ok, data, error } = await callAPI('/flight-booking/show', 'POST', { id_customer: session.user.id }, true)
+
+      if (ok && data) {
+        setMystiflyBookingIDs(data.map(item => ({ name: item?.fullname, MFRef: item?.mfref })).filter(value => value))
+      }
+    })()
+  }, [status])
+
+
+  useEffect(() => {
+    setLoading(true)
+
+    if (!(status === 'authenticated') || !session) return
+    if (!mystiflyBookingIDs.length) return
+
+    (async () => {
+      await Promise.all([
+        new Promise(async (resolve, reject) => {
+          try {
+
+            const { ok: airportsOK, data: airportsData } = await callSkyscannerAPI({
+              url: 'https://partners.api.skyscanner.net/apiservices/v3/geo/hierarchy/flights/en-US',
+              method: 'GET'
+            })
+
+            const airports = airportsData?.places
+
+            const bookings = await Promise.all(mystiflyBookingIDs.map(async ({ name, MFRef }) => {
+              const { ok, data, status, error } = await callMystiflyAPI({
+                url: 'https://restapidemo.myfarebox.com/api/TripDetails/' + MFRef,
+                method: 'GET'
+              })
+
+              if (ok && data?.Data) {
+                const itineraries = data?.Data?.TripDetailsResult?.TravelItinerary?.Itineraries.length ? data?.Data?.TripDetailsResult?.TravelItinerary?.Itineraries[0]?.ItineraryInfo?.ReservationItems : []
+                const itinerariesNoReturn = itineraries.filter(itinerary => !itinerary?.IsReturn)
+                const itinerariesNoReturnDuration = itinerariesNoReturn.reduce((a, b) => a + parseInt(b?.JourneyDuration.toString()), 0)
+                const itinerariesReturn = itineraries.filter(itinerary => itinerary?.IsReturn)
+                const itinerariesReturnDuration = itinerariesReturn.reduce((a, b) => a + parseInt(b?.JourneyDuration.toString()), 0)
+
+                const origin = itinerariesNoReturn?.length ? itinerariesNoReturn[0] : null
+                const originKey = Object.keys(airports || {}).find(key => airports[key]?.iata === origin?.DepartureAirportLocationCode)
+                const originName = airports?.[originKey]?.name
+                const originDepartureDate = origin?.DepartureDateTime ? moment(origin?.DepartureDateTime).format('ddd, DD MMM YY') : null
+
+                const destination = itinerariesNoReturn?.length ? itinerariesNoReturn[itinerariesNoReturn.length - 1] : null
+                const destinationKey = Object.keys(airports || {}).find(key => airports[key]?.iata === destination?.ArrivalAirportLocationCode)
+                const destinationName = airports?.[destinationKey]?.name
+
+                const returnOrigin = itinerariesReturn?.length ? itinerariesReturn[0] : null
+                const returnOriginKey = Object.keys(airports || {}).find(key => airports[key]?.iata === returnOrigin?.DepartureAirportLocationCode)
+                const returnOriginName = airports?.[returnOriginKey]?.name
+                const returnOriginDepartureDate = returnOrigin?.DepartureDateTime ? moment(returnOrigin?.DepartureDateTime).format('ddd, DD MMM YY') : null
+
+                const returnDestination = itinerariesReturn?.length ? itinerariesReturn[itinerariesReturn.length - 1] : null
+                const returnDestinationKey = Object.keys(airports || {}).find(key => airports[key]?.iata === returnDestination?.ArrivalAirportLocationCode)
+                const returnDestinationName = airports?.[returnDestinationKey]?.name
+
+                const bookingDate = data?.Data?.TripDetailsResult?.BookingCreatedOn ? moment(data?.Data?.TripDetailsResult?.BookingCreatedOn).format('DD / MM / YY') : null
+
+                return { name, MFRef, origin, originKey: origin?.DepartureAirportLocationCode, originName, originDepartureDate, destination, destinationName, returnOrigin, returnOriginKey: returnOrigin?.DepartureAirportLocationCode, returnOriginName, returnOriginDepartureDate, returnDestination, returnDestinationName, bookingDate, ...data.Data }
+              } else {
+                return null
+              }
+            }).filter((value) => value))
+
+            setData(bookings)
+
+            resolve(true)
+          } catch (error) {
+            reject(error)
+          }
+        }),
+      ])
+
+      setLoading(false)
+    })()
+  }, [status, mystiflyBookingIDs])
+
+  useEffect(() => {
+    if (!data.length) return
+
+    setStatusOptions(data.map(item => item?.TripDetailsResult?.TravelItinerary?.BookingStatus).filter((value, index, array) => array.indexOf(value) === index))
+  }, [data])
+
+  const filteredData = data.filter(item => {
+    const isFilteredTabs = !!(selectedTab === 'All' ? true : (item?.TripDetailsResult?.TravelItinerary?.BookingStatus === selectedTab))
+
+    return isFilteredTabs
+  })
+
+  const pageCounts = Math.ceil(filteredData.length / itemsPerPage)
+
 
   return (
     <Layout>
@@ -65,7 +138,12 @@ export default function BookingHotel() {
               <div className="admin-booking-flight__header">
                 <div className="admin-booking-flight__header-split">
                   <div className="admin-booking-flight__header-tab-menu">
-                    {Object.keys(tabs).map((tab, index) => (
+                    <button
+                      className={`btn ${selectedTab === 'All' ? 'active' : ''}`}
+                      onClick={() => setSelectedTab('All')}>
+                      All
+                    </button>
+                    {!!statusOptions.length && statusOptions.map((tab, index) => (
                       <button
                         key={index}
                         className={`btn ${tab === selectedTab ? 'active' : ''}`}
@@ -102,46 +180,77 @@ export default function BookingHotel() {
                 </div>
               </div>
               <div className="admin-booking-flight__content">
-                <table className="admin-booking-flight__table">
-                  <thead>
-                    <tr className="admin-booking-flight__table-list">
-                      <th>No.</th>
-                      <th>Name</th>
-                      <th>Airline</th>
-                      <th>Departure</th>
-                      <th>Return</th>
-                      <th>Date </th>
-                      <th className="admin-booking-flight__table-list--center">Status</th>
-                      <th>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {tabs[selectedTab].map((hotel, index) => (
-                      <PartnerList {...hotel} key={index} />
-                    ))}
-                  </tbody>
-                </table>
+                {loading ? (
+                  <div className="text-center">Loading...</div>
+                ) : (!filteredData.length ? (
+                  <div className="text-center">Sorry, there aren't any flights data.</div>
+                ) : (
+                  <table className="admin-booking-flight__table">
+                    <thead>
+                      <tr className="admin-booking-flight__table-list">
+                        <th>No.</th>
+                        <th>Name</th>
+                        <th>Airline</th>
+                        <th>Departure</th>
+                        <th>Return</th>
+                        <th>Date </th>
+                        <th className="admin-booking-flight__table-list--center">Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {filteredData.map((item, index) => {
+                        return (
+                          <PartnerList
+                            key={index}
+                            id={(index + 1).toString()}
+                            customerName={item?.name}
+                            airline={item?.TripDetailsResult?.TravelItinerary?.Itineraries?.[0]?.ItineraryInfo?.ReservationItems?.MarketingAirlineCode}
+                            departure={`${item?.originName} ${item?.originKey ? `(${item?.originKey})` : ''}`}
+                            departureDate={item?.originDepartureDate}
+                            returnFrom={item?.returnOrigin ? `${item?.returnOriginName} ${item?.returnOriginKey ? `(${item?.returnOriginKey})` : ''}` : '-'}
+                            returnDate={item?.returnOrigin ? item?.returnOriginDepartureDate : '-'}
+                            date={item?.bookingDate || '-'}
+                            total={`${item?.TripDetailsResult?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.Amount} ${item?.TripDetailsResult?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.CurrencyCode}`}
+                            status={item?.TripDetailsResult?.TravelItinerary?.BookingStatus}
+                            linkURL={`/admin/booking/flight/${item?.MFRef}`}
+                          />
+                        )
+                      })}
+                    </tbody>
+                  </table>
+                ))}
               </div>
-              <div className="admin-booking-flight__pagination">
-                <div className="pagination">
-                  <button type="button" className="pagination__button pagination__button--arrow">
-                    <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
-                  </button>
-                  <button type="button" className="pagination__button active">1</button>
-                  <button type="button" className="pagination__button">2</button>
-                  <button type="button" className="pagination__button">3</button>
-                  <button type="button" className="pagination__button">...</button>
-                  <button type="button" className="pagination__button">12</button>
-                  <button type="button" className="pagination__button pagination__button--arrow">
-                    <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
-                  </button>
+              {(!loading && !!filteredData.length) && (
+                <div className="admin-booking-flight__pagination">
+                  <div className="pagination">
+                    <button type="button" onClick={() => currentPage > 1 && setCurrentPage(currentPage - 1)} className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(90deg)', cursor: currentPage === 1 ? 'default' : 'pointer' }}>
+                      <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
+                    </button>
+                    {Array.from({ length: pageCounts }, (_, i) => i + 1).map((number) => {
+                      const isCloseToCurrent = number >= currentPage - 2 && number <= currentPage + 2
+                      const hasMoreOnLeft = number !== 1 && number === currentPage - 3
+                      const hasMoreOnRight = number !== pageCounts && number === currentPage + 3
+                      const isFirst = number === 1
+                      const isLast = number === pageCounts
+
+                      const isVisible = isCloseToCurrent || hasMoreOnLeft || hasMoreOnRight || isFirst || isLast
+
+                      return isVisible && (
+                        <button key={number} onClick={() => !(hasMoreOnLeft || hasMoreOnRight) && setCurrentPage(number)} type="button" className={`pagination__button ${number === currentPage ? 'active' : ''}`} style={{ cursor: hasMoreOnLeft || hasMoreOnRight ? 'default' : 'pointer' }}>{(hasMoreOnLeft || hasMoreOnRight) ? '...' : number}</button>
+                      )
+                    })}
+                    <button type="button" onClick={() => currentPage < pageCounts && setCurrentPage(currentPage + 1)} className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(-90deg)', cursor: currentPage === pageCounts ? 'default' : 'pointer' }}>
+                      <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
+                    </button>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </div>
       </AdminLayout>
-    </Layout>
+    </Layout >
   )
 }
 
@@ -254,18 +363,7 @@ const PartnerList = (props: PartnerListProps) => {
         </div>
       </td>
       <td>
-        {(status === '0') && (
-          <div className="admin-booking-flight__table-status admin-booking-flight__table-status--waiting">Waiting</div>
-        )}
-        {(status === '1') && (
-          <div className="admin-booking-flight__table-status admin-booking-flight__table-status--paid">Done</div>
-        )}
-        {(status === '2') && (
-          <div className="admin-booking-flight__table-status admin-booking-flight__table-status--canceled">Canceled</div>
-        )}
-        {(status === '3') && (
-          <div className="admin-booking-flight__table-status admin-booking-flight__table-status--ongoing">Ongoing</div>
-        )}
+        <div className="admin-booking-flight__table-status admin-booking-flight__table-status--ongoing">{status}</div>
       </td>
       <td>
         <div className="custom-dropdown">
@@ -274,7 +372,7 @@ const PartnerList = (props: PartnerListProps) => {
           </div>
           <DropdownMenu show={showActionDropdown} setShow={setShowActionDropdown} className="admin-booking-flight__header-dropdown-menu" style={{ marginTop: 8, marginLeft: -110, width: 155 }}>
             <div className="custom-dropdown-menu__options">
-              <Link href="/admin/booking/flight/detail" className="admin-booking-flight__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+              <Link href={linkURL} className="admin-booking-flight__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                 <div className="admin-booking-flight__dropdown-menu-option-details">
                   <SVGIcon src={Icons.Eye} width={20} height={20} className="" />
                   <p>See Details</p>
