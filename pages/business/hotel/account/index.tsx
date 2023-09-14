@@ -5,7 +5,7 @@ import { useState, useEffect } from "react"
 import { useRouter } from "next/router"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
-import { getSession, signOut } from "next-auth/react"
+import { signOut, useSession } from "next-auth/react"
 import Link from "next/link"
 import { getCountries, getCountryCallingCode } from 'react-phone-number-input/input'
 import { CountryCode } from 'libphonenumber-js/types'
@@ -76,25 +76,20 @@ const SidebarSettings = () => {
 }
 
 
-// HERE
 const ContentAccount = () => {
     const [phoneCountry, setPhoneCountry] = useState<string>()
     const [phone, setPhone] = useState<string>()
     const defaultPhoneCountry = 'GB';
 
     const router = useRouter()
-    
-    const {data, ok, error} = useFetch(`/hotel-account-menu/account-setting/show`, 'POST', {"id_hotel_business": 2}, true)
 
-    // Ambil data id_hotel_business
-    const AdminSession = async() => {
-        const adminn = await getSession()
-        adminn && console.log(adminn)
-    }
-    AdminSession()
+    const {data: session, status} = useSession()
+    const id_hotel_business = (status === 'authenticated' || session) ? Number(session.user.id) : null;
+    
+    const {data, ok, error} = useFetch(`/hotel-account-menu/account-setting/show`, 'POST', {"id_hotel_business": id_hotel_business}, true)
 
     const [dataSubmit, setDataSubmit] = useState({
-        'id_hotel_business': 2,
+        'id_hotel_business': null,
         'firstname': '',
         'lastname': '',
         'username': '',
