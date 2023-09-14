@@ -87,6 +87,7 @@ export default function Page({
     const bookingDate = tripDetails?.BookingCreatedOn ? moment(tripDetails?.BookingCreatedOn).format('DD / MM / YY') : null
     const fareBreakdowns = tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns?.length ? tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0] : {}
     const passengers = tripDetails?.TravelItinerary?.PassengerInfos?.length ? tripDetails?.TravelItinerary?.PassengerInfos : []
+    const airlines = itineraries.map(itinerary => itinerary?.MarketingAirlineCode || itinerary?.OperatingAirlineCode).filter((value, index, array) => value && array.indexOf(value) === index)
 
     console.log({ tripDetails, airports });
 
@@ -349,11 +350,46 @@ export default function Page({
                                     <p className="admin-booking-flight-details__content-bottom-total-desc">Total Payment</p>
                                     <h5>{tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.Amount} {tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.CurrencyCode}</h5>
                                 </div>
-                                <a className="admin-booking-flight-details__content-bottom-link">Show More</a>
                             </div>
                         </div>
 
-                        <BookingFlightDetailsSummary isComplete={isComplete} isSuspended={isSuspended} isCanceled={isCanceled} />
+                        <div className="admin-booking-flight-details__summary">
+                            {tripDetails?.TravelItinerary?.BookingStatus && (
+                                <div className="admin-booking-hotel-details__summary-action btn btn-md btn-success" style={{ cursor: 'default' }}>
+                                    <SVGIcon src={Icons.CheckRoundedWhite} width={20} height={20} />
+                                    {tripDetails?.TravelItinerary?.BookingStatus}
+                                </div>
+                            )}
+                            <div className="admin-booking-flight-details__summary-box">
+                                <div className="admin-booking-flight-details__summary-row">
+                                    <h5>Passengers</h5>
+                                </div>
+                                {!!passengers?.length && (passengers.map((passenger, index) => (
+                                    <div key={`passenger-${index}`} className="admin-booking-flight-details__summary-content">
+                                        <div className="admin-booking-flight-details__summary-content-rounded"></div>
+                                        <div className="admin-booking-flight-details__summary-content-wrapper">
+                                            <p className="admin-booking-flight-details__summary-content-desc admin-booking-flight-details__summary-content-desc--value">{passenger?.Passenger?.PaxName?.PassengerTitle} {passenger?.Passenger?.PaxName?.PassengerFirstName} {passenger?.Passenger?.PaxName?.PassengerLastName}</p>
+                                            <p className="admin-booking-flight-details__summary-content-desc">{passenger?.Passenger?.EmailAddress}</p>
+                                            <p className="admin-booking-flight-details__summary-content-desc">{passenger?.Passenger?.PhoneNumber}</p>
+
+                                        </div>
+                                    </div>
+                                )))}
+                            </div>
+                            <div className="admin-booking-flight-details__summary-box">
+                                <div className="admin-booking-flight-details__summary-row">
+                                    <h5>Airlines</h5>
+                                </div>
+                                {airlines.map((airline, index) => (
+                                    <div key={`airline-${index}`} className="admin-booking-flight-details__summary-content">
+                                        <div className="admin-booking-flight-details__summary-content-rounded"></div>
+                                        <div className="admin-booking-flight-details__summary-content-wrapper">
+                                            <p className="admin-booking-flight-details__summary-content-desc admin-booking-flight-details__summary-content-desc--value">{airline}</p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
                     </div>
                 </div>
             </AdminLayout>
@@ -364,316 +400,6 @@ export default function Page({
         </Layout>
 
 
-    )
-}
-
-const FlightBookingDetails = () => {
-    const [isShow, setIsShow] = useState<boolean>(false);
-
-    return (
-        <div className="admin-booking-flight-details__content-wrapper">
-            <div className="admin-booking-flight-details__content">
-                <div className="content-top-header">
-                    <div className="content-top-header__flight-brand">
-                        <BlurPlaceholderImage src={airlineEmirates} width={68} height={48} alt="Qatar Airways" />
-                    </div>
-                    <div className="flight-card__routes">
-                        <div className="flight-card__route-times">
-                            <h4 className="flight-card__route-time">16.30</h4>
-                            <div className="flight-card__route-code">CGK</div>
-                        </div>
-                        <div className="flight-card__route-details">
-                            <div className="flight-card__route-details-inner">
-                                <div className="flight-card__route-details-duration">2 Days 12 Hours</div>
-                                <SVGIcon src={Icons.AirplaneLineLong} width={''} height={''} className="flight-card__route-details-line" />
-                                <div className="flight-card__route-details-transit">2 Transit</div>
-                            </div>
-                            <SVGIcon src={Icons.Airplane} width={16} height={16} className="flight-card__route-details-line" />
-                        </div>
-                        <div>
-                            <div className="flight-card__route-times">
-                                <h4 className="flight-card__route-time">17:30</h4>
-                                <div className="flight-card__route-code">CGK</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div className="content-header">
-                    <div className="content-header-details">
-                        <div className="content-header-details__item content-header-details__item--solid-line">
-                            <div className="content-header-details__item-left">
-                                <div className="content-header-details__time">17:10</div>
-                                <div className="content-header-details__date">5 Oct</div>
-                            </div>
-                            <div className="content-header-details__item-right">
-                                <div>
-                                    <div>
-                                        <div className="content-header-details__airport-name">Soekarno Hatta (CGK)</div>
-                                        <div className="content-header-details__airport-description">Terminal 3 International</div>
-                                    </div>
-                                    <div className="content-header-details__facilities">
-                                        <div className="content-header-details__facility">
-                                            <SVGIcon src={Icons.Suitcase} width={20} height={20} className="content-header-details__facility-icon" />
-                                            <div>Baggage: 35 kg, without cabin</div>
-                                        </div>
-                                        <div className="content-header-details__facility">
-                                            <SVGIcon src={Icons.ForkKnife} width={20} height={20} className="content-header-details__facility-icon" />
-                                            <div>Meals</div>
-                                        </div>
-                                        <div className="content-header-details__facility">
-                                            <SVGIcon src={Icons.WifiHigh} width={20} height={20} className="content-header-details__facility-icon" />
-                                            <div>Free Wifi</div>
-                                        </div>
-                                        <div className="content-header-details__facility content-header-details__facility--large">3+</div>
-                                    </div>
-                                </div>
-                                <div className="content-header-details__flight">
-                                    <div className="content-header-details__flight-brand">
-                                        <BlurPlaceholderImage src={airlineEmirates} alt="Qatar Airways" />
-                                    </div>
-                                    <div>
-                                        <div className="content-header-details__flight-code">GA-980</div>
-                                        <div className="content-header-details__flight-class">Economy</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="content-header-details__item">
-                            <div className="content-header-details__item-left">
-                                <div className="content-header-details__time">22:55</div>
-                                <div className="content-header-details__date">5 Oct</div>
-                            </div>
-                            <div className="content-header-details__item-right">
-                                <div>
-                                    <div>
-                                        <div className="content-header-details__airport-name">Abu Dhabi International Apt (AUH)</div>
-                                        <div className="content-header-details__airport-description">Terminal 1 </div>
-                                    </div>
-                                    {(isShow) && (
-                                        <div className="content-header-details__facilities-wrap">
-                                            <div className="content-header-details__facilities">
-                                                <div className="content-header-details__facility">
-                                                    <SVGIcon src={Icons.Suitcase} width={20} height={20} />
-                                                    <div>Baggage: 35 kg, without cabin</div>
-                                                </div>
-                                                <div className="content-header-details__facility">
-                                                    <SVGIcon src={Icons.ForkKnife} width={20} height={20} />
-                                                    <div>Meals</div>
-                                                </div>
-                                                <div className="content-header-details__facility">
-                                                    <SVGIcon src={Icons.WifiHigh} width={20} height={20} />
-                                                    <div>Free Wifi</div>
-                                                </div>
-                                                <div className="content-header-details__facility content-header-details__facility--large">3+</div>
-                                            </div>
-                                            <div className="content-header-details__optional-description">
-                                                <SVGIcon src={Icons.CircleTime} width={20} height={20} />
-                                                <div>Layover 6h 25m</div>
-                                            </div>
-                                        </div>
-                                    )
-                                    }
-                                </div>
-                                <div className="content-header-details__flight">
-                                    <div className="content-header-details__flight-brand">
-                                        <BlurPlaceholderImage src={airlineEmirates} alt="Qatar Airways" width={34} height={24} />
-                                    </div>
-                                    <div>
-                                        <div className="content-header-details__flight-code">EY-475</div>
-                                        <div className="content-header-details__flight-class">Economy</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        {(isShow) && (
-                            <div className="tes">
-                                <div className="content-header-details__item content-header-details__item--solid-line">
-                                    <div className="content-header-details__item-left">
-                                        <div className="content-header-details__time">01:30</div>
-                                        <div className="content-header-details__date">6 Oct</div>
-                                    </div>
-                                    <div className="content-header-details__item-right">
-                                        <div>
-                                            <div>
-                                                <div className="content-header-details__airport-name">Abu Dhabi International Apt (AUH)</div>
-                                                <div className="content-header-details__airport-description">Terminal 3 </div>
-                                            </div>
-                                            <div className="content-header-details__facilities">
-                                                <div className="content-header-details__facility">
-                                                    <SVGIcon src={Icons.Suitcase} width={20} height={20} />
-                                                    <div>Baggage: 35 kg, without cabin</div>
-                                                </div>
-                                                <div className="content-header-details__facility">
-                                                    <SVGIcon src={Icons.ForkKnife} width={20} height={20} />
-                                                    <div>Meals</div>
-                                                </div>
-                                                <div className="content-header-details__facility">
-                                                    <SVGIcon src={Icons.WifiHigh} width={20} height={20} />
-                                                    <div>Free Wifi</div>
-                                                </div>
-                                                <div className="content-header-details__facility content-header-details__facility--large">3+</div>
-                                            </div>
-                                        </div>
-                                        <div className="content-header-details__flight">
-                                            <div className="content-header-details__flight-brand">
-                                                <BlurPlaceholderImage src={airlineEmirates} alt="Qatar Airways" width={34} height={24} />
-                                            </div>
-                                            <div>
-                                                <div className="content-header-details__flight-code">EY-475</div>
-                                                <div className="content-header-details__flight-class">Economy</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="content-header-details__item">
-                                    <div className="content-header-details__item-left">
-                                        <div className="content-header-details__time">01:30</div>
-                                        <div className="content-header-details__date">6 Oct</div>
-                                    </div>
-                                    <div className="content-header-details__item-right">
-                                        <div>
-                                            <div>
-                                                <div className="content-header-details__airport-name">Jeddah (JED)</div>
-                                                <div className="content-header-details__airport-description">Terminal 1 </div>
-                                            </div>
-                                            <div className="content-header-details__facilities">
-                                                <div className="content-header-details__facility">
-                                                    <SVGIcon src={Icons.Suitcase} width={20} height={20} />
-                                                    <div>Baggage: 35 kg, without cabin</div>
-                                                </div>
-                                                <div className="content-header-details__facility">
-                                                    <SVGIcon src={Icons.ForkKnife} width={20} height={20} />
-                                                    <div>Meals</div>
-                                                </div>
-                                                <div className="content-header-details__facility">
-                                                    <SVGIcon src={Icons.WifiHigh} width={20} height={20} />
-                                                    <div>Free Wifi</div>
-                                                </div>
-                                                <div className="content-header-details__facility content-header-details__facility--large">3+</div>
-                                            </div>
-                                        </div>
-                                        <div className="content-header-details__flight">
-                                            <div className="content-header-details__flight-brand">
-                                                <BlurPlaceholderImage src={airlineEmirates} alt="Qatar Airways" width={34} height={24} />
-                                            </div>
-                                            <div>
-                                                <div className="content-header-details__flight-code">EY-475</div>
-                                                <div className="content-header-details__flight-class">Economy</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-                        )
-                        }
-                    </div>
-                    {(!isShow) &&
-                        <a onClick={() => setIsShow(true)} className="content-header-details__flight-link">Show</a>
-                    }
-                    {(isShow) &&
-                        <a onClick={() => setIsShow(false)} className="content-header-details__flight-link">Hide</a>
-                    }
-                </div>
-                <div className="admin-booking-flight-details__separator"></div>
-                <div className="admin-booking-flight-details__content-location">
-                    <p className="admin-booking-flight-details__content-top-desc-item">Location</p>
-                    <div className="admin-booking-flight-details__content-location-wrap">
-                        <div className="admin-booking-flight-details__content-location-item">
-                            <p className="admin-booking-flight-details__content-date-value-detail--date">King Abdulaziz International Airport - Jeddah</p>
-                            <div className="admin-booking-flight-details__content-location-desc">
-                                <SVGIcon src={Icons.MapPinOutline} width={20} height={20} />
-                                <p>318, Federal circle, JFK Airport, USA 11432</p>
-                            </div>
-                        </div>
-                        <button className="admin-booking-flight-details__content-location-btn btn btn-sm btn-success">Open in Google Map</button>
-                    </div>
-                </div>
-                <div className="admin-booking-flight-details__content-information">
-                    <p className="admin-booking-flight-details__content-information-value">Additional Information</p>
-                    <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>
-                </div>
-            </div>
-            <div className="admin-booking-flight-details__content-bottom">
-                <div className="admin-booking-flight-details__routes-wrapper">
-                    <div className="admin-booking-flight-details__routes">
-                        <div className="admin-booking-flight-details__route-times">
-                            <h4 className="admin-booking-flight-details__route-time">Jakarta</h4>
-                        </div>
-                        <div className="admin-booking-flight-details__route-details">
-                            <div className="admin-booking-flight-details__route-details-inner">
-                                <SVGIcon src={Icons.AirplaneLineMedium} width={''} height={8.1} className="admin-booking-flight-details__route-details-line" />
-                            </div>
-                            <SVGIcon src={Icons.Airplane} width={16} height={16} className="admin-booking-flight-details__route-details-line" />
-                        </div>
-                        <div>
-                            <div className="admin-booking-flight-details__route-times">
-                                <h4 className="admin-booking-flight-details__route-time">Jeddah</h4>
-                            </div>
-                        </div>
-                    </div>
-
-                    <p className="admin-booking-flight-details__routes-order">Order ID : 123456789</p>
-                </div>
-                <div className="admin-booking-flight-details__separator"></div>
-                <div className="admin-booking-flight-details__content-bottom-total">
-                    <p className="admin-booking-flight-details__content-bottom-total-desc">Total Payment</p>
-                    <h5>$ 120.000</h5>
-                </div>
-                <a className="admin-booking-flight-details__content-bottom-link">Show More</a>
-            </div>
-        </div>
-    )
-}
-
-const BookingFlightDetailsSummary = ({ isComplete, isSuspended, isCanceled }: { isComplete: boolean, isSuspended: boolean, isCanceled: boolean }) => {
-
-    return (
-        <div className="admin-booking-flight-details__summary">
-            {(!isComplete && !isSuspended && !isCanceled) && (
-                <div className="admin-booking-flight-details__summary-action">
-                    <button type="button" className="admin-booking-hotel-details__summary-action btn btn-md btn-success" data-bs-toggle="modal" data-bs-target="#popUpComplete">
-                        <SVGIcon src={Icons.CheckRoundedWhite} width={20} height={20} />
-                        Complete
-                    </button>
-                    <button type="button" className="admin-booking-hotel-details__summary-action btn btn-md btn-warning" data-bs-toggle="modal" data-bs-target="#popUpSuspend">
-                        <SVGIcon src={Icons.Disabled} width={20} height={20} />
-                        Pending
-                    </button>
-                    <button type="button" className="admin-booking-hotel-details__summary-action btn btn-md btn-danger" data-bs-toggle="modal" data-bs-target="#popUpCancel">
-                        <SVGIcon src={Icons.Cancel} width={20} height={20} />
-                        Cancel
-                    </button>
-                </div>
-            )
-            }
-            <div className="admin-booking-flight-details__summary-box">
-                <div className="admin-booking-flight-details__summary-row">
-                    <h5>Customer</h5>
-                    <a className="admin-booking-flight-details__summary-row-link">See details</a>
-                </div>
-                <div className="admin-booking-flight-details__summary-content">
-                    <div className="admin-booking-flight-details__summary-content-rounded"></div>
-                    <div className="admin-booking-flight-details__summary-content-wrapper">
-                        <p className="admin-booking-flight-details__summary-content-desc admin-booking-flight-details__summary-content-desc--value">John Doe</p>
-                        <p className="admin-booking-flight-details__summary-content-desc">Johndoe@gmail.com</p>
-                        <p className="admin-booking-flight-details__summary-content-desc">+1 888 888 888</p>
-
-                    </div>
-                </div>
-            </div>
-            <div className="admin-booking-flight-details__summary-box">
-                <div className="admin-booking-flight-details__summary-row">
-                    <h5>Airline</h5>
-                </div>
-                <div className="admin-booking-flight-details__summary-content">
-                    <div className="admin-booking-flight-details__summary-content-rounded"></div>
-                    <div className="admin-booking-flight-details__summary-content-wrapper">
-                        <p className="admin-booking-flight-details__summary-content-desc admin-booking-flight-details__summary-content-desc--value">Emirates Airline</p>
-                    </div>
-                </div>
-            </div>
-        </div>
     )
 }
 
