@@ -156,8 +156,6 @@ const Pagination = ({ currentPage, setCurrentPage, data, postPerPage }) => {
 
   const pageCounts = Math.ceil(data.length / postPerPage)
 
-  console.log('current', currentPage);
-
   return (
     <nav aria-label="Page navigation example">
       <div className="search-transfer__pagination">
