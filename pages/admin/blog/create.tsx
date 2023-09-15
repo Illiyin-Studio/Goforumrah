@@ -51,14 +51,31 @@ export default function PartnerHotel() {
 
   const handleDrop = (e) => {
     e.preventDefault();
-    const file = e.dataTransfer.files[0];
-    if (file) {
+
+    const droppedFile = e.dataTransfer.files[0];
+
+    if (validateFile(droppedFile)) {
       const reader = new FileReader();
       reader.onload = () => {
         setImage(reader.result);
       };
-      reader.readAsDataURL(file);
+      reader.readAsDataURL(droppedFile);
+      setError((prevState) => ({
+        ...prevState,
+        imageValidation: '',
+      }))
+    } else {
+      setError((prevState) => ({
+        ...prevState,
+        imageValidation: 'File harus berformat .jpg atau .png',
+      }))
     }
+  }
+
+  const validateFile = (file) => {
+    const allowedExtensions = ['.jpg', '.jpeg', '.png'];
+    const fileName = file.name.toLowerCase();
+    return allowedExtensions.some(ext => fileName.endsWith(ext));
   };
 
   const handleFileChange = (e) => {
@@ -122,8 +139,6 @@ export default function PartnerHotel() {
       boolean = false
     }
 
-    console.log('category', id_blog_category);
-
     setFormData((prevState) => ({
       ...prevState,
       [e.target.id]: boolean ?? e.target.value,
@@ -161,8 +176,6 @@ export default function PartnerHotel() {
     else {
       console.log(errorStore)
     }
-
-    const { titleValidation, contentValidation } = error
 
     if (image == null || image === '') {
       error.imageValidation = 'Image Required'
