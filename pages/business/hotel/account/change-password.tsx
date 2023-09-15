@@ -78,7 +78,6 @@ const ContentChangePassword = () => {
   const [validations, setValidations] = useState({
     length: false,
     uppercase: false,
-    lowercase: false,
     number: false
   })
 
@@ -89,21 +88,18 @@ const ContentChangePassword = () => {
   const handleValidation = (value) => {
     const length = value.length >= 8;
     const uppercase = /[A-Z]/.test(value);
-    const lowercase = (value.match(/[a-z]/g) || []).length >= 8;
     const number = /\d/.test(value);
 
     setValidations({
       length,
       uppercase,
-      lowercase,
       number,
     })
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    console.log(newPassword, confirmPassword)
-
+  
     // Validation newPassword
     handleValidation(newPassword)
 
@@ -131,20 +127,35 @@ const ContentChangePassword = () => {
           <p className="admin-change-password__content-require-desc">Password must contain:</p>
           <div className="admin-change-password__content-require-wrapper">
             <div className="admin-change-password__content-require-item">
-              {validations.length && <SVGIcon src={Icons.Check} width={20} height={20} className="admin-change-password__content-require-item--icon" />}
-              <p>At least 8 character</p>
+              {validations.length ? (
+                <>
+                  <SVGIcon src={Icons.Check} width={20} height={20} className="admin-change-password__content-require-item--icon" />
+                  <p>At least 8 characters</p>
+                </>
+              ):(
+                <p className="text-danger">At least 8 character</p>
+              )}
+            </div>
+
+            <div className="admin-change-password__content-require-item">
+              {validations.uppercase ? (
+                <>
+                  <SVGIcon src={Icons.Check} width={20} height={20} className="admin-change-password__content-require-item--icon" />
+                  <p>At least 1 Uppercase Letter</p>
+                </>
+              ):(
+                <p className="text-danger">At least 1 Uppercase Letter</p>
+              )}
             </div>
             <div className="admin-change-password__content-require-item">
-              {validations.uppercase && <SVGIcon src={Icons.Check} width={20} height={20} className="admin-change-password__content-require-item--icon" />}
-              <p>At least 1 Uppercase Letter</p>
-            </div>
-            <div className="admin-change-password__content-require-item">
-              {validations.lowercase && <SVGIcon src={Icons.Check} width={20} height={20} className="admin-change-password__content-require-item--icon" />}
-              <p>At least 8 Lowercase Letter</p>
-            </div>
-            <div className="admin-change-password__content-require-item">
-              {validations.number && <SVGIcon src={Icons.Check} width={20} height={20} className="admin-change-password__content-require-item--icon" />}
-              <p>At least 1 Number</p>
+              {validations.number ? (
+                <>
+                  <SVGIcon src={Icons.Check} width={20} height={20} className="admin-change-password__content-require-item--icon" />
+                  <p>At least 1 Number</p>
+                </>
+              ):(
+                <p className="text-danger">At least 1 Number</p>
+              )}
             </div>
           </div>
         </div>
