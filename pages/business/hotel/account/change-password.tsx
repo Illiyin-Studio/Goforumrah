@@ -82,9 +82,9 @@ const ContentChangePassword = () => {
     number: false
   })
 
+  const router = useRouter()
   const { data: session, status } = useSession()
   const id_hotel_business = (status === 'authenticated' || session) ? Number(session.user.id) : null;
-  console.log(id_hotel_business)
 
   const handleValidation = (value) => {
     const length = value.length >= 8;
@@ -113,9 +113,9 @@ const ContentChangePassword = () => {
     }
 
     if (Object.values(validations).every(Boolean)) {
-      const {ok, error} = await callAPI(`/hotel-account-menu/account-setting/update`, 'POST', {"id_hotel_business": id_hotel_business,'password': newPassword}, true)
+      const {ok, error} = await callAPI(`/hotel-business/store`, 'POST', {"id_hotel_business": id_hotel_business,'password': newPassword}, true)
       if (ok) {
-        alert("Success")
+        router.push('/business/hotel/account/success')
       }
       if (error) {
         console.log(error)
