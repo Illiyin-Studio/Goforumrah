@@ -197,7 +197,7 @@ export default function PartnerHotel() {
     } else {
       setErrorMessage((prevState) => ({
         ...prevState,
-        imageValidation: 'File harus berformat .jpg atau .png',
+        imageValidation: 'Files must be in jpg or png',
       }))
     }
   }
