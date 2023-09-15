@@ -287,6 +287,14 @@
     border: none;
     padding: 0;
   }
+
+  &__table-dropdown--hotel {
+    border: none;
+    padding: 0;
+    max-width: toRem(20);
+    margin-left: auto;
+    cursor: pointer;
+  }
   
   &__detail{
     background: $neutral-light;    
