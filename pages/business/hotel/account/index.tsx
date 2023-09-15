@@ -84,12 +84,17 @@ const ContentAccount = () => {
     const [errorEmail, setErrorEmail] = useState('')
 
     const router = useRouter()
-
-    const {data: session, status} = useSession()
-    const id_hotel_business = (status === 'authenticated' || session) ? Number(session.user.id) : null;
     
-    const {data, ok, error} = useFetch(`/hotel-account-menu/account-setting/show`, 'POST', {"id_hotel_business": id_hotel_business}, true)
+    const {data: session, status} = useSession()
+    if (status === 'loading') {
+        console.log(status)
+    }
+    
+    const id_hotel_business = (status === 'authenticated' || session) ? Number(session.user.id) : null;
+    console.log(id_hotel_business);
 
+    const {loading, data, ok, error} = useFetch(`/hotel-account-menu/account-setting/show`, 'POST', {"id_hotel_business": id_hotel_business}, true)
+    
     const [dataSubmit, setDataSubmit] = useState({
         'id_hotel_business': id_hotel_business,
         'firstname': '',
@@ -109,22 +114,18 @@ const ContentAccount = () => {
     const validateInput = (fieldName, value) => {
         const validations = {
             firstname: {
-                required: false,
                 pattern: /^[a-zA-Z\s]{2,25}$/,
                 errorMessage: "Only use letters and spaces, consisting of 2 to 25 characters"
             },
             lastname: {
-                required: false,
                 pattern: /^[a-zA-Z\s]{2,25}$/,
                 errorMessage: "Only use letters and spaces, consisting of 2 to 25 characters"
             },
             username: {
-                required: false,
                 pattern: /^[a-zA-Z0-9]{4,12}$/,
                 errorMessage: "Only use letters and numbers, consisting of 4 to 12 characters"
             },
             email: {
-                required: false,
                 pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
                 errorMessage: "Invalid email format"
             }
@@ -132,9 +133,6 @@ const ContentAccount = () => {
 
         const validation = validations[fieldName]
         if (validation) {
-            if (!value && validation.required) {
-                return validation.errorMessage
-            }
             if (value && !validation.pattern.test(value)) {
                 return validation.errorMessage
             }
@@ -153,6 +151,12 @@ const ContentAccount = () => {
             ...prevValidations,
             [fieldName]: validateInput(fieldName, value)
         }));
+    }
+
+    
+
+    if (loading) {
+        console.log('loading Data')
     }
 
     if (error) {
