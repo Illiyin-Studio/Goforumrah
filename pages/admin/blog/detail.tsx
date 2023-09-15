@@ -41,6 +41,7 @@ export default function PartnerHotel() {
   const [categoryOk, setCategoryOk] = useState(null)
 
   const [image, setImage] = useState(null)
+  const [error, setError] = useState(true)
 
   // Forms
   const [formData, setFormData] = useState({
@@ -54,12 +55,12 @@ export default function PartnerHotel() {
     featured: 1,
   })
 
-  // const [errorMessage, setErrorMessage] = useState({
-  //   imageValidation: '',
-  //   titleValidation: '',
-  //   contentValidation: '',
-  //   categoryValidation: ''
-  // })
+  const [errorMessage, setErrorMessage] = useState({
+    imageValidation: '',
+    titleValidation: '',
+    contentValidation: '',
+    categoryValidation: ''
+  })
 
   useEffect(() => {
     if (!id_blog) return
@@ -120,60 +121,84 @@ export default function PartnerHotel() {
       ...formData
     }
 
+    if (image == null || image === '') {
+      errorMessage.imageValidation = 'Image Required'
+      setError(true)
+    } else {
+      errorMessage.imageValidation = ''
+    }
+
+    if (formData.title == null || formData.title === '') {
+      errorMessage.titleValidation = 'Title is required';
+      setError(true)
+    } else {
+      errorMessage.titleValidation = '';
+    }
+
+    if (formData.content == null || formData.content === '') {
+      errorMessage.contentValidation = 'Content is required';
+      setError(true)
+    } else {
+      errorMessage.contentValidation = '';
+    }
+
+    if (formData.id_blog_category == null || formData.id_blog_category === '') {
+      errorMessage.categoryValidation = 'Category is required';
+      setError(true)
+    } else {
+      errorMessage.categoryValidation = '';
+    }
+
+    setErrorMessage({
+      contentValidation: errorMessage.contentValidation,
+      imageValidation: errorMessage.imageValidation,
+      titleValidation: errorMessage.titleValidation,
+      categoryValidation: errorMessage.categoryValidation
+    })
+
     console.log('Submit Data : ', formDataCopy);
 
-    const { ok: okStore, error: errorStore } = await callAPI('/blog/store', 'POST', formDataCopy, true)
-    if (okStore) {
-      router.push(`/admin/blog`)
-      console.log('Success')
+    if (!error) {
+      const { ok: okStore, error: errorStore } = await callAPI('/blog/store', 'POST', formDataCopy, true)
+      if (okStore) {
+        router.push(`/admin/blog`)
+        console.log('Success')
+      }
+      else {
+        console.log(errorStore)
+      }
     }
-    else {
-      console.log(errorStore)
-    }
-
-    // const { titleValidation, contentValidation } = errorMessage
-
-    // if (image == null || image === '') {
-    //   error.imageValidation = 'Image Required'
-    // } else {
-    //   error.imageValidation = ''
-    // }
-
-    // if (!titleValidation || title === '') {
-    //   error.titleValidation = 'Title is required';
-    // } else {
-    //   error.titleValidation = '';
-    // }
-
-    // if (!content || content === '') {
-    //   error.contentValidation = 'Content is required';
-    // } else {
-    //   error.contentValidation = '';
-    // }
-
-    // if (id_blog_category === '') {
-    //   error.categoryValidation = 'Category is required';
-    // } else {
-    //   error.categoryValidation = '';
-    // }
-
-    // setErrorMessage({
-    //   contentValidation: errorMessage.contentValidation,
-    //   imageValidation: errorMessage.imageValidation,
-    //   titleValidation: errorMessage.titleValidation,
-    //   categoryValidation: errorMessage.categoryValidation
-    // })
   }
+
+  const validateFile = (file) => {
+    const allowedExtensions = ['.jpg', '.jpeg', '.png'];
+    const fileName = file.name.toLowerCase();
+    return allowedExtensions.some(ext => fileName.endsWith(ext));
+  };
 
   const handleDrop = (e) => {
     e.preventDefault();
-    const file = e.dataTransfer.files[0];
-    if (file) {
+    const droppedFile = e.dataTransfer.files[0];
+
+    if (validateFile(droppedFile)) {
       const reader = new FileReader();
       reader.onload = () => {
         setImage(reader.result);
+        setFormData((prevState) => ({
+          ...prevState,
+          title_icon: reader.result.toString(),
+        }))
       };
-      reader.readAsDataURL(file);
+      reader.readAsDataURL(droppedFile);
+      setErrorMessage((prevState) => ({
+        ...prevState,
+        imageValidation: '',
+      }))
+    } else {
+      setErrorMessage((prevState) => ({
+        ...prevState,
+        imageValidation: 'File harus berformat .jpg atau .png',
+      }))
     }
   }
 
@@ -198,12 +223,9 @@ export default function PartnerHotel() {
     }
   }
 
-  console.log('Image : ', image);
-  console.log('Data : ', blogData);
-
   const ImageUploader = () => {
     return (
-      <>
+      <div>
         <div className="admin-blog__edit-header__thumbnail" onDrop={handleDrop} onDragOver={handleDragOver}>
           <div>
             {image ? <img src={image} alt="Uploaded" /> : <p>Drag &amp; drop an image or choose a file</p>}
@@ -221,10 +243,10 @@ export default function PartnerHotel() {
             />
           </div>
         </div>
-        {/* <div className="form-control-message form-control-message--error">
-          {error.imageValidation}
-        </div> */}
-      </>
+        <div className="form-control-message form-control-message--error">
+          {errorMessage.imageValidation}
+        </div>
+      </div>
     )
   }
 
@@ -259,6 +281,9 @@ export default function PartnerHotel() {
                             }))
                           }}
                         />
+                        <div className="form-control-message form-control-message--error">
+                          {errorMessage.titleValidation}
+                        </div>
                       </div>
                       <div className="admin-blog__edit-header__detail-group">
                         <label htmlFor="blogCategory" className="admin-blog__edit-header__detail-label">Category</label>
@@ -279,6 +304,9 @@ export default function PartnerHotel() {
                             <option key={index} value={item.id_blog_category}>{item.name}</option>
                           ))}
                         </select>
+                        <div className="form-control-message form-control-message--error">
+                          {errorMessage.categoryValidation}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -305,6 +333,9 @@ export default function PartnerHotel() {
                       content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:14px }'
                     }}
                   />
+                  <div className="form-control-message form-control-message--error">
+                    {errorMessage.contentValidation}
+                  </div>
                   <div className="admin-blog__edit-footer">
                     <div className="admin-blog__edit-footer__attatchment">
                       <Link href="#">
