@@ -156,6 +156,10 @@ export default function PartnerHotel() {
       categoryValidation: errorMessage.categoryValidation
     })
 
+    if (formData.content && formData.id_blog_category && formData.title && formData.title_icon != null) {
+      setError(false)
+    }
+
     console.log('Submit Data : ', formDataCopy);
 
     if (!error) {
@@ -205,7 +209,6 @@ export default function PartnerHotel() {
   const handleDragOver = (e) => {
     e.preventDefault();
   }
-
 
   const handleFileChange = (e) => {
     e.preventDefault()
