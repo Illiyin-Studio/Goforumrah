@@ -28,4 +28,10 @@
       color: $white;
     }
   }
+
+  .service-tabs__description {
+    @include media-breakpoint-down(sm) {
+      display: none;
+    }
+  }
 }

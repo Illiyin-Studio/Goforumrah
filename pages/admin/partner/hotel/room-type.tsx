@@ -47,20 +47,9 @@ export default function PartnerHotel() {
     fetchHotelData();
   }, [id_hotel]);
   
-  const onDeleteConfirmed = async () => {
-    // Close the PopupDelete modal
-    // ...
-  
-    // Perform the delete operation
-    try {
-      const { status, data, ok, error } = await callAPI('/hotel-layout/show', 'POST', { id_hotel: id_hotel }, true);
-      // Handle the delete operation...
-  
-      // Call the fetchHotelData function to refetch data
-      fetchHotelData();
-    } catch (error) {
-      // Handle errors...
-    }
+  const onActionForm = async () => {  
+    fetchHotelData();
+    window.scrollTo({ top: 0, behavior: 'auto' })
   };
   
   
@@ -138,9 +127,9 @@ const openEditModal = (hotelLayout) => {
               </div>
             </div>
           </div>
-          <PopupDelete hotelLayout={hotelLayoutToDelete} onDeleteConfirmed={onDeleteConfirmed} />
+          <PopupDelete hotelLayout={hotelLayoutToDelete} onActionForm={onActionForm} />
           <PopupEdit hotelLayout={hotelLayoutToEdit} />
-          <PopupAdd />
+          <PopupAdd onActionForm={onActionForm}/>
         </div>
       </AdminLayout>
     </Layout>
@@ -233,7 +222,7 @@ const PopupEdit = ({ hotelLayout }) => {
   )
 }
 
-const PopupAdd = () => {
+const PopupAdd = ({ onActionForm }) => {
   const router = useRouter();
   const { id_hotel } = router.query;
 
@@ -243,16 +232,46 @@ const PopupAdd = () => {
       id_hotel: id_hotel,
       room_name: '',
       room_type: '',
-      number_of_room: '',
+      number_of_room: 1,
       smoking_policy: '-',
-      guest_count: '',
+      guest_count: 1,
       room_size: '',
       price: '',
-      hotel_bed: [
+      bed_layout: [
         { bed_type: 'Single', amount: 1 }, // Initialize with default values
       ],
     },
   ]);
+  
+  const handleSubmitStore = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+    event.preventDefault();
+  
+    const totalItems = formData.length;
+    let successfulSubmissions = 0;
+  
+    try {
+      // Loop through each item in formData and submit it to the API
+      for (const formDataItem of formData) {
+        const { status, data, ok, error } = await callAPI('/hotel-layout/store-v2', 'POST', formDataItem, true);
+        console.log(status, data, ok, error);
+  
+        if (ok) {
+          console.log("Success API handle submit store new room layout store", status, data, ok, error);
+          successfulSubmissions++;
+  
+          // If all items have been successfully submitted, execute the callback function
+          if (successfulSubmissions === totalItems) {
+            onActionForm();
+          }
+        } else {
+          console.log("Fail to handle submit post API store new room layout store", status, data, ok, error);
+        }
+      }
+    } catch (error) {
+      console.error("Error occurred while submitting data:", error);
+    }
+  };
+  
   
   
   const [rooms, setRooms] = useState([{ id: 1, bedCount: 1 }]);
@@ -273,24 +292,29 @@ const PopupAdd = () => {
     const newRoomId = rooms.length + 1;
     setRooms([...rooms, { id: newRoomId, bedCount: 1 }]);
 
+    // Determine the room name for the new room
+    const newRoomName = roomNameValue || ''; // Use roomNameValue if it has a value, otherwise use an empty string
+
     // Add a new entry to the formData array for the new room
     setFormData((prevData) => [
       ...prevData,
       {
         id_hotel_layout: null,
         id_hotel: id_hotel,
-        room_name: '',
+        room_name: newRoomName,
         room_type: '',
-        number_of_room: '',
+        number_of_room: 1,
         smoking_policy: '-',
-        guest_count: '',
+        guest_count: 1,
         room_size: '',
         price: '',
-        hotel_bed: [
+        bed_layout: [
           { bed_type: 'Single', amount: 1 }, // Initialize with default values
         ],
       },
     ]);
+    
+    console.log('updated formData : ', formData);
   };
 
   const updateFormData = (roomId, data) => {
@@ -307,8 +331,13 @@ const PopupAdd = () => {
     if (roomId === 1) {
       return;
     }
+  
+    // Filter out the room to be removed from both rooms and formData
     const updatedRooms = rooms.filter((room) => room.id !== roomId);
+    const updatedFormData = formData.filter((_, index) => index !== roomId - 1);
+  
     setRooms(updatedRooms);
+    setFormData(updatedFormData);
   };
 
   const addBedSection = (roomId) => {
@@ -317,8 +346,8 @@ const PopupAdd = () => {
         index === roomId - 1
           ? {
               ...roomData,
-              hotel_bed: [
-                ...(roomData.hotel_bed || []),
+              bed_layout: [
+                ...(roomData.bed_layout || []),
                 { bed_type: 'Single', amount: 1 }, // Initialize with default values
               ],
             }
@@ -333,7 +362,7 @@ const PopupAdd = () => {
         index === roomId - 1
           ? {
               ...roomData,
-              hotel_bed: roomData.hotel_bed.map((bedData, i) =>
+              bed_layout: roomData.bed_layout.map((bedData, i) =>
                 i === bedIndex ? { ...bedData, ...data } : bedData
               ),
             }
@@ -346,7 +375,7 @@ const PopupAdd = () => {
     const roomData = formData[roomId - 1];
     if (!roomData) return null;
 
-    return roomData.hotel_bed.map((bedData, bedIndex) => (
+    return roomData.bed_layout.map((bedData, bedIndex) => (
       <div className="admin-partner__popup-edit-label--wrapper" key={`bed_${bedIndex}`}>
         <div className="admin-partner__popup-edit-label admin-partner__popup-edit-label--dropdown">
           <label htmlFor={`room_type_${roomId}_bed_type_${bedIndex + 1}`} className="admin-partner__popup-edit-caption">
@@ -389,6 +418,25 @@ const PopupAdd = () => {
       </div>
     ));
   };
+
+  const updateAllRoomNames = (newRoomName) => {
+    setFormData((prevData) =>
+      prevData.map((item) => ({
+        ...item,
+        room_name: newRoomName,
+      }))
+    );
+  };
+  
+  // Add a state variable to track the room name value
+  const [roomNameValue, setRoomNameValue] = useState(null);
+  
+  // Function to handle changes in the room name input
+  const handleRoomNameChange = (e) => {
+    const newRoomName = e.target.value;
+    setRoomNameValue(newRoomName); // Update the state variable
+    updateAllRoomNames(newRoomName); // Call the function to update formData
+  };
   
   return (
     <>
@@ -400,7 +448,7 @@ const PopupAdd = () => {
                 <h5>Add New</h5>
                 <div className="admin-partner__popup-add-label">
                   <label htmlFor="room_name" className="admin-partner__popup-edit-caption">Category Name</label>
-                  <input name="room_name" type="text" placeholder="Standard Room" className="form-control goform-input admin-partner__popup-edit-input" id="room_name" />
+                  <input name="room_name" type="text" placeholder="Standard Room" className="form-control goform-input admin-partner__popup-edit-input" id="room_name" value={roomNameValue} onChange={handleRoomNameChange}/>
                 </div>
                 {rooms.map((room) => (
                   <div className="admin-partner__popup-edit-wrapper" key={`room_${room.id}`}>
@@ -467,7 +515,7 @@ const PopupAdd = () => {
                 <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--outline-green">
                   Cancel
                 </button>
-                <button type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--fill-green">
+                <button data-bs-dismiss="modal" onClick={handleSubmitStore} type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--fill-green">
                   Save
                 </button>
               </div>
@@ -479,10 +527,10 @@ const PopupAdd = () => {
   );
 };
 
-const PopupDelete = ({ hotelLayout, onDeleteConfirmed }) => {
+const PopupDelete = ({ hotelLayout, onActionForm }) => {
   console.log("hotelLayout Cancel Modal : ", hotelLayout);
   
-  const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+  const handleSubmitDelete = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     event.preventDefault();
   
     //Forms Data for Delete Room Layout
@@ -495,8 +543,8 @@ const PopupDelete = ({ hotelLayout, onDeleteConfirmed }) => {
     console.log(status, data, ok, error);
     if (ok) {
       console.log("success api handle submit delete room layout store ", status, data, ok, error);
-      // Call the onDeleteConfirmed callback here
-      onDeleteConfirmed();
+      // Call the onActionForm callback here
+      onActionForm();
     } else {
       console.log("fail to handle submit post api delete room layout store   ", status, data, ok, error);
     }
@@ -518,7 +566,7 @@ const PopupDelete = ({ hotelLayout, onDeleteConfirmed }) => {
             </div>
             <div className="cancelation__modal-footer">
               <button data-bs-dismiss="modal" className="btn btn-lg btn-outline-secondary cancelation__modal-button">Cancel</button>
-              <button data-bs-dismiss="modal" onClick={handleSubmit} className="btn btn-lg goform-button--fill-red cancelation__modal-button">Confirm Delete</button>
+              <button data-bs-dismiss="modal" onClick={handleSubmitDelete} className="btn btn-lg goform-button--fill-red cancelation__modal-button">Confirm Delete</button>
             </div>            
           </div>
         </div>
