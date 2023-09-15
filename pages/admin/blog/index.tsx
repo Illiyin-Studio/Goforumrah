@@ -32,6 +32,10 @@ export default function PartnerHotel() {
 
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
 
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedTab]);
+
   const { loading: loadingBlog, data: dataBlog, ok: okBlog, error: errorBlog } = useFetch('/blog/show', 'POST', null, false)
   const { loading: loadingCategory, data: dataCategory, ok: okCategory, error: errorCategory } = useFetch('/blog-category/show', 'POST')
 
@@ -152,11 +156,15 @@ const Pagination = ({ currentPage, setCurrentPage, data, postPerPage }) => {
 
   const pageCounts = Math.ceil(data.length / postPerPage)
 
+  console.log('current', currentPage);
+
   return (
     <nav aria-label="Page navigation example">
       <div className="search-transfer__pagination">
         <div className="pagination">
-          <button type="button" onClick={() => currentPage > 1 && setCurrentPage(currentPage - 1)} className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(90deg)', cursor: currentPage === 1 ? 'default' : 'pointer' }}>
+          <button type="button"
+            onClick={() => currentPage > 1 && setCurrentPage(currentPage - 1)}
+            className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(90deg)', cursor: currentPage === 1 ? 'default' : 'pointer' }}>
             <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
           </button>
           {Array.from({ length: pageCounts }, (_, i) => i + 1).map((number) => {
