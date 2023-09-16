@@ -159,6 +159,12 @@ const PopupEdit = ({ hotelLayout, onActionForm }) => {
       const updatedFormData = hotelLayout.map((layout) => {
         // Calculate bedCount based on the length of hotel_bed array
         const bedCount = (layout.hotel_bed || []).length;
+  
+        // Map the hotel_bed array to add id_hotel_bed_form
+        const bedLayoutWithFormId = (layout.hotel_bed || []).map((bed) => ({
+          ...bed,          
+          id_hotel_bed_form: bed.id_hotel_bed, // Use a unique identifier
+        }));
 
         return {
           id_hotel_layout: layout.id_hotel_layout,
@@ -171,8 +177,7 @@ const PopupEdit = ({ hotelLayout, onActionForm }) => {
           room_size: layout.room_size,
           price: layout.price,
           soft_delete: layout.soft_delete,
-          bed_layout: layout.hotel_bed,
-          // Add other properties if needed
+          bed_layout: bedLayoutWithFormId,
           bedCount, // Add the calculated bedCount
         };
       });
@@ -207,22 +212,29 @@ const PopupEdit = ({ hotelLayout, onActionForm }) => {
         // console.log(status, data, ok, error);
 
         for (const bed of formDataItem.bed_layout) {
-          console.log("bed formdata : ", bed);
-          const { status: statusBed, data: dataBed, ok: okBed, error: errorBed } = await callAPI('/hotel-layout/bed/store', 'POST', {bed}, true);
+          // console.log("bed formdata : ", bed);
+          const payload = {
+            id_hotel_bed: bed.id_hotel_bed,
+            id_hotel_layout: data.id_hotel_layout,
+            bed_type: bed.bed_type,
+            amount: bed.amount,
+            soft_delete: bed.soft_delete,
+          }
+          const { status: statusBed, data: dataBed, ok: okBed, error: errorBed } = await callAPI('/hotel-layout/bed/store', 'POST', payload, true);
           console.log(statusBed, dataBed, okBed, errorBed);
         }
   
-        // if (ok) {
-        //   // console.log("Success API handle submit store new room layout store", data);
-        //   successfulSubmissions++;
+        if (ok) {
+          // console.log("Success API handle submit store new room layout store", data);
+          successfulSubmissions++;
   
-        //   // If all items have been successfully submitted, execute the callback function
-        //   if (successfulSubmissions === totalItems) {
-        //     onActionForm();
-        //   }
-        // } else {
-        //   // console.log("Fail to handle submit post API store new room layout store", data);
-        // }
+          // If all items have been successfully submitted, execute the callback function
+          if (successfulSubmissions === totalItems) {
+            onActionForm();
+          }
+        } else {
+          // console.log("Fail to handle submit post API store new room layout store", data);
+        }
       }
   };
 
@@ -260,7 +272,13 @@ const PopupEdit = ({ hotelLayout, onActionForm }) => {
         price: '',
         soft_delete: 0,
         bed_layout: [
-          { id_hotel_bed: null, bed_type: 'Single', amount: 1 }, // Initialize with default values
+          { 
+            id_hotel_bed: null,
+            id_hotel_bed_form: `new_bed_${Date.now()}`, // Use a unique identifier
+            bed_type: 'Single', // Fixed bed type
+            amount: 1, // Fixed amount
+            soft_delete: 0,
+          }, // Initialize with default values
         ],
       },
     ]);
@@ -293,35 +311,54 @@ const PopupEdit = ({ hotelLayout, onActionForm }) => {
   };  
 
   const addBedSection = (roomId) => {
-    setFormData((prevData) =>
-      prevData.map((roomData, index) =>
-        index === roomId - 1
-          ? {
-              ...roomData,
-              bed_layout: [
-                ...(roomData.bed_layout || []),
-                { id_hotel_bed: null, id_hotel_layout: roomData.id_hotel_layout, bed_type: 'Single', amount: 1, soft_delete: 0 }, // Initialize with default values
-              ],
-            }
-          : roomData
-      )
-    );
+    setFormData((prevData) => {
+      return prevData.map((roomData, index) => {
+        if (index === roomId - 1) {
+          // Clone the roomData object and bed_layout array
+          const updatedRoomData = { ...roomData };
+          const updatedBedLayout = [...(updatedRoomData.bed_layout || [])];
+  
+          // Add a new bed section with default values
+          updatedBedLayout.push({
+            id_hotel_bed: null,
+            id_hotel_bed_form: `new_bed_${Date.now()}`, // Use a unique identifier
+            id_hotel_layout: updatedRoomData.id_hotel_layout,
+            bed_type: 'Single', // Fixed bed type
+            amount: 1, // Fixed amount
+            soft_delete: 0,
+          });
+  
+          // Update the bed_layout array in the roomData
+          updatedRoomData.bed_layout = updatedBedLayout;
+  
+          return updatedRoomData;
+        }
+        return roomData;
+      });
+    });
   };
+  
 
   const updateHotelBedData = (roomId, bedIndex, data) => {
+    console.log('Updating bed data for room:', roomId, 'bedIndex:', bedIndex, 'data:', data);
+  
     setFormData((prevData) =>
       prevData.map((roomData, index) =>
         index === roomId - 1
           ? {
               ...roomData,
-              bed_layout: roomData.bed_layout.map((bedData, i) =>
-                i === bedIndex ? { ...bedData, ...data } : bedData
+              bed_layout: roomData.bed_layout.map((bedData) =>
+                bedData.id_hotel_bed_form === bedIndex
+                  ? { ...bedData, ...data }
+                  : bedData
               ),
             }
           : roomData
       )
     );
+    console.log('updated formData : ', formData);
   };
+  
 
   const renderBedSections = (roomId) => {
     const roomData = formData[roomId - 1];
@@ -331,7 +368,7 @@ const PopupEdit = ({ hotelLayout, onActionForm }) => {
   
     return filteredBedLayout.map((bedData, bedIndex) => {
       // Generate a unique key for the bed section based on id_hotel_bed or a fallback value
-      const bedKey = bedData.id_hotel_bed || `new_bed_${bedIndex}`;
+      const bedKey = bedData.id_hotel_bed_form;
   
       return (
         <>
@@ -346,7 +383,7 @@ const PopupEdit = ({ hotelLayout, onActionForm }) => {
               className="form-select goform-select admin-partner__popup-edit-dropdown"
               aria-label={`Bed type for Room ${roomId}`}
               value={bedData.bed_type}
-              onChange={(e) => updateHotelBedData(roomId, bedIndex, { bed_type: e.target.value })}
+              onChange={(e) => updateHotelBedData(roomId, bedKey, { bed_type: e.target.value })}
             >
               {bedTypeOptions.map((option) => (
                 <option key={option} value={option}>
@@ -365,7 +402,7 @@ const PopupEdit = ({ hotelLayout, onActionForm }) => {
               className="form-select goform-select"
               aria-label="star rating select"
               value={bedData.amount}
-              onChange={(e) => updateHotelBedData(roomId, bedIndex, { amount: e.target.value })}
+              onChange={(e) => updateHotelBedData(roomId, bedKey, { amount: e.target.value })}
             >
               {Array.from({ length: 10 }, (_, index) => (
                 <option key={index + 1} value={index + 1}>
@@ -375,34 +412,32 @@ const PopupEdit = ({ hotelLayout, onActionForm }) => {
             </select>
           </div>
         </div>
-        <button type="button" className="admin-partner__popup-btn-delete" onClick={() => deleteBedSection(roomId, bedIndex)}>Delete</button>
+        <button type="button" className="admin-partner__popup-btn-delete" onClick={() => deleteBedSection(roomId, bedData.id_hotel_bed)}>Delete</button>
         </>
       );
     });
   };
   
-  const deleteBedSection = (roomId, bedIndex) => {
+  const deleteBedSection = (roomId, bedId) => {
     setFormData((prevData) => {
-      const updatedData = prevData.map((roomData, index) => {
-        if (index === roomId - 1) {
-          // Clone the roomData object to avoid mutating the original state
-          const updatedRoomData = { ...roomData };
-          if (updatedRoomData.bed_layout && updatedRoomData.bed_layout[bedIndex]) {
-            // Clone the bedData object to avoid mutating the original state
-            const updatedBedData = { ...updatedRoomData.bed_layout[bedIndex] };
-            // Set soft_delete to 1 to mark it for deletion
-            updatedBedData.soft_delete = 1;
-            // Replace the old bedData with the updated one
-            updatedRoomData.bed_layout[bedIndex] = updatedBedData;
-          }
-          return updatedRoomData;
-        }
-        return roomData;
-      });
-      console.log('updated formData deleteBedSection : ', updatedData);
-      return updatedData;
+      return prevData.map((roomData) =>
+        roomData.id_hotel_layout === roomId
+          ? {
+              ...roomData,
+              bed_layout: roomData.bed_layout.map((bedData) =>
+                bedData.id_hotel_bed === bedId
+                  ? bedData.id_hotel_bed === null
+                    ? null // Delete the entire bed section by setting it to null
+                    : { ...bedData, soft_delete: 1 } // Set soft_delete to 1 for non-null id_hotel_bed
+                  : bedData
+              ).filter((bedData) => bedData !== null), // Remove null bed sections
+            }
+          : roomData
+      );
     });
   };
+  
+  
 
   const updateAllRoomNames = (newRoomName) => {
     setFormData((prevData) =>
@@ -497,7 +532,7 @@ const PopupEdit = ({ hotelLayout, onActionForm }) => {
                 <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--outline-green">
                   Cancel
                 </button>
-                <button onClick={handleSubmitStore} type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--fill-green">
+                <button data-bs-dismiss="modal" onClick={handleSubmitStore} type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--fill-green">
                   Save
                 </button>
               </div>
