@@ -28,7 +28,7 @@ export default function PartnerHotel() {
 
   const fetchHotelData = async () => {
     try {
-      const { status, data, ok, error } = await callAPI('/hotel-layout/show-v2','POST',{ id_hotel: id_hotel },true);
+      const { status, data, ok, error } = await callAPI('/hotel-amenities/show-v2','POST',{ id_hotel: id_hotel },true);
       setHotelData(data);
       setHotelLoading(false);
     } catch (error) {
@@ -62,15 +62,13 @@ export default function PartnerHotel() {
     return <div>Error Fetching Data</div>;
   }
 
-const openPopupDelete = (hotelLayout) => {
-  setHotelLayoutToDelete(hotelLayout);
-  // Code to open the cancel modal here
-};
+  const openPopupDelete = (hotelLayout) => {
+    setHotelLayoutToDelete(hotelLayout);
+  };
 
-const openEditModal = (hotelLayout) => {
-  setHotelLayoutToEdit(hotelLayout);
-  // Code to open the edit modal here
-};
+  const openEditModal = (hotelLayout) => {
+    setHotelLayoutToEdit(hotelLayout);
+  };
   
   console.log("data : ", hotelData)
   return (
