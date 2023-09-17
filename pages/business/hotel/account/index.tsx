@@ -80,22 +80,15 @@ const ContentAccount = () => {
     const [phoneCountry, setPhoneCountry] = useState<string>()
     const [phone, setPhone] = useState<string>()
     const defaultPhoneCountry = 'GB';
+
     const [errorUsername, setErrorUsername] = useState('')
     const [errorEmail, setErrorEmail] = useState('')
 
     const router = useRouter()
-    
-    const {data: session, status} = useSession()
-    if (status === 'loading') {
-        console.log(status)
-    }
-    
+    const { data: session, status } = useSession();
     const id_hotel_business = (status === 'authenticated' || session) ? Number(session.user.id) : null;
-    console.log(id_hotel_business);
 
-    const {loading, data, ok, error} = useFetch(`/hotel-account-menu/account-setting/show`, 'POST', {"id_hotel_business": id_hotel_business}, true)
-    
-    const [dataSubmit, setDataSubmit] = useState({
+    const [accountData, setAccountData] = useState({
         'id_hotel_business': id_hotel_business,
         'firstname': '',
         'lastname': '',
@@ -103,6 +96,31 @@ const ContentAccount = () => {
         'phone':'',
         'email': ''
     })
+
+    
+    useEffect(() => {
+        if(!id_hotel_business) return
+
+        const fetchAccountData = async () => {
+            const { data, error, ok } = await callAPI(`/hotel-account-menu/account-setting/show`, 'POST', { 'id_hotel_business': id_hotel_business }, true);    
+            if (ok) {
+                setAccountData({
+                    'id_hotel_business': id_hotel_business,
+                    'firstname': data.firstname,
+                    'lastname': data.lastname,
+                    'username': data.username,
+                    'phone': data.phohe,
+                    'email': data.email
+                })
+            }
+            if (error) {
+                console.log(error)
+            }
+        }
+
+        fetchAccountData()
+
+    }, [id_hotel_business])
 
     const [validations, setValidations] = useState({
         firstname: '',
@@ -114,11 +132,11 @@ const ContentAccount = () => {
     const validateInput = (fieldName, value) => {
         const validations = {
             firstname: {
-                pattern: /^[a-zA-Z\s]{2,25}$/,
+                pattern: /^[a-zA-Z\s']{2,25}$/,
                 errorMessage: "Only use letters and spaces, consisting of 2 to 25 characters"
             },
             lastname: {
-                pattern: /^[a-zA-Z\s]{2,25}$/,
+                pattern: /^[a-zA-Z\s']{2,25}$/,
                 errorMessage: "Only use letters and spaces, consisting of 2 to 25 characters"
             },
             username: {
@@ -142,7 +160,7 @@ const ContentAccount = () => {
     }
 
     const handleChange = (fieldName, value) => {
-        setDataSubmit(prevData => ({
+        setAccountData(prevData => ({
             ...prevData,
             [fieldName]: value
         }))
@@ -151,46 +169,37 @@ const ContentAccount = () => {
             ...prevValidations,
             [fieldName]: validateInput(fieldName, value)
         }));
+
+        setErrorEmail('')
+        setErrorUsername('')
     }
 
     
-
-    if (loading) {
-        console.log('loading Data')
-    }
-
-    if (error) {
-        console.log(error)
-    }
     
-    if (ok) {
-        const handleSubmit = async (e) => {
-            e.preventDefault();
-            
-            console.log(dataSubmit)
+    const handleSubmit = async (e) => {
+        e.preventDefault();
 
-            if (validations.firstname || validations.lastname || validations.username || validations.email) {
-                return;
-            }
-            
-            const {ok, error} = await callAPI(`/hotel-account-menu/account-setting/update`, 'POST', dataSubmit, true)
-            if (ok) {
-                router.push('/business/hotel/account/success')
-            }
-            if (error) {
-                console.log(error);
-                if (error === 'Username is already used.') {                    
-                    setErrorUsername('Username is already used.')
-                    setErrorEmail('')
-                }
-                if (error === 'Email is already used.') {                    
-                    setErrorEmail('Email is already used.')
-                    setErrorUsername('')
-                }
-            }
-            
+        if (validations.firstname || validations.lastname || validations.username || validations.email) {
+            alert("Tolong input dengan benar")
+            return;
         }
+        
+        const {ok, error} = await callAPI(`/hotel-account-menu/account-setting/update`, 'POST', accountData, true)
+        if (ok) {
+            router.push('/business/hotel/account/success')
+        }
+        if (error) {
+            console.log(error);
+            if (error === 'Username is already used.') {                    
+                setErrorUsername('Username is already used.')
+            }else if (error === 'Email is already used.') {                    
+                setErrorEmail('Email is already used.')
+            }
+        }
+        
+    }
 
+    if (id_hotel_business) {
         return (
             <div className="admin-menu-settings__content">
                 <div className="admin-account">
@@ -200,46 +209,43 @@ const ContentAccount = () => {
                                 <label htmlFor="addressLine" className="form-label goform-label">First Name</label>
                                 <input 
                                     type="text" 
-                                    placeholder={data.firstname}
                                     className="form-control goform-input goform-input--active"
                                     id="addressLine"
                                     aria-describedby="addressLineHelp"
-                                    value={dataSubmit.firstname}
+                                    value={accountData.firstname}
                                     onChange={(e) => handleChange('firstname', e.target.value)}
                                 />
                                 {validations.firstname && <p className="text-danger mt-1">{validations.firstname}</p>}
-
+    
                             </div>
                             <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 admin-account__content-label'>
                                 <label htmlFor="city" className="form-label goform-label">Last Name</label>
                                 <input 
                                     type="text" 
-                                    placeholder={data.lastname}
                                     className="form-control goform-input goform-input--active" 
                                     id="city" 
                                     aria-describedby="cityHelp"
-                                    value={dataSubmit.lastname}
+                                    value={accountData.lastname}
                                     onChange={(e) => handleChange('lastname', e.target.value)}
                                 />
                                 {validations.lastname && <p className="text-danger mt-1">{validations.lastname}</p>}
-
+    
                             </div>
                             <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 admin-account__content-label'>
                                 <label htmlFor="Passcode" className="form-label goform-label">Username</label>
                                 <input 
                                     type="text" 
-                                    placeholder={data.username}
                                     className="form-control goform-input goform-input--active" 
                                     id="passcode" 
                                     aria-describedby="passcodeHelp"
-                                    value={dataSubmit.username}
+                                    value={accountData.username}
                                     onChange={(e) => handleChange('username', e.target.value)}
                                 />
                                 {validations.username && <p className="text-danger mt-1">{validations.username}</p>}
                                 <p className="text-danger mt-1">{errorUsername}</p>
                             </div>
-
-
+    
+    
                             <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 admin-account__content-label'>
                                 <label htmlFor="Passcode" className="form-label goform-label">Phone Number</label>
                                 <div className="PhoneInput form-control-wrapper">
@@ -263,24 +269,23 @@ const ContentAccount = () => {
                                             value={phone} 
                                             onChange={(value) => {
                                                 setPhone(value)
-                                                setDataSubmit({...dataSubmit, phone: value})
+                                                setAccountData({...accountData, phone: value})
                                             }} 
                                             placeholder="(888) 888-8888" 
                                         />
                                     </div>
                                 </div>
                             </div>
-
-
+    
+    
                             <div className='col-xl-12 col-lg-5 col-md-5 col-sm-5'>
                                 <label htmlFor="locationName" className="form-label goform-label">Email address</label>
                                 <input 
                                     type="email" 
-                                    placeholder={data.email}
                                     className="form-control goform-input goform-input--active" 
                                     id="locationName" 
                                     aria-describedby="locationNameHelp" 
-                                    value={dataSubmit.email}
+                                    value={accountData.email}
                                     onChange={(e) => handleChange('email', e.target.value)}
                                 />
                                 {validations.email && <p className="text-danger mt-1">{validations.email}</p>}
@@ -301,6 +306,8 @@ const ContentAccount = () => {
             </div>
         )
     }
+
+    
 }
 
 const LinkedDevice = () => {
