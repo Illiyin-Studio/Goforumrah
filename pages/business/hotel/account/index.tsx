@@ -180,13 +180,13 @@ const ContentAccount = () => {
         e.preventDefault();
 
         if (validations.firstname || validations.lastname || validations.username || validations.email) {
-            alert("Tolong input dengan benar")
+            alert("Incorrect input")
             return;
         }
         
         const {ok, error} = await callAPI(`/hotel-account-menu/account-setting/update`, 'POST', accountData, true)
         if (ok) {
-            router.push('/business/hotel/account/success')
+            alert("Success")
         }
         if (error) {
             console.log(error);
