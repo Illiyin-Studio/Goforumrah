@@ -81,7 +81,7 @@ export default function PartnerHotelDetail()  {
                   <div key={roomType} className="admin-partner__basic-card">      
                     <p className="admin-partner__basic-card__title">{roomType}</p>
                     {rooms.map((room, index) => (
-                      <div className="admin-partner__amenities">
+                      <div key={index} className="admin-partner__amenities">
                         <div className="admin-partner__amenities-header">
                           <p className="admin-partner__amenities-header-title">{room.room_type}</p>
                           <button type="button" className="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#facilitesEditModal" onClick={() => openEditModal(room)}>Edit</button>
