@@ -124,6 +124,71 @@
         }
     }
 
+    &__wrapper{
+        @include flex(column, stretch);
+        gap: toRem(24);
+    }
+    &__card{
+        @include flex(column, stretch);
+        gap: toRem(16);
+        padding: toRem(24);
+        background: $white;
+        border-radius: toRem(16);
+
+        @include media-breakpoint-down(sm){
+            padding: toRem(16);
+        }
+    }
+    &__card-header{
+        @include flex(row,center, space-between);
+        h5{
+            color: $neutral-primary;
+        }
+    }
+    &__card-item{
+        @include flex(row, flex-start);
+        gap: toRem(16);
+        padding: toRem(24);
+        background: $white;
+        border: toRem(1) solid $neutral-input;
+        border-radius: toRem(16);
+
+        @include media-breakpoint-down(md){
+            flex-direction: column;
+        }
+        @include media-breakpoint-down(sm){
+            padding: toRem(16);
+        }
+    }
+    &__card-item__image{
+        width: toRem(64);
+        height: toRem(64);
+        border-radius: toRem(16);
+    }
+    &__card-item__content{
+        @include flex(column, flex-start);
+        gap: toRem(8);
+        flex-grow: 1;
+    }
+    &__card-item__content-name{
+        font-size: $font-size-xl;
+        font-weight: $font-weight-bold;
+        color: $neutral-primary;
+    }
+    &__card-item__content-status{
+        font-size: $font-size-lg;
+        font-weight: $font-weight-semibold;
+        color: $neutral-subtle;
+    }
+    &__card-item__action{
+        @include flex(row, center);
+        gap: toRem(16);
+
+        a{color: $green-01;}
+        @include media-breakpoint-down(md){
+            margin-left: auto;
+        }
+    }
 }
 
 .container {

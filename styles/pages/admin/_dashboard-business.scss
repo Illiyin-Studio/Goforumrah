@@ -338,6 +338,7 @@
         padding: toRem(12) toRem(20) !important;
         font-size: $font-size-sm !important;
         font-weight: $font-weight-bold !important;
+        background: $white;
 
         @include media-breakpoint-down(xs-2) {
           border: none;
@@ -942,6 +943,7 @@
         padding: toRem(12) toRem(20) !important;
         font-size: $font-size-sm !important;
         font-weight: $font-weight-bold !important;
+        background: $white;
 
         @include media-breakpoint-down(xs-2) {
           border: none;
