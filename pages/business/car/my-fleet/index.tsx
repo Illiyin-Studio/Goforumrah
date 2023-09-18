@@ -11,7 +11,7 @@ import { useState } from "react"
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import carImage from 'assets/images/car_details_image_2.png'
 
-export default function myFleet() {
+export default function MyFleet() {
   const tabs = {
     'All': [
       { id: '01', customerName: 'John Doe', carName: 'Mercedez-Benz E-Class Estate', carBrand: 'BMW', quantity: 20, addedDate: '2 Min Ago', total: '2 Room', status: '1', linkURL: '#' },
