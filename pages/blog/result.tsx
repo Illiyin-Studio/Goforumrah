@@ -8,14 +8,8 @@ import SVGIcon from '@/components/elements/icons'
 import Layout from '@/components/layout'
 import Navbar from '@/components/layout/navbar'
 import Footer from '@/components/layout/footer'
-import ArticleCard from '@/components/cards/articleCard'
 import placeholder from '@/public/images/placeholder.svg'
 import headerCoverBlog from '@/assets/images/hero_blog_cover.png'
-import featuredBlog1 from '@/assets/images/featured_blog_1.png'
-import featuredBlog2 from '@/assets/images/featured_blog_2.png'
-import featuredBlog3 from '@/assets/images/featured_blog_3.png'
-import featuredBlog4 from '@/assets/images/featured_blog_4.png'
-import featuredBlog5 from '@/assets/images/featured_blog_5.png'
 import exploreCategories1 from '@/assets/images/explore_categories_1.png'
 import exploreCategories2 from '@/assets/images/explore_categories_2.png'
 import exploreCategories3 from '@/assets/images/explore_categories_3.png'
@@ -24,10 +18,8 @@ import exploreCategories5 from '@/assets/images/explore_categories_5.png'
 import exploreCategories6 from '@/assets/images/explore_categories_6.png'
 import exploreCategories7 from '@/assets/images/explore_categories_7.png'
 import exploreCategories8 from '@/assets/images/explore_categories_8.png'
-import blogCtaImagery from '@/assets/images/blog_cta_imagery.png'
 
 import useFetch from '@/hooks/useFetch'
-import { ok } from 'assert'
 
 const BlogResult = () => {  
   return (
@@ -63,55 +55,6 @@ const BlogHero = () => {
       </div>
     </header>
   )
-}
-
-const BlogShowcase = () => {
-  const {loading, data, ok, error} = useFetch('/blog/show', 'POST', {'limit': 5}, false)
-  if (loading) {
-    return <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>Loading Blog Showcase...</div>
-  }
-  if (error) {
-    return <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>{error}</div>
-  }
-  if (ok) {
-    const blogShowcaseList = data.slice(1)
-
-    const words = data[0].content.split(' ')
-    const getText = words.slice(0, 15).join(' ')
-    const excerpt = `${getText}...`
-
-    return (
-      <section>
-        <div className="container">
-          <div className="blog__showcase">
-
-            <div className="blog__showcase-main" key={data[0].index}>
-              <BlurPlaceholderImage className="blog__showcase-main-imagery" src={data[0].title_icon || placeholder} alt="Main Blog Thumbnail" /> 
-              <div className="blog__showcase-main-content">
-                <div className="blog__showcase-main-text">
-                  <h3 className="blog__showcase-main-title">{data[0].title}</h3>
-                  <p className="blog__showcase-main-subtitle">{excerpt}</p>
-                </div>
-                <Link className="blog__showcase-main-button" href={`/blog/detail?id=${data[0].id_blog}`}>Read more</Link>
-              </div>
-            </div>
-            
-            <div className="blog__showcase-list row gx-4 gy-5">
-              {blogShowcaseList.map((item, index) => (  
-                <div className="col-lg-3 col-md-4 col-sm-12" key={index}>
-                  <ArticleCard
-                    image={item.title_icon || placeholder}
-                    title={item.title}              
-                    linkURL={`/blog/detail?id=${item.id_blog}`} />
-                </div>
-              ))}
-
-            </div>
-          </div>
-        </div>
-      </section>
-    )
-  }
 }
 
 const BlogSearchResult = () => {
