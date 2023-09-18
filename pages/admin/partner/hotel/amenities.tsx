@@ -74,12 +74,12 @@ export default function PartnerHotelDetail()  {
         <div className="admin-partner__detail">      
           <div className="container">    
             <form action="#" className="admin-partner__basic">
-              {Object.keys(hotelData).map((roomType) => {
-                const rooms = hotelData[roomType];
+              {Object.keys(hotelData).map((roomName) => {
+                const rooms = hotelData[roomName];
                 return (
                   <>
-                  <div key={roomType} className="admin-partner__basic-card">      
-                    <p className="admin-partner__basic-card__title">{roomType}</p>
+                  <div key={roomName} className="admin-partner__basic-card">      
+                    <p className="admin-partner__basic-card__title">{roomName}</p>
                     {rooms.map((room, index) => (
                       <div className="admin-partner__amenities">
                         <div className="admin-partner__amenities-header">

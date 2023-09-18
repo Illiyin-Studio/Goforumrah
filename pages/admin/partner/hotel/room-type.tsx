@@ -28,7 +28,7 @@ export default function PartnerHotel() {
 
   const fetchHotelData = async () => {
     try {
-      const { status, data, ok, error } = await callAPI('/hotel-amenities/show-v2','POST',{ id_hotel: id_hotel },true);
+      const { status, data, ok, error } = await callAPI('/hotel-layout/show-v2','POST',{ id_hotel: id_hotel },true);
       setHotelData(data);
       setHotelLoading(false);
     } catch (error) {
