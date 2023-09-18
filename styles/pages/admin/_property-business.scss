@@ -124,6 +124,96 @@
         }
     }
 
+
+    &__form-header{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: toRem(24);
+
+        @include media-breakpoint-down(xs-3){
+            flex-direction: column;
+            align-items: flex-start;
+            gap: toRem(16);
+        }
+    }
+
+    &__content-btn{
+        display: flex;
+        gap: toRem(16);
+    }
+
+    &__photo-btn{
+        background-color: $white;
+        border: 2px solid;
+        border-radius: toRem(8);
+        padding: toRem(12) toRem(24);
+        color: $neutral-primary;
+        font-weight: 600;
+        @extend .fs-sm;
+
+        &--danger{border-color: $danger-main;}
+        &--success{border-color: $green-01;}
+    }
+
+    &__content-form-title{
+        color: $neutral-primary;
+        @extend .fs-xl;
+        font-weight: 600;
+        margin-bottom: toRem(24);
+
+        &--image{
+            margin-bottom: 0 !important;
+        }
+    }
+
+    &__content-form-select{
+        background-color: $white;
+        color: $neutral-primary;
+        font-weight: 500;
+    }
+
+    &__form-wrapper{
+        display: flex;
+        flex-direction: column;
+        gap: toRem(16);
+    }
+
+    &__form-content-wrapper{
+        input{
+            &::placeholder{
+                background-color: $white;
+                color: $neutral-primary;
+                font-weight: 500;
+            }    
+        }
+    }
+
+    &__form-btn{
+        display: flex;
+        align-items: center;
+        gap: toRem(6);
+        background-color: $white;
+        border: none;
+        width: fit-content;
+        color: $green-01;
+    }
+
+    &__content-separator{
+        height: 1px;
+        width: 100%;
+        background-color: $neutral-separator;
+    }
+
+    &__content-form-wrapper{
+        display: flex;
+        gap: toRem(16);
+
+        @include media-breakpoint-down(xs-3){
+            flex-direction: column;
+        }
+    }
+
 }
 
 .container {
