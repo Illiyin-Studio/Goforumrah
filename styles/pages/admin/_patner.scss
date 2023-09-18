@@ -1558,6 +1558,11 @@
   &__add-modal{
     max-width: toRem(429) !important;
     width: 100%;
+
+    .admin-partner__popup-btn-delete{
+      margin-left: auto;
+      color: $danger-main;
+    }
   }
   &__add-modal-content{
     background-color: $white;

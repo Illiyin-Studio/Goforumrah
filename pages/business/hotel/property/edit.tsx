@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/router'
-
 import Layout from '@/components/layout'
 import Navbar from '@/components/layout/navbar'
 import LayoutForm from '@/components/pages/business/hotel/registration/layout'

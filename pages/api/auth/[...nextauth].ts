@@ -100,7 +100,7 @@ export const authOptions: NextAuthOptions = {
     },
     async jwt({ token, user, account, profile, isNewUser }) {
       if (user) {
-        token.id = user.id_customer
+        token.id = user.id
         token.accessToken = user.token
         token.role = user.role
       }
@@ -118,7 +118,7 @@ export const authOptions: NextAuthOptions = {
           if (errors) throw errors
 
           if (res.ok && data) {
-            token.id = data.id_customer
+            token.id = data.id
             token.accessToken = data?.token
             token.role = 'customer'
           }

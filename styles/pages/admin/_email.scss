@@ -471,4 +471,39 @@
         justify-content: space-between;
         align-items: center;
     }
+
+    &__toast{
+        background: $blue-whale-01;
+        border-radius: toRem(8);
+        max-width: toRem(343);
+        @include flex(row, center);
+        gap: toRem(80);
+
+        .toast-body{
+            font-size: $font-size-xl;
+            font-weight: $font-weight-bold;
+            color: $white;
+        }
+    }
+    &__toast-action{
+        @include flex(row, center);
+        gap: toRem(16);        
+    }
+    &__toast-undo{
+        font-size: $font-size-sm;
+        font-weight: $font-weight-bold;
+        color: $green-01;
+        text-transform: uppercase;
+        background: transparent;
+        border: none;
+        outline: none;
+        padding: unset;
+    }
+    &__toast-separator{
+        border-left: toRem(1) solid $blue-whale-02;
+        height: toRem(20);
+    }
+    &__toast-close{
+        color: $white;
+    }
 }
