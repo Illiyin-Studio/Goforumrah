@@ -41,8 +41,9 @@ export default function PartnerHotel() {
   })
 
   const [image, setImage] = useState(null)
+  let hasError = false
 
-  const [error, setError] = useState({
+  const [errorMessage, setErrorMessage] = useState({
     imageValidation: '',
     titleValidation: '',
     contentValidation: '',
@@ -58,14 +59,18 @@ export default function PartnerHotel() {
       const reader = new FileReader();
       reader.onload = () => {
         setImage(reader.result);
+        setFormData((prevState) => ({
+          ...prevState,
+          title_icon: reader.result.toString(),
+        }))
       };
       reader.readAsDataURL(droppedFile);
-      setError((prevState) => ({
+      setErrorMessage((prevState) => ({
         ...prevState,
         imageValidation: '',
       }))
     } else {
-      setError((prevState) => ({
+      setErrorMessage((prevState) => ({
         ...prevState,
         imageValidation: 'Files must be in jpg or png',
       }))
@@ -85,6 +90,10 @@ export default function PartnerHotel() {
       const reader = new FileReader();
       reader.onload = () => {
         setImage(reader.result);
+        setFormData((prevState) => ({
+          ...prevState,
+          title_icon: reader.result.toString(),
+        }))
       };
       reader.readAsDataURL(file);
     }
@@ -96,12 +105,6 @@ export default function PartnerHotel() {
 
   const ImageUploader = () => {
     const fileInputRef = useRef(null);
-
-    // const handleFileChange = (e) => {
-    //   const selectedFile = e.target.files[0];
-    //   // Lakukan sesuatu dengan file yang dipilih
-    //   console.log('File yang dipilih:', selectedFile);
-    // };
 
     return (
       <div>
@@ -123,7 +126,7 @@ export default function PartnerHotel() {
           {image ? <img src={image} alt="Uploaded" /> : <p>Drag &amp; drop an image or Choose a File </p>}
         </div>
         <div className="form-control-message form-control-message--error">
-          {error.imageValidation}
+          {errorMessage.imageValidation}
         </div>
       </div>
     );
@@ -166,47 +169,59 @@ export default function PartnerHotel() {
       ...formData
     }
 
-    console.log(formDataCopy);
-
-    const { ok: okStore, error: errorStore } = await callAPI('/blog/store', 'POST', formDataCopy, true)
-    if (okStore) {
-      router.push(`/admin/blog`)
-      console.log('Success')
-    }
-    else {
-      console.log(errorStore)
-    }
-
     if (image == null || image === '') {
-      error.imageValidation = 'Image Required'
+      errorMessage.imageValidation = 'Image Required'
+      hasError = true
     } else {
-      error.imageValidation = ''
+      errorMessage.imageValidation = ''
     }
 
-    if (title === '' || title == null) {
-      error.titleValidation = 'Title is required';
+    if (formData.title == null || formData.title === '') {
+      errorMessage.titleValidation = 'Title is required';
+      hasError = true
     } else {
-      error.titleValidation = '';
+      errorMessage.titleValidation = '';
     }
 
-    if (!content || content === '') {
-      error.contentValidation = 'Content is required';
+    if (formData.content == null || formData.content === '') {
+      errorMessage.contentValidation = 'Content is required';
+      hasError = true
     } else {
-      error.contentValidation = '';
+      errorMessage.contentValidation = '';
     }
 
-    if (id_blog_category === '') {
-      error.categoryValidation = 'Category is required';
+    if (formData.id_blog_category == null || formData.id_blog_category === '') {
+      errorMessage.categoryValidation = 'Category is required';
+      hasError = true
     } else {
-      error.categoryValidation = '';
+      errorMessage.categoryValidation = '';
     }
 
-    setError({
-      contentValidation: error.contentValidation,
-      imageValidation: error.imageValidation,
-      titleValidation: error.titleValidation,
-      categoryValidation: error.categoryValidation
+    setErrorMessage({
+      contentValidation: errorMessage.contentValidation,
+      imageValidation: errorMessage.imageValidation,
+      titleValidation: errorMessage.titleValidation,
+      categoryValidation: errorMessage.categoryValidation
     })
+
+    if (!hasError) {
+      hasError = false
+    }
+
+    console.log('Submit Data : ', formDataCopy);
+    console.log('Error : ', hasError);
+
+
+    if (!hasError) {
+      const { ok: okStore, error: errorStore } = await callAPI('/blog/store', 'POST', formDataCopy, true)
+      if (okStore) {
+        router.push(`/admin/blog`)
+        console.log('Success')
+      }
+      else {
+        console.log(errorStore)
+      }
+    }
   }
 
   if (okCategory) {
@@ -224,7 +239,7 @@ export default function PartnerHotel() {
                         <label htmlFor="title" className="admin-blog__edit-header__detail-label">Title</label>
                         <input type="text" onChange={onMutate} name="title" id="title" className="admin-blog__edit-header__detail-input" />
                         <div className="form-control-message form-control-message--error">
-                          {error.titleValidation}
+                          {errorMessage.titleValidation}
                         </div>
                       </div>
                       <div className="admin-blog__edit-header__detail-group">
@@ -236,7 +251,7 @@ export default function PartnerHotel() {
                           ))}
                         </select>
                         <div className="form-control-message form-control-message--error">
-                          {error.categoryValidation}
+                          {errorMessage.categoryValidation}
                         </div>
                       </div>
                     </div>
@@ -265,7 +280,7 @@ export default function PartnerHotel() {
                     }}
                   />
                   <div className="form-control-message form-control-message--error">
-                    {error.contentValidation}
+                    {errorMessage.contentValidation}
                   </div>
                   <div className="admin-blog__edit-footer">
                     <div className="admin-blog__edit-footer__attatchment">
