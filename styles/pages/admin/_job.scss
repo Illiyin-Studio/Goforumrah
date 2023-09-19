@@ -1,0 +1,76 @@
+.admin-job{
+    &__post-btn{
+        display: flex;
+        gap: toRem(12);
+        padding: toRem(12) toRem(24);
+        background-color: $white;
+        border: 2px solid $green-01;
+        border-radius: 10px;
+        color: $neutral-primary;
+        font-weight: $font-weight-bold;
+    }
+
+    &__post-table{
+        border-collapse: separate;
+        border-spacing: 1px;
+        background: transparent;
+
+        &-wrapper{
+            display: flex;
+            flex-direction: column;
+            gap: toRem(8);
+
+            &--row{
+                display: flex;
+                gap: toRem(4);
+                align-items: center;
+            }
+        }
+
+        &-name{
+            color: $neutral-primary;
+            @extend .fs-xl;
+            font-weight: 600;
+        }
+
+        &-id{
+            color: $neutral-primary;
+            font-weight: 400;
+        }
+
+        &-role{
+            padding: toRem(4) toRem(16);
+            background-color: $green-06;
+            border: 1px solid $green-01;
+            border-radius: 30px;
+            color: $green-01;
+            font-weight: 500;
+        }
+
+        &-location{
+            color: $neutral-subtle;
+            font-weight: 400;
+        }
+
+        &-list{
+            border: 0;
+            box-shadow: 0 0 0 1px $neutral-input;
+            border-radius: toRem(16);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            &>td {
+                padding: toRem(24);
+                border: 0;
+                white-space: nowrap;
+            }
+        }
+
+        &>tbody{
+            display: flex;
+            flex-direction: column;
+            gap: toRem(16);
+        }
+    }
+}
