@@ -227,9 +227,14 @@ interface HotelLayoutPhotosProps {
 
 const HotelLayoutPhotos = (props: HotelLayoutPhotosProps) => {
   const {photos, remove} = props
+  const [removeImage, setRemoveImage] = useState(remove);
+
   return(
-    <>
-      <BlurPlaceholderImage src={photos || placeholder} className="admin-partner__detail-hotel__image" alt="" width={123} height={123} />
-    </>
+    <div className="admin-partner__detail-hotel__image">
+      <BlurPlaceholderImage src={photos || placeholder} className="admin-partner__detail-hotel__image-src" alt="" width={123} height={123} />
+      <button className="admin-partner__detail-hotel__image-button" type="button" onClick={() => setRemoveImage(true)}>
+        <SVGIcon src={Icons.Cancel} height={24} width={24} />
+      </button>
+    </div>
   )
 }
