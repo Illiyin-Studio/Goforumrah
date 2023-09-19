@@ -317,6 +317,8 @@ const ExportModal = () => {
             'Content-Type': 'multipart/form-data',
           },
           onUploadProgress: (event) => {
+            // console.log(event.loaded);
+            // console.log(event.total);
             const progress = (event.loaded / event.total) * 100;
             setProggresBar(Math.floor(progress));
           },
