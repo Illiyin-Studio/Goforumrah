@@ -120,7 +120,13 @@ export default function PartnerHotel() {
                 </div>
 
                 <div className="admin-blog__list">
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', height: `calc((123.33px * ${postPerPage} ) + 1rem * ${postPerPage - 1})` }}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '1rem',
+                      height: `calc(100vh - 100px)`
+                    }}>
                     {blogLoading ? (
                       <div className="text-center">Loading...</div>
                     ) : (!filteredBlogs.length ? (
@@ -171,7 +177,15 @@ const Blog = ({ title, category, thumbnail, published, status, blog_id, okCatego
         <div className="admin-blog__list-item__header">
           <BlurPlaceholderImage className="admin-blog__list-item__header-image" alt="profilePhoto" src={thumbnail} width={80} height={80} />
           <div>
-            <p className="admin-blog__list-item__header-title">{title}</p>
+            <p className="admin-blog__list-item__header-title"
+              style={{
+                display: '-webkit-box',
+                WebkitLineClamp: '2',
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+              }}
+            >{title}</p>
 
             {dataCategory.map(item => (
               category === item.id_blog_category && (
