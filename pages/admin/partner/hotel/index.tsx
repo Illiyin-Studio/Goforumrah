@@ -19,23 +19,44 @@ import { number } from "yup"
 
 
 export default function PartnerHotel() {
-  // Proggres Bar
-  const [proggresBar, setProggresBar] = useState(0)
+
+  // Proggres Bar 
+
+  const [showExportDropdown, setShowExportDropdown] = useState<boolean>(false)
+  const [isPopupOpen, setPopupOpen] = useState<boolean>(false);
+  const [proggresBar, setProggresBar] = useState<number>(0);
+  const [file, setFile] = useState(null);
+  const [fileUrl, setFileUrl] = useState(null);
 
   const handleFile = (event) => {
+    const selectedFile = event.target.files[0];
+    setFile(selectedFile);
 
     const formdata = new FormData();
+    formdata.append('file', selectedFile);
+
     axios.post('/admin/partner/hotel', formdata, {
       headers: {
         "Content-Type": "multipart/form-data"
       },
       onUploadProgress: event => {
-        console.log(event.loaded)
-        setProggresBar(Math.floor(100 * event.loaded) / 100)
+        // console.log(event.loaded)
+        // console.log(event.total)
+        const progress = (event.loaded / event.total) * 100;
+        setProggresBar(Math.floor(progress))
       }
     }).then(res => console.log("SUCCESS!", res))
       .catch(err => console.log("ERROR!", err))
   }
+
+  const handleExportShow = () => {
+    setShowExportDropdown((prevCondition) => {
+      return !prevCondition;
+    });
+  }
+
+  // Proggres Bar
+
 
   const router = useRouter();
   // Retrive Data from API
@@ -51,9 +72,11 @@ export default function PartnerHotel() {
     'Not Active': [],
     'Declined': []
   });
+
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
+
   const [dataHotel, setDataHotel] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -158,24 +181,16 @@ export default function PartnerHotel() {
             <PartnerSummary />
             <div className="admin-partner__wrapper">
               <div className="custom-dropdown">
-                <div onClick={() => setShowActionDropdown(true)} className="custom-dropdown-toggle admin-partner__table-dropdown--hotel">
+                <div onClick={handleExportShow} className="custom-dropdown-toggle admin-partner__table-dropdown--hotel">
                   <SVGIcon src={Icons.More} width={20} height={20} className="" />
                 </div>
-                <DropdownMenu show={showActionDropdown} setShow={setShowActionDropdown} className="admin-booking-hotel__header-dropdown-menu custom-dropdown-menu__partner-hotel" style={{ marginTop: 5, marginLeft: -110, width: 155 }}>
+                <DropdownMenu show={showExportDropdown} setShow={setShowExportDropdown} className="admin-booking-hotel__header-dropdown-menu custom-dropdown-menu__partner-hotel" style={{ marginTop: 5, marginLeft: -110, width: 155 }}>
                   <div className="custom-dropdown-menu__options">
-                    <div className="progress" style={{ height: "4px", borderRadius: "0" }}>
-                      <div className="progress-bar progress-bar-stripped progress-bar-animated"
-                        role="proggresbar" aria-label="proggresbar" aria-valuenow={proggresBar}
-                        aria-valuemin={0} aria-valuemax={100} style={{ width: `${proggresBar}%`, backgroundColor: "#1cb78d" }}
-                      >
-                      </div>
-                    </div>
-                    <label htmlFor="ImportData" className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                    <label className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly" data-bs-toggle="modal" data-bs-target="#export-modal">
                       <div className="admin-booking-hotel__dropdown-menu-option-details">
                         <SVGIcon src={Icons.File} width={20} height={20} className="" />
                         <p>Import</p>
                       </div>
-                      <input type="file" id="ImportData" onChange={handleFile} hidden />
                     </label>
                   </div>
                 </DropdownMenu>
@@ -218,10 +233,6 @@ export default function PartnerHotel() {
                     </div>
                   </DropdownMenu>
                 </div>
-                {/* <button type="button" className="btn btn-sm btn-success">
-                  Add Hotel
-                  <SVGIcon src={Icons.Plus} width={20} height={20} className="" />                
-                </button> */}
               </div>
               <div className="admin-partner__content">
                 <table className="admin-partner__table">
@@ -279,10 +290,112 @@ export default function PartnerHotel() {
             </div>
           </nav>
         </div>
+        <ExportModal />
       </AdminLayout >
     </Layout >
+
   )
 }
+
+const ExportModal = () => {
+
+  const [proggresBar, setProggresBar] = useState<number>(0);
+  const [file, setFile] = useState<File | null>(null);
+  const [fileUrl, setFileUrl] = useState<string | null>(null);
+
+  const handleFile = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedFile = event.target.files?.[0];
+    if (selectedFile) {
+      setFile(selectedFile);
+
+      const formdata = new FormData();
+      formdata.append('file', selectedFile);
+
+      axios
+        .post('/admin/partner/hotel', formdata, {
+          headers: {
+            'Content-Type': 'multipart/form-data',
+          },
+          onUploadProgress: (event) => {
+            const progress = (event.loaded / event.total) * 100;
+            setProggresBar(Math.floor(progress));
+          },
+        })
+        .then((res) => {
+          console.log('SUCCESS!', res);
+          setFileUrl(URL.createObjectURL(selectedFile)); // Set URL file preview
+          // Jika berhasil diunggah, set URL file untuk menampilkan preview jika itu adalah gambar
+        })
+        .catch((err) => {
+          console.log('ERROR!', err);
+        });
+    }
+  };
+
+  return (
+    <div className="modal fade" id="export-modal" tabIndex={-1} aria-labelledby="exportModalLabel" aria-hidden="true">
+      <div className="modal-dialog cancelation__modal admin-partner__modal-block">
+        <div className="modal-content admin-partner__add-modal-content">
+          <div className="admin-partner__modal-block-wrapper">
+            <div className="admin-partner__modal-block-content">
+              <div className="admin-partner__modal-block-image">
+                {fileUrl ? (
+                  fileUrl.startsWith('blob:') ? (
+                    <a href={fileUrl} target="_blank" rel="noopener noreferrer">
+                      {fileUrl}
+                    </a>
+                  ) : (
+                    <h5>Failed, Try Again</h5>
+                  )
+                ) : (
+                  <div>
+                    <SVGIcon src={Icons.File} width={48} height={48} color="#1cb78d" />
+                  </div>
+                )}
+              </div>
+              <div className="admin-partner__modal-block-caption">
+                <h3>
+                  {proggresBar > 99 ? "Upload Successfully" : "Upload your file here"}
+                </h3>
+              </div>
+              <div className="admin-partner__modal-progress">
+                <div className="progress" style={{ height: "16px", borderRadius: "16px", width: "100%" }}>
+                  <div className="progress-bar progress-bar-stripped progress-bar-animated"
+                    role="proggresbar" aria-label="proggresbar" aria-valuenow={proggresBar}
+                    aria-valuemin={0} aria-valuemax={100} style={{ width: `${proggresBar}%`, backgroundColor: "#1cb78d" }}
+                  >
+                  </div>
+                </div>
+                <h6>{`${proggresBar}%`}</h6>
+              </div>
+              <label htmlFor="ImportData" className="admin-partner__upload-area">
+                <div className="admin-booking-hotel__dropdown-menu-option-details">
+                  <SVGIcon src={Icons.Upload} width={20} height={20} className="" />
+                  <p className="text-black">
+                    Browse File
+                  </p>
+                </div>
+                <input type="file" id="ImportData" onChange={handleFile} hidden />
+              </label>
+            </div>
+            <div className="admin-partner__modal-edit-action">
+              <div className="admin-partner__popup-button-bar">
+                <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--outline-green">
+                  Cancel
+                </button>
+                <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--fill-green">
+                  Confirm
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  )
+}
+
 const PartnerSummary = () => {
   const [partnerData, setPartnerData] = useState(null);
 

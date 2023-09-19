@@ -1572,15 +1572,97 @@
       color: $danger-main;
     }
   }
-  &__add-modal-content{
-    background-color: $white;
-    border-radius: 16px;
-    padding: toRem(24);
-    height: 90vh;
-    overflow-y: auto;
+   
+  // modal block
 
-    &::-webkit-scrollbar{
-      display: none;
-    }
+  &__upload-area {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #000000;
+      cursor: pointer;
+      border-radius: toRem(16);
+      border: toRem(2) solid $green-01;
+      height: toRem(60);
+      width: 100%;
   }
+
+    &__modal-block {
+      max-width: toRem(604) !important;
+      width: 100% !important;
+  
+      &-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: toRem(40);
+      }
+    }
+
+    &__modal-progress {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: toRem(12);
+      width: 100%;
+
+    }
+  
+    &__add-modal-content {
+      background-color: $white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      overflow-y: auto;
+  
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  
+    &__modal-edit-form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: toRem(16);
+    }
+  
+    &__popup-edit-input {
+      display: flex;
+      flex-direction: column;
+      gap: toRem(8);
+    }
+  
+    &__popup-edit-addres {
+      grid-column: 1 / -1;
+    }
+  
+    &__popup-button-bar {
+      display: flex;
+      gap: toRem(24);
+      justify-content: flex-end;
+    }
+  
+    &__modal-block-image {
+      padding: 0.75rem;
+      background: #55c9a810;
+      border-radius: 7.5rem;
+    }
+  
+    &__modal-block-content {
+      padding: toRem(32) toRem(24) 0 toRem(24);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: toRem(32);
+    }
+  
+    &__modal-block-caption {
+      display: flex;
+      flex-direction: column;
+      gap: toRem(16);
+      align-items: center
+    }
+  
+    &__modal-block-paragraph {
+      @extend .fs-lg;
+      font-weight: 400;
+    }
 }
