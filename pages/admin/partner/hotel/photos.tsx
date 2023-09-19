@@ -20,8 +20,10 @@ export default function PartnerHotelDetail()  {
   const [hotelData, setHotelData] = useState(null);
   const [hotelLoading, setHotelLoading] = useState(true);
   const [hotelError, setHotelError] = useState(null);
-  const [enableRemovePhoto, setEnableRemovePhoto] = useState<boolean>(false);
 
+  const [formDataPhotosDelete, setFormDataPhotosDelete] = useState({
+    id_hotel_layout_photo: []
+  });
   
   const [selectedRoom, setSelectedRoom] = useState(null); // Step 1: Create state for selected room
   const inputFileRef = useRef(null); // Create a ref for the input file
@@ -64,6 +66,60 @@ export default function PartnerHotelDetail()  {
       inputFileRef.current.click();
     }
   };
+  
+  // Function to toggle the 'remove' state of a room
+  const toggleRemoveState = (roomName) => {
+    // Create a copy of the hotel data to avoid mutating the original state
+    const updatedHotelData = { ...hotelData };
+
+    // Find the room by name in the copied data
+    const roomToUpdate = updatedHotelData[roomName];
+
+    // Toggle the 'remove' state for the room
+    roomToUpdate.forEach((room) => {
+      room.remove = !room.remove;
+    });
+
+    // Update the state with the modified data
+    setHotelData(updatedHotelData);
+  };
+
+  // Function to handle the "Save" button click
+  const handleSaveClick = (roomName) => {
+    // Toggle the 'remove' state to hide the "Save" button and show "Remove" and "Add Photos" buttons
+    toggleRemoveState(roomName);
+  };
+
+  // Function to handle adding photo IDs to formDataPhotosDelete
+  const addToFormDataPhotosDelete = (photoId) => {
+    // Create a copy of the current formDataPhotosDelete
+    const updatedFormDataPhotosDelete = { ...formDataPhotosDelete };
+
+    // Add the photoId to the array
+    updatedFormDataPhotosDelete.id_hotel_layout_photo.push(photoId);
+
+    // Update the state with the modified object
+    setFormDataPhotosDelete(updatedFormDataPhotosDelete);
+    console.log("updatedFormDataPhotosDelete", updatedFormDataPhotosDelete);
+  };
+
+  // Function to reset formDataPhotosDelete
+  const resetFormDataPhotosDelete = () => {
+    setFormDataPhotosDelete({
+      id_hotel_layout_photo: []
+    });
+  };
+
+  const handleSubmitDelete = async (event) => {
+    const { status, data, ok, error } = await callAPI('/hotel-layout-photo/delete-v2', 'POST', formDataPhotosDelete, true)
+    console.log(status, data, ok, error);
+    if (ok) {
+      fetchHotelData();
+      console.log("success api handle submit admin partner layout photo delete", status, data, ok, error);
+    } else {
+      console.log("fail to handle submit post api admin partner layout photo delete", status, data, ok, error);
+    }
+  };
       
   console.log("hotelData", hotelData)
 
@@ -81,32 +137,28 @@ export default function PartnerHotelDetail()  {
                       <h5>{roomName}</h5>
                       <div className="admin-partner__photos">
                         {rooms.map((room, index) => {        
-                          // const [enableRemovePhoto, setEnableRemovePhoto] = useState<boolean>(false);
                           return(
                             <>
                               <div className="admin-partner__photos-header">
                                 <p className="admin-partner__photos-header-title">
                                   {room.room_type}            
                                 </p>
-                                <div className="admin-partner__photos-header-buttons">                                  
-                                  {!enableRemovePhoto && (
+                                <div className="admin-partner__photos-header-buttons">
+                                  {/* Show "Remove" and "Add Photos" buttons if 'remove' state is not active */}
+                                  {room.remove ? (
+                                    <button type="button" className="btn btn-outline-success"  onClick={() => { toggleRemoveState(roomName); handleSubmitDelete(event); }}>Save</button>
+                                  ) : (
                                     <>
-                                      <button type="button" className="btn btn-outline-danger" onClick={() => setEnableRemovePhoto(true)}>Remove Photos</button>
+                                      <button type="button" className="btn btn-outline-danger" onClick={() => toggleRemoveState(roomName)}>Remove</button>
                                       <button type="button" className="btn btn-outline-success" onClick={() => handleAddPhotosClick(room)}>Add Photos</button>
-                                    </>
-                                  )}
-                                  {enableRemovePhoto && (
-                                    <>                                  
-                                      <button type="button" className="btn btn-outline-success" onClick={() => setEnableRemovePhoto(false)}>Save</button>
                                     </>
                                   )}
                                 </div>
                               </div>
                               <div className="admin-partner__photos-list">
                                 {room.hotel_layout_photo?.slice(0, 5).map((photo, photoIndex) => {
-
                                     return(
-                                      <HotelLayoutPhotos photos={photo?.photo || ''} remove={enableRemovePhoto} key={photoIndex} />
+                                      <HotelLayoutPhotos photos={photo?.photo || ''} remove={room.remove} key={photoIndex} onRemoveClick={() => addToFormDataPhotosDelete(photo.id_hotel_layout_photo)}/>
                                     )
                                   }
                                 )}
@@ -128,14 +180,7 @@ export default function PartnerHotelDetail()  {
           </div>
         </div>      
       </AdminLayout>
-      {selectedRoom && (
-        <PartnerPhotosForm
-          idHotelLayout={selectedRoom.id_hotel_layout}
-          totalPhotos={selectedRoom.hotel_layout_photo.length}
-          inputFileRef={inputFileRef} 
-          onActionForm={onActionForm}
-        />
-      )}
+      <PartnerPhotosForm idHotelLayout={selectedRoom?.id_hotel_layout} totalPhotos={selectedRoom?.hotel_layout_photo.length} inputFileRef={inputFileRef} onActionForm={onActionForm}/>
     </Layout>
   )
 }
@@ -147,7 +192,6 @@ const PartnerPhotosForm = ({idHotelLayout, totalPhotos, inputFileRef, onActionFo
 
   // Initialize formData as an empty array
   const [formData, setFormData] = useState({
-    id_hotel_layout: idHotelLayout || null,
     photos: []
   });
 
@@ -164,7 +208,7 @@ const PartnerPhotosForm = ({idHotelLayout, totalPhotos, inputFileRef, onActionFo
     
     // Calculate the maximum number of images allowed
     const maxImages = 5 - totalPhotos;
-    console.log("maxImages", maxImages)
+    // console.log("maxImages", maxImages)
     
     for (let i = 0; i < files.length && i < maxImages; i++) {
       const file = files[i];
@@ -209,13 +253,15 @@ const PartnerPhotosForm = ({idHotelLayout, totalPhotos, inputFileRef, onActionFo
     if (formData.photos.length <= maxImages) {
       handleSubmit(event);
     }
+    console.log("formData : ", formData)
   }, [formData.photos]);
 
   const handleSubmit = async (event) => {
-    const { status, data, ok, error } = await callAPI('/hotel-layout-photo/store', 'POST', formData, true)
+    const { status, data, ok, error } = await callAPI('/hotel-layout-photo/store', 'POST', {id_hotel_layout: idHotelLayout,...formData}, true)
     console.log(status, data, ok, error);
     if (ok) {
       console.log("success api handle submit admin partner layout photo store", status, data, ok, error);
+      console.log("formData submited ", formData)
       // Call onActionForm to refetch hotel data and scroll to the top
       onActionForm();
     } else {
@@ -240,15 +286,28 @@ const PartnerPhotosForm = ({idHotelLayout, totalPhotos, inputFileRef, onActionFo
 interface HotelLayoutPhotosProps {
   photos: string
   remove: boolean
+  onRemoveClick: () => void
 }
 
 const HotelLayoutPhotos = (props: HotelLayoutPhotosProps) => {
-  const {photos, remove} = props  
+  const {photos, remove, onRemoveClick} = props  
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    // Reset the 'show' state whenever new data is fetched
+    setShow(false);
+  }, [photos]); // Add 'photos' as a dependency to the useEffect
+
+  const handleClick = () => {
+    setShow(!show);
+    // Call the onRemoveClick function to handle removal
+    onRemoveClick();
+  };
 
   return(
-    <div className="admin-partner__detail-hotel__image">
+    <div className={`admin-partner__detail-hotel__image ${show ? 'd-none':''}`}>
       <BlurPlaceholderImage src={photos || placeholder} className="admin-partner__detail-hotel__image-src" alt="" width={123} height={123} />
-      <button className={`admin-partner__detail-hotel__image-button ${remove ? 'show':''}`} type="button">
+      <button className={`admin-partner__detail-hotel__image-button ${remove ? 'show':''}`} onClick={handleClick} type="button">
         <SVGIcon src={Icons.Cancel} height={24} width={24} />
       </button>
     </div>
