@@ -77,13 +77,15 @@ export default function PartnerHotel() {
   const { loading: loadingCategory, data: dataCategory, ok: okCategory, error: errorCategory } = useFetch('/blog-category/show', 'POST')
 
   if (blogOk && okCategory) {
-    const filteredBlogs = blogData.filter((item) => {
-      return (
-        selectedTab === 'All' || item.featured === tabs[selectedTab]
-      ) && (
-          search.toLocaleLowerCase() === '' || item.title.toLowerCase().includes(search)
-        );
-    })
+    const filteredBlogs = blogData
+      .filter((item) => {
+        return (
+          selectedTab === 'All' || item.featured === tabs[selectedTab]
+        ) && (
+            search.toLocaleLowerCase() === '' || item.title.toLowerCase().includes(search)
+          );
+      })
+      .sort((a, b) => moment(b.datetime).diff(moment(a.datetime)));
 
     const currentFilteredBlogs = filteredBlogs.slice(indexOfFirstPost, indexOfLastPost)
 
