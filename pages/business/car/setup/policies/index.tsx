@@ -32,48 +32,40 @@ const setPolicies = () => {
                   <div className='car-dashboard__content-form car-dashboard__content-form--column'>
                     <div className="car-dashboard__step-card row">
                       <div className='col-xl-6 col-lg-6 col-md-12 col-sm-12'>
-                        <div className="car-dashboard__step-card--page">
+                        <Link href={'policies/company'} className="car-dashboard__step-card--page">
                           <div className="car-dashboard__step-card--left">
                             <BlurPlaceholderImage className='' alt='image' src={iconUpload} width={40} height={40} />
                             <p className='car-dashboard__step-card--title'>Company Details</p>
                           </div>
-                          <Link href={"/business/book-transfer/car-finishing/"}>
-                            <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
-                          </Link>
-                        </div>
+                          <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
+                        </Link>
                       </div>
                       <div className='col-xl-6 col-lg-6 col-md-12 col-sm-12'>
-                        <div className="car-dashboard__step-card--page">
+                        <Link href={'policies/insurance'} className="car-dashboard__step-card--page">
                           <div className="car-dashboard__step-card--left">
                             <BlurPlaceholderImage className='' alt='image' src={iconCompany} width={40} height={40} />
                             <p className='car-dashboard__step-card--title'>Insurance Document</p>
                           </div>
-                          <Link href={"/business/book-transfer/car-finishing/"}>
-                            <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
-                          </Link>
-                        </div>
+                          <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
+                        </Link>
                       </div>
                       <div className='col-xl-6 col-lg-6 col-md-12 col-sm-12'>
-                        <div className="car-dashboard__step-card--page">
+                        <Link href={'policies/individual-identification'} className="car-dashboard__step-card--page">
                           <div className="car-dashboard__step-card--left">
                             <BlurPlaceholderImage className='' alt='image' src={iconCompany} width={40} height={40} />
                             <p className='car-dashboard__step-card--title'>Individual Identification Document</p>
                           </div>
-                          <Link href={"/business/book-transfer/car-finishing/"}>
-                            <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
-                          </Link>
-                        </div>
+                          <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
+                        </Link>
                       </div>
                       <div className='col-xl-6 col-lg-6 col-md-12 col-sm-12'>
-                        <div className="car-dashboard__step-card--page">
+                        <Link href={'policies/company-identification'} className="car-dashboard__step-card--page">
                           <div className="car-dashboard__step-card--left">
                             <BlurPlaceholderImage className='' alt='image' src={iconCompany} width={40} height={40} />
                             <p className='car-dashboard__step-card--title'>Company Identification Details</p>
                           </div>
-                          <Link href={"/business/book-transfer/car-finishing/"}>
-                            <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
-                          </Link>
-                        </div>
+                          <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
+                        </Link>
                       </div>
                     </div>
                   </div>
