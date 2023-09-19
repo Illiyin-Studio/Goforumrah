@@ -332,7 +332,7 @@ const ExportModal = () => {
   };
 
   return (
-    <div className="modal fade" id="export-modal" tabIndex={-1} aria-labelledby="exportModalLabel" aria-hidden="true">
+    <div className="modal fade admin-partner__modal--export" id="export-modal" tabIndex={-1} aria-labelledby="exportModalLabel" aria-hidden="true">
       <div className="modal-dialog cancelation__modal admin-partner__modal-block">
         <div className="modal-content admin-partner__add-modal-content">
           <div className="admin-partner__modal-block-wrapper">
@@ -352,7 +352,7 @@ const ExportModal = () => {
                   </div>
                 )}
               </div>
-              <div className="admin-partner__modal-block-caption">
+              <div className="admin-partner__modal-block-caption text-center">
                 <h3>
                   {proggresBar > 99 ? "Upload Successfully" : "Upload your file here"}
                 </h3>

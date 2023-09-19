@@ -1596,6 +1596,10 @@
    
   // modal block
 
+  &__modal--export {
+    padding: toRem(16) !important;
+  }
+
   &__upload-area {
       display: flex;
       justify-content: center;
