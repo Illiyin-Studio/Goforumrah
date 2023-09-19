@@ -324,7 +324,6 @@ const ExportModal = () => {
         .then((res) => {
           console.log('SUCCESS!', res);
           setFileUrl(URL.createObjectURL(selectedFile)); // Set URL file preview
-          // Jika berhasil diunggah, set URL file untuk menampilkan preview jika itu adalah gambar
         })
         .catch((err) => {
           console.log('ERROR!', err);
