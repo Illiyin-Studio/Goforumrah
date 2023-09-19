@@ -407,6 +407,11 @@
       border: none;
       outline: none;
       color: $danger;
+      display: none;
+
+      &.show{
+        display: block;
+      }
     }
   }
   &__detail-hotel__name{
