@@ -17,6 +17,16 @@ import moment from "moment"
 
 export default function PartnerHotel() {
 
+  // Retrive Data From API
+  const [blogData, setBlogData] = useState(null)
+  const [blogLoading, setBlogLoading] = useState(true)
+  const [blogOk, setBlogOk] = useState(false)
+
+  const [categoryData, setCategoryData] = useState(null)
+  const [categoryLoading, setCategoryLoading] = useState(true)
+  const [categoryOk, setCategoryOk] = useState(null)
+
+
   const [currentPage, setCurrentPage] = useState(1)
   const [postPerPage] = useState(4)
   const indexOfLastPost = currentPage * postPerPage
@@ -32,15 +42,42 @@ export default function PartnerHotel() {
 
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
 
+  const [blogToDelete, setBlogToDelete] = useState(null);
+
+
+  const openPopupDelete = (idBlog) => {
+    setBlogToDelete(idBlog);
+  };
+
+  const fetchBlogData = async () => {
+    try {
+      const { status, data, ok, error } = await callAPI('/blog/show', 'POST', true);
+      setBlogData(data)
+      setBlogLoading(false)
+      setBlogOk(true)
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const onActionForm = async () => {
+    fetchBlogData()
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  };
+
+  useEffect(() => {
+    if (blogData) return
+    fetchBlogData()
+  })
+
   useEffect(() => {
     setCurrentPage(1);
   }, [selectedTab]);
 
-  const { loading: loadingBlog, data: dataBlog, ok: okBlog, error: errorBlog } = useFetch('/blog/show', 'POST', null, false)
   const { loading: loadingCategory, data: dataCategory, ok: okCategory, error: errorCategory } = useFetch('/blog-category/show', 'POST')
 
-  if (okBlog && okCategory) {
-    const filteredBlogs = dataBlog.filter((item) => {
+  if (blogOk && okCategory) {
+    const filteredBlogs = blogData.filter((item) => {
       return (
         selectedTab === 'All' || item.featured === tabs[selectedTab]
       ) && (
@@ -82,12 +119,12 @@ export default function PartnerHotel() {
 
                 <div className="admin-blog__list">
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', height: `calc((123.33px * ${postPerPage} ) + 1rem * ${postPerPage - 1})` }}>
-                    {loadingBlog ? (
+                    {blogLoading ? (
                       <div className="text-center">Loading...</div>
                     ) : (!filteredBlogs.length ? (
                       <div className="text-center">Sorry, there aren't any blogs that match your filter.</div>
                     ) : currentFilteredBlogs.map(item => (
-                      <Blog okCategory={okCategory} dataCategory={dataCategory} blog_id={item.id_blog} key={item.id_blog} title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured} />
+                      <Blog okCategory={okCategory} dataCategory={dataCategory} blog_id={item.id_blog} key={item.id_blog} title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured} idBlogtoDelete={blogToDelete} openPopupDelete={openPopupDelete} onActionForm={onActionForm} />
                     )))}
                   </div>
                   {!!currentFilteredBlogs.length
@@ -104,7 +141,27 @@ export default function PartnerHotel() {
   }
 }
 
-const Blog = ({ title, category, thumbnail, published, status, blog_id, okCategory, dataCategory }) => {
+const Blog = ({ title, category, thumbnail, published, status, blog_id, okCategory, dataCategory, idBlogtoDelete, openPopupDelete, onActionForm }) => {
+
+  const handleSubmitDelete = async (event) => {
+    event.preventDefault();
+
+    console.log('ID to Delete', idBlogtoDelete);
+    const formDataDelete = {
+      id_blog: idBlogtoDelete,
+      soft_delete: 1,
+    };
+
+    const { status, data, ok, error } = await callAPI('/blog/store', 'POST', formDataDelete, true)
+    console.log(status, data, ok, error);
+    if (ok) {
+      console.log("Success", status, data, ok, error);
+      // Call the onActionForm callback here
+      onActionForm();
+    } else {
+      console.log(error);
+    }
+  }
 
   if (okCategory) {
     return (
@@ -142,11 +199,33 @@ const Blog = ({ title, category, thumbnail, published, status, blog_id, okCatego
           )}
         </div>
         <div className="admin-blog__list-item__action">
-          <button className="admin-blog__list-item__action-delete">
+          <button onClick={() => openPopupDelete(blog_id)} className="admin-blog__list-item__action-delete" data-bs-toggle="modal" data-bs-target="#deleteModal">
             <SVGIcon src={Icons.Trash} width={16} height={16} className="" />
           </button>
           <Link href={`/admin/blog/detail?id=${blog_id}`} className="btn btn-outline-success">Edit</Link>
         </div>
+
+        {/* Modal PopupDelete */}
+        <div className="modal fade" id="deleteModal" tabIndex={-1} aria-labelledby="deleteModalLabel" aria-hidden="true">
+          <div className="modal-dialog cancelation__modal">
+            <div className="modal-content cancelation__modal-body">
+              <div className="cancelation__modal-content">
+                <div className="cancelation__modal-image">
+                  <SVGIcon src={Icons.CircleCancel} width={48} height={48} />
+                </div>
+                <div className="cancelation__modal-text">
+                  <h3>Delete Room</h3>
+                  <p className="cancelation__modal-desc">Deleted rooms cannot be returned, do you really want to delete it ?</p>
+                </div>
+              </div>
+              <div className="cancelation__modal-footer">
+                <button data-bs-dismiss="modal" className="btn btn-lg btn-outline-secondary cancelation__modal-button">Cancel</button>
+                <button data-bs-dismiss="modal" onClick={handleSubmitDelete} className="btn btn-lg goform-button--fill-red cancelation__modal-button">Confirm Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        {/* End Modal PopupDelete */}
       </div >
     )
   }
