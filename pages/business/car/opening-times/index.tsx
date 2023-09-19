@@ -71,22 +71,22 @@ const ContentOpeningTime = () => {
                 <td>{d.Day}</td>
                 <td>
                   <div className='add-location__content-label--time'>
-                    <input type="text" placeholder='00:00' className="form-control goform-input goform-input__opening" id="workingTimeFrom" aria-describedby="workingTimeFromHelp" />
+                    <input type="text" placeholder='00:00' className="form-control goform-input goform-input__opening" id={`workingTimeFrom${d.Day}`} aria-describedby="workingTimeFromHelp" />
                   </div>
                 </td>
                 <td>
                   <div className='add-location__content-label--time'>
-                    <input type="text" placeholder='00:00' className="form-control goform-input goform-input__opening" id="workingTimeTo" aria-describedby="workingTimeFromHelp" />
+                    <input type="text" placeholder='00:00' className="form-control goform-input goform-input__opening" id={`workingTimeTo${d.Day}`} aria-describedby="workingTimeFromHelp" />
                   </div>
                 </td>
                 <td>
                   <div className="car-dashboard__radio">
-                    <input className="form-check-input" type="radio" name="24hourOption" id="hotelregRadio1" defaultValue="24hour" />
+                    <input className="form-check-input" type="radio" name={`24hourOption${d.Day}`} id={`24hourOption${d.Day}`} defaultValue="24hour" defaultChecked={true} />
                   </div>
                 </td>
                 <td>
                   <div className="car-dashboard__radio">
-                    <input className="form-check-input" type="radio" name="24hourOption" id="hotelregRadio2" defaultValue="closed" />
+                    <input className="form-check-input" type="radio" name={`24hourOption${d.Day}`} id={`closedOption${d.Day}`} defaultValue="closed" />
                   </div>
                 </td>
               </tr>
