@@ -19,7 +19,8 @@ export default function PartnerHotelDetail()  {
   //Retrive Data from API
   const [hotelData, setHotelData] = useState(null);
   const [hotelLoading, setHotelLoading] = useState(true);
-  const [hotelError, setHotelError] = useState(null);   
+  const [hotelError, setHotelError] = useState(null);
+  const [enableRemovePhoto, setEnableRemovePhoto] = useState<boolean>(false);
 
   
   const [selectedRoom, setSelectedRoom] = useState(null); // Step 1: Create state for selected room
@@ -63,8 +64,7 @@ export default function PartnerHotelDetail()  {
       inputFileRef.current.click();
     }
   };
-
-  
+      
   console.log("hotelData", hotelData)
 
   return (
@@ -74,30 +74,47 @@ export default function PartnerHotelDetail()  {
           <div className="container">    
             <div className="admin-partner__basic">   
               {Object.keys(hotelData).map((roomName) => {
-                const rooms = hotelData[roomName];
+                const rooms = hotelData[roomName];                                              
                 return (
                   <>
                     <div key={roomName} className="admin-partner__basic-card">      
                       <h5>{roomName}</h5>
                       <div className="admin-partner__photos">
-                        {rooms.map((room, index) => (
-                          <>
-                          <div className="admin-partner__photos-header">
-                            <p className="admin-partner__photos-header-title">
-                              {room.room_type}            
-                            </p>
-                            <div className="admin-partner__photos-header-buttons">
-                              <button type="button" className="btn btn-outline-danger">Remove Photos</button>
-                              <button type="button" className="btn btn-outline-success" onClick={() => handleAddPhotosClick(room)}>Add Photos</button>
-                            </div>
-                          </div>
-                          <div className="admin-partner__photos-list">
-                            {room.hotel_layout_photo?.slice(0, 5).map((photo, photoIndex) => (
-                              <HotelLayoutPhotos photos={photo?.photo || ''} remove={false} key={photoIndex} />
-                            ))}
-                          </div>
-                          </>
-                        ))}
+                        {rooms.map((room, index) => {        
+                          // const [enableRemovePhoto, setEnableRemovePhoto] = useState<boolean>(false);
+                          return(
+                            <>
+                              <div className="admin-partner__photos-header">
+                                <p className="admin-partner__photos-header-title">
+                                  {room.room_type}            
+                                </p>
+                                <div className="admin-partner__photos-header-buttons">                                  
+                                  {!enableRemovePhoto && (
+                                    <>
+                                      <button type="button" className="btn btn-outline-danger" onClick={() => setEnableRemovePhoto(true)}>Remove Photos</button>
+                                      <button type="button" className="btn btn-outline-success" onClick={() => handleAddPhotosClick(room)}>Add Photos</button>
+                                    </>
+                                  )}
+                                  {enableRemovePhoto && (
+                                    <>                                  
+                                      <button type="button" className="btn btn-outline-success" onClick={() => setEnableRemovePhoto(false)}>Save</button>
+                                    </>
+                                  )}
+                                </div>
+                              </div>
+                              <div className="admin-partner__photos-list">
+                                {room.hotel_layout_photo?.slice(0, 5).map((photo, photoIndex) => {
+
+                                    return(
+                                      <HotelLayoutPhotos photos={photo?.photo || ''} remove={enableRemovePhoto} key={photoIndex} />
+                                    )
+                                  }
+                                )}
+                              </div>
+                            </>
+                          )
+                        }
+                        )}
                       </div>
                     </div>    
                   </>  
@@ -226,10 +243,14 @@ interface HotelLayoutPhotosProps {
 }
 
 const HotelLayoutPhotos = (props: HotelLayoutPhotosProps) => {
-  const {photos, remove} = props
+  const {photos, remove} = props  
+
   return(
-    <>
-      <BlurPlaceholderImage src={photos || placeholder} className="admin-partner__detail-hotel__image" alt="" width={123} height={123} />
-    </>
+    <div className="admin-partner__detail-hotel__image">
+      <BlurPlaceholderImage src={photos || placeholder} className="admin-partner__detail-hotel__image-src" alt="" width={123} height={123} />
+      <button className={`admin-partner__detail-hotel__image-button ${remove ? 'show':''}`} type="button">
+        <SVGIcon src={Icons.Cancel} height={24} width={24} />
+      </button>
+    </div>
   )
 }

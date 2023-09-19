@@ -387,10 +387,31 @@
   }
   &__detail-hotel__image{
     border-radius: toRem(8);
-    object-fit: cover;
+    position: relative;
 
-    @include media-breakpoint-down(md){
-      width: 100%;      
+    &-src{
+      border-radius: toRem(8);
+      object-fit: cover;
+  
+      @include media-breakpoint-down(md){
+        width: 100%;      
+      }
+    }
+    &-button{
+      position: absolute;
+      padding: 0;
+      top: toRem(-12);
+      right: toRem(-12);
+      border-radius: toRem(50);
+      background: $neutral-light;
+      border: none;
+      outline: none;
+      color: $danger;
+      display: none;
+
+      &.show{
+        display: block;
+      }
     }
   }
   &__detail-hotel__name{
