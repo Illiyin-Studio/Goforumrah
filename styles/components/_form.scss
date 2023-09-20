@@ -248,7 +248,10 @@ label {
 
   &__opening {
     @include media-breakpoint-down(md) {
-      min-width: toRem(180);
+      min-width: toRem(80);
+    }
+    @include media-breakpoint-down(sm){
+      min-width: toRem(64);
     }
   }
 }

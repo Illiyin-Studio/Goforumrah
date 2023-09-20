@@ -81,6 +81,7 @@
   &__dropdown-menu-option {
     padding: toRem(12) toRem(16);
     color: $green-01;
+    cursor:  pointer !important;
   }
 
   &__content {
@@ -365,6 +366,7 @@
 
     &__dropdown-menu-option {
       padding: toRem(12) toRem(16);
+      cursor:  pointer !important;
 
       &-details {
         @include flex(row, center);
