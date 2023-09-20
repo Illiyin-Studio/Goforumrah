@@ -10,12 +10,22 @@
     gap: toRem(24);
     background: $white;
     border-radius: toRem(12);
+
+    @include media-breakpoint-down(xl-1) {
+      overflow: auto;
+    }
   }
 
   &__summary{
     display: grid;
     gap: toRem(16);
     grid-template-columns: repeat(3, 1fr);
+
+    @include media-breakpoint-down(lg) {
+        display: grid;
+        gap: toRem(16);
+        grid-template-columns: repeat(1, 1fr);
+    }
   }
   &__summary-box{
     display: flex;
@@ -1083,45 +1093,65 @@
     }
   }
   &__policies-wrap{
-    @include flex(column, stretch);
-    gap: toRem(16);
-    padding: toRem(16);
-    border: toRem(1) solid $neutral-separator;
-    border-radius: toRem(24);    
-    height: 100%;
+    max-width: toRem(772);
+    margin: 0 auto;
   }
-  &__policies-title{
-    font-size: $font-size-xl;
-    font-weight: $font-weight-bold;
-    color: $neutral-primary;
-  }
-  &__policies-schedule{
-    @include flex(row, center);
-    gap: toRem(8);
-    font-size: $font-size-lg;
-    font-weight: $font-weight-base;
-    color: $neutral-secondary;
+  &__policies-form {
+    padding: 1.5rem;
+    border-radius: 16px;
+    background-color: $white;
+    margin-bottom: 1.5rem;
 
-    &--time{
-      font-size: $font-size-lg;
-      font-weight: $font-weight-bold;
-      color: $neutral-primary;
+    &--row {
+      display: flex;
+      flex-direction: row;
     }
   }
-  &__policies-warning{
-    @include flex(row, flex-start);
-    gap: toRem(8);
-    font-size: $font-size-lg;
-    font-weight: $font-weight-base;
-    color: $neutral-secondary;    
+  &__policies-form-title {
+    @extend .fs-lg;
+    font-weight: 600;
+    color: $neutral-primary;
+    margin-bottom: 1.5rem;
   }
-  &__policies-policy{
-    font-size: $font-size-lg;
-    font-weight: $font-weight-base;
-    color: $neutral-secondary;    
+  &__policies-form-alert {
+    margin-bottom: 2rem;
   }
-  &__policies-button{
-    margin-top: auto;
+  &__policies-form-slice {
+    display: flex;
+    flex-direction: row;
+    margin-left: -.625rem;
+    margin-right: -.625rem;
+
+    // @include media-breakpoint-down(xs) {
+    //   flex-direction: column;
+    // }
+  }
+  &__policies-form-title {
+    @extend .fs-xl;
+    font-weight: 600;
+    color: $neutral-primary;
+    margin-bottom: .5rem;
+  }
+
+  &__policies-switch {
+    & span:last-child::before {
+      top: 2px;
+    }
+  }
+
+  &__policies-left-col {
+    margin-right: 1.5rem;
+  }
+
+  &__policies-child-title {
+    @extend .fs-xl;
+    font-weight: 600;
+    color: $neutral-primary;
+    margin-bottom: 1rem;
+  }
+
+  &__policies-child-label {
+    display: block;
   }
 
 
@@ -1690,4 +1720,4 @@
       @extend .fs-lg;
       font-weight: 400;
     }
-}
+  }
