@@ -10,10 +10,11 @@
   height: 86px;
 
   &--homepage{
-    @include media-breakpoint-down(md){
+    @include media-breakpoint-down(lg){
       flex-direction: column;
       height: unset;
-      border-radius: toRem(16);
+      border-radius: toRem(24);
+      padding: toRem(24);
     }
   }
 
@@ -169,6 +170,10 @@
     flex: 0 0 auto;
     width: 1px;
     background-color: $neutral-separator;
+    @include media-breakpoint-down(lg){
+      height: 1px;
+      width: 100%;
+    }
   }
 
   &__search-button {
@@ -179,22 +184,20 @@
     @include media-breakpoint-down(lg){
       padding-right: toRem(24);
       padding-left: toRem(24);
+      width: 100%;
     }
     @include media-breakpoint-down(md){
-      width: 100%;
     }
 
     &--text{
       display: block;
-      @include media-breakpoint-down(lg){
-        display: none;
-      }
+      
     }
     &--icon{
       display: none !important;
-      @include media-breakpoint-down(lg){
-        display: flex !important;
-      }
+      // @include media-breakpoint-down(lg){
+      //   display: flex !important;
+      // }
     }
   }
 

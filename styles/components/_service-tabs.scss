@@ -17,6 +17,11 @@
     outline: none;
     text-transform: capitalize;
 
+    @include media-breakpoint-down(lg){
+      flex-grow: 1;
+      justify-content: center;
+    }
+
     &:not(.active):hover,
     &:not(.active):active {
       background-color: shade-color($white, $btn-hover-bg-shade-amount);
@@ -26,6 +31,26 @@
     &.active {
       background-color: $primary;
       color: $white;
+
+      .service-tabs__button-text{
+        @include media-breakpoint-down(lg){
+          display: none;
+        }
+        @include media-breakpoint-down(md){
+          display: block;
+        }
+        @include media-breakpoint-down(xs-3){
+          display: none;
+        }
+      }
+    }
+
+    .service-tabs__button-text{
+      display: block;
+
+      @include media-breakpoint-down(md){
+        display: none;
+      }
     }
   }
 
