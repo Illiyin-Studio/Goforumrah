@@ -2,15 +2,25 @@ import Layout from "@/components/layout"
 import AdminLayout from "@/components/admin/layout"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
+import { BlurPlaceholderImage } from "@/components/elements/images"
+import { Images } from "@/types/enums"
 import Link from "next/link"
+import { useSession } from "next-auth/react"
+import { useRouter } from "next/router"
+import * as yup from "yup"
+import { yupResolver } from "@hookform/resolvers/yup"
+import { useState } from "react"
+import { RFHSelect } from "@/components/forms/fields"
+import alertInfo from '@/assets/images/alert_info.svg'
+import { useForm } from "react-hook-form"
 
 
 export default function PartnerHotelDetail()  {    
   return (
     <Layout>
       <AdminLayout pageTitle="Policies" enableBack={true}>
-        <div className="admin-partner__detail">      
-          <div className="container">    
+        <div className="admin-partner__detail">
+          <div className="container">
             <PartnerHotelEditBasic />
           </div>
         </div>
@@ -19,110 +29,217 @@ export default function PartnerHotelDetail()  {
   )
 }
 
-const PartnerHotelDetailHeader = () => {
-  return (
-    <div className="admin-partner__detail-header">
-      <div className="container">
-        <div className="admin-partner__detail-header-row">
-          <Link href="/admin/partner/hotel/edit" className="admin-partner__detail-header-back">
-            <SVGIcon src={Icons.ArrowLeft} className="admin-partner__detail-header-back--icon" width={20} height={20}/>
-            <h4 className="">Hotel Details</h4>
-          </Link>          
-          <div className="admin-partner__detail-header-buttons">            
-            <button type="button" className="btn btn-sm btn-success">Save</button>
-          </div>          
-        </div>
-      </div>
-    </div>
-  )
-}
-
 const PartnerHotelEditBasic = () => {
   return (
-    <form action="#" className="admin-partner__basic">      
-      <PartnerHotelEditName />      
-      <PartnerHotelEditButtons />      
-    </form>
+    <section className="admin-partner__basic">
+      <PartnerHotelPoliciesForm />                
+    </section>
   )
 }
 
+const PartnerHotelPoliciesForm = () => {
+  const { data: session, status } = useSession()
+  const router = useRouter()
+  const hotelId = router.query.hotelId
 
-const PartnerHotelEditName = () => {
-  return (
-    <>
-      <div className="admin-partner__policies">
-        <div className="admin-partner__basic-card">      
-          <p className="admin-partner__basic-card__title">Check - in/out Time</p>
-          <div className="admin-partner__policies-wrap">
-            <div className="admin-partner__policies-schedule">
-              <SVGIcon src={Icons.CircleTime} className="" width={20} height={20}/>
-              <p>Check-in Time : </p>
-              <p className="admin-partner__policies-schedule--time">2PM</p>
-            </div>
-            <div className="admin-partner__policies-schedule">
-              <SVGIcon src={Icons.CircleTime} className="" width={20} height={20}/>
-              <p>Check-in Time : </p>
-              <p className="admin-partner__policies-schedule--time">2PM</p>
-            </div>
-            <div className="admin-partner__policies-warning">
-              <SVGIcon src={Icons.Warning} className="" width={20} height={20}/>
-              <p>Guests are required to show a photo identification and credit card upon check-in</p>              
-            </div>
-          </div>
-          <Link href="#" className="btn btn-lg btn-outline-success">Edit</Link>
-        </div>                         
-        <div className="admin-partner__basic-card">      
-          <p className="admin-partner__basic-card__title">Policy</p>
-          <div className="admin-partner__policies-wrap">
-            <ul>
-              <li className="admin-partner__policies-policy">
-                Cancellation and prepayment policies vary according to accommodation type. Please check what conditions may apply to each option when making your selection.
-              </li>
-            </ul>
-          </div>
-          <Link href="#" className="btn btn-lg btn-outline-success admin-partner__policies-button">Edit</Link>
-        </div>                         
-        <div className="admin-partner__basic-card">      
-          <p className="admin-partner__basic-card__title">Cancellation/ Prepayment</p>
-          <div className="admin-partner__policies-wrap">
-            <ul>
-              <li className="admin-partner__policies-policy">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-              </li>
-            </ul>
-          </div>
-          <Link href="#" className="btn btn-lg btn-outline-success admin-partner__policies-button">Edit</Link>
-        </div>                         
+  const times = ['00:00', '00:30', '01:00', '01:30', '02:00', '02:30', '03:00', '03:30', '04:00', '04:30', '05:00', '05:30', '06:00', '06:30', '07:00', '07:30', '08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '12:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30', '22:00', '22:30', '23:00', '23:30']
+
+  const fieldShapes = {
+    cancellation: yup.string().required('Cancellation day is required'),
+    checkinFrom: yup.string().required('Check-in from time is required'),
+    checkinTo: yup.string().required('Check-in to time is required'),
+    checkoutFrom: yup.string().required('Check-out from time is required'),
+    checkoutTo: yup.string().required('Check-out to time is required'),
+  }
+
+  const schema = yup.object().shape(fieldShapes)
+
+  const [protectAgaints, setProtectAgaints] = useState<boolean>(false)
+  const [children, setChildren] = useState<boolean>(false)
+  const [pets, setPets] = useState<boolean>(false)
+
+  const [loading, setLoading] = useState<boolean>(false)
+  const [error, setError] = useState<string>()
+  const { register, control, handleSubmit, reset, formState: { errors, isValid }, getValues, setValue, clearErrors, setError: setFieldError } = useForm({ resolver: yupResolver(schema) })
+
+  return(
+    <form action="" className='admin-partner__policies-wrap'>
+      <div className='admin-partner__policies-form'>
+        <p className='admin-partner__policies-form-title'>Cancellation</p>
+        <div className='goform-group'>
+          <label htmlFor="propertyName" className="form-label goform-label">How many days in advance can guests cancel free of charge?</label>
+          <RFHSelect
+            register={register('cancellation')}
+            onChange={(e) => setValue('cancellation', e.target.value, { shouldValidate: true })}
+            error={errors.cancellation?.message.toString()}
+          >
+            <option value={''}>Day of arrival</option>
+            <option value={0.25}>6 Hours before check-In</option>
+            <option value={1}>1 Day before check-In</option>
+            <option value={2}>2 Day before check-In</option>
+            <option value={4}>3 Day before check-In</option>
+            <option value={7}>7 Day before check-In</option>
+            <option value={14}>14 Day before check-In</option>
+          </RFHSelect>
+        </div>
       </div>
-    </>
-  )
-}
 
-const PartnerHotelEditButtons = () => {
-  return(
-    <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
-        <Link href="/admin/partner/hotel/edit" className="btn btn-lg btn-outline-success">Cancel</Link>
-        <Link href="/admin/partner/hotel/edit" className="btn btn-lg btn-success">Save</Link>
-    </div>
-  )
-}
+      <div className='admin-partner__policies-form admin-partner__policies-form--row'>
+        <div className='admin-partner__policies-form-col admin-partner__policies-left-col'>
+          <p className='admin-partner__policies-form-title'>Protect Against Accidental Bookings</p>
+          <p className='admin-partner__policies-form-caption'>
+            To save you time handling accidental bookings, we automatically waive cancellation fees for guests who cancel within
+            the first 24 hours of a booking being made. You can change this period of time later in your property management
+            platform.
+          </p>
+        </div>
+        <div className='admin-partner__policies-form-col'>
+          <div className='goform-switches admin-partner__policies-switch'>
+            <input
+              checked={protectAgaints}
+              onChange={(e) => setProtectAgaints(e.target.checked)}
+              className='goform-switches__check' type="checkbox" id="protect-againts-checkbox" />
+            <label htmlFor="protect-againts-checkbox">
+              <span></span>
+              <span></span>
+            </label>
+          </div>
+          <div className="form-check form-switch">
+            {/* <input className="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckChecked" defaultChecked /> */}
+          </div>
+        </div>
+      </div>
 
-interface HotelAmenitiesItemProps {
-  name: string
-  available: boolean
-}
+      <div className='admin-partner__policies-slice row'>
+        <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+          <div className='admin-partner__policies-form'>
+            <p className='admin-partner__policies-form-title'>Check In</p>
+            <div className='goform-group'>
+              <label className="form-label goform-label">From :</label>
+              <RFHSelect
+                register={register('checkinFrom')}
+                onChange={(e) => setValue('checkinFrom', e.target.value, { shouldValidate: true })}
+                error={errors.checkinFrom?.message.toString()}
+              >
+                {times.map((time) => (
+                  <option key={time} value={time}>{time}</option>
+                ))}
+              </RFHSelect>
+            </div>
+            <div className='goform-group'>
+              <label className="form-label goform-label">To :</label>
+              <RFHSelect
+                register={register('checkinTo')}
+                onChange={(e) => setValue('checkinTo', e.target.value, { shouldValidate: true })}
+                error={errors.checkinTo?.message.toString()}
+              >
+                {times.map((time) => (
+                  <option key={time} value={time}>{time}</option>
+                ))}
+              </RFHSelect>
+            </div>
+          </div>
+        </div>
+        <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+          <div className='admin-partner__policies-form'>
+            <p className='admin-partner__policies-form-title'>Check Out</p>
+            <div className='goform-group'>
+              <label className="form-label goform-label">From :</label>
+              <RFHSelect
+                register={register('checkoutFrom')}
+                onChange={(e) => setValue('checkoutFrom', e.target.value, { shouldValidate: true })}
+                error={errors.checkoutFrom?.message.toString()}
+              >
+                {times.map((time) => (
+                  <option key={time} value={time}>{time}</option>
+                ))}
+              </RFHSelect>
+            </div>
+            <div className='goform-group'>
+              <label className="form-label goform-label">To :</label>
+              <RFHSelect
+                register={register('checkoutTo')}
+                onChange={(e) => setValue('checkoutTo', e.target.value, { shouldValidate: true })}
+                error={errors.checkoutTo?.message.toString()}
+              >
+                {times.map((time) => (
+                  <option key={time} value={time}>{time}</option>
+                ))}
+              </RFHSelect>
+            </div>
+          </div>
+        </div>
+      </div>
 
-const HotelAmenitiesItem = (props: HotelAmenitiesItemProps) => {
-  const {name, available} = props
-  return(
-    <label htmlFor={""} className="admin-partner__amenities-item">
-      {props.available &&
-        <SVGIcon src={Icons.Check} width={20} height={20} className="admin-partner__amenities-item--available" />      
-      }
-      {!props.available &&
-        <SVGIcon src={Icons.Cancel} width={20} height={20} className="admin-partner__amenities-item--unavailable" />      
-      }
-      <p>{name}</p>      
-    </label>
+      <div className='admin-partner__policies-form'>
+        <p className='admin-partner__policies-form-title admin-partner__policies-child-title'>Children</p>
+        <div className='goform-group row'>
+          <div className='col-xl-6 col-xl-offset-6 col-lg-6 col-md-12'>
+            <label htmlFor="contactName" className="form-label goform-label goform-label--text-bold admin-partner__policies-child-label">
+              Can you accommodate children? (You can specify the ages and prices later)
+            </label>
+            <div className="form-check form-check-inline">
+              <input
+                checked={children}
+                onChange={(e) => e.target.checked && setChildren(true)}
+                className="form-check-input" type="radio" name="children-option" id="children-option-yes" />
+              <label className="form-check-label" htmlFor="children-option-yes">Yes</label>
+            </div>
+            <div className="form-check form-check-inline">
+              <input
+                checked={!children}
+                onChange={(e) => e.target.checked && setChildren(false)}
+                className="form-check-input" type="radio" name="children-option" id="children-option-no" />
+              <label className="form-check-label" htmlFor="children-option-no">No</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className='admin-partner__policies-form'>
+        <p className='admin-partner__policies-form-title admin-partner__policies-child-title'>Pets</p>
+        <div className='goform-group row'>
+          <div className='col-xl-6 col-xl-offset-6 col-lg-6 col-md-12'>
+            <label htmlFor="contactName" className="form-label goform-label goform-label--text-bold admin-partner__policies-child-label">
+              Do you allow pets?
+            </label>
+            <div className="form-check form-check-inline">
+              <input
+                checked={pets}
+                onChange={(e) => e.target.checked && setPets(true)}
+                className="form-check-input" type="radio" name="pets-option" id="pets-option-yes" />
+              <label className="form-check-label" htmlFor="pets-option-yes">Yes</label>
+            </div>
+            <div className="form-check form-check-inline">
+              <input
+                checked={!pets}
+                onChange={(e) => e.target.checked && setPets(false)}
+                className="form-check-input" type="radio" name="pets-option" id="pets-option-no" />
+              <label className="form-check-label" htmlFor="pets-option-no">No</label>
+            </div>
+          </div>
+        </div>
+        <div className='goform-alert admin-partner__policies-alert'>
+          <BlurPlaceholderImage className='goform-alert-image' alt='image' src={alertInfo} width={28} height={28} />
+          <p>Some guests like to travel with their furry friends. Indicate if you allow pets and if any charges apply.</p>
+        </div>
+      </div>
+      {error && (
+        <div className="d-flex flex-column align-items-center text-center text-danger-main">
+          {error}
+        </div>
+      )}
+      <div className='hotel-registration__button-list hotel-registration__button-list--draft justify-content-end'>
+        <div className='hotel-registration__button-list-group'>
+          <button
+            disabled={loading}
+            onClick={() => router.replace(router.asPath)}
+            type="button" className='button goform-button goform-button--outline-green goform-button--large-text hotel-registration__button-list-item'>Cancel</button>
+          <button
+            disabled={loading}
+            type='submit' className='button goform-button goform-button--fill-green goform-button--large-text hotel-registration__button-list-item'>{loading ? 'Please wait...' : 'Continue'}</button>
+        </div>
+      </div>
+    </form>
   )
 }
