@@ -10,12 +10,22 @@
     gap: toRem(24);
     background: $white;
     border-radius: toRem(12);
+
+    @include media-breakpoint-down(xl-1) {
+      overflow: auto;
+    }
   }
 
   &__summary{
     display: grid;
     gap: toRem(16);
     grid-template-columns: repeat(3, 1fr);
+
+    @include media-breakpoint-down(lg) {
+        display: grid;
+        gap: toRem(16);
+        grid-template-columns: repeat(1, 1fr);
+    }
   }
   &__summary-box{
     display: flex;
@@ -1690,4 +1700,4 @@
       @extend .fs-lg;
       font-weight: 400;
     }
-}
+  }
