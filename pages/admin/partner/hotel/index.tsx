@@ -104,11 +104,11 @@ export default function PartnerHotel() {
       number: index + 1,
       id: hotel.id_hotel,
       businessName: hotel.property_name,
-      ownerName: 'John Doe',
+      ownerName: `${hotel?.hotel_business?.firstname} ${hotel?.hotel_business?.lastname}`,
       location: `${hotel.city}, ${hotel.country}`,
       type: 'Hotel',
-      status: Math.floor(Math.random() * 4),
-      lastActive: '2min',
+      status: hotel.status,
+      lastActive: hotel.last_active,
       linkURL: '/admin/partner/hotel'
     }));
   };

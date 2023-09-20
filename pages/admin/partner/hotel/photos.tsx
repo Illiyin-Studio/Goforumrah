@@ -190,84 +190,78 @@ const PartnerPhotosForm = ({idHotelLayout, totalPhotos, inputFileRef, onActionFo
   console.log("idHotelLayout", idHotelLayout)
   console.log("totalPhotos", totalPhotos)
 
-  // Initialize formData as an empty array
-  const [formData, setFormData] = useState({
-    photos: []
-  });
+  // Initialize photosArray as an empty array
+  const [photosArray, setPhotosArray] = useState([]);
 
   // Use the input file ref to trigger the file input
   const handleAddPhotosClick = () => {
     if (inputFileRef && inputFileRef.current) {
       inputFileRef.current.click();
     }
-  };
+  };  
 
-  const handleFileInputChange = (event) => {
+  const handleFileInputChange = async (event) => {
     const files = event.target.files;
     const promises = [];
-    
+
     // Calculate the maximum number of images allowed
     const maxImages = 5 - totalPhotos;
-    // console.log("maxImages", maxImages)
-    
+
     for (let i = 0; i < files.length && i < maxImages; i++) {
       const file = files[i];
-    
+
       // Use FileReader to read the selected file as base64
       const reader = new FileReader();
-    
+
       promises.push(
         new Promise((resolve, reject) => {
           reader.onload = (e) => {
             const base64String = e.target.result;
             resolve(base64String);
           };
-    
+
           reader.onerror = (error) => {
             reject(error);
           };
-    
+
           reader.readAsDataURL(file);
         })
       );
     }
-    
-    // Once all files are processed, set the imageArray state
-    Promise.all(promises)
-      .then((base64Array) => {
-        // Append the base64-encoded images to the photos array in formData
-        setFormData((prevFormData) => ({
-          ...prevFormData,
-          photos: [...prevFormData.photos, ...base64Array],
-        }));
-      })
-      .catch((error) => {
-        console.error('Error reading files:', error);
-      });
-  };
 
+    try {
+      // Wait for all file reading promises to complete
+      const base64Array = await Promise.all(promises);
 
-  // Use another useEffect to trigger handleSubmit when formData.photos reaches the desired length
-  useEffect(() => {
-    const maxImages = 5 - totalPhotos;
-    if (formData.photos.length <= maxImages) {
-      handleSubmit(event);
-    }
-    console.log("formData : ", formData)
-  }, [formData.photos]);
+      console.log("base64Array : ", base64Array);
 
-  const handleSubmit = async (event) => {
-    const { status, data, ok, error } = await callAPI('/hotel-layout-photo/store', 'POST', {id_hotel_layout: idHotelLayout,...formData}, true)
-    console.log(status, data, ok, error);
-    if (ok) {
-      console.log("success api handle submit admin partner layout photo store", status, data, ok, error);
-      console.log("formData submited ", formData)
-      // Call onActionForm to refetch hotel data and scroll to the top
-      onActionForm();
-    } else {
-      console.log("fail to handle submit post api admin partner layout photo store", status, data, ok, error);
+      const { status, data, ok, error } = await callAPI('/hotel-layout-photo/store', 'POST', { id_hotel_layout: idHotelLayout, photos: base64Array }, true);
+      console.log(status, data, ok, error);
+      if (ok) {
+        console.log("success api handle submit admin partner layout photo store", status, data, ok, error);
+        console.log("formData submitted ", base64Array);
+        // Call onActionForm to refetch hotel data and scroll to the top
+        onActionForm();
+      } else {
+        console.log("fail to handle submit post api admin partner layout photo store", status, data, ok, error);
+      }
+    } catch (error) {
+      console.error('Error reading files:', error);
     }
   };
+
+  // const handleSubmit = async (event) => {
+  //   const { status, data, ok, error } = await callAPI('/hotel-layout-photo/store', 'POST', { id_hotel_layout: idHotelLayout, photos: photosArray }, true);
+  //   console.log(status, data, ok, error);
+  //   if (ok) {
+  //     console.log("success api handle submit admin partner layout photo store", status, data, ok, error);
+  //     console.log("formData submitted ", photosArray);
+  //     // Call onActionForm to refetch hotel data and scroll to the top
+  //     onActionForm();
+  //   } else {
+  //     console.log("fail to handle submit post api admin partner layout photo store", status, data, ok, error);
+  //   }
+  // };
 
   return (
     <form action="#" className="d-none">
