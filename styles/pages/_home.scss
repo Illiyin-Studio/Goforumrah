@@ -7,6 +7,32 @@
     position: relative;
     padding: toRem(40) 0 toRem(124);
     margin-bottom: toRem(44);
+
+    &--hotel{
+      @include media-breakpoint-down(lg){
+        margin-bottom: toRem(180);
+      }
+    }
+    &--flights{
+      @include media-breakpoint-down(lg){
+        margin-bottom: toRem(348);
+      }
+    }
+    &--book-transfer{
+      @include media-breakpoint-down(lg){
+        margin-bottom: toRem(280);
+      }
+    }
+    &--tour-package{
+      @include media-breakpoint-down(lg){
+        margin-bottom: toRem(180);
+      }
+    }
+    &--skyscanner{
+      @include media-breakpoint-down(lg){
+        margin-bottom: toRem(320);
+      }
+    }
   }
 
   &__header-bg {
@@ -53,6 +79,9 @@
 
     .tabs {
       margin-bottom: toRem(88);
+      @include media-breakpoint-down(lg){
+        width: 100%;
+      }
     }
 
     .heading {

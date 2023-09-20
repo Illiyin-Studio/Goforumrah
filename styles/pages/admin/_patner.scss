@@ -10,12 +10,22 @@
     gap: toRem(24);
     background: $white;
     border-radius: toRem(12);
+
+    @include media-breakpoint-down(xl-1) {
+      overflow: auto;
+    }
   }
 
   &__summary{
     display: grid;
     gap: toRem(16);
     grid-template-columns: repeat(3, 1fr);
+
+    @include media-breakpoint-down(lg) {
+        display: grid;
+        gap: toRem(16);
+        grid-template-columns: repeat(1, 1fr);
+    }
   }
   &__summary-box{
     display: flex;
@@ -286,6 +296,14 @@
   &__table-dropdown{
     border: none;
     padding: 0;
+  }
+
+  &__table-dropdown--hotel {
+    border: none;
+    padding: 0;
+    max-width: toRem(20);
+    margin-left: auto;
+    cursor: pointer;
   }
   
   &__detail{
@@ -1075,45 +1093,65 @@
     }
   }
   &__policies-wrap{
-    @include flex(column, stretch);
-    gap: toRem(16);
-    padding: toRem(16);
-    border: toRem(1) solid $neutral-separator;
-    border-radius: toRem(24);    
-    height: 100%;
+    max-width: toRem(772);
+    margin: 0 auto;
   }
-  &__policies-title{
-    font-size: $font-size-xl;
-    font-weight: $font-weight-bold;
-    color: $neutral-primary;
-  }
-  &__policies-schedule{
-    @include flex(row, center);
-    gap: toRem(8);
-    font-size: $font-size-lg;
-    font-weight: $font-weight-base;
-    color: $neutral-secondary;
+  &__policies-form {
+    padding: 1.5rem;
+    border-radius: 16px;
+    background-color: $white;
+    margin-bottom: 1.5rem;
 
-    &--time{
-      font-size: $font-size-lg;
-      font-weight: $font-weight-bold;
-      color: $neutral-primary;
+    &--row {
+      display: flex;
+      flex-direction: row;
     }
   }
-  &__policies-warning{
-    @include flex(row, flex-start);
-    gap: toRem(8);
-    font-size: $font-size-lg;
-    font-weight: $font-weight-base;
-    color: $neutral-secondary;    
+  &__policies-form-title {
+    @extend .fs-lg;
+    font-weight: 600;
+    color: $neutral-primary;
+    margin-bottom: 1.5rem;
   }
-  &__policies-policy{
-    font-size: $font-size-lg;
-    font-weight: $font-weight-base;
-    color: $neutral-secondary;    
+  &__policies-form-alert {
+    margin-bottom: 2rem;
   }
-  &__policies-button{
-    margin-top: auto;
+  &__policies-form-slice {
+    display: flex;
+    flex-direction: row;
+    margin-left: -.625rem;
+    margin-right: -.625rem;
+
+    // @include media-breakpoint-down(xs) {
+    //   flex-direction: column;
+    // }
+  }
+  &__policies-form-title {
+    @extend .fs-xl;
+    font-weight: 600;
+    color: $neutral-primary;
+    margin-bottom: .5rem;
+  }
+
+  &__policies-switch {
+    & span:last-child::before {
+      top: 2px;
+    }
+  }
+
+  &__policies-left-col {
+    margin-right: 1.5rem;
+  }
+
+  &__policies-child-title {
+    @extend .fs-xl;
+    font-weight: 600;
+    color: $neutral-primary;
+    margin-bottom: 1rem;
+  }
+
+  &__policies-child-label {
+    display: block;
   }
 
 
@@ -1585,15 +1623,101 @@
       color: $danger-main;
     }
   }
-  &__add-modal-content{
-    background-color: $white;
-    border-radius: 16px;
-    padding: toRem(24);
-    height: 90vh;
-    overflow-y: auto;
+   
+  // modal block
 
-    &::-webkit-scrollbar{
-      display: none;
+  &__modal--export {
+    padding: toRem(16) !important;
+  }
+
+  &__upload-area {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #000000;
+      cursor: pointer;
+      border-radius: toRem(16);
+      border: toRem(2) solid $green-01;
+      height: toRem(60);
+      width: 100%;
+  }
+
+    &__modal-block {
+      max-width: toRem(604) !important;
+      width: 100% !important;
+  
+      &-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: toRem(40);
+      }
+    }
+
+    &__modal-progress {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: toRem(12);
+      width: 100%;
+
+    }
+  
+    &__add-modal-content {
+      background-color: $white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      overflow-y: auto;
+  
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  
+    &__modal-edit-form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: toRem(16);
+    }
+  
+    &__popup-edit-input {
+      display: flex;
+      flex-direction: column;
+      gap: toRem(8);
+    }
+  
+    &__popup-edit-addres {
+      grid-column: 1 / -1;
+    }
+  
+    &__popup-button-bar {
+      display: flex;
+      gap: toRem(24);
+      justify-content: flex-end;
+    }
+  
+    &__modal-block-image {
+      padding: 0.75rem;
+      background: #55c9a810;
+      border-radius: 7.5rem;
+    }
+  
+    &__modal-block-content {
+      padding: toRem(32) toRem(24) 0 toRem(24);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: toRem(32);
+    }
+  
+    &__modal-block-caption {
+      display: flex;
+      flex-direction: column;
+      gap: toRem(16);
+      align-items: center
+    }
+  
+    &__modal-block-paragraph {
+      @extend .fs-lg;
+      font-weight: 400;
     }
   }
-}

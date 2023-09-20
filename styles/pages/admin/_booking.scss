@@ -81,6 +81,7 @@
   &__dropdown-menu-option {
     padding: toRem(12) toRem(16);
     color: $green-01;
+    cursor:  pointer !important;
   }
 
   &__content {
@@ -293,7 +294,7 @@
 
       @include media-breakpoint-down(xxl){
         align-items: start;
-        justify-content: flex-start ;
+        justify-content: space-between ;
       }
 
       @include media-breakpoint-down(lg) {
@@ -365,6 +366,7 @@
 
     &__dropdown-menu-option {
       padding: toRem(12) toRem(16);
+      cursor:  pointer !important;
 
       &-details {
         @include flex(row, center);
