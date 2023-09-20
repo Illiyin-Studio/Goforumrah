@@ -9,7 +9,7 @@ import Link from "next/link"
 const Create = () => {
   return(
     <Layout>
-      <AdminLayout pageTitle="Hotel Booking">
+      <AdminLayout pageTitle="Create Job Post">
         <div className="container">
           <div className="admin-job">
             <div className="admin-job__wrapper">
