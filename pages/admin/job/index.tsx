@@ -64,10 +64,10 @@ export default function BookingHotel() {
                     <SVGIcon src={Icons.Search} width={20} height={20} />
                   </div>
                 </div>
-                <button type="button" className="admin-job__post-btn">
+                <Link href={'job/create'} className="admin-job__post-btn">
                   <SVGIcon src={Icons.Plus} width={20} height={20} color="#1B1B1BF5"/>
                   Add New
-                </button>
+                </Link>
               </div>
               <div className="admin-booking-hotel__content">
                 <div className="table-responsive">

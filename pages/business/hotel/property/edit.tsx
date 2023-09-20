@@ -224,13 +224,13 @@ const Photos = () => {
                 </div>
 
                 <div className='row'>
-                    <div className='col-12'>
-                      <div className='hotel-dashboard__button-list'>
-                        <button type='button' className='button goform-button goform-button--outline-green hotel-dashboard__button-list-item' data-bs-toggle="modal" data-bs-target="#AddValidation">Cancel</button>
-                        <button type='button' className='button goform-button goform-button--fill-green hotel-dashboard__button-list-item' data-bs-toggle="modal" data-bs-target="#SaveValidation">Continue</button>
-                      </div>
+                  <div className='col-12'>
+                    <div className='hotel-dashboard__button-list'>
+                      <button type='button' className='button goform-button goform-button--outline-green hotel-dashboard__button-list-item' data-bs-toggle="modal" data-bs-target="#AddValidation">Cancel</button>
+                      <button type='button' className='button goform-button goform-button--fill-green hotel-dashboard__button-list-item' data-bs-toggle="modal" data-bs-target="#SaveValidation">Continue</button>
                     </div>
-                  </div>  
+                  </div>
+                </div>  
               </div>
             </div>
           </div>

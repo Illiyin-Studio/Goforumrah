@@ -1,4 +1,21 @@
 .admin-job{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(16);
+    max-width: toRem(772);
+    width: 100%;
+    padding: toRem(40) 0;
+    margin: 0 auto;
+
+    &__wrapper{
+        display: flex;
+        flex-direction: column;
+        padding: toRem(24);
+        gap: toRem(16);
+        background: $white;
+        border-radius: 0.75rem;
+    }
+
     &__post-btn{
         display: flex;
         gap: toRem(12);
@@ -72,5 +89,62 @@
             flex-direction: column;
             gap: toRem(16);
         }
+    }
+
+    &__form-content-wrapper{
+        input{
+            background-color: $neutral-light;
+            border: 1px solid $neutral-input;
+            color: $neutral-subtle;
+            font-weight: 400;
+        }
+    }
+
+    &__content-form-select{
+        background-color: $neutral-light;
+        border: 1px solid $neutral-input;
+        color: $neutral-subtle;
+        font-weight: 400;
+    }
+
+    &__form-description-wrapper{
+        input{
+            background-color: $neutral-light;
+            border: 1px solid $neutral-input;
+            color: $neutral-subtle;
+            font-weight: 400;
+        }
+        textarea{
+            background-color: $neutral-light;
+            border: none;
+            resize: none;
+        }
+    }
+
+    &__form-label-wrapper{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: toRem(8);
+    }
+
+    &__form-textarea-wrapper{
+        padding: toRem(16);
+        background-color: $neutral-light;
+        border: 1px solid $neutral-input;
+        border-radius: toRem(10);
+        margin-top: toRem(12);
+
+    }
+
+    &__form-textarea-action{
+        display: flex;
+        gap: toRem(24);
+    }
+
+    &__form-textarea-btn{
+        background-color: transparent;
+        border: none;
+        padding: 0;
     }
 }
