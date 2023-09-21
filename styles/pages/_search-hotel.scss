@@ -16,11 +16,37 @@
     gap: toRem(32);
   }
 
+  &__breadcrumb{
+    display: none;
+    gap: toRem(16);
+    padding: toRem(24) 0;
+    padding-top: 0;
+    font-size: $font-size-base;
+    color: $green-01;
+    font-weight: $font-weight-base;
+
+    @include media-breakpoint-down(xl-1){
+      display: flex;
+    }
+    
+    &--link{
+      font-weight: $font-weight-semibold;
+      color: $green-01;
+    }
+    &--current{
+      color: $neutral-subtle;
+    }
+  }
+
   // Header Filters
   &__filters {
     background-color: $white;
     border-bottom: 1px solid $neutral-separator;
     padding: toRem(16) 0;
+
+    @include media-breakpoint-down(lg){
+      display: none
+    }
   }
 
   &__filters-inner-wrapper {
@@ -87,6 +113,7 @@
 
     @include media-breakpoint-down(lg){
       width: 100%;
+      display: none;
     }
   }
   &__sidemenu-quota{

@@ -3,7 +3,7 @@ import { Icons, Images, StarDescription } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
 import HotelCard from '@/components/pages/search/hotel/hotelCard'
-import sidemenuMapImage from '@/assets/images/sidemenu_maps.png'
+import Link from 'next/link'
 import { HotelSearchBar } from '../../home/searchBar'
 import DropdownMenu from '@/components/elements/dropdownMenu'
 import RangeSlider from '@/components/elements/rangeSlider'
@@ -127,9 +127,10 @@ const SearchHotel = ({ }: IProps) => {
   }, [search, filters, currentPage])
   console.log(data);
   return (
-    <main className="search-hotel">
+    <main className="search-hotel">      
       <div className="search-hotel__header-form">
         <div className="container">
+          <HotelBreadCrumb />
           <HotelSearchBar useVariant={true} search={search} onSearchChange={() => loadHotels()} />
         </div>
       </div>
@@ -576,6 +577,16 @@ const HeaderFilters = (props: {
           </div>
         </div>
       </div>
+    </div>
+  )
+}
+
+const HotelBreadCrumb = () => {
+  return (
+    <div className="search-hotel__breadcrumb">
+      <Link className="search-hotel__breadcrumb--link" href="/">Home</Link>
+      <p>/</p>
+      <p className="search-hotel__breadcrumb--current">Search Hotel</p>      
     </div>
   )
 }

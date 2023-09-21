@@ -26,6 +26,14 @@
     border-radius: 0;
     box-shadow: none;
     height: auto;
+
+    @include media-breakpoint-down(lg){
+      flex-direction: column;
+      gap: toRem(16);
+      padding: toRem(20);
+      border: toRem(1) solid $neutral-input;
+      border-radius: toRem(16);
+    }
   }
 
   &--single {
