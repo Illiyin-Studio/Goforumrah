@@ -94,6 +94,11 @@ const ContentAccount = () => {
     const [businessContactOk, setBusinessContactOk] = useState(false)
     const [businessContactError, setBusinessContactError] = useState(false)
 
+    const [businessLocation, setBusinessLocation] = useState(null)
+    const [businessLocationLoading, setBusinessLocationLoading] = useState(true)
+    const [businessLocationOk, setBusinessLocationOk] = useState(false)
+    const [businessLocationError, setBusinessLocationError] = useState(false)
+
     const handlePhoneChange = (newPhone) => {
         setPhone(newPhone);
 
@@ -152,12 +157,13 @@ const ContentAccount = () => {
     const [image, setImage] = useState(null)
     const [errorProperty, setErrorProperty] = useState(false)
     const [errorContact, setErrorContact] = useState(false)
+    const [errorLocation, setErrorLocation] = useState(false)
     const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
 
     const { data: session, status } = useSession();
     const id_hotel = (status === 'authenticated' || session) ? Number(session.user.id) : null
 
-    // Form
+    // Form Property
     const [formDataProperty, setFormDataProperty] = useState({
         id_hotel: id_hotel,
         property_name: '',
@@ -166,12 +172,23 @@ const ContentAccount = () => {
         profile_icon: ''
     })
 
+    // Form Contact
     const [formDataContact, setFormDataContact] = useState({
         id_hotel: id_hotel,
         contact_name: '',
         phone: '',
         alternative_phone: '',
         multiple_hotel: 0
+    })
+
+    // Form Location
+    const [formDataLocation, setFormDataLocation] = useState({
+        id_hotel: id_hotel,
+        street_address: '',
+        street_address2: '',
+        country: '',
+        city: '',
+        postcode: ''
     })
 
     // Fetch Data Property
@@ -231,6 +248,35 @@ const ContentAccount = () => {
             }
         }
         fetchBusinessContact()
+    }, [id_hotel])
+
+    // Fetch Data Location
+    useEffect(() => {
+        if (businessLocation) return
+        const fetchBusinessLocation = async () => {
+            const { status, data, ok, error } = await callAPI('/hotel-account-menu/business-setting-location/show', 'POST', { 'id_hotel': id_hotel }, true);
+            if (error) {
+                setBusinessLocationError(true)
+                setBusinessLocationLoading(true)
+            } else {
+                setBusinessLocation(data)
+                if (ok) {
+                    const businessLocation = data
+
+                    setFormDataLocation((prevData) => ({
+                        id_hotel: id_hotel,
+                        street_address: businessLocation.street_address,
+                        street_address2: businessLocation.street_address2,
+                        country: businessLocation.country,
+                        city: businessLocation.city,
+                        postcode: businessLocation.postcode
+                    }))
+                }
+                setBusinessLocationLoading(false)
+                setBusinessLocationOk(ok)
+            }
+        }
+        fetchBusinessLocation()
     }, [id_hotel])
 
     const defaultPhoneCountry = 'ID';
@@ -296,11 +342,33 @@ const ContentAccount = () => {
             }
         }
     }
+    const onSubmitLocation = async (e) => {
+        e.preventDefault()
 
-    if (businessPropertyOk) {
+        const formDataLocationCopy = {
+            ...formDataLocation
+        }
 
-        console.log('Data : ', businessContact);
-        console.log('Form Data : ', formDataContact);
+        if (formDataLocation.street_address && formDataLocation.street_address2 && formDataLocation.country && formDataLocation.city && formDataLocation.postcode) {
+            setErrorLocation(false)
+        }
+
+        if (!errorLocation) {
+            const { ok, error } = await callAPI('/hotel-account-menu/business-setting-location/update', 'POST', formDataLocationCopy, true)
+            if (ok) {
+                router.push(`/business/hotel/account/business`)
+                console.log('Success')
+            }
+            else {
+                console.log(error)
+            }
+        }
+    }
+
+    if (businessPropertyOk && businessContactOk && businessLocationOk) {
+
+        console.log('Data : ', businessLocation);
+        console.log('Form Data : ', formDataLocation);
 
 
         return (
@@ -530,42 +598,113 @@ const ContentAccount = () => {
                         ))}
                         {selectedTab === 'Location' && tabs[selectedTab].map((aboutUs, index) => (
                             <div key={index} className="container container-business-settings">
-                                <div className="admin-business__about">
-                                    <div className="admin-business__about-content">
-                                        <div className="admin-business__contact w-100">
-                                            <div className="admin-business__contact-block w-100">
-                                                <label htmlFor="contact-name">Street Address</label>
-                                                <input type="text" className="admin-business__contact-block-form" name="contact-name" id="contact-name" placeholder="Enter street address" />
+                                <form onSubmit={onSubmitLocation}>
+                                    <div className="admin-business__about">
+                                        <div className="admin-business__about-content">
+                                            <div className="admin-business__contact w-100">
+                                                <div className="admin-business__contact-block w-100">
+                                                    <label htmlFor="street_address">Street Address</label>
+                                                    <input
+                                                        type="text"
+                                                        className="admin-business__contact-block-form"
+                                                        name="street_address"
+                                                        id="street_address"
+                                                        placeholder="Enter street address"
+                                                        value={formDataLocation.street_address}
+                                                        onChange={(e) => {
+                                                            const newValue = e.target.value
+                                                            setFormDataLocation((prevData) => ({
+                                                                ...prevData,
+                                                                street_address: newValue,
+                                                            }))
+                                                        }}
+                                                    />
+                                                </div>
+                                            </div>
+                                            <div className="admin-business__contact w-100">
+                                                <div className="admin-business__contact-block w-100">
+                                                    <label htmlFor="contact-name">Street Address 2</label>
+                                                    <input
+                                                        type="text"
+                                                        className="admin-business__contact-block-form"
+                                                        name="contact-name"
+                                                        id="contact-name"
+                                                        placeholder="Enter street address 2"
+                                                        value={formDataLocation.street_address2}
+                                                        onChange={(e) => {
+                                                            const newValue = e.target.value
+                                                            setFormDataLocation((prevData) => ({
+                                                                ...prevData,
+                                                                street_address2: newValue,
+                                                            }))
+                                                        }}
+                                                    />
+                                                </div>
+                                            </div>
+                                            <div className="admin-business__contact w-100">
+                                                <div className="admin-business__contact-block w-100">
+                                                    <label htmlFor="contact-name">Country/Region</label>
+                                                    <select
+                                                        value={formDataLocation.country}
+                                                        onChange={(e) => {
+                                                            const newValue = e.target.value
+                                                            setFormDataLocation((prevData) => ({
+                                                                ...prevData,
+                                                                country: newValue,
+                                                            }))
+                                                        }}
+                                                    >
+                                                        <option value="ID">Indonesia</option>
+                                                        <option value="UK">United Kingdom</option>
+                                                        <option value="US">United States</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div className="admin-business__contact w-100">
+                                                <div className="admin-business__contact-block w-100">
+                                                    <label htmlFor="contact-name">City</label>
+                                                    <input
+                                                        type="text"
+                                                        className="admin-business__contact-block-form"
+                                                        name="contact-name"
+                                                        id="contact-name"
+                                                        placeholder="E.g district 12"
+                                                        value={formDataLocation.city}
+                                                        onChange={(e) => {
+                                                            const newValue = e.target.value
+                                                            setFormDataLocation((prevData) => ({
+                                                                ...prevData,
+                                                                city: newValue,
+                                                            }))
+                                                        }}
+                                                    />
+                                                </div>
+                                                <div className="admin-business__contact-block w-100">
+                                                    <label htmlFor="contact-name">Zipcode</label>
+                                                    <input
+                                                        type="number"
+                                                        className="admin-business__contact-block-form"
+                                                        name="contact-name"
+                                                        id="contact-name"
+                                                        placeholder="XXXXXXXX"
+                                                        value={formDataLocation.postcode}
+                                                        onChange={(e) => {
+                                                            const newValue = e.target.value
+                                                            setFormDataLocation((prevData) => ({
+                                                                ...prevData,
+                                                                postcode: newValue,
+                                                            }))
+                                                        }}
+                                                    />
+                                                </div>
                                             </div>
                                         </div>
-                                        <div className="admin-business__contact w-100">
-                                            <div className="admin-business__contact-block w-100">
-                                                <label htmlFor="contact-name">Street Address 2</label>
-                                                <input type="text" className="admin-business__contact-block-form" name="contact-name" id="contact-name" placeholder="Enter street address 2" />
-                                            </div>
-                                        </div>
-                                        <div className="admin-business__contact w-100">
-                                            <div className="admin-business__contact-block w-100">
-                                                <label htmlFor="contact-name">Country/Region</label>
-                                                <select >
-                                                    <option value="INA">Indonesia</option>
-                                                    <option value="UK">United Kingdom</option>
-                                                    <option value="US">United States</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div className="admin-business__contact w-100">
-                                            <div className="admin-business__contact-block w-100">
-                                                <label htmlFor="contact-name">City</label>
-                                                <input type="text" className="admin-business__contact-block-form" name="contact-name" id="contact-name" placeholder="E.g district 12" />
-                                            </div>
-                                            <div className="admin-business__contact-block w-100">
-                                                <label htmlFor="contact-name">Zipcode</label>
-                                                <input type="number" className="admin-business__contact-block-form" name="contact-name" id="contact-name" placeholder="XXXXXXXX" />
-                                            </div>
+                                        <div className="admin-change-password__content-bottom" style={{ width: "100%" }}>
+                                            {/* <Link href="/business/hotel/account/success" type="button" className="btn btn-lg btn-password btn-success">Save</Link> */}
+                                            <button type="submit" className="btn btn-lg btn-password btn-success">Save</button>
                                         </div>
                                     </div>
-                                </div>
+                                </form>
                             </div>
                         ))}
 
