@@ -120,7 +120,6 @@ export async function getServerSideProps(context) {
     blogResult = data
     .filter((item) => {
       return(
-        // search.toLocaleLowerCase() === '' || item.title.toLowerCase().includes(search)
         search.toLowerCase() === '' || item.title.toLowerCase().includes(search.toLowerCase())
       )
     })
