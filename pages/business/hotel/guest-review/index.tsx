@@ -1,15 +1,39 @@
 import Layout from "@/components/layout"
 import InnerLayout from "@/components/business/hotel/layout"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import SVGIcon from "@/components/elements/icons"
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import { Icons, Images } from "@/types/enums"
 import Link from "next/link"
+import useFetch from "@/hooks/useFetch"
+import { useSession } from "next-auth/react"
+import { callAPI } from "@/lib/axiosHelper"
 
 export default function GuestReviewBusiness() {
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
   const [showTimeSpanDropdown, setShowTimeSpanDropdown] = useState<boolean>(false)
+  const [overallData, setOverallData] = useState(null)
+
+  const {data: session, status} = useSession()
+  const id_hotel = (status === 'authenticated' || session) ? Number(session.user.id) : null;
+
+  useEffect(() => {
+    if(!id_hotel) return
+
+    const fetchOverallData = async () => {
+      const {data, ok, error} = await callAPI(`/hotel-review/overall`, 'POST', {'id_hotel': id_hotel}, true)
+      if (ok) {
+        setOverallData(data)
+      }
+    }
+
+    fetchOverallData()
+  }, [id_hotel])
+
+  console.log(id_hotel)
+  console.log(overallData)
+
   return (
     <Layout>
       <InnerLayout>
@@ -45,7 +69,11 @@ export default function GuestReviewBusiness() {
                       <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
                     </div>
                     <div className="admin-guestreview-business__average-rating-rate--bar">
-                      <div className="admin-guestreview-business__average-rating-rate--level"></div>
+                      <div className="admin-guestreview-business__average-rating-rate--level"
+                        style={{ width:`${overallData.percentage_5_star}%` || '0' }}>
+
+                      </div>
+                      
                     </div>
                   </div>
                   <div className="admin-guestreview-business__average-rating-rate">
@@ -54,7 +82,7 @@ export default function GuestReviewBusiness() {
                       <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
                     </div>
                     <div className="admin-guestreview-business__average-rating-rate--bar">
-                      <div className="admin-guestreview-business__average-rating-rate--level"></div>
+                      <div className="admin-guestreview-business__average-rating-rate--level" ></div>
                     </div>
                   </div>
                   <div className="admin-guestreview-business__average-rating-rate">
