@@ -13,13 +13,27 @@ import { callAPI } from "@/lib/axiosHelper"
 export default function GuestReviewBusiness() {
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
   const [showTimeSpanDropdown, setShowTimeSpanDropdown] = useState<boolean>(false)
-  const [overallData, setOverallData] = useState(null)
+  const [overallData, setOverallData] = useState({
+    "total_review": 0,
+    "average_star": 0,
+    "average_staff": 0,
+    "average_facilities": 0,
+    "average_clean": 0,
+    "average_comfortable": 0,
+    "average_money": 0,
+    "average_location": 0,
+    "percentage_5_star": 0,
+    "percentage_4_star": 0,
+    "percentage_3_star": 0,
+    "percentage_2_star": 0,
+    "percentage_1_star": 0
+  })
 
   const {data: session, status} = useSession()
   const id_hotel = (status === 'authenticated' || session) ? Number(session.user.id) : null;
 
   useEffect(() => {
-    if(!id_hotel) return
+    if(id_hotel === null) return
 
     const fetchOverallData = async () => {
       const {data, ok, error} = await callAPI(`/hotel-review/overall`, 'POST', {'id_hotel': id_hotel}, true)
@@ -34,10 +48,59 @@ export default function GuestReviewBusiness() {
   console.log(id_hotel)
   console.log(overallData)
 
+
+
+  // Review Data
+  const [reviewData, setReviewData] = useState([{
+    "id_hotel_review": 0,
+    "id_hotel_booking": 0,
+    "star": 0,
+    "staff": 0,
+    "facilities": 0,
+    "clean": 0,
+    "comfortable": 0,
+    "money": 0,
+    "location": 0,
+    "description": '',
+    "fullname": ""
+  }])
+
+  const [filter, setFilter] = useState(1)
+  const [sort, setSort] = useState('DESC')
+  const [star, setStar] = useState([4, 5])
+
+  useEffect(() => {
+    if(id_hotel === null) return
+
+    const fetchReviewData = async () => {
+      const {data, ok, error} = await callAPI(
+        `/hotel-review/show`,
+        'POST',
+        {
+          'id_hotel': id_hotel,
+          "filter": filter,
+          "sort": sort,
+          "star": star
+        }, true
+      )
+      if (ok) {
+        setReviewData(data)
+      }
+    }
+
+    fetchReviewData()
+  }, [id_hotel, filter, sort, star])
+
+  console.log('data review:', reviewData);
+  
+
+
   return (
     <Layout>
       <InnerLayout>
         <div className="container container-guestreview">
+
+          {/* OVERALL */}
           <div className="admin-guestreview-business__top-header">
             <div className="admin-guestreview-business__top-header-wrapper">
               <h4 className="admin-latest-business__top-header-title">Guest Review</h4>
@@ -50,7 +113,7 @@ export default function GuestReviewBusiness() {
                   <p className="admin-guestreview-business__average-rating--header">Average Rating</p>
                   <div className="admin-guestreview-business__average-rating--overall">
                     <div className="admin-guestreview-business__average-rating--review">
-                      <h5 className="admin-guestreview-business__average-rating--review">4.0</h5>
+                      <h5 className="admin-guestreview-business__average-rating--review">{overallData.average_star}</h5>
                       <div className="admin-guestreview-business__average-rating--star">
                         <SVGIcon src={Icons.Star} width={20} height={20} />
                         <SVGIcon src={Icons.Star} width={20} height={20} />
@@ -59,7 +122,7 @@ export default function GuestReviewBusiness() {
                         <SVGIcon src={Icons.Star} width={20} height={20} />
                       </div>
                     </div>
-                    <p className="admin-guestreview-business__average-rating--desc">Based on 32 Reviews</p>
+                    <p className="admin-guestreview-business__average-rating--desc">Based on {overallData.total_review} Reviews</p>
                   </div>
                 </div>
                 <div className="admin-guestreview-business__average-rating-chart">
@@ -70,8 +133,7 @@ export default function GuestReviewBusiness() {
                     </div>
                     <div className="admin-guestreview-business__average-rating-rate--bar">
                       <div className="admin-guestreview-business__average-rating-rate--level"
-                        style={{ width:`${overallData.percentage_5_star}%` || '0' }}>
-
+                        style={{ width:`${overallData.percentage_5_star}%`}}>
                       </div>
                       
                     </div>
@@ -82,7 +144,7 @@ export default function GuestReviewBusiness() {
                       <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
                     </div>
                     <div className="admin-guestreview-business__average-rating-rate--bar">
-                      <div className="admin-guestreview-business__average-rating-rate--level" ></div>
+                      <div className="admin-guestreview-business__average-rating-rate--level" style={{ width:`${overallData.percentage_4_star}%`}}></div>
                     </div>
                   </div>
                   <div className="admin-guestreview-business__average-rating-rate">
@@ -91,7 +153,7 @@ export default function GuestReviewBusiness() {
                       <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
                     </div>
                     <div className="admin-guestreview-business__average-rating-rate--bar">
-                      <div className="admin-guestreview-business__average-rating-rate--level"></div>
+                      <div className="admin-guestreview-business__average-rating-rate--level" style={{ width:`${overallData.percentage_3_star}%`}}></div>
                     </div>
                   </div>
                   <div className="admin-guestreview-business__average-rating-rate">
@@ -100,7 +162,7 @@ export default function GuestReviewBusiness() {
                       <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
                     </div>
                     <div className="admin-guestreview-business__average-rating-rate--bar">
-                      <div className="admin-guestreview-business__average-rating-rate--level"></div>
+                      <div className="admin-guestreview-business__average-rating-rate--level" style={{ width:`${overallData.percentage_2_star}%`}}></div>
                     </div>
                   </div>
                   <div className="admin-guestreview-business__average-rating-rate">
@@ -109,7 +171,7 @@ export default function GuestReviewBusiness() {
                       <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
                     </div>
                     <div className="admin-guestreview-business__average-rating-rate--bar">
-                      <div className="admin-guestreview-business__average-rating-rate--level"></div>
+                      <div className="admin-guestreview-business__average-rating-rate--level" style={{ width:`${overallData.percentage_1_star}%`}}></div>
                     </div>
                   </div>
                 </div>
@@ -131,10 +193,10 @@ export default function GuestReviewBusiness() {
                         <div className="admin-guestreview-business__overall-category-bar--wrapper">
                           <div className="admin-guestreview-business__overall-category-rate">
                             <div className="admin-guestreview-business__overall-category-rate-bar">
-                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1"></div>
+                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width:`${overallData.average_location/5*100}%`}}></div>
                             </div>
                           </div>
-                          <p className="admin-guestreview-business__overall-category-rate--value">4,8</p>
+                          <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_location}</p>
                         </div>
                       </div>
                     </div>
@@ -144,10 +206,10 @@ export default function GuestReviewBusiness() {
                         <div className="admin-guestreview-business__overall-category-bar--wrapper">
                           <div className="admin-guestreview-business__overall-category-rate">
                             <div className="admin-guestreview-business__overall-category-rate-bar">
-                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1"></div>
+                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width:`${overallData.average_staff/5*100}%`}}></div>
                             </div>
                           </div>
-                          <p className="admin-guestreview-business__overall-category-rate--value">4,8</p>
+                          <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_staff}</p>
                         </div>
                       </div>
                     </div>
@@ -157,10 +219,10 @@ export default function GuestReviewBusiness() {
                         <div className="admin-guestreview-business__overall-category-bar--wrapper">
                           <div className="admin-guestreview-business__overall-category-rate">
                             <div className="admin-guestreview-business__overall-category-rate-bar">
-                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1"></div>
+                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1"style={{ width:`${overallData.average_clean/5*100}%`}}></div>
                             </div>
                           </div>
-                          <p className="admin-guestreview-business__overall-category-rate--value">4,8</p>
+                          <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_clean}</p>
                         </div>
                       </div>
                     </div>
@@ -172,10 +234,10 @@ export default function GuestReviewBusiness() {
                         <div className="admin-guestreview-business__overall-category-bar--wrapper">
                           <div className="admin-guestreview-business__overall-category-rate">
                             <div className="admin-guestreview-business__overall-category-rate-bar">
-                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1"></div>
+                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width:`${overallData.average_comfortable/5*100}%`}}></div>
                             </div>
                           </div>
-                          <p className="admin-guestreview-business__overall-category-rate--value">4,8</p>
+                          <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_comfortable}</p>
                         </div>
                       </div>
                     </div>
@@ -185,10 +247,10 @@ export default function GuestReviewBusiness() {
                         <div className="admin-guestreview-business__overall-category-bar--wrapper">
                           <div className="admin-guestreview-business__overall-category-rate">
                             <div className="admin-guestreview-business__overall-category-rate-bar">
-                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1"></div>
+                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width:`${overallData.average_money/5*100}%`}}></div>
                             </div>
                           </div>
-                          <p className="admin-guestreview-business__overall-category-rate--value">4,8</p>
+                          <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_money}</p>
                         </div>
                       </div>
                     </div>
@@ -198,10 +260,10 @@ export default function GuestReviewBusiness() {
                         <div className="admin-guestreview-business__overall-category-bar--wrapper">
                           <div className="admin-guestreview-business__overall-category-rate">
                             <div className="admin-guestreview-business__overall-category-rate-bar">
-                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1"></div>
+                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width:`${overallData.average_facilities/5*100}%`}}></div>
                             </div>
                           </div>
-                          <p className="admin-guestreview-business__overall-category-rate--value">4,8</p>
+                          <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_facilities}</p>
                         </div>
                       </div>
                     </div>
@@ -227,6 +289,8 @@ export default function GuestReviewBusiness() {
               </div>
             </div>
           </div>
+
+          {/* REVIEW */}
           <div className="admin-guestreview-business__guest-rating">
             <div className="admin-guestreview-business__sidemenu-filter">
               <div className="admin-guestreview-business__sidemenu-filter-block">
@@ -357,215 +421,121 @@ export default function GuestReviewBusiness() {
                   </DropdownMenu>
                 </div>
               </div>
-              <div className="admin-guestreview-business__guest-summary">
-                <div className="admin-guestreview-business__guest-summary-header">
-                  <div className="admin-guestreview-business__guest-summary-rating">
-                    <h5 className="admin-guestreview-business__guest-summary-rating--value">4.0</h5>
-                    <SVGIcon src={Icons.Star} width={20} height={20} />
-                  </div>
-                  <div className="admin-guestreview-business__guest-summary-header-separator"></div>
-                  <div className="admin-guestreview-business__guest-summary-desc--wrapper">
-                    <div className="admin-guestreview-business__guest-summary-desc">
-                      <p className="admin-guestreview-business__guest-summary-desc--customer">James John</p>
-                      <p className="admin-guestreview-business__guest-summary-desc--id">Reservation ID : 321321321321</p>
-                    </div>
-                    <div className="admin-guestreview-business__guest-summary-desc--date">
-                      28 Sept 2023
-                    </div>
-                  </div>
-                </div>
-                <div className="admin-guestreview-business__sidemenu-separator"></div>
-                <div className="admin-guestreview-business__guest-summary-split--wrapper">
-                  <div className="admin-guestreview-business__guest-summary-split">
-                    <div className="admin-guestreview-business__guest-summary-chart">
-                      <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                        <p className="admin-guestreview-business__guest-summary-chart--desc">Location</p>
-                        <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                          <div className="admin-guestreview-business__guest-summary-rate">
-                            <div className="admin-guestreview-business__guest-summary-rate-bar">
-                              <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
-                            </div>
-                          </div>
-                          <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
+              
+              
+              {
+                reviewData.map((review, index) => (
+                  <div className="admin-guestreview-business__guest-summary" key={index}>
+                    <div className="admin-guestreview-business__guest-summary-header">
+                      <div className="admin-guestreview-business__guest-summary-rating">
+                        <h5 className="admin-guestreview-business__guest-summary-rating--value">{review.star}</h5>
+                        <SVGIcon src={Icons.Star} width={20} height={20} />
+                      </div>
+                      <div className="admin-guestreview-business__guest-summary-header-separator"></div>
+                      <div className="admin-guestreview-business__guest-summary-desc--wrapper">
+                        <div className="admin-guestreview-business__guest-summary-desc">
+                          <p className="admin-guestreview-business__guest-summary-desc--customer">{review.fullname}</p>
+                          <p className="admin-guestreview-business__guest-summary-desc--id">Reservation ID : {review.id_hotel_booking}</p>
+                        </div>
+                        <div className="admin-guestreview-business__guest-summary-desc--date">
+                          28 Sept 2023
                         </div>
                       </div>
                     </div>
-                    <div className="admin-guestreview-business__guest-summary-chart">
-                      <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                        <p className="admin-guestreview-business__guest-summary-chart--desc">Staff</p>
-                        <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                          <div className="admin-guestreview-business__guest-summary-rate">
-                            <div className="admin-guestreview-business__guest-summary-rate-bar">
-                              <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
+                    <div className="admin-guestreview-business__sidemenu-separator"></div>
+                    <div className="admin-guestreview-business__guest-summary-split--wrapper">
+                      <div className="admin-guestreview-business__guest-summary-split">
+                        <div className="admin-guestreview-business__guest-summary-chart">
+                          <div className="admin-guestreview-business__guest-summary-chart--wrapper">
+                            <p className="admin-guestreview-business__guest-summary-chart--desc">Location</p>
+                            <div className="admin-guestreview-business__guest-summary-bar--wrapper">
+                              <div className="admin-guestreview-business__guest-summary-rate">
+                                <div className="admin-guestreview-business__guest-summary-rate-bar">
+                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
+                                </div>
+                              </div>
+                              <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
                             </div>
                           </div>
-                          <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
+                        </div>
+                        <div className="admin-guestreview-business__guest-summary-chart">
+                          <div className="admin-guestreview-business__guest-summary-chart--wrapper">
+                            <p className="admin-guestreview-business__guest-summary-chart--desc">Staff</p>
+                            <div className="admin-guestreview-business__guest-summary-bar--wrapper">
+                              <div className="admin-guestreview-business__guest-summary-rate">
+                                <div className="admin-guestreview-business__guest-summary-rate-bar">
+                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
+                                </div>
+                              </div>
+                              <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="admin-guestreview-business__guest-summary-chart">
+                          <div className="admin-guestreview-business__guest-summary-chart--wrapper">
+                            <p className="admin-guestreview-business__guest-summary-chart--desc">Cleanliness</p>
+                            <div className="admin-guestreview-business__guest-summary-bar--wrapper">
+                              <div className="admin-guestreview-business__guest-summary-rate">
+                                <div className="admin-guestreview-business__guest-summary-rate-bar">
+                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
+                                </div>
+                              </div>
+                              <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="admin-guestreview-business__guest-summary-split">
+                        <div className="admin-guestreview-business__guest-summary-chart">
+                          <div className="admin-guestreview-business__guest-summary-chart--wrapper">
+                            <p className="admin-guestreview-business__guest-summary-chart--desc">Comfort</p>
+                            <div className="admin-guestreview-business__guest-summary-bar--wrapper">
+                              <div className="admin-guestreview-business__guest-summary-rate">
+                                <div className="admin-guestreview-business__guest-summary-rate-bar">
+                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
+                                </div>
+                              </div>
+                              <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="admin-guestreview-business__guest-summary-chart">
+                          <div className="admin-guestreview-business__guest-summary-chart--wrapper">
+                            <p className="admin-guestreview-business__guest-summary-chart--desc">Value for money</p>
+                            <div className="admin-guestreview-business__guest-summary-bar--wrapper">
+                              <div className="admin-guestreview-business__guest-summary-rate">
+                                <div className="admin-guestreview-business__guest-summary-rate-bar">
+                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
+                                </div>
+                              </div>
+                              <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="admin-guestreview-business__guest-summary-chart">
+                          <div className="admin-guestreview-business__guest-summary-chart--wrapper">
+                            <p className="admin-guestreview-business__guest-summary-chart--desc">Facilities</p>
+                            <div className="admin-guestreview-business__guest-summary-bar--wrapper">
+                              <div className="admin-guestreview-business__guest-summary-rate">
+                                <div className="admin-guestreview-business__guest-summary-rate-bar">
+                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
+                                </div>
+                              </div>
+                              <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
-                    <div className="admin-guestreview-business__guest-summary-chart">
-                      <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                        <p className="admin-guestreview-business__guest-summary-chart--desc">Cleanliness</p>
-                        <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                          <div className="admin-guestreview-business__guest-summary-rate">
-                            <div className="admin-guestreview-business__guest-summary-rate-bar">
-                              <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
-                            </div>
-                          </div>
-                          <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="admin-guestreview-business__guest-summary-split">
-                    <div className="admin-guestreview-business__guest-summary-chart">
-                      <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                        <p className="admin-guestreview-business__guest-summary-chart--desc">Comfort</p>
-                        <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                          <div className="admin-guestreview-business__guest-summary-rate">
-                            <div className="admin-guestreview-business__guest-summary-rate-bar">
-                              <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
-                            </div>
-                          </div>
-                          <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="admin-guestreview-business__guest-summary-chart">
-                      <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                        <p className="admin-guestreview-business__guest-summary-chart--desc">Value for money</p>
-                        <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                          <div className="admin-guestreview-business__guest-summary-rate">
-                            <div className="admin-guestreview-business__guest-summary-rate-bar">
-                              <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
-                            </div>
-                          </div>
-                          <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="admin-guestreview-business__guest-summary-chart">
-                      <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                        <p className="admin-guestreview-business__guest-summary-chart--desc">Facilities</p>
-                        <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                          <div className="admin-guestreview-business__guest-summary-rate">
-                            <div className="admin-guestreview-business__guest-summary-rate-bar">
-                              <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
-                            </div>
-                          </div>
-                          <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="admin-guestreview-business__guest-summary-comment">
-                  <p className="admin-guestreview-business__guest-summary-comment--value"> I like the swimming pool because the water is clean and fresh, there is a jogging track too. Highly recommended!!</p>
-                </div>
-              </div>
-              <div className="admin-guestreview-business__guest-summary">
-                <div className="admin-guestreview-business__guest-summary-header">
-                  <div className="admin-guestreview-business__guest-summary-rating">
-                    <h5 className="admin-guestreview-business__guest-summary-rating--value">4.0</h5>
-                    <SVGIcon src={Icons.Star} width={20} height={20} />
-                  </div>
-                  <div className="admin-guestreview-business__guest-summary-header-separator"></div>
-                  <div className="admin-guestreview-business__guest-summary-desc--wrapper">
-                    <div className="admin-guestreview-business__guest-summary-desc">
-                      <p className="admin-guestreview-business__guest-summary-desc--customer">James John</p>
-                      <p className="admin-guestreview-business__guest-summary-desc--id">Reservation ID : 321321321321</p>
-                    </div>
-                    <div className="admin-guestreview-business__guest-summary-desc--date">
-                      28 Sept 2023
+                    <div className="admin-guestreview-business__guest-summary-comment">
+                      <p className="admin-guestreview-business__guest-summary-comment--value"> I like the swimming pool because the water is clean and fresh, there is a jogging track too. Highly recommended!!</p>
                     </div>
                   </div>
-                </div>
-                <div className="admin-guestreview-business__sidemenu-separator"></div>
-                <div className="admin-guestreview-business__guest-summary-split--wrapper">
-                  <div className="admin-guestreview-business__guest-summary-split">
-                    <div className="admin-guestreview-business__guest-summary-chart">
-                      <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                        <p className="admin-guestreview-business__guest-summary-chart--desc">Location</p>
-                        <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                          <div className="admin-guestreview-business__guest-summary-rate">
-                            <div className="admin-guestreview-business__guest-summary-rate-bar">
-                              <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
-                            </div>
-                          </div>
-                          <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="admin-guestreview-business__guest-summary-chart">
-                      <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                        <p className="admin-guestreview-business__guest-summary-chart--desc">Staff</p>
-                        <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                          <div className="admin-guestreview-business__guest-summary-rate">
-                            <div className="admin-guestreview-business__guest-summary-rate-bar">
-                              <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
-                            </div>
-                          </div>
-                          <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="admin-guestreview-business__guest-summary-chart">
-                      <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                        <p className="admin-guestreview-business__guest-summary-chart--desc">Cleanliness</p>
-                        <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                          <div className="admin-guestreview-business__guest-summary-rate">
-                            <div className="admin-guestreview-business__guest-summary-rate-bar">
-                              <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
-                            </div>
-                          </div>
-                          <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="admin-guestreview-business__guest-summary-split">
-                    <div className="admin-guestreview-business__guest-summary-chart">
-                      <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                        <p className="admin-guestreview-business__guest-summary-chart--desc">Comfort</p>
-                        <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                          <div className="admin-guestreview-business__guest-summary-rate">
-                            <div className="admin-guestreview-business__guest-summary-rate-bar">
-                              <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
-                            </div>
-                          </div>
-                          <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="admin-guestreview-business__guest-summary-chart">
-                      <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                        <p className="admin-guestreview-business__guest-summary-chart--desc">Value for money</p>
-                        <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                          <div className="admin-guestreview-business__guest-summary-rate">
-                            <div className="admin-guestreview-business__guest-summary-rate-bar">
-                              <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
-                            </div>
-                          </div>
-                          <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="admin-guestreview-business__guest-summary-chart">
-                      <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                        <p className="admin-guestreview-business__guest-summary-chart--desc">Facilities</p>
-                        <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                          <div className="admin-guestreview-business__guest-summary-rate">
-                            <div className="admin-guestreview-business__guest-summary-rate-bar">
-                              <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
-                            </div>
-                          </div>
-                          <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                ))
+              }
+
+              
+              
             </div>
           </div>
         </div>
