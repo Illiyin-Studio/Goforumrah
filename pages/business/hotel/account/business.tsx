@@ -79,7 +79,7 @@ const ContentAccount = () => {
     const [phoneCountry, setPhoneCountry] = useState<string>()
     const [phone, setPhone] = useState<string>()
     const [phoneCountry2, setPhoneCountry2] = useState<string>()
-    const [phone2, setPhone2] = useState<string>()
+    const [alternative_phone, setAlternative_phone] = useState<string>()
 
     const router = useRouter()
 
@@ -89,52 +89,38 @@ const ContentAccount = () => {
     const [businessPropertyOk, setBusinessPropertyOk] = useState(false)
     const [businessPropertyError, setBusinessPropertyError] = useState(false)
 
-    const [image, setImage] = useState(null)
-    const [error, setError] = useState(false)
+    const [businessContact, setBusinessContact] = useState(null)
+    const [businessContactLoading, setBusinessContactLoading] = useState(true)
+    const [businessContactOk, setBusinessContactOk] = useState(false)
+    const [businessContactError, setBusinessContactError] = useState(false)
 
-    const { data: session, status } = useSession();
-    const id_hotel = (status === 'authenticated' || session) ? Number(session.user.id) : null
+    const handlePhoneChange = (newPhone) => {
+        setPhone(newPhone);
 
-    // Form
-    const [formData, setFormData] = useState({
-        id_hotel: id_hotel,
-        property_name: '',
-        star_rating: '',
-        description: '',
-        profile_icon: ''
-    })
+        // Update the formData with the new phone number
+        setFormDataContact((prevData) => ({
+            ...prevData,
+            phone: newPhone,
+        }));
+    };
 
-    useEffect(() => {
-        if (businessProperty) return
+    const handleAlternativePhoneChange = (newValue) => {
+        setAlternative_phone(newValue)
 
-        const fetchBusinessProperty = async () => {
-            const { status, data, ok, error } = await callAPI('/hotel-account-menu/business-setting-property/show', 'POST', { 'id_hotel': id_hotel }, true);
-            if (error) {
-                setBusinessPropertyError(true)
-                setBusinessPropertyLoading(true)
-            } else {
-                setBusinessProperty(data)
-                if (ok) {
-                    const businessProperty = data
+        setFormDataContact((prevData) => ({
+            ...prevData,
+            alternative_phone: newValue
+        }))
+    }
 
-                    setFormData((prevData) => ({
-                        id_hotel: id_hotel,
-                        property_name: businessProperty.property_name,
-                        star_rating: businessProperty.star_rating,
-                        description: businessProperty.description,
-                        profile_icon: businessProperty.profile_icon
-                    }))
-                    setImage(businessProperty.profile_icon)
-                }
-                setBusinessPropertyLoading(false)
-                setBusinessPropertyOk(ok)
-            }
-        }
+    const handleRadioChange = (e) => {
+        const newValue = e.target.value
+        setFormDataContact((prevData) => ({
+            ...prevData,
+            multiple_hotel: newValue,
+        }));
+    }
 
-        fetchBusinessProperty()
-    }, [id_hotel])
-
-    const defaultPhoneCountry = 'GB';
     const tabs = {
         'Property Profile': [
             {
@@ -163,6 +149,92 @@ const ContentAccount = () => {
         ]
     }
 
+    const [image, setImage] = useState(null)
+    const [errorProperty, setErrorProperty] = useState(false)
+    const [errorContact, setErrorContact] = useState(false)
+    const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
+
+    const { data: session, status } = useSession();
+    const id_hotel = (status === 'authenticated' || session) ? Number(session.user.id) : null
+
+    // Form
+    const [formDataProperty, setFormDataProperty] = useState({
+        id_hotel: id_hotel,
+        property_name: '',
+        star_rating: '',
+        description: '',
+        profile_icon: ''
+    })
+
+    const [formDataContact, setFormDataContact] = useState({
+        id_hotel: id_hotel,
+        contact_name: '',
+        phone: '',
+        alternative_phone: '',
+        multiple_hotel: 0
+    })
+
+    // Fetch Data Property
+    useEffect(() => {
+        if (businessProperty) return
+        const fetchBusinessProperty = async () => {
+            const { status, data, ok, error } = await callAPI('/hotel-account-menu/business-setting-property/show', 'POST', { 'id_hotel': id_hotel }, true);
+            if (error) {
+                setBusinessPropertyError(true)
+                setBusinessPropertyLoading(true)
+            } else {
+                setBusinessProperty(data)
+                if (ok) {
+                    const businessProperty = data
+
+                    setFormDataProperty((prevData) => ({
+                        id_hotel: id_hotel,
+                        property_name: businessProperty.property_name,
+                        star_rating: businessProperty.star_rating,
+                        description: businessProperty.description,
+                        profile_icon: businessProperty.profile_icon
+                    }))
+                    setImage(businessProperty.profile_icon)
+                }
+                setBusinessPropertyLoading(false)
+                setBusinessPropertyOk(ok)
+            }
+        }
+        fetchBusinessProperty()
+    }, [id_hotel])
+
+    // Fetch Data Contact
+    useEffect(() => {
+        if (businessContact) return
+        const fetchBusinessContact = async () => {
+            const { status, data, ok, error } = await callAPI('/hotel-account-menu/business-setting-contact/show', 'POST', { 'id_hotel': id_hotel }, true);
+            if (error) {
+                setBusinessContactError(true)
+                setBusinessContactLoading(true)
+            } else {
+                setBusinessContact(data)
+                if (ok) {
+                    const businessContact = data
+
+                    setFormDataContact((prevData) => ({
+                        id_hotel: id_hotel,
+                        contact_name: businessContact.contact_name,
+                        phone: businessContact.phone,
+                        alternative_phone: businessContact.alternative_phone,
+                        multiple_hotel: businessContact.multiple_hotel
+                    }))
+                    setPhone(businessContact.phone)
+                    setAlternative_phone(businessContact.alternative_phone)
+                }
+                setBusinessContactLoading(false)
+                setBusinessContactOk(ok)
+            }
+        }
+        fetchBusinessContact()
+    }, [id_hotel])
+
+    const defaultPhoneCountry = 'ID';
+
     const handleFileChange = (e) => {
         e.preventDefault()
         const file = e.target.files[0];
@@ -170,7 +242,7 @@ const ContentAccount = () => {
             const reader = new FileReader();
             reader.onload = () => {
                 setImage(reader.result);
-                setFormData((prevState) => ({
+                setFormDataProperty((prevState) => ({
                     ...prevState,
                     profile_icon: reader.result.toString(),
                 }))
@@ -179,19 +251,19 @@ const ContentAccount = () => {
         }
     }
 
-    const onSubmit = async (e) => {
+    const onSubmitProperty = async (e) => {
         e.preventDefault()
 
-        const formDataCopy = {
-            ...formData
+        const formDataPropertyCopy = {
+            ...formDataProperty
         }
 
-        if (formData.profile_icon && formData.property_name && formData.star_rating && formData.description) {
-            setError(false)
+        if (formDataProperty.profile_icon && formDataProperty.property_name && formDataProperty.star_rating && formDataProperty.description) {
+            setErrorProperty(false)
         }
 
-        if (!error) {
-            const { ok, error } = await callAPI('/hotel-account-menu/business-setting-property/update', 'POST', formDataCopy, true)
+        if (!errorProperty) {
+            const { ok, error } = await callAPI('/hotel-account-menu/business-setting-property/update', 'POST', formDataPropertyCopy, true)
             if (ok) {
                 router.push(`/business/hotel/account/business`)
                 console.log('Success')
@@ -202,14 +274,34 @@ const ContentAccount = () => {
         }
     }
 
+    const onSubmitContact = async (e) => {
+        e.preventDefault()
 
-    const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
+        const formDataContactCopy = {
+            ...formDataContact
+        }
+
+        if (formDataContact.contact_name && formDataContact.multiple_hotel && formDataContact.phone && formDataContact.alternative_phone) {
+            setErrorContact(false)
+        }
+
+        if (!errorContact) {
+            const { ok, error } = await callAPI('/hotel-account-menu/business-setting-contact/update', 'POST', formDataContactCopy, true)
+            if (ok) {
+                router.push(`/business/hotel/account/business`)
+                console.log('Success')
+            }
+            else {
+                console.log(error)
+            }
+        }
+    }
 
     if (businessPropertyOk) {
 
-        console.log('Data : ', businessProperty);
-        console.log('Image : ', image);
-        console.log('Form Data : ', formData);
+        console.log('Data : ', businessContact);
+        console.log('Form Data : ', formDataContact);
+
 
         return (
             <div className="admin-menu-settings__content">
@@ -231,7 +323,7 @@ const ContentAccount = () => {
                     <div className="admin-business__content-tabs">
                         {selectedTab === 'Property Profile' && tabs[selectedTab].map((Property, index) => (
                             <div key={index} className="container container-business-settings">
-                                <form onSubmit={onSubmit}>
+                                <form onSubmit={onSubmitProperty}>
                                     <div className="admin-business__property">
                                         <div className="admin-business__property-content">
                                             <div className="admin-business__property-content-header">
@@ -273,10 +365,10 @@ const ContentAccount = () => {
                                                         name="contact-name"
                                                         id="contact-name"
                                                         placeholder="Enter your property name"
-                                                        value={formData.property_name}
+                                                        value={formDataProperty.property_name}
                                                         onChange={(e) => {
                                                             const newValue = e.target.value
-                                                            setFormData((prevData) => ({
+                                                            setFormDataProperty((prevData) => ({
                                                                 ...prevData,
                                                                 property_name: newValue,
                                                             }))
@@ -287,10 +379,10 @@ const ContentAccount = () => {
                                                 <div className="admin-business__contact-block w-100">
                                                     <label htmlFor="contact-name">Star Rating</label>
                                                     <select
-                                                        value={formData.star_rating}
+                                                        value={formDataProperty.star_rating}
                                                         onChange={(e) => {
                                                             const newValue = e.target.value
-                                                            setFormData((prevData) => ({
+                                                            setFormDataProperty((prevData) => ({
                                                                 ...prevData,
                                                                 star_rating: newValue,
                                                             }))
@@ -312,10 +404,10 @@ const ContentAccount = () => {
                                                     <textarea
                                                         className="admin-business__contact-form"
                                                         rows={5}
-                                                        value={formData.description}
+                                                        value={formDataProperty.description}
                                                         onChange={(e) => {
                                                             const newValue = e.target.value
-                                                            setFormData((prevData) => ({
+                                                            setFormDataProperty((prevData) => ({
                                                                 ...prevData,
                                                                 description: newValue,
                                                             }))
@@ -334,77 +426,106 @@ const ContentAccount = () => {
                         ))}
                         {selectedTab === 'Contact' && tabs[selectedTab].map((Contact, index) => (
                             <div key={index} className="container container-business-settings">
-                                <div className="admin-business__about">
-                                    <div className="admin-business__about-content">
-                                        <div className="admin-business__contact w-100">
-                                            <div className="admin-business__contact-block w-100">
-                                                <label htmlFor="contact-name">Contact Name</label>
-                                                <input type="text" className="admin-business__contact-block-form" name="contact-name" id="contact-name" placeholder="Enter your Contact Name" />
-                                                <p className="admin-business__contact-block-info">Contact number (so we can assist with your registration when needed)</p>
-                                            </div>
-                                            <div className="admin-business__contact-block-radio--wrapper w-100">
-                                                <p>Do you own multiple hotels, or are you part of a property management company or group?</p>
-                                                <div className="admin-business__contact-block-radio">
-                                                    <div className="search-tour-package__sidemenu-filter-item form-check">
-                                                        <input type="radio" id="filterSort1" name="filterSort" className="form-check-input" defaultChecked />
-                                                        <label htmlFor="filterSort1" className="form-check-label">Yes</label>
+                                <form onSubmit={onSubmitContact}>
+                                    <div className="admin-business__about">
+                                        <div className="admin-business__about-content">
+                                            <div className="admin-business__contact w-100">
+                                                <div className="admin-business__contact-block w-100">
+                                                    <label htmlFor="contact-name">Contact Name</label>
+                                                    <input
+                                                        type="text"
+                                                        className="admin-business__contact-block-form"
+                                                        name="contact-name"
+                                                        id="contact-name"
+                                                        placeholder="Enter your Contact Name"
+                                                        value={formDataContact.contact_name}
+                                                        onChange={(e) => {
+                                                            const value = e.target.value
+                                                            setFormDataContact((prevData) => ({
+                                                                ...prevData,
+                                                                contact_name: value,
+                                                            }))
+                                                        }}
+                                                    />
+                                                    <p className="admin-business__contact-block-info">Contact number (so we can assist with your registration when needed)</p>
+                                                </div>
+                                                <div className="admin-business__contact-block-radio--wrapper w-100">
+                                                    <p>Do you own multiple hotels, or are you part of a property management company or group?</p>
+                                                    <div className="admin-business__contact-block-radio">
+                                                        <div className="search-tour-package__sidemenu-filter-item form-check">
+                                                            <input type="radio" id="multiple_hotel" name="multiple_hotel" value={1} className="form-check-input" checked={formDataContact.multiple_hotel == 1} onChange={handleRadioChange} />
+                                                            <label htmlFor="multiple_hotel" className="form-check-label">Yes</label>
+                                                        </div>
+                                                        <div className="search-tour-package__sidemenu-filter-item form-check">
+                                                            <input type="radio" id="multiple_hotel" name="multiple_hotel" value={0} className="form-check-input" checked={formDataContact.multiple_hotel == 0} onChange={handleRadioChange} />
+                                                            <label htmlFor="multiple_hotel" className="form-check-label">No</label>
+                                                        </div>
                                                     </div>
-                                                    <div className="search-tour-package__sidemenu-filter-item form-check">
-                                                        <input type="radio" id="filterSort1" name="filterSort" className="form-check-input" />
-                                                        <label htmlFor="filterSort1" className="form-check-label">No</label>
+                                                </div>
+                                            </div>
+                                            <div className="admin-business__contact-block-phone--wrapper">
+                                                <div className="admin-business__contact-block-phone w-100">
+                                                    <label htmlFor="Passcode" className="form-label goform-label">Phone Number</label>
+                                                    <div className="PhoneInput form-control-wrapper">
+                                                        <div className={`form-control-field`}>
+                                                            <div className="PhoneInputCountry">
+                                                                <select
+                                                                    value={phoneCountry}
+                                                                    onChange={event => setPhoneCountry(event.target.value || null)}
+                                                                    name="phone-code">
+                                                                    {getCountries().map((country) => (
+                                                                        <option key={country} value={country}>
+                                                                            {countryLabels[country]} +{getCountryCallingCode(country)}
+                                                                        </option>
+                                                                    ))}
+                                                                </select>
+                                                                <div className={`PhoneInputSelectedValue ${phoneCountry ? 'HasValue' : ''}`}>+{getCountryCallingCode((phoneCountry || defaultPhoneCountry) as CountryCode)}</div>
+                                                            </div>
+                                                            <PhoneInput
+                                                                international={true}
+                                                                country={(phoneCountry || defaultPhoneCountry) as CountryCode}
+                                                                value={phone}
+                                                                onChange={handlePhoneChange}
+                                                                placeholder="(888) 888-8888"
+                                                            />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div className="admin-business__contact-block-phone w-100">
+                                                    <label htmlFor="Passcode" className="form-label goform-label">Alternative Phone Number <span className="admin-business__contact-block-phone-optional">(optional)</span></label>
+                                                    <div className="PhoneInput form-control-wrapper">
+                                                        <div className={`form-control-field`}>
+                                                            <div className="PhoneInputCountry">
+                                                                <select
+                                                                    value={phoneCountry2}
+                                                                    onChange={event => setPhoneCountry2(event.target.value || null)}
+                                                                    name="phone-code2">
+                                                                    {getCountries().map((country2) => (
+                                                                        <option key={country2} value={country2}>
+                                                                            {countryLabels[country2]} +{getCountryCallingCode(country2)}
+                                                                        </option>
+                                                                    ))}
+                                                                </select>
+                                                                <div className={`PhoneInputSelectedValue ${phoneCountry2 ? 'HasValue' : ''}`}>+{getCountryCallingCode((phoneCountry2 || defaultPhoneCountry) as CountryCode)}</div>
+                                                            </div>
+                                                            <PhoneInput
+                                                                international={true}
+                                                                country={(phoneCountry2 || defaultPhoneCountry) as CountryCode}
+                                                                value={alternative_phone}
+                                                                placeholder="(888) 888-8888"
+                                                                onChange={handleAlternativePhoneChange}
+                                                            />
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                        <div className="admin-business__contact-block-phone--wrapper">
-                                            <div className="admin-business__contact-block-phone w-100">
-                                                <label htmlFor="Passcode" className="form-label goform-label">Phone Number</label>
-                                                <div className="PhoneInput form-control-wrapper">
-                                                    <div className={`form-control-field`}>
-                                                        <div className="PhoneInputCountry">
-                                                            <select
-                                                                value={phoneCountry}
-                                                                onChange={event => setPhoneCountry(event.target.value || null)}
-                                                                name="phone-code">
-                                                                {getCountries().map((country) => (
-                                                                    <option key={country} value={country}>
-                                                                        {countryLabels[country]} +{getCountryCallingCode(country)}
-                                                                    </option>
-                                                                ))}
-                                                            </select>
-                                                            <div className={`PhoneInputSelectedValue ${phoneCountry ? 'HasValue' : ''}`}>+{getCountryCallingCode((phoneCountry || defaultPhoneCountry) as CountryCode)}</div>
-                                                        </div>
-                                                        <PhoneInput international={true} country={(phoneCountry || defaultPhoneCountry) as CountryCode} value={phone} onChange={setPhone} placeholder="(888) 888-8888" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div className="admin-business__contact-block-phone w-100">
-                                                <label htmlFor="Passcode" className="form-label goform-label">Alternative Phone Number <span className="admin-business__contact-block-phone-optional">(optional)</span></label>
-                                                <div className="PhoneInput form-control-wrapper">
-                                                    <div className={`form-control-field`}>
-                                                        <div className="PhoneInputCountry">
-                                                            <select
-                                                                value={phoneCountry2}
-                                                                onChange={event => setPhoneCountry2(event.target.value || null)}
-                                                                name="phone-code2">
-                                                                {getCountries().map((country2) => (
-                                                                    <option key={country2} value={country2}>
-                                                                        {countryLabels[country2]} +{getCountryCallingCode(country2)}
-                                                                    </option>
-                                                                ))}
-                                                            </select>
-                                                            <div className={`PhoneInputSelectedValue ${phoneCountry2 ? 'HasValue' : ''}`}>+{getCountryCallingCode((phoneCountry2 || defaultPhoneCountry) as CountryCode)}</div>
-                                                        </div>
-                                                        <PhoneInput international={true} country={(phoneCountry2 || defaultPhoneCountry) as CountryCode} value={phone2} onChange={setPhone2} placeholder="(888) 888-8888" />
-                                                    </div>
-                                                </div>
-                                            </div>
+                                        <div className="admin-change-password__content-bottom" style={{ width: "100%" }}>
+                                            {/* <Link href="/business/hotel/account/success" type="button" className="btn btn-lg btn-password btn-success">Save</Link> */}
+                                            <button type="submit" className="btn btn-lg btn-password btn-success">Save</button>
                                         </div>
                                     </div>
-                                    <div className="admin-change-password__content-bottom" style={{ width: "100%" }}>
-                                        <Link href="/business/hotel/account/success" type="button" className="btn btn-lg btn-password btn-success">Save</Link>
-                                    </div>
-                                </div>
+                                </form>
                             </div>
                         ))}
                         {selectedTab === 'Location' && tabs[selectedTab].map((aboutUs, index) => (
