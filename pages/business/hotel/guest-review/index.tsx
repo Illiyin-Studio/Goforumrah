@@ -67,7 +67,7 @@ export default function GuestReviewBusiness() {
 
   const [filter, setFilter] = useState(1)
   const [sort, setSort] = useState('DESC')
-  const [star, setStar] = useState([4, 5])
+  const [star, setStar] = useState([])
 
   useEffect(() => {
     if(id_hotel === null) return
@@ -91,6 +91,30 @@ export default function GuestReviewBusiness() {
     fetchReviewData()
   }, [id_hotel, filter, sort, star])
 
+  const handleStarFilter = (starValue) => {
+    const isStarSelected = star.includes(starValue);
+
+    if (isStarSelected) {
+      setStar(star.filter(star => star !== starValue));
+    } else {
+      setStar([...star, starValue]);
+    }
+  }
+
+  const handleSort = (sortValue) => {
+    setSort(sortValue)
+    setShowTimeSpanDropdown(false)
+  }
+
+  const handleFilter = (filterValue) => {
+    setFilter(filterValue)
+    setShowReviewDropdown(false)
+  }
+
+
+
+  console.log('Star: ', star);
+  console.log('Sort: ', sort);
   console.log('data review:', reviewData);
   
 
@@ -291,6 +315,7 @@ export default function GuestReviewBusiness() {
           </div>
 
           {/* REVIEW */}
+
           <div className="admin-guestreview-business__guest-rating">
             <div className="admin-guestreview-business__sidemenu-filter">
               <div className="admin-guestreview-business__sidemenu-filter-block">
@@ -300,8 +325,14 @@ export default function GuestReviewBusiness() {
                 </a>
                 <div id="popularFilterCollapse" className="collapse show admin-guestreview-business__sidemenu-filter-block">
                   <div className="admin-guestreview-business__sidemenu-filter-item form-check">
-                    <input type="checkbox" id="filterInputAll" className="form-check-input" />
-                    <label htmlFor="filterInputAll" className="form-check-label">
+                    <input 
+                      type="checkbox" 
+                      id="filterInput5Star" 
+                      className="form-check-input"
+                      checked={star.includes(5)}
+                      onChange={() => handleStarFilter(5)} 
+                    />
+                    <label htmlFor="filterInput5Star" className="form-check-label">
                       <div className="admin-guestreview-business__sidemenu-rating-star">
                         <SVGIcon src={Icons.Star} width={20} height={20} />
                         <SVGIcon src={Icons.Star} width={20} height={20} />
@@ -312,8 +343,14 @@ export default function GuestReviewBusiness() {
                     </label>
                   </div>
                   <div className="admin-guestreview-business__sidemenu-filter-item form-check">
-                    <input type="checkbox" id="filterInputAll" className="form-check-input" />
-                    <label htmlFor="filterInputAll" className="form-check-label">
+                    <input 
+                      type="checkbox" 
+                      id="filterInput4Star" 
+                      className="form-check-input"
+                      checked={star.includes(4)}
+                      onChange={() => handleStarFilter(4)} 
+                    />
+                    <label htmlFor="filterInput4Star" className="form-check-label">
                       <div className="admin-guestreview-business__sidemenu-rating-star">
                         <SVGIcon src={Icons.Star} width={20} height={20} />
                         <SVGIcon src={Icons.Star} width={20} height={20} />
@@ -323,8 +360,14 @@ export default function GuestReviewBusiness() {
                     </label>
                   </div>
                   <div className="admin-guestreview-business__sidemenu-filter-item form-check">
-                    <input type="checkbox" id="filterInputAll" className="form-check-input" />
-                    <label htmlFor="filterInputAll" className="form-check-label">
+                    <input 
+                      type="checkbox" 
+                      id="filterInput3Star" 
+                      className="form-check-input"
+                      checked={star.includes(3)}
+                      onChange={() => handleStarFilter(3)} 
+                    />
+                    <label htmlFor="filterInput3Star" className="form-check-label">
                       <div className="admin-guestreview-business__sidemenu-rating-star">
                         <SVGIcon src={Icons.Star} width={20} height={20} />
                         <SVGIcon src={Icons.Star} width={20} height={20} />
@@ -333,8 +376,14 @@ export default function GuestReviewBusiness() {
                     </label>
                   </div>
                   <div className="admin-guestreview-business__sidemenu-filter-item form-check">
-                    <input type="checkbox" id="filterInputAll" className="form-check-input" />
-                    <label htmlFor="filterInputAll" className="form-check-label">
+                    <input 
+                      type="checkbox" 
+                      id="filterInput2Star" 
+                      className="form-check-input"
+                      checked={star.includes(2)}
+                      onChange={() => handleStarFilter(2)} 
+                    />
+                    <label htmlFor="filterInput2Star" className="form-check-label">
                       <div className="admin-guestreview-business__sidemenu-rating-star">
                         <SVGIcon src={Icons.Star} width={20} height={20} />
                         <SVGIcon src={Icons.Star} width={20} height={20} />
@@ -342,8 +391,14 @@ export default function GuestReviewBusiness() {
                     </label>
                   </div>
                   <div className="admin-guestreview-business__sidemenu-filter-item form-check">
-                    <input type="checkbox" id="filterInputAll" className="form-check-input" />
-                    <label htmlFor="filterInputAll" className="form-check-label">
+                    <input 
+                      type="checkbox" 
+                      id="filterInput1Star" 
+                      className="form-check-input"
+                      checked={star.includes(1)}
+                      onChange={() => handleStarFilter(1)} 
+                    />
+                    <label htmlFor="filterInput1Star" className="form-check-label">
                       <div className="admin-guestreview-business__sidemenu-rating-star">
                         <SVGIcon src={Icons.Star} width={20} height={20} />
                       </div>
@@ -385,37 +440,70 @@ export default function GuestReviewBusiness() {
               <div className="admin-guestreview-business__guest-rating-inner-info">
                 <div className="custom-dropdown">
                   <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
-                    <div style={{ whiteSpace: "nowrap" }}>All Review</div>
-                    <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+                    {filter === 1 && 
+                      <>
+                        <div style={{ whiteSpace: "nowrap" }}>All Review</div>
+                        <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+                      </>
+                    }
+                    {filter === 2 && 
+                      <>
+                        <div style={{ whiteSpace: "nowrap" }}>With Comment</div>
+                        <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+                      </>
+                    }
+                    {filter === 3 && 
+                      <>
+                        <div style={{ whiteSpace: "nowrap" }}>No Reply</div>
+                        <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+                      </>
+                    }
+                    
+                    
                   </div>
                   <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-guestreview-business__dropdown-menu-option" style={{ marginTop: 8, width: 194 }}>
                     <div className="admin-guestreview-business__guest-rating-dropdown custom-dropdown-menu__options">
-                      <Link href="#" className="admin-guestreview-business__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href="#" onClick={() => handleFilter(1)} className="admin-guestreview-business__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         All Review
-                        <SVGIcon src={Icons.Check} width={16} height={16} className="admin-guestreview-business__dropdown dropdown-toggle-arrow" />
+                        {filter === 1 && <SVGIcon src={Icons.Check} width={16} height={16} className="admin-guestreview-business__dropdown dropdown-toggle-arrow" />}
                       </Link>
-                      <Link href="#" className="admin-guestreview-business__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href="#" onClick={() => handleFilter(2)} className="admin-guestreview-business__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         With Comment
+                        {filter === 2 && <SVGIcon src={Icons.Check} width={16} height={16} className="admin-guestreview-business__dropdown dropdown-toggle-arrow" />}
                       </Link>
-                      <Link href="#" className="admin-guestreview-business__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href="#" onClick={() => handleFilter(3)} className="admin-guestreview-business__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         No Reply
+                        {filter === 3 && <SVGIcon src={Icons.Check} width={16} height={16} className="admin-guestreview-business__dropdown dropdown-toggle-arrow" />}
                       </Link>
                     </div>
                   </DropdownMenu>
                 </div>
                 <div className="custom-dropdown">
                   <div onClick={() => setShowTimeSpanDropdown(true)} className="custom-dropdown-toggle">
-                    <div style={{ whiteSpace: "nowrap" }}>Newest To Oldest</div>
-                    <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+                    
+                    {(sort === 'DESC') ? (
+                      <>
+                        <div style={{ whiteSpace: "nowrap" }}>Newest To Oldest</div>
+                        <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />  
+                      </>
+                    ):(
+                      <>
+                        <div style={{ whiteSpace: "nowrap" }}>Oldest To Newest</div>
+                        <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />  
+                      </>
+                    )}
+
+                    
                   </div>
                   <DropdownMenu show={showTimeSpanDropdown} setShow={setShowTimeSpanDropdown} className="guest-rating-inner__header-dropdown-menu" style={{ marginTop: 8, width: 194 }}>
                     <div className="custom-dropdown-menu__options">
-                      <Link href="#" className="admin-guestreview-business__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href="#" onClick={() => handleSort('DESC')} className="admin-guestreview-business__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         Newest To Oldest
-                        <SVGIcon src={Icons.Check} width={16} height={16} className="admin-guestreview-business__dropdown dropdown-toggle-arrow" />
+                        {sort === 'DESC' && <SVGIcon src={Icons.Check} width={16} height={16} className="admin-guestreview-business__dropdown dropdown-toggle-arrow" />}                    
                       </Link>
-                      <Link href="#" className="admin-guestreview-business__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href="#" onClick={() => handleSort('ASC')} className="admin-guestreview-business__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         Oldest To Newest
+                        {sort === 'ASC' && <SVGIcon src={Icons.Check} width={16} height={16} className="admin-guestreview-business__dropdown dropdown-toggle-arrow" />}                    
                       </Link>
                     </div>
                   </DropdownMenu>
