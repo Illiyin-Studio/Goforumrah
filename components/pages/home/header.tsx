@@ -43,7 +43,7 @@ const SearchBar = (props: { service: Services }) => {
     [Services.Hotel]: <HotelSearchBar homepage={true} />,
     [Services.Flights]: <FlightSearchBar homepage={true} />,
     [Services.BookTransfer]: <BookTransferSearchBar homepage={true} />,
-    [Services.TourPackage]: <TourPackageSearchBar />,
+    [Services.TourPackage]: <TourPackageSearchBar homepage={true} />,
     [Services.Skyscanner]: <SkyscannerSearchBar homepage={true} />
   }
 

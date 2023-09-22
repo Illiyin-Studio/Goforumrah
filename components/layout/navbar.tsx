@@ -68,7 +68,7 @@ const Navbar = (props: IProps) => {
           </div>
         )}
         {selectedServiceTab && (
-          <div className="navbar-services">
+          <div className="navbar-services navbar-services-tab">
             <ServiceTabs selected={selectedServiceTab} onChange={(selected) => router.push('/search/' + selected)} />
           </div>
         )}

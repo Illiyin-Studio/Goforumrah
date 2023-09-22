@@ -1249,7 +1249,13 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
   )
 }
 
-export const TourPackageSearchBar = () => {
+interface TourPackageSearchBarProps {
+  homepage?: boolean
+  useVariant?: boolean  
+}
+
+export const TourPackageSearchBar = (props: TourPackageSearchBarProps) => {
+  const { useVariant, homepage } = props
   const [showLocationDropdown, setShowLocationDropdown] = useState<boolean>(false)
   const [location, setLocation] = useState<string>('')
   const handleClickLocationOption = (location: string) => {
@@ -1269,7 +1275,7 @@ export const TourPackageSearchBar = () => {
   }
 
   return (
-    <div className="search-bar">
+    <div className={`search-bar ${homepage ? 'search-bar--homepage' : ''}`}>
       <div className={`search-bar__item search-bar__item--grow ${showLocationDropdown ? 'search-bar__item--active' : ''}`}>
         <div className={`search-bar__field ${location ? 'has-value' : ''}`}>
           <SVGIcon src={Icons.Hotel} width={20} height={20} />
