@@ -20,14 +20,16 @@ import exploreCategories7 from '@/assets/images/explore_categories_7.png'
 import exploreCategories8 from '@/assets/images/explore_categories_8.png'
 
 import useFetch from '@/hooks/useFetch'
+import { callAPI } from '@/lib/axiosHelper'
 
-const BlogResult = () => {  
+const BlogResult = ({blogResult, search}) => {  
+  console.log(blogResult);
   return (
     <Layout>
       <Navbar showCurrency={true} />
         <main className="blog">        
-          <BlogHero />          
-          <BlogSearchResult />     
+          <BlogHero/>          
+          <BlogSearchResult blogResult={blogResult} search={search}/>     
         </main>
       <Footer />
     </Layout>
@@ -50,73 +52,31 @@ const BlogHero = () => {
       </div>
       <div className="blog__header-form">
         <div className="container">
-          <BlogPageSearchBar />
+          <BlogPageSearchBar/>
         </div>
       </div>
     </header>
   )
 }
 
-const BlogSearchResult = () => {
-  const searchResult = [
-    {
-      thumbnail: exploreCategories1,
-      title: "Three Festivals to Experience in Saudi Arabia", 
-      description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      linkUrl: "/blog/detail"
-    },
-    {
-      thumbnail: exploreCategories2,
-      title: "Exploring the Wonders of Machu Picchu", 
-      description: "Discover the ancient ruins of Machu Picchu in Peru, nestled high in the Andes mountains. Immerse yourself in history and breathtaking landscapes.",
-      linkUrl: "/blog/detail"
-    },
-    {
-      thumbnail: exploreCategories3,
-      title: "Savoring Authentic Thai Street Food", 
-      description: "Embark on a culinary journey through the bustling streets of Bangkok. Indulge in spicy curries, flavorful noodles, and delectable street-side snacks.",
-      linkUrl: "/blog/detail"
-    },
-    {
-      thumbnail: exploreCategories4,
-      title: "Adventure Awaits in the Amazon Rainforest", 
-      description: "Dive into the heart of the Amazon rainforest and encounter unique wildlife, lush jungles, and the thrill of exploring one of Earth's great wildernesses.",
-      linkUrl: "/blog/detail"
-    },
-    {
-      thumbnail: exploreCategories5,
-      title: "Unveiling the Mysteries of Ancient Egypt", 
-      description: "Embark on a historical expedition to Egypt's iconic pyramids and temples. Learn about the fascinating civilization that built these wonders.",
-      linkUrl: "/blog/detail"
-    },
-    {
-      thumbnail: exploreCategories6,
-      title: "Exploring the Great Barrier Reef", 
-      description: "Dive into the crystal-clear waters of the Great Barrier Reef in Australia. Encounter vibrant marine life and witness the world's largest coral reef.",
-      linkUrl: "/blog/detail"
-    },
-    {
-      thumbnail: exploreCategories7,
-      title: "A Cultural Journey Through Istanbul", 
-      description: "Immerse yourself in the rich history and diverse culture of Istanbul, Turkey. Explore ancient landmarks and savor Turkish delights.",
-      linkUrl: "/blog/detail"
-    },
-    {
-      thumbnail: exploreCategories8,
-      title: "The Charms of Santorini's Sunset Views", 
-      description: "Experience the romantic allure of Santorini's sunsets. Admire the picturesque landscapes and unwind in this Greek island paradise.",
-      linkUrl: "/blog/detail"
-    },
-  ]
+const BlogSearchResult = ({blogResult, search}) => {
+  const searchResult = blogResult
   return(
     <section className='blog__result'>
       <div className='container'>
         <div className='blog__result-wrapper'>
-          <span className='blog__result-summary'>Found 31 post for <strong>“Three Festivals to Experience in Saudi Arabia”</strong> in <strong>“Travel Tips”</strong></span>
+          <span className='blog__result-summary'>Found {searchResult.length} post for <strong>“{search}”</strong> in <strong>“Travel Tips”</strong></span>
           <div className='blog__result-wrapper'>
-            {
-              searchResult.map((item, index) => (
-                <BlogResultCard thumbnail={item.thumbnail} title={item.title} description={item.description} linkURL={`${item.linkUrl}?id=${index+1}`} key={index} />  
+          {
+              searchResult.map((result, index) => (
+                <BlogResultCard
+                  key={index}
+                  // thumbnail={result.title_icon || placeholder} 
+                  thumbnail={exploreCategories1} 
+                  title={result.title} 
+                  description={result.content} 
+                  linkURL={`/blog/detail?id=${result.id_blog}`}
+                />  
               ))
             }
           </div>
@@ -150,3 +110,26 @@ const BlogResultCard = (props: BlogSearchResultProps) => {
 }
 
 export default BlogResult
+
+// Use getServerSideProps
+export async function getServerSideProps(context) {
+  const { search } = context.query;
+  let blogResult = []
+  const { data, ok, error } = await callAPI('/blog/show', 'POST', {}, false);
+  if (ok) {
+    blogResult = data
+    .filter((item) => {
+      return(
+        search.toLowerCase() === '' || item.title.toLowerCase().includes(search.toLowerCase())
+      )
+    })
+
+    return {
+      props: {
+        blogResult: blogResult,
+        search: search
+      },
+    };
+  }
+  
+}
