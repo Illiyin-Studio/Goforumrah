@@ -580,11 +580,8 @@
                 background-color: $info-main;
                 height: toRem(6);
                 border-radius: toRem(6);
-                width: 100%;
 
-                &--1 {
-                    max-width: toRem(192);
-                }
+                
             }
         }
     }

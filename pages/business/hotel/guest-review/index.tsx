@@ -451,10 +451,14 @@ export default function GuestReviewBusiness() {
                             <div className="admin-guestreview-business__guest-summary-bar--wrapper">
                               <div className="admin-guestreview-business__guest-summary-rate">
                                 <div className="admin-guestreview-business__guest-summary-rate-bar">
-                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
+                                  <div
+                                    className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"
+                                    style={{ width:`${review.location/5*100}%`}}
+                                  >  
+                                  </div>
                                 </div>
                               </div>
-                              <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
+                              <p className="admin-guestreview-business__guest-summary-rate--value">{review.location}</p>
                             </div>
                           </div>
                         </div>
@@ -464,10 +468,14 @@ export default function GuestReviewBusiness() {
                             <div className="admin-guestreview-business__guest-summary-bar--wrapper">
                               <div className="admin-guestreview-business__guest-summary-rate">
                                 <div className="admin-guestreview-business__guest-summary-rate-bar">
-                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
+                                  <div 
+                                    className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"
+                                    style={{ width:`${review.staff/5*100}%`}}
+                                  >
+                                  </div>
                                 </div>
                               </div>
-                              <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
+                              <p className="admin-guestreview-business__guest-summary-rate--value">{review.staff}</p>
                             </div>
                           </div>
                         </div>
@@ -477,10 +485,10 @@ export default function GuestReviewBusiness() {
                             <div className="admin-guestreview-business__guest-summary-bar--wrapper">
                               <div className="admin-guestreview-business__guest-summary-rate">
                                 <div className="admin-guestreview-business__guest-summary-rate-bar">
-                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
+                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width:`${review.clean/5*100}%`}}></div>
                                 </div>
                               </div>
-                              <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
+                              <p className="admin-guestreview-business__guest-summary-rate--value">{review.clean}</p>
                             </div>
                           </div>
                         </div>
@@ -492,10 +500,10 @@ export default function GuestReviewBusiness() {
                             <div className="admin-guestreview-business__guest-summary-bar--wrapper">
                               <div className="admin-guestreview-business__guest-summary-rate">
                                 <div className="admin-guestreview-business__guest-summary-rate-bar">
-                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
+                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width:`${review.comfortable/5*100}%`}}></div>
                                 </div>
                               </div>
-                              <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
+                              <p className="admin-guestreview-business__guest-summary-rate--value">{review.comfortable}</p>
                             </div>
                           </div>
                         </div>
@@ -505,10 +513,10 @@ export default function GuestReviewBusiness() {
                             <div className="admin-guestreview-business__guest-summary-bar--wrapper">
                               <div className="admin-guestreview-business__guest-summary-rate">
                                 <div className="admin-guestreview-business__guest-summary-rate-bar">
-                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
+                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width:`${review.money/5*100}%`}}></div>
                                 </div>
                               </div>
-                              <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
+                              <p className="admin-guestreview-business__guest-summary-rate--value">{review.money}</p>
                             </div>
                           </div>
                         </div>
@@ -518,17 +526,17 @@ export default function GuestReviewBusiness() {
                             <div className="admin-guestreview-business__guest-summary-bar--wrapper">
                               <div className="admin-guestreview-business__guest-summary-rate">
                                 <div className="admin-guestreview-business__guest-summary-rate-bar">
-                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"></div>
+                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width:`${review.facilities/5*100}%`}}></div>
                                 </div>
                               </div>
-                              <p className="admin-guestreview-business__guest-summary-rate--value">4,8</p>
+                              <p className="admin-guestreview-business__guest-summary-rate--value">{review.facilities}</p>
                             </div>
                           </div>
                         </div>
                       </div>
                     </div>
                     <div className="admin-guestreview-business__guest-summary-comment">
-                      <p className="admin-guestreview-business__guest-summary-comment--value"> I like the swimming pool because the water is clean and fresh, there is a jogging track too. Highly recommended!!</p>
+                      <p className="admin-guestreview-business__guest-summary-comment--value">{review.description}</p>
                     </div>
                   </div>
                 ))
