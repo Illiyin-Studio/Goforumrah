@@ -15,9 +15,9 @@ const Career = () => {
       <Navbar showCurrency={true} />
       
       <main className="terms-condition">        
+        <TermsConditionBreadcrumb />
         <div className="container">      
-          <PrivacyPolicyBreadcrumb />
-          <PrivacyPolicy />
+          <TermsCondition />
         </div>
       </main>
 
@@ -26,7 +26,7 @@ const Career = () => {
   )
 }
 
-const PrivacyPolicy = () => {
+const TermsCondition = () => {
   const tabs = {
     'All Travel Experience': '',
     'Hotels and Accommodations': '',
@@ -182,13 +182,17 @@ const PrivacyPolicy = () => {
   )
 }
 
-const PrivacyPolicyBreadcrumb = () => {
+const TermsConditionBreadcrumb = () => {
   return(
-    <div className="terms__breadcrumb">
-      <Link className="terms__breadcrumb--link" href="/">Home</Link>
-      <p>/</p>
-      <p className="terms__breadcrumb--current">Privacy  & Cookies</p>      
-    </div>
+    <section className='terms__breadcrumb'>
+      <div className='container'>
+        <div className="terms__breadcrumb-inner">
+          <Link className="terms__breadcrumb--link" href="/">Home</Link>
+          <p>/</p>
+          <p className="terms__breadcrumb--current">Terms & Condition</p>      
+        </div>
+      </div>
+    </section>
   )
 }
 
