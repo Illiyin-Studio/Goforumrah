@@ -85,17 +85,17 @@ const ContentAccount = () => {
 
     // Retrive data from API
     const [businessProperty, setBusinessProperty] = useState(null)
-    const [businessPropertyLoading, setBusinessPropertyLoading] = useState(true)
+    const [businessPropertyLoading, setBusinessPropertyLoading] = useState(false)
     const [businessPropertyOk, setBusinessPropertyOk] = useState(false)
     const [businessPropertyError, setBusinessPropertyError] = useState(false)
 
     const [businessContact, setBusinessContact] = useState(null)
-    const [businessContactLoading, setBusinessContactLoading] = useState(true)
+    const [businessContactLoading, setBusinessContactLoading] = useState(false)
     const [businessContactOk, setBusinessContactOk] = useState(false)
     const [businessContactError, setBusinessContactError] = useState(false)
 
     const [businessLocation, setBusinessLocation] = useState(null)
-    const [businessLocationLoading, setBusinessLocationLoading] = useState(true)
+    const [businessLocationLoading, setBusinessLocationLoading] = useState(false)
     const [businessLocationOk, setBusinessLocationOk] = useState(false)
     const [businessLocationError, setBusinessLocationError] = useState(false)
 
@@ -198,7 +198,6 @@ const ContentAccount = () => {
             const { status, data, ok, error } = await callAPI('/hotel-account-menu/business-setting-property/show', 'POST', { 'id_hotel': id_hotel }, true);
             if (error) {
                 setBusinessPropertyError(true)
-                setBusinessPropertyLoading(true)
             } else {
                 setBusinessProperty(data)
                 if (ok) {
@@ -213,7 +212,6 @@ const ContentAccount = () => {
                     }))
                     setImage(businessProperty.profile_icon)
                 }
-                setBusinessPropertyLoading(false)
                 setBusinessPropertyOk(ok)
             }
         }
@@ -227,7 +225,6 @@ const ContentAccount = () => {
             const { status, data, ok, error } = await callAPI('/hotel-account-menu/business-setting-contact/show', 'POST', { 'id_hotel': id_hotel }, true);
             if (error) {
                 setBusinessContactError(true)
-                setBusinessContactLoading(true)
             } else {
                 setBusinessContact(data)
                 if (ok) {
@@ -243,7 +240,6 @@ const ContentAccount = () => {
                     setPhone(businessContact.phone)
                     setAlternative_phone(businessContact.alternative_phone)
                 }
-                setBusinessContactLoading(false)
                 setBusinessContactOk(ok)
             }
         }
@@ -257,7 +253,6 @@ const ContentAccount = () => {
             const { status, data, ok, error } = await callAPI('/hotel-account-menu/business-setting-location/show', 'POST', { 'id_hotel': id_hotel }, true);
             if (error) {
                 setBusinessLocationError(true)
-                setBusinessLocationLoading(true)
             } else {
                 setBusinessLocation(data)
                 if (ok) {
@@ -272,7 +267,6 @@ const ContentAccount = () => {
                         postcode: businessLocation.postcode
                     }))
                 }
-                setBusinessLocationLoading(false)
                 setBusinessLocationOk(ok)
             }
         }
@@ -300,6 +294,8 @@ const ContentAccount = () => {
     const onSubmitProperty = async (e) => {
         e.preventDefault()
 
+        setBusinessPropertyLoading(true)
+
         const formDataPropertyCopy = {
             ...formDataProperty
         }
@@ -311,17 +307,19 @@ const ContentAccount = () => {
         if (!errorProperty) {
             const { ok, error } = await callAPI('/hotel-account-menu/business-setting-property/update', 'POST', formDataPropertyCopy, true)
             if (ok) {
-                router.push(`/business/hotel/account/business`)
                 console.log('Success')
             }
             else {
                 console.log(error)
             }
+            setBusinessPropertyLoading(false)
         }
     }
 
     const onSubmitContact = async (e) => {
         e.preventDefault()
+
+        setBusinessContactLoading(true)
 
         const formDataContactCopy = {
             ...formDataContact
@@ -340,10 +338,13 @@ const ContentAccount = () => {
             else {
                 console.log(error)
             }
+            setBusinessContactLoading(false)
         }
     }
     const onSubmitLocation = async (e) => {
         e.preventDefault()
+
+        setBusinessLocationLoading(true)
 
         const formDataLocationCopy = {
             ...formDataLocation
@@ -362,14 +363,14 @@ const ContentAccount = () => {
             else {
                 console.log(error)
             }
+            setBusinessLocationLoading(false)
         }
     }
 
     if (businessPropertyOk && businessContactOk && businessLocationOk) {
 
-        console.log('Data : ', businessLocation);
-        console.log('Form Data : ', formDataLocation);
-
+        console.log('Data : ', businessProperty);
+        console.log('Form Data : ', formDataProperty);
 
         return (
             <div className="admin-menu-settings__content">
@@ -485,8 +486,7 @@ const ContentAccount = () => {
                                             </div>
                                         </div>
                                         <div className="admin-change-password__content-bottom" style={{ width: "100%" }}>
-                                            {/* <Link href="/business/hotel/account/success" type="button" className="btn btn-lg btn-password btn-success">Save</Link> */}
-                                            <button type="submit" className="btn btn-lg btn-password btn-success">Save</button>
+                                            <button disabled={businessPropertyLoading} type='submit' className='button goform-button goform-button--fill-green goform-button--large-text hotel-registration__button-list-item'>{businessPropertyLoading ? 'Please wait...' : 'Save'}</button>
                                         </div>
                                     </div>
                                 </form>
@@ -521,12 +521,12 @@ const ContentAccount = () => {
                                                     <p>Do you own multiple hotels, or are you part of a property management company or group?</p>
                                                     <div className="admin-business__contact-block-radio">
                                                         <div className="search-tour-package__sidemenu-filter-item form-check">
-                                                            <input type="radio" id="multiple_hotel" name="multiple_hotel" value={1} className="form-check-input" checked={formDataContact.multiple_hotel == 1} onChange={handleRadioChange} />
-                                                            <label htmlFor="multiple_hotel" className="form-check-label">Yes</label>
+                                                            <input type="radio" id="multiple_hotel_yes" name="multiple_hotel_yes" value={1} className="form-check-input" checked={formDataContact.multiple_hotel == 1} onChange={handleRadioChange} />
+                                                            <label htmlFor="multiple_hotel_yes" className="form-check-label">Yes</label>
                                                         </div>
                                                         <div className="search-tour-package__sidemenu-filter-item form-check">
-                                                            <input type="radio" id="multiple_hotel" name="multiple_hotel" value={0} className="form-check-input" checked={formDataContact.multiple_hotel == 0} onChange={handleRadioChange} />
-                                                            <label htmlFor="multiple_hotel" className="form-check-label">No</label>
+                                                            <input type="radio" id="multiple_hotel_no" name="multiple_hotel_no" value={0} className="form-check-input" checked={formDataContact.multiple_hotel == 0} onChange={handleRadioChange} />
+                                                            <label htmlFor="multiple_hotel_no" className="form-check-label">No</label>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -589,8 +589,7 @@ const ContentAccount = () => {
                                             </div>
                                         </div>
                                         <div className="admin-change-password__content-bottom" style={{ width: "100%" }}>
-                                            {/* <Link href="/business/hotel/account/success" type="button" className="btn btn-lg btn-password btn-success">Save</Link> */}
-                                            <button type="submit" className="btn btn-lg btn-password btn-success">Save</button>
+                                            <button disabled={businessContactLoading} type='submit' className='button goform-button goform-button--fill-green goform-button--large-text hotel-registration__button-list-item'>{businessContactLoading ? 'Please wait...' : 'Save'}</button>
                                         </div>
                                     </div>
                                 </form>
@@ -654,9 +653,11 @@ const ContentAccount = () => {
                                                             }))
                                                         }}
                                                     >
-                                                        <option value="ID">Indonesia</option>
-                                                        <option value="UK">United Kingdom</option>
-                                                        <option value="US">United States</option>
+                                                        {getCountries().map((country) => (
+                                                            <option key={country} value={country}>
+                                                                {countryLabels[country]}
+                                                            </option>
+                                                        ))}
                                                     </select>
                                                 </div>
                                             </div>
@@ -700,8 +701,7 @@ const ContentAccount = () => {
                                             </div>
                                         </div>
                                         <div className="admin-change-password__content-bottom" style={{ width: "100%" }}>
-                                            {/* <Link href="/business/hotel/account/success" type="button" className="btn btn-lg btn-password btn-success">Save</Link> */}
-                                            <button type="submit" className="btn btn-lg btn-password btn-success">Save</button>
+                                            <button disabled={businessLocationLoading} type='submit' className='button goform-button goform-button--fill-green goform-button--large-text hotel-registration__button-list-item'>{businessLocationLoading ? 'Please wait...' : 'Save'}</button>
                                         </div>
                                     </div>
                                 </form>
