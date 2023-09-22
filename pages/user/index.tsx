@@ -22,23 +22,6 @@ const MyBooking = () => {
   const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled']
 
   useEffect(() => {
-    if (!mystiflyBookingIDs.length) return
-
-    (async () => {
-      const bookings = await Promise.all(mystiflyBookingIDs.map(async (MFRef) => {
-        const { ok, data, status, error } = await callMystiflyAPI({
-          url: 'https://restapidemo.myfarebox.com/api/TripDetails/' + MFRef,
-          method: 'GET'
-        })
-
-        return ok && data?.Data ? data.Data : null
-      }).filter((value) => value))
-
-      setMystiflyBookings(bookings)
-    })()
-  }, [mystiflyBookingIDs])
-
-  useEffect(() => {
     setLoading(true)
 
     if (!(status === 'authenticated') || !session) return
@@ -82,11 +65,31 @@ const MyBooking = () => {
             reject(error)
           }
         }),
+        new Promise(async (resolve, reject) => {
+          try {
+            if (!mystiflyBookingIDs.length) return resolve(true)
+
+            const bookings = await Promise.all(mystiflyBookingIDs.map(async (MFRef) => {
+              const { ok, data, status, error } = await callMystiflyAPI({
+                url: 'https://restapidemo.myfarebox.com/api/TripDetails/' + MFRef,
+                method: 'GET'
+              })
+
+              return ok && data?.Data ? data.Data : null
+            }).filter((value) => value))
+
+            setMystiflyBookings(bookings)
+
+            resolve(true)
+          } catch (error) {
+            reject(error)
+          }
+        }),
       ])
 
       setLoading(false)
     })()
-  }, [status])
+  }, [status, mystiflyBookingIDs])
 
   return (
     <Layout>

@@ -160,6 +160,12 @@
   margin-left: toRem(40);
 }
 
+.navbar-services-tab {
+  @include media-breakpoint-down(xl-1){
+    display: none;
+  }
+}
+
 .navbar-toggler{
   color: $white;
   border-color: $green-01;

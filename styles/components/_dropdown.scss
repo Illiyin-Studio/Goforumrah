@@ -77,6 +77,19 @@
   &__option-description {
     @extend .fs-sm;
   }
+
+  &__partner-hotel {
+      position: absolute;
+      z-index: $zindex-dropdown;
+      top: 100%;
+      right: 0;
+      left:  unset !important;
+      cursor: pointer;
+      margin-top: toRem(20);
+      background-color: $white;
+      border-radius: $border-radius-lg;
+      box-shadow: 0px 12px 44px rgba(5, 44, 71, 0.08);
+  }
 }
 
 .custom-dropdown {
@@ -101,6 +114,8 @@
     justify-content: space-between;
     padding: toRem(13) toRem(16) !important;
   }
+
+  &__
 
   .react-svg {
     color: $neutral-subtle;

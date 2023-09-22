@@ -22,7 +22,7 @@ const ServiceTabs = (props: IProps) => {
       {(Object.keys(Services) as Array<keyof typeof Services>).map((key) => (
         <button key={key} onClick={() => Services[key] !== selected && onChange(Services[key])} type="button" className={`btn service-tabs__button ${selected === Services[key] ? 'active' : ''}`}>
           <ReactSVG src={icons[Services[key === 'Skyscanner' ? 'Flights' : key]]} style={{ height: 24, width: 24 }} />
-          <div>{Services[key].replaceAll('-', ' ')}</div>
+          <div className="service-tabs__button-text">{Services[key].replaceAll('-', ' ')}</div>
         </button>
       ))}
     </div>

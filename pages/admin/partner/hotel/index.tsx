@@ -13,10 +13,51 @@ import { Images } from "@/types/enums"
 import { format } from 'date-fns';
 import moment from "moment"
 import { callAPI } from "@/lib/axiosHelper"
+import React, { useRef } from "react";
+import axios from 'axios';
 import { number } from "yup"
 
 
 export default function PartnerHotel() {
+
+  // Proggres Bar 
+
+  const [showExportDropdown, setShowExportDropdown] = useState<boolean>(false)
+  const [isPopupOpen, setPopupOpen] = useState<boolean>(false);
+  const [proggresBar, setProggresBar] = useState<number>(0);
+  const [file, setFile] = useState(null);
+  const [fileUrl, setFileUrl] = useState(null);
+
+  const handleFile = (event) => {
+    const selectedFile = event.target.files[0];
+    setFile(selectedFile);
+
+    const formdata = new FormData();
+    formdata.append('file', selectedFile);
+
+    axios.post('/admin/partner/hotel', formdata, {
+      headers: {
+        "Content-Type": "multipart/form-data"
+      },
+      onUploadProgress: event => {
+        // console.log(event.loaded)
+        // console.log(event.total)
+        const progress = (event.loaded / event.total) * 100;
+        setProggresBar(Math.floor(progress))
+      }
+    }).then(res => console.log("SUCCESS!", res))
+      .catch(err => console.log("ERROR!", err))
+  }
+
+  const handleExportShow = () => {
+    setShowExportDropdown((prevCondition) => {
+      return !prevCondition;
+    });
+  }
+
+  // Proggres Bar
+
+
   const router = useRouter();
   // Retrive Data from API
   const [loading, setLoading] = useState(true);
@@ -31,12 +72,16 @@ export default function PartnerHotel() {
     'Not Active': [],
     'Declined': []
   });
+
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
+  const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
+
   const [dataHotel, setDataHotel] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const itemsPerPage = 10; // Number of items per page
+
 
   useEffect(() => {
     fetchData(currentPage);
@@ -98,17 +143,17 @@ export default function PartnerHotel() {
       console.log(error);
     }
   };
-  
+
   const formatHotelData = (hotelData) => {
     return hotelData.map((hotel, index) => ({
       number: index + 1,
       id: hotel.id_hotel,
       businessName: hotel.property_name,
-      ownerName: 'John Doe',
+      ownerName: `${hotel?.hotel_business?.firstname} ${hotel?.hotel_business?.lastname}`,
       location: `${hotel.city}, ${hotel.country}`,
       type: 'Hotel',
-      status: Math.floor(Math.random() * 4),
-      lastActive: '2min',
+      status: hotel.status,
+      lastActive: hotel.last_active,
       linkURL: '/admin/partner/hotel'
     }));
   };
@@ -124,20 +169,39 @@ export default function PartnerHotel() {
     }
   }
 
+
+
+
   return (
+
     <Layout>
       <AdminLayout pageTitle="Hotel Partner">
         <div className="container">
           <div className="admin-partner">
-            <PartnerSummary/>
+            <PartnerSummary />
             <div className="admin-partner__wrapper">
+              <div className="custom-dropdown">
+                <div onClick={handleExportShow} className="custom-dropdown-toggle admin-partner__table-dropdown--hotel">
+                  <SVGIcon src={Icons.More} width={20} height={20} className="" />
+                </div>
+                <DropdownMenu show={showExportDropdown} setShow={setShowExportDropdown} className="admin-booking-hotel__header-dropdown-menu custom-dropdown-menu__partner-hotel" style={{ marginTop: 5, marginLeft: -110, width: 155 }}>
+                  <div className="custom-dropdown-menu__options">
+                    <label className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly" data-bs-toggle="modal" data-bs-target="#export-modal">
+                      <div className="admin-booking-hotel__dropdown-menu-option-details">
+                        <SVGIcon src={Icons.File} width={20} height={20} className="" />
+                        <p>Import</p>
+                      </div>
+                    </label>
+                  </div>
+                </DropdownMenu>
+              </div>
               <div className="admin-partner__header">
                 <div className="admin-partner__header-split">
                   <div className="admin-partner__header-tab-menu">
                     {Object.keys(tabs).map((tab, index) => (
                       <button
                         key={index}
-                        className={`btn ${ tab === selectedTab ? 'active' : ''}`}
+                        className={`btn ${tab === selectedTab ? 'active' : ''}`}
                         onClick={() => setSelectedTab(tab)}>
                         {tab}
                       </button>
@@ -155,25 +219,21 @@ export default function PartnerHotel() {
                     <div style={{ whiteSpace: "nowrap" }}>This Month</div>
                     <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                   </div>
-                  <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-partner__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>                    
+                  <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-partner__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
                     <div className="custom-dropdown-menu__options">
-                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
+                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         Today
                       </Link>
-                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
+                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         This Week
-                      </Link>                      
-                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
+                      </Link>
+                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         This Month
-                      </Link>                      
+                      </Link>
                     </div>
                   </DropdownMenu>
                 </div>
-                {/* <button type="button" className="btn btn-sm btn-success">
-                  Add Hotel
-                  <SVGIcon src={Icons.Plus} width={20} height={20} className="" />                
-                </button> */}
-              </div>            
+              </div>
               <div className="admin-partner__content">
                 <table className="admin-partner__table">
                   <thead>
@@ -183,15 +243,15 @@ export default function PartnerHotel() {
                       <th>Owner Name</th>
                       <th>Location</th>
                       <th>Type</th>
-                      <th className="admin-partner__table-list--center">Status</th>                      
+                      <th className="admin-partner__table-list--center">Status</th>
                       <th>Last Active</th>
                       <th>Action</th>
                     </tr>
                   </thead>
                   <tbody>
-                  {tabs[selectedTab].map((hotel, index) => (
-                    <PartnerList {...hotel} key={index} />
-                  ))}
+                    {tabs[selectedTab].map((hotel, index) => (
+                      <PartnerList {...hotel} key={index} />
+                    ))}
                   </tbody>
                 </table>
               </div>
@@ -230,10 +290,113 @@ export default function PartnerHotel() {
             </div>
           </nav>
         </div>
-      </AdminLayout>
-    </Layout>
+        <ExportModal />
+      </AdminLayout >
+    </Layout >
+
   )
 }
+
+const ExportModal = () => {
+
+  const [proggresBar, setProggresBar] = useState<number>(0);
+  const [file, setFile] = useState<File | null>(null);
+  const [fileUrl, setFileUrl] = useState<string | null>(null);
+
+  const handleFile = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedFile = event.target.files?.[0];
+    if (selectedFile) {
+      setFile(selectedFile);
+
+      const formdata = new FormData();
+      formdata.append('file', selectedFile);
+
+      axios
+        .post('/admin/partner/hotel', formdata, {
+          headers: {
+            'Content-Type': 'multipart/form-data',
+          },
+          onUploadProgress: (event) => {
+            // console.log(event.loaded);
+            // console.log(event.total);
+            const progress = (event.loaded / event.total) * 100;
+            setProggresBar(Math.floor(progress));
+          },
+        })
+        .then((res) => {
+          console.log('SUCCESS!', res);
+          setFileUrl(URL.createObjectURL(selectedFile)); // Set URL file preview
+        })
+        .catch((err) => {
+          console.log('ERROR!', err);
+        });
+    }
+  };
+
+  return (
+    <div className="modal fade admin-partner__modal--export" id="export-modal" tabIndex={-1} aria-labelledby="exportModalLabel" aria-hidden="true">
+      <div className="modal-dialog cancelation__modal admin-partner__modal-block">
+        <div className="modal-content admin-partner__add-modal-content">
+          <div className="admin-partner__modal-block-wrapper">
+            <div className="admin-partner__modal-block-content">
+              <div className="admin-partner__modal-block-image">
+                {fileUrl ? (
+                  fileUrl.startsWith('blob:') ? (
+                    <a href={fileUrl} target="_blank" rel="noopener noreferrer">
+                      {fileUrl}
+                    </a>
+                  ) : (
+                    <h5>Failed, Try Again</h5>
+                  )
+                ) : (
+                  <div>
+                    <SVGIcon src={Icons.File} width={48} height={48} color="#1cb78d" />
+                  </div>
+                )}
+              </div>
+              <div className="admin-partner__modal-block-caption text-center">
+                <h3>
+                  {proggresBar > 99 ? "Upload Successfully" : "Upload your file here"}
+                </h3>
+              </div>
+              <div className="admin-partner__modal-progress">
+                <div className="progress" style={{ height: "16px", borderRadius: "16px", width: "100%" }}>
+                  <div className="progress-bar progress-bar-stripped progress-bar-animated"
+                    role="proggresbar" aria-label="proggresbar" aria-valuenow={proggresBar}
+                    aria-valuemin={0} aria-valuemax={100} style={{ width: `${proggresBar}%`, backgroundColor: "#1cb78d" }}
+                  >
+                  </div>
+                </div>
+                <h6>{`${proggresBar}%`}</h6>
+              </div>
+              <label htmlFor="ImportData" className="admin-partner__upload-area">
+                <div className="admin-booking-hotel__dropdown-menu-option-details">
+                  <SVGIcon src={Icons.Upload} width={20} height={20} className="" />
+                  <p className="text-black">
+                    Browse File
+                  </p>
+                </div>
+                <input type="file" id="ImportData" onChange={handleFile} hidden />
+              </label>
+            </div>
+            <div className="admin-partner__modal-edit-action">
+              <div className="admin-partner__popup-button-bar">
+                <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--outline-green">
+                  Cancel
+                </button>
+                <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--fill-green">
+                  Confirm
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  )
+}
+
 const PartnerSummary = () => {
   const [partnerData, setPartnerData] = useState(null);
 
@@ -241,7 +404,7 @@ const PartnerSummary = () => {
     // Check if personalData or hotelData is already available
     if (partnerData) return;
     const fetchStatistic = async () => {
-      const { status, data, ok, error } = await callAPI('/admin-hotel-business/hotel-partner-statistic','GET', null ,true);
+      const { status, data, ok, error } = await callAPI('/admin-hotel-business/hotel-partner-statistic', 'GET', null, true);
       setPartnerData(data);
     };
 
@@ -249,7 +412,7 @@ const PartnerSummary = () => {
   }, []);
   console.log('partnerData : ', partnerData);
 
-  return( 
+  return (
     <div className="admin-partner__summary">
       <div className="admin-partner__summary-box">
         <div className="admin-partner__summary-row">
@@ -300,7 +463,7 @@ interface PartnerListProps {
   businessName: string,
   ownerName: string,
   location: string,
-  lastActive: string,  
+  lastActive: string,
   type: string,
   status: number,
   linkURL: string,
@@ -309,14 +472,15 @@ const PartnerList = (props: PartnerListProps) => {
   const { number, id, businessName, ownerName, location, type, status, lastActive, linkURL } = props
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
-  return(
+
+  return (
     <tr className="admin-partner__table-list">
       <td>{number}</td>
       <td>{businessName}</td>
       <td>{ownerName}</td>
       <td>
         <div className="admin-partner__table-list--icon">
-          <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="" />                
+          <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="" />
           {location}
         </div>
       </td>
@@ -324,7 +488,7 @@ const PartnerList = (props: PartnerListProps) => {
       <td>
         {(status === 0) && (
           <div className="admin-partner__table-status admin-partner__table-status--waiting">Need Review</div>
-        )}  
+        )}
         {(status === 1) && (
           <div className="admin-partner__table-status admin-partner__table-status--paid">Active</div>
         )}
@@ -337,14 +501,14 @@ const PartnerList = (props: PartnerListProps) => {
       </td>
       <td>
         <div className="admin-partner__table-list--icon">
-          <SVGIcon src={Icons.CircleTime} width={20} height={20} className="" />                
+          <SVGIcon src={Icons.CircleTime} width={20} height={20} className="" />
           {lastActive} ago
         </div>
-      </td>            
-      <td>                        
+      </td>
+      <td>
         <div className="custom-dropdown">
           <div onClick={() => setShowActionDropdown(true)} className="custom-dropdown-toggle admin-partner__table-dropdown">
-            <SVGIcon src={Icons.More} width={20} height={20} className="" />                
+            <SVGIcon src={Icons.More} width={20} height={20} className="" />
           </div>
           <DropdownMenu show={showActionDropdown} setShow={setShowActionDropdown} className="admin-booking-hotel__header-dropdown-menu" style={{ marginTop: 8, marginLeft: -110, width: 155 }}>
             <div className="custom-dropdown-menu__options">
@@ -354,7 +518,7 @@ const PartnerList = (props: PartnerListProps) => {
                   <p>See Details</p>
                 </div>
               </Link>
-              <div className="admin-customer__dropdown-separator"></div>              
+              <div className="admin-customer__dropdown-separator"></div>
               <Link href="#" className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                 <div className="admin-booking-hotel__dropdown-menu-option-delete">
                   <SVGIcon src={Icons.Trash} width={20} height={20} className="" />
