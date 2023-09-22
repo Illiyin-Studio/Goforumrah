@@ -147,4 +147,79 @@
         border: none;
         padding: 0;
     }
+
+    // Modal
+
+    &__modal{
+        margin: auto;
+        top: 50%;
+        max-width: toRem(722);
+        transform: translateY(-50%) !important;
+        width: 100%;
+
+        @include media-breakpoint-down(sm){
+            max-width: none;
+            width: 80%;
+        }
+
+        &-wrapper{
+            padding: toRem(24);
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: toRem(24);
+
+            
+        }
+
+        &-header{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        &-close{
+            background-color: transparent;
+            border: none;
+        }
+
+        &-content{
+            display: flex;
+            gap: toRem(16);
+
+            @include media-breakpoint-down(sm){
+                flex-direction: column;
+            }
+        }
+
+        &-card{
+            padding: toRem(24);
+            border: 1px solid $neutral-input;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+
+            &-left{
+                display: flex;
+                gap: toRem(8);
+                align-items: center;
+            }
+
+            &-title{
+                font-weight: 600;
+                color: $neutral-primary;
+                @extend .fs-lg;
+            }
+
+            &-btn{
+                border: none;
+                background-color: transparent;
+                color: $green-01;
+                font-weight: 600;
+                @extend .fs-lg;
+            }
+        }
+    }
 }
