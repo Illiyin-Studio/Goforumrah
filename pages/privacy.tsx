@@ -79,11 +79,15 @@ const PrivacyPolicy = () => {
 
 const PrivacyPolicyBreadcrumb = () => {
   return(
-    <div className="privacy__breadcrumb">
-      <Link className="privacy__breadcrumb--link" href="/">Home</Link>
-      <p>/</p>
-      <p className="privacy__breadcrumb--current">Privacy  & Cookies</p>      
-    </div>
+    <section className='terms__breadcrumb'>
+      <div className='container'>
+        <div className="terms__breadcrumb-inner">
+          <Link className="terms__breadcrumb--link" href="/">Home</Link>
+          <p>/</p>
+          <p className="terms__breadcrumb--current">Privacy  & Cookies</p>      
+        </div>
+      </div>
+    </section>
   )
 }
 
