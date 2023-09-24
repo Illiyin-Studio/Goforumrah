@@ -22,14 +22,15 @@ import exploreCategories8 from '@/assets/images/explore_categories_8.png'
 import useFetch from '@/hooks/useFetch'
 import { callAPI } from '@/lib/axiosHelper'
 
-const BlogResult = ({blogResult, search}) => {  
+const BlogResult = ({blogResult, search, filter}) => {  
   console.log(blogResult);
+  console.log('filter', filter);
   return (
     <Layout>
       <Navbar showCurrency={true} />
         <main className="blog">        
           <BlogHero/>          
-          <BlogSearchResult blogResult={blogResult} search={search}/>     
+          <BlogSearchResult blogResult={blogResult} search={search} filter={filter}/>     
         </main>
       <Footer />
     </Layout>
@@ -59,13 +60,13 @@ const BlogHero = () => {
   )
 }
 
-const BlogSearchResult = ({blogResult, search}) => {
+const BlogSearchResult = ({blogResult, search, filter}) => {
   const searchResult = blogResult
   return(
     <section className='blog__result'>
       <div className='container'>
         <div className='blog__result-wrapper'>
-          <span className='blog__result-summary'>Found {searchResult.length} post for <strong>“{search}”</strong> in <strong>“Travel Tips”</strong></span>
+          <span className='blog__result-summary'>Found {searchResult.length} post for <strong>“{search}”</strong> in <strong>“{filter}”</strong></span>
           <div className='blog__result-wrapper'>
           {
               searchResult.map((result, index) => (
@@ -114,22 +115,19 @@ export default BlogResult
 // Use getServerSideProps
 export async function getServerSideProps(context) {
   const { search } = context.query;
+  const { filter } = context.query
   let blogResult = []
-  const { data, ok, error } = await callAPI('/blog/show', 'POST', {}, false);
+  const { data, ok, error } = await callAPI('/blog/show', 'POST', {"search": search, "id_blog_category": filter}, false);
   if (ok) {
     blogResult = data
-    .filter((item) => {
-      return(
-        search.toLowerCase() === '' || item.title.toLowerCase().includes(search.toLowerCase())
-      )
-    })
-
-    return {
-      props: {
-        blogResult: blogResult,
-        search: search
-      },
-    };
   }
+
+  return {
+    props: {
+      blogResult: blogResult,
+      search: search,
+      filter: filter
+    },
+  };
   
 }
