@@ -191,6 +191,12 @@ const ContentAccount = () => {
         postcode: ''
     })
 
+    const [errorMessage, setErrorMessage] = useState({
+        propertyNameValidation: ''
+    })
+
+    const [errors, setErrors] = useState({});
+
     // Fetch Data Property
     useEffect(() => {
         if (businessProperty) return
@@ -300,11 +306,7 @@ const ContentAccount = () => {
             ...formDataProperty
         }
 
-        if (formDataProperty.profile_icon && formDataProperty.property_name && formDataProperty.star_rating && formDataProperty.description) {
-            setErrorProperty(false)
-        }
-
-        if (!errorProperty) {
+        if (!errorMessage.propertyNameValidation) {
             const { ok, error } = await callAPI('/hotel-account-menu/business-setting-property/update', 'POST', formDataPropertyCopy, true)
             if (ok) {
                 console.log('Success')
@@ -312,8 +314,8 @@ const ContentAccount = () => {
             else {
                 console.log(error)
             }
-            setBusinessPropertyLoading(false)
         }
+        setBusinessPropertyLoading(false)
     }
 
     const onSubmitContact = async (e) => {
@@ -341,6 +343,7 @@ const ContentAccount = () => {
             setBusinessContactLoading(false)
         }
     }
+
     const onSubmitLocation = async (e) => {
         e.preventDefault()
 
@@ -437,12 +440,22 @@ const ContentAccount = () => {
                                                         value={formDataProperty.property_name}
                                                         onChange={(e) => {
                                                             const newValue = e.target.value
+
                                                             setFormDataProperty((prevData) => ({
                                                                 ...prevData,
                                                                 property_name: newValue,
                                                             }))
+
+                                                            if (!newValue.trim()) {
+                                                                errorMessage.propertyNameValidation = 'Property name is required'
+                                                            } else {
+                                                                errorMessage.propertyNameValidation = ''
+                                                            }
                                                         }}
                                                     />
+                                                    <div className="form-control-message form-control-message--error">
+                                                        {errorMessage.propertyNameValidation}
+                                                    </div>
                                                     <p className="admin-business__contact-block-info">Guests will see this name when they search for a place to stay.</p>
                                                 </div>
                                                 <div className="admin-business__contact-block w-100">
