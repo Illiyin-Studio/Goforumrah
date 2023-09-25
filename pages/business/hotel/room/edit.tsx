@@ -138,10 +138,10 @@ const Photos = () => {
                   <div className='hotel-registration__content-inner'>
                     <p className='hotel-registration__content-inner-title'>Most requested by Guest</p>
                     {['Air conditioning', 'Bathub', 'Spa tub', 'Flat-screen TV', 'Electric kattle', 'Balcony', 'View', 'Terrace'].map((amenity, index) => (
-                      <div className='hotel-registration__content-inside'>
+                      <div key={`amenity-${index}`} className='hotel-registration__content-inside'>
                         {Object.keys(amenities).includes(amenity) ? (
                           <>
-                            
+                          
                           </>
                         ) : (
                           <div className="form-check form-check-inline">
