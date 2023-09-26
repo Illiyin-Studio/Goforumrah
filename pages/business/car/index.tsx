@@ -56,9 +56,9 @@ const NotificationDashboard: React.FC = () => {
                 <p className="car-dashboard__notification-caption">You have a new booking, please check it to know more details</p>
               </div>
             </div>
-            <div onClick={handleClose} className='closeButton'>
+            <button onClick={handleClose} className='car-dashboard__notification-btn'>
               <SVGIcon src={Icons.CloseIcon} width={11} height={11} color="#1B1B1BF5" />
-            </div>
+            </button>
           </div>
         </div>
       )}
