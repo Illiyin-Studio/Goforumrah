@@ -45,10 +45,6 @@ export default function GuestReviewBusiness() {
     fetchOverallData()
   }, [id_hotel])
 
-  console.log(id_hotel)
-  console.log(overallData)
-
-
 
   // Review Data
   const [reviewData, setReviewData] = useState([{
@@ -62,7 +58,8 @@ export default function GuestReviewBusiness() {
     "money": 0,
     "location": 0,
     "description": '',
-    "fullname": ""
+    "fullname": "",
+    "created_at": ''
   }])
 
   const [filter, setFilter] = useState(1)
@@ -110,14 +107,6 @@ export default function GuestReviewBusiness() {
     setFilter(filterValue)
     setShowReviewDropdown(false)
   }
-
-
-
-  console.log('Star: ', star);
-  console.log('Sort: ', sort);
-  console.log('data review:', reviewData);
-  
-
 
   return (
     <Layout>
@@ -407,34 +396,7 @@ export default function GuestReviewBusiness() {
                 </div>
               </div>
               <div className="admin-guestreview-business__sidemenu-separator"></div>
-              <div className="admin-guestreview-business__sidemenu-filter-block">
-                <a className="admin-guestreview-business__sidemenu-filter-head" data-bs-toggle="collapse" href="#popularFilterCollapse" role="button" aria-expanded="true" aria-controls="popularFilterCollapse">
-                  <div className="admin-guestreview-business__sidemenu-filter-head--title">Type Of Tourist</div>
-                  <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
-                </a>
-                <div id="popularFilterCollapse" className="collapse show admin-guestreview-business__sidemenu-filter-block">
-                  <div className="admin-guestreview-business__sidemenu-filter-item form-check">
-                    <input type="checkbox" id="filterInputAll" className="form-check-input" defaultChecked />
-                    <label htmlFor="filterInputAll" className="form-check-label">All</label>
-                  </div>
-                  <div className="admin-guestreview-business__sidemenu-filter-item form-check">
-                    <input type="checkbox" id="filterInput1" className="form-check-input" />
-                    <label htmlFor="filterInput1" className="form-check-label">Business travelers</label>
-                  </div>
-                  <div className="admin-guestreview-business__sidemenu-filter-item form-check">
-                    <input type="checkbox" id="filterInput2" className="form-check-input" />
-                    <label htmlFor="filterInput2" className="form-check-label">Solo travelers</label>
-                  </div>
-                  <div className="admin-guestreview-business__sidemenu-filter-item form-check">
-                    <input type="checkbox" id="filterInput2" className="form-check-input" />
-                    <label htmlFor="filterInput2" className="form-check-label">Family</label>
-                  </div>
-                  <div className="admin-guestreview-business__sidemenu-filter-item form-check">
-                    <input type="checkbox" id="filterInput2" className="form-check-input" />
-                    <label htmlFor="filterInput2" className="form-check-label">Group</label>
-                  </div>
-                </div>
-              </div>
+              
             </div>
             <div className="admin-guestreview-business__guest-rating-inner">
               <div className="admin-guestreview-business__guest-rating-inner-info">
@@ -526,7 +488,13 @@ export default function GuestReviewBusiness() {
                           <p className="admin-guestreview-business__guest-summary-desc--id">Reservation ID : {review.id_hotel_booking}</p>
                         </div>
                         <div className="admin-guestreview-business__guest-summary-desc--date">
-                          28 Sept 2023
+                          {review.created_at && (
+                            new Date(review.created_at).toLocaleDateString('en-US', {
+                              day: 'numeric',
+                              month: 'short',
+                              year: 'numeric'
+                            })
+                          )}
                         </div>
                       </div>
                     </div>
