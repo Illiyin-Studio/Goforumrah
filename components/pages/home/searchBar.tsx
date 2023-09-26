@@ -1992,12 +1992,10 @@ export const BlogPageSearchBar = () => {
             type="text"
             value={search}
             onChange={(e) => handleChange(e.target.value)}
-            // onFocus={() => setShowSearchDropdown(true)}
-            // onClick={() => setShowSearchDropdown(true)}
             className="search-bar__input"
             placeholder="Search your articles" />          
         </div>
-        <DropdownMenu show={showSearchDropdown} setShow={setShowSearchDropdown} className="search-bar__location-dropdown" style={{ marginTop: 24, width: 396 }}>                      
+        <DropdownMenu show={showSearchDropdown} setShow={setShowSearchDropdown} className="search-bar__location-dropdown--blog" style={{ marginTop: 24, width: 396 }}>                      
           <div className="custom-dropdown-menu__header">
             <div className="custom-dropdown-menu__title">Popular Blog</div>
           </div>
