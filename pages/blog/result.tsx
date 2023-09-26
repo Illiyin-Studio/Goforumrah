@@ -22,9 +22,7 @@ import exploreCategories8 from '@/assets/images/explore_categories_8.png'
 import useFetch from '@/hooks/useFetch'
 import { callAPI } from '@/lib/axiosHelper'
 
-const BlogResult = ({blogResult, search, filter}) => {  
-  console.log(blogResult);
-  console.log('filter', filter);
+const BlogResult = ({blogResult, search, filter}) => {
   return (
     <Layout>
       <Navbar showCurrency={true} />
@@ -61,15 +59,22 @@ const BlogHero = () => {
 }
 
 const BlogSearchResult = ({blogResult, search, filter}) => {
-  const searchResult = blogResult
   return(
     <section className='blog__result'>
       <div className='container'>
         <div className='blog__result-wrapper'>
-          <span className='blog__result-summary'>Found {searchResult.length} post for <strong>“{search}”</strong> in <strong>“{filter}”</strong></span>
+        <span className='blog__result-summary'>
+          {search 
+            ? (filter
+              ? <>Found {blogResult.length} post for <strong>“{search}”</strong> in <strong>“{filter}”</strong></>
+              : <>Found {blogResult.length} post for <strong>“{search}”</strong></>)
+            : (filter
+              ? <>Found {blogResult.length} post in <strong>“{filter}”</strong></>
+              : <>Found {blogResult.length} post</>)}
+        </span>
           <div className='blog__result-wrapper'>
           {
-              searchResult.map((result, index) => (
+              blogResult.map((result, index) => (
                 <BlogResultCard
                   key={index}
                   // thumbnail={result.title_icon || placeholder} 
@@ -117,7 +122,17 @@ export async function getServerSideProps(context) {
   const { search } = context.query;
   const { filter } = context.query
   let blogResult = []
-  const { data, ok, error } = await callAPI('/blog/show', 'POST', {"search": search, "id_blog_category": filter}, false);
+  let idCategory = null
+
+  const { data: categoryData, ok: categoryOk, error:categoryError } = await callAPI('/blog-category/show', 'POST');
+  if (categoryOk) {
+    const category = categoryData.find(item => item.name === filter)
+    if (category) {
+      idCategory = category.id_blog_category
+    }
+  }
+
+  const { data, ok, error } = await callAPI('/blog/show', 'POST', {"search": search, "id_blog_category": idCategory}, false);
   if (ok) {
     blogResult = data
   }

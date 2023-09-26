@@ -72,10 +72,7 @@ const BlogHero = () => {
 
 const BlogShowcase = ({blogs}) => {
 
-  console.log('Data blogs from server: ', blogs);
   const blogsData = blogs.slice(0, 5)
-  console.log('Blogs Data: ', blogsData);
-
   const blogsList = blogsData.slice(1)
   const words = blogsData[0].content.split(' ')
   const getText = words.slice(0, 15).join(' ')
@@ -116,9 +113,6 @@ const BlogShowcase = ({blogs}) => {
 
 const ExploreCategories = ({blogs, blogCategories}) => {
   
-  console.log("Blogs in Explore: ", blogs);
-  console.log("Blog Categories in Explore: ", blogCategories);
-
   const blogsData = blogs
   const categoriesData = blogCategories
 

@@ -1934,7 +1934,6 @@ export const BBlogPageSearchBar = () => {
 
 export const BlogPageSearchBar = () => {
   const [filter, setFilter] = useState(null)
-  const [filterId, setFilterId] = useState('')
   const [search, setSearch] = useState<string>('')
   const [showSearchDropdown, setShowSearchDropdown] = useState<boolean>(false)
   const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false)
@@ -1969,9 +1968,8 @@ export const BlogPageSearchBar = () => {
   }, [search]);
 
     
-  const handleClickPickupTimeOption = (selectedFilter: string, filterId) => {
+  const handleClickPickupTimeOption = (selectedFilter) => {
     setSelectedFilter(selectedFilter)
-    setFilterId(filterId)
     setShowFilterDropdown(false)
   }
   const handleClickLocationOption = (search: string) => {
@@ -2023,7 +2021,7 @@ export const BlogPageSearchBar = () => {
         <DropdownMenu show={showFilterDropdown} setShow={setShowFilterDropdown} style={{ marginTop: 36 }}>
           <div className="custom-dropdown-menu__options">
           {filter && filter.map((value, index) => (
-            <div key={index} onClick={() => { handleClickPickupTimeOption(value.name, value.id_blog_category) }} className="custom-dropdown-menu__option">
+            <div key={index} onClick={() => { handleClickPickupTimeOption(value.name) }} className="custom-dropdown-menu__option">
               <SVGIcon src={Icons.Filter} width={16} height={16} />
               <div className="custom-dropdown-menu__option-title">{value.name}</div>
             </div>
@@ -2032,7 +2030,7 @@ export const BlogPageSearchBar = () => {
         </DropdownMenu>
       </div>
       <div className="search-bar__item">
-        <Link href={`/blog/result?search=${search}&filter=${filterId}`} className="btn btn-success rounded-pill search-bar__search-button">Search Blogs</Link>
+        <Link href={`/blog/result?search=${search}&filter=${selectedFilter}`} className="btn btn-success rounded-pill search-bar__search-button">Search Blogs</Link>
       </div>
     </div>
   )
