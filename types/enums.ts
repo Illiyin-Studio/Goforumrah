@@ -147,7 +147,7 @@ export enum Icons {
   User = "/images/icons/user_icon.svg",
   Users = "/images/icons/users_icon.svg",
   UserThree = "/images/icons/user_three_icon.svg",
-  UserThreeOutline = "/images/icons/user_Three_outline.svg",
+  UserThreeOutline = "/images/icons/user_three_outline.svg",
   UserPlus = "/images/icons/user_plus.svg",
   UserFocus = "/images/icons/users_focus.svg",
   UserList = "/images/icons/user_list_icon.svg",
