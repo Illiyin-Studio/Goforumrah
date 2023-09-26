@@ -107,6 +107,11 @@ const ContentAccount = () => {
             ...prevData,
             phone: newPhone,
         }));
+        if (!newPhone) {
+            errorMessage.contactPhoneValidation = 'Phone number is required'
+        } else {
+            errorMessage.contactPhoneValidation = ''
+        }
     };
 
     const handleAlternativePhoneChange = (newValue) => {
@@ -155,8 +160,6 @@ const ContentAccount = () => {
     }
 
     const [image, setImage] = useState(null)
-    const [errorProperty, setErrorProperty] = useState(false)
-    const [errorContact, setErrorContact] = useState(false)
     const [errorLocation, setErrorLocation] = useState(false)
     const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
 
@@ -194,6 +197,11 @@ const ContentAccount = () => {
     const [errorMessage, setErrorMessage] = useState({
         propertyNameValidation: '',
         propertyDescValidation: '',
+        contactNameValidation: '',
+        contactPhoneValidation: '',
+        locationStreetValidation: '',
+        locationCityValidation: '',
+        locationZipValidation: ''
     })
 
     const [errors, setErrors] = useState({});
@@ -328,11 +336,7 @@ const ContentAccount = () => {
             ...formDataContact
         }
 
-        if (formDataContact.contact_name && formDataContact.multiple_hotel && formDataContact.phone && formDataContact.alternative_phone) {
-            setErrorContact(false)
-        }
-
-        if (!errorContact) {
+        if (!errorMessage.contactNameValidation && !errorMessage.contactPhoneValidation) {
             const { ok, error } = await callAPI('/hotel-account-menu/business-setting-contact/update', 'POST', formDataContactCopy, true)
             if (ok) {
                 router.push(`/business/hotel/account/business`)
@@ -341,8 +345,8 @@ const ContentAccount = () => {
             else {
                 console.log(error)
             }
-            setBusinessContactLoading(false)
         }
+        setBusinessContactLoading(false)
     }
 
     const onSubmitLocation = async (e) => {
@@ -354,11 +358,7 @@ const ContentAccount = () => {
             ...formDataLocation
         }
 
-        if (formDataLocation.street_address && formDataLocation.street_address2 && formDataLocation.country && formDataLocation.city && formDataLocation.postcode) {
-            setErrorLocation(false)
-        }
-
-        if (!errorLocation) {
+        if (!errorMessage.locationStreetValidation && !errorMessage.locationCityValidation && !errorMessage.locationZipValidation) {
             const { ok, error } = await callAPI('/hotel-account-menu/business-setting-location/update', 'POST', formDataLocationCopy, true)
             if (ok) {
                 router.push(`/business/hotel/account/business`)
@@ -367,14 +367,14 @@ const ContentAccount = () => {
             else {
                 console.log(error)
             }
-            setBusinessLocationLoading(false)
         }
+        setBusinessLocationLoading(false)
     }
 
     if (businessPropertyOk && businessContactOk && businessLocationOk) {
 
-        console.log('Data : ', businessProperty);
-        console.log('Form Data : ', formDataProperty);
+        console.log('Data : ', businessLocation);
+        console.log('Form Data : ', formDataLocation);
 
         return (
             <div className="admin-menu-settings__content">
@@ -416,14 +416,6 @@ const ContentAccount = () => {
                                                                 hidden={true}
                                                             />
                                                         </label>
-                                                        {/* <div className={"admin-business__property-image-wrap"}>
-                                                        <div className={"admin-business__property-image-item"}>
-                                                            <BlurPlaceholderImage className="admin-business__property-content-header-image--preview" src={Images.Placeholder} alt="Review Image" width={40} height={40} />
-                                                            <div className={"admin-business__property-icon"}>
-                                                                <SVGIcon src={Icons.Cancel} width={12} height={12} />
-                                                            </div>
-                                                        </div>
-                                                    </div> */}
                                                     </div>
                                                 </div>
                                             </div>
@@ -530,13 +522,21 @@ const ContentAccount = () => {
                                                         placeholder="Enter your Contact Name"
                                                         value={formDataContact.contact_name}
                                                         onChange={(e) => {
-                                                            const value = e.target.value
+                                                            const newValue = e.target.value
                                                             setFormDataContact((prevData) => ({
                                                                 ...prevData,
-                                                                contact_name: value,
+                                                                contact_name: newValue,
                                                             }))
+                                                            if (!newValue.trim()) {
+                                                                errorMessage.contactNameValidation = 'Contact name is required'
+                                                            } else {
+                                                                errorMessage.contactNameValidation = ''
+                                                            }
                                                         }}
                                                     />
+                                                    <div className="form-control-message form-control-message--error">
+                                                        {errorMessage.contactNameValidation}
+                                                    </div>
                                                     <p className="admin-business__contact-block-info">Contact number (so we can assist with your registration when needed)</p>
                                                 </div>
                                                 <div className="admin-business__contact-block-radio--wrapper w-100">
@@ -578,6 +578,9 @@ const ContentAccount = () => {
                                                                 onChange={handlePhoneChange}
                                                                 placeholder="(888) 888-8888"
                                                             />
+                                                        </div>
+                                                        <div className="form-control-message form-control-message--error">
+                                                            {errorMessage.contactPhoneValidation}
                                                         </div>
                                                     </div>
                                                 </div>
@@ -638,8 +641,16 @@ const ContentAccount = () => {
                                                                 ...prevData,
                                                                 street_address: newValue,
                                                             }))
+                                                            if (!newValue.trim()) {
+                                                                errorMessage.locationStreetValidation = 'Street address is required'
+                                                            } else {
+                                                                errorMessage.locationStreetValidation = ''
+                                                            }
                                                         }}
                                                     />
+                                                    <div className="form-control-message form-control-message--error">
+                                                        {errorMessage.locationStreetValidation}
+                                                    </div>
                                                 </div>
                                             </div>
                                             <div className="admin-business__contact w-100">
@@ -699,8 +710,16 @@ const ContentAccount = () => {
                                                                 ...prevData,
                                                                 city: newValue,
                                                             }))
+                                                            if (!newValue.trim()) {
+                                                                errorMessage.locationCityValidation = 'City is required'
+                                                            } else {
+                                                                errorMessage.locationCityValidation = ''
+                                                            }
                                                         }}
                                                     />
+                                                    <div className="form-control-message form-control-message--error">
+                                                        {errorMessage.locationCityValidation}
+                                                    </div>
                                                 </div>
                                                 <div className="admin-business__contact-block w-100">
                                                     <label htmlFor="contact-name">Zipcode</label>
@@ -717,8 +736,16 @@ const ContentAccount = () => {
                                                                 ...prevData,
                                                                 postcode: newValue,
                                                             }))
+                                                            if (!newValue.trim()) {
+                                                                errorMessage.locationZipValidation = 'Zipcode is required'
+                                                            } else {
+                                                                errorMessage.locationZipValidation = ''
+                                                            }
                                                         }}
                                                     />
+                                                    <div className="form-control-message form-control-message--error">
+                                                        {errorMessage.locationZipValidation}
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
