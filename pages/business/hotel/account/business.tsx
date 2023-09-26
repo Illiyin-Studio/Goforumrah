@@ -192,7 +192,8 @@ const ContentAccount = () => {
     })
 
     const [errorMessage, setErrorMessage] = useState({
-        propertyNameValidation: ''
+        propertyNameValidation: '',
+        propertyDescValidation: '',
     })
 
     const [errors, setErrors] = useState({});
@@ -306,7 +307,7 @@ const ContentAccount = () => {
             ...formDataProperty
         }
 
-        if (!errorMessage.propertyNameValidation) {
+        if (!errorMessage.propertyDescValidation && !errorMessage.propertyNameValidation) {
             const { ok, error } = await callAPI('/hotel-account-menu/business-setting-property/update', 'POST', formDataPropertyCopy, true)
             if (ok) {
                 console.log('Success')
@@ -493,8 +494,16 @@ const ContentAccount = () => {
                                                                 ...prevData,
                                                                 description: newValue,
                                                             }))
+                                                            if (!newValue.trim()) {
+                                                                errorMessage.propertyDescValidation = 'Description is required'
+                                                            } else {
+                                                                errorMessage.propertyDescValidation = ''
+                                                            }
                                                         }}
                                                     />
+                                                    <div className="form-control-message form-control-message--error">
+                                                        {errorMessage.propertyDescValidation}
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
