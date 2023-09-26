@@ -10,6 +10,7 @@ import { callAPI, callSkyscannerAPI } from '@/lib/axiosHelper';
 import { useRouter } from 'next/router';
 import { getName } from 'country-list';
 import { FlightSearchList, HotelPassenger } from '@/types/types';
+import useFetch from '@/hooks/useFetch';
 
 interface FlightPassenger {
   adult: number
@@ -1935,16 +1936,25 @@ export const BlogPageSearchBar = () => {
   const filter = ['Travel Tips', 'Destination', 'Festival', 'Family Travel']
   const [search, setSearch] = useState<string>('')
   const [showSearchDropdown, setShowSearchDropdown] = useState<boolean>(false)
-  const [showPickupTimeDropdown, setShowPickupTimeDropdown] = useState<boolean>(false)
-  const [pickupTime, setPickupTime] = useState<string>('')
-  const handleClickPickupTimeOption = (pickupTime: string) => {
-    setPickupTime(pickupTime)
-    setShowPickupTimeDropdown(false)
+  const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false)
+  const [selectedFilter, setSelectedFilter] = useState<string>('')
+
+  const handleClickPickupTimeOption = (selectedFilter: string) => {
+    setSelectedFilter(selectedFilter)
+    setShowFilterDropdown(false)
   }
   const handleClickLocationOption = (search: string) => {
     setSearch(search)
     setShowSearchDropdown(false)
   }
+
+  const handleChange = (value) => {
+    setSearch(value)
+  }
+
+  console.log(selectedFilter);
+  
+
   return (
     <div className="search-bar">
       <div className={`search-bar__item search-bar__item--grow ${showSearchDropdown ? 'search-bar__item--active' : ''}`}>
@@ -1953,7 +1963,7 @@ export const BlogPageSearchBar = () => {
           <input
             type="text"
             value={search}
-            onChange={(e) => setSearch(e.currentTarget.value)}
+            onChange={(e) => handleChange(e.target.value)}
             onFocus={() => setShowSearchDropdown(true)}
             onClick={() => setShowSearchDropdown(true)}
             className="search-bar__input"
@@ -1998,12 +2008,12 @@ export const BlogPageSearchBar = () => {
         </DropdownMenu>
       </div>      
       <div className="search-bar__separator"></div>      
-      <div className={`search-bar__item ${showPickupTimeDropdown ? 'search-bar__item--active' : ''}`}>
-        <div onClick={() => setShowPickupTimeDropdown(true)} className={`search-bar__field ${pickupTime ? 'has-value' : ''} `} style={{ cursor: 'pointer', marginLeft: 8 }}>
+      <div className={`search-bar__item ${showFilterDropdown ? 'search-bar__item--active' : ''}`}>
+        <div onClick={() => setShowFilterDropdown(true)} className={`search-bar__field ${selectedFilter ? 'has-value' : ''} `} style={{ cursor: 'pointer', marginLeft: 8 }}>
           <SVGIcon src={Icons.Filter} width={20} height={20} />
-          <div>{pickupTime || 'Filter'}</div>
+          <div>{selectedFilter || 'Filter'}</div>
         </div>
-        <DropdownMenu show={showPickupTimeDropdown} setShow={setShowPickupTimeDropdown} style={{ marginTop: 36 }}>
+        <DropdownMenu show={showFilterDropdown} setShow={setShowFilterDropdown} style={{ marginTop: 36 }}>
           <div className="custom-dropdown-menu__options">
             {filter.map((value, index) => (
               <div key={index} onClick={() => { handleClickPickupTimeOption(value) }} className="custom-dropdown-menu__option">
@@ -2015,11 +2025,12 @@ export const BlogPageSearchBar = () => {
         </DropdownMenu>
       </div>
       <div className="search-bar__item">
-        <button className="btn btn-success rounded-pill search-bar__search-button">Search Jobs</button>
+        <Link href={`/blog/result?search=${search}`} className="btn btn-success rounded-pill search-bar__search-button">Search Blogs</Link>
       </div>
     </div>
   )
 }
+
 export const CareerPageSearchBar = () => {
   const jobLocation = ['Dubai, UAE', 'Istanbul, Turkey', 'Singapore, Singapore', 'Mumbai, India', 'Sydney, Australia', 'London, UK', 'Amsterdam, Netherland']
   const [search, setSearch] = useState<string>('')

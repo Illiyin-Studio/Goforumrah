@@ -141,81 +141,11 @@ const Photos = () => {
                       <div key={`amenity-${index}`} className='hotel-registration__content-inside'>
                         {Object.keys(amenities).includes(amenity) ? (
                           <>
-                            <div className='hotel-registration__content-inside-header'>
-                              <div className="form-check form-check-inline">
-                                <input
-                                  checked={Object.keys(amenities).includes(amenity)} onChange={(e) => {
-                                    if (e.target.checked) setAmenities({ ...amenities, [amenity]: { all: true, layouts } })
-                                    else {
-                                      const updatedAmenities = amenities
-                                      delete updatedAmenities[amenity]
-                                      setAmenities({ ...updatedAmenities })
-                                    }
-                                  }}
-                                  className="form-check-input" type="checkbox" name={`amenity-${index}`} id={`amenity-${index}`} />
-                                <label className="form-check-label" htmlFor={`amenity-${index}`}>{amenity}</label>
-                              </div>
-                            </div>
-                            <div className="form-check hotel-registration__amenities-radio">
-                              <input
-                                checked={amenities[amenity].all}
-                                onChange={(e) => {
-                                  if (e.target.checked) {
-                                    const updatedAmenities = amenities
-                                    updatedAmenities[amenity].all = true
-                                    updatedAmenities[amenity].layouts = layouts
-                                    setAmenities({ ...updatedAmenities })
-                                  }
-                                }}
-                                className="form-check-input" type="radio" name={`amenity-${index}-all-true`} id={`amenity-${index}-all-true`} />
-                              <label className="form-check-label" htmlFor={`amenity-${index}-all-true`}>All room</label>
-                            </div>
-                            <div className="form-check hotel-registration__amenities-radio">
-                              <input
-                                checked={!amenities[amenity].all}
-                                onChange={(e) => {
-                                  if (e.target.checked) {
-                                    const updatedAmenities = amenities
-                                    updatedAmenities[amenity].all = false
-                                    updatedAmenities[amenity].layouts = []
-                                    setAmenities({ ...updatedAmenities })
-                                  }
-                                }}
-                                className="form-check-input" type="radio" name={`amenity-${index}-all-false`} id={`amenity-${index}-all-false`} />
-                              <label className="form-check-label" htmlFor={`amenity-${index}-all-false`}>Some room</label>
-                            </div>
-                            {!amenities[amenity]?.all && (
-                              <>
-                                <p className='hotel-registration__amenities-radio-help'>Select where this amenity is available.</p>
-                                {(layoutData && !!layoutData?.length) && layoutData.map((layout, layoutIndex) => (
-                                  <div key={`layout-option-${index}-${layoutIndex}`} className="form-check hotel-registration__amenities-radio">
-                                    <input
-                                      checked={amenities[amenity].layouts.includes(layout?.id_hotel_layout)}
-                                      onChange={(e) => {
-                                        const updatedAmenities = amenities
-                                        if (e.target.checked) updatedAmenities[amenity].layouts = !updatedAmenities[amenity].layouts.includes(layout?.id_hotel_layout) ? [...updatedAmenities[amenity].layouts, layout?.id_hotel_layout] : updatedAmenities[amenity].layouts
-                                        else updatedAmenities[amenity].layouts = updatedAmenities[amenity].layouts.filter((value) => value !== layout?.id_hotel_layout)
-                                        setAmenities({ ...updatedAmenities })
-                                      }}
-                                      className="form-check-input" type="checkbox" name={`layout-option-${index}`} id={`layout-option-${index}-${layoutIndex}`} />
-                                    <label className="form-check-label" htmlFor={`layout-option-${index}-${layoutIndex}`}>{layout?.room_type}</label>
-                                  </div>
-                                ))}
-                              </>
-                            )}
+                          
                           </>
                         ) : (
                           <div className="form-check form-check-inline">
-                            <input
-                              checked={Object.keys(amenities).includes(amenity)} onChange={(e) => {
-                                if (e.target.checked) setAmenities({ ...amenities, [amenity]: { all: true, layouts } })
-                                else {
-                                  const updatedAmenities = amenities
-                                  delete updatedAmenities[amenity]
-                                  setAmenities({ ...updatedAmenities })
-                                }
-                              }}
-                              className="form-check-input" type="checkbox" name={`amenity-${index}`} id={`amenity-${index}`} />
+                            <input className="form-check-input" type="checkbox" name={`amenity-${index}`} id={`amenity-${index}`} />
                             <label className="form-check-label" htmlFor={`amenity-${index}`}>{amenity}</label>
                           </div>
                         )}

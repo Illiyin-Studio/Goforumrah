@@ -9,15 +9,16 @@
     }
 
     &__breadcrumb{
-      display: none;
-      gap: toRem(16);      
-      padding-top: toRem(40);
-      font-size: $font-size-base;
-      color: $green-01;
-      font-weight: $font-weight-base;
-  
-      @include media-breakpoint-down(xl-1){
+      padding: 0;
+      background: $white;
+
+      &-inner{
         display: flex;
+        gap: toRem(16);      
+        padding-top: toRem(40);
+        font-size: $font-size-base;
+        color: $green-01;
+        font-weight: $font-weight-base;
       }
       
       &--link{

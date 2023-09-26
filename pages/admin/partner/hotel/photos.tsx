@@ -173,8 +173,8 @@ export default function PartnerHotelDetail()  {
                 )
               })}
               <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
-                <Link href="/admin/partner/hotel/edit" className="btn btn-lg btn-outline-success">Cancel</Link>
-                <Link href="/admin/partner/hotel/edit" className="btn btn-lg btn-success">Save</Link>
+                <Link href={`/admin/partner/hotel/edit?id_hotel=${id_hotel}`} className="btn btn-lg btn-outline-success">Cancel</Link>
+                <Link href={`/admin/partner/hotel/edit?id_hotel=${id_hotel}`} className="btn btn-lg btn-success">Save</Link>
               </div>     
             </div>
           </div>
