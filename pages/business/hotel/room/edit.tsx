@@ -153,7 +153,6 @@ const Photos = () => {
                     ))}
                   </div>
                 </div>
-
                 <div className='row'>
                     <div className='col-12'>
                       <div className='hotel-dashboard__button-list'>
