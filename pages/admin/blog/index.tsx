@@ -187,9 +187,9 @@ const Blog = ({ title, category, thumbnail, published, status, blog_id, okCatego
               }}
             >{title}</p>
 
-            {dataCategory.map(item => (
+            {dataCategory.map((item, index) => (
               category === item.id_blog_category && (
-                <p className="admin-blog__list-item__label">{item.name}</p>
+                <p key={index} className="admin-blog__list-item__label">{item.name}</p>
               )
             ))}
 
