@@ -10,11 +10,22 @@ import { StaticImageData } from "next/image"
 import useFetch from "@/hooks/useFetch"
 import { Images } from "@/types/enums"
 import { format } from 'date-fns';
+import { callAPI } from "@/lib/axiosHelper"
 import blogThumbnail1 from '@/assets/images/blog_thumbnail_1.png'
 import moment from "moment"
 
 
 export default function PartnerHotel() {
+
+  // Retrive Data From API
+  const [blogData, setBlogData] = useState(null)
+  const [blogLoading, setBlogLoading] = useState(true)
+  const [blogOk, setBlogOk] = useState(false)
+
+  const [categoryData, setCategoryData] = useState(null)
+  const [categoryLoading, setCategoryLoading] = useState(true)
+  const [categoryOk, setCategoryOk] = useState(null)
+
 
   const [currentPage, setCurrentPage] = useState(1)
   const [postPerPage] = useState(4)
@@ -31,17 +42,50 @@ export default function PartnerHotel() {
 
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
 
-  const { loading, data: blogsData, ok, error } = useFetch('/blog/show', 'POST', null, false)
+  const [blogToDelete, setBlogToDelete] = useState(null);
 
-  if (ok) {
 
-    const filteredBlogs = blogsData.filter((item) => {
-      return (
-        selectedTab === 'All' || item.featured === tabs[selectedTab]
-      ) && (
-          search.toLocaleLowerCase() === '' || item.title.toLowerCase().includes(search)
-        );
-    })
+  const openPopupDelete = (idBlog) => {
+    setBlogToDelete(idBlog);
+  };
+
+  const fetchBlogData = async () => {
+    try {
+      const { status, data, ok, error } = await callAPI('/blog/show', 'POST', true);
+      setBlogData(data)
+      setBlogLoading(false)
+      setBlogOk(true)
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const onActionForm = async () => {
+    fetchBlogData()
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  };
+
+  useEffect(() => {
+    if (blogData) return
+    fetchBlogData()
+  })
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedTab]);
+
+  const { loading: loadingCategory, data: dataCategory, ok: okCategory, error: errorCategory } = useFetch('/blog-category/show', 'POST')
+
+  if (blogOk && okCategory) {
+    const filteredBlogs = blogData
+      .filter((item) => {
+        return (
+          selectedTab === 'All' || item.featured === tabs[selectedTab]
+        ) && (
+            search.toLocaleLowerCase() === '' || item.title.toLowerCase().includes(search)
+          );
+      })
+      .sort((a, b) => moment(b.datetime).diff(moment(a.datetime)));
 
     const currentFilteredBlogs = filteredBlogs.slice(indexOfFirstPost, indexOfLastPost)
 
@@ -75,77 +119,132 @@ export default function PartnerHotel() {
                   </Link>
                 </div>
 
-
-
                 <div className="admin-blog__list">
-                  {loading ? (
-                    <div className="text-center">Loading...</div>
-                  ) : (!filteredBlogs.length ? (
-                    <div className="text-center">Sorry, there aren't any blogs that match your filter.</div>
-                  ) : currentFilteredBlogs.map(item => (
-                    <Blog key={item.id_blog} title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured} />
-                  )))}
-
-                  <Pagination data={filteredBlogs} currentPage={currentPage} postPerPage={postPerPage} setCurrentPage={setCurrentPage} />
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '1rem',
+                      height: `calc(100vh - 100px)`
+                    }}>
+                    {blogLoading ? (
+                      <div className="text-center">Loading...</div>
+                    ) : (!filteredBlogs.length ? (
+                      <div className="text-center">Sorry, there aren't any blogs that match your filter.</div>
+                    ) : currentFilteredBlogs.map(item => (
+                      <Blog okCategory={okCategory} dataCategory={dataCategory} blog_id={item.id_blog} key={item.id_blog} title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured} idBlogtoDelete={blogToDelete} openPopupDelete={openPopupDelete} onActionForm={onActionForm} />
+                    )))}
+                  </div>
+                  {!!currentFilteredBlogs.length
+                    ? <Pagination data={filteredBlogs} currentPage={currentPage} postPerPage={postPerPage} setCurrentPage={setCurrentPage} />
+                    : ''
+                  }
                 </div>
               </div>
             </div>
           </div>
         </AdminLayout>
-      </Layout>
+      </Layout >
     )
   }
 }
 
-const Blog = ({ title, category, thumbnail, published, status }) => {
+const Blog = ({ title, category, thumbnail, published, status, blog_id, okCategory, dataCategory, idBlogtoDelete, openPopupDelete, onActionForm }) => {
 
-  return (
-    <div className="admin-blog__list-item">
-      <div className="admin-blog__list-item__header">
-        <BlurPlaceholderImage className="admin-blog__list-item__header-image" alt="profilePhoto" src={thumbnail} width={80} height={80} />
-        <div>
-          <p className="admin-blog__list-item__header-title">{title}</p>
-          {category === 1 && (
-            <p className="admin-blog__list-item__label">Travel Tips</p>
+  const handleSubmitDelete = async (event) => {
+    event.preventDefault();
+
+    console.log('ID to Delete', idBlogtoDelete);
+    const formDataDelete = {
+      id_blog: idBlogtoDelete,
+      soft_delete: 1,
+    };
+
+    const { status, data, ok, error } = await callAPI('/blog/store', 'POST', formDataDelete, true)
+    console.log(status, data, ok, error);
+    if (ok) {
+      console.log("Success", status, data, ok, error);
+      // Call the onActionForm callback here
+      onActionForm();
+    } else {
+      console.log(error);
+    }
+  }
+
+  if (okCategory) {
+    return (
+      <div className="admin-blog__list-item">
+        <div className="admin-blog__list-item__header">
+          <BlurPlaceholderImage className="admin-blog__list-item__header-image" alt="profilePhoto" src={thumbnail} width={80} height={80} />
+          <div>
+            <p className="admin-blog__list-item__header-title"
+              style={{
+                display: '-webkit-box',
+                WebkitLineClamp: '2',
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+              }}
+            >{title}</p>
+
+            {dataCategory.map((item, index) => (
+              category === item.id_blog_category && (
+                <p key={index} className="admin-blog__list-item__label">{item.name}</p>
+              )
+            ))}
+
+          </div>
+        </div>
+        <div className="admin-blog__list-item__published">
+          <p className="admin-blog__list-item__label">Publised</p>
+          <div className="admin-blog__list-item__published-date">
+            <SVGIcon src={Icons.Calendar} width={16} height={16} className="" />
+            <p>{published}</p>
+          </div>
+        </div>
+        <div className="admin-blog__list-item__status-wrapper">
+          <p className="admin-blog__list-item__label">Status</p>
+          {status === 0 && (
+            <span className="admin-blog__list-item__status admin-blog__list-item__status--draft">Draft</span>
           )}
-          {category === 2 && (
-            <p className="admin-blog__list-item__label">Destination</p>
+          {status === 2 && (
+            <span className="admin-blog__list-item__status admin-blog__list-item__status--scheduled">Scheduled</span>
           )}
-          {category === 3 && (
-            <p className="admin-blog__list-item__label">Festival</p>
-          )}
-          {category === 4 && (
-            <p className="admin-blog__list-item__label">Makkah And Madinah Travel</p>
+          {status === 1 && (
+            <span className="admin-blog__list-item__status admin-blog__list-item__status--published">Published</span>
           )}
         </div>
-      </div>
-      <div className="admin-blog__list-item__published">
-        <p className="admin-blog__list-item__label">Publised</p>
-        <div className="admin-blog__list-item__published-date">
-          <SVGIcon src={Icons.Calendar} width={16} height={16} className="" />
-          <p>{published}</p>
+        <div className="admin-blog__list-item__action">
+          <button onClick={() => openPopupDelete(blog_id)} className="admin-blog__list-item__action-delete" data-bs-toggle="modal" data-bs-target="#deleteModal">
+            <SVGIcon src={Icons.Trash} width={16} height={16} className="" />
+          </button>
+          <Link href={`/admin/blog/detail?id=${blog_id}`} className="btn btn-outline-success">Edit</Link>
         </div>
-      </div>
-      <div className="admin-blog__list-item__status-wrapper">
-        <p className="admin-blog__list-item__label">Status</p>
-        {status === 0 && (
-          <span className="admin-blog__list-item__status admin-blog__list-item__status--draft">Draft</span>
-        )}
-        {status === 2 && (
-          <span className="admin-blog__list-item__status admin-blog__list-item__status--scheduled">Scheduled</span>
-        )}
-        {status === 1 && (
-          <span className="admin-blog__list-item__status admin-blog__list-item__status--published">Published</span>
-        )}
-      </div>
-      <div className="admin-blog__list-item__action">
-        <button className="admin-blog__list-item__action-delete">
-          <SVGIcon src={Icons.Trash} width={16} height={16} className="" />
-        </button>
-        <Link href="/admin/blog/detail" className="btn btn-outline-success">Edit</Link>
-      </div>
-    </div>
-  )
+
+        {/* Modal PopupDelete */}
+        <div className="modal fade" id="deleteModal" tabIndex={-1} aria-labelledby="deleteModalLabel" aria-hidden="true">
+          <div className="modal-dialog cancelation__modal">
+            <div className="modal-content cancelation__modal-body">
+              <div className="cancelation__modal-content">
+                <div className="cancelation__modal-image">
+                  <SVGIcon src={Icons.CircleCancel} width={48} height={48} />
+                </div>
+                <div className="cancelation__modal-text">
+                  <h3>Delete Room</h3>
+                  <p className="cancelation__modal-desc">Deleted rooms cannot be returned, do you really want to delete it ?</p>
+                </div>
+              </div>
+              <div className="cancelation__modal-footer">
+                <button data-bs-dismiss="modal" className="btn btn-lg btn-outline-secondary cancelation__modal-button">Cancel</button>
+                <button data-bs-dismiss="modal" onClick={handleSubmitDelete} className="btn btn-lg goform-button--fill-red cancelation__modal-button">Confirm Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        {/* End Modal PopupDelete */}
+      </div >
+    )
+  }
 }
 
 const Pagination = ({ currentPage, setCurrentPage, data, postPerPage }) => {
@@ -156,7 +255,9 @@ const Pagination = ({ currentPage, setCurrentPage, data, postPerPage }) => {
     <nav aria-label="Page navigation example">
       <div className="search-transfer__pagination">
         <div className="pagination">
-          <button type="button" onClick={() => currentPage > 1 && setCurrentPage(currentPage - 1)} className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(90deg)', cursor: currentPage === 1 ? 'default' : 'pointer' }}>
+          <button type="button"
+            onClick={() => currentPage > 1 && setCurrentPage(currentPage - 1)}
+            className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(90deg)', cursor: currentPage === 1 ? 'default' : 'pointer' }}>
             <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
           </button>
           {Array.from({ length: pageCounts }, (_, i) => i + 1).map((number) => {

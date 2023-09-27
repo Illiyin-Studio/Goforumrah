@@ -9,6 +9,7 @@ import BannerInfo from '@/components/pages/home/bannerInfo'
 import { useSession } from 'next-auth/react'
 import BookingPayment from '../payment'
 import { useRouter } from 'next/router'
+import AuthModal from '@/components/modals/auth';
 
 interface IProps {
   handleNextStep: () => void
@@ -276,6 +277,7 @@ const BookingDetails = (props: IProps) => {
           <FooterSection agreementChecked={agreementChecked} handleSubmit={handleSubmit} {...props} />
         </form>
         <HotelBookingSummary data={data.data} />
+        <AuthModal />
       </div>
     </div>
   )
@@ -585,6 +587,10 @@ const AggreementSection = (props : AggreementSectionProps) => {
 }
 
 const FooterSection = (props: IProps & AggreementCheckedProps & handleSubmitProps) => {
+  const { data, status } = useSession()
+
+  const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'customer'
+  const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'customer')
   return (
     <div className="booking-hotel__card">
       <div className="booking-hotel__footer">
@@ -595,18 +601,24 @@ const FooterSection = (props: IProps & AggreementCheckedProps & handleSubmitProp
             <a href="#" className="booking-hotel__footer-details">See pricing details</a>
           </div>
         </div>
-        <button
-          onClick={(event) => {
-            // Call the handleSubmit function from props
-            props.handleSubmit(event);
-            
-            // Check if the agreement checkbox is checked before proceeding to the next step
-            // if (props.agreementChecked) {
-            //   // Call the handleNextStep function to proceed to the next step
-            //   props.handleNextStep();
-            // }
-          }} type="button" className={`btn btn-lg btn-success ${ !props.agreementChecked ? 'disabled' : '' }`} 
-        disabled={!props.agreementChecked}>Continue to Payment</button>
+        {isAuthenticated && (
+          <button
+            onClick={(event) => {
+              // Call the handleSubmit function from props
+              props.handleSubmit(event);
+              
+              // Check if the agreement checkbox is checked before proceeding to the next step
+              // if (props.agreementChecked) {
+              //   // Call the handleNextStep function to proceed to the next step
+              //   props.handleNextStep();
+              // }
+            }} type="button" className={`btn btn-lg btn-success ${ !props.agreementChecked ? 'disabled' : '' }`} 
+          disabled={!props.agreementChecked}>Continue to Payment</button>
+        )}
+        {isNotAuthenticated && (
+          <button type="button" className={`btn btn-lg btn-success ${ !props.agreementChecked ? 'disabled' : '' }`} 
+          disabled={!props.agreementChecked} data-bs-toggle="modal" data-bs-target="#auth-modal">Continue to Payment</button>
+        )}
       </div>
     </div>
   )
