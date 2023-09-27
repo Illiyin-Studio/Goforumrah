@@ -19,7 +19,7 @@ const HeaderAllocation = () => {
     <header>
       <div className="car-dashboard__header">
         <div className="container car-dashboard__content-header">
-          <Link href={"/business/hotel/property"}>
+          <Link href={"/business/hotel/room"}>
             <SVGIcon src={Icons.ArrowLeft} width={24} height={24} color='#1CB78D'/>
           </Link>
           <h4 className='car-dashboard__content-title-heading'>Edit Room</h4>
@@ -29,7 +29,10 @@ const HeaderAllocation = () => {
   )
 }
 
-const Photos = () => {
+const EditRoomPage = ({dataHotel, id_hotel_layout}) => {
+  console.log('Hotel Data: ', dataHotel);
+  console.log('ID hotel layout: ', id_hotel_layout);
+  
   const { data: session, status } = useSession()
   const router = useRouter()
   const hotelId = router.query.hotelId
@@ -83,14 +86,14 @@ const Photos = () => {
                 <div className="hotel-registration__content-form">
                   <p className='admin-property-business__content-form-title'>Room Type</p>
                   <div className="admin-property-business__form-wrapper">
-                    <div className="admin-property-business__form-content-wrapper">
-                      <label htmlFor="streetAddress" className="form-label goform-label">Country/Region</label>
+                    {/* <div className="admin-property-business__form-content-wrapper">
+                      <label htmlFor="streetAddress" className="form-label goform-label">Category Name</label>
                       <select name="country" id="" className='w-100 admin-property-business__content-form-select'>
                         <option value="">Standard Room</option>
                         <option value="">King Room</option>
                         <option value="">Queen Room</option>
                       </select>
-                    </div>
+                    </div> */}
                     <div className="admin-property-business__form-content-wrapper">
                       <label htmlFor="streetAddress" className="form-label goform-label">Room Name</label>
                       <input type="text" placeholder='Double Or Twin Room' name='roomName' className='form-control'/>
@@ -229,4 +232,21 @@ const ModalAddValidation = () => {
   )
 }
 
-export default Photos
+export async function getServerSideProps(context) {
+  const { id_hotel_layout: id_hotel_layout } = context.query;
+  let dataHotel = {}
+
+  const { data, ok, error } = await callAPI(`/hotel-layout/show-v3`, 'POST', { "id_hotel_layout": id_hotel_layout });
+  if (ok) {
+    dataHotel = data
+  }
+  
+    return {
+      props: {
+        dataHotel: dataHotel,
+        id_hotel_layout: id_hotel_layout
+      },
+    };
+}
+
+export default EditRoomPage

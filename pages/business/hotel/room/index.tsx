@@ -1,13 +1,37 @@
 import Layout from "@/components/layout"
 import InnerLayout from "@/components/business/hotel/layout"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import SVGIcon from "@/components/elements/icons"
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import { Icons, Images } from "@/types/enums"
 import Link from "next/link"
+import useFetch from "@/hooks/useFetch"
+import { callAPI } from "@/lib/axiosHelper"
+import { useSession } from "next-auth/react"
 
 export default function Property() {
+  const [hotelData, setHotelData] = useState({})
+
+  const id_hotel = 1
+
+  useEffect(() => {
+    if (!id_hotel) {
+      return
+    }
+
+    const getDataHotel = async() => {
+      const {ok, error, data} = await callAPI(`/hotel-layout/show-v2`, 'POST', {"id_hotel": id_hotel}, true)
+      if (ok) {
+        setHotelData(data)
+      }
+    }
+
+    getDataHotel()
+  }, [id_hotel, ])
+  
+  console.log(hotelData);
+  
   return (
     <Layout>
       <InnerLayout>
@@ -24,62 +48,29 @@ export default function Property() {
             </button>
           </div>
           <div className="admin-property-business__wrapper">
-            <div className="admin-property-business__card">
-              <div className="admin-property-business__card-header">
-                <h5>Standart Room</h5>
-                <button type="button" className="btn btn-outline-success">Edit</button>
+              {Object.keys(hotelData).map((roomType, index) => (
+              <div className="admin-property-business__card" key={index}>
+                <div className="admin-property-business__card-header">
+                  <h5>{roomType}</h5>
+                  <button type="button" className="btn btn-outline-success">Edit</button>
+                </div>
+
+                {hotelData[roomType].map((room, roomIndex) => (
+                  <div className="admin-property-business__card-item" key={roomIndex}>
+                  <BlurPlaceholderImage alt="Hotel Image" src={room.hotel_layout_photo[0]?.photo || Images.Placeholder} width={64} height={64} className="admin-property-business__card-item__image" />
+                  <div className="admin-property-business__card-item__content">
+                    <p className="admin-property-business__card-item__content-name">{room.room_type}</p>
+                    <p className="admin-property-business__card-item__content-status">2 Ongoing Reservation</p>
+                  </div>
+                  <div className="admin-property-business__card-item__action">
+                    <Link href={`/business/hotel/room/edit?id_hotel_layout=${room.id_hotel_layout}`}>Edit Room</Link>
+                  </div>
+                </div>
+                ))}
               </div>
-              <div className="admin-property-business__card-item">
-                <BlurPlaceholderImage alt="Hotel Image" src={Images.Placeholder} width={64} height={64} className="admin-property-business__card-item__image" />
-                <div className="admin-property-business__card-item__content">
-                  <p className="admin-property-business__card-item__content-name">Double or Twin Room</p>
-                  <p className="admin-property-business__card-item__content-status">2 Ongoing Reservation</p>
-                </div>
-                <div className="admin-property-business__card-item__action">
-                  <Link href={"#"}>Edit Room</Link>
-                  <button className="btn btn-sm btn-outline-success">See Details</button>
-                </div>
-              </div>
-              <div className="admin-property-business__card-item">
-                <BlurPlaceholderImage alt="Hotel Image" src={Images.Placeholder} width={64} height={64} className="admin-property-business__card-item__image" />
-                <div className="admin-property-business__card-item__content">
-                  <p className="admin-property-business__card-item__content-name">Double or Twin Room</p>
-                  <p className="admin-property-business__card-item__content-status">2 Ongoing Reservation</p>
-                </div>
-                <div className="admin-property-business__card-item__action">
-                  <Link href={"#"}>Edit Room</Link>
-                  <button className="btn btn-sm btn-outline-success">See Details</button>
-                </div>
-              </div>
-            </div>
-            <div className="admin-property-business__card">
-              <div className="admin-property-business__card-header">
-                <h5>Standart Room</h5>
-                <button type="button" className="btn btn-outline-success">Edit</button>
-              </div>
-              <div className="admin-property-business__card-item">
-                <BlurPlaceholderImage alt="Hotel Image" src={Images.Placeholder} width={64} height={64} className="admin-property-business__card-item__image" />
-                <div className="admin-property-business__card-item__content">
-                  <p className="admin-property-business__card-item__content-name">Double or Twin Room</p>
-                  <p className="admin-property-business__card-item__content-status">2 Ongoing Reservation</p>
-                </div>
-                <div className="admin-property-business__card-item__action">
-                  <Link href={"#"}>Edit Room</Link>
-                  <button className="btn btn-sm btn-outline-success">See Details</button>
-                </div>
-              </div>
-              <div className="admin-property-business__card-item">
-                <BlurPlaceholderImage alt="Hotel Image" src={Images.Placeholder} width={64} height={64} className="admin-property-business__card-item__image" />
-                <div className="admin-property-business__card-item__content">
-                  <p className="admin-property-business__card-item__content-name">Double or Twin Room</p>
-                  <p className="admin-property-business__card-item__content-status">2 Ongoing Reservation</p>
-                </div>
-                <div className="admin-property-business__card-item__action">
-                  <Link href={"#"}>Edit Room</Link>
-                  <button className="btn btn-sm btn-outline-success">See Details</button>
-                </div>
-              </div>
-            </div>
+              ))}
+           
+            
           </div>
           
         </div>
