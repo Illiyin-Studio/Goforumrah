@@ -28,6 +28,7 @@ import blogCtaImagery from '@/assets/images/blog_cta_imagery.png'
 import useFetch from '@/hooks/useFetch'
 import { ok } from 'assert'
 import { callAPI } from '@/lib/axiosHelper'
+import { useRouter } from 'next/router'
 
 const Home = ({blogs, blogCategories}) => {  
 
@@ -48,6 +49,8 @@ const Home = ({blogs, blogCategories}) => {
 }
 
 const BlogHero = () => {
+  const router = useRouter()
+  const {search, filter} = router.query
   return(
     <header className="blog__header">
       <div className="blog__header-bg">
@@ -63,7 +66,7 @@ const BlogHero = () => {
       </div>
       <div className="blog__header-form">
         <div className="container">
-          <BlogPageSearchBar />
+          <BlogPageSearchBar search={search} filter={filter}/>
         </div>
       </div>
     </header>

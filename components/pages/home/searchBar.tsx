@@ -1932,12 +1932,12 @@ export const BBlogPageSearchBar = () => {
   )
 }
 
-export const BlogPageSearchBar = () => {
+export const BlogPageSearchBar = ({search: initialSearch, filter: initialFilter}) => {
   const [filter, setFilter] = useState(null)
-  const [search, setSearch] = useState<string>('')
+  const [search, setSearch] = useState(initialSearch || '')
   const [showSearchDropdown, setShowSearchDropdown] = useState<boolean>(false)
   const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false)
-  const [selectedFilter, setSelectedFilter] = useState<string>('')
+  const [selectedFilter, setSelectedFilter] = useState(initialFilter || '')
   const [autocompleteOptions, setAutocompleteOptions] = useState([]);
 
   const getAutocompleteOptions = async (inputValue) => {

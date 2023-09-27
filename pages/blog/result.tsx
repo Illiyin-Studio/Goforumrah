@@ -27,7 +27,7 @@ const BlogResult = ({blogResult, search, filter}) => {
     <Layout>
       <Navbar showCurrency={true} />
         <main className="blog">        
-          <BlogHero/>          
+          <BlogHero search={search} filter={filter}/>          
           <BlogSearchResult blogResult={blogResult} search={search} filter={filter}/>     
         </main>
       <Footer />
@@ -35,7 +35,7 @@ const BlogResult = ({blogResult, search, filter}) => {
   )
 }
 
-const BlogHero = () => {
+const BlogHero = ({search, filter}) => {
   return(
     <header className="blog__header">
       <div className="blog__header-bg">
@@ -51,7 +51,7 @@ const BlogHero = () => {
       </div>
       <div className="blog__header-form">
         <div className="container">
-          <BlogPageSearchBar/>
+          <BlogPageSearchBar search={search} filter={filter}/>
         </div>
       </div>
     </header>
@@ -140,8 +140,8 @@ export async function getServerSideProps(context) {
   return {
     props: {
       blogResult: blogResult,
-      search: search,
-      filter: filter
+      search: search || '',
+      filter: filter || ''
     },
   };
   
