@@ -156,7 +156,6 @@ const EditRoomPage = ({dataHotel, id_hotel_layout}) => {
                     ))}
                   </div>
                 </div>
-
                 <div className='row'>
                     <div className='col-12'>
                       <div className='hotel-dashboard__button-list'>

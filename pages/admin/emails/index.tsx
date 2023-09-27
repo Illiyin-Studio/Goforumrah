@@ -334,7 +334,7 @@ const NewMessageModal = ({handleSent}) => {
   return(
     <>
       <div  className="modal fade" id="newMessageModal" tabIndex={-1} aria-labelledby="newMessageModalLabel" aria-hidden="true">
-        <div className="modal-dialog cancelation__modal admin-email__modal">
+        <div className="modal-dialog admin-email__modal">
           <div className="modal-content admin-email__modal-content">
             <h5>New Message</h5>
             <div className="admin-email__modal-form">
