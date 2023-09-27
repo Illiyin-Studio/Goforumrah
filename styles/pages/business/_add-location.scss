@@ -131,10 +131,11 @@
     &__content-time{
         display: flex;
         align-items: center;
-        gap: toRem(24);
+        justify-content: space-between;
 
         &--left{
             display: flex;
+            align-items: center;
             
 
             @include media-breakpoint-down(lg){
@@ -142,9 +143,8 @@
                 width: 100%;
             }
             
-            @include media-breakpoint-down(sm){
-                flex-direction: column;
-                gap: toRem(16);
+            @include media-breakpoint-down(md){
+                margin-bottom: toRem(16);
             }
         }
         
@@ -171,6 +171,10 @@
         color: $neutral-subtle;
         font-weight: 400;
         @extend .fs-lg;
+
+        @include media-breakpoint-down(md){
+            display: none;
+        }
     }
 
     &__icon-plus{
@@ -356,5 +360,41 @@
         left: 0;
         width: 100%;
         height: 100%;
+    }
+
+    &__toggle {
+        display: inline-block;
+        position: relative;
+        width: toRem(48);
+        height: toRem(24);
+        background-color: #ccc;
+        border-radius: toRem(15);
+        cursor: pointer;
+      }
+    
+      &__toggle-switch {
+        position: absolute;
+        top: 5%;
+        left: 5%;
+        width: toRem(20);
+        height: toRem(20);
+        background-color: $white;
+        border-radius: 50%;
+        transition: transform 0.3s ease;
+      }
+    
+      &__toggle-on {
+        transform: translateX(25px);
+        
+      }
+
+      &__toggle-content{
+        color: $white;
+        position: absolute;
+        top: 5%;
+        left: 60%;
+        width: toRem(20);
+        height: toRem(20);
+        transition: all .3s ease;
     }
 }
