@@ -511,7 +511,7 @@ const InspirationTripSection = () => {
                     image={title_icon}
                     title={title}
                     description={content}
-                    linkURL={`/blog/detail`} />
+                    linkURL={`/blog/detail?id=${id_blog}`} />
                 </div>
               ))}
             </div>

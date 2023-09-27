@@ -28,7 +28,7 @@ export default function PartnerHotel() {
 
   const fetchHotelData = async () => {
     try {
-      const { status, data, ok, error } = await callAPI('/hotel-amenities/show-v2','POST',{ id_hotel: id_hotel },true);
+      const { status, data, ok, error } = await callAPI('/hotel-layout/show-v2','POST',{ id_hotel: id_hotel },true);
       setHotelData(data);
       setHotelLoading(false);
     } catch (error) {
@@ -94,7 +94,7 @@ export default function PartnerHotel() {
                           <p className="admin-partner__property-content-title">{room.room_type}</p>
                           <div className="admin-partner__property-content-detail">
                             {room.hotel_bed.map((bed, bedIndex) => (
-                              <div className="admin-partner__property-detail-list">
+                              <div key={index} className="admin-partner__property-detail-list">
                                 <SVGIcon src={Icons.Bed} width={20} height={20} className="admin-partner__summary-header-icon" color="#616161" />
                                 <p>
                                   {bed.amount} {bed.bed_type}

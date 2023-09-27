@@ -3,8 +3,9 @@ import FullCalendar from '@fullcalendar/react'
 import dayGridPlugin from '@fullcalendar/daygrid'
 import interactionPlugin from '@fullcalendar/interaction'
 import styles from './index.module.scss'
+import { CalendarOptions } from '@fullcalendar/core'
 
-const OpenAndCloseRoomCalendar = () => {
+const OpenAndCloseRoomCalendar = (props: CalendarOptions & any) => {
   return (
     <>
       <div className={`${styles.wrapper} ${styles.openAndCloseRoom}`}>
@@ -13,9 +14,6 @@ const OpenAndCloseRoomCalendar = () => {
           initialView="dayGridMonth"
           selectable={true}
           unselectAuto={false}
-          select={({ start, end, view }) => {
-            // console.log(start, end, view);
-          }}
           viewHeight={'auto'}
           height={'auto'}
           contentHeight={'auto'}
@@ -29,42 +27,8 @@ const OpenAndCloseRoomCalendar = () => {
           viewClassNames={styles.view}
           dayHeaderClassNames={styles.dayHeader}
           dayCellClassNames={styles.dayCell}
-          eventSources={[
-            {
-              events: [
-                {
-                  title: '',
-                  date: '2023-07-15',
-                  className: 'fc-custom-event-status closed'
-                },
-                {
-                  title: '',
-                  date: '2023-07-18',
-                  className: 'fc-custom-event-status'
-                },
-                {
-                  title: '1 left to sell',
-                  date: '2023-07-18',
-                  className: 'fc-custom-event-status-left'
-                },
-                {
-                  title: '',
-                  date: '2023-08-23',
-                  className: 'fc-custom-event-status',
-                },
-                {
-                  title: '1 left to sell',
-                  date: '2023-08-23',
-                  className: 'fc-custom-event-status-left'
-                },
-                {
-                  title: '',
-                  date: '2023-08-21',
-                  className: 'fc-custom-event-status closed'
-                },
-              ]
-            }
-          ]}
+
+          {...props}
         />
       </div>
     </>

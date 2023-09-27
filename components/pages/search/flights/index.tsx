@@ -449,6 +449,7 @@ const SearchForm = (props: SearchFormProps) => {
   return (
     <div className="search-flight-header">
       <div className="container">
+        <FlightBreadCrumb />
         <div className="search-flight-header__inner">
           <div className="search-flight-header__details">
             <div className="search-flight-header__route">
@@ -1018,6 +1019,15 @@ const FlightCard = (props: FlightCardProps) => {
   )
 }
 
+const FlightBreadCrumb = () => {
+  return (
+    <div className="search-flight__breadcrumb">
+      <Link className="search-flight__breadcrumb--link" href="/">Home</Link>
+      <p>/</p>
+      <p className="search-flight__breadcrumb--current">Search Flight</p>      
+    </div>
+  )
+}
 
 const FlightDetails = () => {
   const [activeTab, setActiveTab] = useState<'flight-details' | 'price-details' | 'other-information'>('flight-details')

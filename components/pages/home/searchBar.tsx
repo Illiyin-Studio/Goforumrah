@@ -10,6 +10,7 @@ import { callAPI, callSkyscannerAPI } from '@/lib/axiosHelper';
 import { useRouter } from 'next/router';
 import { getName } from 'country-list';
 import { FlightSearchList, HotelPassenger } from '@/types/types';
+import useFetch from '@/hooks/useFetch';
 
 interface FlightPassenger {
   adult: number
@@ -310,6 +311,7 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
 
 
 interface FlightSearchBarProps {
+  homepage?: boolean
   useVariant?: boolean
   from?: string
   to?: string
@@ -324,7 +326,7 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
     [CabinClasses.First]: 'F'
   }
 
-  const { useVariant, onSearchChange } = props
+  const { useVariant, homepage, onSearchChange } = props
   const router = useRouter()
 
   const [isOneWay, setIsOneWay] = useState<boolean>(false)
@@ -489,7 +491,7 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
   }
 
   return (
-    <div className="search-bar">
+    <div className={`search-bar ${homepage ? 'search-bar--homepage' : ''}`}>
       <div className="search-bar__radio-fields">
         <div className="form-check">
           <input checked={!isOneWay} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
@@ -724,6 +726,7 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
 
 
 interface BookTransferSearchBarProps {
+  homepage?: boolean
   useVariant?: boolean
   pickupSearch?: string
   dropOffSearch?: string
@@ -733,7 +736,7 @@ interface BookTransferSearchBarProps {
 export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
   const times = ['00:00', '00:30', '01:00', '01:30', '02:00', '02:30', '03:00', '03:30', '04:00', '04:30', '05:00', '05:30', '06:00', '06:30', '07:00', '07:30', '08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '12:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30', '22:00', '22:30', '23:00', '23:30']
 
-  const { useVariant, onSearchChange } = props
+  const { useVariant, homepage, onSearchChange } = props
   const router = useRouter()
 
   const [isDifferentLocation, setIsDifferentLocation] = useState<boolean>(false)
@@ -867,7 +870,7 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
   }, [dropOffSearch])
 
   return (
-    <div className={`search-bar ${useVariant ? 'search-bar--variant search-bar--single' : ''}`}>
+    <div className={`search-bar ${useVariant ? 'search-bar--variant search-bar--single' : ''} ${homepage ? 'search-bar--homepage' : ''}`}>
       {useVariant ? (
         <div>
           <div className="search-bar__date-split">
@@ -1247,7 +1250,13 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
   )
 }
 
-export const TourPackageSearchBar = () => {
+interface TourPackageSearchBarProps {
+  homepage?: boolean
+  useVariant?: boolean  
+}
+
+export const TourPackageSearchBar = (props: TourPackageSearchBarProps) => {
+  const { useVariant, homepage } = props
   const [showLocationDropdown, setShowLocationDropdown] = useState<boolean>(false)
   const [location, setLocation] = useState<string>('')
   const handleClickLocationOption = (location: string) => {
@@ -1267,7 +1276,7 @@ export const TourPackageSearchBar = () => {
   }
 
   return (
-    <div className="search-bar">
+    <div className={`search-bar ${homepage ? 'search-bar--homepage' : ''}`}>
       <div className={`search-bar__item search-bar__item--grow ${showLocationDropdown ? 'search-bar__item--active' : ''}`}>
         <div className={`search-bar__field ${location ? 'has-value' : ''}`}>
           <SVGIcon src={Icons.Hotel} width={20} height={20} />
@@ -1365,6 +1374,7 @@ export const TourPackageSearchBar = () => {
 
 
 interface SkyscannerSearchBarProps {
+  homepage?: boolean
   useVariant?: boolean
   from?: string
   to?: string
@@ -1372,7 +1382,7 @@ interface SkyscannerSearchBarProps {
 }
 
 export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
-  const { useVariant, onSearchChange } = props
+  const { useVariant, homepage, onSearchChange } = props
   const router = useRouter()
 
   const [isOneWay, setIsOneWay] = useState<boolean>(false)
@@ -1537,7 +1547,7 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
   }
 
   return (
-    <div className="search-bar">
+    <div className={`search-bar ${homepage ? 'search-bar--homepage' : ''}`}>
       <div className="search-bar__radio-fields">
         <div className="form-check">
           <input checked={!isOneWay} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
@@ -1926,16 +1936,25 @@ export const BlogPageSearchBar = () => {
   const filter = ['Travel Tips', 'Destination', 'Festival', 'Family Travel']
   const [search, setSearch] = useState<string>('')
   const [showSearchDropdown, setShowSearchDropdown] = useState<boolean>(false)
-  const [showPickupTimeDropdown, setShowPickupTimeDropdown] = useState<boolean>(false)
-  const [pickupTime, setPickupTime] = useState<string>('')
-  const handleClickPickupTimeOption = (pickupTime: string) => {
-    setPickupTime(pickupTime)
-    setShowPickupTimeDropdown(false)
+  const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false)
+  const [selectedFilter, setSelectedFilter] = useState<string>('')
+
+  const handleClickPickupTimeOption = (selectedFilter: string) => {
+    setSelectedFilter(selectedFilter)
+    setShowFilterDropdown(false)
   }
   const handleClickLocationOption = (search: string) => {
     setSearch(search)
     setShowSearchDropdown(false)
   }
+
+  const handleChange = (value) => {
+    setSearch(value)
+  }
+
+  console.log(selectedFilter);
+  
+
   return (
     <div className="search-bar">
       <div className={`search-bar__item search-bar__item--grow ${showSearchDropdown ? 'search-bar__item--active' : ''}`}>
@@ -1944,7 +1963,7 @@ export const BlogPageSearchBar = () => {
           <input
             type="text"
             value={search}
-            onChange={(e) => setSearch(e.currentTarget.value)}
+            onChange={(e) => handleChange(e.target.value)}
             onFocus={() => setShowSearchDropdown(true)}
             onClick={() => setShowSearchDropdown(true)}
             className="search-bar__input"
@@ -1989,12 +2008,12 @@ export const BlogPageSearchBar = () => {
         </DropdownMenu>
       </div>      
       <div className="search-bar__separator"></div>      
-      <div className={`search-bar__item ${showPickupTimeDropdown ? 'search-bar__item--active' : ''}`}>
-        <div onClick={() => setShowPickupTimeDropdown(true)} className={`search-bar__field ${pickupTime ? 'has-value' : ''} `} style={{ cursor: 'pointer', marginLeft: 8 }}>
+      <div className={`search-bar__item ${showFilterDropdown ? 'search-bar__item--active' : ''}`}>
+        <div onClick={() => setShowFilterDropdown(true)} className={`search-bar__field ${selectedFilter ? 'has-value' : ''} `} style={{ cursor: 'pointer', marginLeft: 8 }}>
           <SVGIcon src={Icons.Filter} width={20} height={20} />
-          <div>{pickupTime || 'Filter'}</div>
+          <div>{selectedFilter || 'Filter'}</div>
         </div>
-        <DropdownMenu show={showPickupTimeDropdown} setShow={setShowPickupTimeDropdown} style={{ marginTop: 36 }}>
+        <DropdownMenu show={showFilterDropdown} setShow={setShowFilterDropdown} style={{ marginTop: 36 }}>
           <div className="custom-dropdown-menu__options">
             {filter.map((value, index) => (
               <div key={index} onClick={() => { handleClickPickupTimeOption(value) }} className="custom-dropdown-menu__option">
@@ -2006,11 +2025,12 @@ export const BlogPageSearchBar = () => {
         </DropdownMenu>
       </div>
       <div className="search-bar__item">
-        <button className="btn btn-success rounded-pill search-bar__search-button">Search Jobs</button>
+        <Link href={`/blog/result?search=${search}`} className="btn btn-success rounded-pill search-bar__search-button">Search Blogs</Link>
       </div>
     </div>
   )
 }
+
 export const CareerPageSearchBar = () => {
   const jobLocation = ['Dubai, UAE', 'Istanbul, Turkey', 'Singapore, Singapore', 'Mumbai, India', 'Sydney, Australia', 'London, UK', 'Amsterdam, Netherland']
   const [search, setSearch] = useState<string>('')

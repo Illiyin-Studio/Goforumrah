@@ -52,6 +52,7 @@
 
 .dayCell {
   position: relative;
+  cursor: default;
 
   &[class~=fc-day-other] {
     [class~=fc-daygrid-day-top] {
@@ -92,6 +93,8 @@
     padding-top: 12px;
     margin-top: auto;
     margin-bottom: 0 !important;
+    user-select: none;
+    pointer-events: none;
 
     [class~=fc-event] {
       margin-left: 0;
@@ -165,6 +168,8 @@
       border-radius: 999px;
       background-color: var(--bs-green-06);
       border: 1px solid var(--bs-success-main);
+      user-select: none;
+      pointer-events: none;
 
       [class~=fc-event-main] {
         display: none;

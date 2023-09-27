@@ -13,12 +13,12 @@ const companyDetails = () => {
       <Navbar showHelp={false} hideAuthButtons={true} />
       <header>
         <div className="car-dashboard__header">
-          <div className="container car-dashboard__content-header">
-            <Link href={"/business/book-transfer/car-dashboard/"}>
+          <Link href={"./"}>
+            <div className="container car-dashboard__content-header">
               <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
-            </Link>
-            <h4 className='car-dashboard__content-title-heading'>Add your company details</h4>
-          </div>
+              <h4 className='car-dashboard__content-title-heading'>Add your Company details</h4>
+            </div>
+          </Link>
         </div>
       </header>
       <div className="company-detail">
@@ -28,7 +28,7 @@ const companyDetails = () => {
               <div className='company-detail__content-container'>
                 <form>
                   <div className="row">
-                    <div className="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                    <div className="col-xl-4 col-lg-4 col-md-12 col-sm-12">
                       <div className="goform-alert__box company-detail__content-alert">
                         <BlurPlaceholderImage className='' alt='image' src={iconInfo} width={28} height={28} />
                         <div className="company-detail__content-flag-form">
@@ -44,58 +44,58 @@ const companyDetails = () => {
                         </div>
                       </div>
                     </div>
-                    <div className="company-detail__content-form col-xl-8 col-lg-8 col-md-8 col-sm-12">
+                    <div className="company-detail__content-form col-xl-8 col-lg-8 col-md-12 col-sm-12">
                       <p className="company-detail__content-title">Company Details</p>
                       <div className='goform-group row'>
                         <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 company-detail__content-label'>
-                          <label htmlFor="smookingPolicy" className="form-label goform-label">Company name</label>
+                          <label htmlFor="companyName" className="form-label goform-label">Company name</label>
                           <input type="text" placeholder='Enter your company name' className="form-control goform-input" id="companyName" aria-describedby="companyNameHelp" />
                         </div>
                         <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 company-detail__content-label'>
-                          <label htmlFor="smookingPolicy" className="form-label goform-label">Trading as :</label>
+                          <label htmlFor="tradingAs" className="form-label goform-label">Trading as :</label>
                           <input type="text" placeholder='Enter the name' className="form-control goform-input" id="tradingAs" aria-describedby="tradingAs" />
                         </div>
-                        <div className='col-xl-4 col-lg-4 col-md-4 col-sm-4 company-detail__content-label'>
-                          <label htmlFor="propertyName" className="form-label goform-label">Country :</label>
-                          <select className="form-select goform-select" aria-label="star rating select">
+                        <div className='col-xl-4 col-lg-4 col-md-4 col-sm-12 company-detail__content-label'>
+                          <label htmlFor="country" className="form-label goform-label">Country :</label>
+                          <select className="form-select goform-select" id="country" aria-label="star rating select">
                             <option value={0}>Choose country</option>
                             <option value={1}>Arab Saudi</option>
                             <option value={2}>Bahrain</option>
                             <option value={3}>Irak</option>
                           </select>
                         </div>
-                        <div className='col-xl-4 col-lg-4 col-md-4 col-sm-4 company-detail__content-label'>
-                          <label htmlFor="propertyName" className="form-label goform-label">Currency</label>
-                          <select className="form-select goform-select" aria-label="star rating select">
+                        <div className='col-xl-4 col-lg-4 col-md-4 col-sm-12 company-detail__content-label'>
+                          <label htmlFor="currency" className="form-label goform-label">Currency</label>
+                          <select className="form-select goform-select" id='currency' aria-label="star rating select">
                             <option value={0}>Choose currency</option>
                             <option value={1}>Riyal Saudi</option>
                             <option value={2}>Dinar Bahrain</option>
                             <option value={3}>DInar Irak</option>
                           </select>
                         </div>
-                        <div className='col-xl-4 col-lg-4 col-md-4 col-sm-4 company-detail__content-label'>
-                          <label htmlFor="propertyName" className="form-label goform-label">Language</label>
-                          <select className="form-select goform-select" aria-label="star rating select">
+                        <div className='col-xl-4 col-lg-4 col-md-4 col-sm-12 company-detail__content-label'>
+                          <label htmlFor="languange" className="form-label goform-label">Language</label>
+                          <select className="form-select goform-select" id="languange" aria-label="star rating select">
                             <option value={0}>Choose language</option>
                             <option value={1}>English</option>
                             <option value={2}>arabic</option>
                           </select>
                         </div>
-                        <div className='col-xl-6 col-lg-6 col-md-8 col-sm-6 company-detail__content-label'>
-                          <label htmlFor="VATNumber" className="form-label goform-label">VAT Number</label>
+                        <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 company-detail__content-label'>
+                          <label htmlFor="vatNumber" className="form-label goform-label">VAT Number</label>
                           <input type="text" placeholder='Enter the number' className="form-control goform-input" id="vatNumber" aria-describedby="vatNumberHelp" />
                         </div>
-                        <div className='col-xl-6 col-lg-6 col-md-8 col-sm-6 company-detail__content-label'>
-                          <label htmlFor="CompanyRegistrationNumber" className="form-label goform-label">Company Registration Number</label>
+                        <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 company-detail__content-label'>
+                          <label htmlFor="companyRegistrationNumber" className="form-label goform-label">Company Registration Number</label>
                           <input type="text" placeholder='Enter your company name' className="form-control goform-input" id="companyRegistrationNumber" aria-describedby="companyRegistrationNumberHelp" />
                         </div>
                       </div>
                     </div>
-                    <div className="col-xl-4 col-lg-4 col-md-4 col-sm-12"></div>
-                    <div className='company-detail__button-list company-detail__button-list--payment col-xl-8 col-lg-8 col-md-8 col-sm-12'>
+                    <div className="col-xl-4 col-lg-4 col-md-12 col-sm-12"></div>
+                    <div className='company-detail__button-list company-detail__button-list--payment col-xl-8 col-lg-8 col-md-12 col-sm-12'>
                       <div className='company-detail__button-list-group'>
                         <a href={"#popup"} role="button" aria-expanded="false" aria-controls="popup">
-                          <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item'>Complete registration</button>
+                          <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text'>Complete registration</button>
                         </a>
                       </div>
                     </div>

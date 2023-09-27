@@ -9,6 +9,9 @@ import ManageCard from '@/components/pages/manage/manageCard'
 import { useSession } from 'next-auth/react'
 import { callAPI, callMystiflyAPI } from '@/lib/axiosHelper'
 import moment from 'moment'
+import DropdownMenu from "@/components/elements/dropdownMenu"
+import Link from "next/link"
+
 
 const MyBooking = () => {
   const { data: session, status } = useSession()
@@ -20,23 +23,9 @@ const MyBooking = () => {
   const [hotelBookings, setHotelBookings] = useState<any[]>([])
   const [carBookings, setCarBookings] = useState<any[]>([])
   const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled']
+  const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false)
+  const [showSortDropdown, setShowSortDropdown] = useState<boolean>(false)
 
-  useEffect(() => {
-    if (!mystiflyBookingIDs.length) return
-
-    (async () => {
-      const bookings = await Promise.all(mystiflyBookingIDs.map(async (MFRef) => {
-        const { ok, data, status, error } = await callMystiflyAPI({
-          url: 'https://restapidemo.myfarebox.com/api/TripDetails/' + MFRef,
-          method: 'GET'
-        })
-
-        return ok && data?.Data ? data.Data : null
-      }).filter((value) => value))
-
-      setMystiflyBookings(bookings)
-    })()
-  }, [mystiflyBookingIDs])
 
   useEffect(() => {
     setLoading(true)
@@ -82,11 +71,31 @@ const MyBooking = () => {
             reject(error)
           }
         }),
+        new Promise(async (resolve, reject) => {
+          try {
+            if (!mystiflyBookingIDs.length) return resolve(true)
+
+            const bookings = await Promise.all(mystiflyBookingIDs.map(async (MFRef) => {
+              const { ok, data, status, error } = await callMystiflyAPI({
+                url: 'https://restapidemo.myfarebox.com/api/TripDetails/' + MFRef,
+                method: 'GET'
+              })
+
+              return ok && data?.Data ? data.Data : null
+            }).filter((value) => value))
+
+            setMystiflyBookings(bookings)
+
+            resolve(true)
+          } catch (error) {
+            reject(error)
+          }
+        }),
       ])
 
       setLoading(false)
     })()
-  }, [status])
+  }, [status, mystiflyBookingIDs])
 
   return (
     <Layout>
@@ -103,19 +112,48 @@ const MyBooking = () => {
               <div className="d-flex flex-row align-items-center">
                 <div className="pe-2">
                   <div className="custom-dropdown">
-                    <div className="custom-dropdown-toggle text-nowrap">
-                      <SVGIcon src={Icons.Filter} width={20} height={20} className="me-2 text-neutral-primary" />
-                      <div>Filter</div>
+                    <div onClick={() => setShowFilterDropdown(true)} className="custom-dropdown-toggle">
+                      <SVGIcon src={Icons.Filter} width={20} height={20} className='me-2' />
+                      <div style={{ whiteSpace: "nowrap" }}>Filter</div>
                       <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                     </div>
+                    <DropdownMenu show={showFilterDropdown} setShow={setShowFilterDropdown} className="admin-partner__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
+                      <div className="custom-dropdown-menu__options">
+                        <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                          Hotel
+                        </Link>
+                        <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                          Flight
+                        </Link>
+                        <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                          Book Transfer
+                        </Link>
+                        <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                          Tour Package
+                        </Link>
+                        <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                          Skyscanner
+                        </Link>
+                      </div>
+                    </DropdownMenu>
                   </div>
                 </div>
                 <div className="ps-1">
                   <div className="custom-dropdown">
-                    <div className="custom-dropdown-toggle text-nowrap">
-                      <div>Sort by: Newest</div>
+                    <div onClick={() => setShowSortDropdown(true)} className="custom-dropdown-toggle">
+                      <div style={{ whiteSpace: "nowrap" }}>Sort By : Newest</div>
                       <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                     </div>
+                    <DropdownMenu show={showSortDropdown} setShow={setShowSortDropdown} className="admin-partner__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
+                      <div className="custom-dropdown-menu__options">
+                        <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                          Newest
+                        </Link>
+                        <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                          Oldest
+                        </Link>
+                      </div>
+                    </DropdownMenu>
                   </div>
                 </div>
               </div>
