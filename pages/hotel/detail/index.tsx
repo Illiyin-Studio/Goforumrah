@@ -1,4 +1,4 @@
-import React from 'react'
+import React, {useEffect, useState} from 'react'
 import { callAPI } from '@/lib/axiosHelper'
 import { useRouter } from 'next/router'
 import moment from 'moment'
@@ -33,8 +33,31 @@ interface DetailProps {
 
 const HotelDetails = (props: DetailProps) => {
   const router = useRouter();
+  const { id, checkin, checkout, status } = router.query;
   const { hotel } = props;
   console.log(hotel);
+
+  const [buttonReady, setButtonReady] = useState(false);
+
+  useEffect(() => {
+    // Check if the button is ready
+    const button = document.getElementById('auth-login-button');
+    if (button) {
+      setButtonReady(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    // When the status changes and the button is ready, open the modal
+    if (status === "unauthenticated" && buttonReady) {
+      setTimeout(() => {
+        const button = document.getElementById('auth-login-button');
+        if (button) {
+          button.click();
+        }
+      }, 0); // Delay execution to ensure the button is in the DOM
+    }
+  }, [status, buttonReady]);
   return (
     <Layout>
       <Navbar showCurrency={true} />
@@ -194,7 +217,7 @@ interface HotelDetailsDescriptionProps {
 }
 const HotelDetailsDescription = (props:HotelDetailsDescriptionProps) => {
   const { hotel_facilities } = props;
-  const facilitiesArray = hotel_facilities.facilities.split(',').slice(0, 3);
+  const facilitiesArray = hotel_facilities?.facilities.split(',').slice(0, 3);
 
   return (
     <div className="hotel-details__desc">
@@ -210,7 +233,7 @@ const HotelDetailsDescription = (props:HotelDetailsDescriptionProps) => {
         <p className="hotel-details__desc-right-title">Facilities</p>
         <div className="hotel-details__desc-facilities">
           
-          {facilitiesArray.map((facility, index) => (
+          {facilitiesArray?.map((facility, index) => (
             <div key={index} className="hotel-details__desc-facilities-item">
               {index === 0 && (
                 <SVGIcon src={Icons.CircleTime} width={20} height={20} />
@@ -500,7 +523,7 @@ const HotelDetailsFacility = (props:HotelDetailsFacilityProps) => {
         <div className="hotel-details__facility-content">
           <p className="hotel-details__facility-content-title">Facilities</p>
           <div className="hotel-details__facility-content-list hotel-details__facility-content-list--row hotel-details__facility-content-list--border">
-            {props.hotel_facilities.facilities.split(',').map((facility, index) => (
+            {props?.hotel_facilities?.facilities?.split(',').map((facility, index) => (
               <div key={index} className="hotel-details__facility-content-item">
                 <div className="hotel-details__facility-content-item--dots"></div>
                 <p>{facility}</p>
@@ -511,7 +534,7 @@ const HotelDetailsFacility = (props:HotelDetailsFacilityProps) => {
         <div className="hotel-details__facility-content">
           <p className="hotel-details__facility-content-title">Languages</p>
           <div className="hotel-details__facility-content-list hotel-details__facility-content-list--row hotel-details__facility-content-list--border">
-            {props.hotel_facilities.languages.split(',').map((languages, index) => (
+            {props?.hotel_facilities?.languages?.split(',').map((languages, index) => (
               <div key={index} className="hotel-details__facility-content-item">
                 <div className="hotel-details__facility-content-item--dots"></div>
                 <p>{languages}</p>
@@ -734,18 +757,38 @@ const HotelDetailsMoreInformation = (props: HotelDetailsMoreInformationProps) =>
 // End Of : HotelDetailsMoreInformation
 
 const BannerSection = () => {
-  const bannerInfo =
-  {
-    title: '',
-    description: 'Enjoy special discounts & other benefits! Log in or register now.',
-    icon: Icons.Lamp,
-    linkText: 'Login or register now',
-    linkURL: '#'
-  }
+  const { data: session, status } = useSession();
+  const [buttonReady, setButtonReady] = useState(false);
 
+  const handleButtonClick = () => {
+    // Check if the button is ready
+    const button = document.getElementById('auth-login-button');
+    if (button) {
+      setButtonReady(true);
+    }
+    if (status === "unauthenticated") {
+      button.click();
+    }
+  }
   return (
     <div className="">
-      <BannerInfo {...bannerInfo} />
+      
+    <div className="homepage__banner" >
+      <div className="col-auto">
+        <div className="icon">
+          <SVGIcon src={Icons.Lamp} width={24} height={24} />
+        </div>
+      </div>
+      <div className="col">
+        <div className="details">
+          <div className="fs-xl fw-bold text-neutral-primary"></div>
+          <div className="fs-lg">Enjoy special discounts & other benefits! Log in or register now.</div>
+        </div>
+      </div>
+      <div className="col-auto">
+        <Link href={'#'} className="link-green-01 fs-lg" onClick={(e) => { e.preventDefault(); handleButtonClick(); }}>Login or register now</Link>
+      </div>
+    </div>
     </div>
   )
 }
