@@ -200,6 +200,15 @@
         display: flex;
         align-items: flex-start;
         gap: toRem(16);
+
+        .form-check {
+            cursor: pointer !important;
+            
+            label {
+                cursor: pointer !important;
+            }
+        }
+
     }
 
     &__caption-popup{

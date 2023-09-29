@@ -14,6 +14,7 @@ import { StaticImageData } from "next/image"
 import { BlurPlaceholderImage } from "@/components/elements/images"
 import ReviewStar from '@/assets/images/review-star.svg'
 import CheckCircle from '@/assets/images/icon_check_circle.svg'
+import { fetchData } from 'next-auth/client/_utils'
 
 
 
@@ -25,55 +26,55 @@ const Pages = () => {
   const [hotelBookings, setHotelBookings] = useState<any[]>([])
   const [carBookings, setCarBookings] = useState<any[]>([])
   const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled']
+  const [review, setReview] = useState(null)
 
-  useEffect(() => {
+  const fetchHotelData = async () => {
+
     setLoading(true)
 
     if (!(status === 'authenticated') || !session) return
 
-    (async () => {
-      await Promise.all([
-        new Promise(async (resolve, reject) => {
-          try {
-            const { ok, data, error } = await callAPI('/hotel-booking/show', 'POST', { id_customer: session.user.id }, true)
+    await Promise.all([
+      new Promise(async (resolve, reject) => {
+        try {
+          const { ok, data, error } = await callAPI('/my-review/show', 'POST', { id_customer: session.user.id }, true)
 
-            if (ok && data) {
-              const updatedData = await Promise.all(data.map(async (item) => {
-                const { ok, data: hotel_booking_details, error } = await callAPI('/hotel-booking/detail', 'POST', { id_hotel_booking: item.id_hotel_booking }, true)
-                return ({ ...item, hotel_booking_details })
-              }))
+          if (ok && data) {
+            const updatedData = await Promise.all(data.hotel.map(async (item) => {
+              return ({ ...item })
+            }))
 
-              setHotelBookings(updatedData)
-            }
-
-            // TODO: Add an error exception when the data isn't retrieved or error occurred
-            // console.error(error)
-
-            resolve(true)
-          } catch (error) {
-            reject(error)
+            setHotelBookings(updatedData)
           }
-        }),
-        new Promise(async (resolve, reject) => {
-          try {
-            const { ok, data, error } = await callAPI('/car-business-booking/show-booking', 'POST', { id_customer: session.user.id }, true)
 
-            if (ok && data) {
-              setCarBookings(data)
-            }
+          resolve(true)
+        } catch (error) {
+          reject(error)
+        }
+      }),
+      new Promise(async (resolve, reject) => {
+        try {
+          const { ok, data, error } = await callAPI('/car-business-booking/show-booking', 'POST', { id_customer: session.user.id }, true)
 
-            // TODO: Add an error exception when the data isn't retrieved or error occurred
-            // console.error(error)
-
-            resolve(true)
-          } catch (error) {
-            reject(error)
+          if (ok && data) {
+            setCarBookings(data)
           }
-        }),
-      ])
 
-      setLoading(false)
-    })()
+          // TODO: Add an error exception when the data isn't retrieved or error occurred
+          // console.error(error)
+
+          resolve(true)
+        } catch (error) {
+          reject(error)
+        }
+      }),
+    ])
+    setLoading(false)
+  }
+
+  useEffect(() => {
+
+    fetchHotelData()
   }, [status])
 
   console.log(hotelBookings);
@@ -100,7 +101,7 @@ const Pages = () => {
         ) : (
           <div className="manage-review__content">
             <div className="manage-review__content-header">
-                <h5 className="manage-review__content-header-title">Rate your trips</h5>
+              <h5 className="manage-review__content-header-title">Rate your trips</h5>
               <div className="manage-review__content-header-subtitle">Share with other travelers what you liked most about the places.</div>
             </div>
             <ManageReview hotelData={hotelBookings} onReviewButtonClick={handleReviewButtonClick} />
@@ -108,7 +109,7 @@ const Pages = () => {
         ))}
       </UserLayout>
       <ReviewModal1 />
-      <ReviewModal2 idHotelBooking={idHotelBooking} idCustomer={idCustomer} nameHotel={nameHotel} imageHotel={imageHotel}/>
+      <ReviewModal2 idHotelBooking={idHotelBooking} idCustomer={idCustomer} nameHotel={nameHotel} imageHotel={imageHotel} onActionForm={fetchHotelData} />
       <ReviewModalConfirmation />
       <Footer />
     </Layout>
@@ -133,14 +134,14 @@ const BookingHeader = () => {
 }
 
 const BreadCrumb = () => {
-    return (
-      <div className="manage-review__breadcrumb">
-        <Link className="manage-review__breadcrumb--link" href="#">Home</Link>
-        <p>/</p>      
-        <p className="manage-review__breadcrumb--current">My Review</p>
-      </div>
-    )
-  }
+  return (
+    <div className="manage-review__breadcrumb">
+      <Link className="manage-review__breadcrumb--link" href="#">Home</Link>
+      <p>/</p>
+      <p className="manage-review__breadcrumb--current">My Review</p>
+    </div>
+  )
+}
 
 const MenuBar = () => {
   return (
@@ -190,17 +191,38 @@ const MenuBar = () => {
   )
 }
 
-interface ManageReviewProps{
-  hotelData : any;
+interface ManageReviewProps {
+  hotelData: any;
   onReviewButtonClick: (idBooking: any, idCustomer: any, nameHotel: any, imageHotel: any) => void; // Callback function
 }
-const ManageReview = (props : ManageReviewProps) => {
+const ManageReview = (props: ManageReviewProps) => {
+  const { data: session } = useSession()
   const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled']
   const manages = [
-    {type: Services.Hotel, image: Images.Placeholder, name: { name: 'Sheraton Makkah Jabal Al Kaaba' }, status: 'confirm', location: 'Hotel in Ayjad, Makkah', desc: { date: 'Sun, 27 Oct 2022', people: '2 Guest', duration: '1 Day' }, linkURL: '#' },
+    {
+      type: Services.Hotel,
+      image: Images.Placeholder,
+      name: { name: 'Sheraton Makkah Jabal Al Kaaba' },
+      status: 'confirm',
+      location: 'Hotel in Ayjad, Makkah',
+      desc: { date: 'Sun, 27 Oct 2022', people: '2 Guest', duration: '1 Day' },
+      linkURL: '#'
+    },
   ]
   const managesHotel = props.hotelData.map(data => ({
-    type: Services.Hotel, image: data.hotel.hotel_photo[0]?.photo || Images.Placeholder, name: data.hotel.property_name , status: bookingStatus[data?.status], location: data.hotel.street_address, desc: { date: data.checkin, people: data.hotel_layout.guest_count, duration: `${Math.ceil(Number(new Date(data?.checkout)) - Number(new Date(data?.checkin))) / (1000 * 60 * 60 * 24)} Day` }, linkURL: '#', id_booking: data.id_hotel_booking, id_customer: data.id_customer
+    type: Services.Hotel,
+    image: data.profile_icon || Images.Placeholder,
+    name: data.hotel.property_name,
+    status: bookingStatus[data?.status],
+    location: data.hotel.street_address,
+    desc: {
+      date: data.checkin, people: data.hotel_layout.guest_count,
+      duration: `${Math.ceil(Number(new Date(data?.checkout)) - Number(new Date(data?.checkin))) / (1000 * 60 * 60 * 24)} Day`
+    },
+    linkURL: '#',
+    id_booking: data.id_hotel_booking,
+    id_customer: session.user.id,
+    hotel_review: data.hotel_review
   }));
 
   const [idHotelBooking, setIdHotelBooking] = useState<any | null>(null); // State to store selected booking
@@ -217,7 +239,7 @@ const ManageReview = (props : ManageReviewProps) => {
             </div>
             <div className="manage-review__card-desc">
               <div className="manage-review__card-desc-content">
-                <div className="manage-review__card-desc-description"> 
+                <div className="manage-review__card-desc-description">
                   <div className="manage-review__card-desc-location">
                     <SVGIcon className="manage-review__card-desc-location--icon" src={Icons.MapPinOutline} width={24} height={24} />
                     <p>{data.location}</p>
@@ -235,20 +257,32 @@ const ManageReview = (props : ManageReviewProps) => {
                       <SVGIcon src={Icons.Sun} width={20} height={20} />
                       <p>{data.desc.duration}</p>
                     </div>
-                    </div>
+                  </div>
                 </div>
                 <div className="manage-review__buttons-wrapper">
                   <div className="manage-review__buttons">
-                    <button
-                      type="button"
-                      className="manage-review__buttons btn btn-lg btn-outline-success"
-                      data-bs-toggle="modal"
-                      data-bs-target="#reviewModal2"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        props.onReviewButtonClick(data.id_booking, data.id_customer, data.name, data.image);
-                      }}
-                    >Write Review</button>
+                    {data.hotel_review == null
+                      ? <button
+                        type="button"
+                        className="manage-review__buttons btn btn-lg btn-outline-success"
+                        data-bs-toggle="modal"
+                        data-bs-target="#reviewModal2"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          props.onReviewButtonClick(
+                            data.id_booking,
+                            data.id_customer,
+                            data.name,
+                            data.image
+                          );
+                        }}
+                      >Write Review</button>
+                      : <div style={{ display: 'flex' }}>
+                        {Array.from({ length: data.hotel_review.star }, (_, index) => (
+                          <SVGIcon key={index} src={Icons.StarOutline} width={24} height={24} />
+                        ))}
+                      </div>
+                    }
                   </div>
                 </div>
               </div>
@@ -264,15 +298,15 @@ const ManageReview = (props : ManageReviewProps) => {
 const ReviewModal1 = () => {
   const router = useRouter()
 
-  return(
+  return (
     <>
       <div className="modal fade" id="reviewModal1" tabIndex={-1} aria-labelledby="reviewLabel" aria-hidden="true">
         <div className="modal-dialog manage-review__modal">
           <div className="modal-content manage-review__modal-body">
             <div className="manage-review__modal-header">
-            <div>
-              <h5 className="">Rate your reviews</h5>
-            </div>
+              <div>
+                <h5 className="">Rate your reviews</h5>
+              </div>
               <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close" />
             </div>
             <div className="manage-review__modal-desc">
@@ -289,7 +323,7 @@ const ReviewModal1 = () => {
                   <SVGIcon src={Icons.StarOutline} width={24} height={24} />
                 </div>
               </div>
-            </div> 
+            </div>
           </div>
         </div>
       </div>
@@ -297,19 +331,20 @@ const ReviewModal1 = () => {
   )
 }
 
-interface ReviewModal2Props{
-  idHotelBooking ?: number;
-  idCustomer ?: number;
-  nameHotel ?: string;
-  imageHotel ?: string;
+interface ReviewModal2Props {
+  idHotelBooking?: number;
+  idCustomer?: number;
+  nameHotel?: string;
+  imageHotel?: string;
+  onActionForm?: any;
 }
-const ReviewModal2 = (props:ReviewModal2Props) => {
+const ReviewModal2 = (props: ReviewModal2Props) => {
   const router = useRouter()
-  console.log(props.idHotelBooking, ' -- ' , props.idCustomer, '--' ,  props.nameHotel, ' -- ' , props.imageHotel);
-  
+  console.log(props.idHotelBooking, ' -- ', props.idCustomer, '--', props.nameHotel, ' -- ', props.imageHotel);
+
   //For Text Description
   const [reviewDescription, setReviewDescription] = useState<string | null>(null);
-  
+
   //For Review Star
   const [hoverStarOverall, setHoverStarOverall] = useState<number | null>(null);
   const [activeStarOverall, setActiveStarOverall] = useState<number | null>(null);
@@ -331,7 +366,7 @@ const ReviewModal2 = (props:ReviewModal2Props) => {
 
   const [hoverStarLocation, setHoverStarLocation] = useState<number | null>(null);
   const [activeStarLocation, setActiveStarLocation] = useState<number | null>(null);
-  
+
 
   const handleStarHover = (starNumber: number | null, category: string) => {
     if (starNumber !== null) {
@@ -434,6 +469,7 @@ const ReviewModal2 = (props:ReviewModal2Props) => {
   });
 
   useEffect(() => {
+
     setFormData({
       "id_hotel_review": null,
       "id_customer": props.idCustomer,
@@ -449,24 +485,24 @@ const ReviewModal2 = (props:ReviewModal2Props) => {
     });
     console.log('Updated Form Data : ', formData);
   }, [props.idCustomer, props.idHotelBooking, activeStarOverall, activeStarStaff, activeStarFacilities, activeStarClean, activeStarComfort, activeStarMoney, activeStarLocation, reviewDescription]);
-  
 
-  
+
+
   const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-      console.log("formdata  : ", formData);
-      event.preventDefault();
+    console.log("formdata  : ", formData);
+    event.preventDefault();
 
     const { status, data, ok, error } = await callAPI('/hotel-review/store', 'POST', formData, true)
-    console.log(status, data, ok, error);
     if (ok) {
       console.log("success api handle submit detail booking store   ", status, data, ok, error);
+      props.onActionForm()
     } else {
       console.log("fail to handle submit post api detail booking store   ", status, data, ok, error);
     }
   };
 
 
-  return(
+  return (
     <>
       <div className="modal fade" id="reviewModal2" tabIndex={-1} aria-labelledby="reviewLabel" aria-hidden="true">
         <div className="modal-dialog manage-review__modal">
@@ -478,7 +514,7 @@ const ReviewModal2 = (props:ReviewModal2Props) => {
               <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close" />
             </div>
             <div className="manage-review__modal-desc-question">
-              <BlurPlaceholderImage className="manage-review__modal-desc-question-image" src={props.imageHotel ? props.imageHotel :Images.Placeholder} alt="Review Image" width={120} height={120} />
+              <BlurPlaceholderImage className="manage-review__modal-desc-question-image" src={props.imageHotel ? props.imageHotel : Images.Placeholder} alt="Review Image" width={120} height={120} />
               <div className="manage-review__modal-review-detail">
                 <div className="manage-review__modal-review-title">
                   <h4>{props.nameHotel}</h4>
@@ -511,7 +547,7 @@ const ReviewModal2 = (props:ReviewModal2Props) => {
                   ))}
                 </div>
               </div>
-            </div> 
+            </div>
             <div className="manage-review__modal-review-question-wrapper">
               <div className="manage-review__modal-review-question">
                 <span className="manage-review__modal-review-question-title">
@@ -575,7 +611,7 @@ const ReviewModal2 = (props:ReviewModal2Props) => {
                       </label>
                     </div>
                   ))}
-              </div>
+                </div>
               </div>
               <div className="manage-review__modal-review-question">
                 <span className="manage-review__modal-review-question-title">
@@ -607,7 +643,7 @@ const ReviewModal2 = (props:ReviewModal2Props) => {
                       </label>
                     </div>
                   ))}
-              </div>
+                </div>
               </div>
               <div className="manage-review__modal-review-question">
                 <span className="manage-review__modal-review-question-title">
@@ -639,7 +675,7 @@ const ReviewModal2 = (props:ReviewModal2Props) => {
                       </label>
                     </div>
                   ))}
-              </div>
+                </div>
               </div>
               <div className="manage-review__modal-review-question">
                 <span className="manage-review__modal-review-question-title">
@@ -671,7 +707,7 @@ const ReviewModal2 = (props:ReviewModal2Props) => {
                       </label>
                     </div>
                   ))}
-              </div>
+                </div>
               </div>
               <div className="manage-review__modal-review-question">
                 <span className="manage-review__modal-review-question-title">
@@ -703,7 +739,7 @@ const ReviewModal2 = (props:ReviewModal2Props) => {
                       </label>
                     </div>
                   ))}
-              </div>
+                </div>
               </div>
               <div className="manage-review__modal-review-question">
                 <span className="manage-review__modal-review-question-title">
@@ -713,16 +749,16 @@ const ReviewModal2 = (props:ReviewModal2Props) => {
                   <textarea className="manage-review__modal-review-form-desc" name="ReviewDescription" placeholder="Type your taglines here.." rows={6} onChange={(e) => setReviewDescription(e.target.value)}></textarea>
                 </div>
               </div>
-            </div>  
+            </div>
             <div className="manage-review__modal-footer">
-                <div className="manage-review__buttons">
-                  <button type="button" className="manage-review__buttons btn btn-lg btn-outline-success" data-bs-toggle="modal" data-bs-target="#reviewModal2" > Cancel</button>            
-                </div>
-                <div className="manage-review__buttons">
-                  <button type="button" className="manage-review__buttons btn btn-lg btn-success" data-bs-toggle="modal" data-bs-target="#reviewModalConfirmation"
+              <div className="manage-review__buttons">
+                <button type="button" className="manage-review__buttons btn btn-lg btn-outline-success" data-bs-toggle="modal" data-bs-target="#reviewModal2" > Cancel</button>
+              </div>
+              <div className="manage-review__buttons">
+                <button type="button" className="manage-review__buttons btn btn-lg btn-success" data-bs-toggle="modal" data-bs-target="#reviewModalConfirmation"
                   onClick={handleSubmit} // Attach the onClick event handler here
-                  > Save </button>            
-                </div>
+                > Save </button>
+              </div>
             </div>
           </div>
         </div>
@@ -734,14 +770,14 @@ const ReviewModal2 = (props:ReviewModal2Props) => {
 const ReviewModalConfirmation = () => {
   const router = useRouter()
 
-  return(
+  return (
     <>
       <div className="modal fade" id="reviewModalConfirmation" tabIndex={-1} aria-labelledby="confirmationModalLabel" aria-hidden="true">
         <div className="modal-dialog manage-review__modal-complete">
           <div className="modal-content manage-review__modal-complete-body">
-          <div className="manage-review__modal-complete-header">
-            <div>
-            </div>
+            <div className="manage-review__modal-complete-header">
+              <div>
+              </div>
               <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close" />
             </div>
             <div className="manage-review__modal-complete-content">
@@ -751,10 +787,10 @@ const ReviewModalConfirmation = () => {
               <div className="manage-review__modal-complete-text">
                 <h4>Thank for your sharing</h4>
                 <p className="manage-review__modal-complete-desc">
-                We’ve just sent your review to our moderation team . They’ll check that it follows our guideline and let you know as soon as they add to the site.
+                  We’ve just sent your review to our moderation team . They’ll check that it follows our guideline and let you know as soon as they add to the site.
                 </p>
               </div>
-            </div>       
+            </div>
           </div>
         </div>
       </div>

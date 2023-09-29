@@ -98,6 +98,7 @@
 
 .custom-dropdown-toggle {
   @include flex(row, center, center);
+  background-color: $white !important;
   padding: toRem(8) toRem(24);
   border-radius: $border-radius-pill;
   border: 1px solid $neutral-input;
