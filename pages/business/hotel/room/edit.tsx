@@ -13,6 +13,7 @@ import { Icons } from '@/types/enums'
 import { callAPI } from '@/lib/axiosHelper'
 import CustomDropzone from '@/components/dropzone'
 import useFetch from '@/hooks/useFetch'
+import { set } from 'react-hook-form'
 
 const HeaderAllocation = () => {
   return (
@@ -29,22 +30,46 @@ const HeaderAllocation = () => {
   )
 }
 
-const EditRoomPage = ({dataHotel, id_hotel_layout}) => {
-  console.log('Hotel Data: ', dataHotel);
-  console.log('ID hotel layout: ', id_hotel_layout);
+const EditRoomPage = () => {
   
-  const { data: session, status } = useSession()
-  const router = useRouter()
-  const hotelId = router.query.hotelId
-
-  const { ok: isLayoutOK, data: layoutData, error: layoutError, loading: layoutLoading } = useFetch('/hotel-layout/show', 'POST', { id_hotel: hotelId }, true)
-
-  const [extraBed, setExtraBed] = useState<boolean>(false)
+  const [hotelData, setHotelData] = useState({})
   const [amenities, setAmenities] = useState<{ [name: string]: { all: boolean, layouts: number[] } }>({})
-  const [layouts, setLayouts] = useState<number[]>([])
-
   const [images, setImages] = useState<{ name: string, url: string }[]>([])
+  const [roomType, setRoomType] = useState('')
+  const [hotelBed, setHotelBed] = useState([])
+  const [guestCount, setGuestCount] = useState(1)
 
+  const router = useRouter()
+  const id_hotel_layout = router.query.id_hotel_layout
+
+  useEffect(() => {
+    if (!id_hotel_layout) {
+      return
+    }
+
+    const getDataHotel = async () => {
+      const {ok, error, data} = await callAPI(`/hotel-layout/show-v3`, 'POST', {'id_hotel_layout': id_hotel_layout}, true)
+      if (error) {
+        console.log('Error get data hotel: ', error);
+      }
+      if (ok) {
+        setHotelData(data)
+        setRoomType(data.room_type)
+        setHotelBed(data.hotel_bed)
+        setGuestCount(data.guest_count)
+        setAmenities(data.amenities)
+      }
+    }
+
+    getDataHotel()
+  }, [id_hotel_layout])
+  
+  console.log('Id Hotel Layout: ', id_hotel_layout);
+  console.log('Hotel Data: ', hotelData);
+  console.log('Hotel Bed: ', hotelBed);
+  console.log('Guest Count: ', guestCount);
+  console.log('Amenities: ', amenities);
+  
   const onFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
@@ -53,6 +78,10 @@ const EditRoomPage = ({dataHotel, id_hotel_layout}) => {
       photos: images.map(({ url }) => url)
     }
 
+  }
+
+  const handleGuestCountChange = (e) => {
+    setGuestCount(e.target.value)
   }
 
   return (
@@ -96,26 +125,51 @@ const EditRoomPage = ({dataHotel, id_hotel_layout}) => {
                     </div> */}
                     <div className="admin-property-business__form-content-wrapper">
                       <label htmlFor="streetAddress" className="form-label goform-label">Room Name</label>
-                      <input type="text" placeholder='Double Or Twin Room' name='roomName' className='form-control'/>
+                      <input
+                        type="text" 
+                        placeholder='Double Or Twin Room' 
+                        name='roomName' 
+                        className='form-control' 
+                        value={roomType}
+                        onChange={(e) => {
+                          setRoomType(e.target.value)
+                        }}
+                      />
                     </div>
                     <div className="admin-property-business__content-separator"></div>
                     <div className="admin-property-business__form-wrapper row d-flex align-items-center">
                       <div className="admin-property-business__content-form-wrapper">
                         <div className="admin-property-business__form-content-wrapper w-100">
-                          <label htmlFor="streetAddress" className="form-label goform-label">Bed type</label>
-                          <select name="country" id="" className='w-100 admin-property-business__content-form-select'>
-                            <option value="">Standard Room</option>
-                            <option value="">Double Room</option>
-                            <option value="">Triple Room</option>
-                          </select>
+                          <label htmlFor="bedType" className="form-label goform-label">Bed type</label>
+                          {hotelBed.map((bed, index) => (
+                            <select 
+                              name="bedType" 
+                              id={`bedType-${index}`} 
+                              className='w-100 admin-property-business__content-form-select' 
+                              key={index}
+                              value={bed.bed_type}
+                            >
+                              <option value="Single bed">Single Bed</option>
+                              <option value="Double bed">Double Bed</option>
+                              <option value="Triple bed">Triple Bed</option>
+                            </select>
+                          ))}
                         </div>
                         <div className="admin-property-business__form-content-wrapper w-100">
-                          <label htmlFor="streetAddress" className="form-label goform-label">Number of bed</label>
-                          <select name="country" id="" className='w-100 admin-property-business__content-form-select'>
-                            <option value="">1</option>
-                            <option value="">2</option>
-                            <option value="">3</option>
+                          <label htmlFor="bedType" className="form-label goform-label">Number of bed</label>
+                          {hotelBed.map((bed, index) => (
+                          <select 
+                            name="bedAmount" 
+                            id={`bedAmount-${index}`} 
+                            className='w-100 admin-property-business__content-form-select' 
+                            key={index}
+                            value={bed.amount}
+                          >
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
                           </select>
+                          ))}
                         </div>
                       </div>
                       <button type='button' className='admin-property-business__form-btn'>
@@ -123,15 +177,17 @@ const EditRoomPage = ({dataHotel, id_hotel_layout}) => {
                         Add Bed
                       </button>
                     </div>
+
                     <div className="admin-property-business__content-separator"></div>
                     <div className="admin-property-business__form-content-wrapper">
-                      <label htmlFor="streetAddress" className="form-label goform-label">Guest Number</label>
-                      <select name="country" id="" className='w-100 admin-property-business__content-form-select'>
-                        <option value="">1</option>
-                        <option value="">2</option>
-                        <option value="">3</option>
+                      <label htmlFor="guestCount" className="form-label goform-label">Guest Number</label>
+                      <select value={guestCount} onChange={handleGuestCountChange} name="guestCount" id="guestCount" className='w-100 admin-property-business__content-form-select'>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
                       </select>
                     </div>
+
                   </div>
                   
                 </div>
@@ -231,21 +287,5 @@ const ModalAddValidation = () => {
   )
 }
 
-export async function getServerSideProps(context) {
-  const { id_hotel_layout: id_hotel_layout } = context.query;
-  let dataHotel = {}
-
-  const { data, ok, error } = await callAPI(`/hotel-layout/show-v3`, 'POST', { "id_hotel_layout": id_hotel_layout });
-  if (ok) {
-    dataHotel = data
-  }
-  
-    return {
-      props: {
-        dataHotel: dataHotel,
-        id_hotel_layout: id_hotel_layout
-      },
-    };
-}
 
 export default EditRoomPage

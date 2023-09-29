@@ -28,7 +28,7 @@ export default function Property() {
     }
 
     getDataHotel()
-  }, [id_hotel, ])
+  }, [id_hotel])
   
   console.log(hotelData);
   
