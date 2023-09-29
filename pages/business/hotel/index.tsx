@@ -695,7 +695,7 @@ export default function Dashboard() {
                   <p className="admin-latest-business__content-status-wrapper">Status</p>
                   <div>
                     {data.status === 'Confirmed' ? (
-                      <div className="admin-latest-business__content-status admin-latest-business__content-status--rejected">
+                      <div className="admin-latest-business__content-status admin-latest-business__content-status--confirmed">
                         {data.status}
                       </div>
                     ) : data.status === 'Cancelled' ? (
