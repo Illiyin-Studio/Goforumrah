@@ -18,7 +18,7 @@ export default function Property() {
             <div className="admin-latest-business__top-header-wrapper">
               <h4 className="admin-latest-business__top-header-title">Room</h4>
             </div>
-            <button type="button" className="admin-latest-business__top-header-btn btn btn-md btn-outline-success">
+            <button type="button" className="btn btn-sm btn-outline-success">
               <SVGIcon src={Icons.Plus} width={20} height={20} />
               Add new room
             </button>
@@ -36,7 +36,7 @@ export default function Property() {
                   <p className="admin-property-business__card-item__content-status">2 Ongoing Reservation</p>
                 </div>
                 <div className="admin-property-business__card-item__action">
-                  <Link href={"#"}>Edit Room</Link>
+                  <Link href={"/business/hotel/room/edit"}>Edit Room</Link>
                   <button className="btn btn-sm btn-outline-success">See Details</button>
                 </div>
               </div>
@@ -47,7 +47,7 @@ export default function Property() {
                   <p className="admin-property-business__card-item__content-status">2 Ongoing Reservation</p>
                 </div>
                 <div className="admin-property-business__card-item__action">
-                  <Link href={"#"}>Edit Room</Link>
+                  <Link href={"/business/hotel/room/edit"}>Edit Room</Link>
                   <button className="btn btn-sm btn-outline-success">See Details</button>
                 </div>
               </div>
@@ -64,7 +64,7 @@ export default function Property() {
                   <p className="admin-property-business__card-item__content-status">2 Ongoing Reservation</p>
                 </div>
                 <div className="admin-property-business__card-item__action">
-                  <Link href={"#"}>Edit Room</Link>
+                  <Link href={"/business/hotel/room/edit"}>Edit Room</Link>
                   <button className="btn btn-sm btn-outline-success">See Details</button>
                 </div>
               </div>
@@ -75,13 +75,13 @@ export default function Property() {
                   <p className="admin-property-business__card-item__content-status">2 Ongoing Reservation</p>
                 </div>
                 <div className="admin-property-business__card-item__action">
-                  <Link href={"#"}>Edit Room</Link>
+                  <Link href={"/business/hotel/room/edit"}>Edit Room</Link>
                   <button className="btn btn-sm btn-outline-success">See Details</button>
                 </div>
               </div>
             </div>
           </div>
-          
+
         </div>
       </InnerLayout>
     </Layout>
