@@ -10,8 +10,11 @@ import { Icons, Images } from "@/types/enums"
 import Link from "next/link"
 import { getSession } from "next-auth/react"
 import { callAPI } from "@/lib/axiosHelper"
+import { log } from "console"
 
 export default function Dashboard() {
+
+
   const router = useRouter();
   // Retrive Data from API
   const [loading, setLoading] = useState(true);
@@ -21,14 +24,14 @@ export default function Dashboard() {
   //For Tabs
   const [tabs, setTabs] = useState({
     'Departure': [
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM',  price: '$100.00', status: '0' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Annette Black', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM',  price: '$100.00', status: '0' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Eleanor Pena', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM',  price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Annette Black', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Eleanor Pena', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
     ],
     'Arrival': [
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', buttonCheck: "Check-in",  price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Annete Black', room: '5 Bedroom', buttonCheck: "Check-in",  price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Eleanor Pena', room: '5 Bedroom', buttonCheck: "Check-in",  price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', buttonCheck: "Check-in", price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Annete Black', room: '5 Bedroom', buttonCheck: "Check-in", price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Eleanor Pena', room: '5 Bedroom', buttonCheck: "Check-in", price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
     ],
     'StayOver': [
       { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', buttonCheck: "Check-out", date: '31 October', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super', price: '$100.00', status: '0' },
@@ -91,6 +94,8 @@ export default function Dashboard() {
         const { status, data, ok, error } = await callAPI('/hotel-business-reservation/show', 'POST', payload, true)
         console.log(status, data, ok, error)
         if (data) {
+          // console.log(data.status);
+
           // Update the tabs object with the fetched data
           const updatedTabs = {
             'Departure': data.map(item => ({
@@ -187,7 +192,7 @@ export default function Dashboard() {
                     </div>
                   </DropdownMenu>
                 </div>
-                <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success">
+                <button type="button" className="btn btn-md btn-outline-success">
                   See all reservation
                 </button>
               </div>
@@ -495,7 +500,19 @@ export default function Dashboard() {
                 </div>
               </div>
             ))}
-
+            <div className="pagination">
+              <button type="button" className="pagination__button pagination__button--arrow">
+                <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
+              </button>
+              <button type="button" className="pagination__button active">1</button>
+              <button type="button" className="pagination__button">2</button>
+              <button type="button" className="pagination__button">3</button>
+              <button type="button" className="pagination__button">...</button>
+              <button type="button" className="pagination__button">12</button>
+              <button type="button" className="pagination__button pagination__button--arrow">
+                <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
+              </button>
+            </div>
           </div>
         </div>
 
@@ -504,7 +521,7 @@ export default function Dashboard() {
             <div className="admin-latest-business__top-header-wrapper">
               <h4 className="admin-latest-business__top-header-title">Latest Booking</h4>
             </div>
-            <button type="button" className="admin-latest-business__top-header-btn btn btn-md btn-outline-success">
+            <button type="button" className="btn btn-md btn-outline-success">
               See all reservation
             </button>
           </div>
@@ -638,6 +655,7 @@ export default function Dashboard() {
             </div>
 
             {latestBooking['data'].map((data, index) => (
+              console.log(data),
               <div className="admin-latest-business__content" key={index}>
                 <div className="admin-latest-business__content-img">
                   <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
@@ -675,13 +693,46 @@ export default function Dashboard() {
                 </div>
                 <div className="admin-latest-business__content-status-wrapper">
                   <p className="admin-latest-business__content-status-wrapper">Status</p>
-                  <div className="admin-latest-business__content-status admin-latest-business__content-status--confirmed">{data.status}</div>
+                  <div>
+                    {data.status === 'Confirmed' ? (
+                      <div className="admin-latest-business__content-status admin-latest-business__content-status--confirmed">
+                        {data.status}
+                      </div>
+                    ) : data.status === 'Cancelled' ? (
+                      <div className="admin-latest-business__content-status admin-latest-business__content-status--canceled">
+                        {data.status}
+                      </div>
+                    ) : data.status === 'Rejected' ? (
+                      <div className="admin-latest-business__content-status admin-latest-business__content-status--rejected">
+                        {data.status}
+                      </div>
+                    ) : data.status === 'Payment Needed' ? (
+                      <div className="admin-latest-business__content-status admin-latest-business__content-status--info">
+                        {data.status}
+                      </div>
+                    ) : <div className="admin-latest-business__content-status admin-latest-business__content-status--waiting">
+                      {data.status}
+                    </div>}
+                  </div>
                 </div>
                 <div className="admin-latest-business__content-link">
                   <Link href="#" className="admin-latest-business__content-link">See Reservation</Link>
                 </div>
               </div>
             ))}
+            <div className="pagination">
+              <button type="button" className="pagination__button pagination__button--arrow">
+                <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
+              </button>
+              <button type="button" className="pagination__button active">1</button>
+              <button type="button" className="pagination__button">2</button>
+              <button type="button" className="pagination__button">3</button>
+              <button type="button" className="pagination__button">...</button>
+              <button type="button" className="pagination__button">12</button>
+              <button type="button" className="pagination__button pagination__button--arrow">
+                <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
+              </button>
+            </div>
           </div>
         </div>
       </InnerLayout>

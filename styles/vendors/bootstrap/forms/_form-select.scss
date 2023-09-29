@@ -4,6 +4,7 @@
   border: 1px solid $neutral-input;
   box-shadow: none !important;
   outline: none !important;
+  cursor: pointer;
   &:focus, &:focus-visible, &:focus-within{
     border: 1px solid $dark;
   }

@@ -269,10 +269,6 @@
         justify-content: flex-end;
         gap: toRem(16);
 
-        @include media-breakpoint-down(xs-2){
-            flex-direction: column;
-        }
-
         &--reply,
         &--forward{
             justify-content: flex-start !important;

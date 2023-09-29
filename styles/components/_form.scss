@@ -52,6 +52,8 @@ label {
   &__caption {
     color: $neutral-subtle;
   }
+
+  
 }
 
 // Group
@@ -284,6 +286,11 @@ label {
 
   &--date-birth {
     background-image: url("../../public/images/icons/calendar_icon.svg") !important;
+  }
+
+  &-white{
+    background-color: $white !important;
+    color: $neutral-primary !important;
   }
 
   &:focus {

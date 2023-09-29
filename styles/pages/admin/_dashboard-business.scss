@@ -1,11 +1,12 @@
 .admin-business {
   display: flex;
-  flex-direction: column;
+  flex-direction: column !important;
   overflow: auto;
   padding: toRem(24);
   gap: toRem(24);
   background: $white;
   border-radius: toRem(12);
+  min-height: unset !important;
 
   &__card {
     display: flex;
@@ -307,8 +308,9 @@
     &-wrapper {
       display: flex;
       align-items: center;
-      gap: toRem(24);
       width: 100%;
+      gap: toRem(24);
+      margin-bottom: toRem(24) !important;
 
       @include media-breakpoint-down(md) {
         display: flex;
@@ -384,9 +386,12 @@
     width: 100%;
 
     .btn.admin-business {
+      display: flex;
+      flex-direction: row !important;
+      align-items: center;
+      justify-content: center;
       min-width: toRem(137);
       overflow: hidden;
-      @include flex(row, center, center);
       gap: toRem(8);
 
       .data-new-total {
@@ -492,7 +497,6 @@
 
     @include media-breakpoint-up(xxl){
       justify-content: space-between;
-      gap: 0;
     }
 
     &-arrival {
@@ -921,6 +925,7 @@
 .admin-latest-business {
   display: flex;
   flex-direction: column;
+  align-items: center;
   overflow: auto;
   padding: toRem(24);
   gap: toRem(24);
@@ -936,6 +941,7 @@
       display: flex;
       align-items: center;
       gap: toRem(24);
+      
     }
 
     &-btn {
@@ -952,7 +958,7 @@
           padding-right: 0 !important;
 
           &:hover {
-            background: none;
+            color: $white;
           }
         }
       }
@@ -1166,6 +1172,14 @@
 
       &--waiting {
         background: $warning-main;
+      }
+
+      &--info {
+        background: $blue-whale-01;
+      }
+
+      &--rejected {
+        background: $neutral-secondary;
       }
     }
 

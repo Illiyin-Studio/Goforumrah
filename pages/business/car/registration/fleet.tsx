@@ -14,12 +14,12 @@ const addFleet = () => {
       <Navbar showHelp={false} hideAuthButtons={true} />
       <header>
         <div className="car-dashboard__header">
-          <div className="container car-dashboard__content-header">
-            <Link href={"/business/book-transfer/car-dashboard/"}>
+          <Link href={"./"}>
+            <div className="container car-dashboard__content-header">
               <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
-            </Link>
-            <h4 className='car-dashboard__content-title-heading'>Add your car</h4>
-          </div>
+              <h4 className='car-dashboard__content-title-heading'>Add your car</h4>
+            </div>
+          </Link>
         </div>
       </header>
       <div className="add-fleet">
@@ -29,7 +29,7 @@ const addFleet = () => {
               <div className='add-fleet__content-container'>
                 <form>
                   <div className="row">
-                    <div className="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                    <div className="col-xl-4 col-lg-4 col-md-12 col-sm-12">
                       <div className="goform-alert__box">
                         <BlurPlaceholderImage className='' alt='image' src={iconInfo} width={28} height={28} />
                         <div className="add-location__content-flag-form">
@@ -45,44 +45,44 @@ const addFleet = () => {
                         </div>
                       </div>
                     </div>
-                    <div className="add-location__content-form col-xl-8 col-lg-8 col-md-8 col-sm-12">
+                    <div className="add-location__content-form col-xl-8 col-lg-8 col-md-12 col-sm-12">
                       <p className="add-location__content-title">Add car</p>
                       <div className='goform-group row'>
                         <div className='col-xl-4 col-lg-4 col-md-4 col-sm-4 company-detail__content-label'>
-                          <label htmlFor="propertyName" className="form-label goform-label">Fuel type : </label>
-                          <select className="form-select goform-select" aria-label="star rating select">
+                          <label htmlFor="fuelType" className="form-label goform-label">Fuel type : </label>
+                          <select className="form-select goform-select-white goform-select" aria-label="star rating select">
                             <option value={0}>Fuel type</option>
                             <option value={1}>Hydrogen</option>
                             <option value={2}>Hydrogen</option>
                           </select>
                         </div>
                         <div className='col-xl-4 col-lg-4 col-md-4 col-sm-4 company-detail__content-label'>
-                          <label htmlFor="propertyName" className="form-label goform-label">Car Brand</label>
-                          <select className="form-select goform-select" aria-label="star rating select">
+                          <label htmlFor="carBrand" className="form-label goform-label">Car Brand</label>
+                          <select className="form-select goform-select goform-select-white" aria-label="star rating select">
                             <option value={0}>Car Brand</option>
                             <option value={1}>BMW</option>
                             <option value={2}>BMW</option>
                           </select>
                         </div>
                         <div className='col-xl-4 col-lg-4 col-md-4 col-sm-4 company-detail__content-label'>
-                          <label htmlFor="propertyName" className="form-label goform-label">Model </label>
-                          <select className="form-select goform-select" aria-label="star rating select">
+                          <label htmlFor="model" className="form-label goform-label">Model </label>
+                          <select className="form-select goform-select goform-select-white" aria-label="star rating select">
                             <option value={0}>Model</option>
                             <option value={1}>1 Series</option>
                             <option value={2}>1 Series</option>
                           </select>
                         </div>
                         <div className='col-xl-4 col-lg-4 col-md-4 col-sm-4 company-detail__content-label'>
-                          <label htmlFor="propertyName" className="form-label goform-label">Edition</label>
-                          <select className="form-select goform-select" aria-label="star rating select">
+                          <label htmlFor="edition" className="form-label goform-label">Edition</label>
+                          <select className="form-select goform-select goform-select-white" aria-label="star rating select">
                             <option value={0}>Edition</option>
                             <option value={1}>1 1 6i 5dr</option>
                             <option value={2}>1 1 6i 5dr</option>
                           </select>
                         </div>
                         <div className='col-xl-4 col-lg-4 col-md-4 col-sm-4 company-detail__content-label'>
-                          <label htmlFor="propertyName" className="form-label goform-label">Transmission</label>
-                          <select className="form-select goform-select" aria-label="star rating select">
+                          <label htmlFor="transmission" className="form-label goform-label">Transmission</label>
+                          <select className="form-select goform-select goform-select-white" aria-label="star rating select">
                             <option value={0}>Transmission</option>
                             <option value={1}>Automatic</option>
                             <option value={2}>Manual</option>
@@ -90,15 +90,15 @@ const addFleet = () => {
                         </div>
                         <div className='col-xl-4 col-lg-4 col-md-4 col-sm-4 company-detail__content-label'>
                           <label htmlFor="propertyName" className="form-label goform-label">Aircon :</label>
-                          <select className="form-select goform-select" aria-label="star rating select">
+                          <select className="form-select goform-select goform-select-white" aria-label="star rating select">
                             <option value={0}>Aircon</option>
                             <option value={1}>Yes</option>
                             <option value={2}>No</option>
                           </select>
                         </div>
                         <div className='col-xl-4 col-lg-4 col-md-4 col-sm-4 company-detail__content-label'>
-                          <label htmlFor="smookingPolicy" className="form-label goform-label">Quantity</label>
-                          <input type="text" placeholder='Enter your Quantity' className="form-control goform-input" id="Quantity" aria-describedby="QuantityHelp" />
+                          <label htmlFor="Quantity" className="form-label goform-label">Quantity</label>
+                          <input type="text" placeholder='Enter your Quantity' className="form-control goform-input goform-input--active" id="Quantity" aria-describedby="QuantityHelp" />
                         </div>
                       </div>
                       <button className='add-fleet__button-car'>
@@ -106,11 +106,11 @@ const addFleet = () => {
                         <p className="add-fleet__button-caption">Add another car</p>
                       </button>
                     </div>
-                    <div className="col-xl-4 col-lg-4 col-md-4 col-sm-12"></div>
-                    <div className='add-location__button-list add-location__button-list--payment col-xl-8 col-lg-8 col-md-8 col-sm-12'>
+                    <div className="col-xl-4 col-lg-4 col-md-12 col-sm-12"></div>
+                    <div className='add-location__button-list add-location__button-list--payment col-xl-8 col-lg-8 col-md-12 col-sm-12'>
                       <div className='add-location__button-list-group'>
                         <a href="#popup">
-                          <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text add-location__button-list-item'>Complete registration</button>
+                          <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text'>Complete registration</button>
                         </a>
                       </div>
                     </div>
