@@ -19,10 +19,10 @@ const HeaderAllocation = () => {
     <header>
       <div className="car-dashboard__header">
         <div className="container car-dashboard__content-header">
-          <Link href={"/business/hotel/property"}>
-            <SVGIcon src={Icons.ArrowLeft} width={24} height={24} color='#1CB78D'/>
+          <Link className="d-flex gap-2 align-items-center" href={"/business/hotel/property"}>
+            <SVGIcon src={Icons.ArrowLeft} width={24} height={24} color='#1CB78D' />
+            <h4 className='car-dashboard__content-title-heading'>Edit Room</h4>
           </Link>
-          <h4 className='car-dashboard__content-title-heading'>Edit Room</h4>
         </div>
       </div>
     </header>
@@ -93,7 +93,7 @@ const Photos = () => {
                     </div>
                     <div className="admin-property-business__form-content-wrapper">
                       <label htmlFor="streetAddress" className="form-label goform-label">Room Name</label>
-                      <input type="text" placeholder='Double Or Twin Room' name='roomName' className='form-control'/>
+                      <input type="text" placeholder='Double Or Twin Room' name='roomName' className='form-control' />
                     </div>
                     <div className="admin-property-business__content-separator"></div>
                     <div className="admin-property-business__form-wrapper row d-flex align-items-center">
@@ -116,7 +116,7 @@ const Photos = () => {
                         </div>
                       </div>
                       <button type='button' className='admin-property-business__form-btn'>
-                        <SVGIcon src={Icons.Plus} width={16} height={16} color='#1CB78D'/>
+                        <SVGIcon src={Icons.Plus} width={16} height={16} color='#1CB78D' />
                         Add Bed
                       </button>
                     </div>
@@ -130,7 +130,7 @@ const Photos = () => {
                       </select>
                     </div>
                   </div>
-                  
+
                 </div>
 
                 <div className='hotel-registration__content-form'>
@@ -141,7 +141,7 @@ const Photos = () => {
                       <div key={`amenity-${index}`} className='hotel-registration__content-inside'>
                         {Object.keys(amenities).includes(amenity) ? (
                           <>
-                          
+
                           </>
                         ) : (
                           <div className="form-check form-check-inline">
@@ -154,13 +154,13 @@ const Photos = () => {
                   </div>
                 </div>
                 <div className='row'>
-                    <div className='col-12'>
-                      <div className='hotel-dashboard__button-list'>
-                        <button type='button' className='button goform-button goform-button--outline-green hotel-dashboard__button-list-item' data-bs-toggle="modal" data-bs-target="#AddValidation">Cancel</button>
-                        <button type='button' className='button goform-button goform-button--fill-green hotel-dashboard__button-list-item' data-bs-toggle="modal" data-bs-target="#SaveValidation">Continue</button>
-                      </div>
+                  <div className='col-12'>
+                    <div className='hotel-dashboard__button-list'>
+                      <button type='button' className='button goform-button goform-button--outline-green hotel-dashboard__button-list-item' data-bs-toggle="modal" data-bs-target="#AddValidation">Cancel</button>
+                      <button type='button' className='button goform-button goform-button--fill-green hotel-dashboard__button-list-item' data-bs-toggle="modal" data-bs-target="#SaveValidation">Continue</button>
                     </div>
-                  </div>  
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -174,7 +174,7 @@ const Photos = () => {
 
 const ModalSaveValidation = () => {
   return (
-    <div  className="modal fade" id="SaveValidation" tabIndex={-1} aria-labelledby="SaveValidationLabel" aria-hidden="true">
+    <div className="modal fade" id="SaveValidation" tabIndex={-1} aria-labelledby="SaveValidationLabel" aria-hidden="true">
       <div className="modal-dialog cancelation__modal admin-reservation__modal">
         <div className="modal-content admin-reservation__modal-content">
           <div className="admin-reservation__modal-wrapper">
@@ -202,7 +202,7 @@ const ModalSaveValidation = () => {
 
 const ModalAddValidation = () => {
   return (
-    <div  className="modal fade" id="AddValidation" tabIndex={-1} aria-labelledby="AddValidationLabel" aria-hidden="true">
+    <div className="modal fade" id="AddValidation" tabIndex={-1} aria-labelledby="AddValidationLabel" aria-hidden="true">
       <div className="modal-dialog cancelation__modal admin-reservation__modal">
         <div className="modal-content admin-reservation__modal-content">
           <div className="admin-reservation__modal-wrapper">
