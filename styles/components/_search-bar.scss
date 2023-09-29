@@ -241,6 +241,12 @@
     max-width: 396px;
     max-height: 370px;
     overflow-y: auto;
+
+    &--blog {
+      max-height: unset !important;
+    }
+
+
   }
 
   &__passenger-dropdown {

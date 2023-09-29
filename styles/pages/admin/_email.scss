@@ -282,14 +282,13 @@
             padding: toRem(12) toRem(24);
             border-radius: 8px;
 
+            @include media-breakpoint-down(xs-2){
+                justify-content: center;
+            }
+
             &:hover{
                 opacity: (.5);
             }
-        }
-
-        @include media-breakpoint-down(xs-2){
-            flex-direction: column;
-            justify-content: flex-start;
         }
     }
 
@@ -321,6 +320,10 @@
     &__reply-header{
         display: flex;
         gap: toRem(8);
+
+        @include media-breakpoint-down(xs-2){
+            flex-direction: column;
+        }
         
         &-button{
             border: none;
@@ -332,11 +335,24 @@
     &__reply-btn-wrapper{
         display: flex;
         gap: toRem(16);
+
+        @include media-breakpoint-down(xs-3){
+            width: 100%;
+        }
+
+        @include media-breakpoint-down(xs-2){
+            flex-direction: column;
+        }
     }
     &__reply-footer{
         display: flex;
         justify-content: space-between;
         align-items: center;
+
+        @include media-breakpoint-down(sm){
+            @include flex(column, flex-start, flex-start);
+            gap: toRem(16);
+        }
 
         &-button{
             padding: toRem(12) toRem(36);
@@ -344,6 +360,10 @@
             border-radius: 8px;
             font-weight: 600;
             @extend .fs-sm;
+            
+            @include media-breakpoint-down(xs-3){
+                width: 100%;
+            }
 
             &--outline-green{
                 background-color: $white;
@@ -391,6 +411,10 @@
         display: flex;
         gap: toRem(8);
         align-items: flex-start;
+
+        @include media-breakpoint-down(xs-2){
+            flex-direction: column;
+        }
         
         &-button{
             border: none;
@@ -422,8 +446,16 @@
     // modal new message
 
     &__modal{
-        max-width: toRem(770) !important;
-        width: 100% !important;
+        max-width: toRem(770) ;
+        width: 100%;
+        margin: auto;
+        top: 50%;
+        transform: translateY(-50%) !important;
+
+        @include media-breakpoint-down(md){
+            max-width: none ;
+            width: 80% ;
+        }
     }
 
     &__modal-content{
@@ -470,6 +502,11 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+
+        @include media-breakpoint-down(xs-3){
+            @include flex(column, flex-start);
+            gap: toRem(16);
+        }
     }
 
     &__toast{
