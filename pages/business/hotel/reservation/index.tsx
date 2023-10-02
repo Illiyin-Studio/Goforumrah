@@ -10,6 +10,7 @@ import { Icons, Images } from "@/types/enums"
 import Link from "next/link"
 import moment from 'moment';
 import { DateRange, Calendar, Range } from 'react-date-range';
+import { useSession } from "next-auth/react"
 
 export default function Reservation() {
   const router = useRouter();
@@ -49,10 +50,13 @@ export default function Reservation() {
     return `${month}/${day}/${year}`;
   }
 
+  const { data: session, status } = useSession();
+  const id_hotel = (status === 'authenticated' || session) ? Number(session.user.id) : null
+
   useEffect(() => {
     const fetchDataDeparture = async () => {
       const payload = {
-        id_hotel: 1,
+        id_hotel: id_hotel,
         reservation_type: null,
         date_from: "2023-01-01",
         date_to: "2023-12-31",
