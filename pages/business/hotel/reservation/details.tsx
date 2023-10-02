@@ -107,14 +107,11 @@ const ReservationDetails = () => {
       <InnerLayout>
         <div className="admin-reservation">
           <div className="container">
-            <div className="admin-business__top-header admin-reservation-detail__header">
-              <div className="admin-business__top-header-wrapper">
-                <h4 className="admin-business__top-header-title ">Reservation Details</h4>
+            <div className="admin-latest-business__top-header">
+              <div className="admin-latest-business__top-header-wrapper">
+                <h4 className="admin-latest-business__top-header-title">Reservation</h4>
               </div>
-              <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success">
-                Export
-                <SVGIcon src={Icons.Download} width={18} height={18} />
-              </button>
+              <button type="button" className="btn btn-md btn-outline-success"> Export <SVGIcon src={Icons.Download} width={18} height={18} /> </button>
             </div>
             {statusReservation === 'Check-In' || statusReservation === 'No-Show' ? (
               <div className={`admin-reservation__notification ${statusReservation === 'Check-In' ? 'admin-reservation__notification--success' : 'admin-reservation__notification--danger'}`}>
@@ -421,7 +418,7 @@ const PopupNoShow = ({ idHotelBooking, room_type, onStatusUpdate, statusReservat
             <div className="company-detail__popup-radio">
               <div className="form-check">
                 <input className="form-check-input" type="radio" name="acRadioOptions" id="acRadio1" defaultValue="yes" />
-                <label className="form-check-label" htmlFor="acRadio2">Yes</label>
+                <label className="form-check-label" htmlFor="acRadio1">Yes</label>
               </div>
               <div className="form-check">
                 <input className="form-check-input" type="radio" name="acRadioOptions" id="acRadio2" defaultValue="no" />

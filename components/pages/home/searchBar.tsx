@@ -1932,14 +1932,43 @@ export const BBlogPageSearchBar = () => {
   )
 }
 
-export const BlogPageSearchBar = () => {
-  const filter = ['Travel Tips', 'Destination', 'Festival', 'Family Travel']
-  const [search, setSearch] = useState<string>('')
+export const BlogPageSearchBar = ({search: initialSearch, filter: initialFilter}) => {
+  const [filter, setFilter] = useState(null)
+  const [search, setSearch] = useState(initialSearch || '')
   const [showSearchDropdown, setShowSearchDropdown] = useState<boolean>(false)
   const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false)
-  const [selectedFilter, setSelectedFilter] = useState<string>('')
+  const [selectedFilter, setSelectedFilter] = useState(initialFilter || '')
+  const [autocompleteOptions, setAutocompleteOptions] = useState([]);
 
-  const handleClickPickupTimeOption = (selectedFilter: string) => {
+  const getAutocompleteOptions = async (inputValue) => {
+    const { data, ok, error } = await callAPI('/blog/show', 'POST');
+    if (ok) {
+      const filteredOptions = data.map(blog => blog.title)
+        .filter(option => option.toLowerCase().includes(inputValue.toLowerCase()));
+      setAutocompleteOptions(filteredOptions);
+    } else {
+      console.error('Error fetching blog titles:', error);
+    }
+  };
+
+  const getFilterData = async () => {
+    const { data, ok, error } = await callAPI('/blog-category/show', 'POST');
+    if (ok) {
+      setFilter(data || [])
+    }
+  }
+  
+  
+  useEffect(() => {
+    getFilterData()
+  }, [])
+  
+  useEffect(() => {
+    getAutocompleteOptions(search);
+  }, [search]);
+
+    
+  const handleClickPickupTimeOption = (selectedFilter) => {
     setSelectedFilter(selectedFilter)
     setShowFilterDropdown(false)
   }
@@ -1949,11 +1978,10 @@ export const BlogPageSearchBar = () => {
   }
 
   const handleChange = (value) => {
+    setShowSearchDropdown(true)
     setSearch(value)
-  }
-
-  console.log(selectedFilter);
-  
+    getAutocompleteOptions(value);
+  }  
 
   return (
     <div className="search-bar">
@@ -1964,68 +1992,43 @@ export const BlogPageSearchBar = () => {
             type="text"
             value={search}
             onChange={(e) => handleChange(e.target.value)}
-            onFocus={() => setShowSearchDropdown(true)}
-            onClick={() => setShowSearchDropdown(true)}
             className="search-bar__input"
             placeholder="Search your articles" />          
         </div>
-        <DropdownMenu show={showSearchDropdown} setShow={setShowSearchDropdown} className="search-bar__location-dropdown" style={{ marginTop: 24, width: 396 }}>                      
+        <DropdownMenu show={showSearchDropdown} setShow={setShowSearchDropdown} className="search-bar__location-dropdown--blog" style={{ marginTop: 24, width: 396 }}>                      
           <div className="custom-dropdown-menu__header">
             <div className="custom-dropdown-menu__title">Popular Blog</div>
           </div>
           <div className="custom-dropdown-menu__options">
-            <div onClick={() => { handleClickLocationOption('Three Festivals to Experience in Saudi Arabia') }} className="custom-dropdown-menu__option">
+          {autocompleteOptions.map((option, index) => (
+            <div key={index} onClick={() => handleClickLocationOption(option)} className="custom-dropdown-menu__option">
               <SVGIcon src={Icons.Search} width={16} height={16} />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Three Festivals to Experience in Saudi Arabia</div>                
-              </div>
+              <div className="custom-dropdown-menu__option-title">{option}</div>
             </div>
-            <div onClick={() => { handleClickLocationOption('8 things to know before visiting Saudi Arabia') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Search} width={16} height={16} />
-              <div>
-                <div className="custom-dropdown-menu__option-title">8 things to know before visiting Saudi Arabia</div>                
-              </div>
-            </div>
-            <div onClick={() => { handleClickLocationOption('Things To Do In Madinah! ') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Search} width={16} height={16} />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Things To Do In Madinah! </div>                
-              </div>
-            </div>
-            <div onClick={() => { handleClickLocationOption('The top 10 places to celebrate Islamic New year') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Search} width={16} height={16} />
-              <div>
-                <div className="custom-dropdown-menu__option-title">The top 10 places to celebrate Islamic New year</div>                
-              </div>
-            </div>
-            <div onClick={() => { handleClickLocationOption('Makkah 2023 Top Things to Do') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Search} width={16} height={16} />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Makkah 2023 Top Things to Do</div>                
-              </div>
-            </div>
+          ))}
           </div>            
         </DropdownMenu>
       </div>      
       <div className="search-bar__separator"></div>      
       <div className={`search-bar__item ${showFilterDropdown ? 'search-bar__item--active' : ''}`}>
+        
         <div onClick={() => setShowFilterDropdown(true)} className={`search-bar__field ${selectedFilter ? 'has-value' : ''} `} style={{ cursor: 'pointer', marginLeft: 8 }}>
           <SVGIcon src={Icons.Filter} width={20} height={20} />
           <div>{selectedFilter || 'Filter'}</div>
         </div>
         <DropdownMenu show={showFilterDropdown} setShow={setShowFilterDropdown} style={{ marginTop: 36 }}>
           <div className="custom-dropdown-menu__options">
-            {filter.map((value, index) => (
-              <div key={index} onClick={() => { handleClickPickupTimeOption(value) }} className="custom-dropdown-menu__option">
-                <SVGIcon src={Icons.Filter} width={16} height={16} />
-                <div className="custom-dropdown-menu__option-title">{value}</div>
-              </div>
-            ))}
+          {filter && filter.map((value, index) => (
+            <div key={index} onClick={() => { handleClickPickupTimeOption(value.name) }} className="custom-dropdown-menu__option">
+              <SVGIcon src={Icons.Filter} width={16} height={16} />
+              <div className="custom-dropdown-menu__option-title">{value.name}</div>
+            </div>
+          ))}
           </div>
         </DropdownMenu>
       </div>
       <div className="search-bar__item">
-        <Link href={`/blog/result?search=${search}`} className="btn btn-success rounded-pill search-bar__search-button">Search Blogs</Link>
+        <Link href={`/blog/result?search=${search}&filter=${selectedFilter}`} className="btn btn-success rounded-pill search-bar__search-button">Search Blogs</Link>
       </div>
     </div>
   )
