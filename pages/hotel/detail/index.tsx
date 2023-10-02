@@ -72,7 +72,7 @@ const HotelDetails = (props: DetailProps) => {
             <div className="hotel-details__content">
               <HotelDetailsImagery hotel_photo={hotel.hotel_photo} />
               <HotelDetailsSummary name={hotel.property_name} street_address={hotel.street_address} price={hotel.price} star_rating={hotel.star_rating} />
-              <HotelDetailsDescription hotel_facilities={hotel.hotel_facilities} />
+              <HotelDetailsDescription hotel_facilities={hotel.hotel_facilities} description={hotel.description}/>
               <HotelDetailsReviews 
               hotel_review={hotel.hotel_review}
               hotel_review_star_average={hotel.hotel_review_star_average} />
@@ -207,6 +207,7 @@ const HotelDetailsSummary = (props:HotelDetailsSummaryProps) => {
 }
 
 interface HotelDetailsDescriptionProps {
+  description: string,
   hotel_facilities: {
     parking: string;
     breakfast: string;
@@ -219,15 +220,42 @@ const HotelDetailsDescription = (props:HotelDetailsDescriptionProps) => {
   const { hotel_facilities } = props;
   const facilitiesArray = hotel_facilities?.facilities.split(',').slice(0, 3);
 
+// Fetching Descriptions Readmore
+  const {description} = props
+  console.log('Description: ', description);
+
+  const [showtDesc, setShowtDesc] = useState(null)
+  const testDescription = "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Fugit earum, magnam dolorum quo cumque sed provident assumenda quis possimus eaque facilis sunt id quam accusamus quisquam, corporis veniam, sapiente debitis nesciunt dignissimos ex. Assumenda sint, obcaecati consectetur consequatur tenetur itaque aperiam veritatis, quidem saepe quam unde eos, sapiente aspernatur vero? Magnam doloribus minima provident consectetur eum nemo eos praesentium, eligendi perspiciatis officiis illo. Consequatur laborum ducimus itaque voluptatem nisi est consequuntur suscipit ipsum nam dolore beatae cupiditate animi molestias, blanditiis incidunt quisquam provident unde maiores? Aperiam animi asperiores excepturi pariatur unde, qui amet fugiat. Neque dolor ipsa eius vel, delectus voluptate alias earum perferendis nam, ex esse hic quaerat sapiente dolore rem itaque totam. Quisquam repellat quo repudiandae amet, error natus labore, vel quae ut libero non voluptatibus molestias nostrum culpa ea hic saepe, iure sapiente architecto enim. Recusandae quae asperiores, magni est temporibus architecto repellendus nulla cumque dolorem atque."
+
+  const words = testDescription.split(' ')
+  const getText = words.slice(0, 35).join(' ')
+  const excerpt = `${getText} ... `
+
+  const handleReadMore = () => {
+    setShowtDesc(testDescription)
+  }
+  
   return (
     <div className="hotel-details__desc">
       <div className="hotel-details__desc-left">
         <p className="hotel-details__desc-left-title">Description</p>
-        <p className="hotel-details__desc-left-description">
+          <p className="hotel-details__desc-left-description">
+          {showtDesc ? (
+            showtDesc
+            ):(
+              <>
+              {excerpt}
+              <span onClick={handleReadMore} className="hotel-details__desc-left-description--button">Read more</span>
+              </>
+            )}          
+          
+        </p>
+
+        {/* <p className="hotel-details__desc-left-description">
           Ideally located in the prime touristic area of Ajyad, ZamZam Pullman Makkah Hotel promises a relaxing and wonderful visit.
           Featuring a complete list of amenities, guests will find their stay at the property a comfortable one. 24-hour room service,
           free ... <span className="hotel-details__desc-left-description--button">Read more</span>
-        </p>
+        </p> */}
       </div>
       <div className="hotel-details__desc-right">
         <p className="hotel-details__desc-right-title">Facilities</p>
@@ -391,6 +419,7 @@ interface HotelDetailsRoomProps {
   }[];
 }
 const HotelDetailsRoom = (props:HotelDetailsRoomProps) => {  
+  const [showMoreRooms, setShowMoreRooms] = useState(2)
   const { data: session, status } = useSession();
 
   const settings = {
@@ -400,6 +429,9 @@ const HotelDetailsRoom = (props:HotelDetailsRoomProps) => {
     slidesToShow: 1,
     slidesToScroll: 1
   };
+
+  console.log('Hotel Layout', props.hotel_layout);
+  
   
   return (
     <div className="hotel-details__room">
@@ -417,11 +449,11 @@ const HotelDetailsRoom = (props:HotelDetailsRoomProps) => {
                   <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
               </Slider>
               <div className="hotel-details__room-item-preview-title">
-                <h5>Standard Room</h5>
+                <h5>{hotel_layout.room_type}</h5>
               </div>
             </div>
             <div className="hotel-details__room-item-list">
-              {[...Array(hotel_layout.available_room > 0 ? hotel_layout.available_room : "")].map((_, index) => (
+              {[...Array(hotel_layout.available_room > 0 ? hotel_layout.available_room : "")].slice(0, showMoreRooms).map((_, index) => (
                 <div key={index} className="hotel-details__room-detail">
                   <div className="hotel-details__room-detail-content">
                     <div className="hotel-details__room-detail-title">
@@ -478,12 +510,23 @@ const HotelDetailsRoom = (props:HotelDetailsRoomProps) => {
                   </div>
                 </div>
               ))}
-              {hotel_layout.available_room > 2 && (
-                <Link href="#" className="hotel-details__room-item-link">
-                  Show more room
-                  <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
-                </Link>
+              {hotel_layout.available_room > 2 &&(
+                <>
+                  {showMoreRooms === 2 ? (
+                    <Link href="#" onClick={() => setShowMoreRooms(hotel_layout.available_room)} className="hotel-details__room-item-link">
+                      Show more room
+                      <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
+                    </Link>
+                  ):(
+                    <Link href="#" onClick={() => setShowMoreRooms(2)} className="hotel-details__room-item-link">
+                      Show less room
+                      <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
+                    </Link>
+                  )}
+                </>
               )}
+                
+              
             </div>
           </div>
         ))}
