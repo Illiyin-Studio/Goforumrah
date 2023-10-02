@@ -206,6 +206,10 @@
     &__content-btn{
         display: flex;
         gap: toRem(16);
+
+        label {
+            font-size: $font-size-sm !important;
+        }
     }
 
     &__photo-btn{
@@ -236,6 +240,7 @@
         background-color: $white;
         color: $neutral-primary;
         font-weight: 500;
+        cursor: pointer;
     }
 
     &__form-wrapper{

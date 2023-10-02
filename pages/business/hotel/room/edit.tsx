@@ -67,8 +67,9 @@ const Photos = () => {
                     <div className="admin-property-business__form-header">
                       <p className='admin-property-business__content-form-title admin-property-business__content-form-title--image'>Image</p>
                       <div className="admin-property-business__content-btn">
-                        <button type='button' className="admin-property-business__photo-btn admin-property-business__photo-btn--danger">Remove</button>
-                        <button type='button' className="admin-property-business__photo-btn admin-property-business__photo-btn--success">Add Photos</button>
+                        <button type='button' className="btn btn-outline-danger btn-sm">Remove</button>
+                        <label className="btn btn-outline-success btn-sm" htmlFor="addPhotosLabel">Add Photos</label>
+                        <input type="file" id="addPhotosLabel" hidden />
                       </div>
                     </div>
                     <div style={{ marginBottom: 24 }}>
@@ -138,7 +139,7 @@ const Photos = () => {
                   <div className='hotel-registration__content-inner'>
                     <p className='hotel-registration__content-inner-title'>Most requested by Guest</p>
                     {['Air conditioning', 'Bathub', 'Spa tub', 'Flat-screen TV', 'Electric kattle', 'Balcony', 'View', 'Terrace'].map((amenity, index) => (
-                      <div key={`amenity-${index}`} className='hotel-registration__content-inside'>
+                      <label key={`amenity-${index}`} className='hotel-registration__content-inside' htmlFor={`amenity-${index}`} >
                         {Object.keys(amenities).includes(amenity) ? (
                           <>
 
@@ -149,7 +150,7 @@ const Photos = () => {
                             <label className="form-check-label" htmlFor={`amenity-${index}`}>{amenity}</label>
                           </div>
                         )}
-                      </div>
+                      </label>
                     ))}
                   </div>
                 </div>
@@ -168,7 +169,7 @@ const Photos = () => {
       </div>
       <ModalSaveValidation />
       <ModalAddValidation />
-    </Layout>
+    </Layout >
   )
 }
 

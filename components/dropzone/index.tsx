@@ -12,6 +12,9 @@ interface IProps {
 }
 
 const CustomDropzone = ({ images, setImages }: IProps) => {
+
+  const [isShow, setIsShow] = useState(true);
+
   const dropzoneOptions = {
     accept: {
       'image/png': ['.png'],
@@ -38,44 +41,79 @@ const CustomDropzone = ({ images, setImages }: IProps) => {
 
   return (
     <>
-      <div className={styles.wrapper}>
-        <div
-          {...getRootPropsImages()}
-          className={styles.dropzone}
-        >
-          <div>
-            <div className={`${styles.heading} fs-lg fw-bold text-neutral-primary`}>Drag and drop your photos here</div>
-            <div>You’ll also be able to upload more after registration</div>
+      {console.log(images.length)}
+      {images.length > 0 ? (
+        <>
+          <div className={styles.wrapperOutlineNone}>
+            <div {...getRootPropsImages()} className={styles.dropzone}>
+              <div>
+                <button type="button" className="btn btn-success">
+                  <SVGIcon src={Icons.Plus} width={24} height={24} />
+                  <span>Add photos</span>
+                </button>
+              </div>
+              <input {...getInputPropsImages()} />
+            </div>
+            {!!images.length && (
+              <div className={styles.uploadedImages}>
+                {images.map(({ name, url }, index) => (
+                  <div key={index} className={styles.column}>
+                    <div className={styles.image} title={name} style={{ backgroundImage: `url('${url}')` }}>
+                      <div
+                        onClick={() => {
+                          setImages(images.filter((_, i) => i !== index));
+                        }}
+                        className={styles.removeButton}
+                      >
+                        <SVGIcon src={Icons.CloseIcon} width={12} height={12} />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
-          <div className="text-neutral-subtle">Or</div>
-          <div>
-            <button type="button" className="btn btn-success">
-              <SVGIcon src={Icons.Plus} width={24} height={24} />
-              <span>Add photos</span>
-            </button>
+        </>
+      ) : (
+        <div className={styles.wrapper}>
+          <div {...getRootPropsImages()} className={styles.dropzone}>
+            <div>
+              <div className={`${styles.heading} fs-lg fw-bold text-neutral-primary`}>
+                Drag and drop your photos here
+              </div>
+              <div>You’ll also be able to upload more after registration</div>
+            </div>
+            <div className="text-neutral-subtle">Or</div>
+            <div>
+              <button type="button" className="btn btn-success">
+                <SVGIcon src={Icons.Plus} width={24} height={24} />
+                <span>Add photos</span>
+              </button>
+            </div>
+            <input {...getInputPropsImages()} />
           </div>
-          <input {...getInputPropsImages()} />
-        </div>
-        {!!images.length && (
-          <div className={styles.uploadedImages}>
-            {images.map(({ name, url }, index) => (
-              <div key={index} className={styles.column}>
-                <div className={styles.image} title={name} style={{ backgroundImage: `url('${url}')` }}>
-                  <div
-                    onClick={() => {
-                      setImages(images.filter((_, i) => i !== index))
-                    }}
-                    className={styles.removeButton}>
-                    <SVGIcon src={Icons.CloseIcon} width={12} height={12} />
+          {!!images.length && (
+            <div className={styles.uploadedImages}>
+              {images.map(({ name, url }, index) => (
+                <div key={index} className={styles.column}>
+                  <div className={styles.image} title={name} style={{ backgroundImage: `url('${url}')` }}>
+                    <div
+                      onClick={() => {
+                        setImages(images.filter((_, i) => i !== index));
+                      }}
+                      className={styles.removeButton}
+                    >
+                      <SVGIcon src={Icons.CloseIcon} width={12} height={12} />
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </>
-  )
+  );
 }
 
 export default CustomDropzone
