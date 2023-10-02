@@ -6,53 +6,58 @@ import { BlurPlaceholderImage } from '@/components/elements/images'
 interface HotelBookingSummaryProps {
   data: any;
 }
-const HotelBookingSummary = (props:HotelBookingSummaryProps) => {
+const HotelBookingSummary = (props: HotelBookingSummaryProps) => {
   const { data } = props;
+  console.log(data);
+
   return (
-      <div className="booking-hotel__summary">
-        <div className="booking-hotel__summary-title">Booking Details</div>
-        <div className="booking-hotel__summary-preview">
-          <BlurPlaceholderImage className="booking-hotel__summary-preview-image" src={Images.Placeholder} alt="Choosed Hotel" width={92} height={92} />
-          <div className="booking-hotel__summary-preview-content">
-            <div className="booking-hotel__summary-preview-content-title">{data.property_name}</div>
-            <div className="booking-hotel__summary-preview-content-desc">{data.hotel_layout[0].room_type}</div>
+    <div className="booking-hotel__summary">
+      <div className="booking-hotel__summary-title">Booking Details</div>
+      <div className="booking-hotel__summary-preview">
+        {data.hotel_photo
+          ? <img src={data.hotel_photo[0].photo} alt="Uploaded" className="booking-hotel__summary-preview-image" style={{ width: '104px', height: '104px' }} />
+          : <BlurPlaceholderImage className="booking-hotel__summary-preview-image" src={data.hotel_photo[0]} alt="Choosed Hotel" width={92} height={92} />}
+
+        <div className="booking-hotel__summary-preview-content">
+          <div className="booking-hotel__summary-preview-content-title">{data.property_name}</div>
+          <div className="booking-hotel__summary-preview-content-desc">{data.hotel_layout[0].room_type}</div>
+          <div className="booking-hotel__summary-preview-content-box">
             <div className="booking-hotel__summary-preview-content-box">
-              <div className="booking-hotel__summary-preview-content-box">
-                <SVGIcon src={Icons.Moon} width={16} height={16} />
-                <div>2 nights</div>
-              </div>
-              <div className="booking-hotel__summary-preview-content-dot"></div>
-              <div className="booking-hotel__summary-preview-content-box">
-                <SVGIcon src={Icons.Users} width={16} height={16} />
-                <div>{data.hotel_layout[0].guest_count} guest</div>
-              </div>
+              <SVGIcon src={Icons.Moon} width={16} height={16} />
+              <div>2 nights</div>
+            </div>
+            <div className="booking-hotel__summary-preview-content-dot"></div>
+            <div className="booking-hotel__summary-preview-content-box">
+              <SVGIcon src={Icons.Users} width={16} height={16} />
+              <div>{data.hotel_layout[0].guest_count} guest</div>
             </div>
           </div>
         </div>
-        <div className="booking-hotel__summary-separator"></div>
-        <div className="booking-hotel__summary-time">
-          <div className="booking-hotel__summary-time-type">
-            <SVGIcon src={Icons.CircleTime} width={20} height={20} />
-            Check-in Time :
-          </div>
-          <div className="booking-hotel__summary-time-date">Thu, 29 Sept 2022</div>
+      </div>
+      <div className="booking-hotel__summary-separator"></div>
+      <div className="booking-hotel__summary-time">
+        <div className="booking-hotel__summary-time-type">
+          <SVGIcon src={Icons.CircleTime} width={20} height={20} />
+          Check-in Time :
         </div>
-        <div className="booking-hotel__summary-time">
-          <div className="booking-hotel__summary-time-type">
-            <SVGIcon src={Icons.CircleTime} width={20} height={20} />
-            Check-out Time :
-          </div>
-          <div className="booking-hotel__summary-time-date">Thu, 1 Oct 2022</div>
+        <div className="booking-hotel__summary-time-date">Thu, 29 Sept 2022</div>
+      </div>
+      <div className="booking-hotel__summary-time">
+        <div className="booking-hotel__summary-time-type">
+          <SVGIcon src={Icons.CircleTime} width={20} height={20} />
+          Check-out Time :
         </div>
-        <div className="booking-hotel__summary-separator"></div>
-        <div className="booking-hotel__summary-total">
-          <div className="booking-hotel__summary-total-title">Total</div>
-          <div className="booking-hotel__summary-total-price">
-            <div className="booking-hotel__summary-total-price--text">$ {data.hotel_layout[0].price}</div>
-            <a href="#" className="booking-hotel__summary-total-price--link">See pricing details</a>
-          </div>
+        <div className="booking-hotel__summary-time-date">Thu, 1 Oct 2022</div>
+      </div>
+      <div className="booking-hotel__summary-separator"></div>
+      <div className="booking-hotel__summary-total">
+        <div className="booking-hotel__summary-total-title">Total</div>
+        <div className="booking-hotel__summary-total-price">
+          <div className="booking-hotel__summary-total-price--text">$ {data.hotel_layout[0].price}</div>
+          <a href="#" className="booking-hotel__summary-total-price--link">See pricing details</a>
         </div>
       </div>
+    </div>
   )
 }
 
