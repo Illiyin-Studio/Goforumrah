@@ -150,7 +150,7 @@ const Photos = () => {
                               <div key={index} className="column">
                                 <div className="image" title={name} style={{ backgroundImage: `url('${url}')` }}>
 
-                                  {isRemoveShow ?
+                                  {isRemoveShow &&
                                     (
                                       <>
                                         <div
@@ -162,8 +162,6 @@ const Photos = () => {
                                           <SVGIcon src={Icons.CloseIcon} width={12} height={12} />
                                         </div>
                                       </>
-                                    ) : (
-                                      ''
                                     )
                                   }
                                 </div>
