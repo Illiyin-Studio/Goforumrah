@@ -602,10 +602,13 @@ interface HotelDetailsGuestReviewProps {
   hotel_review_money: number;
 }
 const HotelDetailsGuestReview = (props : HotelDetailsGuestReviewProps) => {
+  const [currentPage, setCurrentPage] = useState(1)
+  const itemsPerPage = 3
+
   function calculateFillWidth(fillValue) {
     return `${(fillValue / 5) * 100}%`;
   }
-  console.log(props.hotel_review);
+  console.log('Review: ', props.hotel_review);
   return (
     <div className="hotel-details__guest">
       <h4>Guest Reviews</h4>
@@ -682,7 +685,7 @@ const HotelDetailsGuestReview = (props : HotelDetailsGuestReviewProps) => {
           </div>
         </div>
         <div className="hotel-details__guest-content">
-          {props?.hotel_review.slice(0, 3).map((hotel_review, index) => (
+          {props?.hotel_review.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage).map((hotel_review, index) => (
             <div className="hotel-details__guest-review" key={index}>
               <div className="hotel-details__guest-review-guest">
                 <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
@@ -706,15 +709,35 @@ const HotelDetailsGuestReview = (props : HotelDetailsGuestReviewProps) => {
           ))}
           <div className="hotel-details__guest-pagination">
             <div className="pagination">
-              <button type="button" className="pagination__button pagination__button--arrow">
+              <button 
+                type="button" 
+                className="pagination__button pagination__button--arrow"
+                onClick={() => setCurrentPage(currentPage > 1 ? currentPage - 1 : 1)} // Halaman sebelumnya
+              >
                 <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
               </button>
-              <button type="button" className="pagination__button active">1</button>
-              <button type="button" className="pagination__button">2</button>
-              <button type="button" className="pagination__button">3</button>
-              <button type="button" className="pagination__button">...</button>
-              <button type="button" className="pagination__button">12</button>
-              <button type="button" className="pagination__button pagination__button--arrow">
+
+              {Array.from({length: Math.ceil(props.hotel_review.length / itemsPerPage)}).map((_, index) => {
+                if (index < Math.ceil(props.hotel_review.length / itemsPerPage)) {
+                  return (
+                    <button 
+                      key={index + 1} 
+                      type="button" 
+                      className={`pagination__button ${currentPage === index + 1 ? 'active' : ''}`}
+                      onClick={() => setCurrentPage(index + 1)} // Pindah ke halaman yang dipilih
+                    >
+                      {index + 1}
+                    </button>
+                  );
+                }
+                return null;
+              })}
+
+              <button 
+                type="button" 
+                className="pagination__button pagination__button--arrow"
+                onClick={() => setCurrentPage(currentPage < Math.ceil(props.hotel_review.length / itemsPerPage) ? currentPage + 1 : Math.ceil(props.hotel_review.length / itemsPerPage))} // Halaman berikutnya
+              >
                 <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
               </button>
             </div>
@@ -792,7 +815,6 @@ const HotelDetailsMoreInformation = (props: HotelDetailsMoreInformationProps) =>
             </div>
           </div>
         }   
-        <Link href="#" className="hotel-details__information-link">Show more information</Link>
       </div>
     </div>
   )
