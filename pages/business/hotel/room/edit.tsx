@@ -283,7 +283,7 @@ const EditRoomPage = () => {
                     <div className='col-12'>
                       <div className='hotel-dashboard__button-list'>
                         <button type='button' className='button goform-button goform-button--outline-green hotel-dashboard__button-list-item' data-bs-toggle="modal" data-bs-target="#AddValidation">Cancel</button>
-                        <button onClick={handleSaveEdit} type='button' className='button goform-button goform-button--fill-green hotel-dashboard__button-list-item' data-bs-toggle="modal" data-bs-target="#SaveValidation">Continue</button>
+                        <button type='button' className='button goform-button goform-button--fill-green hotel-dashboard__button-list-item' data-bs-toggle="modal" data-bs-target="#SaveValidation">Continue</button>
                       </div>
                     </div>
                   </div>  
@@ -292,12 +292,15 @@ const EditRoomPage = () => {
           </div>
         </div>
       </div>
-      <ModalSaveValidation />
+      <ModalSaveValidation 
+        onConfirm={handleSaveEdit}
+        onCancel={() => console.log('Cancel')}
+      />
     </Layout>
   )
 }
 
-const ModalSaveValidation = () => {
+const ModalSaveValidation = ({ onConfirm, onCancel }) => {
   return (
     <div  className="modal fade" id="SaveValidation" tabIndex={-1} aria-labelledby="SaveValidationLabel" aria-hidden="true">
       <div className="modal-dialog cancelation__modal admin-reservation__modal">
@@ -313,10 +316,10 @@ const ModalSaveValidation = () => {
           </div>
           <div className='company-detail__button-list-group row'>
             <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-              <button type='button' data-bs-dismiss="modal" className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Cancel</button>
+              <button onClick={onCancel} type='button' data-bs-dismiss="modal" className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Cancel</button>
             </div>
             <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-              <button type='button' data-bs-dismiss="modal" className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Yes</button>
+              <button onClick={onConfirm} type='button' data-bs-dismiss="modal" className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Yes</button>
             </div>
           </div>
         </div>
