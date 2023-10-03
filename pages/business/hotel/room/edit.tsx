@@ -19,7 +19,7 @@ const HeaderAllocation = () => {
     <header>
       <div className="car-dashboard__header">
         <div className="container car-dashboard__content-header">
-          <Link className="d-flex gap-2 align-items-center" href={"/business/hotel/property"}>
+          <Link className="d-flex gap-2 align-items-center" href={"/business/hotel/room"}>
             <SVGIcon src={Icons.ArrowLeft} width={24} height={24} color='#1CB78D' />
             <h4 className='car-dashboard__content-title-heading'>Edit Room</h4>
           </Link>
@@ -85,7 +85,7 @@ const Photos = () => {
                   <p className='admin-property-business__content-form-title'>Room Type</p>
                   <div className="admin-property-business__form-wrapper">
                     <div className="admin-property-business__form-content-wrapper">
-                      <label htmlFor="streetAddress" className="form-label goform-label">Country/Region</label>
+                      <label htmlFor="streetAddress" className="form-label goform-label">Category Name</label>
                       <select name="country" id="" className='w-100 admin-property-business__content-form-select'>
                         <option value="">Standard Room</option>
                         <option value="">King Room</option>
