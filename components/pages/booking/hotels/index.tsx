@@ -7,17 +7,20 @@ import BookingHeader from '@/components/pages/booking/header'
 import BookingDetails from '@/components/pages/booking/hotels/details'
 import BookingConfirmation from '@/components/pages/booking/hotels/confirmation'
 import BookingPayment from '@/components/pages/booking/hotels/payment'
+import { useRouter } from 'next/router'
 
 type WizardStep = 'details' | 'payment' | 'confirmation'
 
 interface HotelRoomProps {
   data: any;
 }
-const BookingHotel = (props:HotelRoomProps) => {
+const BookingHotel = (props: HotelRoomProps) => {
   const [activeStep, setActiveStep] = useState<WizardStep>('details')
   const { data } = props
   const [bookingDetailData, setBookingDetailData] = useState<any>(null); // State to store booking data
   const [bookingPaymentData, setBookingPaymentData] = useState<any>(null); // State to store booking data
+
+  const router = useRouter()
 
   const handleNextStep = () => {
     const nextSteps = {
@@ -41,7 +44,12 @@ const BookingHotel = (props:HotelRoomProps) => {
 
     const previousStep = previousSteps[activeStep]
 
-    if (!previousStep) return
+    if (!previousStep) {
+      if (activeStep === 'details') {
+        router.push(`/hotel/detail?id=${data.id_hotel}`)
+      }
+      return
+    }
 
     setActiveStep(previousStep)
     window.scrollTo({ top: 0, behavior: 'auto' })
@@ -74,7 +82,7 @@ const BookingHotel = (props:HotelRoomProps) => {
     // Move to the next step (BookingPayment)
     setActiveStep('confirmation');
   };
-  
+
   // Add an effect to scroll to the top whenever activeStep changes
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -87,7 +95,7 @@ const BookingHotel = (props:HotelRoomProps) => {
       <BookingHeader current={activeStep} handlePreviousStep={handlePreviousStep} />
       {activeStep === 'details' && <BookingDetails handleNextStep={handleNextStep} data={data} onDataSubmit={handleDataSubmit} />}
       {activeStep === 'payment' && <BookingPayment handleNextStep={handleNextStep} data={data} bookingDetailData={bookingDetailData} onDataPaymentSubmit={handleDataPaymentSubmit} />}
-      {activeStep === 'confirmation' && <BookingConfirmation data={data} bookingDetailData={bookingDetailData} bookingPaymentData={bookingPaymentData}  />}
+      {activeStep === 'confirmation' && <BookingConfirmation data={data} bookingDetailData={bookingDetailData} bookingPaymentData={bookingPaymentData} />}
     </main>
   )
 }
