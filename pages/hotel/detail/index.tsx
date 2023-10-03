@@ -37,6 +37,12 @@ const HotelDetails = (props: DetailProps) => {
   const { hotel } = props;
   console.log(hotel);
 
+  if(hotel.hotel_review.length < 30){
+    const hotelReviewTest = [...hotel.hotel_review, ...hotel.hotel_review]
+    hotel.hotel_review = hotelReviewTest
+  }
+  console.log(hotel.hotel_review)
+
   const [buttonReady, setButtonReady] = useState(false);
 
   useEffect(() => {
@@ -708,38 +714,54 @@ const HotelDetailsGuestReview = (props : HotelDetailsGuestReviewProps) => {
             </div>
           ))}
           <div className="hotel-details__guest-pagination">
-            <div className="pagination">
-              <button 
-                type="button" 
-                className="pagination__button pagination__button--arrow"
-                onClick={() => setCurrentPage(currentPage > 1 ? currentPage - 1 : 1)} // Halaman sebelumnya
-              >
-                <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
-              </button>
+            <div className="hotel-details__guest-pagination">
+              <div className="pagination">
+                <button 
+                  type="button" 
+                  className="pagination__button pagination__button--arrow"
+                  onClick={() => setCurrentPage(currentPage > 1 ? currentPage - 1 : 1)}
+                  disabled={currentPage === 1}
+                >
+                  <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
+                </button>
 
-              {Array.from({length: Math.ceil(props.hotel_review.length / itemsPerPage)}).map((_, index) => {
-                if (index < Math.ceil(props.hotel_review.length / itemsPerPage)) {
-                  return (
-                    <button 
-                      key={index + 1} 
-                      type="button" 
-                      className={`pagination__button ${currentPage === index + 1 ? 'active' : ''}`}
-                      onClick={() => setCurrentPage(index + 1)} // Pindah ke halaman yang dipilih
-                    >
-                      {index + 1}
-                    </button>
-                  );
-                }
-                return null;
-              })}
+                {Array.from({length: Math.ceil(props.hotel_review.length / itemsPerPage)}).map((_, index) => {
+                  if (index < Math.ceil(props.hotel_review.length / itemsPerPage)) {
+                    if (
+                      index === 0 ||
+                      index === currentPage - 1 ||
+                      index === currentPage ||
+                      index === currentPage + 1 ||
+                      index === Math.ceil(props.hotel_review.length / itemsPerPage) - 1
+                    ) {
+                      return (
+                        <button 
+                          key={index + 1} 
+                          type="button" 
+                          className={`pagination__button ${currentPage === index + 1 ? 'active' : ''}`}
+                          onClick={() => setCurrentPage(index + 1)}
+                        >
+                          {index + 1}
+                        </button>
+                      );
+                    } else if (index === currentPage + 2 || index === currentPage - 2) {
+                      return (
+                        <button disabled key={`ellipsis-${index}`} type="button" className="pagination__button">...</button>
+                      );
+                    }
+                  }
+                  return null;
+                })}
 
-              <button 
-                type="button" 
-                className="pagination__button pagination__button--arrow"
-                onClick={() => setCurrentPage(currentPage < Math.ceil(props.hotel_review.length / itemsPerPage) ? currentPage + 1 : Math.ceil(props.hotel_review.length / itemsPerPage))} // Halaman berikutnya
-              >
-                <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
-              </button>
+                <button 
+                  type="button" 
+                  className="pagination__button pagination__button--arrow"
+                  onClick={() => setCurrentPage(currentPage < Math.ceil(props.hotel_review.length / itemsPerPage) ? currentPage + 1 : Math.ceil(props.hotel_review.length / itemsPerPage))}
+                  disabled={currentPage === Math.ceil(props.hotel_review.length / itemsPerPage)}
+                >
+                  <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
+                </button>
+              </div>
             </div>
           </div>
         </div>
