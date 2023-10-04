@@ -469,13 +469,15 @@ const SearchForm = (props: SearchFormProps) => {
             <div className="search-flight-header__field">
               <div className="search-flight-header__field-header">Date & Passenger</div>
               <div className="search-flight-header__field-details">
-                <SVGIcon src={Icons.Calendar} width={20} height={20} />
-                {date.map((item, index) => (
-                  <Fragment key={index}>
-                    <div>{item}</div>
-                    <div className="search-flight-header__field-details-bullet" />
-                  </Fragment>
-                ))}
+                <div className="search-flight-header__field-details-date">
+                  {date.map((item, index) => (
+                    <Fragment key={index}>
+                      <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                      <div>{item}</div>
+                      <div className="search-flight-header__field-details-bullet" />
+                    </Fragment>
+                  ))}
+                </div>
                 <div>{adults + childrens + baby} Passenger</div>
                 <div className="search-flight-header__field-details-bullet" />
                 <div className="text-capitalize">{cabinClass}</div>
