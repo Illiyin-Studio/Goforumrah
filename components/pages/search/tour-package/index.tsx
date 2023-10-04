@@ -3,6 +3,7 @@ import { Icons, Images } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
 import TourCard from '@/components/pages/search/tour-package/tourCard'
+import Link from 'next/link'
 import sidemenuMapImage from '@/assets/images/sidemenu_maps.png'
 import { HotelSearchBar } from '../../home/searchBar'
 import DropdownMenu from '@/components/elements/dropdownMenu'
@@ -10,7 +11,7 @@ import RangeSlider from '@/components/elements/rangeSlider'
 
 const SearchTourPackage = () => {
   return (
-    <main className="search-tour-package">
+    <main className="search-tour-package">      
       <SearchForm />
       <div className="container">
         <div className="search-tour-package__wrapper">
@@ -52,6 +53,7 @@ const SearchForm = () => {
   return (
     <div className="search-tour-package__header-form">
       <div className="container">
+        <TourBreadCrumb />
         <HotelSearchBar useVariant={true} />
       </div>
     </div>
@@ -124,6 +126,16 @@ const Sidebar = () => {
         <div className="search-tour-package__sidemenu-separator"></div>
         <a type="button" href="#" className="search-tour-package__sidemenu-filter-button">Clear Filter</a>
       </div>
+    </div>
+  )
+}
+
+const TourBreadCrumb = () => {
+  return (
+    <div className="search-tour-package__breadcrumb">
+      <Link className="search-tour-package__breadcrumb--link" href="/">Home</Link>
+      <p>/</p>
+      <p className="search-tour-package__breadcrumb--current">Search Tour Package</p>      
     </div>
   )
 }
