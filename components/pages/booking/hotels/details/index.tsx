@@ -342,28 +342,26 @@ const ContactSection = (props: formProps & handleInputChangeProps & handleSelect
         <div className="PhoneInput form-control-wrapper">
           <div className="booking-hotel__contact-block">
             <label htmlFor="phoneBooking">Phone Number</label>
-            <div className="booking-hotel__contact-combobox">
-              <div className={`form-control-field`}>
-                <div className="PhoneInputCountry">
-                  <select
-                    value={props.selectedPhoneCode}
-                    onChange={props.handlePhoneCodeChange}
-                    name="phone-code">
-                    {getCountries().map((country) => (
-                      <option key={country} value={country}>
-                        {countryLabels[country]} +{getCountryCallingCode(country)}
-                      </option>
-                    ))}
-                  </select>
-                  <div className={`PhoneInputSelectedValue ${props.selectedPhoneCode ? 'HasValue' : ''}`}>+{getCountryCallingCode(props.selectedPhoneCode as CountryCode)}</div>
-                </div>
-                <PhoneInput
-                  international={true}
-                  country={props.selectedPhoneCode as CountryCode}
-                  onChange={() => props.handlePhoneSelectAndInput}
-                  placeholder="(888) 888-8888"
-                />
+            <div className={`form-control-field`}>
+              <div className="PhoneInputCountry">
+                <select
+                  value={props.selectedPhoneCode}
+                  onChange={props.handlePhoneCodeChange}
+                  name="phone-code">
+                  {getCountries().map((country) => (
+                    <option key={country} value={country}>
+                      {countryLabels[country]} +{getCountryCallingCode(country)}
+                    </option>
+                  ))}
+                </select>
+                <div className={`PhoneInputSelectedValue ${props.selectedPhoneCode ? 'HasValue' : ''}`}>+{getCountryCallingCode(props.selectedPhoneCode as CountryCode)}</div>
               </div>
+              <PhoneInput
+                international={true}
+                country={props.selectedPhoneCode as CountryCode}
+                onChange={() => props.handlePhoneSelectAndInput}
+                placeholder="(888) 888-8888"
+              />
             </div>
           </div>
         </div>
