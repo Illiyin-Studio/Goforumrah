@@ -9,9 +9,11 @@ import BannerInfo from '@/components/pages/home/bannerInfo'
 import { useSession } from 'next-auth/react'
 import BookingPayment from '../payment'
 import { useRouter } from 'next/router'
-import { getCountries, getCountryCallingCode } from 'react-phone-number-input/input'
-import countryLabels from 'react-phone-number-input/locale/en.json'
 import AuthModal from '@/components/modals/auth';
+import { getCountries, getCountryCallingCode } from 'react-phone-number-input/input'
+import { CountryCode } from 'libphonenumber-js/types'
+import countryLabels from 'react-phone-number-input/locale/en.json'
+import PhoneInput from 'react-phone-number-input/input'
 
 interface IProps {
   handleNextStep: () => void
@@ -71,6 +73,10 @@ interface AggreementCheckedProps {
 }
 interface handleSubmitProps {
   handleSubmit: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
+}
+
+interface selectedPhoneCodeProps {
+  selectedPhoneCode: string
 }
 
 const BookingDetails = (props: IProps) => {
@@ -206,7 +212,7 @@ const BookingDetails = (props: IProps) => {
   };
 
   // Add a new state for the selected phone code
-  const [selectedPhoneCode, setSelectedPhoneCode] = useState<string>('+1');
+  const [selectedPhoneCode, setSelectedPhoneCode] = useState<string>('ID');
 
   // Add a new state for the merged phone number
   const [mergedPhoneNumber, setMergedPhoneNumber] = useState<string>('');
@@ -271,6 +277,7 @@ const BookingDetails = (props: IProps) => {
             formData={formData}
             handlePhoneCodeChange={handlePhoneCodeChange} // Pass the handler to the ContactSection
             handlePhoneSelectAndInput={handlePhoneSelectAndInput} // Pass the handler to the ContactSection
+            selectedPhoneCode={selectedPhoneCode}
           />
           <GuestSection handleInputChange={handleInputChange} handleSelectChange={handleSelectChange} handleCheckboxGuestIdentityChange={handleCheckboxGuestIdentityChange} formData={formData} />
           <SpecialRequestSection handleTextareaChange={handleTextareaChange} handleSpecialRequestChange={handleSpecialRequestChange} formData={formData} />
@@ -302,7 +309,7 @@ const BannerSection = () => {
   )
 }
 
-const ContactSection = (props: formProps & handleInputChangeProps & handleSelectChangeProps & handlePhoneCodeChangeProps & handlePhoneSelectAndInputProps) => {
+const ContactSection = (props: formProps & handleInputChangeProps & handleSelectChangeProps & handlePhoneCodeChangeProps & handlePhoneSelectAndInputProps & selectedPhoneCodeProps) => {
 
   return (
     <div className="booking-hotel__card">
@@ -332,21 +339,32 @@ const ContactSection = (props: formProps & handleInputChangeProps & handleSelect
             ))}
           </select>
         </div>
-        <div className="booking-hotel__contact-block">
-          <label htmlFor="phoneBooking">Phone Number</label>
-          <div className="booking-hotel__contact-combobox">
-            <select name="phoneCode" id="phoneCode" placeholder="Select your country"
-              defaultValue={'+1'} // Set the default value to the formData phoneCode
-              onChange={props.handlePhoneCodeChange} // Add the handler for the phone code select
-            >
-              <option value="+62">+62</option>
-              <option value="+1">+1</option>
-              <option value="+966">+966</option>
-            </select>
-            <div className="booking-hotel__contact-combobox-separator"></div>
-            <input type="text" name="phone" id="phoneBooking" placeholder="(888) 888-8888"
-              onChange={props.handlePhoneSelectAndInput} // Add the handler for merging phone code and input
-            />
+        <div className="PhoneInput form-control-wrapper">
+          <div className="booking-hotel__contact-block">
+            <label htmlFor="phoneBooking">Phone Number</label>
+            <div className="booking-hotel__contact-combobox">
+              <div className={`form-control-field`}>
+                <div className="PhoneInputCountry">
+                  <select
+                    value={props.selectedPhoneCode}
+                    onChange={props.handlePhoneCodeChange}
+                    name="phone-code">
+                    {getCountries().map((country) => (
+                      <option key={country} value={country}>
+                        {countryLabels[country]} +{getCountryCallingCode(country)}
+                      </option>
+                    ))}
+                  </select>
+                  <div className={`PhoneInputSelectedValue ${props.selectedPhoneCode ? 'HasValue' : ''}`}>+{getCountryCallingCode(props.selectedPhoneCode as CountryCode)}</div>
+                </div>
+                <PhoneInput
+                  international={true}
+                  country={props.selectedPhoneCode as CountryCode}
+                  onChange={() => props.handlePhoneSelectAndInput}
+                  placeholder="(888) 888-8888"
+                />
+              </div>
+            </div>
           </div>
         </div>
         <div className="booking-hotel__contact-block">
