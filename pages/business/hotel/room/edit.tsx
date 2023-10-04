@@ -385,8 +385,10 @@ const Photos = () => {
           </div>
         </div>
       </div>
-      <ModalSaveValidation />
-      <ModalAddValidation />
+      <ModalSaveValidation 
+        onConfirm={console.log('Success')}
+        onCancel={console.log('Cancel')}
+      />
     </Layout>
   )
 }
@@ -419,32 +421,5 @@ const ModalSaveValidation = ({ onConfirm, onCancel }) => {
   )
 }
 
-const ModalAddValidation = () => {
-  return (
-    <div  className="modal fade" id="AddValidation" tabIndex={-1} aria-labelledby="AddValidationLabel" aria-hidden="true">
-      <div className="modal-dialog cancelation__modal admin-reservation__modal">
-        <div className="modal-content admin-reservation__modal-content">
-          <div className="admin-reservation__modal-wrapper">
-            <div className="admin-reservation__notification-icon admin-reservation__notification-icon--success">
-              <SVGIcon src={Icons.CheckRoundedGreen} width={48} height={48} />
-            </div>
-            <div className="company-detail__popup-contents">
-              <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">Are you sure want to add this room ?</h3>
-              <p className="company-detail__content-caption--popup">If you agree, the room will be added immediately</p>
-            </div>
-          </div>
-          <div className='company-detail__button-list-group row'>
-            <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-              <button type='button' data-bs-dismiss="modal" className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Cancel</button>
-            </div>
-            <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-              <button type='button' data-bs-dismiss="modal" className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Yes</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
 
 export default Photos
