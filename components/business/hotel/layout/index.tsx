@@ -15,7 +15,7 @@ const Layout = (props: IProps) => {
       <div className="admin-layout">
         <Header />
         <Sidebar />
-        <div className="admin-layout__content">
+        <div className="admin-layout__content-guest-review">
           {props.children}
         </div>
       </div>

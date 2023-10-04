@@ -293,6 +293,7 @@
     gap: toRem(16);
 
     input {
+      position: relative;
       padding: toRem(13) toRem(16);
     }
 
@@ -301,6 +302,7 @@
       flex-direction: column;
       align-items: stretch;
       gap: toRem(8);
+      position: relative;
     }
 
     &-row {
@@ -351,6 +353,14 @@
       &-link {
         color: $green-01;
       }
+    }
+
+    &-icon {
+      position: absolute;
+      cursor: pointer;
+      bottom: 0;
+      right: 0;
+      transform: translate(-50%, -65%);
     }
   }
 

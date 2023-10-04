@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/router'
-
+import { useDropzone } from 'react-dropzone'
+import styles from './index.module.scss'
 import Layout from '@/components/layout'
 import Navbar from '@/components/layout/navbar'
 import LayoutForm from '@/components/pages/business/hotel/registration/layout'
@@ -19,7 +20,7 @@ const HeaderAllocation = () => {
     <header>
       <div className="car-dashboard__header">
         <div className="container car-dashboard__content-header">
-          <Link className="d-flex gap-2 align-items-center" href={"/business/hotel/property"}>
+          <Link className="d-flex gap-2 align-items-center" href={"/business/hotel/room"}>
             <SVGIcon src={Icons.ArrowLeft} width={24} height={24} color='#1CB78D' />
             <h4 className='car-dashboard__content-title-heading'>Edit Room</h4>
           </Link>
@@ -30,6 +31,38 @@ const HeaderAllocation = () => {
 }
 
 const Photos = () => {
+
+  const [isRemoveShow, setIsRemoveShow] = useState(false);
+
+  const handleRemoveShow = () => {
+    setIsRemoveShow(!isRemoveShow)
+  }
+
+  const dropzoneOptions = {
+    accept: {
+      'image/png': ['.png'],
+      'image/jpeg': ['.jpg', '.jpeg'],
+    },
+    maxFiles: 10,
+    maxSize: 10000000,
+    multiple: true,
+    onDropAccepted: useCallback((acceptedFiles) => {
+      acceptedFiles.forEach((file) => {
+        const reader = new FileReader()
+
+        reader.onabort = () => console.log('file reading was aborted')
+        reader.onerror = () => console.log('file reading has failed')
+        reader.onloadend = () => {
+          setImages((prevState) => [...prevState, { name: file?.name || '', url: reader.result.toString() }])
+        }
+        reader.readAsDataURL(file)
+      })
+
+    }, []),
+  }
+  const { getRootProps: getRootPropsImages2, getInputProps: getInputPropsImages2 } = useDropzone(dropzoneOptions)
+
+
   const { data: session, status } = useSession()
   const router = useRouter()
   const hotelId = router.query.hotelId
@@ -67,16 +100,76 @@ const Photos = () => {
                     <div className="admin-property-business__form-header">
                       <p className='admin-property-business__content-form-title admin-property-business__content-form-title--image'>Image</p>
                       <div className="admin-property-business__content-btn">
-                        <button type='button' className="btn btn-outline-danger btn-sm">Remove</button>
-                        <label className="btn btn-outline-success btn-sm" htmlFor="addPhotosLabel">Add Photos</label>
-                        <input type="file" id="addPhotosLabel" hidden />
+                        {images.length > 0 ?
+                          (
+                            <button type='button' className="btn btn-outline-danger btn-sm" onClick={handleRemoveShow}>Remove</button>
+                          ) : (
+                            <button type='button' className="btn btn-outline-danger btn-sm disabled" style={{ opacity: "0.5 !important" }}>Remove</button>
+                          )
+                        }
+                        <div>
+                          {images.length > 0 ? (
+                            <div {...getRootPropsImages2()} className="dropzone-edit-room">
+                              <div>
+                                <button type="button" className="btn btn-outline-success btn-sm">
+                                  <span>Add Photos</span>
+                                </button>
+                              </div>
+                              <input {...getInputPropsImages2()} />
+                            </div>
+                          ) : (
+                            <>
+                              <label className="btn btn-outline-success btn-sm disabled" htmlFor="addPhotosLabel" style={{ opacity: "0.5 !important" }}>Add Photos</label>
+                              <input type="file" id="addPhotosLabel" hidden />
+                            </>
+                          )
+                          }
+
+                        </div>
                       </div>
                     </div>
                     <div style={{ marginBottom: 24 }}>
-                      <CustomDropzone
-                        images={images}
-                        setImages={setImages}
-                      />
+                      {images.length > 0 ? (
+                        <div style={{ display: "none" }}>
+                          <CustomDropzone
+                            images={images}
+                            setImages={setImages}
+                          />
+                        </div>
+                      ) : (
+                        <CustomDropzone
+                          images={images}
+                          setImages={setImages}
+                        />
+                      )
+                      }
+                      <div className="admin-property-business wrapper">
+                        {!!images.length && (
+                          <div className="uploadedImages">
+                            {images.map(({ name, url }, index) => (
+                              <div key={index} className="column">
+                                <div className="image" title={name} style={{ backgroundImage: `url('${url}')` }}>
+
+                                  {isRemoveShow &&
+                                    (
+                                      <>
+                                        <div
+                                          onClick={() => {
+                                            setImages(images.filter((_, i) => i !== index));
+                                          }}
+                                          className="removeButton"
+                                        >
+                                          <SVGIcon src={Icons.CloseIcon} width={12} height={12} />
+                                        </div>
+                                      </>
+                                    )
+                                  }
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </form>
@@ -85,7 +178,7 @@ const Photos = () => {
                   <p className='admin-property-business__content-form-title'>Room Type</p>
                   <div className="admin-property-business__form-wrapper">
                     <div className="admin-property-business__form-content-wrapper">
-                      <label htmlFor="streetAddress" className="form-label goform-label">Country/Region</label>
+                      <label htmlFor="streetAddress" className="form-label goform-label">Category Name</label>
                       <select name="country" id="" className='w-100 admin-property-business__content-form-select'>
                         <option value="">Standard Room</option>
                         <option value="">King Room</option>

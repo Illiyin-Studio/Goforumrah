@@ -427,8 +427,8 @@ const ContentAccount = () => {
                                                     <input
                                                         type="text"
                                                         className="admin-business__contact-block-form"
-                                                        name="contact-name"
-                                                        id="contact-name"
+                                                        name="property-name"
+                                                        id="property-name"
                                                         placeholder="Enter your property name"
                                                         value={formDataProperty.property_name}
                                                         onChange={(e) => {
@@ -452,7 +452,7 @@ const ContentAccount = () => {
                                                     <p className="admin-business__contact-block-info">Guests will see this name when they search for a place to stay.</p>
                                                 </div>
                                                 <div className="admin-business__contact-block w-100">
-                                                    <label htmlFor="contact-name">Star Rating</label>
+                                                    <label htmlFor="star-rating">Star Rating</label>
                                                     <select
                                                         value={formDataProperty.star_rating}
                                                         onChange={(e) => {
@@ -475,7 +475,7 @@ const ContentAccount = () => {
                                         <div className="admin-business__property-form">
                                             <div className="admin-business__contact w-100">
                                                 <div className="admin-business__contact-block w-100">
-                                                    <label htmlFor="contact-name">Description</label>
+                                                    <label htmlFor="description">Description</label>
                                                     <textarea
                                                         className="admin-business__contact-form"
                                                         rows={5}
@@ -500,7 +500,7 @@ const ContentAccount = () => {
                                             </div>
                                         </div>
                                         <div className="admin-change-password__content-bottom" style={{ width: "100%" }}>
-                                            <button disabled={businessPropertyLoading} type='submit' className='button goform-button goform-button--fill-green goform-button--large-text hotel-registration__button-list-item'>{businessPropertyLoading ? 'Please wait...' : 'Save'}</button>
+                                            <button disabled={businessPropertyLoading} type='submit' className='button goform-button goform-button--fill-green goform-button--large-text hotel-registration__button-list-item w-25'>{businessPropertyLoading ? 'Please wait...' : 'Save'}</button>
                                         </div>
                                     </div>
                                 </form>
@@ -555,7 +555,7 @@ const ContentAccount = () => {
                                             </div>
                                             <div className="admin-business__contact-block-phone--wrapper">
                                                 <div className="admin-business__contact-block-phone w-100">
-                                                    <label htmlFor="Passcode" className="form-label goform-label">Phone Number</label>
+                                                    <label htmlFor="phone-number" className="form-label goform-label">Phone Number</label>
                                                     <div className="PhoneInput form-control-wrapper">
                                                         <div className={`form-control-field`}>
                                                             <div className="PhoneInputCountry">
@@ -585,7 +585,7 @@ const ContentAccount = () => {
                                                     </div>
                                                 </div>
                                                 <div className="admin-business__contact-block-phone w-100">
-                                                    <label htmlFor="Passcode" className="form-label goform-label">Alternative Phone Number <span className="admin-business__contact-block-phone-optional">(optional)</span></label>
+                                                    <label htmlFor="Alternative-phone-number" className="form-label goform-label">Alternative Phone Number <span className="admin-business__contact-block-phone-optional">(optional)</span></label>
                                                     <div className="PhoneInput form-control-wrapper">
                                                         <div className={`form-control-field`}>
                                                             <div className="PhoneInputCountry">
@@ -614,7 +614,7 @@ const ContentAccount = () => {
                                             </div>
                                         </div>
                                         <div className="admin-change-password__content-bottom" style={{ width: "100%" }}>
-                                            <button disabled={businessContactLoading} type='submit' className='button goform-button goform-button--fill-green goform-button--large-text hotel-registration__button-list-item'>{businessContactLoading ? 'Please wait...' : 'Save'}</button>
+                                            <button disabled={businessContactLoading} type='submit' className='button goform-button goform-button--fill-green goform-button--large-text hotel-registration__button-list-item w-25 w-25'>{businessContactLoading ? 'Please wait...' : 'Save'}</button>
                                         </div>
                                     </div>
                                 </form>
@@ -655,12 +655,12 @@ const ContentAccount = () => {
                                             </div>
                                             <div className="admin-business__contact w-100">
                                                 <div className="admin-business__contact-block w-100">
-                                                    <label htmlFor="contact-name">Street Address 2</label>
+                                                    <label htmlFor="street-address-2">Street Address 2</label>
                                                     <input
                                                         type="text"
                                                         className="admin-business__contact-block-form"
-                                                        name="contact-name"
-                                                        id="contact-name"
+                                                        name="street-address-2"
+                                                        id="street-address-2"
                                                         placeholder="Enter street address 2"
                                                         value={formDataLocation.street_address2}
                                                         onChange={(e) => {
@@ -675,7 +675,7 @@ const ContentAccount = () => {
                                             </div>
                                             <div className="admin-business__contact w-100">
                                                 <div className="admin-business__contact-block w-100">
-                                                    <label htmlFor="contact-name">Country/Region</label>
+                                                    <label htmlFor="country">Country/Region</label>
                                                     <select
                                                         value={formDataLocation.country}
                                                         onChange={(e) => {
@@ -696,12 +696,12 @@ const ContentAccount = () => {
                                             </div>
                                             <div className="admin-business__contact w-100">
                                                 <div className="admin-business__contact-block w-100">
-                                                    <label htmlFor="contact-name">City</label>
+                                                    <label htmlFor="city">City</label>
                                                     <input
                                                         type="text"
                                                         className="admin-business__contact-block-form"
-                                                        name="contact-name"
-                                                        id="contact-name"
+                                                        name="city"
+                                                        id="city"
                                                         placeholder="E.g district 12"
                                                         value={formDataLocation.city}
                                                         onChange={(e) => {
@@ -722,12 +722,12 @@ const ContentAccount = () => {
                                                     </div>
                                                 </div>
                                                 <div className="admin-business__contact-block w-100">
-                                                    <label htmlFor="contact-name">Zipcode</label>
+                                                    <label htmlFor="zip-code">Zipcode</label>
                                                     <input
                                                         type="number"
                                                         className="admin-business__contact-block-form"
-                                                        name="contact-name"
-                                                        id="contact-name"
+                                                        name="zip-code"
+                                                        id="zip-code"
                                                         placeholder="XXXXXXXX"
                                                         value={formDataLocation.postcode}
                                                         onChange={(e) => {
@@ -750,7 +750,7 @@ const ContentAccount = () => {
                                             </div>
                                         </div>
                                         <div className="admin-change-password__content-bottom" style={{ width: "100%" }}>
-                                            <button disabled={businessLocationLoading} type='submit' className='button goform-button goform-button--fill-green goform-button--large-text hotel-registration__button-list-item'>{businessLocationLoading ? 'Please wait...' : 'Save'}</button>
+                                            <button disabled={businessLocationLoading} type='submit' className='button goform-button goform-button--fill-green goform-button--large-text hotel-registration__button-list-item w-25'>{businessLocationLoading ? 'Please wait...' : 'Save'}</button>
                                         </div>
                                     </div>
                                 </form>

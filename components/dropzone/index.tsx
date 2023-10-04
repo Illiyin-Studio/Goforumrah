@@ -13,7 +13,6 @@ interface IProps {
 
 const CustomDropzone = ({ images, setImages }: IProps) => {
 
-  const [isShow, setIsShow] = useState(true);
 
   const dropzoneOptions = {
     accept: {
@@ -41,19 +40,10 @@ const CustomDropzone = ({ images, setImages }: IProps) => {
 
   return (
     <>
-      {console.log(images.length)}
+      {/* {console.log(images.length)} */}
       {images.length > 0 ? (
         <>
           <div className={styles.wrapperOutlineNone}>
-            <div {...getRootPropsImages()} className={styles.dropzone}>
-              <div>
-                <button type="button" className="btn btn-success">
-                  <SVGIcon src={Icons.Plus} width={24} height={24} />
-                  <span>Add photos</span>
-                </button>
-              </div>
-              <input {...getInputPropsImages()} />
-            </div>
             {!!images.length && (
               <div className={styles.uploadedImages}>
                 {images.map(({ name, url }, index) => (

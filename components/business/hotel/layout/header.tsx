@@ -101,17 +101,17 @@ const AdminOffCanvas = () => {
             <SVGIcon src={Icons.SquaresFor} width={20} height={20} />
             <span>Dashboard</span>
           </Link>
-          <Link href={'/business/hotel/rate-availability'} className={`admin-sidebar-menu ${pathname === '/business/hotel/rate-availability' ? 'active' : ''}`}>
+          <Link href={'/business/hotel/rates-availability'} className={`admin-sidebar-menu ${pathname === '/business/hotel/rates-availability' ? 'active' : ''}`}>
             <SVGIcon src={Icons.Calendar} width={20} height={20} />
             <span>Rates & Availability</span>
           </Link>
-          <Link href={'/business/hotel/reservation-list'} className={`admin-sidebar-menu ${pathname === '/business/hotel/reservation-list' ? 'active' : ''}`}>
+          <Link href={'/business/hotel/reservation'} className={`admin-sidebar-menu ${pathname === '/business/hotel/reservation' ? 'active' : ''}`}>
             <SVGIcon src={Icons.Reservation} width={20} height={20} />
             <span>Reservation</span>
           </Link>
-          <Link href={'/business/hotel/property'} className={`admin-sidebar-menu ${pathname === '/business/hotel/property' ? 'active' : ''}`}>
+          <Link href={'/business/hotel/room'} className={`admin-sidebar-menu ${pathname === '/business/hotel/room' ? 'active' : ''}`}>
             <SVGIcon src={Icons.Property} width={20} height={20} />
-            <span>Property</span>
+            <span>Room</span>
           </Link>
           <Link href={'/business/hotel/guest-review'} className={`admin-sidebar-menu ${pathname === '/business/hotel/guest-review' ? 'active' : ''}`}>
             <SVGIcon src={Icons.StarOutline} width={20} height={20} />
