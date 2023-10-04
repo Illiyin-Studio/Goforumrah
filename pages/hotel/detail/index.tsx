@@ -37,10 +37,10 @@ const HotelDetails = (props: DetailProps) => {
   const { hotel } = props;
   console.log(hotel);
 
-  if(hotel.hotel_review.length < 30){
-    const hotelReviewTest = [...hotel.hotel_review, ...hotel.hotel_review]
-    hotel.hotel_review = hotelReviewTest
-  }
+  // if(hotel.hotel_review.length < 30){
+  //   const hotelReviewTest = [...hotel.hotel_review, ...hotel.hotel_review]
+  //   hotel.hotel_review = hotelReviewTest
+  // }
   console.log(hotel.hotel_review)
 
   const [buttonReady, setButtonReady] = useState(false);
@@ -87,7 +87,8 @@ const HotelDetails = (props: DetailProps) => {
               <HotelDetailsFacility hotel_facilities={hotel.hotel_facilities} hotel_amenities={hotel.hotel_amenities} />
               <HotelDetailsGuestReview 
               hotel_review={hotel.hotel_review}
-              hotel_review_star_average={hotel.hotel_review_star_average} 
+              hotel_review_star_average={hotel.hotel_review_star_average}
+              hotel_review_location={hotel.hotel_review_location} 
               hotel_review_staff={hotel.hotel_review_staff} 
               hotel_review_facilities={hotel.hotel_review_facilities} 
               hotel_review_clean={hotel.hotel_review_clean} 
@@ -226,19 +227,17 @@ const HotelDetailsDescription = (props:HotelDetailsDescriptionProps) => {
   const { hotel_facilities } = props;
   const facilitiesArray = hotel_facilities?.facilities.split(',').slice(0, 3);
 
-// Fetching Descriptions Readmore
   const {description} = props
+  // const description = 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam nisi iste alias sed, dolores facilis voluptatem esse unde eaque. Aperiam vitae dolore consectetur quidem pariatur sapiente id iusto aut voluptate vero ullam reprehenderit deserunt quos facilis veritatis praesentium cumque neque sequi rerum, nesciunt fugiat maiores odit mollitia! Nemo, vitae magni!'
+  
   console.log('Description: ', description);
 
-  const [showtDesc, setShowtDesc] = useState(null)
-  const testDescription = "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Fugit earum, magnam dolorum quo cumque sed provident assumenda quis possimus eaque facilis sunt id quam accusamus quisquam, corporis veniam, sapiente debitis nesciunt dignissimos ex. Assumenda sint, obcaecati consectetur consequatur tenetur itaque aperiam veritatis, quidem saepe quam unde eos, sapiente aspernatur vero? Magnam doloribus minima provident consectetur eum nemo eos praesentium, eligendi perspiciatis officiis illo. Consequatur laborum ducimus itaque voluptatem nisi est consequuntur suscipit ipsum nam dolore beatae cupiditate animi molestias, blanditiis incidunt quisquam provident unde maiores? Aperiam animi asperiores excepturi pariatur unde, qui amet fugiat. Neque dolor ipsa eius vel, delectus voluptate alias earum perferendis nam, ex esse hic quaerat sapiente dolore rem itaque totam. Quisquam repellat quo repudiandae amet, error natus labore, vel quae ut libero non voluptatibus molestias nostrum culpa ea hic saepe, iure sapiente architecto enim. Recusandae quae asperiores, magni est temporibus architecto repellendus nulla cumque dolorem atque."
+  const [showDesc, setShowDesc] = useState(null);
 
-  const words = testDescription.split(' ')
-  const getText = words.slice(0, 35).join(' ')
-  const excerpt = `${getText} ... `
+  const excerpt = description ? `${description.split(' ').slice(0, 30).join(' ')} ... ` : '';
 
   const handleReadMore = () => {
-    setShowtDesc(testDescription)
+    setShowDesc(description);
   }
   
   return (
@@ -246,14 +245,14 @@ const HotelDetailsDescription = (props:HotelDetailsDescriptionProps) => {
       <div className="hotel-details__desc-left">
         <p className="hotel-details__desc-left-title">Description</p>
           <p className="hotel-details__desc-left-description">
-          {showtDesc ? (
-            showtDesc
-            ):(
-              <>
-              {excerpt}
-              <span onClick={handleReadMore} className="hotel-details__desc-left-description--button">Read more</span>
-              </>
-            )}          
+          {description ? (
+            showDesc || excerpt
+          ) : (
+            "There is no description about this hotel"
+          )}
+          {description && !showDesc && (
+            <span onClick={handleReadMore} className="hotel-details__desc-left-description--button">Read more</span>
+          )}       
           
         </p>
 
@@ -601,6 +600,7 @@ const HotelDetailsFacility = (props:HotelDetailsFacilityProps) => {
 interface HotelDetailsGuestReviewProps {
   hotel_review: any;
   hotel_review_star_average: number;
+  hotel_review_location: number;
   hotel_review_staff: number;
   hotel_review_facilities: number;
   hotel_review_clean: number;
@@ -615,6 +615,9 @@ const HotelDetailsGuestReview = (props : HotelDetailsGuestReviewProps) => {
     return `${(fillValue / 5) * 100}%`;
   }
   console.log('Review: ', props.hotel_review);
+  console.log('Review star: ', props.hotel_review_star_average);
+  console.log('Review staf: ', props.hotel_review_staff);
+
   return (
     <div className="hotel-details__guest">
       <h4>Guest Reviews</h4>
@@ -639,16 +642,16 @@ const HotelDetailsGuestReview = (props : HotelDetailsGuestReviewProps) => {
             <p>Location</p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: props?.hotel_review_star_average !== null ? props?.hotel_review_star_average.toFixed(1) : '0%' }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: props?.hotel_review_location !== null ? calculateFillWidth(props?.hotel_review_location.toFixed(1)) : '0%' }}></div>
               </div>
-              <p>{props?.hotel_review_staff !== null ? props?.hotel_review_staff.toFixed(1) : 'N/A'}</p>
+              <p>{props?.hotel_review_location !== null ? props?.hotel_review_location.toFixed(1) : 'N/A'}</p>
             </div>
           </div>
           <div className="hotel-details__guest-summary-item">
             <p>Staff</p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: props?.hotel_review_star_average !== null ? props?.hotel_review_star_average.toFixed(1) : '0%' }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: props?.hotel_review_staff !== null ? calculateFillWidth(props?.hotel_review_staff.toFixed(1)) : '0%' }}></div>
               </div>
               <p>{props?.hotel_review_staff !== null ? props?.hotel_review_staff.toFixed(1) : 'N/A'}</p>
             </div>
@@ -657,7 +660,7 @@ const HotelDetailsGuestReview = (props : HotelDetailsGuestReviewProps) => {
             <p>Cleanliness</p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: props?.hotel_review_clean !== null ? props?.hotel_review_clean.toFixed(1) : '0%' }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: props?.hotel_review_clean !== null ? calculateFillWidth(props?.hotel_review_clean.toFixed(1)) : '0%' }}></div>
               </div>
               <p>{props?.hotel_review_clean !== null ? props?.hotel_review_clean.toFixed(1) : 'N/A'}</p>
             </div>
@@ -666,7 +669,7 @@ const HotelDetailsGuestReview = (props : HotelDetailsGuestReviewProps) => {
             <p>Comfort</p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: props?.hotel_review_comfortable !== null ? props?.hotel_review_comfortable.toFixed(1) : '0%' }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: props?.hotel_review_comfortable !== null ? calculateFillWidth(props?.hotel_review_comfortable.toFixed(1)) : '0%' }}></div>
               </div>
               <p>{props?.hotel_review_comfortable !== null ? props?.hotel_review_comfortable.toFixed(1) : 'N/A'}</p>
             </div>
@@ -675,7 +678,7 @@ const HotelDetailsGuestReview = (props : HotelDetailsGuestReviewProps) => {
             <p>Value for money </p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: props?.hotel_review_money !== null ? props?.hotel_review_money.toFixed(1) : '0%' }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: props?.hotel_review_money !== null ? calculateFillWidth(props?.hotel_review_money.toFixed(1)) : '0%' }}></div>
               </div>
               <p>{props?.hotel_review_money !== null ? props?.hotel_review_money.toFixed(1) : 'N/A'}</p>
             </div>
@@ -684,7 +687,7 @@ const HotelDetailsGuestReview = (props : HotelDetailsGuestReviewProps) => {
             <p>Facilities </p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: props?.hotel_review_facilities !== null ? props?.hotel_review_facilities.toFixed(1) : '0%' }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: props?.hotel_review_facilities !== null ? calculateFillWidth(props?.hotel_review_facilities.toFixed(1)) : '0%' }}></div>
               </div>
               <p>{props?.hotel_review_facilities !== null ? props?.hotel_review_facilities.toFixed(1) : 'N/A'}</p>
             </div>
@@ -713,54 +716,64 @@ const HotelDetailsGuestReview = (props : HotelDetailsGuestReviewProps) => {
               </div>
             </div>
           ))}
+
           <div className="hotel-details__guest-pagination">
             <div className="hotel-details__guest-pagination">
               <div className="pagination">
-                <button 
-                  type="button" 
-                  className="pagination__button pagination__button--arrow"
-                  onClick={() => setCurrentPage(currentPage > 1 ? currentPage - 1 : 1)}
-                  disabled={currentPage === 1}
-                >
-                  <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
-                </button>
+                {props.hotel_review.length ? (
+                  <>
+                  <button 
+                    type="button" 
+                    className="pagination__button pagination__button--arrow"
+                    onClick={() => setCurrentPage(currentPage > 1 ? currentPage - 1 : 1)}
+                    disabled={currentPage === 1}
+                  >
+                    <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
+                  </button>
 
-                {Array.from({length: Math.ceil(props.hotel_review.length / itemsPerPage)}).map((_, index) => {
-                  if (index < Math.ceil(props.hotel_review.length / itemsPerPage)) {
-                    if (
-                      index === 0 ||
-                      index === currentPage - 1 ||
-                      index === currentPage ||
-                      index === currentPage + 1 ||
-                      index === Math.ceil(props.hotel_review.length / itemsPerPage) - 1
-                    ) {
-                      return (
-                        <button 
-                          key={index + 1} 
-                          type="button" 
-                          className={`pagination__button ${currentPage === index + 1 ? 'active' : ''}`}
-                          onClick={() => setCurrentPage(index + 1)}
-                        >
-                          {index + 1}
-                        </button>
-                      );
-                    } else if (index === currentPage + 2 || index === currentPage - 2) {
-                      return (
-                        <button disabled key={`ellipsis-${index}`} type="button" className="pagination__button">...</button>
-                      );
+                  {Array.from({length: Math.ceil(props.hotel_review.length / itemsPerPage)}).map((_, index) => {
+                    if (index < Math.ceil(props.hotel_review.length / itemsPerPage)) {
+                      if (
+                        index === 0 ||
+                        index === currentPage - 1 ||
+                        index === currentPage ||
+                        index === currentPage + 1 ||
+                        index === Math.ceil(props.hotel_review.length / itemsPerPage) - 1
+                      ) {
+                        return (
+                          <button 
+                            key={index + 1} 
+                            type="button" 
+                            className={`pagination__button ${currentPage === index + 1 ? 'active' : ''}`}
+                            onClick={() => setCurrentPage(index + 1)}
+                          >
+                            {index + 1}
+                          </button>
+                        );
+                      } else if (index === currentPage + 2 || index === currentPage - 2) {
+                        return (
+                          <button disabled key={`ellipsis-${index}`} type="button" className="pagination__button">...</button>
+                        );
+                      }
                     }
-                  }
-                  return null;
-                })}
+                    return null;
+                  })}
 
-                <button 
-                  type="button" 
-                  className="pagination__button pagination__button--arrow"
-                  onClick={() => setCurrentPage(currentPage < Math.ceil(props.hotel_review.length / itemsPerPage) ? currentPage + 1 : Math.ceil(props.hotel_review.length / itemsPerPage))}
-                  disabled={currentPage === Math.ceil(props.hotel_review.length / itemsPerPage)}
-                >
-                  <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
-                </button>
+                  <button 
+                    type="button" 
+                    className="pagination__button pagination__button--arrow"
+                    onClick={() => setCurrentPage(currentPage < Math.ceil(props.hotel_review.length / itemsPerPage) ? currentPage + 1 : Math.ceil(props.hotel_review.length / itemsPerPage))}
+                    disabled={currentPage === Math.ceil(props.hotel_review.length / itemsPerPage)}
+                  >
+                    <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
+                  </button>
+                  </>
+                ):(
+                  <>
+                    <p>There are no reviews on this hotel</p>
+                  </>
+                )}
+                
               </div>
             </div>
           </div>
