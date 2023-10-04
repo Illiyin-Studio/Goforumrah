@@ -518,15 +518,15 @@ const HotelDetailsRoom = (props:HotelDetailsRoomProps) => {
               {hotel_layout.available_room > 2 &&(
                 <>
                   {showMoreRooms === 2 ? (
-                    <Link href="#" onClick={() => setShowMoreRooms(hotel_layout.available_room)} className="hotel-details__room-item-link">
+                    <span onClick={() => setShowMoreRooms(hotel_layout.available_room)} className="hotel-details__room-item-link">
                       Show more room
                       <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
-                    </Link>
+                    </span>
                   ):(
-                    <Link href="#" onClick={() => setShowMoreRooms(2)} className="hotel-details__room-item-link">
+                    <span onClick={() => setShowMoreRooms(2)} className="hotel-details__room-item-link">
                       Show less room
                       <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
-                    </Link>
+                    </span>
                   )}
                 </>
               )}

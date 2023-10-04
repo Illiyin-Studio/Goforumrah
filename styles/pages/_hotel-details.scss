@@ -756,6 +756,7 @@
         font-size: $font-size-lg;
         font-weight: $font-weight-bold;
         color: $green-01;
+        cursor: pointer;
         @extend .fs-lg;
       }
     }
