@@ -4,6 +4,29 @@
 .search-tour-package {
   background-color: $neutral-light;
 
+  // Breadcrumb
+  &__breadcrumb{
+    display: none;
+    gap: toRem(16);
+    padding: toRem(24) 0;
+    padding-top: 0;
+    font-size: $font-size-base;
+    color: $green-01;
+    font-weight: $font-weight-base;
+
+    @include media-breakpoint-down(xl-1){
+      display: flex;
+    }
+    
+    &--link{
+      font-weight: $font-weight-semibold;
+      color: $green-01;
+    }
+    &--current{
+      color: $neutral-subtle;
+    }
+  }
+
   // Header Form
   &__header-form {
     background-color: $white;
@@ -80,6 +103,10 @@
     gap: toRem(24);
     flex: 0 0 auto;
     width: 25%;
+
+    @include media-breakpoint-down(lg){
+      display: none;
+    }
 
     &-separator {
       height: toRem(1);
@@ -188,6 +215,12 @@
       align-items: center;
       justify-content: space-between;
 
+      @include media-breakpoint-down(sm){
+        flex-direction: column;
+        align-items: center;
+        gap: toRem(8);
+      }
+
       &-title {
         font-size: $font-size-lg;
         font-weight: $font-weight-base;
@@ -212,6 +245,10 @@
     gap: toRem(24);
     // max-width: toRem(823);
 
+    @include media-breakpoint-down(md){
+      flex-direction: column;
+    }
+
     &-image {
       position: relative;
 
@@ -221,6 +258,16 @@
         height: 100%;
         object-fit: cover;
         object-position: center;
+
+        @include media-breakpoint-down(md){
+          width: 100%;
+          max-height: toRem(320);
+          border-top-right-radius: toRem(16);
+          border-bottom-left-radius: 0;
+        }
+        @include media-breakpoint-down(sm){
+          max-height: toRem(280);
+        }
       }
 
       &-favorite {
@@ -242,8 +289,14 @@
       flex-direction: column;
       align-items: flex-start;
       gap: toRem(16);
-      padding: toRem(24) toRem(24) 0 0;
+      padding: toRem(24);
+      padding-left: 0;
       width: 100%;
+
+      @include media-breakpoint-down(md){
+        padding: toRem(24);
+        padding-top: 0;
+      }
 
       &__header {
         display: flex;
@@ -331,6 +384,11 @@
         align-items: baseline;
         gap: toRem(4);
         color: $neutral-primary;
+
+        @include media-breakpoint-down(sm){
+          flex-direction: column;
+          align-items: flex-start;
+        }
 
         &-duration {
           font-size: $font-size-base;

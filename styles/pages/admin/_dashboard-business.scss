@@ -963,6 +963,12 @@
         }
       }
     }
+
+    @include media-breakpoint-down(xs-3) {
+      @include flex(column);
+      align-items: unset !important;
+      gap: toRem(16);
+    }
   }
 
   &__content-header {

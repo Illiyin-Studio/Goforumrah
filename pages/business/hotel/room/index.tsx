@@ -42,7 +42,7 @@ export default function Property() {
             <div className="admin-latest-business__top-header-wrapper">
               <h4 className="admin-latest-business__top-header-title">Room</h4>
             </div>
-            <button type="button" className="admin-latest-business__top-header-btn btn btn-md btn-outline-success">
+            <button type="button" className="btn btn-sm btn-outline-success">
               <SVGIcon src={Icons.Plus} width={20} height={20} />
               Add new room
             </button>
@@ -72,7 +72,7 @@ export default function Property() {
            
             
           </div>
-          
+
         </div>
       </InnerLayout>
     </Layout>
