@@ -63,16 +63,8 @@ const Photos = () => {
   }
   const { getRootProps: getRootPropsImages2, getInputProps: getInputPropsImages2 } = useDropzone(dropzoneOptions)
 
-
-  const { data: session, status } = useSession()
   const router = useRouter()
   const hotelId = router.query.hotelId
-
-  const { ok: isLayoutOK, data: layoutData, error: layoutError, loading: layoutLoading } = useFetch('/hotel-layout/show', 'POST', { id_hotel: hotelId }, true)
-
-  const [extraBed, setExtraBed] = useState<boolean>(false)
-  const [amenities, setAmenities] = useState<{ [name: string]: { all: boolean, layouts: number[] } }>({})
-  const [layouts, setLayouts] = useState<number[]>([])
 
   const [selectedAmenities, setSelectedAmenities] = useState([]);
   const [images, setImages] = useState<{ name: string, url: string }[]>([])
@@ -91,8 +83,7 @@ const Photos = () => {
     'Terrace'
   ]
 
-  const router_layout = useRouter()
-  const id_hotel_layout = router_layout.query.id_hotel_layout
+  const id_hotel_layout = router.query.id_hotel_layout
 
   useEffect(() => {
     if (!id_hotel_layout) {
@@ -115,19 +106,6 @@ const Photos = () => {
 
     getDataHotel()
   }, [id_hotel_layout])
-  
-  console.log('Id Hotel Layout: ', id_hotel_layout);
-  console.log('Hotel Bed: ', hotelBed);
-  console.log('Guest Count: ', guestCount);
-  
-  const onFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-
-
-    const payload = {
-      // photos: images.map(({ url }) => url)
-    }
-  }
 
   const handleGuestCountChange = (e) => {
     setGuestCount(e.target.value)
@@ -155,36 +133,47 @@ const Photos = () => {
     });
   };
 
-  const handleSaveEdit = async() => {
-    console.log('--- Submit ---');
-    console.log('Room Type: ', roomType);
-    console.log('Hotel Bed: ', hotelBed);
-    console.log('Guest Count: ', guestCount);
-    console.log('Selected Amenities: ', selectedAmenities);
+  const onFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+
+    const photos = images.map(({ url }) => url)
 
     const payload = {
-      // photos: images.map(({ url }) => url)
+      photos,
       roomType,
       hotelBed,
       guestCount,
       selectedAmenities
+    }    
+
+    const {ok: photoOk, error: photoError} = await callAPI('/hotel-layout-photo/store', 'POST',
+      {
+        'id_hotel_layout': id_hotel_layout,
+        'photos': payload.photos
+      }, true)
+
+    if (photoError) {
+      console.log('Error photo', photoError);
+    }
+    if (photoOk) {
+      console.log('Success photo', photoOk);
     }
 
     const {ok, error, data} = await callAPI(`/hotel-layout/store-v3`, 'POST', 
     {
       "id_hotel_layout": id_hotel_layout,
       "id_hotel": 1,
-      "room_type": roomType,
-      "guest_count": guestCount,
-      "bed_layout": hotelBed,
-      "amenities": selectedAmenities,
+      "room_type": payload.roomType,
+      "guest_count": payload.guestCount,
+      "bed_layout": payload.hotelBed,
+      "amenities": payload.selectedAmenities,
       "soft_delete": 0
     }, true)
     if (error) {
       console.log(error);
     }
     if (ok) {
-      console.log(data);
+      alert('Success')
     }
   }
 
@@ -282,17 +271,25 @@ const Photos = () => {
                 <div className="hotel-registration__content-form">
                   <p className='admin-property-business__content-form-title'>Room Type</p>
                   <div className="admin-property-business__form-wrapper">
-                    <div className="admin-property-business__form-content-wrapper">
+                    {/* <div className="admin-property-business__form-content-wrapper">
                       <label htmlFor="streetAddress" className="form-label goform-label">Category Name</label>
                       <select name="country" id="" className='w-100 admin-property-business__content-form-select'>
                         <option value="">Standard Room</option>
                         <option value="">King Room</option>
                         <option value="">Queen Room</option>
                       </select>
-                    </div> 
+                    </div>  */}
                     <div className="admin-property-business__form-content-wrapper">
                       <label htmlFor="streetAddress" className="form-label goform-label">Room Name</label>
-                      <input type="text" placeholder='Double Or Twin Room' name='roomName' className='form-control' />
+                      <input 
+                        type="text" 
+                        name='roomName' 
+                        className='form-control' 
+                        value={roomType}
+                        onChange={(e) => {
+                          setRoomType(e.target.value)
+                        }}
+                      />
                     </div>
                     <div className="admin-property-business__content-separator"></div>
                     <div className="admin-property-business__form-wrapper row d-flex align-items-center">
@@ -356,27 +353,29 @@ const Photos = () => {
                   <p className='hotel-registration__content-form-title'>Amenities</p>
                   <div className='hotel-registration__content-inner'>
                     <p className='hotel-registration__content-inner-title'>Most requested by Guest</p>
-                    {['Air conditioning', 'Bathub', 'Spa tub', 'Flat-screen TV', 'Electric kattle', 'Balcony', 'View', 'Terrace'].map((amenity, index) => (
-                      <label key={`amenity-${index}`} className='hotel-registration__content-inside' htmlFor={`amenity-${index}`} >
-                        {Object.keys(amenities).includes(amenity) ? (
-                          <>
-
-                          </>
-                        ) : (
-                          <div className="form-check form-check-inline">
-                            <input className="form-check-input" type="checkbox" name={`amenity-${index}`} id={`amenity-${index}`} />
-                            <label className="form-check-label" htmlFor={`amenity-${index}`}>{amenity}</label>
-                          </div>
-                        )}
-                      </label>
+                    {amenityNames.map((amenity, index) => (
+                      <div key={`amenity-${index}`} className='hotel-registration__content-inside'>
+                        <div className="form-check form-check-inline">
+                          <input 
+                            className="form-check-input" 
+                            type="checkbox" 
+                            name={`amenity-${index}`} 
+                            id={`amenity-${index}`} 
+                            checked={selectedAmenities.includes(amenity)}
+                            onChange={() => handleAmenityChange(amenity)}
+                          />
+                          <label className="form-check-label" htmlFor={`amenity-${index}`}>{amenity}</label>
+                        </div>
+                      </div>
                     ))}
                   </div>
                 </div>
+
                 <div className='row'>
                   <div className='col-12'>
                     <div className='hotel-dashboard__button-list'>
                       <button type='button' className='button goform-button goform-button--outline-green hotel-dashboard__button-list-item' data-bs-toggle="modal" data-bs-target="#AddValidation">Cancel</button>
-                      <button type='button' className='button goform-button goform-button--fill-green hotel-dashboard__button-list-item' data-bs-toggle="modal" data-bs-target="#SaveValidation">Continue</button>
+                      <button  type='button' className='button goform-button goform-button--fill-green hotel-dashboard__button-list-item' data-bs-toggle="modal" data-bs-target="#SaveValidation">Continue</button>
                     </div>
                   </div>
                 </div>
@@ -386,14 +385,13 @@ const Photos = () => {
         </div>
       </div>
       <ModalSaveValidation 
-        onConfirm={console.log('Success')}
-        onCancel={console.log('Cancel')}
+        onConfirm={onFormSubmit}
       />
     </Layout>
   )
 }
 
-const ModalSaveValidation = ({ onConfirm, onCancel }) => {
+const ModalSaveValidation = ({ onConfirm }) => {
   return (
     <div className="modal fade" id="SaveValidation" tabIndex={-1} aria-labelledby="SaveValidationLabel" aria-hidden="true">
       <div className="modal-dialog cancelation__modal admin-reservation__modal">
@@ -409,7 +407,7 @@ const ModalSaveValidation = ({ onConfirm, onCancel }) => {
           </div>
           <div className='company-detail__button-list-group row'>
             <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-              <button onClick={onCancel} type='button' data-bs-dismiss="modal" className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Cancel</button>
+              <button type='button' data-bs-dismiss="modal" className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Cancel</button>
             </div>
             <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
               <button onClick={onConfirm} type='button' data-bs-dismiss="modal" className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Yes</button>
