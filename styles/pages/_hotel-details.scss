@@ -731,6 +731,8 @@
           padding: toRem(16) toRem(20) toRem(20);
           gap: toRem(8);
           color: $neutral-primary;
+          max-width: toRem(265);
+          text-align: center;
         }
 
         &-image{
