@@ -466,7 +466,7 @@ const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
             <div className="hotel-details__room-item-preview">
               <Slider {...settings} className='hotel-details__slider-wrapper'>
                 {!!hotel_layout.hotel_layout_photo.length && hotel_layout.hotel_layout_photo.map((layout_photo, index) => (
-                  <BlurPlaceholderImage key={index} src={layout_photo.photo} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
+                  <BlurPlaceholderImage key={index} src={layout_photo.photo} className="hotel-details__room-item-preview-image" alt={`reviewer_profile_${index}`} width={285} height={265} />
                 ))}
               </Slider>
               <div className="hotel-details__room-item-preview-title">
