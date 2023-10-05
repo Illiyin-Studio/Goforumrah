@@ -198,9 +198,12 @@ export default function Dashboard() {
                     </div>
                   </DropdownMenu>
                 </div>
-                <button type="button" className="btn btn-md btn-outline-success">
+                <Link href='/business/hotel/reservation' className="btn btn-md btn-outline-success">
                   See all reservation
-                </button>
+                </Link>
+                {/* <button type="button" className="btn btn-md btn-outline-success">
+                  See all reservation
+                </button> */}
               </div>
             </div>
           </div>
