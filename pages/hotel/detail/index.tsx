@@ -35,7 +35,7 @@ const HotelDetails = (props: DetailProps) => {
   const router = useRouter();
   const { id, checkin, checkout, status } = router.query;
   const { hotel } = props;
-  console.log(hotel);
+  console.log('Hotel: ', hotel);
 
   // if(hotel.hotel_review.length < 30){
   //   const hotelReviewTest = [...hotel.hotel_review, ...hotel.hotel_review]
@@ -71,7 +71,7 @@ const HotelDetails = (props: DetailProps) => {
         <HotelTopNav />
         <div className="container">
           <div className="hotel-details__header">
-            <HotelBreadCrumb />
+            <HotelBreadCrumb name={hotel.property_name}/>
             <div className="hotel-details__header-filter">
               <HotelSearchBar useVariant={true} />
             </div>
@@ -118,14 +118,18 @@ const HotelTopNav = () => {
   )
 }
 
-const HotelBreadCrumb = () => {
+
+interface HotelBreadCrumbProps {
+  name: string
+}
+const HotelBreadCrumb = (props: HotelBreadCrumbProps) => {
   return (
     <div className="hotel-details__header-breadcrumb">
-      <Link className="hotel-details__header-breadcrumb--link" href="#">Home</Link>
+      <Link className="hotel-details__header-breadcrumb--link" href="/">Home</Link>
       <p>/</p>
-      <Link className="hotel-details__header-breadcrumb--link" href="#">Search Hotel</Link>
+      <Link className="hotel-details__header-breadcrumb--link" href="/search/hotel">Search Hotel</Link>
       <p>/</p>
-      <p className="hotel-details__header-breadcrumb--current">Sheraton Makkah Jabal Al Kaaba Hotel</p>
+      <p className="hotel-details__header-breadcrumb--current">{props.name}</p>
     </div>
   )
 }
