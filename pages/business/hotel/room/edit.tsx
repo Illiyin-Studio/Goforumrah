@@ -67,7 +67,8 @@ const Photos = () => {
   const hotelId = router.query.hotelId
 
   const [selectedAmenities, setSelectedAmenities] = useState([]);
-  const [images, setImages] = useState<{ name: string, url: string }[]>([])
+  const [images, setImages] = useState([])
+  const [removePhoto, setRemovePhoto] = useState([])
   const [roomType, setRoomType] = useState('')
   const [hotelBed, setHotelBed] = useState([])
   const [guestCount, setGuestCount] = useState(1)
@@ -101,6 +102,12 @@ const Photos = () => {
         setGuestCount(data.guest_count)
         const initialSelectedAmenities = data.amenities.map(amenity => amenity.amenities_name);
         setSelectedAmenities(initialSelectedAmenities);
+        console.log('Hotel: ', data);
+
+
+      // Extracting photo URLs from data.hotel_layout_photo
+      const initialImages = data.hotel_layout_photo.map(photo => ({ id: photo.id_hotel_layout_photo, url: photo.photo }));
+      setImages(initialImages);
       }
     }
 
@@ -143,21 +150,17 @@ const Photos = () => {
       roomType,
       hotelBed,
       guestCount,
-      selectedAmenities
+      selectedAmenities,
+      removePhoto
     }    
+
+    const {ok: photoRemoveOk, error: photoRemoveError} = await callAPI('/hotel-layout-photo/delete-v2', 'POST', {"id_hotel_layout_photo": payload.removePhoto}, true)
 
     const {ok: photoOk, error: photoError} = await callAPI('/hotel-layout-photo/store', 'POST',
       {
         'id_hotel_layout': id_hotel_layout,
         'photos': payload.photos
       }, true)
-
-    if (photoError) {
-      console.log('Error photo', photoError);
-    }
-    if (photoOk) {
-      console.log('Success photo', photoOk);
-    }
 
     const {ok, error, data} = await callAPI(`/hotel-layout/store-v3`, 'POST', 
     {
@@ -178,7 +181,8 @@ const Photos = () => {
   }
 
   
-
+  console.log(removePhoto);
+  
   return (
     <Layout>
       <Navbar showHelp={false} hideAuthButtons={true} />
@@ -240,16 +244,17 @@ const Photos = () => {
                       <div className="admin-property-business wrapper">
                         {!!images.length && (
                           <div className="uploadedImages">
-                            {images.map(({ name, url }, index) => (
+                            {images.map(({ id, url }, index) => (
                               <div key={index} className="column">
-                                <div className="image" title={name} style={{ backgroundImage: `url('${url}')` }}>
-
+                                <div className="image" style={{ backgroundImage: `url('${url}')` }}>
+                                  Id: {id}
                                   {isRemoveShow &&
                                     (
                                       <>
                                         <div
                                           onClick={() => {
-                                            setImages(images.filter((_, i) => i !== index));
+                                            setImages(images.filter((_, i) => i !== index))
+                                            setRemovePhoto(prevRemovedPhoto => [...prevRemovedPhoto, id])
                                           }}
                                           className="removeButton"
                                         >
@@ -267,6 +272,7 @@ const Photos = () => {
                     </div>
                   </div>
                 </form>
+                
 
                 <div className="hotel-registration__content-form">
                   <p className='admin-property-business__content-form-title'>Room Type</p>
