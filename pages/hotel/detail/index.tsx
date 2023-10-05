@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react'
+import React, { useEffect, useState } from 'react'
 import { callAPI } from '@/lib/axiosHelper'
 import { useRouter } from 'next/router'
 import moment from 'moment'
@@ -35,7 +35,18 @@ const HotelDetails = (props: DetailProps) => {
   const router = useRouter();
   const { id, checkin, checkout, status } = router.query;
   const { hotel } = props;
+  const { hotel_layout } = hotel;
   console.log('Hotel: ', hotel);
+
+  // const hotelLayoutPhoto = hotel_layout.map((index, hotel_layout) => { console.log(hotel_layout[index]) })
+  // const hotelLayoutPhoto = hotel_layout.map((hotel_layout, index) => {
+  //   console.log('Index Photos : ', index)
+  //   console.log(hotel_layout.hotel_layout_photo.photo);
+  // });
+
+  // console.log(hotelLayoutPhoto)
+
+  // console.log(hotel_layout[0].hotel_layout_photo[0].photo)
 
   // if(hotel.hotel_review.length < 30){
   //   const hotelReviewTest = [...hotel.hotel_review, ...hotel.hotel_review]
@@ -71,29 +82,29 @@ const HotelDetails = (props: DetailProps) => {
         <HotelTopNav />
         <div className="container">
           <div className="hotel-details__header">
-            <HotelBreadCrumb name={hotel.property_name}/>
+            <HotelBreadCrumb name={hotel.property_name} />
             <div className="hotel-details__header-filter">
               <HotelSearchBar useVariant={true} />
             </div>
             <div className="hotel-details__content">
               <HotelDetailsImagery hotel_photo={hotel.hotel_photo} />
               <HotelDetailsSummary name={hotel.property_name} street_address={hotel.street_address} price={hotel.price} star_rating={hotel.star_rating} />
-              <HotelDetailsDescription hotel_facilities={hotel.hotel_facilities} description={hotel.description}/>
-              <HotelDetailsReviews 
-              hotel_review={hotel.hotel_review}
-              hotel_review_star_average={hotel.hotel_review_star_average} />
+              <HotelDetailsDescription hotel_facilities={hotel.hotel_facilities} description={hotel.description} />
+              <HotelDetailsReviews
+                hotel_review={hotel.hotel_review}
+                hotel_review_star_average={hotel.hotel_review_star_average} />
               <HotelDetailsLocation hotel_name={hotel.property_name} country={hotel.country} city={hotel.city} street_address={hotel.street_address} />
-              <HotelDetailsRoom id_hotel={hotel.id_hotel} checkin={hotel.check_in} checkout={hotel.check_out} hotel_layout={hotel.hotel_layout} hotel_amenities={hotel.hotel_amenities}/>
+              <HotelDetailsRoom id_hotel={hotel.id_hotel} checkin={hotel.check_in} checkout={hotel.check_out} hotel_layout={hotel.hotel_layout} hotel_amenities={hotel.hotel_amenities} />
               <HotelDetailsFacility hotel_facilities={hotel.hotel_facilities} hotel_amenities={hotel.hotel_amenities} />
-              <HotelDetailsGuestReview 
-              hotel_review={hotel.hotel_review}
-              hotel_review_star_average={hotel.hotel_review_star_average}
-              hotel_review_location={hotel.hotel_review_location} 
-              hotel_review_staff={hotel.hotel_review_staff} 
-              hotel_review_facilities={hotel.hotel_review_facilities} 
-              hotel_review_clean={hotel.hotel_review_clean} 
-              hotel_review_comfortable={hotel.hotel_review_comfortable} 
-              hotel_review_money={hotel.hotel_review_money} 
+              <HotelDetailsGuestReview
+                hotel_review={hotel.hotel_review}
+                hotel_review_star_average={hotel.hotel_review_star_average}
+                hotel_review_location={hotel.hotel_review_location}
+                hotel_review_staff={hotel.hotel_review_staff}
+                hotel_review_facilities={hotel.hotel_review_facilities}
+                hotel_review_clean={hotel.hotel_review_clean}
+                hotel_review_comfortable={hotel.hotel_review_comfortable}
+                hotel_review_money={hotel.hotel_review_money}
               />
               <HotelDetailsMoreInformation hotel_policies={hotel.hotel_policies} />
             </div>
@@ -145,12 +156,12 @@ const HotelDetailsImagery = (props: HotelDetailsImageryProps) => {
   const restPhotos = hotel_photo.slice(1, 5);
   return (
     <div className="hotel-details__imagery">
-    <BlurPlaceholderImage className="hotel-details__imagery-featured" src={firstPhoto ?? hotelImagery1} alt="Trending City" width={644} height={468} />
-    <div className="hotel-details__imagery-src">
-      {restPhotos.map((photo, index) => (
-        <BlurPlaceholderImage key={index} src={photo?.photo} alt="Trending City" width={230} height={230} />
-      ))}
-    </div>
+      <BlurPlaceholderImage className="hotel-details__imagery-featured" src={firstPhoto ?? hotelImagery1} alt="Trending City" width={644} height={468} />
+      <div className="hotel-details__imagery-src">
+        {restPhotos.map((photo, index) => (
+          <BlurPlaceholderImage key={index} src={photo?.photo} alt="Trending City" width={230} height={230} />
+        ))}
+      </div>
     </div>
   )
 }
@@ -161,10 +172,10 @@ interface HotelDetailsSummaryProps {
   price: number;
   star_rating: number;
 }
-const HotelDetailsSummary = (props:HotelDetailsSummaryProps) => {
+const HotelDetailsSummary = (props: HotelDetailsSummaryProps) => {
   const starRating = props.star_rating;
 
-  let stars = [];  
+  let stars = [];
   if (starRating >= 1) {
     stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
   } else {
@@ -227,13 +238,13 @@ interface HotelDetailsDescriptionProps {
     facilities: string;
   };
 }
-const HotelDetailsDescription = (props:HotelDetailsDescriptionProps) => {
+const HotelDetailsDescription = (props: HotelDetailsDescriptionProps) => {
   const { hotel_facilities } = props;
   const facilitiesArray = hotel_facilities?.facilities.split(',').slice(0, 3);
 
-  const {description} = props
+  const { description } = props
   // const description = 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam nisi iste alias sed, dolores facilis voluptatem esse unde eaque. Aperiam vitae dolore consectetur quidem pariatur sapiente id iusto aut voluptate vero ullam reprehenderit deserunt quos facilis veritatis praesentium cumque neque sequi rerum, nesciunt fugiat maiores odit mollitia! Nemo, vitae magni!'
-  
+
   console.log('Description: ', description);
 
   const [showDesc, setShowDesc] = useState(null);
@@ -243,12 +254,12 @@ const HotelDetailsDescription = (props:HotelDetailsDescriptionProps) => {
   const handleReadMore = () => {
     setShowDesc(description);
   }
-  
+
   return (
     <div className="hotel-details__desc">
       <div className="hotel-details__desc-left">
         <p className="hotel-details__desc-left-title">Description</p>
-          <p className="hotel-details__desc-left-description">
+        <p className="hotel-details__desc-left-description">
           {description ? (
             showDesc || excerpt
           ) : (
@@ -256,8 +267,8 @@ const HotelDetailsDescription = (props:HotelDetailsDescriptionProps) => {
           )}
           {description && !showDesc && (
             <span onClick={handleReadMore} className="hotel-details__desc-left-description--button">Read more</span>
-          )}       
-          
+          )}
+
         </p>
 
         {/* <p className="hotel-details__desc-left-description">
@@ -269,7 +280,7 @@ const HotelDetailsDescription = (props:HotelDetailsDescriptionProps) => {
       <div className="hotel-details__desc-right">
         <p className="hotel-details__desc-right-title">Facilities</p>
         <div className="hotel-details__desc-facilities">
-          
+
           {facilitiesArray?.map((facility, index) => (
             <div key={index} className="hotel-details__desc-facilities-item">
               {index === 0 && (
@@ -295,7 +306,7 @@ interface HotelDetailsReviewsProps {
   hotel_review: any;
   hotel_review_star_average: number;
 }
-const HotelDetailsReviews = (props : HotelDetailsReviewsProps) => {
+const HotelDetailsReviews = (props: HotelDetailsReviewsProps) => {
   return (
     <div className="hotel-details__reviews">
       <div className="hotel-details__reviews-header">
@@ -309,7 +320,7 @@ const HotelDetailsReviews = (props : HotelDetailsReviewsProps) => {
           </p>
         </div>
       </div>
-      <div className="hotel-details__reviews-wrapper">         
+      <div className="hotel-details__reviews-wrapper">
         {props.hotel_review.slice(0, 3).map((hotel_review, index) => (
           <div key={index} className="hotel-details__reviews-review">
             <BlurPlaceholderImage src={reviewerProfile1} alt="reviewer profile" width={48} height={48} />
@@ -388,7 +399,7 @@ interface HotelDetailsLocationProps {
   street_address: string;
   city: string;
 }
-const HotelDetailsLocation = (props:HotelDetailsLocationProps) => {
+const HotelDetailsLocation = (props: HotelDetailsLocationProps) => {
   return (
     <div className="hotel-details__location">
       <h4>Location</h4>
@@ -419,6 +430,7 @@ interface HotelDetailsRoomProps {
     room_type: string;
     smoking_policy: string;
     guest_count: number;
+    hotel_layout_photo: { photo: any }[];
     room_size: string;
     price: number;
     number_of_room: number;
@@ -427,7 +439,7 @@ interface HotelDetailsRoomProps {
     booking_ready: boolean;
   }[];
 }
-const HotelDetailsRoom = (props:HotelDetailsRoomProps) => {  
+const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
   const [showMoreRooms, setShowMoreRooms] = useState(2)
   const { data: session, status } = useSession();
 
@@ -440,22 +452,22 @@ const HotelDetailsRoom = (props:HotelDetailsRoomProps) => {
   };
 
   console.log('Hotel Layout', props.hotel_layout);
-  
-  
+  console.log('Hotel Layout Photo', props.hotel_layout);
+
+
+
   return (
     <div className="hotel-details__room">
       <h4>Room</h4>
       <div className="hotel-details__room-wrapper">
-        {!(status === 'authenticated' || session) && <BannerSection />}     
-        {props.hotel_layout.map((hotel_layout, index) => (
+        {!(status === 'authenticated' || session) && <BannerSection />}
+        {!!props.hotel_layout.length && props.hotel_layout.map((hotel_layout, index) => (
           <div key={index} className="hotel-details__room-item">
             <div className="hotel-details__room-item-preview">
               <Slider {...settings} className='hotel-details__slider-wrapper'>
-                  <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
-                  <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
-                  <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
-                  <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
-                  <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
+                {!!hotel_layout.hotel_layout_photo.length && hotel_layout.hotel_layout_photo.map((layout_photo, index) => (
+                  <BlurPlaceholderImage key={index} src={layout_photo.photo} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
+                ))}
               </Slider>
               <div className="hotel-details__room-item-preview-title">
                 <h5>{hotel_layout.room_type}</h5>
@@ -472,25 +484,25 @@ const HotelDetailsRoom = (props:HotelDetailsRoomProps) => {
                           <SVGIcon src={Icons.FacilitiesDimension} width={20} height={20} />
                           <p>{hotel_layout.room_size}</p>
                         </div>
-                          {props.hotel_amenities.map((hotel_amenities, index) => (
-                            <>
-                              <div className="hotel-details__room-detail-facilities__dots"></div>
-                              <div key={index} className="hotel-details__room-detail-facilities__item">
-                                <SVGIcon src={Icons.FacilitiesRestauran} width={20} height={20} />
-                                <p>{hotel_amenities.amenities_name}</p>
-                              </div>
-                            </>
-                          ))}
+                        {props.hotel_amenities.map((hotel_amenities, index) => (
+                          <>
+                            <div className="hotel-details__room-detail-facilities__dots"></div>
+                            <div key={index} className="hotel-details__room-detail-facilities__item">
+                              <SVGIcon src={Icons.FacilitiesRestauran} width={20} height={20} />
+                              <p>{hotel_amenities.amenities_name}</p>
+                            </div>
+                          </>
+                        ))}
                       </div>
                     </div>
                     <div className="hotel-details__room-detail-content--separator"></div>
                     <div className="hotel-details__room-detail-specification">
                       {hotel_layout.bed_layout.map((bed_layout, index) => (
                         <>
-                        <div key={index} className="hotel-details__room-detail-facilities__item">
-                          <SVGIcon src={Icons.Bed} width={20} height={20} />
-                          <p>{bed_layout.amount} {bed_layout.bed_type}</p>
-                        </div>
+                          <div key={index} className="hotel-details__room-detail-facilities__item">
+                            <SVGIcon src={Icons.Bed} width={20} height={20} />
+                            <p>{bed_layout.amount} {bed_layout.bed_type}</p>
+                          </div>
                         </>
                       ))}
                       <div className="hotel-details__room-detail-facilities__item">
@@ -519,14 +531,14 @@ const HotelDetailsRoom = (props:HotelDetailsRoomProps) => {
                   </div>
                 </div>
               ))}
-              {hotel_layout.available_room > 2 &&(
+              {hotel_layout.available_room > 2 && (
                 <>
                   {showMoreRooms === 2 ? (
                     <span onClick={() => setShowMoreRooms(hotel_layout.available_room)} className="hotel-details__room-item-link">
                       Show more room
                       <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
                     </span>
-                  ):(
+                  ) : (
                     <span onClick={() => setShowMoreRooms(2)} className="hotel-details__room-item-link">
                       Show less room
                       <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
@@ -534,8 +546,8 @@ const HotelDetailsRoom = (props:HotelDetailsRoomProps) => {
                   )}
                 </>
               )}
-                
-              
+
+
             </div>
           </div>
         ))}
@@ -556,7 +568,7 @@ interface HotelDetailsFacilityProps {
     facilities: string;
   };
 }
-const HotelDetailsFacility = (props:HotelDetailsFacilityProps) => {
+const HotelDetailsFacility = (props: HotelDetailsFacilityProps) => {
   return (
     <div className="hotel-details__facility">
       <h4>Amenities and Facilities</h4>
@@ -565,10 +577,10 @@ const HotelDetailsFacility = (props:HotelDetailsFacilityProps) => {
           <p className="hotel-details__facility-content-title">Amenities</p>
           <div className="hotel-details__facility-content-list hotel-details__facility-content-list--row hotel-details__facility-content-list--border">
             {props.hotel_amenities.map((hotel_amenities, index) => (
-            <div key={index} className="hotel-details__facility-content-item">
-              <SVGIcon src={Icons.Bed} width={20} height={20} />
-              <p>{hotel_amenities.amenities_name}</p>
-            </div>
+              <div key={index} className="hotel-details__facility-content-item">
+                <SVGIcon src={Icons.Bed} width={20} height={20} />
+                <p>{hotel_amenities.amenities_name}</p>
+              </div>
             ))}
           </div>
         </div>
@@ -611,7 +623,7 @@ interface HotelDetailsGuestReviewProps {
   hotel_review_comfortable: number;
   hotel_review_money: number;
 }
-const HotelDetailsGuestReview = (props : HotelDetailsGuestReviewProps) => {
+const HotelDetailsGuestReview = (props: HotelDetailsGuestReviewProps) => {
   const [currentPage, setCurrentPage] = useState(1)
   const itemsPerPage = 3
 
@@ -726,58 +738,58 @@ const HotelDetailsGuestReview = (props : HotelDetailsGuestReviewProps) => {
               <div className="pagination">
                 {props.hotel_review.length ? (
                   <>
-                  <button 
-                    type="button" 
-                    className="pagination__button pagination__button--arrow"
-                    onClick={() => setCurrentPage(currentPage > 1 ? currentPage - 1 : 1)}
-                    disabled={currentPage === 1}
-                  >
-                    <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
-                  </button>
+                    <button
+                      type="button"
+                      className="pagination__button pagination__button--arrow"
+                      onClick={() => setCurrentPage(currentPage > 1 ? currentPage - 1 : 1)}
+                      disabled={currentPage === 1}
+                    >
+                      <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
+                    </button>
 
-                  {Array.from({length: Math.ceil(props.hotel_review.length / itemsPerPage)}).map((_, index) => {
-                    if (index < Math.ceil(props.hotel_review.length / itemsPerPage)) {
-                      if (
-                        index === 0 ||
-                        index === currentPage - 1 ||
-                        index === currentPage ||
-                        index === currentPage + 1 ||
-                        index === Math.ceil(props.hotel_review.length / itemsPerPage) - 1
-                      ) {
-                        return (
-                          <button 
-                            key={index + 1} 
-                            type="button" 
-                            className={`pagination__button ${currentPage === index + 1 ? 'active' : ''}`}
-                            onClick={() => setCurrentPage(index + 1)}
-                          >
-                            {index + 1}
-                          </button>
-                        );
-                      } else if (index === currentPage + 2 || index === currentPage - 2) {
-                        return (
-                          <button disabled key={`ellipsis-${index}`} type="button" className="pagination__button">...</button>
-                        );
+                    {Array.from({ length: Math.ceil(props.hotel_review.length / itemsPerPage) }).map((_, index) => {
+                      if (index < Math.ceil(props.hotel_review.length / itemsPerPage)) {
+                        if (
+                          index === 0 ||
+                          index === currentPage - 1 ||
+                          index === currentPage ||
+                          index === currentPage + 1 ||
+                          index === Math.ceil(props.hotel_review.length / itemsPerPage) - 1
+                        ) {
+                          return (
+                            <button
+                              key={index + 1}
+                              type="button"
+                              className={`pagination__button ${currentPage === index + 1 ? 'active' : ''}`}
+                              onClick={() => setCurrentPage(index + 1)}
+                            >
+                              {index + 1}
+                            </button>
+                          );
+                        } else if (index === currentPage + 2 || index === currentPage - 2) {
+                          return (
+                            <button disabled key={`ellipsis-${index}`} type="button" className="pagination__button">...</button>
+                          );
+                        }
                       }
-                    }
-                    return null;
-                  })}
+                      return null;
+                    })}
 
-                  <button 
-                    type="button" 
-                    className="pagination__button pagination__button--arrow"
-                    onClick={() => setCurrentPage(currentPage < Math.ceil(props.hotel_review.length / itemsPerPage) ? currentPage + 1 : Math.ceil(props.hotel_review.length / itemsPerPage))}
-                    disabled={currentPage === Math.ceil(props.hotel_review.length / itemsPerPage)}
-                  >
-                    <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
-                  </button>
+                    <button
+                      type="button"
+                      className="pagination__button pagination__button--arrow"
+                      onClick={() => setCurrentPage(currentPage < Math.ceil(props.hotel_review.length / itemsPerPage) ? currentPage + 1 : Math.ceil(props.hotel_review.length / itemsPerPage))}
+                      disabled={currentPage === Math.ceil(props.hotel_review.length / itemsPerPage)}
+                    >
+                      <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
+                    </button>
                   </>
-                ):(
+                ) : (
                   <>
                     <p>There are no reviews on this hotel</p>
                   </>
                 )}
-                
+
               </div>
             </div>
           </div>
@@ -834,7 +846,7 @@ const HotelDetailsMoreInformation = (props: HotelDetailsMoreInformationProps) =>
             </div>
           </div>
         </div>
-        {!(props?.hotel_policies?.children === 0) && 
+        {!(props?.hotel_policies?.children === 0) &&
           <div className="hotel-details__information-content">
             <p className="hotel-details__information-content-title">Children</p>
             <div className="hotel-details__information-content-details">
@@ -843,8 +855,8 @@ const HotelDetailsMoreInformation = (props: HotelDetailsMoreInformationProps) =>
               </div>
             </div>
           </div>
-        }   
-        {!(props?.hotel_policies?.pets === 0) && 
+        }
+        {!(props?.hotel_policies?.pets === 0) &&
           <div className="hotel-details__information-content">
             <p className="hotel-details__information-content-title">Pets</p>
             <div className="hotel-details__information-content-details">
@@ -853,7 +865,7 @@ const HotelDetailsMoreInformation = (props: HotelDetailsMoreInformationProps) =>
               </div>
             </div>
           </div>
-        }   
+        }
       </div>
     </div>
   )
@@ -876,23 +888,23 @@ const BannerSection = () => {
   }
   return (
     <div className="">
-      
-    <div className="homepage__banner" >
-      <div className="col-auto">
-        <div className="icon">
-          <SVGIcon src={Icons.Lamp} width={24} height={24} />
+
+      <div className="homepage__banner" >
+        <div className="col-auto">
+          <div className="icon">
+            <SVGIcon src={Icons.Lamp} width={24} height={24} />
+          </div>
+        </div>
+        <div className="col">
+          <div className="details">
+            <div className="fs-xl fw-bold text-neutral-primary"></div>
+            <div className="fs-lg">Enjoy special discounts & other benefits! Log in or register now.</div>
+          </div>
+        </div>
+        <div className="col-auto">
+          <Link href={'#'} className="link-green-01 fs-lg" onClick={(e) => { e.preventDefault(); handleButtonClick(); }}>Login or register now</Link>
         </div>
       </div>
-      <div className="col">
-        <div className="details">
-          <div className="fs-xl fw-bold text-neutral-primary"></div>
-          <div className="fs-lg">Enjoy special discounts & other benefits! Log in or register now.</div>
-        </div>
-      </div>
-      <div className="col-auto">
-        <Link href={'#'} className="link-green-01 fs-lg" onClick={(e) => { e.preventDefault(); handleButtonClick(); }}>Login or register now</Link>
-      </div>
-    </div>
     </div>
   )
 }
@@ -906,7 +918,7 @@ export async function getServerSideProps(context) {
 
   let tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
-  
+
   let dayAfterTomorrow = new Date(tomorrow);
   dayAfterTomorrow.setDate(dayAfterTomorrow.getDate() + 1);
 
