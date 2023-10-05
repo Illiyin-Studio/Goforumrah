@@ -80,6 +80,10 @@ export default function Dashboard() {
     return formattedTime;
   };
 
+  const [departureDataLength, setDepartureDataLength] = useState()
+  const [arrivalDataLength, setArrivalDataLength] = useState()
+  const [stayoverDataLength, setStayoverDataLength] = useState()
+
   useEffect(() => {
     const fetchDataDeparture = async () => {
       const payload = {
@@ -94,9 +98,11 @@ export default function Dashboard() {
         const { status, data, ok, error } = await callAPI('/hotel-business-reservation/show', 'POST', payload, true)
         console.log(status, data, ok, error)
         if (data) {
-          // console.log(data.status);
-
+          setDepartureDataLength(data.length)   // set departure data length
+          setArrivalDataLength(data.length)     // set arrival data length
+          setStayoverDataLength(data.length)    // set stayover data length
           // Update the tabs object with the fetched data
+
           const updatedTabs = {
             'Departure': data.map(item => ({
               CustomerId: `#${item?.id_hotel_booking}`,
@@ -192,9 +198,12 @@ export default function Dashboard() {
                     </div>
                   </DropdownMenu>
                 </div>
-                <button type="button" className="btn btn-md btn-outline-success">
+                <Link href='/business/hotel/reservation' className="btn btn-md btn-outline-success">
                   See all reservation
-                </button>
+                </Link>
+                {/* <button type="button" className="btn btn-md btn-outline-success">
+                  See all reservation
+                </button> */}
               </div>
             </div>
           </div>
@@ -208,8 +217,14 @@ export default function Dashboard() {
                       className={`btn admin-business ${tab === selectedTab ? 'active' : ''}`}
                       onClick={() => setSelectedTab(tab)}>
                       {tab}
+                      <span className={`data-new-total ${tab === 'Departure' ? 'visible' : 'hidden'}`}>
+                        {tab === 'Departure' ? departureDataLength : undefined}
+                      </span>
                       <span className={`data-new-total ${tab === 'Arrival' ? 'visible' : 'hidden'}`}>
-                        {tab === 'Arrival' ? 1 : undefined}
+                        {tab === 'Arrival' ? arrivalDataLength : undefined}
+                      </span>
+                      <span className={`data-new-total ${tab === 'StayOver' ? 'visible' : 'hidden'}`}>
+                        {tab === 'StayOver' ? stayoverDataLength : undefined}
                       </span>
                     </button>
                   ))}
