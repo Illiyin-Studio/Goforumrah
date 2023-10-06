@@ -36,7 +36,6 @@ const HotelDetails = (props: DetailProps) => {
   const { id, checkin, checkout, status } = router.query;
   const { hotel } = props;
   const { hotel_layout } = hotel;
-  console.log('Hotel: ', hotel);
 
   // const hotelLayoutPhoto = hotel_layout.map((index, hotel_layout) => { console.log(hotel_layout[index]) })
   // const hotelLayoutPhoto = hotel_layout.map((hotel_layout, index) => {
@@ -52,7 +51,6 @@ const HotelDetails = (props: DetailProps) => {
   //   const hotelReviewTest = [...hotel.hotel_review, ...hotel.hotel_review]
   //   hotel.hotel_review = hotelReviewTest
   // }
-  console.log(hotel.hotel_review)
 
   const [buttonReady, setButtonReady] = useState(false);
 
@@ -450,9 +448,6 @@ const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
     slidesToScroll: 1
   };
 
-  console.log('Hotel Layout', props.hotel_layout);
-  console.log('Hotel Layout Photo', props.hotel_layout);
-
 
 
   return (
@@ -650,9 +645,6 @@ const HotelDetailsGuestReview = (props: HotelDetailsGuestReviewProps) => {
   function calculateFillWidth(fillValue) {
     return `${(fillValue / 5) * 100}%`;
   }
-  console.log('Review: ', props.hotel_review);
-  console.log('Review star: ', props.hotel_review_star_average);
-  console.log('Review staf: ', props.hotel_review_staff);
 
   return (
     <div className="hotel-details__guest">
