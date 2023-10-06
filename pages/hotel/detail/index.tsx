@@ -464,11 +464,29 @@ const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
         {!!props.hotel_layout.length && props.hotel_layout.map((hotel_layout, index) => (
           <div key={index} className="hotel-details__room-item">
             <div className="hotel-details__room-item-preview">
-              <Slider {...settings} className='hotel-details__slider-wrapper'>
-                {hotel_layout.hotel_layout_photo.map((layout_photo, index) => (
-                  <BlurPlaceholderImage key={index} src={layout_photo.photo} className="hotel-details__room-item-preview-image" alt={`reviewer_profile_${index}`} width={285} height={265} />
-                ))}
-              </Slider>
+              {!!hotel_layout.hotel_layout_photo.length ? (
+                <Slider {...settings} className='hotel-details__slider-wrapper'>
+                  {hotel_layout.hotel_layout_photo.map((layout_photo, index) => (
+                    <BlurPlaceholderImage
+                      src={layout_photo.photo}
+                      className="hotel-details__room-item-preview-image"
+                      alt={`reviewer_profile_${index}`}
+                      width={265}
+                      height={265}
+                    />
+                  ))}
+                </Slider>
+              ) :
+                (
+                  <BlurPlaceholderImage
+                    src={Images.Placeholder}
+                    className="hotel-details__room-item-preview-image"
+                    alt={`reviewer_profile_${index}`}
+                    width={265}
+                    height={265}
+                  />
+                )
+              }
               <div className="hotel-details__room-item-preview-title">
                 <h5>{hotel_layout.room_type}</h5>
               </div>
