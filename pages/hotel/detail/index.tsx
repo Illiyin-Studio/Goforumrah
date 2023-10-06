@@ -239,20 +239,17 @@ interface HotelDetailsDescriptionProps {
   };
 }
 const HotelDetailsDescription = (props: HotelDetailsDescriptionProps) => {
+  const [showMore, setShowMore] = useState(false);
+  
   const { hotel_facilities } = props;
   const facilitiesArray = hotel_facilities?.facilities.split(',').slice(0, 3);
-
   const { description } = props
-  // const description = 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam nisi iste alias sed, dolores facilis voluptatem esse unde eaque. Aperiam vitae dolore consectetur quidem pariatur sapiente id iusto aut voluptate vero ullam reprehenderit deserunt quos facilis veritatis praesentium cumque neque sequi rerum, nesciunt fugiat maiores odit mollitia! Nemo, vitae magni!'
-
-  console.log('Description: ', description);
-
-  const [showDesc, setShowDesc] = useState(null);
 
   const excerpt = description ? `${description.split(' ').slice(0, 30).join(' ')} ... ` : '';
+  const displayedDescription = showMore ? description : excerpt;
 
   const handleReadMore = () => {
-    setShowDesc(description);
+    setShowMore(!showMore);
   }
 
   return (
@@ -260,14 +257,16 @@ const HotelDetailsDescription = (props: HotelDetailsDescriptionProps) => {
       <div className="hotel-details__desc-left">
         <p className="hotel-details__desc-left-title">Description</p>
         <p className="hotel-details__desc-left-description">
-          {description ? (
-            showDesc || excerpt
-          ) : (
-            "There is no description about this hotel"
-          )}
-          {description && !showDesc && (
-            <span onClick={handleReadMore} className="hotel-details__desc-left-description--button">Read more</span>
-          )}
+        {description ? (
+          displayedDescription
+        ) : (
+          "There is no description about this hotel"
+        )}
+        {description && (
+          <span onClick={handleReadMore} className="hotel-details__desc-left-description--button">
+            {showMore ? 'Read Less' : 'Read More'}
+          </span>
+        )}
 
         </p>
 
@@ -468,6 +467,7 @@ const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
                 <Slider {...settings} className='hotel-details__slider-wrapper'>
                   {hotel_layout.hotel_layout_photo.map((layout_photo, index) => (
                     <BlurPlaceholderImage
+                      key={index}
                       src={layout_photo.photo}
                       className="hotel-details__room-item-preview-image"
                       alt={`reviewer_profile_${index}`}
@@ -559,7 +559,9 @@ const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
                   ) : (
                     <span onClick={() => setShowMoreRooms(2)} className="hotel-details__room-item-link">
                       Show less room
-                      <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
+                      <span style={{ transform: 'rotate(180deg)' }}>
+                        <SVGIcon src={Icons.ArrowDown} width={20} height={20}/>
+                      </span>
                     </span>
                   )}
                 </>
