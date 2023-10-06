@@ -34,6 +34,26 @@ const HeaderAllocation = () => {
 const Photos = () => {
 
   const [isRemoveShow, setIsRemoveShow] = useState(false);
+  const [selectedAmenities, setSelectedAmenities] = useState([]);
+  const [images, setImages] = useState([])
+  const [removePhoto, setRemovePhoto] = useState([])
+  const [roomType, setRoomType] = useState('')
+  const [hotelBed, setHotelBed] = useState([])
+  const [guestCount, setGuestCount] = useState(1)
+
+  const amenityNames = [
+    'Air conditioning',
+    'Bathub',
+    'Spa tub',
+    'Flat-screen TV',
+    'Electric kattle',
+    'Balcony',
+    'View',
+    'Terrace'
+  ]
+  const router = useRouter()
+  const hotelId = router.query.hotelId
+  const id_hotel_layout = router.query.id_hotel_layout
 
   const handleRemoveShow = () => {
     setIsRemoveShow(!isRemoveShow)
@@ -62,29 +82,6 @@ const Photos = () => {
     }, []),
   }
   const { getRootProps: getRootPropsImages2, getInputProps: getInputPropsImages2 } = useDropzone(dropzoneOptions)
-
-  const router = useRouter()
-  const hotelId = router.query.hotelId
-
-  const [selectedAmenities, setSelectedAmenities] = useState([]);
-  const [images, setImages] = useState([])
-  const [removePhoto, setRemovePhoto] = useState([])
-  const [roomType, setRoomType] = useState('')
-  const [hotelBed, setHotelBed] = useState([])
-  const [guestCount, setGuestCount] = useState(1)
-
-  const amenityNames = [
-    'Air conditioning',
-    'Bathub',
-    'Spa tub',
-    'Flat-screen TV',
-    'Electric kattle',
-    'Balcony',
-    'View',
-    'Terrace'
-  ]
-
-  const id_hotel_layout = router.query.id_hotel_layout
 
   useEffect(() => {
     if (!id_hotel_layout) {
