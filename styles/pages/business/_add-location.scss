@@ -47,6 +47,10 @@
                 gap:  toRem(48);
             }
         }
+
+        @include media-breakpoint-down(sm) {
+            margin-bottom: unset !important;
+        }
     }
 
     &__content-title-heading {
@@ -151,6 +155,7 @@
         @include media-breakpoint-down(lg){
             flex-direction: column;
             align-items: flex-start;
+            gap: toRem(12);
         }
     }
 
