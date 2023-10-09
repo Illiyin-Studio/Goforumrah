@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { callAPI } from '@/lib/axiosHelper'
 import { useRouter } from 'next/router'
 import moment from 'moment'
@@ -73,11 +73,33 @@ const HotelDetails = (props: DetailProps) => {
       }, 0); // Delay execution to ensure the button is in the DOM
     }
   }, [status, buttonReady]);
+
+  const overviewRef = useRef(null)
+  const locationRef = useRef(null)
+  const roomRef = useRef(null)
+  const facilitiesRef = useRef(null)
+  const reviewsRef = useRef(null)
+  const moreInformationRef = useRef(null)
+  
+
+  const scrollToSection = (ref) => {
+    if (ref.current) {
+      ref.current.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <Layout>
       <Navbar showCurrency={true} />
       <div className="hotel-details">
-        <HotelTopNav />
+        <HotelTopNav 
+          scrollToOverview={() => scrollToSection(overviewRef)}
+          scrollToLocation={() => scrollToSection(locationRef)}
+          scrollToRoom={() => scrollToSection(roomRef)}
+          scrollToFacilities={() => scrollToSection(facilitiesRef)}
+          scrollToReviews={() => scrollToSection(reviewsRef)}
+          scrollToMoreInformation={() => scrollToSection(moreInformationRef)}
+        />
         <div className="container">
           <div className="hotel-details__header">
             <HotelBreadCrumb name={hotel.property_name} />
@@ -86,25 +108,37 @@ const HotelDetails = (props: DetailProps) => {
             </div>
             <div className="hotel-details__content">
               <HotelDetailsImagery hotel_photo={hotel.hotel_photo} />
-              <HotelDetailsSummary name={hotel.property_name} street_address={hotel.street_address} price={hotel.price} star_rating={hotel.star_rating} />
+              <div ref={overviewRef}>
+                <HotelDetailsSummary name={hotel.property_name} street_address={hotel.street_address} price={hotel.price} star_rating={hotel.star_rating} />
+              </div>
               <HotelDetailsDescription hotel_facilities={hotel.hotel_facilities} description={hotel.description} />
               <HotelDetailsReviews
                 hotel_review={hotel.hotel_review}
                 hotel_review_star_average={hotel.hotel_review_star_average} />
-              <HotelDetailsLocation hotel_name={hotel.property_name} country={hotel.country} city={hotel.city} street_address={hotel.street_address} />
-              <HotelDetailsRoom id_hotel={hotel.id_hotel} checkin={hotel.check_in} checkout={hotel.check_out} hotel_layout={hotel.hotel_layout} hotel_amenities={hotel.hotel_amenities} />
-              <HotelDetailsFacility hotel_facilities={hotel.hotel_facilities} hotel_amenities={hotel.hotel_amenities} />
-              <HotelDetailsGuestReview
-                hotel_review={hotel.hotel_review}
-                hotel_review_star_average={hotel.hotel_review_star_average}
-                hotel_review_location={hotel.hotel_review_location}
-                hotel_review_staff={hotel.hotel_review_staff}
-                hotel_review_facilities={hotel.hotel_review_facilities}
-                hotel_review_clean={hotel.hotel_review_clean}
-                hotel_review_comfortable={hotel.hotel_review_comfortable}
-                hotel_review_money={hotel.hotel_review_money}
-              />
-              <HotelDetailsMoreInformation hotel_policies={hotel.hotel_policies} />
+                <div ref={locationRef}>
+                  <HotelDetailsLocation hotel_name={hotel.property_name} country={hotel.country} city={hotel.city} street_address={hotel.street_address} />
+                </div>
+                <div ref={roomRef}>
+                  <HotelDetailsRoom id_hotel={hotel.id_hotel} checkin={hotel.check_in} checkout={hotel.check_out} hotel_layout={hotel.hotel_layout} hotel_amenities={hotel.hotel_amenities} />
+                </div>
+                <div ref={facilitiesRef}>
+                  <HotelDetailsFacility hotel_facilities={hotel.hotel_facilities} hotel_amenities={hotel.hotel_amenities} />
+                </div>
+                <div ref={reviewsRef}>
+                  <HotelDetailsGuestReview
+                    hotel_review={hotel.hotel_review}
+                    hotel_review_star_average={hotel.hotel_review_star_average}
+                    hotel_review_location={hotel.hotel_review_location}
+                    hotel_review_staff={hotel.hotel_review_staff}
+                    hotel_review_facilities={hotel.hotel_review_facilities}
+                    hotel_review_clean={hotel.hotel_review_clean}
+                    hotel_review_comfortable={hotel.hotel_review_comfortable}
+                    hotel_review_money={hotel.hotel_review_money}
+                  />
+                </div>
+                <div ref={moreInformationRef}>
+                  <HotelDetailsMoreInformation hotel_policies={hotel.hotel_policies} />
+                </div>
             </div>
           </div>
         </div>
@@ -114,15 +148,15 @@ const HotelDetails = (props: DetailProps) => {
   )
 }
 
-const HotelTopNav = () => {
+const HotelTopNav = (props) => {
   return (
     <div className="container hotel-details__nav">
-      <button className="hotel-details__nav-item active">Overview</button>
-      <button className="hotel-details__nav-item">Location</button>
-      <button className="hotel-details__nav-item">Room</button>
-      <button className="hotel-details__nav-item">Facilities</button>
-      <button className="hotel-details__nav-item">Reviews</button>
-      <button className="hotel-details__nav-item">More Information</button>
+      <button className="hotel-details__nav-item" onClick={props.scrollToOverview}>Overview</button>
+      <button className="hotel-details__nav-item" onClick={props.scrollToLocation}>Location</button>
+      <button className="hotel-details__nav-item" onClick={props.scrollToRoom}>Room</button>
+      <button className="hotel-details__nav-item" onClick={props.scrollToFacilities}>Facilities</button>
+      <button className="hotel-details__nav-item" onClick={props.scrollToReviews}>Reviews</button>
+      <button className="hotel-details__nav-item" onClick={props.scrollToMoreInformation}>More Information</button>
     </div>
   )
 }
@@ -640,11 +674,43 @@ interface HotelDetailsGuestReviewProps {
 }
 const HotelDetailsGuestReview = (props: HotelDetailsGuestReviewProps) => {
   const [currentPage, setCurrentPage] = useState(1)
+  const [sortOption, setSortOption] = useState('highestRating')
   const itemsPerPage = 3
 
   function calculateFillWidth(fillValue) {
     return `${(fillValue / 5) * 100}%`;
   }
+
+  const handleSortChange = (event) => {
+    setSortOption(event.target.value)
+  }
+
+  const getSortedReviews = () => {
+    let sortedReviews = [...props.hotel_review]
+
+    switch (sortOption) {
+      case 'highestRating':
+        sortedReviews.sort((a, b) => b.star - a.star)
+        break;
+      case 'newestRating':
+        sortedReviews
+        break;
+      case 'popularRating':
+        sortedReviews = sortedReviews.filter(review => review.star >= 4);
+        sortedReviews.sort((a, b) => b.star - a.star);
+        break;
+      default:
+        break
+    }
+
+    return sortedReviews
+  }
+
+  const sortedReviews = getSortedReviews()
+
+  console.log('Hotel Reviews: ', props.hotel_review);
+  console.log('Props: ', props);
+  
 
   return (
     <div className="hotel-details__guest">
@@ -658,10 +724,16 @@ const HotelDetailsGuestReview = (props: HotelDetailsGuestReviewProps) => {
           <div className="hotel-details__guest-header-dots"></div>
           <p>{props?.hotel_review?.length} reviews</p>
         </div>
-        <select className="hotel-details__guest-header-filter" name="filterSort" id="filterSort">
-          <option value="highestRating">Sort : Highest Rating</option>
-          <option value="newestRating">Sort : Newest Rating</option>
-          <option value="popularRating">Sort : Popular Rating</option>
+        <select
+          className="hotel-details__guest-header-filter" 
+          name="filterSort" 
+          id="filterSort"
+          value={sortOption}  
+          onChange={handleSortChange}
+        >
+            <option value="highestRating">Sort : Highest Rating</option>
+            <option value="newestRating">Sort : Newest Rating</option>
+            <option value="popularRating">Sort : Popular Rating</option>
         </select>
       </div>
       <div className="hotel-details__guest-wrapper">
@@ -722,7 +794,7 @@ const HotelDetailsGuestReview = (props: HotelDetailsGuestReviewProps) => {
           </div>
         </div>
         <div className="hotel-details__guest-content">
-          {props?.hotel_review.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage).map((hotel_review, index) => (
+          {sortedReviews.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage).map((hotel_review, index) => (
             <div className="hotel-details__guest-review" key={index}>
               <div className="hotel-details__guest-review-guest">
                 <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
