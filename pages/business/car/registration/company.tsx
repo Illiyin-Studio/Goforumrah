@@ -47,15 +47,15 @@ const companyDetails = () => {
                     <div className="company-detail__content-form col-xl-8 col-lg-8 col-md-12 col-sm-12">
                       <p className="company-detail__content-title">Company Details</p>
                       <div className='goform-group row'>
-                        <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 company-detail__content-label'>
+                        <div className='col-xl-6 col-lg-6 col-md-12 col-sm-12 company-detail__content-label'>
                           <label htmlFor="companyName" className="form-label goform-label">Company name</label>
                           <input type="text" placeholder='Enter your company name' className="form-control goform-input" id="companyName" aria-describedby="companyNameHelp" />
                         </div>
-                        <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 company-detail__content-label'>
+                        <div className='col-xl-6 col-lg-6 col-md-12 col-sm-12 company-detail__content-label'>
                           <label htmlFor="tradingAs" className="form-label goform-label">Trading as :</label>
                           <input type="text" placeholder='Enter the name' className="form-control goform-input" id="tradingAs" aria-describedby="tradingAs" />
                         </div>
-                        <div className='col-xl-4 col-lg-4 col-md-4 col-sm-12 company-detail__content-label'>
+                        <div className='col-xl-4 col-lg-4 col-md-6 col-sm-12 company-detail__content-label'>
                           <label htmlFor="country" className="form-label goform-label">Country :</label>
                           <select className="form-select goform-select" id="country" aria-label="star rating select">
                             <option value={0}>Choose country</option>
@@ -64,7 +64,7 @@ const companyDetails = () => {
                             <option value={3}>Irak</option>
                           </select>
                         </div>
-                        <div className='col-xl-4 col-lg-4 col-md-4 col-sm-12 company-detail__content-label'>
+                        <div className='col-xl-4 col-lg-4 col-md-6 col-sm-12 company-detail__content-label'>
                           <label htmlFor="currency" className="form-label goform-label">Currency</label>
                           <select className="form-select goform-select" id='currency' aria-label="star rating select">
                             <option value={0}>Choose currency</option>
@@ -73,7 +73,7 @@ const companyDetails = () => {
                             <option value={3}>DInar Irak</option>
                           </select>
                         </div>
-                        <div className='col-xl-4 col-lg-4 col-md-4 col-sm-12 company-detail__content-label'>
+                        <div className='col-xl-4 col-lg-4 col-md-12 col-sm-12 company-detail__content-label'>
                           <label htmlFor="languange" className="form-label goform-label">Language</label>
                           <select className="form-select goform-select" id="languange" aria-label="star rating select">
                             <option value={0}>Choose language</option>
@@ -81,11 +81,11 @@ const companyDetails = () => {
                             <option value={2}>arabic</option>
                           </select>
                         </div>
-                        <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 company-detail__content-label'>
+                        <div className='col-xl-6 col-lg-6 col-md-6 col-sm-12 company-detail__content-label'>
                           <label htmlFor="vatNumber" className="form-label goform-label">VAT Number</label>
                           <input type="text" placeholder='Enter the number' className="form-control goform-input" id="vatNumber" aria-describedby="vatNumberHelp" />
                         </div>
-                        <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 company-detail__content-label'>
+                        <div className='col-xl-6 col-lg-6 col-md-6 col-sm-12 company-detail__content-label'>
                           <label htmlFor="companyRegistrationNumber" className="form-label goform-label">Company Registration Number</label>
                           <input type="text" placeholder='Enter your company name' className="form-control goform-input" id="companyRegistrationNumber" aria-describedby="companyRegistrationNumberHelp" />
                         </div>

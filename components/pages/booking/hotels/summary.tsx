@@ -14,10 +14,11 @@ const HotelBookingSummary = (props: HotelBookingSummaryProps) => {
     <div className="booking-hotel__summary">
       <div className="booking-hotel__summary-title">Booking Details</div>
       <div className="booking-hotel__summary-preview">
-        {data.hotel_photo
-          ? <img src={data.hotel_photo[0].photo} alt="Uploaded" className="booking-hotel__summary-preview-image" style={{ width: '104px', height: '104px' }} />
-          : <BlurPlaceholderImage className="booking-hotel__summary-preview-image" src={data.hotel_photo[0]} alt="Choosed Hotel" width={92} height={92} />}
-
+        {!!data.hotel_photo.length ?
+          (
+            <BlurPlaceholderImage src={data.hotel_photo[0].photo} alt="Uploaded" className="booking-hotel__summary-preview-image" style={{ width: '104px', height: '104px' }} />
+          ) : (
+            <BlurPlaceholderImage className="booking-hotel__summary-preview-image" src={Images.Placeholder} alt="Choosed Hotel" width={92} height={92} />)}
         <div className="booking-hotel__summary-preview-content">
           <div className="booking-hotel__summary-preview-content-title">{data.property_name}</div>
           <div className="booking-hotel__summary-preview-content-desc">{data.hotel_layout[0].room_type}</div>
