@@ -96,11 +96,11 @@ export default function PartnerHotel() {
       status: 0,
       show_per_page: itemsPerPage
     };
-    const payloadNotActive = {
+    const payloadActive = {
       status: 1,
       show_per_page: itemsPerPage
     };
-    const payloadActive = {
+    const payloadNotActive = {
       status: 2,
       show_per_page: itemsPerPage
     };
@@ -128,6 +128,12 @@ export default function PartnerHotel() {
         'Not Active': formatHotelData(dataNotActive.data.data),
         'Declined': formatHotelData(dataDeclined.data.data),
       };
+
+      console.log('All: ', dataAll.data.data)
+      console.log('Need Review: ', dataNeedReview.data.data)
+      console.log('Active: ', dataActive.data.data)
+      console.log('Not Active: ', dataNotActive.data.data)
+      
 
       // Calculate the total number of pages based on the total count and items per page
       const totalCount = dataAll.data.total; // You can choose any of the data objects; they should have the same total count.
@@ -170,7 +176,9 @@ export default function PartnerHotel() {
   }
 
 
-
+  console.log('hotel: ', tabs);
+  console.log('selected tabs: ', selectedTab);
+  
 
   return (
 
@@ -249,9 +257,20 @@ export default function PartnerHotel() {
                     </tr>
                   </thead>
                   <tbody>
-                    {tabs[selectedTab].map((hotel, index) => (
-                      <PartnerList {...hotel} key={index} />
-                    ))}
+                    {
+                      tabs[selectedTab].length > 0 ? (
+                        tabs[selectedTab].map((hotel, index) => (
+                          <PartnerList {...hotel} key={index} />
+                        ))
+                      ) : (
+                        <tr className="admin-partner__table-list">
+                          <td>
+                            There is no data
+                          </td>
+                        </tr>
+                      )
+                    }
+                    
                   </tbody>
                 </table>
               </div>
@@ -509,7 +528,6 @@ interface PartnerListProps {
 const PartnerList = (props: PartnerListProps) => {
   const { number, id, businessName, ownerName, location, type, status, lastActive, linkURL } = props
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
-
 
   return (
     <tr className="admin-partner__table-list">
