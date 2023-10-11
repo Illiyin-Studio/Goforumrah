@@ -93,7 +93,7 @@ export default function PartnerHotel() {
       show_per_page: itemsPerPage
     };
     const payloadNeedReview = {
-      status: 0,
+      status: "0",
       show_per_page: itemsPerPage
     };
     const payloadActive = {
@@ -264,7 +264,7 @@ export default function PartnerHotel() {
                         ))
                       ) : (
                         <tr className="admin-partner__table-list">
-                          <td>
+                          <td colSpan={8} className="text-center">
                             There is no data
                           </td>
                         </tr>
