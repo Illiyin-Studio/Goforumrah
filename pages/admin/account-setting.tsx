@@ -203,7 +203,6 @@ const ContentChangePassword = () => {
   const router = useRouter()
   const { data: session, status } = useSession()
   const user_id = (status === 'authenticated' || session) ? Number(session.user.id) : null;
-  console.log('user: ', user_id);
   
 
 
@@ -239,8 +238,6 @@ const ContentChangePassword = () => {
       const {ok, error} = await callAPI(`/admin/store`, 'POST', {"id_admin": user_id, "password": newPassword}, true)
 
       if (ok) {
-        console.log('New Password: ', newPassword);
-        console.log('Confirm Password: ', confirmNewPassword);  
         router.push('/admin/account-setting')
         setNewPassword('')
         setConfirmNewPassword('')
