@@ -19,13 +19,26 @@ const MyBooking = () => {
   const [loading, setLoading] = useState<boolean>(true)
   const [mystiflyBookings, setMystiflyBookings] = useState<any[]>([])
   // TODO: Get the mystifly MFRef IDs from our database
-  const [mystiflyBookingIDs, setMystiflyBookingIDs] = useState<string[]>(['MF24151823'])
+  const [mystiflyBookingIDs, setMystiflyBookingIDs] = useState<string[]>([])
   const [hotelBookings, setHotelBookings] = useState<any[]>([])
   const [carBookings, setCarBookings] = useState<any[]>([])
   const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled']
   const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false)
   const [showSortDropdown, setShowSortDropdown] = useState<boolean>(false)
 
+  useEffect(() => {
+    setLoading(true)
+
+    if (!(status === 'authenticated') || !session) return
+
+    (async () => {
+      const { ok, data, error } = await callAPI('/flight-booking/show', 'POST', { id_customer: session.user.id }, true)
+
+      if (ok && data) {
+        setMystiflyBookingIDs(data.map(item => item?.mfref).filter(value => value))
+      }
+    })()
+  }, [status])
 
   useEffect(() => {
     setLoading(true)
