@@ -17,12 +17,15 @@ export default function Reservation() {
   // Retrive Data from API
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [hotelBusinessID, sethotelBusinessID] = useState(null);
+
   const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled'];
 
   const [showDateInDropdown, setShowDateInDropdown] = useState<boolean>(false)
   const [showDateOutDropdown, setShowDateOutDropdown] = useState<boolean>(false)
   const [dateIn, setDateIn] = useState<Date>(null)
   const [dateOut, setDateOut] = useState<Date>(null)
+
 
   const [tabs, setTabs] = useState({
     'Reservation': [
@@ -51,12 +54,48 @@ export default function Reservation() {
   }
 
   const { data: session, status } = useSession();
-  const id_hotel = (status === 'authenticated' || session) ? Number(session.user.id) : null
+  const id_user = (status === 'authenticated' || session) ? Number(session.user.id) : null
+  const id_hotel = hotelBusinessID;
+  // console.log(id_user)
+  // console.log(id_hotel)
 
+  // Fetch Data Hotel Business
+  useEffect(() => {
+    const fetchDataHotelBusiness = async () => {
+      const payload = {
+        id_hotel_business: id_user
+      }
+
+      try {
+        const { status, data, ok, error } = await callAPI('/hotel/list-property', 'POST', payload, true)
+        console.log('Hotel List property : ', data)
+        console.log('User Id : ', id_user)
+        console.log('Id Hotel Business : ', id_hotel)
+        // console.log(data[0].id_hotel) // Error Causes
+        if (data) {
+          // data.map(hotel => (
+          //   console.log(hotel.id_hotel)
+          //   // sethotelBusinessID(hotel.id_hotel)
+          // ))
+          console.log(data)
+        };
+        setLoading(false);
+      } catch (error) {
+        setError(error);
+        console.log('Error : ', error);
+        setLoading(false);
+      }
+    };
+    fetchDataHotelBusiness();
+    console.log('Updated Id Hotel Business : ', hotelBusinessID);
+
+  }, []);
+
+  // Fetch Data Departure
   useEffect(() => {
     const fetchDataDeparture = async () => {
       const payload = {
-        id_hotel: id_hotel,
+        id_hotel: 37,
         reservation_type: null,
         date_from: "2023-01-01",
         date_to: "2023-12-31",
@@ -64,6 +103,7 @@ export default function Reservation() {
       }
 
       try {
+        // Requires a user_id reference for the endpoint below
         const { status, data, ok, error } = await callAPI('/hotel-business-reservation/show', 'POST', payload, true)
         console.log(status, data, ok, error)
         if (data) {

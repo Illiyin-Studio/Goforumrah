@@ -156,9 +156,18 @@ const HotelDetailsImagery = (props: HotelDetailsImageryProps) => {
     <div className="hotel-details__imagery">
       <BlurPlaceholderImage className="hotel-details__imagery-featured" src={firstPhoto ?? hotelImagery1} alt="Trending City" width={644} height={468} />
       <div className="hotel-details__imagery-src">
-        {restPhotos.map((photo, index) => (
-          <BlurPlaceholderImage key={index} src={photo?.photo} alt="Trending City" width={230} height={230} />
-        ))}
+        {!!restPhotos.length ? (
+          restPhotos.map((photo, index) => (
+            <BlurPlaceholderImage key={index} src={photo?.photo} alt="Trending City" width={230} height={230} />
+          ))
+        ) : (
+          <>
+            <BlurPlaceholderImage src={Images.Placeholder} alt="Trending City" width={230} height={230} />
+            <BlurPlaceholderImage src={Images.Placeholder} alt="Trending City" width={230} height={230} />
+            <BlurPlaceholderImage src={Images.Placeholder} alt="Trending City" width={230} height={230} />
+            <BlurPlaceholderImage src={Images.Placeholder} alt="Trending City" width={230} height={230} />
+          </>
+        )}
       </div>
     </div>
   )
@@ -238,7 +247,7 @@ interface HotelDetailsDescriptionProps {
 }
 const HotelDetailsDescription = (props: HotelDetailsDescriptionProps) => {
   const [showMore, setShowMore] = useState(false);
-  
+
   const { hotel_facilities } = props;
   const facilitiesArray = hotel_facilities?.facilities.split(',').slice(0, 3);
   const { description } = props
@@ -255,16 +264,16 @@ const HotelDetailsDescription = (props: HotelDetailsDescriptionProps) => {
       <div className="hotel-details__desc-left">
         <p className="hotel-details__desc-left-title">Description</p>
         <p className="hotel-details__desc-left-description">
-        {description ? (
-          displayedDescription
-        ) : (
-          "There is no description about this hotel"
-        )}
-        {description && (
-          <span onClick={handleReadMore} className="hotel-details__desc-left-description--button">
-            {showMore ? 'Read Less' : 'Read More'}
-          </span>
-        )}
+          {description ? (
+            displayedDescription
+          ) : (
+            "There is no description about this hotel"
+          )}
+          {description && (
+            <span onClick={handleReadMore} className="hotel-details__desc-left-description--button">
+              {showMore ? 'Read Less' : 'Read More'}
+            </span>
+          )}
 
         </p>
 
@@ -400,7 +409,7 @@ const HotelDetailsLocation = (props: HotelDetailsLocationProps) => {
   return (
     <div className="hotel-details__location">
       <h4>Location</h4>
-      <iframe src={`https://www.google.com/maps?q=${props.hotel_name}&output=embed`} width="1200" height="330" loading="lazy"></iframe>
+      <iframe src={`https://www.google.com/maps?q=${props.hotel_name}&output=embed`} height="330" loading="lazy"></iframe>
       <div className="hotel-details__location-details">
         <div className="hotel-details__location-details-header">
           <p className="hotel-details__location-details-name">{props.city}, {props.country}</p>
@@ -555,7 +564,7 @@ const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
                     <span onClick={() => setShowMoreRooms(2)} className="hotel-details__room-item-link">
                       Show less room
                       <span style={{ transform: 'rotate(180deg)' }}>
-                        <SVGIcon src={Icons.ArrowDown} width={20} height={20}/>
+                        <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
                       </span>
                     </span>
                   )}

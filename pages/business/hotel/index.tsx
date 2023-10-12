@@ -87,7 +87,7 @@ export default function Dashboard() {
   useEffect(() => {
     const fetchDataDeparture = async () => {
       const payload = {
-        id_hotel: 1,
+        id_hotel: 37,
         reservation_type: null,
         date_from: "2023-01-01",
         date_to: "2023-12-31",
