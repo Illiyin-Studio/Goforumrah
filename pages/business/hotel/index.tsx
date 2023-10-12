@@ -78,6 +78,11 @@ export default function Dashboard() {
   const [stayoverDataLength, setStayoverDataLength] = useState()
   const [filteredData, setFilteredData] = useState('Today')
 
+  const [currentPage, setCurrentPage] = useState(1)
+  const [postPerPage] = useState(10)
+  const indexOfLastPost = currentPage * postPerPage
+  const indexOfFirstPost = indexOfLastPost - postPerPage
+
   useEffect(() => {
     const fetchData = async () => {
 
@@ -91,17 +96,15 @@ export default function Dashboard() {
           filterStartDate = moment().startOf('month').format('YYYY-MM-DD');
           filterEndDate = moment().endOf('month').format('YYYY-MM-DD');
         } else {
-          filterStartDate = null
-          filterEndDate = null
+          filterStartDate = moment().format('YYYY-MM-DD')
+          filterEndDate = moment().format('YYYY-MM-DD')
         }
 
-        console.log('Start Date : ', filterStartDate);
-        console.log('End Date : ', filterEndDate);
+        const { status: statusDeparture, data: dataDeparture, ok: okDeparture, error: errorDeparture } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': 6, 'reservation_type': 1, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
+        const { status: statusArrival, data: dataArrival, ok: okArrival, error: errorArrival } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': 6, 'reservation_type': 2, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
+        const { status: statusStayover, data: dataStayover, ok: okStayover, error: errorStayover } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': 6, 'reservation_type': 3, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
+        const { status: statusLatest, data: dataLatest, ok: okLatest, error: errorLatest } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': 6, 'reservation_type': null, 'date_from': null, 'date_to': null }, true)
 
-
-        const { status: statusDeparture, data: dataDeparture, ok: okDeparture, error: errorDeparture } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': 6, 'reservation_type': 1 }, true)
-        const { status: statusArrival, data: dataArrival, ok: okArrival, error: errorArrival } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': 6, 'reservation_type': 2 }, true)
-        const { status: statusStayover, data: dataStayover, ok: okStayover, error: errorStayover } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': 6, 'reservation_type': null, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
 
         if (dataDeparture && dataArrival && dataStayover) {
           setDepartureDataLength(dataDeparture.length)   // set departure data length
@@ -147,16 +150,15 @@ export default function Dashboard() {
           };
 
           const updatedLatestBooking = {
-            'data': dataStayover.map(item => ({
+            'data': dataLatest.map(item => ({
               CustomerName: item?.guest_fullname,
               night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
               room: item?.room_type,
               checkin: formatDateString(item?.checkin),
               checkout: formatDateString(item?.checkout),
               status: bookingStatus[item?.status] || 'Unknown'
-
-              // CustomerName: 'Guy Hawkins', night: '1 Nights', room: '5 Bedroom', checkin: '8 Dec 2021', checkout: '9 Dec 2021', status: 'Confirmed'
-            })),
+            }))
+              .slice(0, 5)
           };
 
           setTabs(updatedTabs); // Set the updated tabs object
@@ -172,6 +174,14 @@ export default function Dashboard() {
     fetchData()
   }, [filteredData]);
 
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedTab]);
+
+  const currentFilteredBlogs = tabs[selectedTab].slice(indexOfFirstPost, indexOfLastPost)
+
+  console.log('Data : ', latestBooking);
+
   if (loading) {
     return <div>Loading...</div>;
   }
@@ -181,8 +191,6 @@ export default function Dashboard() {
       notFound: true,
     }
   }
-
-  console.log('Filtered : ', filteredData);
 
   return (
     <Layout>
@@ -242,56 +250,8 @@ export default function Dashboard() {
               </div>
             </div>
 
-            {selectedTab === 'Departure' && tabs[selectedTab].map((departure, index) => (
+            {selectedTab === 'Departure' && currentFilteredBlogs.map((departure, index) => (
               <div key={index} className="">
-                <div className="admin-business__card-wrapper">
-                  <div className="admin-business__card-heading-wrapper">
-                    <a className="admin-business__card collapsed" data-bs-toggle="collapse" href="#Departure" role="button" aria-expanded="false" aria-controls="Departure">
-                      <div className="admin-business__card-header-wrapper">
-                        <div className="admin-business__card-header-info">
-                          <BlurPlaceholderImage className="admin-business__card-header-info-image" src={Images.Placeholder} alt="Review Image" width={24} height={24} />
-                          <p>Guy Hawkins</p>
-                        </div>
-                        <div className="admin-business__card-header-info-desc">
-                          <p className="admin-business__card-header-info-desc">#12029283</p>
-                          <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
-                        </div>
-                      </div>
-                    </a>
-                  </div>
-                  <div className="admin-business__special collapse" id="Departure">
-                    <div className="admin-business__special-location">
-                      <div className="admin-business__special-location-title">
-                        <p className="admin-business__special-location-desc">Type</p>
-                        <div className="admin-business__special-location-info">
-                          <p>1 Nights</p>
-                          <p>5 Bedroom</p>
-                        </div>
-                      </div>
-                      <div className="admin-business__special-location-title">
-                        <p className="admin-business__special-location-desc">Order Date</p>
-                        <div className="admin-business__special-location-value">
-                          <p>31 October</p>
-                        </div>
-                      </div>
-                      <div className="admin-business__special-location-title">
-                        <p className="admin-business__special-location-desc">Address</p>
-                        <div className="admin-business__special-location-value">
-                          <p>7 Des 2021 - 8 Des 2021</p>
-                        </div>
-                      </div>
-                      <div className="admin-business__special-location-title">
-                        <p className="admin-business__special-location-desc">Total</p>
-                        <div className="admin-business__special-location-value">
-                          <p>$ 100.00</p>
-                        </div>
-                      </div>
-                      <button type="button" className="admin-business__special-location-btn btn btn-md btn-outline-success">
-                        See Details
-                      </button>
-                    </div>
-                  </div>
-                </div>
                 <div className="admin-business__departure">
                   <div className="admin-business__departure-img">
                     <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
@@ -335,57 +295,8 @@ export default function Dashboard() {
               </div>
             ))}
 
-            {selectedTab === 'Arrival' && tabs[selectedTab].map((arrival, index) => (
+            {selectedTab === 'Arrival' && currentFilteredBlogs.map((arrival, index) => (
               <div key={index} className="">
-                <div className="admin-business__card-wrapper">
-                  <div className="admin-business__card-heading-wrapper">
-                    <a className="admin-business__card collapsed" data-bs-toggle="collapse" href="#Departure" role="button" aria-expanded="false" aria-controls="Departure">
-                      <div className="admin-business__card-header-wrapper">
-                        <div className="admin-business__card-header-info">
-                          <BlurPlaceholderImage className="admin-business__card-header-info-image" src={Images.Placeholder} alt="Review Image" width={24} height={24} />
-                          <p>Guy Hawkins</p>
-                        </div>
-                        <div className="admin-business__card-header-info-desc">
-                          <p className="admin-business__card-header-info-desc">#12029283</p>
-                          <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
-                        </div>
-                      </div>
-                    </a>
-                  </div>
-                  <div className="admin-business__special collapse" id="Departure">
-                    <div className="admin-business__special-location">
-                      <div className="admin-business__special-location-title">
-                        <p className="admin-business__special-location-desc">Type</p>
-                        <div className="admin-business__special-location-info">
-                          <p>1 Nights</p>
-                          <p>5 Bedroom</p>
-                        </div>
-                      </div>
-                      <div className="admin-business__special-location-title">
-                        <p className="admin-business__special-location-desc">Order Date</p>
-                        <div className="admin-business__special-location-value">
-                          <p>31 October</p>
-
-                        </div>
-                      </div>
-                      <div className="admin-business__special-location-title">
-                        <p className="admin-business__special-location-desc">Address</p>
-                        <div className="admin-business__special-location-value">
-                          <p>7 Des 2021 - 8 Des 2021</p>
-                        </div>
-                      </div>
-                      <div className="admin-business__special-location-title">
-                        <p className="admin-business__special-location-desc">Total</p>
-                        <div className="admin-business__special-location-value">
-                          <p>$ 100.00</p>
-                        </div>
-                      </div>
-                      <button type="button" className="admin-business__special-location-btn btn btn-md btn-outline-success">
-                        See Details
-                      </button>
-                    </div>
-                  </div>
-                </div>
                 <div className="admin-business__arrival">
                   <div className="admin-business__arrival-header--wrapper">
                     <div className="admin-business__arrival-img">
@@ -432,50 +343,8 @@ export default function Dashboard() {
               </div>
             ))}
 
-            {selectedTab === 'StayOver' && tabs[selectedTab].map((departure, index) => (
+            {selectedTab === 'StayOver' && currentFilteredBlogs.map((departure, index) => (
               <div key={index} className="">
-                <div className="admin-business__card-wrapper">
-                  <div className="admin-business__card-heading-wrapper">
-                    <a className="admin-business__card collapsed" data-bs-toggle="collapse" href="#LatestBusiness1" role="button" aria-expanded="false" aria-controls="LatestBusiness1">
-                      <div className="admin-business__card-header-wrapper">
-                        <div className="admin-business__card-header-info">
-                          <BlurPlaceholderImage className="admin-business__card-header-info-image" src={Images.Placeholder} alt="Review Image" width={24} height={24} />
-                          <p>Guy Hawkins</p>
-                        </div>
-                        <div className="admin-business__card-header-info-desc">
-                          <p className="admin-business__card-header-info-desc">#12029283</p>
-                          <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
-                        </div>
-                      </div>
-                    </a>
-                  </div>
-                  <div className="admin-business__special collapse" id="LatestBusiness1">
-                    <div className="admin-business__special-location">
-                      <div className="admin-business__special-location-title">
-                        <p className="admin-business__special-location-desc">Check-in</p>
-                        <div className="admin-business__special-location-value">
-                          <p>8 Des 2021</p>
-
-                        </div>
-                      </div>
-                      <div className="admin-business__special-location-title">
-                        <p className="admin-business__special-location-desc">Check-out</p>
-                        <div className="admin-business__special-location-value">
-                          <p>8 Des 2021</p>
-                        </div>
-                      </div>
-                      <div className="admin-business__special-location-title">
-                        <p className="admin-business__special-location-desc">Status</p>
-                        <div className="admin-business__special-location-value">
-                          <div className="admin-latest-business__content-status admin-latest-business__content-status--confirmed">Confirmed</div>
-                        </div>
-                      </div>
-                      <button type="button" className="admin-business__special-location-btn btn btn-md btn-outline-success">
-                        See Details
-                      </button>
-                    </div>
-                  </div>
-                </div>
                 <div className="admin-business__departure">
                   <div className="admin-business__departure-img">
                     <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
@@ -526,19 +395,10 @@ export default function Dashboard() {
               </div>
             ))}
 
-            <div className="pagination">
-              <button type="button" className="pagination__button pagination__button--arrow">
-                <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
-              </button>
-              <button type="button" className="pagination__button active">1</button>
-              <button type="button" className="pagination__button">2</button>
-              <button type="button" className="pagination__button">3</button>
-              <button type="button" className="pagination__button">...</button>
-              <button type="button" className="pagination__button">12</button>
-              <button type="button" className="pagination__button pagination__button--arrow">
-                <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
-              </button>
-            </div>
+            {!!tabs[selectedTab].length
+              ? <Pagination data={tabs[selectedTab]} currentPage={currentPage} postPerPage={postPerPage} setCurrentPage={setCurrentPage} />
+              : ''
+            }
           </div>
         </div>
 
@@ -552,136 +412,7 @@ export default function Dashboard() {
             </Link>
           </div>
           <div className="admin-latest-business">
-            <div className="admin-business__card-wrapper">
-              <div className="admin-business__card-heading-wrapper">
-                <a className="admin-business__card collapsed" data-bs-toggle="collapse" href="#LatestBusiness1" role="button" aria-expanded="false" aria-controls="LatestBusiness1">
-                  <div className="admin-business__card-header-wrapper">
-                    <div className="admin-business__card-header-info">
-                      <BlurPlaceholderImage className="admin-business__card-header-info-image" src={Images.Placeholder} alt="Review Image" width={24} height={24} />
-                      <p>Guy Hawkins</p>
-                    </div>
-                    <div className="admin-business__card-header-info-desc">
-                      <p className="admin-business__card-header-info-desc">#12029283</p>
-                      <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
-                    </div>
-                  </div>
-                </a>
-              </div>
-              <div className="admin-business__special collapse" id="LatestBusiness1">
-                <div className="admin-business__special-location">
-                  <div className="admin-business__special-location-title">
-                    <p className="admin-business__special-location-desc">Check-in</p>
-                    <div className="admin-business__special-location-value">
-                      <p>8 Des 2021</p>
-
-                    </div>
-                  </div>
-                  <div className="admin-business__special-location-title">
-                    <p className="admin-business__special-location-desc">Check-out</p>
-                    <div className="admin-business__special-location-value">
-                      <p>8 Des 2021</p>
-                    </div>
-                  </div>
-                  <div className="admin-business__special-location-title">
-                    <p className="admin-business__special-location-desc">Status</p>
-                    <div className="admin-business__special-location-value">
-                      <div className="admin-latest-business__content-status admin-latest-business__content-status--confirmed">Confirmed</div>
-                    </div>
-                  </div>
-                  <button type="button" className="admin-business__special-location-btn btn btn-md btn-outline-success">
-                    See Details
-                  </button>
-                </div>
-              </div>
-            </div>
-            <div className="admin-business__card-wrapper">
-              <div className="admin-business__card-heading-wrapper">
-                <a className="admin-business__card collapsed" data-bs-toggle="collapse" href="#LatestBusiness2" role="button" aria-expanded="false" aria-controls="LatestBusiness2">
-                  <div className="admin-business__card-header-wrapper">
-                    <div className="admin-business__card-header-info">
-                      <BlurPlaceholderImage className="admin-business__card-header-info-image" src={Images.Placeholder} alt="Review Image" width={24} height={24} />
-                      <p>Guy Hawkins</p>
-                    </div>
-                    <div className="admin-business__card-header-info-desc">
-                      <p className="admin-business__card-header-info-desc">#12029283</p>
-                      <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
-                    </div>
-                  </div>
-                </a>
-              </div>
-              <div className="admin-business__special collapse" id="LatestBusiness2">
-                <div className="admin-business__special-location">
-                  <div className="admin-business__special-location-title">
-                    <p className="admin-business__special-location-desc">Check-in</p>
-                    <div className="admin-business__special-location-value">
-                      <p>8 Des 2021</p>
-
-                    </div>
-                  </div>
-                  <div className="admin-business__special-location-title">
-                    <p className="admin-business__special-location-desc">Check-out</p>
-                    <div className="admin-business__special-location-value">
-                      <p>8 Des 2021</p>
-                    </div>
-                  </div>
-                  <div className="admin-business__special-location-title">
-                    <p className="admin-business__special-location-desc">Status</p>
-                    <div className="admin-business__special-location-value">
-                      <div className="admin-latest-business__content-status admin-latest-business__content-status--confirmed">Confirmed</div>
-                    </div>
-                  </div>
-                  <button type="button" className="admin-business__special-location-btn btn btn-md btn-outline-success">
-                    See Details
-
-                  </button>
-                </div>
-              </div>
-            </div>
-            <div className="admin-business__card-wrapper">
-              <div className="admin-business__card-heading-wrapper">
-                <a className="admin-business__card collapsed" data-bs-toggle="collapse" href="#LatestBusiness3" role="button" aria-expanded="false" aria-controls="LatestBusiness3">
-                  <div className="admin-business__card-header-wrapper">
-                    <div className="admin-business__card-header-info">
-                      <BlurPlaceholderImage className="admin-business__card-header-info-image" src={Images.Placeholder} alt="Review Image" width={24} height={24} />
-                      <p>Guy Hawkins</p>
-                    </div>
-                    <div className="admin-business__card-header-info-desc">
-                      <p className="admin-business__card-header-info-desc">#12029283</p>
-                      <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
-                    </div>
-                  </div>
-                </a>
-              </div>
-              <div className="admin-business__special collapse" id="LatestBusiness3">
-                <div className="admin-business__special-location">
-                  <div className="admin-business__special-location-title">
-                    <p className="admin-business__special-location-desc">Check-in</p>
-                    <div className="admin-business__special-location-value">
-                      <p>8 Des 2021</p>
-
-                    </div>
-                  </div>
-                  <div className="admin-business__special-location-title">
-                    <p className="admin-business__special-location-desc">Check-out</p>
-                    <div className="admin-business__special-location-value">
-                      <p>8 Des 2021</p>
-                    </div>
-                  </div>
-                  <div className="admin-business__special-location-title">
-                    <p className="admin-business__special-location-desc">Status</p>
-                    <div className="admin-business__special-location-value">
-                      <div className="admin-latest-business__content-status admin-latest-business__content-status--confirmed">Confirmed</div>
-                    </div>
-                  </div>
-                  <button type="button" className="admin-business__special-location-btn btn btn-md btn-outline-success">
-                    See Details
-                  </button>
-                </div>
-              </div>
-            </div>
-
             {latestBooking['data'].map((data, index) => (
-              console.log(data),
               <div className="admin-latest-business__content" key={index}>
                 <div className="admin-latest-business__content-img">
                   <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
@@ -746,23 +477,45 @@ export default function Dashboard() {
                 </div>
               </div>
             ))}
-            <div className="pagination">
-              <button type="button" className="pagination__button pagination__button--arrow">
-                <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
-              </button>
-              <button type="button" className="pagination__button active">1</button>
-              <button type="button" className="pagination__button">2</button>
-              <button type="button" className="pagination__button">3</button>
-              <button type="button" className="pagination__button">...</button>
-              <button type="button" className="pagination__button">12</button>
-              <button type="button" className="pagination__button pagination__button--arrow">
-                <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
-              </button>
-            </div>
           </div>
         </div>
       </InnerLayout>
     </Layout>
+  )
+}
+
+const Pagination = ({ currentPage, setCurrentPage, data, postPerPage }) => {
+
+  const pageCounts = Math.ceil(data.length / postPerPage)
+
+  return (
+    <nav aria-label="Page navigation example">
+      <div className="search-transfer__pagination">
+        <div className="pagination">
+          <button type="button"
+            onClick={() => currentPage > 1 && setCurrentPage(currentPage - 1)}
+            className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(90deg)', cursor: currentPage === 1 ? 'default' : 'pointer' }}>
+            <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
+          </button>
+          {Array.from({ length: pageCounts }, (_, i) => i + 1).map((number) => {
+            const isCloseToCurrent = number >= currentPage - 2 && number <= currentPage + 2
+            const hasMoreOnLeft = number !== 1 && number === currentPage - 3
+            const hasMoreOnRight = number !== pageCounts && number === currentPage + 3
+            const isFirst = number === 1
+            const isLast = number === pageCounts
+
+            const isVisible = isCloseToCurrent || hasMoreOnLeft || hasMoreOnRight || isFirst || isLast
+
+            return isVisible && (
+              <button key={number} onClick={() => !(hasMoreOnLeft || hasMoreOnRight) && setCurrentPage(number)} type="button" className={`pagination__button ${number === currentPage ? 'active' : ''}`} style={{ cursor: hasMoreOnLeft || hasMoreOnRight ? 'default' : 'pointer' }}>{(hasMoreOnLeft || hasMoreOnRight) ? '...' : number}</button>
+            )
+          })}
+          <button type="button" onClick={() => currentPage < pageCounts && setCurrentPage(currentPage + 1)} className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(-90deg)', cursor: currentPage === pageCounts ? 'default' : 'pointer' }}>
+            <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
+          </button>
+        </div>
+      </div>
+    </nav>
   )
 }
 
