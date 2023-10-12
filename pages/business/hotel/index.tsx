@@ -12,8 +12,8 @@ import { getSession } from "next-auth/react"
 import { callAPI } from "@/lib/axiosHelper"
 import { log } from "console"
 
-export default function Dashboard() {
-
+export default function Dashboard({propertyHotel}) {
+  const [propertyHotelData, setPropertyHotelData] = useState(null);
 
   const router = useRouter();
   // Retrive Data from API
@@ -83,6 +83,17 @@ export default function Dashboard() {
   const [departureDataLength, setDepartureDataLength] = useState()
   const [arrivalDataLength, setArrivalDataLength] = useState()
   const [stayoverDataLength, setStayoverDataLength] = useState()
+  
+
+  useEffect(() => {
+    if (propertyHotel) {
+      // Assuming propertyHotel is an array
+      const lastIndex = propertyHotel.length - 1;
+      if (lastIndex >= 0) {
+        setPropertyHotelData(propertyHotel[lastIndex]);
+      }
+    }
+  }, [propertyHotel]);
 
   useEffect(() => {
     const fetchDataDeparture = async () => {
@@ -96,7 +107,7 @@ export default function Dashboard() {
 
       try {
         const { status, data, ok, error } = await callAPI('/hotel-business-reservation/show', 'POST', payload, true)
-        console.log(status, data, ok, error)
+        // console.log(status, data, ok, error)
         if (data) {
           setDepartureDataLength(data.length)   // set departure data length
           setArrivalDataLength(data.length)     // set arrival data length
@@ -174,9 +185,12 @@ export default function Dashboard() {
       notFound: true,
     }
   }
+
+  console.log("propertyHotel : ",propertyHotel)
+  console.log("propertyHotelData : ",propertyHotelData)
   return (
     <Layout>
-      <InnerLayout>
+      <InnerLayout propertyHotel={propertyHotelData}>
         <div className="container container-dashboard">
           <div className="admin-business__top-header">
             <div className="admin-business__top-header-wrapper">
@@ -670,7 +684,7 @@ export default function Dashboard() {
             </div>
 
             {latestBooking['data'].map((data, index) => (
-              console.log(data),
+              // console.log(data),
               <div className="admin-latest-business__content" key={index}>
                 <div className="admin-latest-business__content-img">
                   <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
@@ -761,7 +775,9 @@ export const getServerSideProps = async (ctx) => {
   const { ok, data } = await callAPI('/hotel/list-property', 'POST', { id_hotel_business: session?.user?.id }, true)
 
   if (ok && data?.length) {
-    return { props: {} }
+    return { props: {
+      propertyHotel: data
+    } }
   } else {
     return {
       redirect: {
