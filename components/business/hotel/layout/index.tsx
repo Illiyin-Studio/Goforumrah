@@ -14,10 +14,10 @@ const Layout = (props: IProps) => {
   return (
     <>
       <div className="admin-layout">
-        <Header propertyHotel={props.propertyHotel} />
+        <Header propertyHotel={props?.propertyHotel} />
         <Sidebar />
         <div className="admin-layout__content-guest-review">
-          {props.children}
+          {props?.children}
         </div>
       </div>
     </>

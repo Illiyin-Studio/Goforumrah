@@ -12,7 +12,7 @@ import { getSession } from "next-auth/react"
 import { callAPI } from "@/lib/axiosHelper"
 import { log } from "console"
 
-export default function Dashboard({propertyHotel}) {
+export default function Dashboard({ propertyHotel }) {
   const [propertyHotelData, setPropertyHotelData] = useState(null);
 
   const router = useRouter();
@@ -83,7 +83,7 @@ export default function Dashboard({propertyHotel}) {
   const [departureDataLength, setDepartureDataLength] = useState()
   const [arrivalDataLength, setArrivalDataLength] = useState()
   const [stayoverDataLength, setStayoverDataLength] = useState()
-  
+
 
   useEffect(() => {
     if (propertyHotel) {
@@ -186,8 +186,8 @@ export default function Dashboard({propertyHotel}) {
     }
   }
 
-  console.log("propertyHotel : ",propertyHotel)
-  console.log("propertyHotelData : ",propertyHotelData)
+  console.log("propertyHotel : ", propertyHotel)
+  console.log("propertyHotelData : ", propertyHotelData)
   return (
     <Layout>
       <InnerLayout propertyHotel={propertyHotelData}>
@@ -775,9 +775,11 @@ export const getServerSideProps = async (ctx) => {
   const { ok, data } = await callAPI('/hotel/list-property', 'POST', { id_hotel_business: session?.user?.id }, true)
 
   if (ok && data?.length) {
-    return { props: {
-      propertyHotel: data
-    } }
+    return {
+      props: {
+        propertyHotel: data
+      }
+    }
   } else {
     return {
       redirect: {
