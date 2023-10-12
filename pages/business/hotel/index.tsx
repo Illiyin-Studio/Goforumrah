@@ -84,6 +84,10 @@ export default function Dashboard({ propertyHotel }) {
   const [arrivalDataLength, setArrivalDataLength] = useState()
   const [stayoverDataLength, setStayoverDataLength] = useState()
 
+  const lastIndex = propertyHotel.length - 1;
+  const id_hotel = propertyHotel[lastIndex];
+  // console.log('last index  : ', propertyHotel.length - 1)
+  // console.log('Id Hotel : ', id_hotel)
 
   useEffect(() => {
     if (propertyHotel) {
@@ -98,7 +102,7 @@ export default function Dashboard({ propertyHotel }) {
   useEffect(() => {
     const fetchDataDeparture = async () => {
       const payload = {
-        id_hotel: 37,
+        id_hotel: id_hotel,
         reservation_type: null,
         date_from: "2023-01-01",
         date_to: "2023-12-31",
@@ -107,7 +111,6 @@ export default function Dashboard({ propertyHotel }) {
 
       try {
         const { status, data, ok, error } = await callAPI('/hotel-business-reservation/show', 'POST', payload, true)
-        // console.log(status, data, ok, error)
         if (data) {
           setDepartureDataLength(data.length)   // set departure data length
           setArrivalDataLength(data.length)     // set arrival data length
