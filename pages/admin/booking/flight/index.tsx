@@ -25,7 +25,6 @@ export default function BookingHotel() {
 
   const [loading, setLoading] = useState<boolean>(true)
   const [data, setData] = useState<any[]>([])
-  // TODO: Get the mystifly MFRef IDs from our database
   const [mystiflyBookingIDs, setMystiflyBookingIDs] = useState<{ name: string, MFRef: string }[]>([])
 
   const [currentPage, setCurrentPage] = useState<number>(1)
@@ -36,7 +35,7 @@ export default function BookingHotel() {
     if (!(status === 'authenticated') || !session) return
 
     (async () => {
-      const { ok, data, error } = await callAPI('/flight-booking/show', 'POST', { id_customer: session.user.id }, true)
+      const { ok, data, error } = await callAPI('/flight-booking/show', 'POST', { sort: 1 }, true)
 
       if (ok && data) {
         setMystiflyBookingIDs(data.map(item => ({ name: item?.fullname, MFRef: item?.mfref })).filter(value => value))

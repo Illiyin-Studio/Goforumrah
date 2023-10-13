@@ -11,8 +11,12 @@ import DropdownMenu from "@/components/elements/dropdownMenu";
 import { useState } from "react";
 import { signOut } from 'next-auth/react'
 
-const Header = () => {
+interface HeaderProps {
+  propertyHotel?: any
+}
+const Header = (props: HeaderProps) => {
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
+  console.log("propertyHotel on header nav component : ", props.propertyHotel)
 
   return (
     <div className="admin-header">
@@ -22,11 +26,11 @@ const Header = () => {
         </button>
         <div className="admin-business-header__left-content">
           <div className="admin-business-header__left-content-img">
-            <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
+            <BlurPlaceholderImage className="manage-review__modal-desc-image" src={!!props.propertyHotel?.hotel_photo.length ? props.propertyHotel?.hotel_photo[0].photo : Images.Placeholder} alt="Review Image" width={48} height={48} />
           </div>
           <div className="admin-business-header__left-content-wrapper">
-            <div className="admin-business-header__left-content-location">Big Makkah Hotel</div>
-            <div className="admin-business-header__left-content-desc">#10292827</div>
+            <div className="admin-business-header__left-content-location">{props.propertyHotel ? props.propertyHotel?.property_name : "Big Makkah Hotel"}</div>
+            <div className="admin-business-header__left-content-desc">{props.propertyHotel ? "#" + props.propertyHotel?.id_hotel : "#10292827"}</div>
           </div>
         </div>
         <div className="admin-business-header__left-content-link">
