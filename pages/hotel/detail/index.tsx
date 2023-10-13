@@ -228,8 +228,8 @@ const HotelDetailsSummary = (props: HotelDetailsSummaryProps) => {
             <h4>$ {props.price}</h4>
             <p className="hotel-details__summary-right-total--range">/night</p>
           </div>
-          <button className="btn btn-success">See Rooms</button>
         </div>
+        <a href='#Rooms' className="btn btn-success hotel-details__summary-right-button">See Rooms</a>
       </div>
     </div>
   )
@@ -285,23 +285,24 @@ const HotelDetailsDescription = (props: HotelDetailsDescriptionProps) => {
       </div>
       <div className="hotel-details__desc-right">
         <p className="hotel-details__desc-right-title">Facilities</p>
-        <div className="hotel-details__desc-facilities">
-
-          {facilitiesArray?.map((facility, index) => (
-            <div key={index} className="hotel-details__desc-facilities-item">
-              {index === 0 && (
-                <SVGIcon src={Icons.CircleTime} width={20} height={20} />
-              )}
-              {index === 1 && (
-                <SVGIcon src={Icons.FacilitiesRestauran} width={20} height={20} />
-              )}
-              {index === 2 && (
-                <SVGIcon src={Icons.FacilitiesWifi} width={20} height={20} />
-              )}
-              <p>{facility}</p>
-            </div>
-          ))}
-          <button className="hotel-details__desc-facilities-more btn btn-lg btn-outline-success text-neutral-primary">See more fasilities</button>
+        <div className="hotel-details__desc-facilities-wrapper">
+          <div className="hotel-details__desc-facilities">
+            {facilitiesArray?.map((facility, index) => (
+              <div key={index} className="hotel-details__desc-facilities-item">
+                {index === 0 && (
+                  <SVGIcon src={Icons.CircleTime} width={20} height={20} />
+                )}
+                {index === 1 && (
+                  <SVGIcon src={Icons.FacilitiesRestauran} width={20} height={20} />
+                )}
+                {index === 2 && (
+                  <SVGIcon src={Icons.FacilitiesWifi} width={20} height={20} />
+                )}
+                <p>{facility}</p>
+              </div>
+            ))}
+          </div>
+          <a href='#AmenitiesFacilities' className="hotel-details__desc-facilities-more btn btn-lg btn-outline-success">See more facilities</a>
         </div>
       </div>
     </div>
@@ -418,6 +419,7 @@ const HotelDetailsLocation = (props: HotelDetailsLocationProps) => {
             <p>{props.hotel_name} {props.street_address}</p>
           </div>
         </div>
+        <Link href={`https://www.google.com/maps?q=${props.hotel_name}`} className='btn btn-success btn-md w-100 hotel-details__location-button' target='_blank'>Open In Google Maps</Link>
       </div>
     </div>
   )
@@ -460,7 +462,7 @@ const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
 
 
   return (
-    <div className="hotel-details__room">
+    <div className="hotel-details__room" id="Rooms">
       <h4>Room</h4>
       <div className="hotel-details__room-wrapper">
         {!(status === 'authenticated' || session) && <BannerSection />}
@@ -531,6 +533,7 @@ const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
                         <SVGIcon src={Icons.Users} width={20} height={20} />
                         <p>{hotel_layout.guest_count} guests</p>
                       </div>
+                      <Link href="#" className="hotel-details__room-detail-split__action-link--resp">See room details</Link>
                     </div>
                   </div>
                   <div className="hotel-details__room-detail-split">
@@ -540,7 +543,7 @@ const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
                     </div>
                     <div className="hotel-details__room-detail-split__action">
                       {hotel_layout.available_room > 0 ? (
-                        <Link href={`/booking/hotel?id=${props.id_hotel}&checkin=${props.checkin}&checkout=${props.checkout}`} className="btn btn-success">
+                        <Link href={`/booking/hotel?id=${props.id_hotel}&checkin=${props.checkin}&checkout=${props.checkout}`} className="btn btn-success hotel-details__room-detail-split__action-btn">
                           Book this Room
                         </Link>
                       ) : (
@@ -548,6 +551,7 @@ const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
                           Room Unavailable
                         </button>
                       )}
+
                       <Link href="#" className="hotel-details__room-detail-split__action-link">See room details</Link>
                     </div>
                   </div>
@@ -594,7 +598,7 @@ interface HotelDetailsFacilityProps {
 }
 const HotelDetailsFacility = (props: HotelDetailsFacilityProps) => {
   return (
-    <div className="hotel-details__facility">
+    <div className="hotel-details__facility" id="AmenitiesFacilities" >
       <h4>Amenities and Facilities</h4>
       <div className="hotel-details__facility-wrapper">
         <div className="hotel-details__facility-content">

@@ -247,6 +247,7 @@ export default function Reservation({ propertyHotel }) {
                     </tr>
                   </thead>
                   <tbody>
+                    
                     {tabs[selectedTab].map((hotel, index) => (
                       <tr key={index} className="admin-booking__table-list">
                         <td>

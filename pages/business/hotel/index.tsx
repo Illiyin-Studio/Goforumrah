@@ -86,8 +86,8 @@ export default function Dashboard({ propertyHotel }) {
 
   const lastIndex = propertyHotel.length - 1;
   const id_hotel = propertyHotel[lastIndex];
-  // console.log('last index  : ', propertyHotel.length - 1)
-  // console.log('Id Hotel : ', id_hotel)
+  console.log('last index  : ', id_hotel)
+  console.log('Id Hotel : ', id_hotel)
 
   useEffect(() => {
     if (propertyHotel) {
