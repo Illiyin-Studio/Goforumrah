@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 
 export { default } from 'next-auth/middleware'
 
-export const config = { matcher: ['/user/:path*', '/admin/:path*', '/business/hotel/:path*'] }
+export const config = { matcher: ['/user/:path*', '/admin/:path*', '/business/hotel/:path*', '/business/car/:path*'] }
 
 export async function middleware(req: NextRequest) {
   const token = await getToken({ req })
@@ -26,6 +26,9 @@ export async function middleware(req: NextRequest) {
 
   // Business Hotel Admin
   if (req.nextUrl.pathname.startsWith('/business/hotel') && !['/business/hotel/login', '/business/hotel/signup', '/business/hotel/forgot-password'].filter((excluded) => req.nextUrl.pathname.startsWith(excluded)).length && !isBusinessHotelAdmin) return NextResponse.redirect(origin + '/business/hotel/login')
+
+  // Business Hotel Admin
+  if (req.nextUrl.pathname.startsWith('/business/car') && !['/business/car/login', '/business/car/signup', '/business/car/forgot-password'].filter((excluded) => req.nextUrl.pathname.startsWith(excluded)).length && !isBusinessCarAdmin) return NextResponse.redirect(origin + '/business/car/login')
 
   // Business Car Admin
   // TODO: Add the business car admin middleware when the routes is fixed
