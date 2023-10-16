@@ -1003,8 +1003,9 @@
           border-bottom: toRem(1) solid $neutral-separator;
         }
 
-        @include media-breakpoint-down(xs-3) {
-          border-bottom: 0.0625rem solid #f1f3f5;
+        @include media-breakpoint-down(sm) {
+          border-right: unset;
+          // border-bottom: 0.0625rem solid #f1f3f5;
           padding: toRem(24);
         }
       }
@@ -1723,6 +1724,18 @@
     // @include media-breakpoint-down(xs-3) {
     //     max-width: unset;
     // }
+
+    @include media-breakpoint-down(md) {
+      max-width: toRem(425);
+    }
+
+    @include media-breakpoint-down(xs-2) {
+      max-width: toRem(295);
+    }
+
+    @include media-breakpoint-down(xs-1) {
+      max-width: toRem(260);
+    }
   }
 }
 

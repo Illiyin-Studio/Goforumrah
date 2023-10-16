@@ -17,7 +17,7 @@ interface HeaderProps {
 const Header = (props: HeaderProps) => {
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
   console.log("propertyHotel on header nav component : ", props.propertyHotel)
-  console.log(props.propertyHotel?.hotel_photo[0].photo)
+  // console.log(props.propertyHotel?.hotel_photo[0].photo)
 
   return (
     <div className="admin-header">
