@@ -1,5 +1,5 @@
 import { BlurPlaceholderImage } from '@/components/elements/images'
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import defaultProfileImage from '@/assets/images/default_profile_64x64.png'
 import SVGIcon from '@/components/elements/icons'
 import { Icons, Images, Services } from '@/types/enums'
@@ -8,15 +8,42 @@ import Link from 'next/link'
 import { useRouter } from 'next/router'
 import logoText from '@/assets/images/logo_text_dark.svg';
 import DropdownMenu from "@/components/elements/dropdownMenu";
-import { useState } from "react";
 import { signOut } from 'next-auth/react'
-
+import { useSession } from "next-auth/react"
+import { callAPI } from '@/lib/axiosHelper'
 interface HeaderProps {
   propertyHotel?: any
 }
 const Header = (props: HeaderProps) => {
+  const session = useSession()
+  const [propertyHotelData, setPropertyHotelData] = useState(null);
+  console.log("Session : ", session)
+
+  
+  const fetchDataDeparture = async () => {
+    if(propertyHotelData) return
+
+    try {
+      // Requires a user_id reference for the endpoint below
+      const { status, data, ok, error } =  await callAPI('/hotel/list-property', 'POST', { id_hotel_business: session?.data?.user?.id }, true)
+      // Assuming propertyHotel is an array
+      const lastIndex = data.length - 1;
+      console.log(lastIndex)
+      if (lastIndex >= 0) {
+        setPropertyHotelData(data[lastIndex]);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  useEffect(() => {
+    if(propertyHotelData) return
+    fetchDataDeparture();
+  }, []);
+
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
-  console.log("propertyHotel on header nav component : ", props.propertyHotel)
+
+  console.log("propertyHotelData fetched : ", propertyHotelData)
 
   return (
     <div className="admin-header">
@@ -26,15 +53,15 @@ const Header = (props: HeaderProps) => {
         </button>
         <div className="admin-business-header__left-content">
           <div className="admin-business-header__left-content-img">
-            <BlurPlaceholderImage className="manage-review__modal-desc-image" src={!!props.propertyHotel?.hotel_photo.length ? props.propertyHotel?.hotel_photo[0].photo : Images.Placeholder} alt="Review Image" width={48} height={48} />
+            <img className="manage-review__modal-desc-image" src={!!propertyHotelData?.hotel_photo.length ? propertyHotelData?.hotel_photo[0].photo : Images.Placeholder} alt="Review Image" width={48} height={48} />
           </div>
           <div className="admin-business-header__left-content-wrapper">
-            <div className="admin-business-header__left-content-location">{props.propertyHotel ? props.propertyHotel?.property_name : "Big Makkah Hotel"}</div>
-            <div className="admin-business-header__left-content-desc">{props.propertyHotel ? "#" + props.propertyHotel?.id_hotel : "#10292827"}</div>
+            <div className="admin-business-header__left-content-location">{propertyHotelData ? propertyHotelData?.property_name : "Big Makkah Hotel"}</div>
+            <div className="admin-business-header__left-content-desc">{propertyHotelData ? "#" + propertyHotelData?.id_hotel : "#10292827"}</div>
           </div>
         </div>
         <div className="admin-business-header__left-content-link">
-          <Link href="#" className="admin-business-header__left-content-link">See your property</Link>
+          <Link href={propertyHotelData?.id_hotel ? `/hotel/detail?id=${propertyHotelData?.id_hotel}` : "#"} target="_blank" className="admin-business-header__left-content-link">See your property</Link>
         </div>
       </div>
       <div className="admin-header__right-content">

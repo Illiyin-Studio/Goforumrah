@@ -527,6 +527,7 @@ export const getServerSideProps = async (ctx) => {
   if (ok && data?.length) {
     return { props: {} }
   } else {
+    // return { props: {} }
     return {
       redirect: {
         permanent: false,
