@@ -13,6 +13,7 @@ import { CountryCode } from 'libphonenumber-js/types'
 import countryLabels from 'react-phone-number-input/locale/en.json'
 import PhoneInput from 'react-phone-number-input/input'
 import moment from 'moment'
+import platform from 'platform'
 
 type wizardStep = 'email' | 'password' | 'forgot' | 'signupEmail' | 'signupPassword' | 'signinPhone' | 'signinPhoneCode'
 
@@ -38,6 +39,17 @@ const schema = yup.object().shape(fieldShapes)
 const defaultPhoneCountry = 'US'
 
 const AuthModal = () => {
+  const [latLong, setLatLong] = useState<{ latitude: number, longitude: number } | null>(null)
+
+  useEffect(() => {
+    navigator.geolocation.getCurrentPosition(
+      position => setLatLong({
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude
+      })
+    )
+  }, [])
+
   const [currentStep, setCurrentStep] = useState<wizardStep>('email')
   const [isTravelAgent, setIsTravelAgent] = useState<boolean>(false)
   const [isSigninSuccess, setIsSigninSuccess] = useState<boolean>(false)
@@ -133,6 +145,9 @@ const AuthModal = () => {
         role: isTravelAgent ? 'agent' : 'customer',
         email,
         password,
+        useragent_info: platform?.ua || '',
+        device_info: platform?.description || '',
+        location_info: latLong.latitude && latLong.longitude ? `${latLong.latitude} ${latLong.longitude}` : '',
         redirect: false
       })
 

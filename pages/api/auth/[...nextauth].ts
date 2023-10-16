@@ -33,7 +33,10 @@ export const authOptions: NextAuthOptions = {
         phone: { label: 'Phone Number', type: 'text' },
         code: { label: 'Verification Code', type: 'text' },
         email: { label: 'Email Address', type: 'email' },
-        password: { label: 'Password', type: 'password' }
+        password: { label: 'Password', type: 'password' },
+        useragent_info: { label: 'User Agent', type: 'text' },
+        device_info: { label: 'Device Info', type: 'text' },
+        location_info: { label: 'Location Info', type: 'text' },
       },
       async authorize(credentials, req) {
         try {
@@ -45,7 +48,10 @@ export const authOptions: NextAuthOptions = {
               code: credentials.code
             } : {
               email: credentials.email,
-              password: credentials.password
+              password: credentials.password,
+              useragent_info: credentials?.useragent_info || '',
+              device_info: credentials?.device_info || '',
+              location_info: credentials?.location_info || '',
             }),
           })
 
