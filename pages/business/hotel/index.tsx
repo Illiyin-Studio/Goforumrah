@@ -95,15 +95,18 @@ export default function Dashboard() {
         } else if (filteredData === "This Month") {
           filterStartDate = moment().startOf('month').format('YYYY-MM-DD');
           filterEndDate = moment().endOf('month').format('YYYY-MM-DD');
+        } else if(filteredData === "This Year"){
+          filterStartDate = moment().startOf('year').format('YYYY-MM-DD');
+          filterEndDate = moment().endOf('year').format('YYYY-MM-DD');
         } else {
           filterStartDate = moment().format('YYYY-MM-DD')
           filterEndDate = moment().format('YYYY-MM-DD')
         }
 
-        const { status: statusDeparture, data: dataDeparture, ok: okDeparture, error: errorDeparture } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': 6, 'reservation_type': 1, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
-        const { status: statusArrival, data: dataArrival, ok: okArrival, error: errorArrival } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': 6, 'reservation_type': 2, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
-        const { status: statusStayover, data: dataStayover, ok: okStayover, error: errorStayover } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': 6, 'reservation_type': 3, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
-        const { status: statusLatest, data: dataLatest, ok: okLatest, error: errorLatest } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': 6, 'reservation_type': null, 'date_from': null, 'date_to': null }, true)
+        const { status: statusDeparture, data: dataDeparture, ok: okDeparture, error: errorDeparture } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': 1, 'reservation_type': 1, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
+        const { status: statusArrival, data: dataArrival, ok: okArrival, error: errorArrival } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': 1, 'reservation_type': 2, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
+        const { status: statusStayover, data: dataStayover, ok: okStayover, error: errorStayover } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': 1, 'reservation_type': 3, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
+        const { status: statusLatest, data: dataLatest, ok: okLatest, error: errorLatest } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': 1, 'reservation_type': null, 'date_from': null, 'date_to': null }, true)
 
 
         if (dataDeparture && dataArrival && dataStayover) {
@@ -134,6 +137,7 @@ export default function Dashboard() {
               arrivalDate: formatDateRange(item?.checkin, item?.checkout),
               arrivalDesc: `Arrival : ${formatArrivalTime(item?.arrival_checkin)} - ${formatArrivalTime(item?.arrival_checkout)}`,
               price: `$ ${item?.price_amount}`,
+              buttonCheck: "Check-in",
               status: bookingStatus[item?.status] || 'Unknown'
             })),
             'StayOver': dataStayover.map(item => ({
@@ -145,6 +149,7 @@ export default function Dashboard() {
               arrivalDate: formatDateRange(item?.checkin, item?.checkout),
               arrivalDesc: `Arrival : ${formatArrivalTime(item?.arrival_checkin)} - ${formatArrivalTime(item?.arrival_checkout)}`,
               price: `$ ${item?.price_amount}`,
+              buttonCheck: "Check-out",
               status: bookingStatus[item?.status] || 'Unknown'
             })),
           };
@@ -157,8 +162,7 @@ export default function Dashboard() {
               checkin: formatDateString(item?.checkin),
               checkout: formatDateString(item?.checkout),
               status: bookingStatus[item?.status] || 'Unknown'
-            }))
-              .slice(0, 5)
+            })).slice(0, 5)
           };
 
           setTabs(updatedTabs); // Set the updated tabs object
@@ -180,7 +184,7 @@ export default function Dashboard() {
 
   const currentFilteredBlogs = tabs[selectedTab].slice(indexOfFirstPost, indexOfLastPost)
 
-  console.log('Data : ', latestBooking);
+  console.log('Data : ', tabs);
 
   if (loading) {
     return <div>Loading...</div>;
@@ -215,6 +219,9 @@ export default function Dashboard() {
                       </Link>
                       <Link onClick={() => setFilteredData('This Month')} href="#" className="admin-business__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         This Month
+                      </Link>
+                      <Link onClick={() => setFilteredData('This Year')} href="#" className="admin-business__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                        This Year
                       </Link>
                     </div>
                   </DropdownMenu>
@@ -386,7 +393,7 @@ export default function Dashboard() {
                   </div>
                   <button type="button" className="admin-business__arrival-button admin-business__arrival-button--checkout">
                     <p className="admin-business__arrival-button-caption">{departure.buttonCheck}</p>
-                    <SVGIcon src={Icons.Check} width={28} height={28} color="#FFFFFF" />
+                    <SVGIcon src={Icons.Logout} width={28} height={28} color="#FFFFFF" />
                   </button>
                   {/* <div className="admin-business__departure-link">
                     <Link href="#" className="admin-business__departure-link">Detail Order</Link>
@@ -412,7 +419,7 @@ export default function Dashboard() {
             </Link>
           </div>
           <div className="admin-latest-business">
-            {latestBooking['data'].map((data, index) => (
+            {latestBooking['data'].slice(0, 5).map((data, index) => (
               <div className="admin-latest-business__content" key={index}>
                 <div className="admin-latest-business__content-img">
                   <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />

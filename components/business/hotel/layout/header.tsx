@@ -17,33 +17,49 @@ interface HeaderProps {
 const Header = (props: HeaderProps) => {
   const session = useSession()
   const [propertyHotelData, setPropertyHotelData] = useState(null);
-  console.log("Session : ", session)
+  const [userData, setUserData] = useState(null);
+  // console.log("Session : ", session)
 
   
-  const fetchDataDeparture = async () => {
-    if(propertyHotelData) return
-
-    try {
-      // Requires a user_id reference for the endpoint below
-      const { status, data, ok, error } =  await callAPI('/hotel/list-property', 'POST', { id_hotel_business: session?.data?.user?.id }, true)
-      // Assuming propertyHotel is an array
-      const lastIndex = data.length - 1;
-      console.log(lastIndex)
-      if (lastIndex >= 0) {
-        setPropertyHotelData(data[lastIndex]);
-      }
-    } catch (error) {
-      console.log(error);
+  const fetchData = async () => {
+    if(!propertyHotelData){
+      try {
+        // Requires a user_id reference for the endpoint below
+        const { status, data, ok, error } =  await callAPI('/hotel/list-property', 'POST', { id_hotel_business: session?.data?.user?.id }, true)
+        // Assuming propertyHotel is an array
+        const lastIndex = data.length - 1;
+        console.log(lastIndex)
+        if (lastIndex >= 0) {
+          setPropertyHotelData(data[lastIndex]);
+        }
+      } catch (error) {
+        console.log(error);
+      }      
     }
+
+    if(!userData){
+      try {
+        // Requires a user_id reference for the endpoint below
+        const { status : statusUser, data : dataUser, ok : okUser, error : errorUser } =  await callAPI('/hotel-business/show', 'POST', { id_hotel_business: session?.data?.user?.id }, true)
+        // Assuming propertyHotel is an array
+        setUserData(dataUser);
+      } catch (error) {
+        console.log(error);
+      }        
+    }
+
+    return
   };
+
   useEffect(() => {
-    if(propertyHotelData) return
-    fetchDataDeparture();
+    if(propertyHotelData && userData) return
+    fetchData();
   }, []);
 
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
 
-  console.log("propertyHotelData fetched : ", propertyHotelData)
+  // console.log("propertyHotelData fetched : ", propertyHotelData)
+  // console.log("userData fetched : ", userData)
 
   return (
     <div className="admin-header">
@@ -76,7 +92,7 @@ const Header = (props: HeaderProps) => {
           <div className="admin-header__user-toggle " onClick={() => setShowReviewDropdown(true)}>
             <BlurPlaceholderImage src={defaultProfileImage} alt="Administrator" width={64} height={64} className="admin-header__user-image" />
             <div className="admin-header__user-group">
-              <div className="admin-header__user-name">John Doe</div>
+              <div className="admin-header__user-name">{userData ? userData?.firstname + " " + userData?.lastname : ""}</div>
               <div className="admin-header__user-title">Administrator</div>
             </div>
             <SVGIcon src={Icons.ArrowDown} width={20} height={20} className="admin-header__user-arrow" />
