@@ -18,7 +18,7 @@ const ReservationDetails = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [statusReservation, setStatusReservation] = useState(null);
-  const statusReservationValue = ['Need Confirmation', 'Check-In', 'No-Show', 'Rejected'];
+  const statusReservationValue = ['Need Confirmation', 'Check-In', 'Check-Out', 'No-Show'];
   const { idBooking } = router.query;
   console.log(idBooking);
 
@@ -61,7 +61,7 @@ const ReservationDetails = () => {
       const { status, data, ok, error } = await callAPI('/hotel-business-reservation/detail', 'POST', payload, true)
       // Check if the API response status is in the valid status list, otherwise set a default status
       // Convert numeric status to its corresponding value from statusReservationValue
-      const validStatus = statusReservationValue[data?.reservation_status - 1] || statusReservationValue[0];
+      const validStatus = statusReservationValue[data?.reservation_status] || statusReservationValue[0];
 
       setStatusReservation(validStatus); // Set the reservation_status
       console.log("Data Detail Hotel Booking Business reservation_status : ", data?.reservation_status);

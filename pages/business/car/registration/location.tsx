@@ -44,7 +44,7 @@ function ToggleSwitch({ id, label }: ToggleSwitchProps) {
 }
 
 const AddLocation = () => {
-  
+
   return (
     <Layout>
       <Navbar showHelp={false} hideAuthButtons={true} />
@@ -79,6 +79,7 @@ const AddLocation = () => {
                       </div>
                     </div>
                     <div className="company-detail__content-form col-xl-8 col-lg-8 col-md-12 col-sm-12">
+                      <h4 className='mb-5'>Your Location</h4>
                       <div className='goform-group row'>
                         <div className='col-xl-5 col-lg-5 col-md-5 col-sm-5 company-detail__content-label'>
                           <label htmlFor="locationName" className="form-label goform-label">Location name</label>
@@ -107,7 +108,7 @@ const AddLocation = () => {
                       </div>
                     </div>
                     <div className="col-xl-4 col-lg-4 col-md-12 col-sm-12"></div>
-                    <div className="add-location__content-form add-location__content-form--time col-xl-8 col-lg-8 col-md-12 col-sm-12">
+                    <div className="add-location__content-form add-location__content-form--time col-xl-8 col-lg-8 col-md-12 col-sm-12 ">
                       <p className="add-location__content-title">Working time</p>
                       <div className="add-location__content-time">
                         <div className="add-location__content-time--left">
@@ -130,7 +131,7 @@ const AddLocation = () => {
                       </div>
                       <div className="add-location__content-time">
                         <div className="add-location__content-time--left">
-                          <p className="add-location__content-title add-location__content-title--time">tuesday</p>
+                          <p className="add-location__content-title add-location__content-title--time">Tuesday</p>
                           <ToggleSwitch id="switchTuesday" label="" />
                         </div>
                         <div className="add-location__time-input">
