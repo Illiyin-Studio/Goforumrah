@@ -3,7 +3,7 @@ import { Icons, Images, StarDescription } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
 import HotelCard from '@/components/pages/search/hotel/hotelCard'
-import sidemenuMapImage from '@/assets/images/sidemenu_maps.png'
+import Link from 'next/link'
 import { HotelSearchBar } from '../../home/searchBar'
 import DropdownMenu from '@/components/elements/dropdownMenu'
 import RangeSlider from '@/components/elements/rangeSlider'
@@ -13,6 +13,7 @@ import { callAPI } from '@/lib/axiosHelper'
 import { Range } from 'react-date-range'
 import moment from 'moment'
 import useFetch from '@/hooks/useFetch'
+import sidemenuMapImage from '@/assets/images/sidemenu_maps.png'
 import { set } from 'react-hook-form'
 
 interface IProps {
@@ -130,6 +131,7 @@ const SearchHotel = ({ }: IProps) => {
     <main className="search-hotel">
       <div className="search-hotel__header-form">
         <div className="container">
+          <HotelBreadCrumb />
           <HotelSearchBar useVariant={true} search={search} onSearchChange={() => loadHotels()} />
         </div>
       </div>
@@ -580,6 +582,18 @@ const HeaderFilters = (props: {
   )
 }
 
+const HotelBreadCrumb = () => {
+  return (
+    <div className="search-hotel__breadcrumb">
+      <Link className="search-hotel__breadcrumb--link" href="/">Home</Link>
+      <p>/</p>
+      <p className="search-hotel__breadcrumb--current">Search Hotel</p>
+    </div>
+  )
+}
+
+
+
 const Sidebar = (props: {
   benefits: {
     values: string[]
@@ -603,16 +617,16 @@ const Sidebar = (props: {
   return (
     <div className="search-hotel__sidemenu">
       {/* TODO: Enable this feature once the design or request has been fixed */}
-      {/* <div className="search-hotel__sidemenu-map">
+      <div className="search-hotel__sidemenu-map">
         <BlurPlaceholderImage src={sidemenuMapImage} alt="Trending City" width={265} height={117} />
         <div className="search-hotel__sidemenu-map-overlay"></div>
         <button className="search-hotel__sidemenu-map-button btn btn-sm btn-success">
           <SVGIcon src={Icons.Upload} width={20} height={20} />
           Upload
         </button>
-      </div> */}
+      </div>
       <div className="search-hotel__sidemenu-filter">
-        <div className="search-hotel__sidemenu-filter-block">
+        <div className="search-hotel__sidemenu-filter-block search-hotel__sidemenu-filter-block--dropdown">
           <a className="search-hotel__sidemenu-filter-head" data-bs-toggle="collapse" href="#popularFilterCollapse" role="button" aria-expanded="true" aria-controls="popularFilterCollapse">
             <div className="search-hotel__sidemenu-filter-head--title">Popular filters</div>
             <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
@@ -640,7 +654,7 @@ const Sidebar = (props: {
             ))}
           </div>
         </div>
-        <div className="search-hotel__sidemenu-filter-block">
+        <div className="search-hotel__sidemenu-filter-block search-hotel__sidemenu-filter-block--dropdown">
           <a className="search-hotel__sidemenu-filter-head" data-bs-toggle="collapse" href="#sortFilterCollapse" role="button" aria-expanded="true" aria-controls="sortFilterCollapse">
             <div className="search-hotel__sidemenu-filter-head--title">Sort By</div>
             <SVGIcon src={Icons.ArrowDown} width={24} height={24} />

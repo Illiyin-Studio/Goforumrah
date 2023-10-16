@@ -9,6 +9,15 @@
   box-shadow: 0px 12px 44px rgba(5, 44, 71, 0.05);
   height: 86px;
 
+  &--homepage{
+    @include media-breakpoint-down(lg){
+      flex-direction: column;
+      height: unset;
+      border-radius: toRem(24);
+      padding: toRem(24);
+    }
+  }
+
   &--variant {
     gap: toRem(32);
     padding: 0;
@@ -17,6 +26,14 @@
     border-radius: 0;
     box-shadow: none;
     height: auto;
+
+    @include media-breakpoint-down(lg){
+      flex-direction: column;
+      gap: toRem(16);
+      padding: toRem(20);
+      border: toRem(1) solid $neutral-input;
+      border-radius: toRem(16);
+    }
   }
 
   &--single {
@@ -35,6 +52,11 @@
   &__inner{
     @include flex(row, stretch);
     gap: toRem(16);
+
+    @include media-breakpoint-down(lg) {
+        @include flex(column);
+        gap: toRem(32);
+    }
   }
 
   &__radio-fields {
@@ -72,6 +94,10 @@
     .dropdown {
       height: 100%;
     }
+
+    @include media-breakpoint-down(lg) {
+      width: 100%;
+    }
   }
 
   &__item-title {
@@ -83,6 +109,12 @@
     display: flex;
     gap: toRem(12);
     align-items: center;
+
+    @include media-breakpoint-down(lg) {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 
   &__field {
@@ -112,6 +144,10 @@
 
       input {
         @extend .fw-semibold;
+      }
+
+      @include media-breakpoint-down(lg) {
+        margin-left: unset !important;
       }
     }
 
@@ -152,12 +188,35 @@
     flex: 0 0 auto;
     width: 1px;
     background-color: $neutral-separator;
+    @include media-breakpoint-down(lg){
+      height: 1px;
+      width: 100%;
+    }
   }
 
   &__search-button {
     height: 100%;
     padding-right: toRem(40);
     padding-left: toRem(40);
+
+    @include media-breakpoint-down(lg){
+      padding-right: toRem(24);
+      padding-left: toRem(24);
+      width: 100%;
+    }
+    @include media-breakpoint-down(md){
+    }
+
+    &--text{
+      display: block;
+      
+    }
+    &--icon{
+      display: none !important;
+      // @include media-breakpoint-down(lg){
+      //   display: flex !important;
+      // }
+    }
   }
 
   &__date-split {
@@ -192,6 +251,12 @@
     max-width: 396px;
     max-height: 370px;
     overflow-y: auto;
+
+    &--blog {
+      max-height: unset !important;
+    }
+
+
   }
 
   &__passenger-dropdown {

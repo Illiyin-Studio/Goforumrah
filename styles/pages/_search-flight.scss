@@ -2,12 +2,49 @@
 @import "../init";
 
 .search-flight {
+
+  &__breadcrumb{
+    display: none;
+    gap: toRem(16);
+    padding: toRem(24) 0;
+    padding-top: 0;
+    font-size: $font-size-base;
+    color: $green-01;
+    font-weight: $font-weight-base;
+
+    @include media-breakpoint-down(xl-1){
+      display: flex;
+    }
+    
+    &--link{
+      font-weight: $font-weight-semibold;
+      color: $green-01;
+    }
+    &--current{
+      color: $neutral-subtle;
+    }
+  }
   .search-flight-header {
     background-color: $white;
     border-bottom: 1px solid $neutral-separator;
 
+    @include media-breakpoint-down(xl-1){
+      padding-top: toRem(24);
+    }
+
+    @include media-breakpoint-down(lg){
+      padding: toRem(24) 0;
+    }
+
     &__inner {
       @include flex(row, stretch);
+
+      @include media-breakpoint-down(lg){
+        @include flex(column, stretch);
+        padding: toRem(20);
+        border-radius: toRem(16);
+        border: toRem(1) solid $neutral-input;
+      }
     }
 
     &__flight {
@@ -39,6 +76,12 @@
       padding: toRem(24) toRem(32) toRem(24) 0;
       @include flex(row, center);
       gap: toRem(20);
+
+      @include media-breakpoint-down(lg){
+        @include flex(column, stretch);
+        padding: 0;
+        gap: toRem(16);
+      }
     }
 
     &__route {
@@ -87,6 +130,22 @@
       @extend .fw-semibold;
       color: $primary;
       white-space: nowrap;
+
+      @include media-breakpoint-down(sm){
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    &__field-details-date{
+      @include flex(row, center);
+      gap: toRem(12);
+
+      .search-flight-header__field-details-bullet{
+        @include media-breakpoint-down(sm){
+          display: block;
+        }
+      }
     }
 
     &__field-details-bullet {
@@ -94,6 +153,10 @@
       height: 5px;
       border-radius: 50%;
       background-color: $neutral-separator;
+
+      @include media-breakpoint-down(sm){
+        display: none;
+      }
     }
 
     &__return-description {
@@ -113,12 +176,26 @@
       button {
         padding: toRem(20) toRem(40);
       }
+
+      @include media-breakpoint-down(xl-1){
+        border-left: none;
+      }
+      @include media-breakpoint-down(lg){
+        display: block;
+        border-left: none;
+        padding-left: unset;
+      }
     }
 
     &__separator {
       align-self: stretch;
       width: 1px;
       background-color: $neutral-separator;
+
+      @include media-breakpoint-down(lg){
+        height: toRem(1);
+        width: 100%;
+      }
     }
   }
 
@@ -131,12 +208,22 @@
     @include flex(row, stretch);
     border: 1px solid $neutral-input;
     border-radius: toRem(16);
+    background: $white;
+
+    @include media-breakpoint-down(xl){
+      @include flex(column, stretch);
+    }
 
     &__brand {
       padding: toRem(24);
       @include flex(column, center);
       gap: toRem(8);
       border-right: 1px solid $neutral-input;
+      width: toRem(200);
+
+      @include media-breakpoint-down(xxl){
+        width: unset;
+      }
     }
 
     &__brand-name {
@@ -159,6 +246,10 @@
       padding: toRem(24) toRem(40);
       @include flex(row, center);
       gap: toRem(40);
+
+      @include media-breakpoint-down(xl){
+        padding: toRem(24);
+      }
     }
 
     &__route-details {
@@ -216,6 +307,13 @@
       @include flex(column, stretch, center);
       gap: toRem(20);
       border-left: 1px solid $neutral-input;
+      width: toRem(320);
+
+      @include media-breakpoint-down(xl){
+        width: unset;
+        border-left: unset;
+        border-top: 1px solid $neutral-input;
+      }
     }
 
     &__details-top {

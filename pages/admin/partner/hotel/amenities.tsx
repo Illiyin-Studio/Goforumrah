@@ -1,173 +1,119 @@
+import { useState, useEffect } from "react"
+import { useRouter } from "next/router"
 import Layout from "@/components/layout"
-import Navbar from "@/components/layout/navbar"
+import AdminLayout from "@/components/admin/layout"
+import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
 import Link from "next/link"
+import { callAPI } from '@/lib/axiosHelper'
+import { useSession } from 'next-auth/react'
 
+export default function PartnerHotelDetail()  {   
+  const router = useRouter()
+  const { id_hotel } = router.query;
+  
+  //Retrive Data from API
+  const [hotelData, setHotelData] = useState(null);
+  const [hotelLoading, setHotelLoading] = useState(true);
+  const [hotelError, setHotelError] = useState(null);   
 
-export default function PartnerHotelDetail()  {    
+  // hotel amneties data for edit modal
+  const [hotelAmnetiesToEdit, setHotelAmnetiesToEdit] = useState(null);  
+
+  const fetchHotelData = async () => {
+    try {
+      const { status, data, ok, error } = await callAPI('/hotel-amenities/show-v2','POST',{ id_hotel: id_hotel },true);
+      setHotelData(data);
+      setHotelLoading(false);
+    } catch (error) {
+      setHotelError(error);
+      setHotelLoading(false);
+    }
+  };
+  
+  useEffect(() => {
+    if(!id_hotel) return;
+    if (hotelData) return;
+    fetchHotelData();
+  }, [id_hotel]);
+  
+  const onActionForm = async () => {  
+    fetchHotelData();
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  };
+
+  if (hotelLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (hotelError) {
+    return <div>Error Fetching Data</div>;
+  }
+
+  const openEditModal = (hotelAmneties) => {
+    setHotelAmnetiesToEdit(hotelAmneties);
+  };
+
+  // Define hotelAmenitiesArray array
+  const hotelAmenitiesArray = [
+    'Extra Bed',
+    'Electric Kattle',
+    'Terrace',
+    'Air Conditioning',
+    'Balcony',
+    'Flat-screen TV',
+    'Spa Tub',
+    'View',
+  ];
+  
+  console.log("data : ", hotelData)
   return (
     <Layout>
-      <Navbar showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
-      <PartnerHotelDetailHeader />
-      <div className="admin-partner__detail">      
-        <div className="container">    
-          <PartnerHotelEditBasic />
-        </div>
-      </div>      
+      <AdminLayout pageTitle="Amenities" enableBack={true}>
+        <div className="admin-partner__detail">      
+          <div className="container">    
+            <form action="#" className="admin-partner__basic">
+              {Object.keys(hotelData).map((roomName) => {
+                const rooms = hotelData[roomName];
+                return (
+                  <>
+                  <div key={roomName} className="admin-partner__basic-card">      
+                    <p className="admin-partner__basic-card__title">{roomName}</p>
+                    {rooms.map((room, index) => (
+                      <div key={index} className="admin-partner__amenities">
+                        <div className="admin-partner__amenities-header">
+                          <p className="admin-partner__amenities-header-title">{room.room_type}</p>
+                          <button type="button" className="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#facilitesEditModal" onClick={() => openEditModal(room)}>Edit</button>
+                        </div>
+                        <div className="admin-partner__amenities-list">
+                          {hotelAmenitiesArray.map((name) => {
+                            // Check if the name exists in the amenities of the current room
+                            const available = room.amenities && room.amenities.some(
+                              (amenity) => amenity.amenities_name === name
+                            );
+                            return (
+                              <HotelAmenitiesItem key={name} name={name} available={available}
+                              />
+                            );
+                          })}              
+                        </div>
+                      </div>     
+                    ))}         
+                  </div>     
+                  </>
+                )
+              })}    
+              <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
+                <Link href={`/admin/partner/hotel/edit?id_hotel=${id_hotel}`} className="btn btn-lg btn-outline-success">Cancel</Link>
+                <Link href={`/admin/partner/hotel/edit?id_hotel=${id_hotel}`} className="btn btn-lg btn-success">Save</Link>
+              </div>
+              <AmnetiesEditModal hotelAmneties={hotelAmnetiesToEdit} onActionForm={onActionForm}/>
+            </form>
+          </div>
+        </div>      
+      </AdminLayout>
     </Layout>
-  )
-}
-
-const PartnerHotelDetailHeader = () => {
-  return (
-    <div className="admin-partner__detail-header">
-      <div className="container">
-        <div className="admin-partner__detail-header-row">
-          <Link href="/admin/partner/hotel/edit" className="admin-partner__detail-header-back">
-            <SVGIcon src={Icons.ArrowLeft} className="admin-partner__detail-header-back--icon" width={20} height={20}/>
-            <h4 className="">Hotel Details</h4>
-          </Link>          
-          <div className="admin-partner__detail-header-buttons">            
-            <button type="button" className="btn btn-sm btn-success">Save</button>
-          </div>          
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const PartnerHotelEditBasic = () => {
-  return (
-    <form action="#" className="admin-partner__basic">      
-      <PartnerHotelEditName />      
-      <PartnerHotelEditButtons />
-      <FacilitiesEditModal />
-    </form>
-  )
-}
-
-
-const PartnerHotelEditName = () => {
-  return (
-    <>
-      <div className="admin-partner__basic-card">      
-        <p className="admin-partner__basic-card__title">Standard Room</p>
-        <div className="admin-partner__amenities">
-          <div className="admin-partner__amenities-header">
-            <p className="admin-partner__amenities-header-title">
-              Double or Twin Room            
-            </p>
-            <button type="button" className="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#facilitesEditModal">Edit</button>
-          </div>
-          <div className="admin-partner__amenities-list">
-              <HotelAmenitiesItem name="Extra Bed" available={true} />          
-              <HotelAmenitiesItem name="Electric kattle" available={true} />          
-              <HotelAmenitiesItem name="Terrace" available={false} />          
-              <HotelAmenitiesItem name="Air conditioning" available={false} />          
-              <HotelAmenitiesItem name="Balcony" available={true} />          
-              <HotelAmenitiesItem name="Flat-screen TV" available={true} />          
-              <HotelAmenitiesItem name="Spa tub" available={true} />          
-              <HotelAmenitiesItem name="View " available={false} />          
-          </div>
-        </div>               
-        <div className="admin-partner__amenities">
-          <div className="admin-partner__amenities-header">
-            <p className="admin-partner__amenities-header-title">
-              Double or Twin Room            
-            </p>
-            <button type="button" className="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#facilitesEditModal">Edit</button>
-          </div>
-          <div className="admin-partner__amenities-list">
-              <HotelAmenitiesItem name="Extra Bed" available={true} />          
-              <HotelAmenitiesItem name="Electric kattle" available={true} />          
-              <HotelAmenitiesItem name="Terrace" available={false} />          
-              <HotelAmenitiesItem name="Air conditioning" available={false} />          
-              <HotelAmenitiesItem name="Balcony" available={true} />          
-              <HotelAmenitiesItem name="Flat-screen TV" available={true} />          
-              <HotelAmenitiesItem name="Spa tub" available={true} />          
-              <HotelAmenitiesItem name="View " available={false} />          
-          </div>
-        </div>               
-      </div>      
-      <div className="admin-partner__basic-card">      
-        <p className="admin-partner__basic-card__title">Standard Room</p>
-        <div className="admin-partner__amenities">
-          <div className="admin-partner__amenities-header">
-            <p className="admin-partner__amenities-header-title">
-              Double or Twin Room            
-            </p>
-            <button type="button" className="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#facilitesEditModal">Edit</button>
-          </div>
-          <div className="admin-partner__amenities-list">
-              <HotelAmenitiesItem name="Extra Bed" available={true} />          
-              <HotelAmenitiesItem name="Electric kattle" available={true} />          
-              <HotelAmenitiesItem name="Terrace" available={false} />          
-              <HotelAmenitiesItem name="Air conditioning" available={false} />          
-              <HotelAmenitiesItem name="Balcony" available={true} />          
-              <HotelAmenitiesItem name="Flat-screen TV" available={true} />          
-              <HotelAmenitiesItem name="Spa tub" available={true} />          
-              <HotelAmenitiesItem name="View " available={false} />          
-          </div>
-        </div>               
-        <div className="admin-partner__amenities">
-          <div className="admin-partner__amenities-header">
-            <p className="admin-partner__amenities-header-title">
-              Double or Twin Room            
-            </p>
-            <button type="button" className="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#facilitesEditModal">Edit</button>
-          </div>
-          <div className="admin-partner__amenities-list">
-              <HotelAmenitiesItem name="Extra Bed" available={true} />          
-              <HotelAmenitiesItem name="Electric kattle" available={true} />          
-              <HotelAmenitiesItem name="Terrace" available={false} />          
-              <HotelAmenitiesItem name="Air conditioning" available={false} />          
-              <HotelAmenitiesItem name="Balcony" available={true} />          
-              <HotelAmenitiesItem name="Flat-screen TV" available={true} />          
-              <HotelAmenitiesItem name="Spa tub" available={true} />          
-              <HotelAmenitiesItem name="View " available={false} />          
-          </div>
-        </div>               
-      </div>      
-    </>
-  )
-}
-
-const FacilitiesEditModal = () => {
-  return(
-    <div className="modal fade" id="facilitesEditModal" tabIndex={-1} aria-labelledby="facilityLabel" aria-hidden="true">      
-      <div className="modal-dialog ">
-        <div className="modal-content admin-partner__amenities-modal">
-          <div className="admin-partner__amenities-modal__body">
-            <h5 className="admin-partner__amenities-modal__header">Edit</h5>
-            <div  className="admin-partner__amenities-modal__content">
-              <HotelAmenitiesItemEdit name="Air conditioning" inputId="facilities-free-wifi" inputValue="facilities-free-wifi" />        
-              <HotelAmenitiesItemEdit name="Spa tub" inputId="facilities-spa-tub" inputValue="facilities-spa-tub" />        
-              <HotelAmenitiesItemEdit name="Flat-screen TV" inputId="facilities-flat-tv" inputValue="facilities-flat-tv" />        
-              <HotelAmenitiesItemEdit name="Electric kattle" inputId="facilities-electric-kattle" inputValue="facilities-electric-kattle" />        
-              <HotelAmenitiesItemEdit name="Balcony" inputId="facilities-balcony" inputValue="facilities-balcony" />        
-              <HotelAmenitiesItemEdit name="View " inputId="facilities-view" inputValue="facilities-view" />        
-              <HotelAmenitiesItemEdit name="Extra Bed" inputId="facilities-extra-bed" inputValue="facilities-extra-bed" />        
-              <HotelAmenitiesItemEdit name="Terrace" inputId="facilities-terrace" inputValue="facilities-terrace" />        
-            </div>          
-
-          </div>
-          <div className="admin-partner__amenities-modal__footer">
-            <button type="button" data-bs-dismiss="modal" aria-label="Close" className="btn btn-lg btn-outline-success">Cancel</button>
-            <button type="button" data-bs-dismiss="modal" aria-label="Close" className="btn btn-lg btn-success">Save</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const PartnerHotelEditButtons = () => {
-  return(
-    <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
-        <Link href="/admin/partner/hotel/edit" className="btn btn-lg btn-outline-success">Cancel</Link>
-        <Link href="/admin/partner/hotel/edit" className="btn btn-lg btn-success">Save</Link>
-    </div>
   )
 }
 
@@ -191,18 +137,139 @@ const HotelAmenitiesItem = (props: HotelAmenitiesItemProps) => {
   )
 }
 
+const AmnetiesEditModal = ({ hotelAmneties, onActionForm }) => {
+  const router = useRouter();
+  const { id_hotel } = router.query;
+  console.log("hotelAmneties : ", hotelAmneties)
+
+  // Initialize formData as an empty array
+  const [formData, setFormData] = useState({
+    id_hotel: id_hotel,
+    extra_bed: 1,
+    amenities: []
+  });
+
+  // Define hotelAmenitiesArray array
+  const hotelAmenitiesArray = [
+    'Extra Bed',
+    'Electric Kattle',
+    'Terrace',
+    'Air Conditioning',
+    'Balcony',
+    'Flat-screen TV',
+    'Spa Tub',
+    'View',
+  ];
+
+  // Use a separate useEffect for fetching initial data
+  useEffect(() => {
+    if (hotelAmneties?.amenities) {
+      // Map firstHotelAmneties.amenities to the amenities format you want
+      const amenitiesArrayFromData = hotelAmneties.amenities.map((amenity) => ({
+        amenities_name: amenity?.amenities_name || "", // Provide a default value if amenities_name is undefined
+        id_hotel_layout: [hotelAmneties?.id_hotel_layout || 0], // Wrap it in an array
+      }));
+
+      // Update formData with the new amenities
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        amenities: amenitiesArrayFromData,
+      }));
+      
+      console.log("formData : ", formData)
+    }
+  }, [hotelAmneties?.amenities]);
+
+  // Define a function to handle checkbox changes
+  const handleCheckboxChange = (name) => {
+    // Find the index of the amenity with the given name in the formData
+    const amenityIndex = formData.amenities.findIndex(
+      (amenity) => amenity.amenities_name === name
+    );
+
+    if (amenityIndex !== -1) {
+      // If the amenity is found, remove it from the formData
+      const updatedAmenities = [...formData.amenities];
+      updatedAmenities.splice(amenityIndex, 1);
+      setFormData({
+        ...formData,
+        amenities: updatedAmenities,
+      });
+    } else {
+      // If the amenity is not found, add it to the formData
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        amenities: [
+          ...prevFormData.amenities,
+          {
+            amenities_name: name,
+            id_hotel_layout: [hotelAmneties?.id_hotel_layout || 0], // Wrap it in an array
+          },
+        ],
+      }));
+    }
+
+    console.log("formData : ", formData);
+  };
+
+
+  const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+    event.preventDefault();
+    const { status, data, ok, error } = await callAPI('/hotel-amenities/store', 'POST', formData, true)
+    console.log(status, data, ok, error);
+    if (ok) {
+      console.log("success api handle submit admin partner amenities store ", status, data, ok, error);
+      // Call onActionForm to refetch hotel data and scroll to the top
+      onActionForm();
+    } else {
+      console.log("fail to handle submit post api admin partner amenities store   ", status, data, ok, error);
+    }
+  };
+
+  return(
+    <div className="modal fade" id="facilitesEditModal" tabIndex={-1} aria-labelledby="facilityLabel" aria-hidden="true">      
+      <div className="modal-dialog ">
+        <div className="modal-content admin-partner__amenities-modal">
+          <div className="admin-partner__amenities-modal__body">
+            <h5 className="admin-partner__amenities-modal__header">Edit</h5>
+            <div  className="admin-partner__amenities-modal__content">
+              {hotelAmenitiesArray.map((name) => {
+                // Check if the name exists in the formData amenities
+                const isChecked = formData.amenities.some(
+                  (amenity) => amenity.amenities_name === name
+                );
+
+                return (
+                  <HotelAmenitiesItemEdit key={name} name={name} inputId={name} inputValue={name} checked={isChecked} onChange={() => handleCheckboxChange(name)}/>
+                );
+              })}                       
+            </div>          
+
+          </div>
+          <div className="admin-partner__amenities-modal__footer">
+            <button type="button" data-bs-dismiss="modal" aria-label="Close" className="btn btn-lg btn-outline-success">Cancel</button>
+            <button type="button" onClick={handleSubmit} data-bs-dismiss="modal" aria-label="Close" className="btn btn-lg btn-success">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 interface HotelAmenitiesItemEditProps {
   name: string
   inputId: string  
   inputValue: string
+  checked: boolean
+  onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void
 }
 
 const HotelAmenitiesItemEdit = (props: HotelAmenitiesItemEditProps) => {
-  const {name, inputId, inputValue} = props
+  const {name, inputId, inputValue, checked, onChange } = props
   return(
     <label htmlFor={inputId} className="admin-partner__amenities-modal__content-item">      
       <p>{name}</p>
-      <input type="checkbox" name="hotel-facilities" id={inputId} value={inputValue} className="form-check-input"/>
+      <input type="checkbox" name="hotel-facilities" id={inputId} value={inputValue} checked={checked} onChange={onChange}  className="form-check-input"/>
     </label>
   )
 }

@@ -18,7 +18,7 @@ ChartJS.register( ArcElement, CategoryScale, LinearScale, BarElement, PointEleme
 export default function AdminCustomerDetail() {    
   return (
     <Layout>
-      <AdminLayout>
+      <AdminLayout pageTitle="Agent Details" enableBack={true}>
         <div className="admin-agent">
           <div className="container">
             <div className="admin-agent__details-wrapper row">

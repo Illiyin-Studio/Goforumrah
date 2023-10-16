@@ -9,17 +9,7 @@ import Link from "next/link"
 
 export default function BookingHotel() {
   const tabs = {
-    'All': [
-      { id: '01', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '12 / 06 / 22', total: '2 Room', status: '3', linkURL: '#' },
-      { id: '02', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '13 / 06 / 22', total: '4 Room', status: '3', linkURL: '#' },
-      { id: '03', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '1 Room', status: '3', linkURL: '#' },
-      { id: '04', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '2 Room', status: '3', linkURL: '#' },
-      { id: '05', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '15 / 06 / 22', total: '1 Room', status: '3', linkURL: '#' },
-      { id: '06', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '16 / 06 / 22', total: '1 Room', status: '3', linkURL: '#' },
-      { id: '07', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '17 / 06 / 22', total: '2 Room', status: '3', linkURL: '#' },
-      { id: '08', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '19 / 06 / 22', total: '3 Room', status: '3', linkURL: '#' },
-    ],
-    'Ongoing': [
+    'All': [      
       { id: '01', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '12 / 06 / 22', total: '2 Room', status: '2', linkURL: '#' },
       { id: '02', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '13 / 06 / 22', total: '4 Room', status: '2', linkURL: '#' },
       { id: '03', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '1 Room', status: '1', linkURL: '#' },
@@ -28,6 +18,16 @@ export default function BookingHotel() {
       { id: '06', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '16 / 06 / 22', total: '1 Room', status: '0', linkURL: '#' },
       { id: '07', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '17 / 06 / 22', total: '2 Room', status: '2', linkURL: '#' },
       { id: '08', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '19 / 06 / 22', total: '3 Room', status: '1', linkURL: '#' },
+    ],
+    'Ongoing': [
+      { id: '01', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '12 / 06 / 22', total: '2 Room', status: '3', linkURL: '#' },
+      { id: '02', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '13 / 06 / 22', total: '4 Room', status: '3', linkURL: '#' },
+      { id: '03', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '1 Room', status: '3', linkURL: '#' },
+      { id: '04', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '2 Room', status: '3', linkURL: '#' },
+      { id: '05', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '15 / 06 / 22', total: '1 Room', status: '3', linkURL: '#' },
+      { id: '06', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '16 / 06 / 22', total: '1 Room', status: '3', linkURL: '#' },
+      { id: '07', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '17 / 06 / 22', total: '2 Room', status: '3', linkURL: '#' },
+      { id: '08', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '19 / 06 / 22', total: '3 Room', status: '3', linkURL: '#' },
     ],
     'Pending': [
       { id: '01', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '12 / 06 / 22', total: '2 Room', status: '0', linkURL: '#' },
@@ -65,7 +65,7 @@ export default function BookingHotel() {
 
   return (
     <Layout>
-      <AdminLayout>
+      <AdminLayout pageTitle="Hotel Booking">
         <div className="container">
           <div className="admin-booking-hotel">
             <BookingSummary />
@@ -110,26 +110,28 @@ export default function BookingHotel() {
                 </div>
               </div>
               <div className="admin-booking-hotel__content">
-                <table className="admin-booking-hotel__table">
-                  <thead>
-                    <tr className="admin-booking-hotel__table-list">
-                      <th>No.</th>
-                      <th>Customer Name</th>
-                      <th>Hotel name</th>
-                      <th>Room type</th>
-                      <th>Location</th>
-                      <th>Date </th>
-                      <th className="admin-booking-hotel__table-list--center">Total Room</th>
-                      <th className="admin-booking-hotel__table-list--center">Status</th>
-                      <th>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {tabs[selectedTab].map((hotel, index) => (
-                      <PartnerList {...hotel} key={index} />
-                    ))}
-                  </tbody>
-                </table>
+                <div className="table-responsive">
+                  <table className="admin-booking-hotel__table w-100">
+                    <thead>
+                      <tr className="admin-booking-hotel__table-list">
+                        <th>No.</th>
+                        <th>Customer Name</th>
+                        <th>Hotel name</th>
+                        <th>Room type</th>
+                        <th>Location</th>
+                        <th>Date </th>
+                        <th className="admin-booking-hotel__table-list--center">Total Room</th>
+                        <th className="admin-booking-hotel__table-list--center">Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {tabs[selectedTab].map((hotel, index) => (
+                        <PartnerList {...hotel} key={index} />
+                      ))}
+                    </tbody>
+                  </table>  
+                </div>
               </div>
               <div className="admin-booking-hotel__pagination">
                 <div className="pagination">

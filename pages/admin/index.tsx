@@ -2,6 +2,7 @@ import { useState } from "react"
 import Link from "next/link"
 import Layout from "@/components/layout"
 import AdminLayout from "@/components/admin/layout"
+import DropdownMenu from "@/components/elements/dropdownMenu"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
 import { Chart as ChartJS, ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend, ScriptableContext} from "chart.js";
@@ -637,36 +638,58 @@ const DashboardTable = () => {
   ]
   return(
     <div className="dashboard__data">
-      <table className="dashboard__data-table">
-        <thead>
-          <tr className="dashboard__data-list">
-            <th>Order ID</th>
-            <th>Date</th>
-            <th>Name</th>
-            <th>Address</th>
-            <th className="dashboard__data-list--center">Payment status</th>
-            <th>Total</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody>
-        {data.map((d, index) => (
-          <tr key={index} className="dashboard__data-list">
-            <td>{d.id}</td>
-            <td>{d.date}</td>
-            <td>{d.name}</td>
-            <td>{d.address}</td>
-            <td>
-              {(d.status === "paid") && (
-               <div className="dashboard__data-status dashboard__data-status--paid">paid</div>
-              )}
-            </td>
-            <td>{d.total}</td>
-            <td><Link href="#" className="dashboard__data-link">See Details</Link></td>
-          </tr>
-        ))}
-        </tbody>
-      </table>
+      <div className="table-responsive">
+        <table className="dashboard__data-table w-100">
+          <thead>
+            <tr className="dashboard__data-list">
+              <th>Order ID</th>
+              <th>Date</th>
+              <th>Name</th>
+              <th>Address</th>
+              <th className="dashboard__data-list--center">Payment status</th>
+              <th>Total</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+          {data.map((d, index) => (
+            <tr key={index} className="dashboard__data-list">
+              <td>{d.id}</td>
+              <td>{d.date}</td>
+              <td>{d.name}</td>
+              <td>{d.address}</td>
+              <td>
+                {(d.status === "paid") && (
+                <div className="dashboard__data-status dashboard__data-status--paid">paid</div>
+                )}
+              </td>
+              <td>{d.total}</td>
+              <td><Link href="#" className="dashboard__data-link">See Details</Link></td>
+            </tr>
+          ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )
+}
+
+const DashboardList = () => {
+  const data = [
+    { id: '11045211312', date: '7/Sept/2022', name:'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+    { id: '11045211312', date: '7/Sept/2022', name:'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+    { id: '11045211312', date: '7/Sept/2022', name:'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+    { id: '11045211312', date: '7/Sept/2022', name:'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+    { id: '11045211312', date: '7/Sept/2022', name:'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+    { id: '11045211312', date: '7/Sept/2022', name:'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+  ]
+  return(
+    <div className="dashboard__list">
+      <div className="dashboard__list-header">Order ID</div>
+      
+        <div className="dashboard__list-item custom-dropdown">
+
+        </div>
     </div>
   )
 }

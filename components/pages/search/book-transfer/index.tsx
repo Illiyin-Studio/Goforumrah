@@ -105,6 +105,7 @@ const SearchBookTransfer = () => {
     <main className="search-transfer">
       <div className="search-transfer__header-form">
         <div className="container">
+          <BookTransferBreadCrumb />
           <BookTransferSearchBar useVariant={true} pickupSearch={pickup} dropOffSearch={dropoff} onSearchChange={() => loadBookTransfer()} />
           {/* <CarSearchBar /> */}
         </div>
@@ -161,7 +162,7 @@ const SearchBookTransfer = () => {
               {loading ? (
                 <div className="text-center">Loading...</div>
               ) : !!data.length && data.map(({ car_brand, edition, address_line1, price, quantity, transmission, fuel_type }, index) => (
-                <CarTransferCard key={index} image={carListImage} name={`${car_brand} ${edition}`} location={address_line1} price={`$${price}`} linkURL='/booking/book-transfer/' seats={quantity} transmission={transmission} fuelType={fuel_type} />
+                <CarTransferCard key={index} image={carListImage} name={`${car_brand} ${edition}`} location={address_line1} price={`$${price}`} linkURL='/car-details' seats={quantity} transmission={transmission} fuelType={fuel_type} />
               ))}
             </div>
             <div className="search-transfer__pagination">
@@ -183,6 +184,16 @@ const SearchBookTransfer = () => {
         </div>
       </div>
     </main>
+  )
+}
+
+const BookTransferBreadCrumb = () => {
+  return (
+    <div className="search-hotel__breadcrumb">
+      <Link className="search-hotel__breadcrumb--link" href="/">Home</Link>
+      <p>/</p>
+      <p className="search-hotel__breadcrumb--current">Search Car</p>
+    </div>
   )
 }
 
@@ -245,14 +256,14 @@ const Sidebar = ({ filters, price }: {
   ) : (
     <div className="search-transfer__sidemenu">
       {/* TODO: Enable this feature once the design or request has been fixed */}
-      {/* <div className="search-transfer__sidemenu-map">
+      <div className="search-transfer__sidemenu-map">
         <BlurPlaceholderImage src={sidemenuMapImage} alt="Trending City" width={265} height={117} />
         <div className="search-transfer__sidemenu-map-overlay"></div>
         <button className="search-transfer__sidemenu-map-button btn btn-sm btn-success">
           <SVGIcon src={Icons.Upload} width={20} height={20} />
           Show Map
         </button>
-      </div> */}
+      </div>
       <div className="search-transfer__sidemenu-filter">
         <div className="search-transfer__sidemenu-filter-block">
           <a className="search-transfer__sidemenu-filter-head" data-bs-toggle="collapse" href="#priceFilterCollapse" role="button" aria-expanded="true" aria-controls="priceFilterCollapse">

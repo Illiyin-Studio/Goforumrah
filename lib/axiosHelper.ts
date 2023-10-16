@@ -32,7 +32,7 @@ type CallAPIReturn = {
   error: string
 }
 
-export const callAPI = async (url: string, method: string, data?: any, authorized?: boolean): Promise<CallAPIReturn> => {
+export const callAPI = async (url: string, method: string, data?: any, authorized?: boolean, accessToken?: string, contentType?: string, config?: AxiosRequestConfig): Promise<CallAPIReturn> => {
   if (!url || !method) return
 
   const authorization = authorized && await getSession()
@@ -40,12 +40,13 @@ export const callAPI = async (url: string, method: string, data?: any, authorize
   return await axios({
     ...AXIOS_CONFIG,
     headers: {
-      'Content-Type': 'application/json',
-      'Authorization': authorization && authorization?.user?.accessToken
+      'Content-Type': contentType || 'application/json',
+      'Authorization': accessToken || (authorization && authorization?.user?.accessToken)
     },
     url: BASE_URL + url,
     method,
-    data
+    data,
+    ...config
   }).then((response) => {
     const { data: { data, errors, error, status_code }, status } = response
 
@@ -72,12 +73,12 @@ export const callAPI = async (url: string, method: string, data?: any, authorize
   })
 }
 
-export const callSkyscannerAPI = async (config: AxiosRequestConfig): Promise<CallAPIReturn> => {
+export const callSkyscannerAPI = async (config: AxiosRequestConfig, origin?: string): Promise<CallAPIReturn> => {
   if (!config) return
 
   return await axios({
     ...config,
-    url: `/api/skyscanner?url=${config.url}`
+    url: (origin || '') + `/api/skyscanner?url=${config.url}`
   }).then((response) => {
     const { data, status } = response
 
@@ -97,12 +98,12 @@ export const callSkyscannerAPI = async (config: AxiosRequestConfig): Promise<Cal
   })
 }
 
-export const callMystiflyAPI = async (config: AxiosRequestConfig): Promise<CallAPIReturn> => {
+export const callMystiflyAPI = async (config: AxiosRequestConfig, origin?: string): Promise<CallAPIReturn> => {
   if (!config) return
 
   return await axios({
     ...config,
-    url: `/api/mystifly?url=${config.url}`
+    url: (origin || '') + `/api/mystifly?url=${config.url}`
   }).then((response) => {
     const { data, status } = response
 

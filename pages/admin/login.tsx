@@ -8,6 +8,7 @@ import { useRouter } from "next/router"
 import Layout from "@/components/layout"
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import brandLogo from '@/assets/images/logo_admin_text_dark.svg'
+import logoText from '@/assets/images/logo_text_dark.svg';
 
 export default function Login() {
   const fieldShapes = {
@@ -52,7 +53,7 @@ export default function Login() {
     <Layout>
       <div className="admin-login">
         <div className="admin-login__header">
-          <BlurPlaceholderImage className='' alt='image' src={brandLogo} width={208} height={32} />
+          <BlurPlaceholderImage className='' alt='image' src={logoText} width={208} height={32} />
         </div>
         <div className="container">
           <div className="admin-login__wrapper">

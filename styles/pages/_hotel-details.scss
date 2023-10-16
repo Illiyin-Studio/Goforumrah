@@ -53,6 +53,12 @@
       padding: toRem(20);
       border: toRem(1) solid $neutral-input;
       border-radius: toRem(16);
+
+      @include media-breakpoint-down(lg) {
+        padding: unset ;
+        border: unset;
+        border-radius: unset;
+      }
     }
   }
 
@@ -108,12 +114,42 @@
       border-bottom-left-radius: toRem(16);
       overflow: hidden;
       object-fit: cover;
+
+      @include media-breakpoint-down(lg) {
+        width: 100% !important;
+        border-radius: toRem(16) !important;
+      }
     }
     &-src{
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: toRem(8);
+
+      @include media-breakpoint-down(lg) {
+        display: flex;
+        flex-direction: row;
+        gap: toRem(8);
+
+        img {
+          width: 140px !important;
+          height: 140px !important;
+          border-radius: toRem(8);
+        }
+      }
+
+      @include media-breakpoint-down(md) {
+        display: flex;
+        flex-direction: row;
+        gap: toRem(8);
+
+        img {
+          width: 120px !important;
+          height: 120px !important;
+          border-radius: toRem(8);
+        }
+      }
     }
+    
     &-item{
       overflow: hidden;
       object-fit: cover;
@@ -124,6 +160,12 @@
         border-bottom-right-radius: toRem(16);
       }
     }
+
+        @include media-breakpoint-down(lg) {
+          display: flex;
+          flex-direction: column;
+          gap: toRem(8);
+        }
   }
 
   &__summary{
@@ -671,6 +713,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: toRem(64);
 
       &-header{
         display: flex;
@@ -730,6 +773,8 @@
           padding: toRem(16) toRem(20) toRem(20);
           gap: toRem(8);
           color: $neutral-primary;
+          max-width: toRem(265);
+          text-align: center;
         }
 
         &-image{
@@ -755,6 +800,7 @@
         font-size: $font-size-lg;
         font-weight: $font-weight-bold;
         color: $green-01;
+        cursor: pointer;
         @extend .fs-lg;
       }
     }
@@ -841,7 +887,7 @@
           font-weight: $font-weight-base;
           color: $neutral-secondary;
           @extend .fs-base;
-        }
+        } 
 
         &__dots{
           width: toRem(5);
@@ -1175,6 +1221,10 @@
     padding: toRem(40) 0;
     border-bottom: toRem(1) solid $neutral-separator;
 
+    &-header{
+      @include flex(row, center, space-between);      
+    }
+
     &-wrapper{
       display: flex;
       flex-direction: column;
@@ -1187,13 +1237,16 @@
       align-items: flex-start;
       gap: toRem(16);
       width: 100%;
+      @include media-breakpoint-down(md){
+        flex-direction: column;
+      }
 
       &-title{
         font-size: $font-size-xl;
         font-weight: $font-weight-bold;
         color: $neutral-primary;
         @extend .fs-xl;
-        min-width: toRem(270);
+        min-width: toRem(270);        
       }
 
       &-details{
@@ -1209,6 +1262,13 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: toRem(16);
+
+        @include media-breakpoint-down(sm){
+          display: flex;
+          flex-direction: row;
+          justify-content: space-between;
+          flex-wrap: wrap;
+        }
       }
 
       &-desc{
@@ -1342,6 +1402,33 @@
       color: $green-01;
       opacity: 1;
       font-size: 8px;
+    }
+  }
+}
+
+.admin-partner__hotel-details{
+  .hotel-details__facility-content-title{
+    min-width: toRem(160);
+  }
+  .hotel-details__room-detail-content-price{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: toRem(12);
+    padding: toRem(24);
+
+    .hotel-details__room-detail-content-price__price{
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: toRem(4);       
+      color: $neutral-primary;
+
+      .hotel-details__room-detail-content-price-type{
+        font-size: $font-size-base;
+        font-weight: $font-weight-base;            
+        @extend .fs-base;
+      }
     }
   }
 }

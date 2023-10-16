@@ -32,7 +32,7 @@ const ManageCard = (props: ManageCardProps) => {
 
   return (
     <div className="manage__card">
-      <BlurPlaceholderImage className="manage__card-image" src={image} alt="Booking Image" width={220} height={220} />
+      <BlurPlaceholderImage className="manage__card-image" src={image} alt="Booking Image" width={220} height={240} />
       <div className="manage__card-content">
         <div className="manage__card-header">
           <div className="manage__card-header-type">
@@ -170,7 +170,8 @@ const ManageCard = (props: ManageCardProps) => {
               </>
             )}
           </div>
-          <Link className="manage__card-desc-link" href={`/user/booking/${type}/test?id_booking=${id_booking}&status=${status}`}>See details</Link>
+          {/* //TODO: Please change the url with linkURL prop */}
+          <Link className="manage__card-desc-link" href={`/user/booking/${type}/${id_booking}`}>See details</Link>
         </div>
       </div>
     </div>

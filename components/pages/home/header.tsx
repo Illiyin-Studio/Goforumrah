@@ -15,7 +15,7 @@ const Header = (props: IProps) => {
   const { title, description, coverImage, service, onServiceChange } = props
 
   return (
-    <header className="homepage__header">
+    <header className={`homepage__header homepage__header--${service}`}>
       <div className="homepage__header-bg">
         {coverImage}  {/* <Image src={cover} alt={title} width={1440} placeholder="blur" blurDataURL={Images.Placeholder} /> */}
         <div className="homepage__header-bg-overlay-shadow" />
@@ -40,11 +40,11 @@ const Header = (props: IProps) => {
 
 const SearchBar = (props: { service: Services }) => {
   const searchBars = {
-    [Services.Hotel]: <HotelSearchBar />,
-    [Services.Flights]: <FlightSearchBar />,
-    [Services.BookTransfer]: <BookTransferSearchBar />,
-    [Services.TourPackage]: <TourPackageSearchBar />,
-    [Services.Skyscanner]: <SkyscannerSearchBar />
+    [Services.Hotel]: <HotelSearchBar homepage={true} />,
+    [Services.Flights]: <FlightSearchBar homepage={true} />,
+    [Services.BookTransfer]: <BookTransferSearchBar homepage={true} />,
+    [Services.TourPackage]: <TourPackageSearchBar homepage={true} />,
+    [Services.Skyscanner]: <SkyscannerSearchBar homepage={true} />
   }
 
   return searchBars[props.service]

@@ -204,7 +204,7 @@ const PlanTripSection = (props: { service: Services }) => {
               <h3 className="section-heading__title">Plan your perfect trip</h3>
               <div className="section-heading__description">Search Flights, Hotels & Car Hire to our most popular destinations.</div>
             </div>
-            <div className="homepage__plan-trip row row-cols-6 justify-content-center gx-4 gy-5">
+            <div className="homepage__plan-trip row row-cols-2 row-cols-sm-3 row-cols-lg-6 justify-content-center gx-4 gy-4">
               {data.map(({ icon, city, accomodation }, index) => (
                 <div className="col" key={`plan-trip-${index}`}>
                   <PlanTripCategory image={icon} title={city} description={`${accomodation || 0} accommodations`} />
@@ -228,7 +228,7 @@ const TrendingCitiesSection = (props: { service: Services }) => {
           <h3 className="section-heading__title">Trending cities</h3>
           <div className="section-heading__description">Book flights to a destination popular with travelers from Indonesia</div>
         </div>
-        <div className="homepage__trending-cities row row-cols-3 g-4">
+        <div className="homepage__trending-cities row row-cols-1 row-cols-md-3 g-4">
           <div className="col">
             <div className="card-trending-city">
               <div className="card-trending-city__bg-image">
@@ -301,7 +301,7 @@ const AirlinePartnerSection = (props: { service: Services }) => {
               <h3 className="section-heading__title">Our airline partners</h3>
               <div className="section-heading__description">With various partner airlines, we are ready to fly you anywhere.</div>
             </div>
-            <div className="row row-cols-4 g-4">
+            <div className="row row-cols-2 row-cols-sm-4 g-4">
               {airlines.map(({ id_airline_partners, name_partner, icon }, index) => (
                 <div className="col" key={`airline-${id_airline_partners}`}>
                   <div className="card-brand">
@@ -338,7 +338,7 @@ const PopularCarBrandsSection = (props: { service: Services }) => {
               <h3 className="section-heading__title">Popular car hire brands</h3>
               <div className="section-heading__description">With various partner airlines, we are ready to fly you anywhere.</div>
             </div>
-            <div className="row row-cols-4 g-4">
+            <div className="row row-cols-2 row-cols-sm-4 g-4">
               {brands.map(({ id_car_brands, name_brand, icon }, index) => (
                 <div className="col" key={`car-brand-${id_car_brands}`}>
                   <div className="card-brand">
@@ -370,7 +370,7 @@ const PopularDestinationsSection = (props: { service: Services }) => {
           <h3 className="section-heading__title">Popular destinations for book transfers</h3>
           <div className="section-heading__description">Know your destination like your own city.</div>
         </div>
-        <div className="row row-cols-4 g-4">
+        <div className="row row-cols-2 row-cols-md-4 g-4">
           {destinations.map((destination, index) => (
             <div key={index} className="col">
               <DestinationCard {...destination} />
@@ -406,7 +406,7 @@ const PopularTourPackage = (props: { service: Services }) => {
           <h3 className="section-heading__title">Popular Tour Package</h3>
           <div className="section-heading__description">With various partner airlines, we are ready to fly you anywhere.</div>
         </div>
-        <div className="homepage__tours row row-cols-4 g-4 ">
+        <div className="homepage__tours row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4 ">
           {tours.map((tour, index) => (
             <div key={index} className="col">
               <TourCard {...tour} />
@@ -466,7 +466,7 @@ const HotelRecommendationSection = (props: { service: Services }) => {
                 </div>
               </div>
             </div>
-            <div className="homepage__hotels row row-cols-4 g-4">
+            <div className="homepage__hotels row row-cols-2 row-cols-md-4 g-4">
               {tabs[selectedTab].length ? tabs[selectedTab].filter((_, index) => index < 4).map(({ id_hotel, property_name, street_address, price_per_night }) => {
                 const randomImageUrl = imageUrls[Math.floor(Math.random() * imageUrls.length)];
                 return (
@@ -504,14 +504,14 @@ const InspirationTripSection = () => {
               <h3 className="section-heading__title">Get inspiration for your next trip</h3>
               <div className="section-heading__description">Know your destination like your own city.</div>
             </div>
-            <div className="homepage__inspiration-trip row gx-4 gy-5">
+            <div className="homepage__inspiration-trip row gx-4 gy-7 gy-lg-5">
               {blogs.filter((_, index) => index < 3).map(({ id_blog, title, title_icon, content }, index) => (
-                <div className={`${index % 3 === 0 ? 'col-6' : 'col-3'}`} key={`featured-blog-${id_blog}`}>
+                <div className={`${index % 3 === 0 ? 'col col-lg-6' : 'col col-lg-3'}`} key={`featured-blog-${id_blog}`}>
                   <ArticleCard
                     image={title_icon}
                     title={title}
                     description={content}
-                    linkURL={`/blog/detail`} />
+                    linkURL={`/blog/detail?id=${id_blog}`} />
                 </div>
               ))}
             </div>

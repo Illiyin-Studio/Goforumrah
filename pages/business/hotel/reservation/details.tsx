@@ -11,14 +11,14 @@ import Link from "next/link"
 import iconCheck from 'assets/images/icon_check_soft.svg'
 
 const ReservationDetails = () => {
-  const router = useRouter();  
+  const router = useRouter();
 
   //Retrive Data from API
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [statusReservation, setStatusReservation] = useState(null);
-  const statusReservationValue = ['Need Confirmation', 'Check-In', 'No-Show', 'Rejected'];
+  const statusReservationValue = ['Need Confirmation', 'Check-In', 'Check-Out', 'No-Show'];
   const { idBooking } = router.query;
   console.log(idBooking);
 
@@ -37,20 +37,20 @@ const ReservationDetails = () => {
     const date = new Date(dateString);
     const daysOfWeek = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
     const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"];
-  
+
     const dayOfWeek = daysOfWeek[date.getDay()];
     const month = months[date.getMonth()];
     const day = date.getDate();
     const year = date.getFullYear();
-  
+
     return `${dayOfWeek}, ${month} ${day}, ${year}`;
   };
-  
+
   const formatTime = (timeString) => {
     const [hours, minutes] = timeString.split(':');
     return `${hours}:${minutes}`;
   };
-  
+
   //Fetching Apis
   const fetchDataDetailBooking = async () => {
     const payload = {
@@ -61,7 +61,7 @@ const ReservationDetails = () => {
       const { status, data, ok, error } = await callAPI('/hotel-business-reservation/detail', 'POST', payload, true)
       // Check if the API response status is in the valid status list, otherwise set a default status
       // Convert numeric status to its corresponding value from statusReservationValue
-      const validStatus = statusReservationValue[data?.reservation_status - 1] || statusReservationValue[0];
+      const validStatus = statusReservationValue[data?.reservation_status] || statusReservationValue[0];
 
       setStatusReservation(validStatus); // Set the reservation_status
       console.log("Data Detail Hotel Booking Business reservation_status : ", data?.reservation_status);
@@ -107,209 +107,206 @@ const ReservationDetails = () => {
       <InnerLayout>
         <div className="admin-reservation">
           <div className="container">
-            <div className="admin-business__top-header admin-reservation-detail__header">
-              <div className="admin-business__top-header-wrapper">
-                <h4 className="admin-business__top-header-title ">Reservation Details</h4>
+            <div className="admin-latest-business__top-header">
+              <div className="admin-latest-business__top-header-wrapper">
+                <h4 className="admin-latest-business__top-header-title">Reservation</h4>
               </div>
-              <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success">
-                Export
-                <SVGIcon src={Icons.Download} width={18} height={18} />
-              </button>
+              <button type="button" className="btn btn-md btn-outline-success"> Export <SVGIcon src={Icons.Download} width={18} height={18} /> </button>
             </div>
             {statusReservation === 'Check-In' || statusReservation === 'No-Show' ? (
-              <div className={`admin-reservation__notification ${statusReservation === 'Check-In' ? 'admin-reservation__notification--success' : 'admin-reservation__notification--danger' }`}>
-                  <div className="admin-reservation__notification-wrapper">
-                    <div className="admin-reservation__notification-icon admin-reservation__notification-icon--success">
-                      {statusReservation === 'Check-In' ? 
-                        <div className="admin-reservation__notification-icon admin-reservation__notification-icon--success">
-                          <SVGIcon src={Icons.CheckRoundedGreen} width={24} height={24} />
-                        </div>
-                        : 
-                        <div className="admin-reservation__notification-icon admin-reservation__notification-icon--danger">
-                          <SVGIcon src={Icons.CircleCancel} width={24} height={24} />
-                        </div>
-                      }
-                    </div>
-                    <p className="admin-reservation__notification-caption">
-                      {statusReservation === 'Check-In' ? 
-                        <p className='admin-reservation__notification-caption'>The guest has checked-in</p>
-                        : 
-                        <p className='admin-reservation__notification-caption  admin-reservation__notification--danger'>Reservation No Show</p>
-                      }
-                    </p>
+              <div className={`admin-reservation__notification ${statusReservation === 'Check-In' ? 'admin-reservation__notification--success' : 'admin-reservation__notification--danger'}`}>
+                <div className="admin-reservation__notification-wrapper">
+                  <div className="admin-reservation__notification-icon admin-reservation__notification-icon--success">
+                    {statusReservation === 'Check-In' ?
+                      <div className="admin-reservation__notification-icon admin-reservation__notification-icon--success">
+                        <SVGIcon src={Icons.CheckRoundedGreen} width={24} height={24} />
+                      </div>
+                      :
+                      <div className="admin-reservation__notification-icon admin-reservation__notification-icon--danger">
+                        <SVGIcon src={Icons.CircleCancel} width={24} height={24} />
+                      </div>
+                    }
                   </div>
+                  <p className="admin-reservation__notification-caption">
+                    {statusReservation === 'Check-In' ?
+                      <p className='admin-reservation__notification-caption'>The guest has checked-in</p>
+                      :
+                      <p className='admin-reservation__notification-caption  admin-reservation__notification--danger'>Reservation No Show</p>
+                    }
+                  </p>
+                </div>
               </div>
             ) : null}
             <div className='admin-reservation__content-container'>
+              <div className="admin-reservation__form row">
+                <div className="company-detail__content-form admin-reservation__content-form">
+                  <div className="admin-reservation__guest">
+                    <div className="admin-reservation__profile">
+                      <p className="admin-reservation__title-content">Guest name</p>
+                      <div className="admin-reservation__profile-content">
+                        <div className="admin-reservation__profile-person">
+                          <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={40} height={40} />
+                          <h4 className="admin-reservation__title-content--bold">{data?.guest_fullname}</h4>
+                        </div>
+                        <div className="admin-reservation__profile-region">
+                          <SVGIcon src={Icons.countryFlagIndonesia} width={20} height={20} />
+                          <p className="admin-reservation__caption-content--black">{data?.country}</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="admin-reservation__booking-number">
+                      <p className="admin-reservation__title-content">Booking number :</p>
+                      <p className="admin-reservation__booking-id">#{data?.id_hotel_booking}</p>
+                    </div>
+                  </div>
+                  <div className="admin-reservation__date">
+                    <div className="admin-reservation__date-check">
+                      <div className="admin-reservation__date-icon">
+                        <SVGIcon src={Icons.CalendarGray} width={20} height={20} className="" />
+                      </div>
+                      <div className="admin-reservation__date-wrapper">
+                        <div className="admin-reservation__title-content">Check-in</div>
+                        <div className="admin-reservation__date-content">
+                          <p className="admin-reservation__title-semibold">{data?.checkin ? formatDateToCustomString(data?.checkin) : ''}</p>
+                          <p className="admin-reservation__caption-time">
+                            {data?.checkin_from ? `(${formatTime(data?.checkin_from)})` : ''}
+                            {data?.checkin_to ? ` - (${formatTime(data?.checkin_to)})` : ''}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="admin-reservation__date-check">
+                      <div className="admin-reservation__date-icon">
+                        <SVGIcon src={Icons.CalendarGray} width={20} height={20} className="" />
+                      </div>
+                      <div className="admin-reservation__date-wrapper">
+                        <div className="admin-reservation__title-content">Check-out</div>
+                        <div className="admin-reservation__date-content">
+                          <p className="admin-reservation__title-semibold">{data?.checkout ? formatDateToCustomString(data?.checkout) : ''}</p>
+                          <p className="admin-reservation__caption-time">
+                            {data?.checkout_from ? `(${formatTime(data?.checkout_from)})` : ''}
+                            {data?.checkout_to ? ` - (${formatTime(data?.checkout_to)})` : ''}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="admin-reservation__content-wrapper">
+                    <div className="admin-reservation__content row">
+                      <div className="admin-reservation__content-card">
+                        <div className="admin-reservation__title-content">Duration</div>
+                        <div className="admin-reservation__info-content">
+                          <SVGIcon src={Icons.Sun} width={20} height={20} />
+                          <p className="admin-reservation__title-semibold">{`${Math.ceil(Number(new Date(data?.checkout)) - Number(new Date(data?.checkin))) / (1000 * 60 * 60 * 24)} day`}</p>
+                        </div>
+                      </div>
+                      <div className="admin-reservation__content-card">
+                        <div className="admin-reservation__title-content">Room</div>
+                        <div className="admin-reservation__info-content">
+                          <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                          <p className="admin-reservation__title-semibold">1 Room</p>
+                        </div>
+                      </div>
+                      <div className="admin-reservation__content-card">
+                        <div className="admin-reservation__title-content">Guest</div>
+                        <div className="admin-reservation__info-content">
+                          <SVGIcon src={Icons.Users} width={20} height={20} />
+                          <p className="admin-reservation__title-semibold">{data?.guest_count} guest</p>
+                        </div>
+                      </div>
+                      <div className="admin-reservation__content-card">
+                        <div className="admin-reservation__title-content">Received</div>
+                        <div className="admin-reservation__info-content">
+                          <p className="admin-reservation__title-semibold">{formatDateToCustomString(data?.reservation_book_date)}</p>
+                        </div>
+                      </div>
+                      <div className="admin-reservation__content-card">
+                        <div className="admin-reservation__title-content">Preffered language</div>
+                        <div className="admin-reservation__info-content">
+                          <SVGIcon src={Icons.Globe} width={20} height={20} />
+                          <p className="admin-reservation__title-semibold">{data?.languages}</p>
+                        </div>
+                      </div>
+                      <div className="admin-reservation__content-card">
+                        <div className="admin-reservation__title-content">Mail/Contact</div>
+                        <div className="admin-reservation__info-content">
+                          <SVGIcon src={Icons.Mail} width={20} height={20} />
+                          <p className="admin-reservation__title-semibold">{data?.email}</p>
+                        </div>
+                      </div>
+                      <div className="admin-reservation__content-card">
+                        <div className="admin-reservation__title-content">Channel</div>
+                        <div className="admin-reservation__info-content">
+                          <SVGIcon src={Icons.Mail} width={20} height={20} />
+                          <p className="admin-reservation__title-semibold">Booking.com</p>
+                        </div>
+                      </div>
+                      <div className="admin-reservation__content-card">
+                        <div className="admin-reservation__title-content">Commissionable amount</div>
+                        <div className="admin-reservation__info-content">
+                          <SVGIcon src={Icons.Mail} width={20} height={20} />
+                          <p className="admin-reservation__title-semibold">$ {data?.commisionable_amount}</p>
+                        </div>
+                      </div>
+                      <div className="admin-reservation__content-card">
+                        <div className="admin-reservation__title-content">Commission</div>
+                        <div className="admin-reservation__info-content">
+                          <SVGIcon src={Icons.Mail} width={20} height={20} />
+                          <p className="admin-reservation__title-semibold">$ {data?.commision}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="admin-reservation__info">
+                    <div className="admin-reservation__info-title">
+                      <p className="admin-reservation__title-semibold">Additional information</p>
+                    </div>
+                    <div className="admin-reservation__info-content">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</div>
+                  </div>
+                </div>
+                <div className="company-detail__content-form admin-reservation__form-right">
+                  <div className="admin-reservation__form-button">
+                    <div className={`admin-reservation__form-reservation ${statusReservation === 'Check-In' ? null : 'checked-in'}`}>
+                      <p className="admin-reservation__title-bold">Update this reservation</p>
+                      <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation admin-reservation__button-reservation--out ${statusReservation === 'Check-In' ? null : 'd-none'}`}> Mark as Check-out </button>
+                      <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'} data-bs-toggle="modal" data-bs-target="#CheckInModal"> Mark as Check-in </button>
+                      <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'} data-bs-toggle="modal" data-bs-target="#NoShowModal">Mark as no-show</button>
+                      <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Change reservation date & price</button>
+                      <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Report guest misconduct</button>
+                      <button type="button" className=" btn btn-md btn-outline-success admin-reservation__button-reservation">Print this page</button>
+                    </div>
+                    {statusReservation === 'Check-In' ? null : <div className="separator"></div>}
+                    <div className={`admin-reservation__form-reservation ${statusReservation === 'Check-In' ? 'd-none' : null}`}>
+                      <p className="admin-reservation__title-bold">Payment</p>
+                      <button type="button" className={`btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Mark credit card as invalid</button>
+                      <button type="button" className={`btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>View credit card details</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="admin-reservation__form row">
+                <div className="company-detail__content-form admin-reservation__content-form">
+                  <div className="admin-reservation__info-title admin-reservation__info-title--summary">
+                    <h5 className="">{data?.room_type}</h5>
+                    <h5 className="">$ {data?.price_amount}</h5>
+                  </div>
+                  <div className="admin-reservation__button-center">
+                    <button type="button" className="admin-reservation__button-info">Show More</button>
+                  </div>
+                </div>
+                {statusReservation === 'Check-In' || statusReservation === 'No-Show' ? null : (
+                  <div className='goform-tips--mini goform-tips__properties admin-reservation__form-right'>
+                    <div className='goform-tips__icon goform-tips__icon-property'>
+                      <SVGIcon src={Icons.Info} width={24} height={24} />
+                    </div>
+                    <div className="goform-tips__text">
+                      <p className='admin-reservation__caption-title'>Guest didn’t show up ?</p>
+                    </div>
+                    <button type="button" className="admin-reservation__button-info--green">See tips</button>
+                  </div>
+                )}
+              </div>
               <div className="">
-                <div className="admin-reservation__form row">
-                  <div className="company-detail__content-form admin-reservation__content-form">
-                    <div className="admin-reservation__guest">
-                      <div className="admin-reservation__profile">
-                        <p className="admin-reservation__title-content">Guest name</p>
-                        <div className="admin-reservation__profile-content">
-                          <div className="admin-reservation__profile-person">
-                            <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={40} height={40} />
-                            <h4 className="admin-reservation__title-content--bold">{data?.guest_fullname}</h4>
-                          </div>
-                          <div className="admin-reservation__profile-region">
-                            <SVGIcon src={Icons.countryFlagIndonesia} width={20} height={20} />
-                            <p className="admin-reservation__caption-content--black">{data?.country}</p>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="admin-reservation__booking-number">
-                        <p className="admin-reservation__title-content">Booking number :</p>
-                        <p className="admin-reservation__booking-id">#{data?.id_hotel_booking}</p>
-                      </div>
-                    </div>
-                    <div className="admin-reservation__date">
-                      <div className="admin-reservation__date-check">
-                        <div className="admin-reservation__date-icon">
-                          <SVGIcon src={Icons.CalendarGray} width={20} height={20} className="" />
-                        </div>
-                        <div className="admin-reservation__date-wrapper">
-                          <div className="admin-reservation__title-content">Check-in</div>
-                          <div className="admin-reservation__date-content">
-                            <p className="admin-reservation__title-semibold">{data?.checkin ? formatDateToCustomString(data?.checkin) : ''}</p>
-                            <p className="admin-reservation__caption-time">
-                              {data?.checkin_from ? `(${formatTime(data?.checkin_from)})` : ''}
-                              {data?.checkin_to ? ` - (${formatTime(data?.checkin_to)})` : ''}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="admin-reservation__date-check">
-                        <div className="admin-reservation__date-icon">
-                          <SVGIcon src={Icons.CalendarGray} width={20} height={20} className="" />
-                        </div>
-                        <div className="admin-reservation__date-wrapper">
-                          <div className="admin-reservation__title-content">Check-out</div>
-                          <div className="admin-reservation__date-content">
-                            <p className="admin-reservation__title-semibold">{data?.checkout ? formatDateToCustomString(data?.checkout) : ''}</p>
-                            <p className="admin-reservation__caption-time">
-                              {data?.checkout_from ? `(${formatTime(data?.checkout_from)})` : ''}
-                              {data?.checkout_to ? ` - (${formatTime(data?.checkout_to)})` : ''}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="admin-reservation__content-wrapper">
-                      <div className="admin-reservation__content row">
-                        <div className="admin-reservation__content-card">
-                          <div className="admin-reservation__title-content">Duration</div>
-                          <div className="admin-reservation__info-content">
-                            <SVGIcon src={Icons.Sun} width={20} height={20} />
-                            <p className="admin-reservation__title-semibold">{`${Math.ceil(Number(new Date(data?.checkout)) - Number(new Date(data?.checkin))) / (1000 * 60 * 60 * 24)} day`}</p>
-                          </div>
-                        </div>
-                        <div className="admin-reservation__content-card">
-                          <div className="admin-reservation__title-content">Room</div>
-                          <div className="admin-reservation__info-content">
-                            <SVGIcon src={Icons.Calendar} width={20} height={20} />
-                            <p className="admin-reservation__title-semibold">1 Room</p>
-                          </div>
-                        </div>
-                        <div className="admin-reservation__content-card">
-                          <div className="admin-reservation__title-content">Guest</div>
-                          <div className="admin-reservation__info-content">
-                            <SVGIcon src={Icons.Users} width={20} height={20} />
-                            <p className="admin-reservation__title-semibold">{data?.guest_count} guest</p>
-                          </div>
-                        </div>
-                        <div className="admin-reservation__content-card">
-                          <div className="admin-reservation__title-content">Received</div>
-                          <div className="admin-reservation__info-content">
-                            <p className="admin-reservation__title-semibold">{formatDateToCustomString(data?.reservation_book_date)}</p>
-                          </div>
-                        </div>
-                        <div className="admin-reservation__content-card">
-                          <div className="admin-reservation__title-content">Preffered language</div>
-                          <div className="admin-reservation__info-content">
-                            <SVGIcon src={Icons.Globe} width={20} height={20} />
-                            <p className="admin-reservation__title-semibold">{data?.languages}</p>
-                          </div>
-                        </div>
-                        <div className="admin-reservation__content-card">
-                          <div className="admin-reservation__title-content">Mail/Contact</div>
-                          <div className="admin-reservation__info-content">
-                            <SVGIcon src={Icons.Mail} width={20} height={20} />
-                            <p className="admin-reservation__title-semibold">{data?.email}</p>
-                          </div>
-                        </div>
-                        <div className="admin-reservation__content-card">
-                          <div className="admin-reservation__title-content">Channel</div>
-                          <div className="admin-reservation__info-content">
-                            <SVGIcon src={Icons.Mail} width={20} height={20} />
-                            <p className="admin-reservation__title-semibold">Booking.com</p>
-                          </div>
-                        </div>
-                        <div className="admin-reservation__content-card">
-                          <div className="admin-reservation__title-content">Commissionable amount</div>
-                          <div className="admin-reservation__info-content">
-                            <SVGIcon src={Icons.Mail} width={20} height={20} />
-                            <p className="admin-reservation__title-semibold">$ {data?.commisionable_amount}</p>
-                          </div>
-                        </div>
-                        <div className="admin-reservation__content-card">
-                          <div className="admin-reservation__title-content">Commission</div>
-                          <div className="admin-reservation__info-content">
-                            <SVGIcon src={Icons.Mail} width={20} height={20} />
-                            <p className="admin-reservation__title-semibold">$ {data?.commision}</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="admin-reservation__info">
-                      <div className="admin-reservation__info-title">
-                        <p className="admin-reservation__title-semibold">Additional information</p>
-                      </div>
-                      <div className="admin-reservation__info-content">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</div>
-                    </div>
-                  </div>
-                  <div className="company-detail__content-form admin-reservation__form-right">
-                    <div className="admin-reservation__form-button">
-                      <div className={`admin-reservation__form-reservation ${statusReservation === 'Check-In' ? null : 'checked-in' }`}>
-                        <p className="admin-reservation__title-bold">Update this reservation</p>
-                        <button type="button" className={`admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation admin-reservation__button-reservation--out ${statusReservation === 'Check-In' ? null : 'd-none' }`}> Mark as Check-out </button>
-                        <button type="button" className={`admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' ? 'd-none' : null } ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null }`} disabled={statusReservation === 'No-Show'} data-bs-toggle="modal" data-bs-target="#CheckInModal"> Mark as Check-in </button>
-                        <button type="button" className={`admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' ? 'd-none' : null } ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null }`} disabled={statusReservation === 'No-Show'} data-bs-toggle="modal" data-bs-target="#NoShowModal">Mark as no-show</button>
-                        <button type="button" className={`admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' ? 'd-none' : null } ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null }`} disabled={statusReservation === 'No-Show'}>Change reservation date & price</button>
-                        <button type="button" className={`admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' ? 'd-none' : null } ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null }`} disabled={statusReservation === 'No-Show'}>Report guest misconduct</button>
-                        <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation">Print this page</button>
-                      </div>
-                      {statusReservation === 'Check-In' ? null : <div className="separator"></div> }                      
-                      <div className={`admin-reservation__form-reservation ${statusReservation === 'Check-In' ? 'd-none' : null }`}>
-                        <p className="admin-reservation__title-bold">Payment</p>
-                        <button type="button" className={`admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' ? 'd-none' : null } ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null }`} disabled={statusReservation === 'No-Show'}>Mark credit card as invalid</button>
-                        <button type="button" className={`admin-business__top-header-btn btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' ? 'd-none' : null } ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null }`} disabled={statusReservation === 'No-Show'}>View credit card details</button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="admin-reservation__form row">
-                  <div className="company-detail__content-form admin-reservation__content-form">
-                    <div className="admin-reservation__info-title admin-reservation__info-title--summary">
-                      <h5 className="">{data?.room_type}</h5>
-                      <h5 className="">$ {data?.price_amount}</h5>
-                    </div>
-                    <div className="admin-reservation__button-center">
-                      <button type="button" className="admin-reservation__button-info">Show More</button>
-                    </div>
-                  </div>
-                  {statusReservation === 'Check-In' || statusReservation === 'No-Show' ? null : (
-                    <div className='goform-tips--mini goform-tips__properties admin-reservation__form-right'>
-                      <div className='goform-tips__icon goform-tips__icon-property'>
-                        <SVGIcon src={Icons.Info} width={24} height={24} />
-                      </div>
-                      <div className="goform-tips__text">
-                        <p className='admin-reservation__caption-title'>Guest didn’t show up ?</p>
-                      </div>
-                      <button type="button" className="admin-reservation__button-info--green">See tips</button>
-                    </div>
-                  ) }
-                </div>
               </div>
             </div>
           </div>
@@ -322,9 +319,9 @@ const ReservationDetails = () => {
 }
 
 
-const PopupCheckIn = ({ idHotelBooking, onStatusUpdate, statusReservation })  => {
+const PopupCheckIn = ({ idHotelBooking, onStatusUpdate, statusReservation }) => {
   console.log("Pop Up Check In : ", idHotelBooking);
-  
+
   //Forms
   const [formData, setFormData] = useState({
     id_hotel_booking: idHotelBooking ?? null,
@@ -351,9 +348,9 @@ const PopupCheckIn = ({ idHotelBooking, onStatusUpdate, statusReservation })  =>
     }
   };
 
-  
+
   return (
-    <div  className="modal fade" id="CheckInModal" tabIndex={-1} aria-labelledby="CheckInModalLabel" aria-hidden="true">
+    <div className="modal fade" id="CheckInModal" tabIndex={-1} aria-labelledby="CheckInModalLabel" aria-hidden="true">
       <div className="modal-dialog cancelation__modal admin-reservation__modal">
         <div className="modal-content admin-reservation__modal-content">
           <div className="admin-reservation__modal-wrapper">
@@ -379,9 +376,9 @@ const PopupCheckIn = ({ idHotelBooking, onStatusUpdate, statusReservation })  =>
   )
 }
 
-const PopupNoShow = ({ idHotelBooking, room_type, onStatusUpdate, statusReservation })  => {
-  console.log("Pop Up No Show : ", idHotelBooking, "  " , room_type);
-  
+const PopupNoShow = ({ idHotelBooking, room_type, onStatusUpdate, statusReservation }) => {
+  console.log("Pop Up No Show : ", idHotelBooking, "  ", room_type);
+
   //Forms
   const [formData, setFormData] = useState({
     id_hotel_booking: idHotelBooking ?? null,
@@ -408,7 +405,7 @@ const PopupNoShow = ({ idHotelBooking, room_type, onStatusUpdate, statusReservat
     }
   };
   return (
-    <div  className="modal fade" id="NoShowModal" tabIndex={-1} aria-labelledby="NoShowModalLabel" aria-hidden="true">
+    <div className="modal fade" id="NoShowModal" tabIndex={-1} aria-labelledby="NoShowModalLabel" aria-hidden="true">
       <div className="modal-dialog cancelation__modal admin-reservation__modal admin-reservation__modal--noshow">
         <div className="modal-content admin-reservation__modal-content-noshow">
           <div className="company-detail__popup-header">
@@ -421,7 +418,7 @@ const PopupNoShow = ({ idHotelBooking, room_type, onStatusUpdate, statusReservat
             <div className="company-detail__popup-radio">
               <div className="form-check">
                 <input className="form-check-input" type="radio" name="acRadioOptions" id="acRadio1" defaultValue="yes" />
-                <label className="form-check-label" htmlFor="acRadio2">Yes</label>
+                <label className="form-check-label" htmlFor="acRadio1">Yes</label>
               </div>
               <div className="form-check">
                 <input className="form-check-input" type="radio" name="acRadioOptions" id="acRadio2" defaultValue="no" />

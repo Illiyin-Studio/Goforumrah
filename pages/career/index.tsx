@@ -105,7 +105,7 @@ const CareerMainContent = () => {
             </div>
           </div>
           <div className="career__main-content-top-action">
-            <a href="#" className='btn btn-md btn-success'>Apply Now</a>
+            <a href="mailto:development@1smartmedia.com" className='btn btn-md btn-success'>Apply Now</a>
             <button className='btn btn-md btn-outline-success' data-bs-toggle="modal" data-bs-target="#shareModal">Share</button>
           </div>
         </div>
@@ -307,44 +307,44 @@ const CareerSideContent = () => {
 }
 
 const ShareModal = () => {
-  return(
-    <div  className="modal fade" id="shareModal" tabIndex={-1} aria-labelledby="newMessageModalLabel" aria-hidden="true">
+  return (
+    <div className="modal fade" id="shareModal" tabIndex={-1} aria-labelledby="newMessageModalLabel" aria-hidden="true">
       <div className="modal-dialog cancelation__modal career__modal">
         <div className="modal-content career__modal-wrapper">
           <div className="career__modal-header">
             <h4>Share</h4>
             <button data-bs-dismiss="modal" type="button" className='career__modal-header-btn'>
-              <SVGIcon src={Icons.CloseIcon} width={16} height={16} color='#616161'/>
+              <SVGIcon src={Icons.CloseIcon} width={16} height={16} color='#616161' />
             </button>
           </div>
           <div className="career__modal-content">
             <div className="career__modal-content-list">
               <button className='career__modal-content-btn career__modal-content-btn--link'>
-                <SVGIcon src={Icons.Link} width={20} height={20} color='#1CB78D'/>
+                <SVGIcon src={Icons.Link} width={20} height={20} color='#1CB78D' />
               </button>
               <p className="career__modal-content-text">Copy Link</p>
             </div>
             <div className="career__modal-content-list">
               <button className='career__modal-content-btn career__modal-content-btn--social'>
-                <SVGIcon src={Icons.TwitterColored} width={20} height={20} color='#02A2F6'/>
+                <SVGIcon src={Icons.TwitterColored} width={20} height={20} color='#02A2F6' />
               </button>
               <p className="career__modal-content-text">Twitter</p>
             </div>
             <div className="career__modal-content-list">
               <button className='career__modal-content-btn career__modal-content-btn--social'>
-                <SVGIcon src={Icons.FacebookColored} width={20} height={20} color='#3975EB'/>
+                <SVGIcon src={Icons.FacebookColored} width={20} height={20} color='#3975EB' />
               </button>
               <p className="career__modal-content-text">Facebook</p>
             </div>
             <div className="career__modal-content-list">
               <button className='career__modal-content-btn career__modal-content-btn--social'>
-                <SVGIcon src={Icons.Whatsapp} width={20} height={20} color='#1CB78D'/>
+                <SVGIcon src={Icons.Whatsapp} width={20} height={20} color='#1CB78D' />
               </button>
               <p className="career__modal-content-text">Whatsapp</p>
             </div>
             <div className="career__modal-content-list">
               <button className='career__modal-content-btn career__modal-content-btn--social'>
-                <SVGIcon src={Icons.Telegram} width={20} height={20} color='#54A7E5'/>
+                <SVGIcon src={Icons.Telegram} width={20} height={20} color='#54A7E5' />
               </button>
               <p className="career__modal-content-text">Telegram</p>
             </div>
