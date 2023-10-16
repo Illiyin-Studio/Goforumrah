@@ -206,7 +206,22 @@ const MyBooking = () => {
     }
   
     return allManageCards;
+    
   };
+
+  const getNumToShow = () => {
+    if (selectedFilter === 'Flight') {
+      return mystiflyBookings.length;
+    } else if (selectedFilter === 'Hotel') {
+      return hotelBookings.length;
+    } else if (selectedFilter === 'Car Business') {
+      return carBookings.length;
+    } else {
+      // Jika filter tidak dipilih atau 'All', kembalikan jumlah data terbesar
+      return Math.max(mystiflyBookings.length, hotelBookings.length, carBookings.length);
+    }
+  };
+  
   
 
   return (
@@ -220,7 +235,7 @@ const MyBooking = () => {
         ) : (
           <div className="search-hotel__content">
             <div className="search-hotel__content-header">
-              <div className="search-hotel__content-header-title">Showing 500+ best accomodation with best deals</div>
+              <div className="search-hotel__content-header-title">Showing {getNumToShow()} booking data for "{selectedFilter || 'All'}"</div>
               <div className="d-flex flex-row align-items-center">
                 <div className="pe-2">
                   <div className="custom-dropdown">
