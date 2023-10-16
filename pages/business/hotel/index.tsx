@@ -79,6 +79,7 @@ export default function Dashboard({ propertyHotel }) {
   const [stayoverDataLength, setStayoverDataLength] = useState()
   const [filteredData, setFilteredData] = useState('Today')
 
+  console.log(propertyHotel)
   const lastIndex = propertyHotel.length - 1;
   const id_hotel = propertyHotel[lastIndex];
   // console.log('last index  : ', id_hotel)
@@ -232,7 +233,7 @@ export default function Dashboard({ propertyHotel }) {
 
   return (
     <Layout>
-      <InnerLayout>
+      <InnerLayout propertyHotel={propertyHotelData}>
         <div className="container container-dashboard">
           <div className="admin-business__top-header">
             <div className="admin-business__top-header-wrapper">
