@@ -1157,6 +1157,24 @@
     font-size: $font-size-base;
     font-weight: $font-weight-semibold;
     cursor: pointer;
+
+    .form-check-label {
+        @extend .fs-base ;
+        @extend .fw-semibold ;
+        color: $neutral-primary !important;
+    
+        &--reason {
+          @include media-breakpoint-down(xs-2) {
+            width: 100% !important;
+            max-width: toRem(180) !important;
+          }
+
+          @include media-breakpoint-down(xs-1) {
+            width: 100% !important;
+            max-width: toRem(150) !important;
+          }
+        }
+      }
   }
 
   &__reason-input {
@@ -1309,7 +1327,17 @@
     align-items: center;
     gap: toRem(16);
 
-    @include media-breakpoint-down(xs-3){
+    @include media-breakpoint-down(md) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    @include media-breakpoint-down(xs-3) {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @include media-breakpoint-down(xs-2) {
       flex-direction: column;
       align-items: flex-start;
     }

@@ -129,6 +129,7 @@
     @include media-breakpoint-down(md){
       width: 100%;
       height: toRem(220);
+      border-radius: toRem(16);
     }
   }
 
