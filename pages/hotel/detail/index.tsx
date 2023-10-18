@@ -33,9 +33,10 @@ interface DetailProps {
 
 const HotelDetails = (props: DetailProps) => {
   const router = useRouter();
-  const { id, checkin, checkout, status } = router.query;
+  const { id, checkin, checkout, status, search } = router.query;
   const { hotel } = props;
   const { hotel_layout } = hotel;
+  
 
   // const hotelLayoutPhoto = hotel_layout.map((index, hotel_layout) => { console.log(hotel_layout[index]) })
   // const hotelLayoutPhoto = hotel_layout.map((hotel_layout, index) => {
@@ -53,6 +54,18 @@ const HotelDetails = (props: DetailProps) => {
   // }
 
   const [buttonReady, setButtonReady] = useState(false);
+  const [fromHomepage, setFromHomepage] = useState(true)
+  console.log('search', search);
+  
+
+  useEffect(() => {
+    if (search) {
+    setFromHomepage(false)
+    }
+  }, [])
+
+  console.log('From homepage: ', fromHomepage);
+  
 
   useEffect(() => {
     // Check if the button is ready
@@ -60,6 +73,7 @@ const HotelDetails = (props: DetailProps) => {
     if (button) {
       setButtonReady(true);
     }
+
   }, []);
 
   useEffect(() => {
@@ -102,10 +116,14 @@ const HotelDetails = (props: DetailProps) => {
         />
         <div className="container">
           <div className="hotel-details__header">
-            <HotelBreadCrumb name={hotel.property_name} />
-            <div className="hotel-details__header-filter">
-              <HotelSearchBar useVariant={true} />
-            </div>
+            {!fromHomepage && 
+            <>
+              <HotelBreadCrumb name={hotel.property_name} />
+              <div className="hotel-details__header-filter">
+                <HotelSearchBar useVariant={true} search={search as string}/>
+              </div>
+            </>
+            }
             <div className="hotel-details__content">
               <HotelDetailsImagery hotel_photo={hotel.hotel_photo} />
               <div ref={overviewRef}>
@@ -1005,7 +1023,7 @@ const BannerSection = () => {
 // Retrieve Data from APIs
 export async function getServerSideProps(context) {
   const { id: id_hotel, checkin: check_in, checkout: check_out } = context.query || {};
-
+  
   const isCheckinValid = moment(check_in, 'YYYY-MM-DD', true).isValid();
   const isCheckoutValid = moment(check_out, 'YYYY-MM-DD', true).isValid();
 

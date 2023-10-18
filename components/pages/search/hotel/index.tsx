@@ -207,7 +207,7 @@ const SearchHotel = ({ }: IProps) => {
                   price={{ amount: `$${price}`, description: 'night' }}
                   star={star_rating}
                   starDescription={StarDescription[`Rating${Math.round(star_rating || 0)}`]}
-                  linkURL={`/hotel/detail?id=${id_hotel}&checkin=${checkInDate}&checkout=${checkOutDate}`}
+                  linkURL={`/hotel/detail?id=${id_hotel}&search=${search}&checkin=${checkInDate}&checkout=${checkOutDate}`}
                   key={index}
                 />
               ))}
