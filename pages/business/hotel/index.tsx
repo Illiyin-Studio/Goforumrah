@@ -13,8 +13,9 @@ import { callAPI } from "@/lib/axiosHelper"
 import { log } from "console"
 import moment from "moment"
 
-export default function Dashboard() {
+export default function Dashboard({ propertyHotel }) {
 
+  const [propertyHotelData, setPropertyHotelData] = useState(null);
 
   const router = useRouter();
   // Retrive Data from API
@@ -78,16 +79,43 @@ export default function Dashboard() {
   const [stayoverDataLength, setStayoverDataLength] = useState()
   const [filteredData, setFilteredData] = useState('Today')
 
+  console.log(propertyHotel)
+  const lastIndex = propertyHotel.length - 1;
+  const id_hotel = propertyHotel[lastIndex];
+  // console.log('last index  : ', id_hotel)
+  console.log('Id Hotel : ', id_hotel)
   const [currentPage, setCurrentPage] = useState(1)
   const [postPerPage] = useState(10)
   const indexOfLastPost = currentPage * postPerPage
   const indexOfFirstPost = indexOfLastPost - postPerPage
 
   useEffect(() => {
-    const fetchData = async () => {
+    if (propertyHotel) {
+      // Assuming propertyHotel is an array
+      const lastIndex = propertyHotel.length - 1;
+      if (lastIndex >= 0) {
+        setPropertyHotelData(propertyHotel[lastIndex]);
+      }
+    }
+  }, [propertyHotel]);
+
+  useEffect(() => {
+    const fetchDataDeparture = async () => {
+      const payload = {
+        id_hotel: id_hotel,
+        reservation_type: null,
+        date_from: "2023-01-01",
+        date_to: "2023-12-31",
+        search: null
+      }
 
       try {
-        let filterStartDate, filterEndDate;
+        const { status, data, ok, error } = await callAPI('/hotel-business-reservation/show', 'POST', payload, true)
+        if (data) {
+          setDepartureDataLength(data.length)   // set departure data length
+          setArrivalDataLength(data.length)     // set arrival data length
+          setStayoverDataLength(data.length)    // set stayover data length
+          const fetchData = async () => {
 
         if (filteredData === "This Week") {
           filterStartDate = moment().startOf('week').format('YYYY-MM-DD');
@@ -109,11 +137,11 @@ export default function Dashboard() {
         const { status: statusLatest, data: dataLatest, ok: okLatest, error: errorLatest } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': 1, 'reservation_type': null, 'date_from': null, 'date_to': null }, true)
 
 
-        if (dataDeparture && dataArrival && dataStayover) {
-          setDepartureDataLength(dataDeparture.length)   // set departure data length
-          setArrivalDataLength(dataArrival.length)   // set departure data length
-          setStayoverDataLength(dataStayover.length)   // set departure data length
-          // Update the tabs object with the fetched data
+              if (dataDeparture && dataArrival && dataStayover) {
+                setDepartureDataLength(dataDeparture.length)   // set departure data length
+                setArrivalDataLength(dataArrival.length)   // set departure data length
+                setStayoverDataLength(dataStayover.length)   // set departure data length
+                // Update the tabs object with the fetched data
 
           const updatedTabs = {
             'Departure': dataDeparture.map(item => ({
@@ -168,15 +196,14 @@ export default function Dashboard() {
           setTabs(updatedTabs); // Set the updated tabs object
           setLatestBooking(updatedLatestBooking); // Set the updated latest booking object
         };
-        setLoading(false);
       } catch (error) {
         setError(error);
         setLoading(false);
-        console.log(error)
+        console.log(error);
       }
     };
-    fetchData()
-  }, [filteredData]);
+    fetchDataDeparture();
+  }, ([filteredData]));
 
   useEffect(() => {
     setCurrentPage(1);
@@ -198,7 +225,7 @@ export default function Dashboard() {
 
   return (
     <Layout>
-      <InnerLayout>
+      <InnerLayout propertyHotel={propertyHotelData}>
         <div className="container container-dashboard">
           <div className="admin-business__top-header">
             <div className="admin-business__top-header-wrapper">
@@ -532,7 +559,11 @@ export const getServerSideProps = async (ctx) => {
   const { ok, data } = await callAPI('/hotel/list-property', 'POST', { id_hotel_business: session?.user?.id }, true)
 
   if (ok && data?.length) {
-    return { props: {} }
+    return {
+      props: {
+        propertyHotel: data
+      }
+    }
   } else {
     // return { props: {} }
     return {

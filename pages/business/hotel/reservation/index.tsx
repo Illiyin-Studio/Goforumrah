@@ -62,7 +62,7 @@ export default function Reservation({ propertyHotel }) {
   // Get last index of hotel 
   const lastIndex = propertyHotel.length - 1;
   const id_hotel = propertyHotel[lastIndex];
-  // console.log(id_hotel)
+  console.log(id_hotel)
   // console.log(propertyHotel)
 
   // Fetch Data Hotel Business
@@ -247,6 +247,7 @@ export default function Reservation({ propertyHotel }) {
                     </tr>
                   </thead>
                   <tbody>
+                    
                     {tabs[selectedTab].map((hotel, index) => (
                       <tr key={index} className="admin-booking__table-list">
                         <td>

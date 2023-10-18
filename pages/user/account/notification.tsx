@@ -231,12 +231,12 @@ const AccountNotification = () => {
                       </div>
                       <div>
                         {groupedForms.pad.map(({ key, display }) => (
-                          <div key={key} className="manage-account__email form-check">
+                          <label key={key} className="manage-account__email form-check">
                             <label htmlFor={key} className="form-check-label manage-account__email-label">{display}</label>
                             <input type="checkbox" id={key} className="form-check-input manage-account__email-checkbox" checked={formData?.[key] === 1} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                               setFormData(prevState => ({ ...prevState, [key]: e.target.checked ? 1 : '0' }))
                             }} />
-                          </div>
+                          </label>
                         ))}
                       </div>
                     </div>
@@ -249,12 +249,12 @@ const AccountNotification = () => {
                       </div>
                       <div>
                         {groupedForms.pas.map(({ key, display }) => (
-                          <div key={key} className="manage-account__email form-check">
+                          <label key={key} className="manage-account__email form-check">
                             <label htmlFor={key} className="form-check-label manage-account__email-label">{display}</label>
                             <input type="checkbox" id={key} className="form-check-input manage-account__email-checkbox" checked={formData?.[key] === 1} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                               setFormData(prevState => ({ ...prevState, [key]: e.target.checked ? 1 : '0' }))
                             }} />
-                          </div>
+                          </label>
                         ))}
                       </div>
                     </div>
@@ -267,12 +267,12 @@ const AccountNotification = () => {
                       </div>
                       <div>
                         {groupedForms.gt.map(({ key, display }) => (
-                          <div key={key} className="manage-account__email form-check">
+                          <label key={key} className="manage-account__email form-check">
                             <label htmlFor={key} className="form-check-label manage-account__email-label">{display}</label>
                             <input type="checkbox" id={key} className="form-check-input manage-account__email-checkbox" checked={formData?.[key] === 1} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                               setFormData(prevState => ({ ...prevState, [key]: e.target.checked ? 1 : '0' }))
                             }} />
-                          </div>
+                          </label>
                         ))}
                       </div>
                     </div>
@@ -286,7 +286,7 @@ const AccountNotification = () => {
                       <div>
                         {groupedForms.res.map(({ key, display, desc }) => (
                           <>
-                            <div key={key} className="manage-account__email manage-account__email--reservation form-check">
+                            <label key={key} className="manage-account__email manage-account__email--reservation form-check">
                               <div className="manage-account__email-reservation">
                                 <label htmlFor={key} className="form-check-label manage-account__email-label">{display}</label>
                                 <p className="manage-account__tab-header-subtitle">{desc}</p>
@@ -294,7 +294,7 @@ const AccountNotification = () => {
                               <input type="checkbox" id={key} className="form-check-input manage-account__email-checkbox" checked={formData?.[key] === 1} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                                 setFormData(prevState => ({ ...prevState, [key]: e.target.checked ? 1 : '0' }))
                               }} />
-                            </div>                          
+                            </label>
                           </>
                         ))}
                       </div>

@@ -114,7 +114,7 @@
 
     @include media-breakpoint-down(sm){
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
       margin-top: toRem(56)
     }
 

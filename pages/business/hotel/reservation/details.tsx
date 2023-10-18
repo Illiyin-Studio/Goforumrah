@@ -9,9 +9,13 @@ import { BlurPlaceholderImage } from '@/components/elements/images'
 import { Icons, Images } from "@/types/enums"
 import Link from "next/link"
 import iconCheck from 'assets/images/icon_check_soft.svg'
+import { getSession, useSession } from 'next-auth/react'
 
-const ReservationDetails = () => {
+const ReservationDetails = ({ propertyHotel }) => {
   const router = useRouter();
+
+  const [propertyHotelData, setPropertyHotelData] = useState(null);
+
 
   //Retrive Data from API
   const [data, setData] = useState(null);
@@ -21,6 +25,19 @@ const ReservationDetails = () => {
   const statusReservationValue = ['Need Confirmation', 'Check-In', 'Check-Out', 'No-Show'];
   const { idBooking } = router.query;
   console.log(idBooking);
+
+  useEffect(() => {
+    if (propertyHotel) {
+      // Assuming propertyHotel is an array
+      const lastIndex = propertyHotel.length - 1;
+      console.log(lastIndex)
+      if (lastIndex >= 0) {
+        setPropertyHotelData(propertyHotel[lastIndex]);
+        // sethotelBusinessID(propertyHotel[lastIndex]?.id_hotel)
+      }
+    }
+  }, [propertyHotel]);
+
 
   // Check if idBooking is available
   useEffect(() => {
@@ -104,7 +121,7 @@ const ReservationDetails = () => {
 
   return (
     <Layout>
-      <InnerLayout>
+      <InnerLayout propertyHotel={propertyHotelData}>
         <div className="admin-reservation">
           <div className="container">
             <div className="admin-latest-business__top-header">
@@ -438,6 +455,27 @@ const PopupNoShow = ({ idHotelBooking, room_type, onStatusUpdate, statusReservat
       </div>
     </div>
   )
+}
+
+export const getServerSideProps = async (ctx) => {
+  const session = await getSession(ctx)
+
+  const { ok, data } = await callAPI('/hotel/list-property', 'POST', { id_hotel_business: session?.user?.id }, true)
+
+  if (ok && data?.length) {
+    return {
+      props: {
+        propertyHotel: data
+      }
+    }
+  } else {
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/business/hotel/empty',
+      },
+    }
+  }
 }
 
 export default ReservationDetails

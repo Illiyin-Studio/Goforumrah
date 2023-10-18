@@ -91,6 +91,7 @@ const BookingDetails = (props: IProps) => {
   const [specialReqSmoking, setSpecialReqSmoking] = useState("Non-smoking");
   const [specialReqBed, setSpecialReqBed] = useState("I’d like a large bed");
   const id_customer = (status === 'authenticated' || session) ? Number(session.user.id) : null;
+  // console.log(status)
 
   //Forms
   const [formData, setFormData] = useState({
@@ -369,12 +370,14 @@ const ContactSection = (props: formProps & handleInputChangeProps & handleSelect
           <label htmlFor="emailBooking">Email Address</label>
           <input type="email" name="email" id="emailBooking" placeholder="Enter your email address" onChange={props.handleInputChange} />
         </div>
-        <div className="booking-hotel__contact-banner">
-          <div className="booking-hotel__contact-banner-icon">
-            <SVGIcon src={Icons.Lamp} width={20} height={20} />
+        {status === 'unauthenticated' && (
+          <div className="booking-hotel__contact-banner">
+            <div className="booking-hotel__contact-banner-icon">
+              <SVGIcon src={Icons.Lamp} width={20} height={20} />
+            </div>
+            <p className="booking-hotel__contact-banner-text">Enjoy special discounts & other benefits! <a href="#" className="booking-hotel__contact-banner-link">Log in</a> or <a href="#" className="booking-hotel__contact-banner-link">register</a> now.</p>
           </div>
-          <p className="booking-hotel__contact-banner-text">Enjoy special discounts & other benefits! <a href="#" className="booking-hotel__contact-banner-link">Log in</a> or <a href="#" className="booking-hotel__contact-banner-link">register</a> now.</p>
-        </div>
+        )}
       </div>
     </div>
   )
