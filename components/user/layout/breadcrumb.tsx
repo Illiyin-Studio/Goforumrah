@@ -31,28 +31,26 @@ const Breadcrumb = ({ breadcrumb }: IProps) => {
                 <>
                   <Link href={url} className="user-layout-breadcrumb__desk active">{text}</Link>
                   <SVGIcon className='user-layout-breadcrumb__resp active' src={Icons.Calendar} width={28} height={28} />
-
                 </>
               ) : (
                 <>
                   <Link href={url} className="user-layout-breadcrumb__desk active">{text}</Link>
+                  {/* If there some new category just pass category in the breadcrumb props */}
                   {category === 'hotel' ? (
                     <SVGIcon className='user-layout-breadcrumb__resp active' src={Icons.Hotel} width={28} height={28} />
+                  ) : category === 'flight' ? (
+                    <SVGIcon className='user-layout-breadcrumb__resp active' src={Icons.Flight} width={28} height={28} />
                   ) : (
-                    <SVGIcon className='user-layout-breadcrumb__resp active' src={Icons.BookingCancelled} width={28} height={28} />
+                    <SVGIcon className='user-layout-breadcrumb__resp active' src={Icons.Calendar} width={28} height={28} />
                   )}
                 </>
               )
             ) : (
               <div>
-                {type === 'confirm' ? (
-                  ''
-                ) : (
-                  <>
-                    <div className='user-layout-breadcrumb__desk'>{text}</div>
-                    <SVGIcon className='user-layout-breadcrumb__resp' src={Icons.BookingCompleted} width={28} height={28} />
-                  </>
-                )}
+                <>
+                  <div className='user-layout-breadcrumb__desk'>{text}</div>
+                  <SVGIcon className='user-layout-breadcrumb__resp' src={Icons.BookingCompleted} width={28} height={28} />
+                </>
               </div>
             )}
           </Fragment>

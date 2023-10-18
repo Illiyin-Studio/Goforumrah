@@ -1725,17 +1725,17 @@
     //     max-width: unset;
     // }
 
-    @include media-breakpoint-down(md) {
-      max-width: toRem(425);
-    }
+    // @include media-breakpoint-down(md) {
+    //   max-width: toRem(425);
+    // }
 
-    @include media-breakpoint-down(xs-2) {
-      max-width: toRem(295);
-    }
+    // @include media-breakpoint-down(xs-2) {
+    //   max-width: toRem(295);
+    // }
 
-    @include media-breakpoint-down(xs-1) {
-      max-width: toRem(260);
-    }
+    // @include media-breakpoint-down(xs-1) {
+    //   max-width: toRem(260);
+    // }
   }
 }
 
