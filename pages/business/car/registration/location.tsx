@@ -8,6 +8,9 @@ import arrowLeft from 'assets/images/arrow_left_green.svg'
 import iconInfo from 'assets/images/alert_info.svg'
 import iconPlus from 'assets/images/icon_plus.svg'
 import iconCheck from 'assets/images/icon_check_soft.svg'
+import { useSession } from 'next-auth/react'
+import { callAPI } from '@/lib/axiosHelper'
+import { useRouter } from 'next/router'
 
 interface ToggleSwitchProps {
   id: string;
@@ -44,6 +47,53 @@ function ToggleSwitch({ id, label }: ToggleSwitchProps) {
 }
 
 const AddLocation = () => {
+  const router = useRouter()
+
+  const { data: session, status } = useSession();
+  const id_car_business = (status === 'authenticated' || session) ? Number(session.user.id) : null
+
+  const [formData, setFormData] = useState({
+    id_car_business: id_car_business,
+    location_name: '',
+    address_line: '',
+    city: '',
+    region: '',
+    postcode: '',
+    lat: '',
+    long: ''
+  })
+
+  const onMutate = (e) => {
+    let boolean = null
+
+    if (e.target.value === 'true') {
+      boolean = true
+    }
+    if (e.target.value === 'false') {
+      boolean = false
+    }
+
+    setFormData((prevState) => ({
+      ...prevState,
+      [e.target.id]: boolean ?? e.target.value,
+    }))
+  }
+
+  const onSubmit = async (e) => {
+    e.preventDefault()
+
+    console.log('Form Data : ', formData);
+
+    // const { ok, error } = await callAPI('/car-business/location/store', 'POST', formData, true)
+
+    // if (ok) {
+    //   console.log('Success');
+    //   router.push(`/business/car/registration`)
+    // } else {
+    //   console.log(error);
+
+    // }
+  }
 
   return (
     <Layout>
@@ -58,12 +108,12 @@ const AddLocation = () => {
           </Link>
         </div>
       </header>
-      <div className="add-location">
-        <div className="container">
-          <div className="row">
-            <div className="col">
-              <div className='add-location__content-container'>
-                <form>
+      <form onSubmit={onSubmit}>
+        <div className="add-location">
+          <div className="container">
+            <div className="row">
+              <div className="col">
+                <div className='add-location__content-container'>
                   <div className="row">
                     <div className="col-xl-4 col-lg-4 col-md-12 col-sm-12">
                       <div className="goform-alert__box">
@@ -82,25 +132,25 @@ const AddLocation = () => {
                       <h4 className='mb-5'>Your Location</h4>
                       <div className='goform-group row'>
                         <div className='col-xl-5 col-lg-5 col-md-5 col-sm-5 company-detail__content-label'>
-                          <label htmlFor="locationName" className="form-label goform-label">Location name</label>
-                          <input type="text" placeholder='Jeddah' className="form-control goform-input goform-input--active" id="locationName" aria-describedby="locationNameHelp" />
+                          <label htmlFor="location_name" className="form-label goform-label">Location name</label>
+                          <input onChange={onMutate} type="text" placeholder='Jeddah' className="form-control goform-input goform-input--active" id="location_name" aria-describedby="locationNameHelp" />
                         </div>
                         <div className="col-xl-7 col-lg-7 col-md-7 col-sm-7"></div>
                         <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 company-detail__content-label'>
-                          <label htmlFor="addressLine" className="form-label goform-label">Address line</label>
-                          <input type="text" placeholder='Corniche Street, Al Shatie District' className="form-control goform-input goform-input--active" id="addressLine" aria-describedby="addressLineHelp" />
+                          <label htmlFor="address_line" className="form-label goform-label">Address line</label>
+                          <input onChange={onMutate} type="text" placeholder='Corniche Street, Al Shatie District' className="form-control goform-input goform-input--active" id="address_line" aria-describedby="addressLineHelp" />
                         </div>
                         <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 company-detail__content-label'>
                           <label htmlFor="city" className="form-label goform-label">City</label>
-                          <input type="text" placeholder='Jeddah' className="form-control goform-input goform-input--active" id="city" aria-describedby="cityHelp" />
+                          <input onChange={onMutate} type="text" placeholder='Jeddah' className="form-control goform-input goform-input--active" id="city" aria-describedby="cityHelp" />
                         </div>
                         <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 company-detail__content-label'>
-                          <label htmlFor="Passcode" className="form-label goform-label">Passcode</label>
-                          <input type="text" placeholder='23415' className="form-control goform-input goform-input--active" id="passcode" aria-describedby="passcodeHelp" />
+                          <label htmlFor="postcode" className="form-label goform-label">Passcode</label>
+                          <input onChange={onMutate} type="text" placeholder='23415' className="form-control goform-input goform-input--active" id="postcode" aria-describedby="passcodeHelp" />
                         </div>
                         <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 company-detail__content-label'>
-                          <label htmlFor="city" className="form-label goform-label">City</label>
-                          <input type="text" placeholder='Jeddah' className="form-control goform-input goform-input--active" id="city" aria-describedby="cityHelp" />
+                          <label htmlFor="region" className="form-label goform-label">Region</label>
+                          <input onChange={onMutate} type="text" placeholder='Jeddah' className="form-control goform-input goform-input--active" id="region" aria-describedby="cityHelp" />
                         </div>
                       </div>
                       <div className="add-location__map">
@@ -253,31 +303,31 @@ const AddLocation = () => {
                       </div>
                     </div>
                   </div>
-                </form>
-              </div>
-            </div>
-          </div>
-          <div className="company-detail__popup" id='popup'>
-            <div className="company-detail__popup-form">
-              <div className="company-detail__popup-form-content">
-                <BlurPlaceholderImage className='' alt='image' src={iconCheck} width={72} height={72} />
-                <div className="company-detail__popup-content">
-                  <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">Mark this step as complete?</h3>
-                  <p className="company-detail__content-caption--popup">Once marked as complete you will not be able to update the information until your registration is complete and your account is live.</p>
                 </div>
               </div>
-              <div className='company-detail__button-list-group row'>
-                <a href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-                  <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Save & Close</button>
-                </a>
-                <Link href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-                  <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item '>Yes, Complete step</button>
-                </Link>
+            </div>
+            <div className="company-detail__popup" id='popup'>
+              <div className="company-detail__popup-form">
+                <div className="company-detail__popup-form-content">
+                  <BlurPlaceholderImage className='' alt='image' src={iconCheck} width={72} height={72} />
+                  <div className="company-detail__popup-content">
+                    <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">Mark this step as complete?</h3>
+                    <p className="company-detail__content-caption--popup">Once marked as complete you will not be able to update the information until your registration is complete and your account is live.</p>
+                  </div>
+                </div>
+                <div className='company-detail__button-list-group row'>
+                  <a href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+                    <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Save & Close</button>
+                  </a>
+                  <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+                    <button type='submit' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item '>Yes, Complete step</button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </form>
     </Layout>
   )
 }
