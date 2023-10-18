@@ -14,10 +14,10 @@ const BookingConfirmation = (props: IProps) => {
   console.log('Booking Confrimation Page - Detail :   ', props.bookingDetailData);
   console.log('Booking Confrimation Page - Payment :   ', props.bookingPaymentData);
 
-  
+
   const starRating = props.data.star_rating;
 
-  let stars = [];  
+  let stars = [];
   if (starRating >= 1) {
     stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
   } else {

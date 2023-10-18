@@ -17,6 +17,7 @@ interface HeaderProps {
 const Header = (props: HeaderProps) => {
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
   console.log("propertyHotel on header nav component : ", props.propertyHotel)
+  // console.log(props.propertyHotel?.hotel_photo[0].photo)
 
   return (
     <div className="admin-header">
@@ -26,7 +27,7 @@ const Header = (props: HeaderProps) => {
         </button>
         <div className="admin-business-header__left-content">
           <div className="admin-business-header__left-content-img">
-            <BlurPlaceholderImage className="manage-review__modal-desc-image" src={!!props.propertyHotel?.hotel_photo.length ? props.propertyHotel?.hotel_photo[0].photo : Images.Placeholder} alt="Review Image" width={48} height={48} />
+            <img className="manage-review__modal-desc-image" src={!!props.propertyHotel?.hotel_photo.length ? props.propertyHotel?.hotel_photo[0].photo : Images.Placeholder} alt="Review Image" width={48} height={48} />
           </div>
           <div className="admin-business-header__left-content-wrapper">
             <div className="admin-business-header__left-content-location">{props.propertyHotel ? props.propertyHotel?.property_name : "Big Makkah Hotel"}</div>

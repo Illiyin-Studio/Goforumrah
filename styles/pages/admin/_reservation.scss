@@ -35,7 +35,7 @@
         @include media-breakpoint-down(lg){
             display: flex;
             flex-direction: column;
-            gap: toRem(16);
+gap: toRem(16);
         }
     }
 

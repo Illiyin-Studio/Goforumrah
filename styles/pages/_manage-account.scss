@@ -90,13 +90,24 @@
       flex-direction: column;
       align-items: stretch;
       gap: toRem(8);
+      cursor: pointer;
+
+      div.form-control-wrapper {
+        select {
+          cursor: pointer;
+
+          @include media-breakpoint-down(sm) {
+            width: 100%;
+          }
+        }
+      }
     }
 
     &-row {
       display: flex;
       gap: toRem(24);
 
-      @include media-breakpoint-down(xs-2){
+      @include media-breakpoint-down(sm){
         flex-direction: column;
       }
     }
@@ -138,6 +149,10 @@
       display: flex;
       justify-content: flex-end;
       gap: toRem(24);
+
+      @include media-breakpoint-down(sm) {
+        flex-direction: column;
+      }
     }
     &-icon {
       display: flex;
@@ -155,6 +170,11 @@
     justify-content: space-between;
     padding: toRem(24) 0;
     gap: toRem(40);
+
+    @include media-breakpoint-down(lg) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
 
     @include media-breakpoint-down(xs-3) {
       flex-direction: column;
@@ -250,8 +270,10 @@
     padding: toRem(12) 0;
     display: flex;
     align-items: center;
+    cursor: pointer;
     &--reservation {
       padding: toRem(24) 0;
+      cursor: pointer;
       border-bottom: toRem(1) solid $neutral-separator;
     }
   }
@@ -259,6 +281,7 @@
     font-size: $font-size-lg !important;
     font-weight: $font-weight-bold !important;
     color: $neutral-primary;
+    cursor: pointer;
   }
   &__email-checkbox {
     position: relative;
@@ -266,11 +289,13 @@
     transform: none;
     margin: 0 !important;
     margin-left: auto !important;
+    cursor: pointer;
   }
   &__email-reservation {
     display: flex;
     flex-direction: column;
     gap: toRem(8);
+    cursor: pointer;
   }
 
   //Modal

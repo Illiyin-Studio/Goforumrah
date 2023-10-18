@@ -94,7 +94,7 @@ const HotelDetails = (props: DetailProps) => {
   const facilitiesRef = useRef(null)
   const reviewsRef = useRef(null)
   const moreInformationRef = useRef(null)
-  
+
 
   const scrollToSection = (ref) => {
     if (ref.current) {
@@ -106,7 +106,7 @@ const HotelDetails = (props: DetailProps) => {
     <Layout>
       <Navbar showCurrency={true} />
       <div className="hotel-details">
-        <HotelTopNav 
+        <HotelTopNav
           scrollToOverview={() => scrollToSection(overviewRef)}
           scrollToLocation={() => scrollToSection(locationRef)}
           scrollToRoom={() => scrollToSection(roomRef)}
@@ -133,30 +133,30 @@ const HotelDetails = (props: DetailProps) => {
               <HotelDetailsReviews
                 hotel_review={hotel.hotel_review}
                 hotel_review_star_average={hotel.hotel_review_star_average} />
-                <div ref={locationRef}>
-                  <HotelDetailsLocation hotel_name={hotel.property_name} country={hotel.country} city={hotel.city} street_address={hotel.street_address} />
-                </div>
-                <div ref={roomRef}>
-                  <HotelDetailsRoom id_hotel={hotel.id_hotel} checkin={hotel.check_in} checkout={hotel.check_out} hotel_layout={hotel.hotel_layout} hotel_amenities={hotel.hotel_amenities} />
-                </div>
-                <div ref={facilitiesRef}>
-                  <HotelDetailsFacility hotel_facilities={hotel.hotel_facilities} hotel_amenities={hotel.hotel_amenities} />
-                </div>
-                <div ref={reviewsRef}>
-                  <HotelDetailsGuestReview
-                    hotel_review={hotel.hotel_review}
-                    hotel_review_star_average={hotel.hotel_review_star_average}
-                    hotel_review_location={hotel.hotel_review_location}
-                    hotel_review_staff={hotel.hotel_review_staff}
-                    hotel_review_facilities={hotel.hotel_review_facilities}
-                    hotel_review_clean={hotel.hotel_review_clean}
-                    hotel_review_comfortable={hotel.hotel_review_comfortable}
-                    hotel_review_money={hotel.hotel_review_money}
-                  />
-                </div>
-                <div ref={moreInformationRef}>
-                  <HotelDetailsMoreInformation hotel_policies={hotel.hotel_policies} />
-                </div>
+              <div ref={locationRef}>
+                <HotelDetailsLocation hotel_name={hotel.property_name} country={hotel.country} city={hotel.city} street_address={hotel.street_address} />
+              </div>
+              <div ref={roomRef}>
+                <HotelDetailsRoom id_hotel={hotel.id_hotel} checkin={hotel.check_in} checkout={hotel.check_out} hotel_layout={hotel.hotel_layout} hotel_amenities={hotel.hotel_amenities} />
+              </div>
+              <div ref={facilitiesRef}>
+                <HotelDetailsFacility hotel_facilities={hotel.hotel_facilities} hotel_amenities={hotel.hotel_amenities} />
+              </div>
+              <div ref={reviewsRef}>
+                <HotelDetailsGuestReview
+                  hotel_review={hotel.hotel_review}
+                  hotel_review_star_average={hotel.hotel_review_star_average}
+                  hotel_review_location={hotel.hotel_review_location}
+                  hotel_review_staff={hotel.hotel_review_staff}
+                  hotel_review_facilities={hotel.hotel_review_facilities}
+                  hotel_review_clean={hotel.hotel_review_clean}
+                  hotel_review_comfortable={hotel.hotel_review_comfortable}
+                  hotel_review_money={hotel.hotel_review_money}
+                />
+              </div>
+              <div ref={moreInformationRef}>
+                <HotelDetailsMoreInformation hotel_policies={hotel.hotel_policies} />
+              </div>
             </div>
           </div>
         </div>
@@ -280,8 +280,8 @@ const HotelDetailsSummary = (props: HotelDetailsSummaryProps) => {
             <h4>$ {props.price}</h4>
             <p className="hotel-details__summary-right-total--range">/night</p>
           </div>
-          <button className="btn btn-success">See Rooms</button>
         </div>
+        <a href='#Rooms' className="btn btn-success hotel-details__summary-right-button">See Rooms</a>
       </div>
     </div>
   )
@@ -337,23 +337,24 @@ const HotelDetailsDescription = (props: HotelDetailsDescriptionProps) => {
       </div>
       <div className="hotel-details__desc-right">
         <p className="hotel-details__desc-right-title">Facilities</p>
-        <div className="hotel-details__desc-facilities">
-
-          {facilitiesArray?.map((facility, index) => (
-            <div key={index} className="hotel-details__desc-facilities-item">
-              {index === 0 && (
-                <SVGIcon src={Icons.CircleTime} width={20} height={20} />
-              )}
-              {index === 1 && (
-                <SVGIcon src={Icons.FacilitiesRestauran} width={20} height={20} />
-              )}
-              {index === 2 && (
-                <SVGIcon src={Icons.FacilitiesWifi} width={20} height={20} />
-              )}
-              <p>{facility}</p>
-            </div>
-          ))}
-          <button className="hotel-details__desc-facilities-more btn btn-lg btn-outline-success text-neutral-primary">See more fasilities</button>
+        <div className="hotel-details__desc-facilities-wrapper">
+          <div className="hotel-details__desc-facilities">
+            {facilitiesArray?.map((facility, index) => (
+              <div key={index} className="hotel-details__desc-facilities-item">
+                {index === 0 && (
+                  <SVGIcon src={Icons.CircleTime} width={20} height={20} />
+                )}
+                {index === 1 && (
+                  <SVGIcon src={Icons.FacilitiesRestauran} width={20} height={20} />
+                )}
+                {index === 2 && (
+                  <SVGIcon src={Icons.FacilitiesWifi} width={20} height={20} />
+                )}
+                <p>{facility}</p>
+              </div>
+            ))}
+          </div>
+          <a href='#AmenitiesFacilities' className="hotel-details__desc-facilities-more btn btn-lg btn-outline-success">See more facilities</a>
         </div>
       </div>
     </div>
@@ -470,6 +471,7 @@ const HotelDetailsLocation = (props: HotelDetailsLocationProps) => {
             <p>{props.hotel_name} {props.street_address}</p>
           </div>
         </div>
+        <Link href={`https://www.google.com/maps?q=${props.hotel_name}`} className='btn btn-success btn-md w-100 hotel-details__location-button' target='_blank'>Open In Google Maps</Link>
       </div>
     </div>
   )
@@ -512,7 +514,7 @@ const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
 
 
   return (
-    <div className="hotel-details__room">
+    <div className="hotel-details__room" id="Rooms">
       <h4>Room</h4>
       <div className="hotel-details__room-wrapper">
         {!(status === 'authenticated' || session) && <BannerSection />}
@@ -583,7 +585,10 @@ const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
                         <SVGIcon src={Icons.Users} width={20} height={20} />
                         <p>{hotel_layout.guest_count} guests</p>
                       </div>
+                      <Link href="#" className="hotel-details__room-detail-split__action-link--resp">See room details</Link>
                     </div>
+                    <div className="hotel-details__room-detail-content--separator"></div>
+
                   </div>
                   <div className="hotel-details__room-detail-split">
                     <div className="hotel-details__room-detail-split__price">
@@ -592,7 +597,7 @@ const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
                     </div>
                     <div className="hotel-details__room-detail-split__action">
                       {hotel_layout.available_room > 0 ? (
-                        <Link href={`/booking/hotel?id=${props.id_hotel}&checkin=${props.checkin}&checkout=${props.checkout}`} className="btn btn-success">
+                        <Link href={`/booking/hotel?id=${props.id_hotel}&checkin=${props.checkin}&checkout=${props.checkout}`} className="btn btn-success hotel-details__room-detail-split__action-btn">
                           Book this Room
                         </Link>
                       ) : (
@@ -600,6 +605,7 @@ const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
                           Room Unavailable
                         </button>
                       )}
+
                       <Link href="#" className="hotel-details__room-detail-split__action-link">See room details</Link>
                     </div>
                   </div>
@@ -646,7 +652,7 @@ interface HotelDetailsFacilityProps {
 }
 const HotelDetailsFacility = (props: HotelDetailsFacilityProps) => {
   return (
-    <div className="hotel-details__facility">
+    <div className="hotel-details__facility" id="AmenitiesFacilities" >
       <h4>Amenities and Facilities</h4>
       <div className="hotel-details__facility-wrapper">
         <div className="hotel-details__facility-content">
@@ -737,7 +743,7 @@ const HotelDetailsGuestReview = (props: HotelDetailsGuestReviewProps) => {
 
   console.log('Hotel Reviews: ', props.hotel_review);
   console.log('Props: ', props);
-  
+
 
   return (
     <div className="hotel-details__guest">
@@ -752,15 +758,15 @@ const HotelDetailsGuestReview = (props: HotelDetailsGuestReviewProps) => {
           <p>{props?.hotel_review?.length} reviews</p>
         </div>
         <select
-          className="hotel-details__guest-header-filter" 
-          name="filterSort" 
+          className="hotel-details__guest-header-filter"
+          name="filterSort"
           id="filterSort"
-          value={sortOption}  
+          value={sortOption}
           onChange={handleSortChange}
         >
-            <option value="highestRating">Sort : Highest Rating</option>
-            <option value="newestRating">Sort : Newest Rating</option>
-            <option value="popularRating">Sort : Popular Rating</option>
+          <option value="highestRating">Sort : Highest Rating</option>
+          <option value="newestRating">Sort : Newest Rating</option>
+          <option value="popularRating">Sort : Popular Rating</option>
         </select>
       </div>
       <div className="hotel-details__guest-wrapper">

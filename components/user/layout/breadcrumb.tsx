@@ -1,31 +1,64 @@
 import SVGIcon from '@/components/elements/icons'
 import { Icons } from '@/types/enums'
 import Link from 'next/link'
-import React, { Fragment } from 'react'
+import React, { Fragment, useState } from 'react'
 
 interface IProps {
-  breadcrumb: { text: string, url?: string }[]
+  breadcrumb: { text: string, url?: string, type?: string, category?: string }[]
 }
 
 const Breadcrumb = ({ breadcrumb }: IProps) => {
 
+  console.log(breadcrumb)
+
+  const [showText, isShowText] = useState(false);
+
   return (
     <div className="container">
       <div className="user-layout-breadcrumb" style={{ marginBottom: 0 }}>
-        {breadcrumb.map(({ text, url }, index) => (
+        {breadcrumb.map(({ text, url, type, category }, index) => (
           <Fragment key={`breadcrumb-${index}`}>
             {index !== 0 && (
-              <div className="active">/</div>
+              <div className="user-layout-breadcrumb__separator active">/</div>
             )}
             {url ? (
-              <Link href={url} className="active">{text}</Link>
+              type === 'reason' ? (
+                <>
+                  <div className='user-layout-breadcrumb__desk active'>{text}</div>
+                  <SVGIcon className='user-layout-breadcrumb__resp active' src={Icons.Calendar} width={28} height={28} />
+                </>
+              ) : type === 'confirm' ? (
+                <>
+                  <Link href={url} className="user-layout-breadcrumb__desk active">{text}</Link>
+                  <SVGIcon className='user-layout-breadcrumb__resp active' src={Icons.Calendar} width={28} height={28} />
+
+                </>
+              ) : (
+                <>
+                  <Link href={url} className="user-layout-breadcrumb__desk active">{text}</Link>
+                  {category === 'hotel' ? (
+                    <SVGIcon className='user-layout-breadcrumb__resp active' src={Icons.Hotel} width={28} height={28} />
+                  ) : (
+                    <SVGIcon className='user-layout-breadcrumb__resp active' src={Icons.BookingCancelled} width={28} height={28} />
+                  )}
+                </>
+              )
             ) : (
-              <div>{text}</div>
+              <div>
+                {type === 'confirm' ? (
+                  ''
+                ) : (
+                  <>
+                    <div className='user-layout-breadcrumb__desk'>{text}</div>
+                    <SVGIcon className='user-layout-breadcrumb__resp' src={Icons.BookingCompleted} width={28} height={28} />
+                  </>
+                )}
+              </div>
             )}
           </Fragment>
         ))}
       </div>
-    </div>
+    </div >
   )
 }
 

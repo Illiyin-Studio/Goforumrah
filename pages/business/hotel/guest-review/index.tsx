@@ -7,10 +7,25 @@ import { BlurPlaceholderImage } from '@/components/elements/images'
 import { Icons, Images } from "@/types/enums"
 import Link from "next/link"
 import useFetch from "@/hooks/useFetch"
-import { useSession } from "next-auth/react"
+import { getSession, useSession } from "next-auth/react"
 import { callAPI } from "@/lib/axiosHelper"
 
-export default function GuestReviewBusiness() {
+export default function GuestReviewBusiness({ propertyHotel }) {
+
+  const [propertyHotelData, setPropertyHotelData] = useState(null);
+
+  useEffect(() => {
+    if (propertyHotel) {
+      // Assuming propertyHotel is an array
+      const lastIndex = propertyHotel.length - 1;
+      console.log(lastIndex)
+      if (lastIndex >= 0) {
+        setPropertyHotelData(propertyHotel[lastIndex]);
+        // sethotelBusinessID(propertyHotel[lastIndex]?.id_hotel)
+      }
+    }
+  }, [propertyHotel]);
+
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
   const [showTimeSpanDropdown, setShowTimeSpanDropdown] = useState<boolean>(false)
   const [overallData, setOverallData] = useState({
@@ -29,14 +44,14 @@ export default function GuestReviewBusiness() {
     "percentage_1_star": 0
   })
 
-  const {data: session, status} = useSession()
+  const { data: session, status } = useSession()
   const id_hotel = (status === 'authenticated' || session) ? Number(session.user.id) : null;
 
   useEffect(() => {
-    if(id_hotel === null) return
+    if (id_hotel === null) return
 
     const fetchOverallData = async () => {
-      const {data, ok, error} = await callAPI(`/hotel-review/overall`, 'POST', {'id_hotel': id_hotel}, true)
+      const { data, ok, error } = await callAPI(`/hotel-review/overall`, 'POST', { 'id_hotel': id_hotel }, true)
       if (ok) {
         setOverallData(data)
       }
@@ -67,10 +82,10 @@ export default function GuestReviewBusiness() {
   const [star, setStar] = useState([])
 
   useEffect(() => {
-    if(id_hotel === null) return
+    if (id_hotel === null) return
 
     const fetchReviewData = async () => {
-      const {data, ok, error} = await callAPI(
+      const { data, ok, error } = await callAPI(
         `/hotel-review/show`,
         'POST',
         {
@@ -110,7 +125,7 @@ export default function GuestReviewBusiness() {
 
   return (
     <Layout>
-      <InnerLayout>
+      <InnerLayout propertyHotel={propertyHotelData}>
         <div className="container container-guestreview">
 
           {/* OVERALL */}
@@ -146,9 +161,9 @@ export default function GuestReviewBusiness() {
                     </div>
                     <div className="admin-guestreview-business__average-rating-rate--bar">
                       <div className="admin-guestreview-business__average-rating-rate--level"
-                        style={{ width:`${overallData.percentage_5_star}%`}}>
+                        style={{ width: `${overallData.percentage_5_star}%` }}>
                       </div>
-                      
+
                     </div>
                   </div>
                   <div className="admin-guestreview-business__average-rating-rate">
@@ -157,7 +172,7 @@ export default function GuestReviewBusiness() {
                       <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
                     </div>
                     <div className="admin-guestreview-business__average-rating-rate--bar">
-                      <div className="admin-guestreview-business__average-rating-rate--level" style={{ width:`${overallData.percentage_4_star}%`}}></div>
+                      <div className="admin-guestreview-business__average-rating-rate--level" style={{ width: `${overallData.percentage_4_star}%` }}></div>
                     </div>
                   </div>
                   <div className="admin-guestreview-business__average-rating-rate">
@@ -166,7 +181,7 @@ export default function GuestReviewBusiness() {
                       <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
                     </div>
                     <div className="admin-guestreview-business__average-rating-rate--bar">
-                      <div className="admin-guestreview-business__average-rating-rate--level" style={{ width:`${overallData.percentage_3_star}%`}}></div>
+                      <div className="admin-guestreview-business__average-rating-rate--level" style={{ width: `${overallData.percentage_3_star}%` }}></div>
                     </div>
                   </div>
                   <div className="admin-guestreview-business__average-rating-rate">
@@ -175,7 +190,7 @@ export default function GuestReviewBusiness() {
                       <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
                     </div>
                     <div className="admin-guestreview-business__average-rating-rate--bar">
-                      <div className="admin-guestreview-business__average-rating-rate--level" style={{ width:`${overallData.percentage_2_star}%`}}></div>
+                      <div className="admin-guestreview-business__average-rating-rate--level" style={{ width: `${overallData.percentage_2_star}%` }}></div>
                     </div>
                   </div>
                   <div className="admin-guestreview-business__average-rating-rate">
@@ -184,7 +199,7 @@ export default function GuestReviewBusiness() {
                       <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
                     </div>
                     <div className="admin-guestreview-business__average-rating-rate--bar">
-                      <div className="admin-guestreview-business__average-rating-rate--level" style={{ width:`${overallData.percentage_1_star}%`}}></div>
+                      <div className="admin-guestreview-business__average-rating-rate--level" style={{ width: `${overallData.percentage_1_star}%` }}></div>
                     </div>
                   </div>
                 </div>
@@ -206,7 +221,7 @@ export default function GuestReviewBusiness() {
                         <div className="admin-guestreview-business__overall-category-bar--wrapper">
                           <div className="admin-guestreview-business__overall-category-rate">
                             <div className="admin-guestreview-business__overall-category-rate-bar">
-                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width:`${overallData.average_location/5*100}%`}}></div>
+                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `${overallData.average_location / 5 * 100}%` }}></div>
                             </div>
                           </div>
                           <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_location}</p>
@@ -219,7 +234,7 @@ export default function GuestReviewBusiness() {
                         <div className="admin-guestreview-business__overall-category-bar--wrapper">
                           <div className="admin-guestreview-business__overall-category-rate">
                             <div className="admin-guestreview-business__overall-category-rate-bar">
-                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width:`${overallData.average_staff/5*100}%`}}></div>
+                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `${overallData.average_staff / 5 * 100}%` }}></div>
                             </div>
                           </div>
                           <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_staff}</p>
@@ -232,7 +247,7 @@ export default function GuestReviewBusiness() {
                         <div className="admin-guestreview-business__overall-category-bar--wrapper">
                           <div className="admin-guestreview-business__overall-category-rate">
                             <div className="admin-guestreview-business__overall-category-rate-bar">
-                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1"style={{ width:`${overallData.average_clean/5*100}%`}}></div>
+                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `${overallData.average_clean / 5 * 100}%` }}></div>
                             </div>
                           </div>
                           <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_clean}</p>
@@ -247,7 +262,7 @@ export default function GuestReviewBusiness() {
                         <div className="admin-guestreview-business__overall-category-bar--wrapper">
                           <div className="admin-guestreview-business__overall-category-rate">
                             <div className="admin-guestreview-business__overall-category-rate-bar">
-                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width:`${overallData.average_comfortable/5*100}%`}}></div>
+                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `${overallData.average_comfortable / 5 * 100}%` }}></div>
                             </div>
                           </div>
                           <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_comfortable}</p>
@@ -260,7 +275,7 @@ export default function GuestReviewBusiness() {
                         <div className="admin-guestreview-business__overall-category-bar--wrapper">
                           <div className="admin-guestreview-business__overall-category-rate">
                             <div className="admin-guestreview-business__overall-category-rate-bar">
-                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width:`${overallData.average_money/5*100}%`}}></div>
+                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `${overallData.average_money / 5 * 100}%` }}></div>
                             </div>
                           </div>
                           <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_money}</p>
@@ -273,7 +288,7 @@ export default function GuestReviewBusiness() {
                         <div className="admin-guestreview-business__overall-category-bar--wrapper">
                           <div className="admin-guestreview-business__overall-category-rate">
                             <div className="admin-guestreview-business__overall-category-rate-bar">
-                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width:`${overallData.average_facilities/5*100}%`}}></div>
+                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `${overallData.average_facilities / 5 * 100}%` }}></div>
                             </div>
                           </div>
                           <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_facilities}</p>
@@ -314,12 +329,12 @@ export default function GuestReviewBusiness() {
                 </a>
                 <div id="popularFilterCollapse" className="collapse show admin-guestreview-business__sidemenu-filter-block">
                   <div className="admin-guestreview-business__sidemenu-filter-item form-check">
-                    <input 
-                      type="checkbox" 
-                      id="filterInput5Star" 
+                    <input
+                      type="checkbox"
+                      id="filterInput5Star"
                       className="form-check-input"
                       checked={star.includes(5)}
-                      onChange={() => handleStarFilter(5)} 
+                      onChange={() => handleStarFilter(5)}
                     />
                     <label htmlFor="filterInput5Star" className="form-check-label">
                       <div className="admin-guestreview-business__sidemenu-rating-star">
@@ -332,12 +347,12 @@ export default function GuestReviewBusiness() {
                     </label>
                   </div>
                   <div className="admin-guestreview-business__sidemenu-filter-item form-check">
-                    <input 
-                      type="checkbox" 
-                      id="filterInput4Star" 
+                    <input
+                      type="checkbox"
+                      id="filterInput4Star"
                       className="form-check-input"
                       checked={star.includes(4)}
-                      onChange={() => handleStarFilter(4)} 
+                      onChange={() => handleStarFilter(4)}
                     />
                     <label htmlFor="filterInput4Star" className="form-check-label">
                       <div className="admin-guestreview-business__sidemenu-rating-star">
@@ -349,12 +364,12 @@ export default function GuestReviewBusiness() {
                     </label>
                   </div>
                   <div className="admin-guestreview-business__sidemenu-filter-item form-check">
-                    <input 
-                      type="checkbox" 
-                      id="filterInput3Star" 
+                    <input
+                      type="checkbox"
+                      id="filterInput3Star"
                       className="form-check-input"
                       checked={star.includes(3)}
-                      onChange={() => handleStarFilter(3)} 
+                      onChange={() => handleStarFilter(3)}
                     />
                     <label htmlFor="filterInput3Star" className="form-check-label">
                       <div className="admin-guestreview-business__sidemenu-rating-star">
@@ -365,12 +380,12 @@ export default function GuestReviewBusiness() {
                     </label>
                   </div>
                   <div className="admin-guestreview-business__sidemenu-filter-item form-check">
-                    <input 
-                      type="checkbox" 
-                      id="filterInput2Star" 
+                    <input
+                      type="checkbox"
+                      id="filterInput2Star"
                       className="form-check-input"
                       checked={star.includes(2)}
-                      onChange={() => handleStarFilter(2)} 
+                      onChange={() => handleStarFilter(2)}
                     />
                     <label htmlFor="filterInput2Star" className="form-check-label">
                       <div className="admin-guestreview-business__sidemenu-rating-star">
@@ -380,12 +395,12 @@ export default function GuestReviewBusiness() {
                     </label>
                   </div>
                   <div className="admin-guestreview-business__sidemenu-filter-item form-check">
-                    <input 
-                      type="checkbox" 
-                      id="filterInput1Star" 
+                    <input
+                      type="checkbox"
+                      id="filterInput1Star"
                       className="form-check-input"
                       checked={star.includes(1)}
-                      onChange={() => handleStarFilter(1)} 
+                      onChange={() => handleStarFilter(1)}
                     />
                     <label htmlFor="filterInput1Star" className="form-check-label">
                       <div className="admin-guestreview-business__sidemenu-rating-star">
@@ -396,32 +411,32 @@ export default function GuestReviewBusiness() {
                 </div>
               </div>
               <div className="admin-guestreview-business__sidemenu-separator"></div>
-              
+
             </div>
             <div className="admin-guestreview-business__guest-rating-inner">
               <div className="admin-guestreview-business__guest-rating-inner-info">
                 <div className="custom-dropdown">
                   <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
-                    {filter === 1 && 
+                    {filter === 1 &&
                       <>
                         <div style={{ whiteSpace: "nowrap" }}>All Review</div>
                         <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                       </>
                     }
-                    {filter === 2 && 
+                    {filter === 2 &&
                       <>
                         <div style={{ whiteSpace: "nowrap" }}>With Comment</div>
                         <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                       </>
                     }
-                    {filter === 3 && 
+                    {filter === 3 &&
                       <>
                         <div style={{ whiteSpace: "nowrap" }}>No Reply</div>
                         <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                       </>
                     }
-                    
-                    
+
+
                   </div>
                   <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-guestreview-business__dropdown-menu-option" style={{ marginTop: 8, width: 194 }}>
                     <div className="admin-guestreview-business__guest-rating-dropdown custom-dropdown-menu__options">
@@ -442,37 +457,37 @@ export default function GuestReviewBusiness() {
                 </div>
                 <div className="custom-dropdown">
                   <div onClick={() => setShowTimeSpanDropdown(true)} className="custom-dropdown-toggle">
-                    
+
                     {(sort === 'DESC') ? (
                       <>
                         <div style={{ whiteSpace: "nowrap" }}>Newest To Oldest</div>
-                        <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />  
+                        <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                       </>
-                    ):(
+                    ) : (
                       <>
                         <div style={{ whiteSpace: "nowrap" }}>Oldest To Newest</div>
-                        <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />  
+                        <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                       </>
                     )}
 
-                    
+
                   </div>
                   <DropdownMenu show={showTimeSpanDropdown} setShow={setShowTimeSpanDropdown} className="guest-rating-inner__header-dropdown-menu" style={{ marginTop: 8, width: 194 }}>
                     <div className="custom-dropdown-menu__options">
                       <Link href="#" onClick={() => handleSort('DESC')} className="admin-guestreview-business__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         Newest To Oldest
-                        {sort === 'DESC' && <SVGIcon src={Icons.Check} width={16} height={16} className="admin-guestreview-business__dropdown dropdown-toggle-arrow" />}                    
+                        {sort === 'DESC' && <SVGIcon src={Icons.Check} width={16} height={16} className="admin-guestreview-business__dropdown dropdown-toggle-arrow" />}
                       </Link>
                       <Link href="#" onClick={() => handleSort('ASC')} className="admin-guestreview-business__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         Oldest To Newest
-                        {sort === 'ASC' && <SVGIcon src={Icons.Check} width={16} height={16} className="admin-guestreview-business__dropdown dropdown-toggle-arrow" />}                    
+                        {sort === 'ASC' && <SVGIcon src={Icons.Check} width={16} height={16} className="admin-guestreview-business__dropdown dropdown-toggle-arrow" />}
                       </Link>
                     </div>
                   </DropdownMenu>
                 </div>
               </div>
-              
-              
+
+
               {
                 reviewData.map((review, index) => (
                   <div className="admin-guestreview-business__guest-summary" key={index}>
@@ -509,8 +524,8 @@ export default function GuestReviewBusiness() {
                                 <div className="admin-guestreview-business__guest-summary-rate-bar">
                                   <div
                                     className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"
-                                    style={{ width:`${review.location/5*100}%`}}
-                                  >  
+                                    style={{ width: `${review.location / 5 * 100}%` }}
+                                  >
                                   </div>
                                 </div>
                               </div>
@@ -524,9 +539,9 @@ export default function GuestReviewBusiness() {
                             <div className="admin-guestreview-business__guest-summary-bar--wrapper">
                               <div className="admin-guestreview-business__guest-summary-rate">
                                 <div className="admin-guestreview-business__guest-summary-rate-bar">
-                                  <div 
+                                  <div
                                     className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"
-                                    style={{ width:`${review.staff/5*100}%`}}
+                                    style={{ width: `${review.staff / 5 * 100}%` }}
                                   >
                                   </div>
                                 </div>
@@ -541,7 +556,7 @@ export default function GuestReviewBusiness() {
                             <div className="admin-guestreview-business__guest-summary-bar--wrapper">
                               <div className="admin-guestreview-business__guest-summary-rate">
                                 <div className="admin-guestreview-business__guest-summary-rate-bar">
-                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width:`${review.clean/5*100}%`}}></div>
+                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width: `${review.clean / 5 * 100}%` }}></div>
                                 </div>
                               </div>
                               <p className="admin-guestreview-business__guest-summary-rate--value">{review.clean}</p>
@@ -556,7 +571,7 @@ export default function GuestReviewBusiness() {
                             <div className="admin-guestreview-business__guest-summary-bar--wrapper">
                               <div className="admin-guestreview-business__guest-summary-rate">
                                 <div className="admin-guestreview-business__guest-summary-rate-bar">
-                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width:`${review.comfortable/5*100}%`}}></div>
+                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width: `${review.comfortable / 5 * 100}%` }}></div>
                                 </div>
                               </div>
                               <p className="admin-guestreview-business__guest-summary-rate--value">{review.comfortable}</p>
@@ -569,7 +584,7 @@ export default function GuestReviewBusiness() {
                             <div className="admin-guestreview-business__guest-summary-bar--wrapper">
                               <div className="admin-guestreview-business__guest-summary-rate">
                                 <div className="admin-guestreview-business__guest-summary-rate-bar">
-                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width:`${review.money/5*100}%`}}></div>
+                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width: `${review.money / 5 * 100}%` }}></div>
                                 </div>
                               </div>
                               <p className="admin-guestreview-business__guest-summary-rate--value">{review.money}</p>
@@ -582,7 +597,7 @@ export default function GuestReviewBusiness() {
                             <div className="admin-guestreview-business__guest-summary-bar--wrapper">
                               <div className="admin-guestreview-business__guest-summary-rate">
                                 <div className="admin-guestreview-business__guest-summary-rate-bar">
-                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width:`${review.facilities/5*100}%`}}></div>
+                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width: `${review.facilities / 5 * 100}%` }}></div>
                                 </div>
                               </div>
                               <p className="admin-guestreview-business__guest-summary-rate--value">{review.facilities}</p>
@@ -598,12 +613,33 @@ export default function GuestReviewBusiness() {
                 ))
               }
 
-              
-              
+
+
             </div>
           </div>
         </div>
       </InnerLayout>
     </Layout>
   )
+}
+
+export const getServerSideProps = async (ctx) => {
+  const session = await getSession(ctx)
+
+  const { ok, data } = await callAPI('/hotel/list-property', 'POST', { id_hotel_business: session?.user?.id }, true)
+
+  if (ok && data?.length) {
+    return {
+      props: {
+        propertyHotel: data
+      }
+    }
+  } else {
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/business/hotel/empty',
+      },
+    }
+  }
 }

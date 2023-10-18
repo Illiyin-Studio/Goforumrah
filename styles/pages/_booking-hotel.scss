@@ -16,6 +16,11 @@
       display: flex;
       justify-content: space-between;
       gap: toRem(120);
+
+      @include media-breakpoint-down(xl) {
+        flex-direction: column;
+        gap: toRem(48);
+      }
     }
 
     &-title {
@@ -82,6 +87,12 @@
         color: $neutral-primary;
         @extend .fs-base
       }
+
+      @include media-breakpoint-down(xs-3) {
+        display: flex;
+        flex-direction: column;
+        gap: toRem(16);
+      }
     }
   }
 
@@ -91,6 +102,10 @@
     gap: toRem(20);
     padding-top: toRem(40);
     padding-bottom: toRem(80);
+
+    @include media-breakpoint-down(lg) {
+      flex-direction: column;
+    }
   }
 
   &__summary {
@@ -150,6 +165,11 @@
           background: $neutral-separator;
           border-radius: toRem(100);
         }
+      }
+
+      @include media-breakpoint-down(xs-1) {
+        flex-direction: column;
+        gap: toRem(16);
       }
     }
 
@@ -211,6 +231,12 @@
         }
       }
     }
+
+    @include media-breakpoint-down(lg) {
+      min-width: 0;
+      width: 100%;
+    }
+
   }
 
   &__inner {
@@ -218,6 +244,10 @@
     display: flex;
     flex-direction: column;
     gap: toRem(20);
+
+    @include media-breakpoint-down(xs-2) {
+      width: 100%;
+    }
   }
 
   &__card {
@@ -258,6 +288,10 @@
       display: flex;
       justify-content: space-between;
       gap: toRem(20);
+
+      @include media-breakpoint-down(xs-3) {
+        flex-direction: column;
+      }
     }
 
     &-title {
@@ -400,6 +434,7 @@
       flex-direction: column;
       align-items: stretch;
       gap: toRem(8);
+      cursor: pointer;
     }
 
     &-row {
@@ -790,6 +825,15 @@
     margin-top: toRem(40);
     margin-bottom: toRem(80);
 
+    &-image {
+      @include media-breakpoint-down(xs-3) {
+        width: 100% !important;
+        img {
+          width: 100% !important;
+        }
+    }
+  }
+
     &-top {
       display: flex;
       align-items: flex-start;
@@ -830,6 +874,15 @@
       &-buttons {
         display: flex;
         gap: toRem(12);
+
+        @include media-breakpoint-down(xs-3) {
+          flex-direction: column;
+          width: 100%;
+        }
+      }
+
+      @include media-breakpoint-down(xs-3) {
+        flex-direction: column;
       }
     }
 
@@ -842,6 +895,11 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: toRem(64);
+
+      @include media-breakpoint-down(xs-3) {
+        flex-direction: column;
+        gap: toRem(48);
+      }
     }
 
     &-content {
@@ -1050,6 +1108,11 @@
 
     &-details {
       font-weight: $font-weight-base;
+    }
+
+    @include media-breakpoint-down(xs-3) {
+      flex-direction: column;
+      gap: toRem(24);
     }
   }
 
