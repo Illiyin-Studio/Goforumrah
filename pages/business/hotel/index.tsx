@@ -126,10 +126,13 @@ export default function Dashboard({ propertyHotel }) {
               } else if (filteredData === "This Month") {
                 filterStartDate = moment().startOf('month').format('YYYY-MM-DD');
                 filterEndDate = moment().endOf('month').format('YYYY-MM-DD');
+              } else if(filteredData === "This Year"){
+                filterStartDate = moment().startOf('year').format('YYYY-MM-DD');
+                filterEndDate = moment().endOf('year').format('YYYY-MM-DD');
               } else {
                 filterStartDate = moment().format('YYYY-MM-DD')
                 filterEndDate = moment().format('YYYY-MM-DD')
-              }
+              }      
 
               const { status: statusDeparture, data: dataDeparture, ok: okDeparture, error: errorDeparture } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': 6, 'reservation_type': 1, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
               const { status: statusArrival, data: dataArrival, ok: okArrival, error: errorArrival } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': 6, 'reservation_type': 2, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
@@ -145,7 +148,7 @@ export default function Dashboard({ propertyHotel }) {
 
                 const updatedTabs = {
                   'Departure': dataDeparture.map(item => ({
-                    CustomerId: `#${item?.id_hotel_booking}`,
+                    CustomerId: `${item?.id_hotel_booking}`,
                     night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
                     CustomerName: item?.guest_fullname,
                     room: item?.room_type,
@@ -156,7 +159,7 @@ export default function Dashboard({ propertyHotel }) {
                     status: bookingStatus[item?.status] || 'Unknown'
                   })),
                   'Arrival': dataArrival.map(item => ({
-                    CustomerId: `#${item?.id_hotel_booking}`,
+                    CustomerId: `${item?.id_hotel_booking}`,
                     night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
                     CustomerName: item?.guest_fullname,
                     room: item?.room_type,
@@ -165,10 +168,11 @@ export default function Dashboard({ propertyHotel }) {
                     arrivalDate: formatDateRange(item?.checkin, item?.checkout),
                     arrivalDesc: `Arrival : ${formatArrivalTime(item?.arrival_checkin)} - ${formatArrivalTime(item?.arrival_checkout)}`,
                     price: `$ ${item?.price_amount}`,
-                    status: bookingStatus[item?.status] || 'Unknown'
+                    status: bookingStatus[item?.status] || 'Unknown',
+                    buttonCheck: "Check-in",
                   })),
                   'StayOver': dataStayover.map(item => ({
-                    CustomerId: `#${item?.id_hotel_booking}`,
+                    CustomerId: `${item?.id_hotel_booking}`,
                     night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
                     CustomerName: item?.guest_fullname,
                     room: item?.room_type,
@@ -176,7 +180,8 @@ export default function Dashboard({ propertyHotel }) {
                     arrivalDate: formatDateRange(item?.checkin, item?.checkout),
                     arrivalDesc: `Arrival : ${formatArrivalTime(item?.arrival_checkin)} - ${formatArrivalTime(item?.arrival_checkout)}`,
                     price: `$ ${item?.price_amount}`,
-                    status: bookingStatus[item?.status] || 'Unknown'
+                    status: bookingStatus[item?.status] || 'Unknown',
+                    buttonCheck: "Check-out",
                   })),
                 };
 
@@ -255,6 +260,9 @@ export default function Dashboard({ propertyHotel }) {
                       <Link onClick={() => setFilteredData('This Month')} href="#" className="admin-business__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         This Month
                       </Link>
+                      <Link onClick={() => setFilteredData('This Year')} href="#" className="admin-business__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                        This Year
+                      </Link>
                     </div>
                   </DropdownMenu>
                 </div>
@@ -289,18 +297,16 @@ export default function Dashboard({ propertyHotel }) {
               </div>
             </div>
 
-            {selectedTab === 'Departure' && currentFilteredBlogs.map((departure, index) => (
-              <div key={index} className="">
-                <div className="admin-business__departure">
+            {selectedTab === 'Departure' && currentFilteredBlogs.length > 0 ? (
+              currentFilteredBlogs.map((departure, index) => (
+                <div key={index} className="admin-business__departure">
                   <div className="admin-business__departure-img">
                     <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
                   </div>
                   <div className="admin-business__departure-customer--wrapper">
                     <h5 className="admin-business__departure-customer--name">{departure.CustomerName}</h5>
                     <div className="admin-business__departure-desc--wrapper">
-                      <p className="admin-business__departure-desc--id">
-                        {departure.CustomerId}
-                      </p>
+                      <p className="admin-business__departure-desc--id">#{departure.CustomerId}</p>
                       <div className="admin-business__departure-desc--night">
                         <SVGIcon src={Icons.Moon} width={20} height={20} />
                         <p className="admin-business__departure-desc--night">{departure.night}</p>
@@ -327,16 +333,13 @@ export default function Dashboard({ propertyHotel }) {
                     <p className="admin-business__departure-price">{departure.price}</p>
                   </div>
                   <div className="admin-business__departure-link">
-                    <Link href="#" className="admin-business__departure-link">Detail Order</Link>
+                    <Link href={`/business/hotel/reservation/details?idBooking=${departure.CustomerId}`} className="admin-business__departure-link">Detail Order</Link>
                   </div>
                 </div>
-
-              </div>
-            ))}
-
-            {selectedTab === 'Arrival' && currentFilteredBlogs.map((arrival, index) => (
-              <div key={index} className="">
-                <div className="admin-business__arrival">
+              ))
+            ) : selectedTab === 'Arrival' && currentFilteredBlogs.length > 0 ? (
+              currentFilteredBlogs.map((arrival, index) => (
+                <div key={index} className="admin-business__arrival">
                   <div className="admin-business__arrival-header--wrapper">
                     <div className="admin-business__arrival-img">
                       <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
@@ -344,9 +347,7 @@ export default function Dashboard({ propertyHotel }) {
                     <div className="admin-business__arrival-customer--wrapper">
                       <h5 className="admin-business__arrival-customer--name">{arrival.CustomerName}</h5>
                       <div className="admin-business__arrival-desc--wrapper">
-                        <p className="admin-business__arrival-desc--id">
-                          {arrival.CustomerId}
-                        </p>
+                        <p className="admin-business__arrival-desc--id">#{arrival.CustomerId}</p>
                         <div className="admin-business__arrival-desc--night">
                           <SVGIcon src={Icons.Moon} width={20} height={20} />
                           <p className="admin-business__arrival-desc--night">{arrival.night}</p>
@@ -359,41 +360,27 @@ export default function Dashboard({ propertyHotel }) {
                     </div>
                   </div>
                   <div className="admin-business__arrival-room">
-                    <p className="admin-business__arrival-room--number">{arrival.roomNumber}</p>
                     <p className="admin-business__arrival-room--name">{arrival.roomType}</p>
                   </div>
                   <div className="admin-business__arrival-price">
                     <p className="admin-business__arrival-price">{arrival.price}</p>
                   </div>
-                  {/* <div className="admin-business__arrival-time">
-                    <div className="admin-business__arrival-time--wrapper">
-                      <SVGIcon src={Icons.Calendar} width={20} height={20} />
-                      <p className="admin-business__arrival-time--date">{arrival.arrivalDate}</p>
-                    </div>
-                    <div className="admin-business__arrival-time--desc">
-                      <p className="admin-business__arrival-time--desc">{arrival.arrivalDesc}</p>
-                    </div>
-                  </div> */}
-                  <button type="button" className="admin-business__arrival-button admin-business__arrival-button--checkin ">
+                  <Link href={`/business/hotel/reservation/details?idBooking=${arrival.CustomerId}`} className="admin-business__arrival-button admin-business__arrival-button--checkin ">
                     <p className="admin-business__arrival-button-caption">{arrival.buttonCheck}</p>
                     <SVGIcon src={Icons.Check} width={28} height={28} color="#FFFFFF" />
-                  </button>
+                  </Link>
                 </div>
-              </div>
-            ))}
-
-            {selectedTab === 'StayOver' && currentFilteredBlogs.map((departure, index) => (
-              <div key={index} className="">
-                <div className="admin-business__departure">
+              ))
+            ) : selectedTab === 'StayOver' && currentFilteredBlogs.length > 0 ? (
+              currentFilteredBlogs.map((departure, index) => (
+                <div key={index} className="admin-business__departure">
                   <div className="admin-business__departure-img">
                     <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
                   </div>
                   <div className="admin-business__departure-customer--wrapper">
                     <h5 className="admin-business__departure-customer--name">{departure.CustomerName}</h5>
                     <div className="admin-business__departure-desc--wrapper">
-                      <p className="admin-business__departure-desc--id">
-                        {departure.CustomerId}
-                      </p>
+                      <p className="admin-business__departure-desc--id">#{departure.CustomerId}</p>
                       <div className="admin-business__departure-desc--night">
                         <SVGIcon src={Icons.Moon} width={20} height={20} />
                         <p className="admin-business__departure-desc--night">{departure.night}</p>
@@ -404,35 +391,23 @@ export default function Dashboard({ propertyHotel }) {
                       </div>
                     </div>
                   </div>
-                  {/* <div className="admin-business__departure-date">
-                    <p className="admin-business__departure-date">{departure.date}</p>
-                  </div> */}
-                  {/* <div className="admin-business__departure-arrival">
-                    <div className="admin-business__departure-arrival--wrapper">
-                      <SVGIcon src={Icons.Calendar} width={20} height={20} />
-                      <p className="admin-business__departure-arrival--date">{departure.arrivalDate}</p>
-                    </div>
-                    <div className="admin-business__departure-arrival--desc">
-                      <p className="admin-business__departure-arrival--desc">{departure.arrivalDesc}</p>
-                    </div>
-                  </div> */}
                   <div className="admin-business__arrival-room">
-                    <p className="admin-business__arrival-room--number">{departure.roomNumber}</p>
                     <p className="admin-business__arrival-room--name">{departure.roomType}</p>
                   </div>
                   <div className="admin-business__departure-price">
                     <p className="admin-business__departure-price">{departure.price}</p>
                   </div>
-                  <button type="button" className="admin-business__arrival-button admin-business__arrival-button--checkout">
+                  <Link href={`/business/hotel/reservation/details?idBooking=${departure.CustomerId}`} className="admin-business__arrival-button admin-business__arrival-button--checkout">
                     <p className="admin-business__arrival-button-caption">{departure.buttonCheck}</p>
                     <SVGIcon src={Icons.Check} width={28} height={28} color="#FFFFFF" />
-                  </button>
-                  {/* <div className="admin-business__departure-link">
-                    <Link href="#" className="admin-business__departure-link">Detail Order</Link>
-                  </div> */}
+                  </Link>
                 </div>
+              ))
+            ) : (
+              <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>
+                There's still no reservation on {selectedTab}. It seems that there are no reservations currently available.
               </div>
-            ))}
+            )}
 
             {!!tabs[selectedTab].length
               ? <Pagination data={tabs[selectedTab]} currentPage={currentPage} postPerPage={postPerPage} setCurrentPage={setCurrentPage} />
