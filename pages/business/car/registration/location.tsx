@@ -11,6 +11,9 @@ import iconCheck from 'assets/images/icon_check_soft.svg'
 import { useSession } from 'next-auth/react'
 import { callAPI } from '@/lib/axiosHelper'
 import { useRouter } from 'next/router'
+import { withGoogleMap, Marker } from 'react-google-maps';
+
+const GoogleMap = require('react-google-maps').GoogleMap;
 
 interface ToggleSwitchProps {
   id: string;
