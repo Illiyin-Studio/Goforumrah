@@ -14,6 +14,7 @@ import countryLabels from 'react-phone-number-input/locale/en.json'
 import PhoneInput from 'react-phone-number-input/input'
 import moment from 'moment'
 import platform from 'platform'
+import { useRouter } from 'next/router'
 
 type wizardStep = 'email' | 'password' | 'forgot' | 'signupEmail' | 'signupPassword' | 'signinPhone' | 'signinPhoneCode'
 
@@ -39,6 +40,7 @@ const schema = yup.object().shape(fieldShapes)
 const defaultPhoneCountry = 'US'
 
 const AuthModal = () => {
+  const router = useRouter()
   const [latLong, setLatLong] = useState<{ latitude: number, longitude: number } | null>(null)
 
   useEffect(() => {
@@ -154,6 +156,7 @@ const AuthModal = () => {
       if (ok && status == 200) {
         reset()
         setIsSigninSuccess(true)
+        isTravelAgent && router.replace('/agent')
       } else {
         setError(error || 'Unknown error')
       }
@@ -203,6 +206,7 @@ const AuthModal = () => {
       if (ok && status == 200) {
         reset()
         setIsSigninSuccess(true)
+        isTravelAgent && router.replace('/agent')
       } else {
         setError(error || 'Unknown error')
       }
@@ -548,11 +552,11 @@ const AuthModal = () => {
 
                   {(currentStep === 'email' || currentStep === 'signinPhone') && (
                     <div className="login-modal__login-options">
-                      <button type="button" onClick={() => signIn('google')} className="btn btn-outline-neutral-primary">
+                      <button type="button" onClick={() => signIn(isTravelAgent ? 'googleForAgent' : 'googleForCustomer', { callbackUrl: isTravelAgent ? '/agent' : '' })} className="btn btn-outline-neutral-primary">
                         <SVGIcon src={Icons.GoogleColored} width={20} height={20} />
                         <span>Continue with Google</span>
                       </button>
-                      <button type="button" onClick={() => signIn('facebook')} className="btn btn-outline-neutral-primary">
+                      <button type="button" onClick={() => signIn(isTravelAgent ? 'facebookForAgent' : 'facebookForCustomer', { callbackUrl: isTravelAgent ? '/agent' : '' })} className="btn btn-outline-neutral-primary">
                         <SVGIcon src={Icons.FacebookColored} width={20} height={20} />
                         <span>Continue with Facebook</span>
                       </button>
