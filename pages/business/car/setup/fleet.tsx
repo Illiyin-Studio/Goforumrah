@@ -14,10 +14,10 @@ const allocateFleet = () => {
       <header>
         <div className="car-dashboard__header">
           <div className="container car-dashboard__content-header">
-            <Link href={"/business/book-transfer/car-finishing/"}>
+            <Link href={"/business/car/setup"} className='car-dashboard__content-header car-dashboard__content-header--link'>
               <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
+              <h4 className='car-dashboard__content-title-heading'>Allocate your fleet</h4>
             </Link>
-            <h4 className='car-dashboard__content-title-heading'>Allocate your fleet</h4>
           </div>
         </div>
       </header>
@@ -28,7 +28,7 @@ const allocateFleet = () => {
               <div className='car-finishing__content-container'>
                 <form>
                   <div className="row">
-                    <div className="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                    <div className="col-xl-4 col-lg-4 col-md-12 col-sm-12">
                       <div className="goform-alert__box company-detail__content-alert">
                         <BlurPlaceholderImage className='' alt='image' src={iconInfo} width={28} height={28} />
                         <div className="company-detail__content-flag-form">
@@ -40,11 +40,11 @@ const allocateFleet = () => {
                         </div>
                       </div>
                     </div>
-                    <div className="car-finishing__content-form col-xl-8 col-lg-8 col-md-8 col-sm-12">
+                    <div className="car-finishing__content-form col-xl-8 col-lg-8 col-md-12 col-sm-12">
                       <p className="company-detail__content-title">Decide which vehicle you want to allocate</p>
                       <div className="goform-group">
                         <div className="car-finishing__fleet row">
-                          <div className="car-finishing__fleet-content col-xl-5 col-lg-6 col-md-5 col-sm-5">
+                          <div className="car-finishing__fleet-content col-xl-5 col-lg-6 col-md-5 col-sm-12">
                             <BlurPlaceholderImage className='car-finishing__fleet-img' alt='image' src={carImage} width={48} height={48} />
                             <div className="car-finishing__fleet-text">
                               <p className="car-finishing__content-caption car-finishing__content-caption--bold">BMW 1 Series</p>
@@ -61,9 +61,9 @@ const allocateFleet = () => {
                               </div>
                             </div>
                           </div>
-                          <div className='car-finishing__content-label  col-xl-7 col-lg-6 col-md-7 col-sm-7'>
-                            <label htmlFor="smookingPolicy" className="form-label goform-label">Address Line 1</label>
-                            <input type="text" placeholder='Enter your address line 1' className="form-control goform-input" id="addressLine1" aria-describedby="addressLine1Help" />
+                          <div className='car-finishing__content-label  col-xl-7 col-lg-6 col-md-7 col-sm-12'>
+                            <label htmlFor="smookingPolicy" className="form-label goform-label">Total Car</label>
+                            <input type="number" placeholder='0' className="form-control goform-input" id="addressLine1" aria-describedby="addressLine1Help" />
                           </div>
                         </div>
                         <div className="car-finishing__fleet row">
@@ -84,9 +84,9 @@ const allocateFleet = () => {
                               </div>
                             </div>
                           </div>
-                          <div className='car-finishing__content-label  col-xl-7 col-lg-6 col-md-7 col-sm-7'>
-                            <label htmlFor="smookingPolicy" className="form-label goform-label">Address Line 1</label>
-                            <input type="text" placeholder='Enter your address line 1' className="form-control goform-input" id="addressLine1" aria-describedby="addressLine1Help" />
+                          <div className='car-finishing__content-label  col-xl-7 col-lg-6 col-md-7 col-sm-7 col-sm-12'>
+                            <label htmlFor="smookingPolicy" className="form-label goform-label">Total Car</label>
+                            <input type="number" placeholder='0' className="form-control goform-input" id="addressLine1" aria-describedby="addressLine1Help" />
                           </div>
                         </div>
                         <div className="car-finishing__fleet row">
@@ -107,9 +107,9 @@ const allocateFleet = () => {
                               </div>
                             </div>
                           </div>
-                          <div className='car-finishing__content-label  col-xl-7 col-lg-6 col-md-7 col-sm-7'>
-                            <label htmlFor="smookingPolicy" className="form-label goform-label">Address Line 1</label>
-                            <input type="text" placeholder='Enter your address line 1' className="form-control goform-input" id="addressLine1" aria-describedby="addressLine1Help" />
+                          <div className='car-finishing__content-label  col-xl-7 col-lg-6 col-md-7 col-sm-7 col-sm-12'>
+                            <label htmlFor="smookingPolicy" className="form-label goform-label">Total Car</label>
+                            <input type="number" placeholder='0' className="form-control goform-input" id="addressLine1" aria-describedby="addressLine1Help" />
                           </div>
                         </div>
                       </div>

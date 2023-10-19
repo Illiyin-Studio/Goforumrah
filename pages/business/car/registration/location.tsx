@@ -8,6 +8,11 @@ import arrowLeft from 'assets/images/arrow_left_green.svg'
 import iconInfo from 'assets/images/alert_info.svg'
 import iconPlus from 'assets/images/icon_plus.svg'
 import iconCheck from 'assets/images/icon_check_soft.svg'
+import { getCountries, getCountryCallingCode } from 'react-phone-number-input/input'
+import { CountryCode } from 'libphonenumber-js/types'
+import countryLabels from 'react-phone-number-input/locale/en.json'
+import PhoneInput from 'react-phone-number-input/input'
+
 
 interface ToggleSwitchProps {
   id: string;
@@ -44,6 +49,11 @@ function ToggleSwitch({ id, label }: ToggleSwitchProps) {
 }
 
 const AddLocation = () => {
+  const defaultPhoneCountry = 'US'
+
+  const [phoneCountry, setPhoneCountry] = useState<string>()
+  const [phone, setPhone] = useState<string>()
+  const [error, setError] = useState<string>()
 
   return (
     <Layout>
@@ -81,26 +91,46 @@ const AddLocation = () => {
                     <div className="company-detail__content-form col-xl-8 col-lg-8 col-md-12 col-sm-12">
                       <h4 className='mb-5'>Your Location</h4>
                       <div className='goform-group row'>
-                        <div className='col-xl-5 col-lg-5 col-md-5 col-sm-5 company-detail__content-label'>
-                          <label htmlFor="locationName" className="form-label goform-label">Location name</label>
-                          <input type="text" placeholder='Jeddah' className="form-control goform-input goform-input--active" id="locationName" aria-describedby="locationNameHelp" />
+                        <div className='col-xl-12 col-xl-12 col-lg-12 col-md-12 col-sm-12 company-detail__content-label'>
+                          <label htmlFor="locationName" className="form-label goform-label">Address Line 1</label>
+                          <input type="text" placeholder='Enter your address line 1' className="form-control goform-input goform-input--active" id="addressLine1" aria-describedby="locationNameHelp" />
                         </div>
-                        <div className="col-xl-7 col-lg-7 col-md-7 col-sm-7"></div>
-                        <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 company-detail__content-label'>
-                          <label htmlFor="addressLine" className="form-label goform-label">Address line</label>
-                          <input type="text" placeholder='Corniche Street, Al Shatie District' className="form-control goform-input goform-input--active" id="addressLine" aria-describedby="addressLineHelp" />
+                        <div className='col-xl-12 col-lg-12 col-md-12 col-sm-12 company-detail__content-label'>
+                          <label htmlFor="addressLine" className="form-label goform-label">Address Line 2</label>
+                          <input type="text" placeholder='Enter your address line 2' className="form-control goform-input goform-input--active" id="addressLine2" aria-describedby="addressLineHelp" />
+                        </div>
+                        <div className='col-xl-12 col-lg-12 col-md-12 col-sm-12 company-detail__content-label'>
+                          <label htmlFor="addressLine" className="form-label goform-label">Direction to location</label>
+                          <textarea rows={6} placeholder='Ex : Our reception desk is on the left hand side of the car park as you come in the main gate' className="form-control goform-input goform-input--active" id="directLocation" aria-describedby="addressLineHelp" />
                         </div>
                         <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 company-detail__content-label'>
-                          <label htmlFor="city" className="form-label goform-label">City</label>
+                          <label htmlFor="city" className="form-label goform-label">Town / City / Region</label>
                           <input type="text" placeholder='Jeddah' className="form-control goform-input goform-input--active" id="city" aria-describedby="cityHelp" />
                         </div>
                         <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 company-detail__content-label'>
-                          <label htmlFor="Passcode" className="form-label goform-label">Passcode</label>
-                          <input type="text" placeholder='23415' className="form-control goform-input goform-input--active" id="passcode" aria-describedby="passcodeHelp" />
+                          <label htmlFor="Passcode" className="form-label goform-label">Postcode</label>
+                          <input type="text" placeholder='23415' className="form-control goform-input goform-input--active" id="postcode" aria-describedby="passcodeHelp" />
                         </div>
                         <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 company-detail__content-label'>
-                          <label htmlFor="city" className="form-label goform-label">City</label>
-                          <input type="text" placeholder='Jeddah' className="form-control goform-input goform-input--active" id="city" aria-describedby="cityHelp" />
+                          <label htmlFor="city" className="form-label goform-label">Emergency contact number</label>
+                          <div className="PhoneInput form-control-wrapper">
+                            <div className={`form-control-field `}>
+                              <div className="PhoneInputCountry">
+                                <select
+                                  value={phoneCountry}
+                                  onChange={event => setPhoneCountry(event.target.value || null)}
+                                  name="phone-code">
+                                  {getCountries().map((country) => (
+                                    <option key={country} value={country}>
+                                      {countryLabels[country]} +{getCountryCallingCode(country)}
+                                    </option>
+                                  ))}
+                                </select>
+                                <div className={`PhoneInputSelectedValue ${phoneCountry ? 'HasValue' : ''}`}>+{getCountryCallingCode((phoneCountry || defaultPhoneCountry) as CountryCode)}</div>
+                              </div>
+                              <PhoneInput international={true} country={(phoneCountry || defaultPhoneCountry) as CountryCode} value={phone} onChange={setPhone} placeholder="(888) 888-8888" />
+                            </div>
+                          </div>
                         </div>
                       </div>
                       <div className="add-location__map">

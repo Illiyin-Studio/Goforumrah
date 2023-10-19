@@ -35,10 +35,10 @@ const HeaderAllocation = () => {
     <header>
       <div className="car-dashboard__header">
         <div className="container car-dashboard__content-header">
-          <Link href={"/business/book-transfer/car-dashboard-user/"}>
+          <Link href={"/business/car"} className='car-dashboard__content-header car-dashboard__content-header--link'>
             <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
+            <h4 className='car-dashboard__content-title-heading'>Allocation</h4>
           </Link>
-          <h4 className='car-dashboard__content-title-heading'>Allocation</h4>
         </div>
       </div>
     </header>
@@ -146,7 +146,7 @@ const ContentReservation = () => {
             </div>
           </div>
           <Link href={"/business/book-transfer/discount-setting"}>
-            <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success allocation-car__btn">
+            <button type="button" className="btn btn-sm btn-outline-success allocation-car__btn">
               Discount setting
             </button>
           </Link>

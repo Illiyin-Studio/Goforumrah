@@ -19,11 +19,16 @@
       padding: toRem(24) toRem(24);
       gap: toRem(24);
 
+      &--link {
+        padding: unset !important;
+      }
+
       &--time{
         display: flex;
         justify-content: space-between;
         align-items: center;
       }
+
   }
 
   &__header-left{
@@ -364,6 +369,7 @@
     &__notification-btn{
       background-color: transparent;
       border: none;
+      cursor: pointer;
     }
 
     //opening time

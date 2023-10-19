@@ -219,6 +219,13 @@
         }
     }
 
+    &__button-delete {
+        color: $black;
+        &:hover {
+            color: $white !important;
+        }
+    }
+
     // popup
 
     &__popup{
@@ -347,6 +354,8 @@
 
     &__button-list-group{
         display: flex;
+        flex-direction: column;
+        gap: toRem(16);
     }
 
     &__map{

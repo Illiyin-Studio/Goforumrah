@@ -29,10 +29,10 @@ const HeaderLocation = () => {
     <header>
       <div className="car-dashboard__header">
         <div className="container car-dashboard__content-header">
-          <Link href={"/business/book-transfer/car-dashboard-user/"}>
+          <Link href={"/business/car"} className='car-dashboard__content-header car-dashboard__content-header--link'>
             <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
+            <h4 className='car-dashboard__content-title-heading'>Location Management</h4>
           </Link>
-          <h4 className='car-dashboard__content-title-heading'>Location Management</h4>
         </div>
       </div>
     </header>
@@ -88,7 +88,7 @@ const TableLocation = () => {
                 <td>{d.city}</td>
                 <td>{d.passcode}</td>
                 <td>
-                  <button className='add-location__button-review'>{d.action}</button>
+                  <Link href='/business/car/location/review' className='btn btn-outline-success btn-sm'>{d.action}</Link>
                 </td>
               </tr>
             ))}

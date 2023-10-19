@@ -39,11 +39,17 @@
     &__check{
         padding: 1rem 0 1rem 2.25rem !important;
         width: 100%;
+        cursor: pointer;
 
+        input.form-check-input {
+            cursor: pointer !important;
+        }
+        
         &-label{
-           color: $neutral-primary;
-           @extend .fs-lg;
-           font-weight: $font-weight-semibold; 
+            color: $neutral-primary;
+            font-weight: $font-weight-semibold; 
+            @extend .fs-lg;
+            cursor: pointer;
         }
     }
 

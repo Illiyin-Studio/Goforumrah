@@ -30,10 +30,10 @@ const HeaderLocation = () => {
     <header>
       <div className="car-dashboard__header">
         <div className="container car-dashboard__content-header">
-          <Link href={"/business/book-transfer/car-dashboard-user/"}>
+          <Link href={"/business/car"} className='car-dashboard__content-header car-dashboard__content-header--link'>
             <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
+            <h4 className='car-dashboard__content-title-heading'>Location Management</h4>
           </Link>
-          <h4 className='car-dashboard__content-title-heading'>Location Management</h4>
         </div>
       </div>
     </header>
@@ -74,13 +74,13 @@ const ContentReview = () => {
       <div className="col-xl-3 col-lg-3 col-md-3 col-sm-12">
         <div className='add-location__button-list-group'>
           <a href={"#"}>
-            <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item'>Submit Change</button>
+            <button type='button' className='btn btn-success btn-md w-100'>Submit Change</button>
           </a>
           <a href={"#"}>
-            <button type='button' className='button goform-button goform-button--outline-green goform-button--large-text company-detail__button-list-item'>Save Change as Draft</button>
+            <button type='button' className='btn btn-outline-success btn-md w-100'>Save Change as Draft</button>
           </a>
           <a href={"#popup"}>
-            <button type='button' className='button goform-button goform-button--outline-red goform-button--large-text company-detail__button-list-item'>Delete Location</button>
+            <button type='button' className='add-location__button-delete btn btn-outline-danger btn-md w-100'>Delete Location</button>
           </a>
         </div>
       </div>
