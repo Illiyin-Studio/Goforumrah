@@ -37,36 +37,15 @@ const HotelDetails = (props: DetailProps) => {
   const { hotel } = props;
   const { hotel_layout } = hotel;
   
-
-  // const hotelLayoutPhoto = hotel_layout.map((index, hotel_layout) => { console.log(hotel_layout[index]) })
-  // const hotelLayoutPhoto = hotel_layout.map((hotel_layout, index) => {
-  //   console.log('Index Photos : ', index)
-  //   console.log(hotel_layout.hotel_layout_photo.photo);
-  // });
-
-  // console.log(hotelLayoutPhoto)
-
-  // console.log(hotel_layout[0].hotel_layout_photo[0].photo)
-
-  // if(hotel.hotel_review.length < 30){
-  //   const hotelReviewTest = [...hotel.hotel_review, ...hotel.hotel_review]
-  //   hotel.hotel_review = hotelReviewTest
-  // }
-
   const [buttonReady, setButtonReady] = useState(false);
   const [fromHomepage, setFromHomepage] = useState(true)
-  console.log('search', search);
   
-
   useEffect(() => {
     if (search) {
     setFromHomepage(false)
     }
   }, [])
-
-  console.log('From homepage: ', fromHomepage);
   
-
   useEffect(() => {
     // Check if the button is ready
     const button = document.getElementById('auth-login-button');
@@ -741,10 +720,6 @@ const HotelDetailsGuestReview = (props: HotelDetailsGuestReviewProps) => {
   }
 
   const sortedReviews = getSortedReviews()
-
-  console.log('Hotel Reviews: ', props.hotel_review);
-  console.log('Props: ', props);
-
 
   return (
     <div className="hotel-details__guest">
