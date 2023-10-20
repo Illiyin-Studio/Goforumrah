@@ -134,10 +134,10 @@ export default function Dashboard({ propertyHotel }) {
                 filterEndDate = moment().format('YYYY-MM-DD')
               }      
 
-              const { status: statusDeparture, data: dataDeparture, ok: okDeparture, error: errorDeparture } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': 6, 'reservation_type': 1, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
-              const { status: statusArrival, data: dataArrival, ok: okArrival, error: errorArrival } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': 6, 'reservation_type': 2, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
-              const { status: statusStayover, data: dataStayover, ok: okStayover, error: errorStayover } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': 6, 'reservation_type': 3, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
-              const { status: statusLatest, data: dataLatest, ok: okLatest, error: errorLatest } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': 6, 'reservation_type': null, 'date_from': null, 'date_to': null }, true)
+              const { status: statusDeparture, data: dataDeparture, ok: okDeparture, error: errorDeparture } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': 1, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
+              const { status: statusArrival, data: dataArrival, ok: okArrival, error: errorArrival } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': 2, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
+              const { status: statusStayover, data: dataStayover, ok: okStayover, error: errorStayover } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': 3, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
+              const { status: statusLatest, data: dataLatest, ok: okLatest, error: errorLatest } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': null, 'date_from': null, 'date_to': null }, true)
 
 
               if (dataDeparture && dataArrival && dataStayover) {
@@ -176,6 +176,7 @@ export default function Dashboard({ propertyHotel }) {
                     night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
                     CustomerName: item?.guest_fullname,
                     room: item?.room_type,
+                    roomType: item?.room_type,
                     date: formatDateMonth(item?.reservation_book_date),
                     arrivalDate: formatDateRange(item?.checkin, item?.checkout),
                     arrivalDesc: `Arrival : ${formatArrivalTime(item?.arrival_checkin)} - ${formatArrivalTime(item?.arrival_checkout)}`,
