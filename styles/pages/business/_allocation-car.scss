@@ -6,9 +6,22 @@
     }
 
     &__content-form{
+        display: flex;
+        gap: toRem(24);
         background-color: $white;
         border-radius: toRem(16);
         padding: toRem(24) toRem(16) toRem(16) toRem(16);
+
+        &--car {
+            flex-direction: column;
+            gap: 0;
+        }
+
+        &--top {
+            @include media-breakpoint-down(md) {
+                flex-direction: column;
+            }
+        }
     }
     
     &__content-allocation{
@@ -82,12 +95,14 @@
 
     &__car-list{
         display: flex;
+        width: 100%;
         // gap: toRem(16);
         border-bottom: 1px solid $neutral-separator;
         align-items: center;
         // margin-top: toRem(16);
 
         @include media-breakpoint-down (lg){
+            flex-direction: column;
             padding: toRem(16) 0;
         }
     }
@@ -114,6 +129,7 @@
     &__content-location{
         display: flex;
         flex-direction: column;
+        width: 100%;
         gap: toRem(24);
     }
 
@@ -407,12 +423,11 @@
 
     &__hidden{
         overflow-x: hidden;
-        padding-left: toRem(20);
-    }
+        }
     }
 
     .scrollable-content {
-    white-space: nowrap;
+     white-space: nowrap;
     }
   
 // calaendar

@@ -145,15 +145,15 @@ const ContentReservation = () => {
               <label className="form-check-label allocation-car__check-label" htmlFor="allroomCheck">Hide inactive vehicles</label>
             </div>
           </div>
-          <Link href={"/business/book-transfer/discount-setting"}>
+          {/* <Link href={"/business/book-transfer/discount-setting"}>
             <button type="button" className="btn btn-sm btn-outline-success allocation-car__btn">
               Discount setting
             </button>
-          </Link>
+          </Link> */}
         </div>
       </div>
-      <div className="allocation-car__content-form row">
-        <div className="allocation-car__content-location col-xl-3 col-lg-3 col-md-3 col-sm-12">
+      <div className="allocation-car__content-form allocation-car__content-form--top">
+        <div className="allocation-car__content-location ">
           <div className="custom-dropdown">
             <div onClick={handleSortToggle} className="custom-dropdown-toggle custom-dropdown-toggle--reservation">
               <div style={{ whiteSpace: "nowrap" }}>All Location</div>
@@ -176,8 +176,8 @@ const ContentReservation = () => {
             )}
           </div>
           <div className="allocation-car__check form-check form-check-inline">
-            <input className="form-check-input" type="checkbox" name="allroomCheckOptions" id="allroomCheck" />
-            <label className="form-check-label allocation-car__check-label" htmlFor="allroomCheck">Hide inactive vehicles</label>
+            <input className="form-check-input" type="checkbox" name="allroomCheckOptions" id="allroomCheck2" />
+            <label className="form-check-label allocation-car__check-label" htmlFor="allroomCheck2">Hide inactive vehicles</label>
           </div>
         </div>
         <div className="allocation-car__calendar w-75">
@@ -378,8 +378,8 @@ const ContentReservation = () => {
           </div>
         </div>
       </div>
-      <div className="allocation-car__content-form row">
-        <div className="allocation-car__car-list row">
+      <div className="allocation-car__content-form allocation-car__content-form--car">
+        <div className="allocation-car__car-list">
           <div className="allocation-car__car-list-wrapper col-xl-3 col-lg-3 col-md-3 col-sm-12">
             <BlurPlaceholderImage className='allocation-car__image-car' alt='image' src={carImage} width={56} height={56} />
             <div className="allocation-car__content-wrapper">
@@ -486,7 +486,7 @@ const ContentReservation = () => {
             </ul>
           </div>
         </div>
-        <div className="allocation-car__car-list row">
+        <div className="allocation-car__car-list">
           <div className="allocation-car__car-list-wrapper col-xl-3 col-lg-3 col-md-3 col-sm-12">
             <BlurPlaceholderImage className='allocation-car__image-car' alt='image' src={carImage} width={56} height={56} />
             <div className="allocation-car__content-wrapper">
@@ -593,7 +593,7 @@ const ContentReservation = () => {
             </ul>
           </div>
         </div>
-        <div className="allocation-car__car-list row">
+        <div className="allocation-car__car-list">
           <div className="allocation-car__car-list-wrapper col-xl-3 col-lg-3 col-md-3 col-sm-12
           ">
             <BlurPlaceholderImage className='allocation-car__image-car' alt='image' src={carImage} width={56} height={56} />

@@ -21,6 +21,7 @@ export default function ReviewLocation() {
         </div>
       </div>
       <Popup />
+      <Popupp />
     </Layout>
   )
 };
@@ -42,7 +43,7 @@ const HeaderLocation = () => {
 
 const ContentReview = () => {
   return (
-    <div className="row">
+    <div className="row ">
       <div className="company-detail__content-form col-xl-9 col-lg-9 col-md-9 col-sm-12">
         <div className='goform-group row'>
           <div className='col-xl-5 col-lg-5 col-md-5 col-sm-5 company-detail__content-label'>
@@ -79,7 +80,7 @@ const ContentReview = () => {
           <a href={"#"}>
             <button type='button' className='btn btn-outline-success btn-md w-100'>Save Change as Draft</button>
           </a>
-          <a href={"#popup"}>
+          <a data-bs-toggle="modal" data-bs-target="#downloadModal">
             <button type='button' className='add-location__button-delete btn btn-outline-danger btn-md w-100'>Delete Location</button>
           </a>
         </div>
@@ -106,6 +107,32 @@ const Popup = () => {
           <Link href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
             <button type='button' className='button goform-button goform-button--fill-red goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Delete</button>
           </Link>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const Popupp = () => {
+  return (
+    <div className="modal fade" id="downloadModal" tabIndex={-1} aria-labelledby="reviewLabel" aria-hidden="true">
+      <div className="modal-dialog add-location__modal">
+        <div className="modal-content add-location__modal-body">
+          <div className="add-location__popup-form-content">
+            <SVGIcon src={Icons.CircleCancel} width={72} height={72} color="#FFF9F9" className='goform-close' />
+            <div className="add-location__popup-content">
+              <h3 className="add-location__popup-form-title ">Delete this location</h3>
+              <p className="company-detail__content-caption--popup">As soon as you hit ‘Delete’ it will dissapear from marketplace and from your account</p>
+            </div>
+          </div>
+          <div className='company-detail__button-list-group row'>
+            <a href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+              <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item' data-bs-dismiss="modal">Cancel</button>
+            </a>
+            <Link href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+              <button type='button' className='button goform-button goform-button--fill-red goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Delete</button>
+            </Link>
+          </div>
         </div>
       </div>
     </div>
