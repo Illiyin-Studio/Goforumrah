@@ -500,6 +500,7 @@ interface HotelDetailsRoomProps {
   }[];
 }
 const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
+  
   const [showMoreRooms, setShowMoreRooms] = useState(2)
   const { data: session, status } = useSession();
 
@@ -556,15 +557,15 @@ const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
                     <div className="hotel-details__room-detail-title">
                       <p>{hotel_layout.room_type}</p>
                       <div className="hotel-details__room-detail-facilities">
+                      <div className="hotel-details__room-detail-facilities__dots"></div>
                         <div className="hotel-details__room-detail-facilities__item">
-                          <SVGIcon src={Icons.FacilitiesDimension} width={20} height={20} />
+                          {/* <SVGIcon src={Icons.FacilitiesDimension} width={20} height={20} /> */}
                           <p>{hotel_layout.room_size}</p>
                         </div>
                         {props.hotel_amenities.map((hotel_amenities, index) => (
                           <>
                             <div className="hotel-details__room-detail-facilities__dots"></div>
                             <div key={index} className="hotel-details__room-detail-facilities__item">
-                              <SVGIcon src={Icons.FacilitiesRestauran} width={20} height={20} />
                               <p>{hotel_amenities.amenities_name}</p>
                             </div>
                           </>
@@ -592,7 +593,7 @@ const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
                   </div>
                   <div className="hotel-details__room-detail-split">
                     <div className="hotel-details__room-detail-split__price">
-                      <h5>$ 350.00</h5>
+                      <h5>$ {hotel_layout.price}</h5>
                       <p className="hotel-details__room-detail-split__price-type">/ night</p>
                     </div>
                     <div className="hotel-details__room-detail-split__action">
@@ -660,7 +661,7 @@ const HotelDetailsFacility = (props: HotelDetailsFacilityProps) => {
           <div className="hotel-details__facility-content-list hotel-details__facility-content-list--row hotel-details__facility-content-list--border">
             {props.hotel_amenities.map((hotel_amenities, index) => (
               <div key={index} className="hotel-details__facility-content-item">
-                <SVGIcon src={Icons.Bed} width={20} height={20} />
+                <div className="hotel-details__facility-content-item--dots"></div>
                 <p>{hotel_amenities.amenities_name}</p>
               </div>
             ))}
@@ -842,10 +843,6 @@ const HotelDetailsGuestReview = (props: HotelDetailsGuestReviewProps) => {
               <div className="hotel-details__guest-review-content">
                 <div className="hotel-details__guest-review-content--chips">{hotel_review.star}/5</div>
                 <p>“{hotel_review.description}“</p>
-                <button className="hotel-details__guest-review-content--reaction">
-                  <SVGIcon src={Icons.ThumbsUp} width={16} height={16} />
-                  Is this review helpful?
-                </button>
               </div>
             </div>
           ))}
