@@ -1,13 +1,75 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import Layout from '@/components/layout'
-import React from 'react'
+import React, { useState } from 'react'
 import Navbar from '@/components/layout/navbar'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import arrowLeft from 'assets/images/arrow_left_green.svg'
 import iconInfo from 'assets/images/alert_info.svg'
 import iconCheck from 'assets/images/icon_check_soft.svg'
 import Link from 'next/link';
+import { useRouter } from 'next/router'
+import { useSession } from 'next-auth/react'
+import { callAPI } from '@/lib/axiosHelper'
+import { getCountries, getCountryCallingCode } from 'react-phone-number-input/input'
+import countryLabels from 'react-phone-number-input/locale/en.json'
+import ISO6391 from 'iso-639-1'
 
 const companyDetails = () => {
+  const router = useRouter()
+
+  const { data: session, status } = useSession();
+  const id_car_business = (status === 'authenticated' || session) ? Number(session.user.id) : null
+
+  const [formData, setFormData] = useState({
+    id_car_business: id_car_business,
+    company_name: "",
+    trading_as: "",
+    country: "",
+    currency: "",
+    language: "",
+    vat_number: "",
+    registration_number: ""
+  })
+
+  const handleSelectChange = (event) => {
+    const { name, value } = event.target;
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      [name]: value,
+    }));
+  };
+
+  const onMutate = (e) => {
+    let boolean = null
+
+    if (e.target.value === 'true') {
+      boolean = true
+    }
+    if (e.target.value === 'false') {
+      boolean = false
+    }
+
+    setFormData((prevState) => ({
+      ...prevState,
+      [e.target.id]: boolean ?? e.target.value,
+    }))
+  }
+
+  const onSubmit = async (e) => {
+    e.preventDefault()
+
+    console.log('Form Data : ', formData);
+
+    // const { ok, error } = await callAPI('/car-business/details/store', 'POST', formData, true)
+
+    // if (ok) {
+    //   console.log('Success');
+    //   router.push(/business/car/registration)
+    // } else {
+    //   console.log(error);
+    // }
+  }
+
   return (
     <Layout>
       <Navbar showHelp={false} hideAuthButtons={true} />
@@ -21,18 +83,19 @@ const companyDetails = () => {
           </Link>
         </div>
       </header>
+
       <div className="company-detail">
-        <div className="container">
-          <div className="row">
-            <div className="col">
-              <div className='company-detail__content-container'>
-                <form>
+        <form onSubmit={onSubmit}>
+          <div className="container">
+            <div className="row">
+              <div className="col">
+                <div className='company-detail__content-container'>
                   <div className="row">
                     <div className="col-xl-4 col-lg-4 col-md-12 col-sm-12">
-                      <div className="goform-alert__box company-detail__content-alert">
+                      <div className="goform-alert_box company-detail_content-alert">
                         <BlurPlaceholderImage className='' alt='image' src={iconInfo} width={28} height={28} />
                         <div className="company-detail__content-flag-form">
-                          <p className="company-detail__content-title company-detail__content-title--alert-info">This is important</p>
+                          <p className="company-detail_content-title company-detail_content-title--alert-info">This is important</p>
                           <div className="company-detail__content-flag-desc">
                             <p className='company-detail__content-caption'>
                               We check all our suppliers are reputable businesses. Details you give us here will be used for us to verify your identity and, later, be used to populate documents we send you (or prepare on your behalf so you can send us).
@@ -48,51 +111,55 @@ const companyDetails = () => {
                       <p className="company-detail__content-title">Company Details</p>
                       <div className='goform-group row'>
                         <div className='col-xl-6 col-lg-6 col-md-12 col-sm-12 company-detail__content-label'>
-                          <label htmlFor="companyName" className="form-label goform-label">Company name</label>
-                          <input type="text" placeholder='Enter your company name' className="form-control goform-input" id="companyName" aria-describedby="companyNameHelp" />
+                          <label htmlFor="company_name" className="form-label goform-label">Company name</label>
+                          <input onChange={onMutate} type="text" placeholder='Enter your company name' className="form-control goform-input" id="company_name" aria-describedby="companyNameHelp" />
                         </div>
                         <div className='col-xl-6 col-lg-6 col-md-12 col-sm-12 company-detail__content-label'>
-                          <label htmlFor="tradingAs" className="form-label goform-label">Trading as :</label>
-                          <input type="text" placeholder='Enter the name' className="form-control goform-input" id="tradingAs" aria-describedby="tradingAs" />
+                          <label htmlFor="trading_as" className="form-label goform-label">Trading as :</label>
+                          <input onChange={onMutate} type="text" placeholder='Enter the name' className="form-control goform-input" id="trading_as" aria-describedby="tradingAs" />
                         </div>
                         <div className='col-xl-4 col-lg-4 col-md-6 col-sm-12 company-detail__content-label'>
                           <label htmlFor="country" className="form-label goform-label">Country :</label>
-                          <select className="form-select goform-select" id="country" aria-label="star rating select">
-                            <option value={0}>Choose country</option>
-                            <option value={1}>Arab Saudi</option>
-                            <option value={2}>Bahrain</option>
-                            <option value={3}>Irak</option>
+                          <select name="country" className="form-select goform-select" id="country" placeholder="Select your country" onChange={onMutate}>
+                            {getCountries().map((country) => (
+                              <option key={country} value={country}>
+                                {countryLabels[country]}
+                              </option>
+                            ))}
                           </select>
                         </div>
                         <div className='col-xl-4 col-lg-4 col-md-6 col-sm-12 company-detail__content-label'>
                           <label htmlFor="currency" className="form-label goform-label">Currency</label>
-                          <select className="form-select goform-select" id='currency' aria-label="star rating select">
-                            <option value={0}>Choose currency</option>
-                            <option value={1}>Riyal Saudi</option>
-                            <option value={2}>Dinar Bahrain</option>
-                            <option value={3}>DInar Irak</option>
-                          </select>
+                          {/* <select onChange={onMutate} className="form-select goform-select" id='currency' aria-label="star rating select">
+                            <option value="" disabled>Choose currency</option>
+                            <option value='Riyal Saudi'>Riyal Saudi</option>
+                            <option value='Dinar Bahrain'>Dinar Bahrain</option>
+                            <option value='Dinar Irak'>DInar Irak</option>
+                          </select> */}
+                          {/* <SelectCurrency value={'USD'} /> */}
                         </div>
                         <div className='col-xl-4 col-lg-4 col-md-12 col-sm-12 company-detail__content-label'>
-                          <label htmlFor="languange" className="form-label goform-label">Language</label>
-                          <select className="form-select goform-select" id="languange" aria-label="star rating select">
-                            <option value={0}>Choose language</option>
-                            <option value={1}>English</option>
-                            <option value={2}>arabic</option>
+                          <label htmlFor="language" className="form-label goform-label">Language</label>
+                          <select onChange={onMutate} className="form-select goform-select" id="language" aria-label="star rating select">
+                            {ISO6391.getAllNames().map((lang) => (
+                              <option key={lang} value={lang}>
+                                {lang}
+                              </option>
+                            ))}
                           </select>
                         </div>
                         <div className='col-xl-6 col-lg-6 col-md-6 col-sm-12 company-detail__content-label'>
-                          <label htmlFor="vatNumber" className="form-label goform-label">VAT Number</label>
-                          <input type="text" placeholder='Enter the number' className="form-control goform-input" id="vatNumber" aria-describedby="vatNumberHelp" />
+                          <label htmlFor="vat_number" className="form-label goform-label">VAT Number</label>
+                          <input onChange={onMutate} type="text" placeholder='Enter the number' className="form-control goform-input" id="vat_number" aria-describedby="vatNumberHelp" />
                         </div>
                         <div className='col-xl-6 col-lg-6 col-md-6 col-sm-12 company-detail__content-label'>
-                          <label htmlFor="companyRegistrationNumber" className="form-label goform-label">Company Registration Number</label>
-                          <input type="text" placeholder='Enter your company name' className="form-control goform-input" id="companyRegistrationNumber" aria-describedby="companyRegistrationNumberHelp" />
+                          <label htmlFor="registration_number" className="form-label goform-label">Company Registration Number</label>
+                          <input onChange={onMutate} type="text" placeholder='Enter your company name' className="form-control goform-input" id="registration_number" aria-describedby="companyRegistrationNumberHelp" />
                         </div>
                       </div>
                     </div>
                     <div className="col-xl-4 col-lg-4 col-md-12 col-sm-12"></div>
-                    <div className='company-detail__button-list company-detail__button-list--payment col-xl-8 col-lg-8 col-md-12 col-sm-12'>
+                    <div className='company-detail_button-list company-detail_button-list--payment col-xl-8 col-lg-8 col-md-12 col-sm-12'>
                       <div className='company-detail__button-list-group'>
                         <a href={"#popup"} role="button" aria-expanded="false" aria-controls="popup">
                           <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text'>Complete registration</button>
@@ -100,31 +167,32 @@ const companyDetails = () => {
                       </div>
                     </div>
                   </div>
-                </form>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-        <div className="company-detail__popup" id='popup'>
-          <div className="company-detail__popup-form">
-            <div className="company-detail__popup-form-content">
-              <BlurPlaceholderImage className='' alt='image' src={iconCheck} width={72} height={72} />
-              <div className="company-detail__popup-content">
-                <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">Mark this step as complete?</h3>
-                <p className="company-detail__content-caption--popup">Once marked as complete you will not be able to update the information until your registration is complete and your account is live.</p>
+          <div className="company-detail__popup" id='popup'>
+            <div className="company-detail__popup-form">
+              <div className="company-detail__popup-form-content">
+                <BlurPlaceholderImage className='' alt='image' src={iconCheck} width={72} height={72} />
+                <div className="company-detail__popup-content">
+                  <h3 className="company-detail_content-title-heading company-detail_content-title-heading--popup">Mark this step as complete?</h3>
+                  <p className="company-detail__content-caption--popup">Once marked as complete you will not be able to update the information until your registration is complete and your account is live.</p>
+                </div>
+              </div>
+              <div className='company-detail__button-list-group row'>
+                <a href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+                  <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Save & Close</button>
+                </a>
+                <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+                  <button type='submit' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item '>Yes, Complete step</button>
+                </div>
               </div>
             </div>
-            <div className='company-detail__button-list-group row'>
-              <a href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-                <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Save & Close</button>
-              </a>
-              <Link href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-                <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item '>Yes, Complete step</button>
-              </Link>
-            </div>
           </div>
-        </div>
+        </form>
       </div>
+
     </Layout>
   )
 }
