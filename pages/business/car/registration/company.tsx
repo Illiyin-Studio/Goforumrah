@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import Layout from '@/components/layout'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Navbar from '@/components/layout/navbar'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import arrowLeft from 'assets/images/arrow_left_green.svg'
@@ -20,6 +20,8 @@ const companyDetails = () => {
   const { data: session, status } = useSession();
   const id_car_business = (status === 'authenticated' || session) ? Number(session.user.id) : null
 
+  const [currencies, setCurrencies] = useState([]);
+  let hasError = false
   const [formData, setFormData] = useState({
     id_car_business: id_car_business,
     company_name: "",
@@ -31,13 +33,20 @@ const companyDetails = () => {
     registration_number: ""
   })
 
-  const handleSelectChange = (event) => {
-    const { name, value } = event.target;
-    setFormData((prevFormData) => ({
-      ...prevFormData,
-      [name]: value,
-    }));
-  };
+  useEffect(() => {
+    // Mendapatkan daftar mata uang dan negara dari API
+    fetch('https://openexchangerates.org/api/currencies.json')
+      .then(response => response.json())
+      .then(data => {
+        // Mengubah objek mata uang dan negara menjadi array
+        const currencyArray = Object.entries(data).map(([currency, country]) => ({
+          currency,
+          country,
+        }));
+        setCurrencies(currencyArray);
+      })
+      .catch(error => console.error(error));
+  }, []); // Efek hanya berjalan sekali setelah komponen dimuat
 
   const onMutate = (e) => {
     let boolean = null
@@ -55,19 +64,66 @@ const companyDetails = () => {
     }))
   }
 
+  const [errorMessage, setErrorMessage] = useState({
+    companyValidation: '',
+    tradingValidation: '',
+    vatValidation: '',
+    companyRegValidation: '',
+  })
+
   const onSubmit = async (e) => {
     e.preventDefault()
 
     console.log('Form Data : ', formData);
 
-    // const { ok, error } = await callAPI('/car-business/details/store', 'POST', formData, true)
+    if (formData.company_name === '') {
+      errorMessage.companyValidation = 'Company name is required';
+      hasError = true
+    } else {
+      errorMessage.companyValidation = '';
+    }
 
-    // if (ok) {
-    //   console.log('Success');
-    //   router.push(/business/car/registration)
-    // } else {
-    //   console.log(error);
-    // }
+    if (formData.trading_as === '') {
+      errorMessage.tradingValidation = 'Trading as is required';
+      hasError = true
+    } else {
+      errorMessage.tradingValidation = '';
+    }
+
+    if (formData.vat_number === '') {
+      errorMessage.vatValidation = 'VAT number is required';
+      hasError = true
+    } else {
+      errorMessage.vatValidation = '';
+    }
+
+    if (formData.registration_number === '') {
+      errorMessage.companyRegValidation = 'Register number is required';
+      hasError = true
+    } else {
+      errorMessage.companyRegValidation = '';
+    }
+
+    setErrorMessage({
+      companyValidation: errorMessage.companyValidation,
+      tradingValidation: errorMessage.tradingValidation,
+      vatValidation: errorMessage.vatValidation,
+      companyRegValidation: errorMessage.companyRegValidation
+    })
+
+    if (!hasError) {
+      hasError = false
+    }
+
+    if (!hasError) {
+      const { ok, error } = await callAPI('/car-business/details/store', 'POST', formData, true)
+      if (ok) {
+        console.log('Success');
+        router.push('/business/car/registration')
+      } else {
+        console.log(error);
+      }
+    }
   }
 
   return (
@@ -112,11 +168,43 @@ const companyDetails = () => {
                       <div className='goform-group row'>
                         <div className='col-xl-6 col-lg-6 col-md-12 col-sm-12 company-detail__content-label'>
                           <label htmlFor="company_name" className="form-label goform-label">Company name</label>
-                          <input onChange={onMutate} type="text" placeholder='Enter your company name' className="form-control goform-input" id="company_name" aria-describedby="companyNameHelp" />
+                          <input type="text" placeholder='Enter your company name' className="form-control goform-input" id="company_name" aria-describedby="companyNameHelp"
+                            onChange={(e) => {
+                              const newValue = e.target.value
+                              setFormData((prevData) => ({
+                                ...prevData,
+                                company_name: newValue,
+                              }))
+                              if (!newValue.trim()) {
+                                errorMessage.companyValidation = 'Company name is required'
+                              } else {
+                                errorMessage.companyValidation = ''
+                              }
+                            }}
+                          />
+                          <div className="form-control-message form-control-message--error">
+                            {errorMessage.companyValidation}
+                          </div>
                         </div>
                         <div className='col-xl-6 col-lg-6 col-md-12 col-sm-12 company-detail__content-label'>
                           <label htmlFor="trading_as" className="form-label goform-label">Trading as :</label>
-                          <input onChange={onMutate} type="text" placeholder='Enter the name' className="form-control goform-input" id="trading_as" aria-describedby="tradingAs" />
+                          <input type="text" placeholder='Enter the name' className="form-control goform-input" id="trading_as" aria-describedby="tradingAs"
+                            onChange={(e) => {
+                              const newValue = e.target.value
+                              setFormData((prevData) => ({
+                                ...prevData,
+                                trading_as: newValue,
+                              }))
+                              if (!newValue.trim()) {
+                                errorMessage.tradingValidation = 'Trading as is required'
+                              } else {
+                                errorMessage.tradingValidation = ''
+                              }
+                            }}
+                          />
+                          <div className="form-control-message form-control-message--error">
+                            {errorMessage.tradingValidation}
+                          </div>
                         </div>
                         <div className='col-xl-4 col-lg-4 col-md-6 col-sm-12 company-detail__content-label'>
                           <label htmlFor="country" className="form-label goform-label">Country :</label>
@@ -130,13 +218,13 @@ const companyDetails = () => {
                         </div>
                         <div className='col-xl-4 col-lg-4 col-md-6 col-sm-12 company-detail__content-label'>
                           <label htmlFor="currency" className="form-label goform-label">Currency</label>
-                          {/* <select onChange={onMutate} className="form-select goform-select" id='currency' aria-label="star rating select">
-                            <option value="" disabled>Choose currency</option>
-                            <option value='Riyal Saudi'>Riyal Saudi</option>
-                            <option value='Dinar Bahrain'>Dinar Bahrain</option>
-                            <option value='Dinar Irak'>DInar Irak</option>
-                          </select> */}
-                          {/* <SelectCurrency value={'USD'} /> */}
+                          <select onChange={onMutate} className="form-select goform-select" id='currency' aria-label="star rating select">
+                            {currencies.map((currencyData, index) => (
+                              <option key={index} value={currencyData.country}>
+                                {`${currencyData.currency} (${currencyData.country})`}
+                              </option>
+                            ))}
+                          </select>
                         </div>
                         <div className='col-xl-4 col-lg-4 col-md-12 col-sm-12 company-detail__content-label'>
                           <label htmlFor="language" className="form-label goform-label">Language</label>
@@ -150,11 +238,43 @@ const companyDetails = () => {
                         </div>
                         <div className='col-xl-6 col-lg-6 col-md-6 col-sm-12 company-detail__content-label'>
                           <label htmlFor="vat_number" className="form-label goform-label">VAT Number</label>
-                          <input onChange={onMutate} type="text" placeholder='Enter the number' className="form-control goform-input" id="vat_number" aria-describedby="vatNumberHelp" />
+                          <input type="text" placeholder='Enter the number' className="form-control goform-input" id="vat_number" aria-describedby="vatNumberHelp"
+                            onChange={(e) => {
+                              const newValue = e.target.value
+                              setFormData((prevData) => ({
+                                ...prevData,
+                                vat_number: newValue,
+                              }))
+                              if (!newValue.trim()) {
+                                errorMessage.vatValidation = 'VAT Number is required'
+                              } else {
+                                errorMessage.vatValidation = ''
+                              }
+                            }}
+                          />
+                          <div className="form-control-message form-control-message--error">
+                            {errorMessage.vatValidation}
+                          </div>
                         </div>
                         <div className='col-xl-6 col-lg-6 col-md-6 col-sm-12 company-detail__content-label'>
                           <label htmlFor="registration_number" className="form-label goform-label">Company Registration Number</label>
-                          <input onChange={onMutate} type="text" placeholder='Enter your company name' className="form-control goform-input" id="registration_number" aria-describedby="companyRegistrationNumberHelp" />
+                          <input type="text" placeholder='Enter your company name' className="form-control goform-input" id="registration_number" aria-describedby="companyRegistrationNumberHelp"
+                            onChange={(e) => {
+                              const newValue = e.target.value
+                              setFormData((prevData) => ({
+                                ...prevData,
+                                registration_number: newValue,
+                              }))
+                              if (!newValue.trim()) {
+                                errorMessage.companyRegValidation = 'Company registration number is required'
+                              } else {
+                                errorMessage.companyRegValidation = ''
+                              }
+                            }}
+                          />
+                          <div className="form-control-message form-control-message--error">
+                            {errorMessage.companyRegValidation}
+                          </div>
                         </div>
                       </div>
                     </div>
