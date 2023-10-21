@@ -281,9 +281,10 @@ const companyDetails = () => {
                     <div className="col-xl-4 col-lg-4 col-md-12 col-sm-12"></div>
                     <div className='company-detail_button-list company-detail_button-list--payment col-xl-8 col-lg-8 col-md-12 col-sm-12'>
                       <div className='company-detail__button-list-group'>
-                        <a href={"#popup"} role="button" aria-expanded="false" aria-controls="popup">
+                        {/* <a href={"#popup"} role="button" aria-expanded="false" aria-controls="popup">
                           <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text'>Complete registration</button>
-                        </a>
+                        </a> */}
+                        <button type="button" className="btn btn-success" data-bs-toggle="modal" data-bs-target="#postModal">Complete registration</button>
                       </div>
                     </div>
                   </div>
@@ -291,7 +292,8 @@ const companyDetails = () => {
               </div>
             </div>
           </div>
-          <div className="company-detail__popup" id='popup'>
+
+          {/* <div className="company-detail__popup" id='popup'>
             <div className="company-detail__popup-form">
               <div className="company-detail__popup-form-content">
                 <BlurPlaceholderImage className='' alt='image' src={iconCheck} width={72} height={72} />
@@ -309,7 +311,28 @@ const companyDetails = () => {
                 </div>
               </div>
             </div>
+          </div> */}
+
+          <div className="modal fade" id="postModal" tabIndex={-1} aria-labelledby="postLabel" aria-hidden="true">
+            <div className="modal-dialog admin-blog__modal">
+              <div className="modal-content admin-blog__modal-body">
+                <div className="admin-blog__modal-content">
+                  <div className="admin-blog__modal-image">
+                    <BlurPlaceholderImage className='' alt='image' src={iconCheck} width={72} height={72} />
+                  </div>
+                  <div className="admin-blog__modal-text">
+                    <h3 className="company-detail_content-title-heading company-detail_content-title-heading--popup">Mark this step as complete?</h3>
+                    <p className="company-detail__content-caption--popup">Once marked as complete you will not be able to update the information until your registration is complete and your account is live.</p>
+                  </div>
+                </div>
+                <div className="admin-blog__modal-footer">
+                  <button type="button" className="btn btn-outline-secondary admin-blog__modal-button" data-bs-dismiss="modal">Save & Close</button>
+                  <button type="submit" className="btn btn-success admin-blog__modal-button" data-bs-dismiss="modal">Yes, Complete step</button>
+                </div>
+              </div>
+            </div>
           </div>
+
         </form>
       </div>
 
