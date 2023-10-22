@@ -189,14 +189,14 @@ const HotelDetailsImagery = (props: HotelDetailsImageryProps) => {
       <div className="hotel-details__imagery-src">
         {!!restPhotos.length ? (
           restPhotos.map((photo, index) => (
-            <BlurPlaceholderImage key={index} src={photo?.photo} alt="Trending City" width={230} height={230} />
+            <BlurPlaceholderImage key={index} src={photo?.photo} alt="Trending City" width={270} height={230} />
           ))
         ) : (
           <>
-            <BlurPlaceholderImage src={Images.Placeholder} alt="Trending City" width={230} height={230} />
-            <BlurPlaceholderImage src={Images.Placeholder} alt="Trending City" width={230} height={230} />
-            <BlurPlaceholderImage src={Images.Placeholder} alt="Trending City" width={230} height={230} />
-            <BlurPlaceholderImage src={Images.Placeholder} alt="Trending City" width={230} height={230} />
+            <BlurPlaceholderImage src={Images.Placeholder} alt="Trending City" width={270} height={230} />
+            <BlurPlaceholderImage src={Images.Placeholder} alt="Trending City" width={270} height={230} />
+            <BlurPlaceholderImage src={Images.Placeholder} alt="Trending City" width={270} height={230} />
+            <BlurPlaceholderImage src={Images.Placeholder} alt="Trending City" width={270} height={230} />
           </>
         )}
       </div>
