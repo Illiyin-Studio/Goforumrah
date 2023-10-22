@@ -17,35 +17,6 @@ interface ToggleSwitchProps {
   label: string;
 }
 
-function ToggleSwitch({ id, label }: ToggleSwitchProps) {
-  const [isChecked, setIsChecked] = useState(false);
-
-  const toggleSwitch = () => {
-    setIsChecked(!isChecked);
-  };
-
-  const containerStyle = {
-    backgroundColor: isChecked ? '#1CB78D' : '#D9E0E4',
-  };
-
-  const contentStyle = {
-    transform: isChecked ? 'translateX(-20px)' : 'translateX(0px)', // Adjust the positions
-  };
-
-  return (
-    <div className="add-location__content-radio">
-      <div className="add-location__toggle" onClick={toggleSwitch} style={containerStyle}>
-        <div className={`add-location__toggle-switch ${isChecked ? 'add-location__toggle-on' : ''}`}></div>
-        <div style={contentStyle} className="add-location__toggle-content">
-          {isChecked ? '✔' : '✕'}
-        </div>
-        <label htmlFor={id}>{label}</label>
-      </div>
-      <p className='add-location__radio-status'>{isChecked ? 'Open' : 'Closed'}</p>
-    </div>
-  )
-}
-
 const AddLocation = () => {
   const router = useRouter()
 
@@ -63,6 +34,56 @@ const AddLocation = () => {
     long: ''
   })
 
+  const [workingTimeMon, setWorkingTimeMon] = useState({
+    id_car_business: id_car_business,
+    day_name: "Monday",
+    status: "0",
+    from: "",
+    to: ""
+  })
+  const [workingTimeTue, setWorkingTimeTue] = useState({
+    id_car_business: id_car_business,
+    day_name: "Tuesday",
+    status: "0",
+    from: "",
+    to: ""
+  })
+  const [workingTimeWed, setWorkingTimeWed] = useState({
+    id_car_business: id_car_business,
+    day_name: "Wednesday",
+    status: "0",
+    from: "",
+    to: ""
+  })
+  const [workingTimeThu, setWorkingTimeThu] = useState({
+    id_car_business: id_car_business,
+    day_name: "Thursday",
+    status: "0",
+    from: "",
+    to: ""
+  })
+  const [workingTimeFri, setWorkingTimeFri] = useState({
+    id_car_business: id_car_business,
+    day_name: "Friday",
+    status: "0",
+    from: "",
+    to: ""
+  })
+  const [workingTimeSat, setWorkingTimeSat] = useState({
+    id_car_business: id_car_business,
+    day_name: "Saturday",
+    status: "0",
+    from: "",
+    to: ""
+  })
+  const [workingTimeSun, setWorkingTimeSun] = useState({
+    id_car_business: id_car_business,
+    day_name: "Sunday",
+    status: "0",
+    from: "",
+    to: ""
+  })
+
   const [errorMessage, setErrorMessage] = useState({
     locationValidation: '',
     addressValidation: '',
@@ -71,21 +92,63 @@ const AddLocation = () => {
     regionValidation: '',
   })
 
-  const onMutate = (e) => {
-    let boolean = null
-
-    if (e.target.value === 'true') {
-      boolean = true
-    }
-    if (e.target.value === 'false') {
-      boolean = false
-    }
-
-    setFormData((prevState) => ({
-      ...prevState,
-      [e.target.id]: boolean ?? e.target.value,
+  const toggleSwitchMon = () => {
+    setIsCheckedMon(!isCheckedMon);
+    setWorkingTimeMon((prevData) => ({
+      ...prevData,
+      status: isCheckedMon ? '0' : '1'
     }))
-  }
+  };
+  const toggleSwitchTue = () => {
+    setIsCheckedTue(!isCheckedTue);
+    setWorkingTimeTue((prevData) => ({
+      ...prevData,
+      status: isCheckedTue ? '0' : '1'
+    }))
+  };
+  const toggleSwitchWed = () => {
+    setIsCheckedWed(!isCheckedWed);
+    setWorkingTimeWed((prevData) => ({
+      ...prevData,
+      status: isCheckedWed ? '0' : '1'
+    }))
+  };
+  const toggleSwitchThu = () => {
+    setIsCheckedThu(!isCheckedThu);
+    setWorkingTimeThu((prevData) => ({
+      ...prevData,
+      status: isCheckedThu ? '0' : '1'
+    }))
+  };
+  const toggleSwitchFri = () => {
+    setIsCheckedFri(!isCheckedFri);
+    setWorkingTimeFri((prevData) => ({
+      ...prevData,
+      status: isCheckedFri ? '0' : '1'
+    }))
+  };
+  const toggleSwitchSat = () => {
+    setIsCheckedSat(!isCheckedSat);
+    setWorkingTimeSat((prevData) => ({
+      ...prevData,
+      status: isCheckedSat ? '0' : '1'
+    }))
+  };
+  const toggleSwitchSun = () => {
+    setIsCheckedSun(!isCheckedSun);
+    setWorkingTimeSun((prevData) => ({
+      ...prevData,
+      status: isCheckedSun ? '0' : '1'
+    }))
+  };
+
+  const [isCheckedMon, setIsCheckedMon] = useState(false);
+  const [isCheckedTue, setIsCheckedTue] = useState(false);
+  const [isCheckedWed, setIsCheckedWed] = useState(false);
+  const [isCheckedThu, setIsCheckedThu] = useState(false);
+  const [isCheckedFri, setIsCheckedFri] = useState(false);
+  const [isCheckedSat, setIsCheckedSat] = useState(false);
+  const [isCheckedSun, setIsCheckedSun] = useState(false);
 
   let hasError = false
 
@@ -93,6 +156,13 @@ const AddLocation = () => {
     e.preventDefault()
 
     console.log('Form Data : ', formData);
+    console.log('Working Time Mon: ', workingTimeMon);
+    console.log('Working Time Tue: ', workingTimeTue);
+    console.log('Working Time Wed: ', workingTimeWed);
+    console.log('Working Time Thu: ', workingTimeThu);
+    console.log('Working Time Fri: ', workingTimeFri);
+    console.log('Working Time Sat: ', workingTimeSat);
+    console.log('Working Time Sun: ', workingTimeSun);
 
     if (formData.location_name === '') {
       errorMessage.locationValidation = 'Location name is required';
@@ -142,15 +212,25 @@ const AddLocation = () => {
     }
 
     if (!hasError) {
-      // const { ok, error } = await callAPI('/car-business/location/store', 'POST', formData, true)
+      const { ok, error } = await callAPI('/car-business/location/store', 'POST', formData, true)
 
-      // if (ok) {
-      //   console.log('Success');
-      //   router.push(`/business/car/registration`)
-      // } else {
-      //   console.log(error);
+      if (ok) {
+        console.log('Success');
 
-      // }
+        // Store Working Time
+        const { ok: okMon, error: errorMon } = await callAPI('/car-business/working-time/store', 'POST', workingTimeMon, true)
+        const { ok: okTue, error: errorTue } = await callAPI('/car-business/working-time/store', 'POST', workingTimeTue, true)
+        const { ok: okWed, error: errorWed } = await callAPI('/car-business/working-time/store', 'POST', workingTimeWed, true)
+        const { ok: okThu, error: errorThu } = await callAPI('/car-business/working-time/store', 'POST', workingTimeThu, true)
+        const { ok: okFri, error: errorFri } = await callAPI('/car-business/working-time/store', 'POST', workingTimeFri, true)
+        const { ok: okSat, error: errorSat } = await callAPI('/car-business/working-time/store', 'POST', workingTimeSat, true)
+        const { ok: okSun, error: errorSun } = await callAPI('/car-business/working-time/store', 'POST', workingTimeSun, true)
+
+        router.push(`/business/car/registration`)
+      } else {
+        console.log(error);
+
+      }
     }
   }
 
@@ -302,134 +382,288 @@ const AddLocation = () => {
                       <div className="add-location__content-time">
                         <div className="add-location__content-time--left">
                           <p className="add-location__content-title add-location__content-title--time">Monday</p>
-                          <ToggleSwitch id="switchMonday" label="" />
+                          <div className="add-location__content-radio">
+                            <div className="add-location__toggle" onClick={toggleSwitchMon} style={{ backgroundColor: isCheckedMon ? '#1CB78D' : '#D9E0E4', }}>
+                              <div className={`add-location__toggle-switch ${isCheckedMon ? 'add-location__toggle-on' : ''}`}></div>
+                              <div style={{ transform: isCheckedMon ? 'translateX(-20px)' : 'translateX(0px)' }} className="add-location__toggle-content">
+                                {isCheckedMon ? '✔' : '✕'}
+                              </div>
+                              <label htmlFor="monday"></label>
+                            </div>
+                            <p className='add-location__radio-status'>{isCheckedMon ? 'Open' : 'Closed'}</p>
+                          </div>
                         </div>
                         <div className="add-location__time-input">
                           <div className="add-location__content-label--wrapper">
                             <div className='add-location__content-label--time'>
-                              <input type="text" placeholder='from' className="form-control goform-input" id="workingTimeFrom" aria-describedby="workingTimeFromHelp" />
+                              <input disabled={!isCheckedMon} type="text" placeholder='from' className="form-control goform-input" id="workingTimeFrom" aria-describedby="workingTimeFromHelp"
+                                onChange={(e) => {
+                                  const newValue = e.target.value
+                                  setWorkingTimeMon((prevData) => ({
+                                    ...prevData,
+                                    from: newValue,
+                                  }))
+                                }}
+                              />
                             </div>
                             <div className='add-location__content-label--time'>
-                              <input type="text" placeholder='to' className="form-control goform-input" id="workingTimeTo" aria-describedby="workingTimeToHelp" />
+                              <input disabled={!isCheckedMon} type="text" placeholder='to' className="form-control goform-input" id="workingTimeTo" aria-describedby="workingTimeToHelp"
+                                onChange={(e) => {
+                                  const newValue = e.target.value
+                                  setWorkingTimeMon((prevData) => ({
+                                    ...prevData,
+                                    to: newValue,
+                                  }))
+                                }}
+                              />
                             </div>
                           </div>
-                          <button type='button' className='goform-plus'>
-                            <BlurPlaceholderImage className='add-loaction__icon-plus' alt='image' src={iconPlus} width={48} height={44} />
-                          </button>
                         </div>
                       </div>
                       <div className="add-location__content-time">
                         <div className="add-location__content-time--left">
                           <p className="add-location__content-title add-location__content-title--time">Tuesday</p>
-                          <ToggleSwitch id="switchTuesday" label="" />
+                          <div className="add-location__content-radio">
+                            <div className="add-location__toggle" onClick={toggleSwitchTue} style={{ backgroundColor: isCheckedTue ? '#1CB78D' : '#D9E0E4', }}>
+                              <div className={`add-location__toggle-switch ${isCheckedTue ? 'add-location__toggle-on' : ''}`}></div>
+                              <div style={{ transform: isCheckedTue ? 'translateX(-20px)' : 'translateX(0px)' }} className="add-location__toggle-content">
+                                {isCheckedTue ? '✔' : '✕'}
+                              </div>
+                              <label htmlFor="tuesday"></label>
+                            </div>
+                            <p className='add-location__radio-status'>{isCheckedTue ? 'Open' : 'Closed'}</p>
+                          </div>
                         </div>
                         <div className="add-location__time-input">
                           <div className="add-location__content-label--wrapper">
                             <div className='add-location__content-label--time'>
-                              <input type="text" placeholder='from' className="form-control goform-input" id="workingTimeFrom" aria-describedby="workingTimeFromHelp" />
+                              <input disabled={!isCheckedTue} type="text" placeholder='from' className="form-control goform-input" id="workingTimeFrom" aria-describedby="workingTimeFromHelp"
+                                onChange={(e) => {
+                                  const newValue = e.target.value
+                                  setWorkingTimeTue((prevData) => ({
+                                    ...prevData,
+                                    from: newValue,
+                                  }))
+                                }}
+                              />
                             </div>
                             <div className='add-location__content-label--time'>
-                              <input type="text" placeholder='to' className="form-control goform-input" id="workingTimeTo" aria-describedby="workingTimeToHelp" />
+                              <input disabled={!isCheckedTue} type="text" placeholder='to' className="form-control goform-input" id="workingTimeTo" aria-describedby="workingTimeToHelp"
+                                onChange={(e) => {
+                                  const newValue = e.target.value
+                                  setWorkingTimeTue((prevData) => ({
+                                    ...prevData,
+                                    to: newValue,
+                                  }))
+                                }}
+                              />
                             </div>
                           </div>
-                          <button type='button' className='goform-plus'>
-                            <BlurPlaceholderImage className='add-loaction__icon-plus' alt='image' src={iconPlus} width={48} height={44} />
-                          </button>
                         </div>
                       </div>
                       <div className="add-location__content-time">
                         <div className="add-location__content-time--left">
                           <p className="add-location__content-title add-location__content-title--time">Wednesday</p>
-                          <ToggleSwitch id="switchWednesday" label="" />
+                          <div className="add-location__content-radio">
+                            <div className="add-location__toggle" onClick={toggleSwitchWed} style={{ backgroundColor: isCheckedWed ? '#1CB78D' : '#D9E0E4', }}>
+                              <div className={`add-location__toggle-switch ${isCheckedWed ? 'add-location__toggle-on' : ''}`}></div>
+                              <div style={{ transform: isCheckedWed ? 'translateX(-20px)' : 'translateX(0px)' }} className="add-location__toggle-content">
+                                {isCheckedWed ? '✔' : '✕'}
+                              </div>
+                              <label htmlFor="wednesday"></label>
+                            </div>
+                            <p className='add-location__radio-status'>{isCheckedWed ? 'Open' : 'Closed'}</p>
+                          </div>
                         </div>
                         <div className="add-location__time-input">
                           <div className="add-location__content-label--wrapper">
                             <div className='add-location__content-label--time'>
-                              <input type="text" placeholder='from' className="form-control goform-input" id="workingTimeFrom" aria-describedby="workingTimeFromHelp" />
+                              <input disabled={!isCheckedWed} type="text" placeholder='from' className="form-control goform-input" id="workingTimeFrom" aria-describedby="workingTimeFromHelp"
+                                onChange={(e) => {
+                                  const newValue = e.target.value
+                                  setWorkingTimeWed((prevData) => ({
+                                    ...prevData,
+                                    from: newValue,
+                                  }))
+                                }}
+                              />
                             </div>
                             <div className='add-location__content-label--time'>
-                              <input type="text" placeholder='to' className="form-control goform-input" id="workingTimeTo" aria-describedby="workingTimeToHelp" />
+                              <input disabled={!isCheckedWed} type="text" placeholder='to' className="form-control goform-input" id="workingTimeTo" aria-describedby="workingTimeToHelp"
+                                onChange={(e) => {
+                                  const newValue = e.target.value
+                                  setWorkingTimeWed((prevData) => ({
+                                    ...prevData,
+                                    to: newValue,
+                                  }))
+                                }}
+                              />
                             </div>
                           </div>
-                          <button type='button' className='goform-plus'>
-                            <BlurPlaceholderImage className='add-loaction__icon-plus' alt='image' src={iconPlus} width={48} height={44} />
-                          </button>
                         </div>
                       </div>
                       <div className="add-location__content-time">
                         <div className="add-location__content-time--left">
                           <p className="add-location__content-title add-location__content-title--time">Thursday</p>
-                          <ToggleSwitch id="switchThursday" label="" />
+                          <div className="add-location__content-radio">
+                            <div className="add-location__toggle" onClick={toggleSwitchThu} style={{ backgroundColor: isCheckedThu ? '#1CB78D' : '#D9E0E4', }}>
+                              <div className={`add-location__toggle-switch ${isCheckedThu ? 'add-location__toggle-on' : ''}`}></div>
+                              <div style={{ transform: isCheckedThu ? 'translateX(-20px)' : 'translateX(0px)' }} className="add-location__toggle-content">
+                                {isCheckedThu ? '✔' : '✕'}
+                              </div>
+                              <label htmlFor="thunesday"></label>
+                            </div>
+                            <p className='add-location__radio-status'>{isCheckedThu ? 'Open' : 'Closed'}</p>
+                          </div>
                         </div>
                         <div className="add-location__time-input">
                           <div className="add-location__content-label--wrapper">
                             <div className='add-location__content-label--time'>
-                              <input type="text" placeholder='from' className="form-control goform-input" id="workingTimeFrom" aria-describedby="workingTimeFromHelp" />
+                              <input disabled={!isCheckedThu} type="text" placeholder='from' className="form-control goform-input" id="workingTimeFrom" aria-describedby="workingTimeFromHelp"
+                                onChange={(e) => {
+                                  const newValue = e.target.value
+                                  setWorkingTimeThu((prevData) => ({
+                                    ...prevData,
+                                    from: newValue,
+                                  }))
+                                }}
+                              />
                             </div>
                             <div className='add-location__content-label--time'>
-                              <input type="text" placeholder='to' className="form-control goform-input" id="workingTimeTo" aria-describedby="workingTimeToHelp" />
+                              <input disabled={!isCheckedThu} type="text" placeholder='to' className="form-control goform-input" id="workingTimeTo" aria-describedby="workingTimeToHelp"
+                                onChange={(e) => {
+                                  const newValue = e.target.value
+                                  setWorkingTimeThu((prevData) => ({
+                                    ...prevData,
+                                    to: newValue,
+                                  }))
+                                }}
+                              />
                             </div>
                           </div>
-                          <button type='button' className='goform-plus'>
-                            <BlurPlaceholderImage className='add-loaction__icon-plus' alt='image' src={iconPlus} width={48} height={44} />
-                          </button>
                         </div>
                       </div>
                       <div className="add-location__content-time">
                         <div className="add-location__content-time--left">
                           <p className="add-location__content-title add-location__content-title--time">Friday</p>
-                          <ToggleSwitch id="switchFriday" label="" />
+                          <div className="add-location__content-radio">
+                            <div className="add-location__toggle" onClick={toggleSwitchFri} style={{ backgroundColor: isCheckedFri ? '#1CB78D' : '#D9E0E4', }}>
+                              <div className={`add-location__toggle-switch ${isCheckedFri ? 'add-location__toggle-on' : ''}`}></div>
+                              <div style={{ transform: isCheckedFri ? 'translateX(-20px)' : 'translateX(0px)' }} className="add-location__toggle-content">
+                                {isCheckedFri ? '✔' : '✕'}
+                              </div>
+                              <label htmlFor="Frinesday"></label>
+                            </div>
+                            <p className='add-location__radio-status'>{isCheckedFri ? 'Open' : 'Closed'}</p>
+                          </div>
                         </div>
                         <div className="add-location__time-input">
                           <div className="add-location__content-label--wrapper">
                             <div className='add-location__content-label--time'>
-                              <input type="text" placeholder='from' className="form-control goform-input" id="workingTimeFrom" aria-describedby="workingTimeFromHelp" />
+                              <input disabled={!isCheckedFri} type="text" placeholder='from' className="form-control goform-input" id="workingTimeFrom" aria-describedby="workingTimeFromHelp"
+                                onChange={(e) => {
+                                  const newValue = e.target.value
+                                  setWorkingTimeFri((prevData) => ({
+                                    ...prevData,
+                                    from: newValue,
+                                  }))
+                                }}
+                              />
                             </div>
                             <div className='add-location__content-label--time'>
-                              <input type="text" placeholder='to' className="form-control goform-input" id="workingTimeTo" aria-describedby="workingTimeToHelp" />
+                              <input disabled={!isCheckedFri} type="text" placeholder='to' className="form-control goform-input" id="workingTimeTo" aria-describedby="workingTimeToHelp"
+                                onChange={(e) => {
+                                  const newValue = e.target.value
+                                  setWorkingTimeFri((prevData) => ({
+                                    ...prevData,
+                                    to: newValue,
+                                  }))
+                                }}
+                              />
                             </div>
                           </div>
-                          <button type='button' className='goform-plus'>
-                            <BlurPlaceholderImage className='add-loaction__icon-plus' alt='image' src={iconPlus} width={48} height={44} />
-                          </button>
                         </div>
                       </div>
                       <div className="add-location__content-time">
                         <div className="add-location__content-time--left">
                           <p className="add-location__content-title add-location__content-title--time">Saturday</p>
-                          <ToggleSwitch id="switchSaturday" label="" />
+                          <div className="add-location__content-radio">
+                            <div className="add-location__toggle" onClick={toggleSwitchSat} style={{ backgroundColor: isCheckedSat ? '#1CB78D' : '#D9E0E4', }}>
+                              <div className={`add-location__toggle-switch ${isCheckedSat ? 'add-location__toggle-on' : ''}`}></div>
+                              <div style={{ transform: isCheckedSat ? 'translateX(-20px)' : 'translateX(0px)' }} className="add-location__toggle-content">
+                                {isCheckedSat ? '✔' : '✕'}
+                              </div>
+                              <label htmlFor="Satnesday"></label>
+                            </div>
+                            <p className='add-location__radio-status'>{isCheckedSat ? 'Open' : 'Closed'}</p>
+                          </div>
                         </div>
                         <div className="add-location__time-input">
                           <div className="add-location__content-label--wrapper">
                             <div className='add-location__content-label--time'>
-                              <input type="text" placeholder='from' className="form-control goform-input" id="workingTimeFrom" aria-describedby="workingTimeFromHelp" />
+                              <input disabled={!isCheckedSat} type="text" placeholder='from' className="form-control goform-input" id="workingTimeFrom" aria-describedby="workingTimeFromHelp"
+                                onChange={(e) => {
+                                  const newValue = e.target.value
+                                  setWorkingTimeSat((prevData) => ({
+                                    ...prevData,
+                                    from: newValue,
+                                  }))
+                                }}
+                              />
                             </div>
                             <div className='add-location__content-label--time'>
-                              <input type="text" placeholder='to' className="form-control goform-input" id="workingTimeTo" aria-describedby="workingTimeToHelp" />
+                              <input disabled={!isCheckedSat} type="text" placeholder='to' className="form-control goform-input" id="workingTimeTo" aria-describedby="workingTimeToHelp"
+                                onChange={(e) => {
+                                  const newValue = e.target.value
+                                  setWorkingTimeSat((prevData) => ({
+                                    ...prevData,
+                                    to: newValue,
+                                  }))
+                                }}
+                              />
                             </div>
                           </div>
-                          <button type='button' className='goform-plus'>
-                            <BlurPlaceholderImage className='add-loaction__icon-plus' alt='image' src={iconPlus} width={48} height={44} />
-                          </button>
                         </div>
                       </div>
                       <div className="add-location__content-time">
                         <div className="add-location__content-time--left">
                           <p className="add-location__content-title add-location__content-title--time">Sunday</p>
-                          <ToggleSwitch id="switchSunday" label="" />
+                          <div className="add-location__content-radio">
+                            <div className="add-location__toggle" onClick={toggleSwitchSun} style={{ backgroundColor: isCheckedSun ? '#1CB78D' : '#D9E0E4', }}>
+                              <div className={`add-location__toggle-switch ${isCheckedSun ? 'add-location__toggle-on' : ''}`}></div>
+                              <div style={{ transform: isCheckedSun ? 'translateX(-20px)' : 'translateX(0px)' }} className="add-location__toggle-content">
+                                {isCheckedSun ? '✔' : '✕'}
+                              </div>
+                              <label htmlFor="Sunnesday"></label>
+                            </div>
+                            <p className='add-location__radio-status'>{isCheckedSun ? 'Open' : 'Closed'}</p>
+                          </div>
                         </div>
                         <div className="add-location__time-input">
                           <div className="add-location__content-label--wrapper">
                             <div className='add-location__content-label--time'>
-                              <input type="text" placeholder='from' className="form-control goform-input" id="workingTimeFrom" aria-describedby="workingTimeFromHelp" />
+                              <input disabled={!isCheckedSun} type="text" placeholder='from' className="form-control goform-input" id="workingTimeFrom" aria-describedby="workingTimeFromHelp"
+                                onChange={(e) => {
+                                  const newValue = e.target.value
+                                  setWorkingTimeSun((prevData) => ({
+                                    ...prevData,
+                                    from: newValue,
+                                  }))
+                                }}
+                              />
                             </div>
                             <div className='add-location__content-label--time'>
-                              <input type="text" placeholder='to' className="form-control goform-input" id="workingTimeTo" aria-describedby="workingTimeToHelp" />
+                              <input disabled={!isCheckedSun} type="text" placeholder='to' className="form-control goform-input" id="workingTimeTo" aria-describedby="workingTimeToHelp"
+                                onChange={(e) => {
+                                  const newValue = e.target.value
+                                  setWorkingTimeSun((prevData) => ({
+                                    ...prevData,
+                                    to: newValue,
+                                  }))
+                                }}
+                              />
                             </div>
                           </div>
-                          <button type='button' className='goform-plus'>
-                            <BlurPlaceholderImage className='add-loaction__icon-plus' alt='image' src={iconPlus} width={48} height={44} />
-                          </button>
                         </div>
                       </div>
                     </div>
