@@ -129,6 +129,17 @@
       grid-template-columns: repeat(2, 1fr);
       gap: toRem(8);
 
+      img{
+        overflow: hidden;
+        object-fit: cover;
+      }
+
+      @include media-breakpoint-down(xxl) {
+        img {
+          width: 230px !important;
+        }
+      }
+
       @include media-breakpoint-down(lg) {
         display: flex;
         flex-direction: row;
@@ -1661,6 +1672,19 @@
     max-width: toRem(265);
     width: 100%;
 
+    @include media-breakpoint-down(md) {
+      max-width: toRem(500);
+    }
+    @include media-breakpoint-down(sm) {
+      max-width: toRem(440);
+    }
+    @include media-breakpoint-down(xs-3) {
+      max-width: toRem(335);
+    }
+    @include media-breakpoint-down(xs-2) {
+      max-width: toRem(280);
+    }
+
     .slick-prev,
     .slick-next{
       padding: toRem(20);
@@ -1720,22 +1744,6 @@
       opacity: 1;
       font-size: 8px;
     }
-
-    // @include media-breakpoint-down(xs-3) {
-    //     max-width: unset;
-    // }
-
-    // @include media-breakpoint-down(md) {
-    //   max-width: toRem(425);
-    // }
-
-    // @include media-breakpoint-down(xs-2) {
-    //   max-width: toRem(295);
-    // }
-
-    // @include media-breakpoint-down(xs-1) {
-    //   max-width: toRem(260);
-    // }
   }
 }
 
