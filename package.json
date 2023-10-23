@@ -15,6 +15,7 @@
     "@fullcalendar/react": "^6.1.8",
     "@hookform/resolvers": "^3.1.0",
     "@next/font": "13.1.6",
+    "@react-google-maps/api": "^2.19.2",
     "@reduxjs/toolkit": "^1.9.2",
     "@tinymce/tinymce-react": "^4.3.0",
     "@types/country-list": "^2.1.1",

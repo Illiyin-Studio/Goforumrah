@@ -11,6 +11,47 @@ import iconCheck from 'assets/images/icon_check_soft.svg'
 import { useSession } from 'next-auth/react'
 import { callAPI } from '@/lib/axiosHelper'
 import { useRouter } from 'next/router'
+import { useCallback } from 'react';
+import { GoogleMap, LoadScript, Marker } from '@react-google-maps/api';
+
+const MapComponent = ({ onMapClick }) => {
+  const mapStyles = {
+    height: '400px',
+    width: '100%',
+  };
+
+  const defaultCenter = {
+    lat: 21.450123, // Latitude default Jeddah
+    lng: 39.2111492, // Longitude default Jeddah
+  };
+
+  const handleMapClick = useCallback(
+    (event) => {
+      onMapClick({
+        lat: event.latLng.lat(),
+        lng: event.latLng.lng(),
+      });
+    },
+    [onMapClick]
+  );
+
+  return (
+    <LoadScript
+      googleMapsApiKey="AIzaSyDV_nYMl0gl8P2lFU9Majxz-4rcSLdfx3s"
+      libraries={['places']}
+    >
+      <GoogleMap
+        mapContainerStyle={mapStyles}
+        center={defaultCenter}
+        zoom={13}
+        onClick={handleMapClick}
+      >
+        {/* Marker akan ditampilkan saat pengguna mengklik di peta */}
+        {/* <Marker position={{ lat: yourLat, lng: yourLng }} /> */}
+      </GoogleMap>
+    </LoadScript>
+  );
+};
 
 interface ToggleSwitchProps {
   id: string;
@@ -156,13 +197,6 @@ const AddLocation = () => {
     e.preventDefault()
 
     console.log('Form Data : ', formData);
-    console.log('Working Time Mon: ', workingTimeMon);
-    console.log('Working Time Tue: ', workingTimeTue);
-    console.log('Working Time Wed: ', workingTimeWed);
-    console.log('Working Time Thu: ', workingTimeThu);
-    console.log('Working Time Fri: ', workingTimeFri);
-    console.log('Working Time Sat: ', workingTimeSat);
-    console.log('Working Time Sun: ', workingTimeSun);
 
     if (formData.location_name === '') {
       errorMessage.locationValidation = 'Location name is required';
@@ -233,6 +267,14 @@ const AddLocation = () => {
       }
     }
   }
+
+  const handleMapClick = (location) => {
+    setFormData((prevData) => ({
+      ...prevData,
+      lat: location.lat,
+      long: location.lng
+    }))
+  };
 
   return (
     <Layout>
@@ -373,7 +415,8 @@ const AddLocation = () => {
                         </div>
                       </div>
                       <div className="add-location__map">
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d475323.9790895042!2d39.2111492!3d21.450123!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c3d01fb1137e59%3A0xe059579737b118db!2sJeddah%20Arab%20Saudi!5e0!3m2!1sid!2sid!4v1686900578131!5m2!1sid!2sid" width="787" height="285" loading="lazy"></iframe>
+                        <MapComponent onMapClick={handleMapClick} />
+                        {/* <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d475323.9790895042!2d39.2111492!3d21.450123!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c3d01fb1137e59%3A0xe059579737b118db!2sJeddah%20Arab%20Saudi!5e0!3m2!1sid!2sid!4v1686900578131!5m2!1sid!2sid" width="787" height="285" loading="lazy"></iframe> */}
                       </div>
                     </div>
                     <div className="col-xl-4 col-lg-4 col-md-12 col-sm-12"></div>
@@ -670,9 +713,6 @@ const AddLocation = () => {
                     <div className="col-xl-4 col-lg-4 col-md-4 col-sm-12"></div>
                     <div className='add-location__button-list add-location__button-list--payment col-xl-8 col-lg-8 col-md-8 col-sm-12'>
                       <div className='add-location__button-list-group'>
-                        {/* <a href="#popup">
-                          <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text'>Complete registration</button>
-                        </a> */}
                         <button type="button" className="btn btn-success" data-bs-toggle="modal" data-bs-target="#postModal">Complete registration</button>
                       </div>
                     </div>
@@ -680,26 +720,6 @@ const AddLocation = () => {
                 </div>
               </div>
             </div>
-
-            {/* <div className="company-detail__popup" id='popup'>
-              <div className="company-detail__popup-form">
-                <div className="company-detail__popup-form-content">
-                  <BlurPlaceholderImage className='' alt='image' src={iconCheck} width={72} height={72} />
-                  <div className="company-detail__popup-content">
-                    <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">Mark this step as complete?</h3>
-                    <p className="company-detail__content-caption--popup">Once marked as complete you will not be able to update the information until your registration is complete and your account is live.</p>
-                  </div>
-                </div>
-                <div className='company-detail__button-list-group row'>
-                  <a href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-                    <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Save & Close</button>
-                  </a>
-                  <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-                    <button type='submit' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item '>Yes, Complete step</button>
-                  </div>
-                </div>
-              </div>
-            </div> */}
 
             <div className="modal fade" id="postModal" tabIndex={-1} aria-labelledby="postLabel" aria-hidden="true">
               <div className="modal-dialog admin-blog__modal">
