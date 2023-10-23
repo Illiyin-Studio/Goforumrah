@@ -8,7 +8,7 @@ import iconInfo from 'assets/images/alert_info.svg'
 import carImage from 'assets/images/car_details_image_2.png'
 import Link from 'next/link';
 
-const gettingPricing = () => {
+const GettingPricing = () => {
 
   const [formInput, setFormInput] = useState(null)
 
@@ -184,4 +184,4 @@ const gettingPricing = () => {
   )
 }
 
-export default gettingPricing
+export default GettingPricing

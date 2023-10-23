@@ -12,7 +12,7 @@ export default function ReviewLocation() {
   return (
     <Layout>
       <div className="add-location">
-        <Navbar showHelp={false} hideAuthButtons={true} />
+        <Navbar showHelp={false} hideAuthButtons={true} lightMode={true} showNotification={true} loggedIn={true} />
         <HeaderLocation />
         <div className="container">
           <div className='add-location__content-container'>
