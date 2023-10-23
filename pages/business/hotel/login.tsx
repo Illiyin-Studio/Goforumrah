@@ -78,14 +78,15 @@ const Login = () => {
         role: 'admin-hotel',
         email,
         password,
-        useragent_info: platform?.ua || '',
+        useragent_info: platform?.ua || '-',
         device_info: platform?.description || '',
-        location_info: latLong.latitude && latLong.longitude ? `${latLong.latitude} ${latLong.longitude}` : '',
+        location_info: latLong?.latitude && latLong?.longitude ? `${latLong.latitude} ${latLong.longitude}` : '',
         redirect: false
       })
 
+
       if (ok && status == 200) {
-        router.replace('/business/hotel')
+        // router.replace('/business/hotel')
       } else {
         setError(error || 'Unknown error')
       }
