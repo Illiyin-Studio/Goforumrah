@@ -1,5 +1,5 @@
 import Layout from '@/components/layout'
-import React from 'react'
+import React, { useEffect } from 'react'
 import Navbar from '@/components/layout/navbar'
 import CustomFullCalendar from '@/components/fullcalendar'
 import { BlurPlaceholderImage } from '@/components/elements/images'
@@ -9,6 +9,8 @@ import SVGIcon from '@/components/elements/icons'
 import { Icons, Images, Services } from '@/types/enums'
 import { useState } from "react"
 import carImage from 'assets/images/car_details_image_2.png'
+import { useSession } from 'next-auth/react'
+import { callAPI } from '@/lib/axiosHelper'
 
 export default function LocationManagement() {
   return (
@@ -53,7 +55,30 @@ const HeaderReservation = () => {
 
 const ReservationContent = () => {
   const [showFilterDropdown, setShowFilterDropdown] = useState(false);
+  const {data: session, status} = useSession()
+  const id_car_business = (status === 'authenticated' || session ? Number(session.user.id) : null)
+  console.log(id_car_business);
 
+  const [dataReservation, setDataReservation] = useState([])
+  useEffect(()=> {
+    if (!id_car_business) return
+
+    const getDataReservation = async() => {
+      const {data, ok, error} = await callAPI('/car-business-booking/show-booking', 'POST', {id_car_business: id_car_business}, true)
+      if (error) {
+        console.log(error);
+      }
+      if (ok && data) {
+        setDataReservation(data)
+      }
+    }
+
+    getDataReservation()
+
+  }, [id_car_business])
+  
+  console.log('Data Reservation: ', dataReservation);
+  
   const handleFilterToggle = () => {
     setShowFilterDropdown(!showFilterDropdown);
   };
@@ -94,228 +119,85 @@ const ReservationContent = () => {
         </div>
       </div>
       <div className="car-reservation__content-wrapper">
-        <div className="car-dashboard__content-form">
-          <div className="car-reservation__car-list">
-            <div className="car-reservation__car-header">
-              <div className="car-reservation__car-profile">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
-                  <circle cx="7" cy="7" r="5" fill="white" stroke="#1CB78D" stroke-width="4" />
-                </svg>
-                <p className="car-reservation__caption-bold">John Doe</p>
-                <p className='car-reservation__caption-id--large'>0123456789</p>
-              </div>
-              <div className="car-reservation__info">
-                <p className="car-reservation__info-danger">Car wasn’t picked up</p>
-                <a data-bs-toggle="modal" data-bs-target="#downloadModal">
-                  <button type="button" className="car-reservation__top-header-btn btn btn-md btn-outline-success">
-                    Download
-                    <SVGIcon src={Icons.Download} width={18} height={18} color='#1CB78D' />
-                  </button>
-                </a>
-              </div>
-            </div>
-            <div className="car-reservation__car-list-content">
-              <BlurPlaceholderImage className='' alt='image' src={carImage} width={104} height={104} />
-              <div className="car-reservation__content-list">
-                <div className="car-reservation__car-list-wrapper">
-                  <p className="car-reservation__caption-id">Car name</p>
-                  <p className="car-reservation__caption-content">Mercedez-Benz E-Class Estate</p>
-                  <div className="car-reservation__car-list-wrapper--row">
-                    <div className="car-reservation__car-list-desc">
-                      <SVGIcon src={Icons.Seats} width={16} height={16} color='' />
-                      <div className="car-reservation__caption-id--small">4 Seats</div>
-                    </div>
-                    <div className="car-reservation__ellipse"></div>
-                    <div className="car-reservation__car-list-desc">
-                      <SVGIcon src={Icons.Door} width={16} height={16} color='' />
-                      <div className="car-reservation__caption-id--small">4 Doors</div>
-                    </div>
-                    <div className="car-reservation__ellipse"></div>
-                    <div className="car-reservation__car-list-desc">
-                      <SVGIcon src={Icons.Compas} width={16} height={16} color='' />
-                      <div className="car-reservation__caption-id--small">Manual</div>
-                    </div>
-                    <Link href="#" className="dashboard__data-link">See More</Link>
-                  </div>
+
+        {dataReservation.map((reservation, index) => (
+          <div className="car-dashboard__content-form" key={index}>
+            <div className="car-reservation__car-list">
+              <div className="car-reservation__car-header">
+                <div className="car-reservation__car-profile">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <circle cx="7" cy="7" r="5" fill="white" stroke="#1CB78D" stroke-width="4" />
+                  </svg>
+                  <p className="car-reservation__caption-bold">{reservation.fullname}</p>
+                  <p className='car-reservation__caption-id--large'>0123456789</p>
                 </div>
-                <div className="car-reservation__car-list-wrapper car-reservation__car-list-wrapper--var">
-                  <p className="car-reservation__caption-id">Pick-up</p>
-                  <p className="car-reservation__caption-content">King Abdulaziz International Airport - Jeddah</p>
-                  <div className="car-reservation__car-list-wrapper--row">
-                    <div className="car-reservation__car-list-desc">
-                      <div className="car-reservation__caption-id--small">Fri, 05 Oct 22</div>
-                    </div>
-                    <div className="car-reservation__ellipse"></div>
-                    <div className="car-reservation__car-list-desc">
-                      <div className="car-reservation__caption-id--small">10:00</div>
-                    </div>
-                  </div>
-                </div>
-                <div className="car-reservation__car-list-wrapper car-reservation__car-list-wrapper--var">
-                  <p className="car-reservation__caption-id">Drop - off</p>
-                  <p className="car-reservation__caption-content">Makkah Station - Mekkah</p>
-                  <div className="car-reservation__car-list-wrapper--row">
-                    <div className="car-reservation__car-list-desc">
-                      <div className="car-reservation__caption-id--small">Mon, 8 Oct 22</div>
-                    </div>
-                    <div className="car-reservation__ellipse"></div>
-                    <div className="car-reservation__car-list-desc">
-                      <div className="car-reservation__caption-id--small">02:40</div>
-                    </div>
-                  </div>
+                <div className="car-reservation__info">
+                  <p className="car-reservation__info-danger">Car wasn’t picked up</p>
+                  <a data-bs-toggle="modal" data-bs-target="#downloadModal">
+                    <button type="button" className="car-reservation__top-header-btn btn btn-md btn-outline-success">
+                      Download
+                      <SVGIcon src={Icons.Download} width={18} height={18} color='#1CB78D' />
+                    </button>
+                  </a>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-        <div className="car-dashboard__content-form">
-          <div className="car-reservation__car-list">
-            <div className="car-reservation__car-header">
-              <div className="car-reservation__car-profile">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
-                  <circle cx="7" cy="7" r="5" fill="white" stroke="#1CB78D" stroke-width="4" />
-                </svg>
-                <p className="car-reservation__caption-bold">John Doe</p>
-                <p className='car-reservation__caption-id--large'>0123456789</p>
-              </div>
-              <div className="car-reservation__info">
-                <p className="car-reservation__info-danger">Car wasn’t picked up</p>
-                <a data-bs-toggle="modal" data-bs-target="#downloadModal">
-                  <button type="button" className="car-reservation__top-header-btn btn btn-md btn-outline-success">
-                    Download
-                    <SVGIcon src={Icons.Download} width={18} height={18} color='#1CB78D' />
-                  </button>
-                </a>
-              </div>
-            </div>
-            <div className="car-reservation__car-list-content">
-              <BlurPlaceholderImage className='' alt='image' src={carImage} width={104} height={104} />
-              <div className="car-reservation__content-list">
-                <div className="car-reservation__car-list-wrapper">
-                  <p className="car-reservation__caption-id">Car name</p>
-                  <p className="car-reservation__caption-content">Mercedez-Benz E-Class Estate</p>
-                  <div className="car-reservation__car-list-wrapper--row">
-                    <div className="car-reservation__car-list-desc">
-                      <SVGIcon src={Icons.Seats} width={16} height={16} color='' />
-                      <div className="car-reservation__caption-id--small">4 Seats</div>
-                    </div>
-                    <div className="car-reservation__ellipse"></div>
-                    <div className="car-reservation__car-list-desc">
-                      <SVGIcon src={Icons.Door} width={16} height={16} color='' />
-                      <div className="car-reservation__caption-id--small">4 Doors</div>
-                    </div>
-                    <div className="car-reservation__ellipse"></div>
-                    <div className="car-reservation__car-list-desc">
-                      <SVGIcon src={Icons.Compas} width={16} height={16} color='' />
-                      <div className="car-reservation__caption-id--small">Manual</div>
-                    </div>
-                    <Link href="#" className="dashboard__data-link">See More</Link>
-                  </div>
-                </div>
-                <div className="car-reservation__car-list-wrapper car-reservation__car-list-wrapper--var">
-                  <p className="car-reservation__caption-id">Pick-up</p>
-                  <p className="car-reservation__caption-content">King Abdulaziz International Airport - Jeddah</p>
-                  <div className="car-reservation__car-list-wrapper--row">
-                    <div className="car-reservation__car-list-desc">
-                      <div className="car-reservation__caption-id--small">Fri, 05 Oct 22</div>
-                    </div>
-                    <div className="car-reservation__ellipse"></div>
-                    <div className="car-reservation__car-list-desc">
-                      <div className="car-reservation__caption-id--small">10:00</div>
+              <div className="car-reservation__car-list-content">
+                <BlurPlaceholderImage className='' alt='image' src={carImage} width={104} height={104} />
+                <div className="car-reservation__content-list">
+                  <div className="car-reservation__car-list-wrapper">
+                    <p className="car-reservation__caption-id">Car name</p>
+                    <p className="car-reservation__caption-content">{reservation.car_brand}</p>
+                    <div className="car-reservation__car-list-wrapper--row">
+                      <div className="car-reservation__car-list-desc">
+                        <SVGIcon src={Icons.Seats} width={16} height={16} color='' />
+                        <div className="car-reservation__caption-id--small">4 Seats</div>
+                      </div>
+                      <div className="car-reservation__ellipse"></div>
+                      <div className="car-reservation__car-list-desc">
+                        <SVGIcon src={Icons.Door} width={16} height={16} color='' />
+                        <div className="car-reservation__caption-id--small">4 Doors</div>
+                      </div>
+                      <div className="car-reservation__ellipse"></div>
+                      <div className="car-reservation__car-list-desc">
+                        <SVGIcon src={Icons.Compas} width={16} height={16} color='' />
+                        <div className="car-reservation__caption-id--small">Manual</div>
+                      </div>
+                      <Link href="#" className="dashboard__data-link">See More</Link>
                     </div>
                   </div>
-                </div>
-                <div className="car-reservation__car-list-wrapper car-reservation__car-list-wrapper--var">
-                  <p className="car-reservation__caption-id">Drop - off</p>
-                  <p className="car-reservation__caption-content">Makkah Station - Mekkah</p>
-                  <div className="car-reservation__car-list-wrapper--row">
-                    <div className="car-reservation__car-list-desc">
-                      <div className="car-reservation__caption-id--small">Mon, 8 Oct 22</div>
+                  <div className="car-reservation__car-list-wrapper car-reservation__car-list-wrapper--var">
+                    <p className="car-reservation__caption-id">Pick-up</p>
+                    <p className="car-reservation__caption-content">{reservation.pickup}</p>
+                    <div className="car-reservation__car-list-wrapper--row">
+                      <div className="car-reservation__car-list-desc">
+                        <div className="car-reservation__caption-id--small">{reservation.pickup_date_time}</div>
+                      </div>
+                      {/* <div className="car-reservation__ellipse"></div>
+                      <div className="car-reservation__car-list-desc">
+                        <div className="car-reservation__caption-id--small">10:00</div>
+                      </div> */}
                     </div>
-                    <div className="car-reservation__ellipse"></div>
-                    <div className="car-reservation__car-list-desc">
-                      <div className="car-reservation__caption-id--small">02:40</div>
+                  </div>
+                  <div className="car-reservation__car-list-wrapper car-reservation__car-list-wrapper--var">
+                    <p className="car-reservation__caption-id">Drop - off</p>
+                    <p className="car-reservation__caption-content">{reservation.dropoff}</p>
+                    <div className="car-reservation__car-list-wrapper--row">
+                      <div className="car-reservation__car-list-desc">
+                        <div className="car-reservation__caption-id--small">{reservation.dropoff_date_time}</div>
+                      </div>
+                      {/* <div className="car-reservation__ellipse"></div>
+                      <div className="car-reservation__car-list-desc">
+                        <div className="car-reservation__caption-id--small">02:40</div>
+                      </div> */}
                     </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-        <div className="car-dashboard__content-form">
-          <div className="car-reservation__car-list">
-            <div className="car-reservation__car-header">
-              <div className="car-reservation__car-profile">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
-                  <circle cx="7" cy="7" r="5" fill="white" stroke="#1CB78D" stroke-width="4" />
-                </svg>
-                <p className="car-reservation__caption-bold">John Doe</p>
-                <p className='car-reservation__caption-id--large'>0123456789</p>
-              </div>
-              <div className="car-reservation__info">
-                <p className="car-reservation__info-danger">Car wasn’t picked up</p>
-                <a data-bs-toggle="modal" data-bs-target="#downloadModal">
-                  <button type="button" className="car-reservation__top-header-btn btn btn-md btn-outline-success">
-                    Download
-                    <SVGIcon src={Icons.Download} width={18} height={18} color='#1CB78D' />
-                  </button>
-                </a>
-              </div>
-            </div>
-            <div className="car-reservation__car-list-content">
-              <BlurPlaceholderImage className='' alt='image' src={carImage} width={104} height={104} />
-              <div className="car-reservation__content-list">
-                <div className="car-reservation__car-list-wrapper">
-                  <p className="car-reservation__caption-id">Car name</p>
-                  <p className="car-reservation__caption-content">Mercedez-Benz E-Class Estate</p>
-                  <div className="car-reservation__car-list-wrapper--row">
-                    <div className="car-reservation__car-list-desc">
-                      <SVGIcon src={Icons.Seats} width={16} height={16} color='' />
-                      <div className="car-reservation__caption-id--small">4 Seats</div>
-                    </div>
-                    <div className="car-reservation__ellipse"></div>
-                    <div className="car-reservation__car-list-desc">
-                      <SVGIcon src={Icons.Door} width={16} height={16} color='' />
-                      <div className="car-reservation__caption-id--small">4 Doors</div>
-                    </div>
-                    <div className="car-reservation__ellipse"></div>
-                    <div className="car-reservation__car-list-desc">
-                      <SVGIcon src={Icons.Compas} width={16} height={16} color='' />
-                      <div className="car-reservation__caption-id--small">Manual</div>
-                    </div>
-                    <Link href="#" className="dashboard__data-link">See More</Link>
-                  </div>
-                </div>
-                <div className="car-reservation__car-list-wrapper car-reservation__car-list-wrapper--var">
-                  <p className="car-reservation__caption-id">Pick-up</p>
-                  <p className="car-reservation__caption-content">King Abdulaziz International Airport - Jeddah</p>
-                  <div className="car-reservation__car-list-wrapper--row">
-                    <div className="car-reservation__car-list-desc">
-                      <div className="car-reservation__caption-id--small">Fri, 05 Oct 22</div>
-                    </div>
-                    <div className="car-reservation__ellipse"></div>
-                    <div className="car-reservation__car-list-desc">
-                      <div className="car-reservation__caption-id--small">10:00</div>
-                    </div>
-                  </div>
-                </div>
-                <div className="car-reservation__car-list-wrapper car-reservation__car-list-wrapper--var">
-                  <p className="car-reservation__caption-id">Drop - off</p>
-                  <p className="car-reservation__caption-content">Makkah Station - Mekkah</p>
-                  <div className="car-reservation__car-list-wrapper--row">
-                    <div className="car-reservation__car-list-desc">
-                      <div className="car-reservation__caption-id--small">Mon, 8 Oct 22</div>
-                    </div>
-                    <div className="car-reservation__ellipse"></div>
-                    <div className="car-reservation__car-list-desc">
-                      <div className="car-reservation__caption-id--small">02:40</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        ))}
+
+        
       </div>
     </div>
   )
