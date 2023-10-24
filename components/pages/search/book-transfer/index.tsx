@@ -57,6 +57,9 @@ const SearchBookTransfer = () => {
 
     const savedDropOffTime = localStorage.getItem('search-book-transfer-dropoff-time')
 
+    console.log("savedPickupTime : ", savedPickupTime);
+    console.log("savedDropOffTime : ", savedDropOffTime);
+
     if (!pickup || !dropoff || !initialDateRange || !savedPickupTime || !savedDropOffTime) return
 
     setLoading(true)
@@ -78,17 +81,33 @@ const SearchBookTransfer = () => {
       }),
     }
 
+    const checkInDate = moment(initialDateRange.startDate).format('YYYY-MM-DD')
+    const checkOutDate = moment(initialDateRange.endDate).format('YYYY-MM-DD')
+    const currentDateString = moment().format('YYYY-MM-DD'); // Get the current date in a valid format
+    const pickupTime = moment(currentDateString + ' ' + savedPickupTime).format('HH:mm');
+    const dropOffTime = moment(currentDateString + ' ' + savedDropOffTime).format('HH:mm');
+    console.log("pickupTime : ", pickupTime);
+    console.log("dropOffTime : ", dropOffTime);
+
     const payload = {
       drop_off: dropoff,
-      check_in: moment(initialDateRange.startDate).format('YYYY-MM-DD'),
-      check_out: moment(initialDateRange.endDate).format('YYYY-MM-DD'),
+      check_in: checkInDate,
+      check_out: checkOutDate,
       ...updatedFilters,
     }
 
     const { ok, error, data } = await callAPI('/car-business-booking/show', 'POST', payload)
 
     if (ok && data) {
-      setData(data)
+      const modifiedData = data?.map((car) => ({
+        ...car,
+        checkInDate,
+        checkOutDate,
+        pickupTime,
+        dropOffTime,
+        car_photo_thumbnail: car?.car_photo?.[0]?.photo || carListImage,
+      }))
+      setData(modifiedData)
     } else {
       // TODO: Handle the error
     }
@@ -99,6 +118,8 @@ const SearchBookTransfer = () => {
   useEffect(() => {
     loadBookTransfer()
   }, [pickup, dropoff, filters, sortBy])
+
+  console.log("fetched Car : ", data)
 
   return (
     <main className="search-transfer">
@@ -161,8 +182,9 @@ const SearchBookTransfer = () => {
             {loading ? (
               <div className="text-center">Loading...</div>
             ) : data && data.length ? (
-              data.map(({ car_brand, edition, address_line1, price, quantity, transmission, fuel_type }, index) => (
-                <CarTransferCard key={index} image={carListImage} name={`${car_brand} ${edition}`} location={address_line1} price={`$${price}`} linkURL='/car-details' seats={quantity} transmission={transmission} fuelType={fuel_type} />
+              data.map(({ id_car_business_fleet, car_brand, edition, address_line, price, quantity, transmission, fuel_type, checkInDate, checkOutDate, pickupTime, dropOffTime, car_photo_thumbnail }, index) => (
+                <CarTransferCard key={index} image={carListImage} name={`${car_brand} ${edition}`} location={address_line} price={`$${price}`} linkURL={`/car/detail?id=${id_car_business_fleet}&checkin=${checkInDate} ${pickupTime}&checkout=${checkOutDate} ${dropOffTime}`}
+                 seats={quantity} transmission={transmission} fuelType={fuel_type} />
               ))
             ) : (
               <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>
