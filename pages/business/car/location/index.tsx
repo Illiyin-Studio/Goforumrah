@@ -11,7 +11,7 @@ export default function LocationManagement() {
   return (
     <Layout>
       <div className="add-location">
-        <Navbar showHelp={false} hideAuthButtons={true} lightMode={true} showNotification={true} loggedIn={true} />
+        <Navbar showHelp={false} lightMode={true} showNotification={true} loggedIn={true} />
         <HeaderLocation />
         <div className="container">
           <div className='add-location__content-container'>

@@ -13,7 +13,7 @@ import carImage from 'assets/images/car_details_image_2.png'
 export default function AllAllocation() {
   return (
     <Layout>
-      <Navbar showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
+      <Navbar showCurrency={true} lightMode={true} showNotification={true} />
       <HeaderAllocation />
       <div className="add-location">
         <div className="container">

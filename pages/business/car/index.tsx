@@ -15,7 +15,7 @@ export default function DashboardUser() {
   return (
     <Layout>
       <div className="car-dashboard">
-        <Navbar showCurrency={true} showHelp={false} lightMode={true} showNotification={true} hideAuthButtons={true} loggedIn={true} />
+        <Navbar showCurrency={true} showHelp={false} lightMode={true} showNotification={true} loggedIn={true} />
         <div className="container">
           <div className='car-dashboard__content-container'>
             <NotificationDashboard />

@@ -10,7 +10,7 @@ export default function InsuranceDocumentUpload() {
   return (
     <Layout>
       <div className="business-profile">
-        <Navbar showHelp={false} hideAuthButtons={true} showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
+        <Navbar showHelp={false} showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
         <ProfileHeader />
         <div className="container">
           <CompanyDocument />

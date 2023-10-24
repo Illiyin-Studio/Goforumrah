@@ -15,7 +15,7 @@ export default function CarAccountProfile() {
   return (
     <Layout>
       <div className="business-profile">
-        <Navbar showHelp={false} hideAuthButtons={true} showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
+        <Navbar showHelp={false} showCurrency={true} lightMode={true} showNotification={true} />
         <ProfileHeader />
         <div className="container">
           <ProfileForm />

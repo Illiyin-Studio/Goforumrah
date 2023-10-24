@@ -141,7 +141,7 @@
 
         @include media-breakpoint-down(xs-2) {
             border: none;
-            max-width: toRem(290) !important;
+            max-width: toRem(320) !important;
             border-radius: toRem(16);
             gap: toRem(24);
             padding: toRem(24);
@@ -149,6 +149,7 @@
             margin-left: auto;
             margin-right: auto;
         }
+
     }
 
     &__modal-header {
@@ -217,12 +218,17 @@
 
             @include media-breakpoint-down(lg){
                 flex-direction: column;
-                align-items: center;
+                align-items: flex-start;
             }
 
             @include media-breakpoint-down(md) {
                 flex-direction: row;
                 align-items: center;
+            }
+
+            @include media-breakpoint-down(sm) {
+                flex-direction: column;
+                align-items: flex-start;
             }
         }
 

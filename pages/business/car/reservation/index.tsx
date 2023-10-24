@@ -180,7 +180,7 @@ const ReservationContent = () => {
               </div>
               <div className="car-reservation__info">
                 <p className="car-reservation__info-danger">Car wasn’t picked up</p>
-                <a href={'#popup'}>
+                <a data-bs-toggle="modal" data-bs-target="#downloadModal">
                   <button type="button" className="car-reservation__top-header-btn btn btn-md btn-outline-success">
                     Download
                     <SVGIcon src={Icons.Download} width={18} height={18} color='#1CB78D' />
@@ -254,7 +254,7 @@ const ReservationContent = () => {
               </div>
               <div className="car-reservation__info">
                 <p className="car-reservation__info-danger">Car wasn’t picked up</p>
-                <a href={'#popup'}>
+                <a data-bs-toggle="modal" data-bs-target="#downloadModal">
                   <button type="button" className="car-reservation__top-header-btn btn btn-md btn-outline-success">
                     Download
                     <SVGIcon src={Icons.Download} width={18} height={18} color='#1CB78D' />
