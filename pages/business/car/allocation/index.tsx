@@ -9,6 +9,11 @@ import SVGIcon from '@/components/elements/icons'
 import { Icons, Images, Services } from '@/types/enums'
 import { useState } from "react"
 import carImage from 'assets/images/car_details_image_2.png'
+import DropdownMenu from "@/components/elements/dropdownMenu"
+import { DateRange, Calendar, Range } from 'react-date-range';
+import moment from 'moment';
+import { current } from '@reduxjs/toolkit';
+
 
 export default function AllAllocation() {
   return (
@@ -145,6 +150,19 @@ const ContentReservation = () => {
     { id: '30', carName: 'Toyota RAV4', availability: '2' },
   ];
 
+  // Dropdown date
+
+  const [dateRange, setDateRange] = useState<Range>({
+    startDate: new Date(),
+    endDate: new Date(),
+    // endDate: moment().add(1, 'day').toDate(),
+    key: 'selection',
+  })
+  const [showDateDropdown, setShowDateDropdown] = useState<boolean>(false)
+  const isDateRangeHasChanged = dateRange.startDate.getTime() !== dateRange.endDate.getTime()
+  const [departureOnly, setDepartureOnly] = useState<Date>(null)
+
+
 
   // Handle date, month change
   const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -152,6 +170,10 @@ const ContentReservation = () => {
     'January', 'February', 'March', 'April', 'May', 'June',
     'July', 'August', 'September', 'October', 'November', 'December'
   ];
+  const shortenedMoths = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+  ]
+
 
   // Current day in a month
   const getDaysInMonth = (year, month) => {
@@ -161,7 +183,9 @@ const ContentReservation = () => {
   const currentDate = new Date();
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
-  // console.log(month)
+  const day = currentDate.getDay();
+  const date = currentDate.getDate();
+  const formatedDay = days[day] + ', ' + shortenedMoths[month] + ' ' + date;
 
   const daysInMonth = getDaysInMonth(year, month);
 
@@ -195,25 +219,18 @@ const ContentReservation = () => {
             <div className="allocation-car__content-label">
               <p className="allocation-car__caption--semibold">Start date</p>
               <div className="custom-dropdown">
-                <div onClick={handleFilterToggle} className="custom-dropdown-toggle custom-dropdown-toggle--reservation">
-                  <div style={{ whiteSpace: "nowrap" }}>22 Sep 2022</div>
+                <div onClick={() => setShowDateDropdown(true)} className="custom-dropdown-toggle custom-dropdown-toggle--reservation">
+                  <div style={{ whiteSpace: 'nowrap' }}>{departureOnly ? moment(departureOnly).format('ddd, MMM DD') : formatedDay}</div>
                   <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                 </div>
-                {showFilterDropdown && (
-                  <div className="admin-customer__header-dropdown-menu" style={{ marginTop: 8, position: 'absolute', top: '100%', left: '0', zIndex: '1', backgroundColor: '#ffffff', padding: '0.5rem', border: '1px solid #C2C8ED', borderRadius: '12px' }}>
-                    <div className="custom-dropdown-menu__options">
-                      <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                        Today
-                      </Link>
-                      <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                        This Week
-                      </Link>
-                      <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                        This Month
-                      </Link>
-                    </div>
-                  </div>
-                )}
+                <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 16, overflow: 'hidden' }}>
+                  <Calendar
+                    months={1}
+                    direction="horizontal"
+                    date={departureOnly}
+                    onChange={date => setDepartureOnly(date)}
+                  />
+                </DropdownMenu>
               </div>
             </div>
             <div className="allocation-car__check form-check form-check-inline">
