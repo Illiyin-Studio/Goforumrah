@@ -11,7 +11,7 @@ export default function LocationManagement() {
   return (
     <Layout>
       <div className="add-location">
-        <Navbar showHelp={false} hideAuthButtons={true} />
+        <Navbar showHelp={false} lightMode={true} showNotification={true} loggedIn={true} />
         <HeaderLocation />
         <div className="container">
           <div className='add-location__content-container'>
@@ -29,10 +29,10 @@ const HeaderLocation = () => {
     <header>
       <div className="car-dashboard__header">
         <div className="container car-dashboard__content-header">
-          <Link href={"/business/book-transfer/car-dashboard-user/"}>
+          <Link href={"/business/car"} className='car-dashboard__content-header car-dashboard__content-header--link'>
             <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
+            <h4 className='car-dashboard__content-title-heading'>Location Management</h4>
           </Link>
-          <h4 className='car-dashboard__content-title-heading'>Location Management</h4>
         </div>
       </div>
     </header>
@@ -43,7 +43,7 @@ const ContentManagement = () => {
   return (
     <div className="add-location__content-tabel">
       <p className='add-location__tabel-text'>You have : <span>2 Locations</span></p>
-      <button className='add-location__tabel-button'>Add new location</button>
+      <button className='btn btn-success add-location__tabel-button'>Add new location</button>
     </div>
   )
 }
@@ -88,7 +88,7 @@ const TableLocation = () => {
                 <td>{d.city}</td>
                 <td>{d.passcode}</td>
                 <td>
-                  <button className='add-location__button-review'>{d.action}</button>
+                  <Link href='/business/car/location/review' className='btn btn-outline-success btn-sm'>{d.action}</Link>
                 </td>
               </tr>
             ))}

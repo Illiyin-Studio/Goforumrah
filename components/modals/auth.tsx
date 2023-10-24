@@ -149,7 +149,7 @@ const AuthModal = () => {
         password,
         useragent_info: platform?.ua || '',
         device_info: platform?.description || '',
-        location_info: latLong.latitude && latLong.longitude ? `${latLong.latitude} ${latLong.longitude}` : '',
+        location_info: latLong?.latitude && latLong?.longitude ? `${latLong.latitude} ${latLong.longitude}` : '',
         redirect: false
       })
 
@@ -200,6 +200,9 @@ const AuthModal = () => {
         role: isTravelAgent ? 'agent' : 'customer',
         phone: signinPhone,
         code: signinPhoneCode,
+        useragent_info: platform?.ua || '',
+        device_info: platform?.description || '',
+        location_info: latLong?.latitude && latLong?.longitude ? `${latLong.latitude} ${latLong.longitude}` : '',
         redirect: false
       })
 

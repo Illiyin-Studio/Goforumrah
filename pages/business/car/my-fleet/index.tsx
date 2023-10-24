@@ -88,11 +88,11 @@ const HeaderMyFleet = () => {
     <header>
       <div className="my-fleet__header">
         <div className="container my-fleet__content-header">
-          <Link href={"/business/car"}>
+          <Link href={"/business/car"} className='car-dashboard__content-header car-dashboard__content-header--link'>
             <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
-          </Link>
-          <div className="my-fleet__content-header-right">
             <h4 className='my-fleet__content-title-heading'>My Fleet</h4>
+          </Link>
+          <div>
             <button className='my-fleet__content-header-button btn btn-success btn-md'>
               <SVGIcon src={Icons.Plus} width={24} height={24} />
               Add New

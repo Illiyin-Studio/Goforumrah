@@ -163,12 +163,22 @@
     align-items: center;
     justify-content: space-between;
     gap: toRem(32);
+
+    @include media-breakpoint-down(lg) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 
   &__payment-flight-destination {
     display: flex;
     align-items: center;
     gap: toRem(16);
+
+    @include media-breakpoint-down(md) {
+      width: 100%;
+      flex-direction: column;
+    }
   }
 
   &__payment-flight-icon {
@@ -225,6 +235,10 @@
     display: flex;
     align-items: center;
     gap: 24px;
+
+    @include media-breakpoint-down(lg) {
+        flex-direction: column;
+      }
   }
 
   &__flight-summary-logo {
@@ -239,6 +253,10 @@
     display: flex;
     align-items: center;
     gap: toRem(16);
+
+    @include media-breakpoint-down(md) {
+      flex-direction: column;
+    }
   }
 
   &__flight-summary-schedule {
@@ -282,17 +300,82 @@
     &--order{
       gap: 0 !important;
     }
+
+           
+  }
+
+  &__flight-wrapper {
+    display: flex;
+    gap: toRem(40);
+    position: relative;
+
+    @include media-breakpoint-down(xs-3) {
+      flex-direction: column;
+    }
+    
+  }
+
+  &__flight-details-content-right {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+
+    @include media-breakpoint-down(xs-3) {
+      flex-direction: column;
+      gap: toRem(8);
+    }
   }
 
   &__flight-details {
     display: flex;
     align-items: flex-start;
-    justify-content: space-between;
+    position: relative;
+    gap: toRem(32);
 
     &--order{
       display: flex;
       align-items: flex-start;
     }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 80px;
+      transform: translate(-50%, -50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: $green-01;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: -65px;
+      left: 80px;
+      transform: translate(-12.5%, 0%);
+      width: 2px;
+      border-left: 1px dashed $green-01;
+    }
+
+    &--solid-line {
+      &::after {
+        border-left-style: solid;
+      }
+    }
+
+    &:last-child {
+      &::after {
+        content: unset;
+      }
+    }
+
+    &:not(:last-child) {
+      margin-bottom: toRem(32);
+    }
+
   }
 
   &__flight-details-title {
@@ -300,6 +383,8 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    width: 100%;
+    max-width: toRem(68);
     gap: toRem(8);
 
     &--order{

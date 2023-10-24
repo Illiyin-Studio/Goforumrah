@@ -14,7 +14,7 @@ export default function CarCompany() {
   return (
     <Layout>
       <div className="business-profile">
-        <Navbar showHelp={false} hideAuthButtons={true} />
+        <Navbar showHelp={false} showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
         <ProfileHeader />
         <div className="container">
           <CompanyForm />
@@ -27,11 +27,11 @@ export default function CarCompany() {
 
 const ProfileHeader = () => {
   const router = useRouter();
-  return(
+  return (
     <section className='business-profile__header'>
       <div className='container'>
         <div className='business-profile__header-inner'>
-          <button onClick={()=> router.back()} className='business-profile__header-back'>
+          <button onClick={() => router.back()} className='business-profile__header-back'>
             <SVGIcon src={Icons.ArrowLeft} height={24} width={24} />
             <h4>Back</h4>
           </button>
@@ -45,22 +45,22 @@ const ProfileHeader = () => {
 const CompanyForm = () => {
   const tabs = {
     'Property Profile': '',
-    'Policies': '',    
+    'Policies': '',
   }
   const [selectedTab, setSelectedTab] = useState<String>(Object.keys(tabs)[0])
-  
-  const defaultPhoneCountry = 'US'  
+
+  const defaultPhoneCountry = 'US'
   const [phoneCountry, setPhoneCountry] = useState<string>()
   const [phone, setPhone] = useState<string>()
 
-  return(
+  return (
     <div className='company'>
       <div className="company__tab">
         <div className="company__tabs-menu">
           {Object.keys(tabs).map((tab, index) => (
             <button
               key={index}
-              className={`btn ${ tab === selectedTab ? 'active' : ''}`}
+              className={`btn ${tab === selectedTab ? 'active' : ''}`}
               onClick={() => setSelectedTab(tab)}>
               {tab}
             </button>
@@ -94,7 +94,7 @@ const CompanyForm = () => {
               <select name="businessCarCompanyLanguage" id="businessCarCompanyLanguage">
                 <option value="en">English</option>
                 <option value="ar">Arabic</option>
-                <option value="id">Indonesian</option>                
+                <option value="id">Indonesian</option>
               </select>
             </div>
           </div>
@@ -117,21 +117,21 @@ const CompanyForm = () => {
               <label htmlFor="businessCarPoliciesName">Policies Name</label>
               <input type="text" name="businessCarPoliciesName" id="businessCarPoliciesName" placeholder='Your Policies Name' />
             </div>
-            <div className="company__block">              
+            <div className="company__block">
             </div>
           </div>
           <div className="company__block">
-            <label htmlFor="businessCarPoliciesDescription">Policies Description</label>            
+            <label htmlFor="businessCarPoliciesDescription">Policies Description</label>
             <textarea name="businessCarPoliciesDescription" id="businessCarPoliciesDescription" cols={30} rows={10} placeholder="Your Policies Description"></textarea>
-          </div>                      
+          </div>
         </div>
-      )}      
+      )}
     </div>
   )
 }
 
 const CompanyDocument = () => {
-  return(
+  return (
     <div className='company'>
       <Link href={'/business/car/profile/insurance'} className='company__document'>
         <div className='company__document-icon'>

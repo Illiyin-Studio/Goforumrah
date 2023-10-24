@@ -98,7 +98,7 @@ export default function Page({
       <UserLayout
         activeMenu='booking'
         breadcrumb={[
-          { text: 'My Booking', url: '/user' },
+          { text: 'My Booking', url: '/user', category: 'flight' },
           { text: `${originName} to ${destinationName}` },
         ]}
       >
@@ -180,7 +180,7 @@ export default function Page({
                       </div>
                       <p className='cancelation__flight-summary-duration--text'>{itinerariesNoReturn?.length > 1 ? `${itinerariesNoReturn?.length - 1} Transit` : 'Direct'}</p>
                     </div>
-                    <div className="cancelation__flight-summaryschedule">
+                    <div className="cancelation__flight-summary-schedule">
                       <h4>{moment(destination?.ArrivalDateTime).format('HH:mm')}</h4>
                       <p className="cancelation__flight-summaryschedule--sub">{destination?.ArrivalAirportLocationCode}</p>
                     </div>
@@ -199,27 +199,29 @@ export default function Page({
 
                     return (
                       <Fragment key={`departure-flight-details-${index}`}>
-                        <div className="cancelation__flight-details">
+                        <div className="cancelation__flight-details cancelation__flight-details--solid-line">
                           <div className="cancelation__flight-details-title">
                             <p className="cancelation__flight-details-title--time">{moment(itinerary?.DepartureDateTime).format('HH:mm')}</p>
                             <p className="cancelation__flight-details-title--date">{moment(itinerary?.DepartureDateTime).format('D MMM YY')}</p>
                           </div>
-                          <div className="cancelation__flight-details-content">
-                            <div className="cancelation__flight-details-airport">
-                              <p className="cancelation__flight-details-airport--name">{originName} ({origin})</p>
-                              {itinerary?.DepartureTerminal && (
-                                <p className="cancelation__flight-details-airport--terminal">Departure Terminal {itinerary?.DepartureTerminal}</p>
-                              )}
+                          <div className="cancelation__flight-details-content-right">
+                            <div className="cancelation__flight-details-content">
+                              <div className="cancelation__flight-details-airport">
+                                <p className="cancelation__flight-details-airport--name">{originName} ({origin})</p>
+                                {itinerary?.DepartureTerminal && (
+                                  <p className="cancelation__flight-details-airport--terminal">Departure Terminal {itinerary?.DepartureTerminal}</p>
+                                )}
+                              </div>
+                              <hr className="cancelation__card-separator" />
                             </div>
-                            <hr className="cancelation__card-separator" />
-                          </div>
-                          <div className="cancelation__flight-details-plane">
-                            <div className="cancelation__flight-details-logo">
-                              <BlurPlaceholderImage className="" src={Images.Placeholder} alt="Flight Logo" width={35} height={24} />
-                            </div>
-                            <div>
-                              <p className="cancelation__flight-details-plane--type">{itinerary?.MarketingAirlineCode || itinerary?.OperatingAirlineCode}-{itinerary?.FlightNumber}</p>
-                              <p className="cancelation__flight-details-plane--class">{itinerary?.CabinClassType}</p>
+                            <div className="cancelation__flight-details-plane">
+                              <div className="cancelation__flight-details-logo">
+                                <BlurPlaceholderImage className="" src={Images.Placeholder} alt="Flight Logo" width={35} height={24} />
+                              </div>
+                              <div>
+                                <p className="cancelation__flight-details-plane--type">{itinerary?.MarketingAirlineCode || itinerary?.OperatingAirlineCode}-{itinerary?.FlightNumber}</p>
+                                <p className="cancelation__flight-details-plane--class">{itinerary?.CabinClassType}</p>
+                              </div>
                             </div>
                           </div>
                         </div>
@@ -293,27 +295,29 @@ export default function Page({
 
                       return (
                         <Fragment key={`departure-flight-details-${index}`}>
-                          <div className="cancelation__flight-details">
+                          <div className="cancelation__flight-details cancelation__flight-details--solid-line">
                             <div className="cancelation__flight-details-title">
                               <p className="cancelation__flight-details-title--time">{moment(itinerary?.DepartureDateTime).format('HH:mm')}</p>
                               <p className="cancelation__flight-details-title--date">{moment(itinerary?.DepartureDateTime).format('D MMM YY')}</p>
                             </div>
-                            <div className="cancelation__flight-details-content">
-                              <div className="cancelation__flight-details-airport">
-                                <p className="cancelation__flight-details-airport--name">{originName} ({origin})</p>
-                                {itinerary?.DepartureTerminal && (
-                                  <p className="cancelation__flight-details-airport--terminal">Departure Terminal {itinerary?.DepartureTerminal}</p>
-                                )}
+                            <div className="cancelation__flight-details-content-right">
+                              <div className="cancelation__flight-details-content">
+                                <div className="cancelation__flight-details-airport">
+                                  <p className="cancelation__flight-details-airport--name">{originName} ({origin})</p>
+                                  {itinerary?.DepartureTerminal && (
+                                    <p className="cancelation__flight-details-airport--terminal">Departure Terminal {itinerary?.DepartureTerminal}</p>
+                                  )}
+                                </div>
+                                <hr className="cancelation__card-separator" />
                               </div>
-                              <hr className="cancelation__card-separator" />
-                            </div>
-                            <div className="cancelation__flight-details-plane">
-                              <div className="cancelation__flight-details-logo">
-                                <BlurPlaceholderImage className="" src={Images.Placeholder} alt="Flight Logo" width={35} height={24} />
-                              </div>
-                              <div>
-                                <p className="cancelation__flight-details-plane--type">{itinerary?.MarketingAirlineCode || itinerary?.OperatingAirlineCode}-{itinerary?.FlightNumber}</p>
-                                <p className="cancelation__flight-details-plane--class">{itinerary?.CabinClassType}</p>
+                              <div className="cancelation__flight-details-plane">
+                                <div className="cancelation__flight-details-logo">
+                                  <BlurPlaceholderImage className="" src={Images.Placeholder} alt="Flight Logo" width={35} height={24} />
+                                </div>
+                                <div>
+                                  <p className="cancelation__flight-details-plane--type">{itinerary?.MarketingAirlineCode || itinerary?.OperatingAirlineCode}-{itinerary?.FlightNumber}</p>
+                                  <p className="cancelation__flight-details-plane--class">{itinerary?.CabinClassType}</p>
+                                </div>
                               </div>
                             </div>
                           </div>
