@@ -256,7 +256,7 @@ const AddFleet = () => {
                     </div>
                     <div className='col-xl-4 col-lg-4 col-md-6 col-sm-12 company-detail__content-label'>
                       <label htmlFor="quantity" className="form-label goform-label">Quantity</label>
-                      <input onChange={(e) => onMutate(e, index, "quantity")} type="number" placeholder='Enter your Quantity' className="form-control goform-input goform-input--active" id="quantity" aria-describedby="QuantityHelp" />
+                      <input onChange={(e) => onMutate(e, index, "quantity")} type="number" placeholder='Enter your Quantity' className="form-control goform-input goform-input--active" id="quantity" aria-describedby="QuantityHelp" min={1} />
                       <div className="form-control-message form-control-message--error">
                         {errorMessage[index]?.quantityValidation}
                       </div>
