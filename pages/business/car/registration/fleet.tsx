@@ -306,7 +306,7 @@ const AddFleet = () => {
                 </div>
               </div>
               <div className="admin-blog__modal-footer">
-                <button type="button" className="btn btn-outline-secondary admin-blog__modal-button" data-bs-dismiss="modal">Save & Close</button>
+                <button type="button" className="btn btn-outline-secondary admin-blog__modal-button" data-bs-dismiss="modal">Cancel</button>
                 <button type="submit" className="btn btn-success admin-blog__modal-button" data-bs-dismiss="modal">Yes, Complete step</button>
               </div>
             </div>
