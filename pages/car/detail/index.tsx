@@ -58,18 +58,18 @@ const CarDetails = (props: DetailProps) => {
   return (
     <Layout>
       <Navbar showCurrency={true} />
-      <div className="hotel-details">
+      <div className="hotel-details car-details">
         <CarTopNav />
         <div className="container">
           <div className="hotel-details__header">
             <CarBreadCrumb/>            
             <div className="hotel-details__content">
-              <CarDetailBrand />
+              <CarDetailBrand data={data} />
               <CarDetailsImagery />
-              <CarDetailsSummary />              
+              <CarDetailsSummary data={data}/>              
               <CarDetailsPassengerReview />
-              <CarDetailsMoreInformation />
-              <CarDetailSimilar />
+              {/* <CarDetailsMoreInformation /> */}
+              <CarDetailSimilar data={data} />
             </div>
           </div>
         </div>
@@ -83,32 +83,32 @@ const CarTopNav = () =>
 {
   return(
     <div className="container hotel-details__nav">
-      <button className="hotel-details__nav-item active">Details</button>      
-      <button className="hotel-details__nav-item">Reviews</button>
-      <button className="hotel-details__nav-item">Important Info</button>
+      <a href="#Details" className="hotel-details__nav-item active">Details</a>      
+      <a href='#Reviews' className="hotel-details__nav-item">Reviews</a>
+      {/* <a href='#ImportantInfo' className="hotel-details__nav-item">Important Info</a> */}
     </div>    
   )
 }
 
-const CarBreadCrumb = () => {
+const CarBreadCrumb = () => {  
   return (
     <div className="hotel-details__header-breadcrumb">
-      <Link className="hotel-details__header-breadcrumb--link" href="#">Home</Link>
+      <Link className="hotel-details__header-breadcrumb--link" href="/">Home</Link>
       <p>/</p>
-      <Link className="hotel-details__header-breadcrumb--link" href="#">Search Car</Link>
+      <Link className="hotel-details__header-breadcrumb--link" href="#" onClick={() => window.history.back()}>Search Car</Link>
       <p>/</p>
       <p className="hotel-details__header-breadcrumb--current">Mercedez-Benz E-Class Estate</p>
     </div>
   )
 }
 
-const CarDetailBrand = () => {
+const CarDetailBrand = (data : any) => {
   return(
-    <div>
+    <div id='#Details'>
       <div className="hotel-details__brand">
         <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__brand-logo" alt="Trending City" width={60} height={60} />
         <div className="hotel-details__brand-content">
-          <h5>Green Motion Rental</h5>
+          <h5>{data?.data?.car_brand} {data?.data?.edition}</h5>
           <div className="hotel-details__brand-rating">
             <SVGIcon src={Icons.Star} width={20} height={20} color="#EECA32" />
             <div className="hotel-details__brand-chips">4.9</div>
@@ -133,12 +133,52 @@ const CarDetailsImagery = () =>{
   )
 }
 
-const CarDetailsSummary = () =>{
+const CarDetailsSummary = (data : any) =>{
+  
+  function formatDate(inputDate) {
+    // Parse the input date string
+    const parsedDate = new Date(inputDate);
+  
+    // Create an array of month names
+    const monthNames = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    ];
+  
+    // Create an array of day names
+    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  
+    // Get the day, month, year, and day of the week
+    const day = dayNames[parsedDate.getDay()];
+    const date = parsedDate.getDate();
+    const month = monthNames[parsedDate.getMonth()];
+    const year = parsedDate.getFullYear() % 100; // Get the last two digits of the year
+  
+    // Format the date in the desired format
+    const formattedDate = `${day}, ${date} ${month} ${year}`;
+  
+    return formattedDate;
+  }
+
+  function formatTime(inputDateTime) {
+    // Parse the input date and time string
+    const parsedDateTime = new Date(inputDateTime);
+  
+    // Get hours and minutes
+    const hours = parsedDateTime.getHours().toString().padStart(2, '0');
+    const minutes = parsedDateTime.getMinutes().toString().padStart(2, '0');
+  
+    // Format the time in the desired format
+    const formattedTime = `${hours}:${minutes}`;
+  
+    return formattedTime;
+  }
+
   return(
     <div className="hotel-details__summary">
       <div className="hotel-details__summary-main">
         <div className="hotel-details__summary-item">
-          <h3>Mercedez-Benz E-Class Estate</h3>
+          <h3>{data?.data?.car_brand} {data?.data?.edition}</h3>
           <div className="hotel-details__summary-left-stars">
               <SVGIcon src={Icons.Star} width={32} height={32} color="#EECA32" />
               <SVGIcon src={Icons.Star} width={32} height={32} color="#EECA32" />
@@ -149,12 +189,7 @@ const CarDetailsSummary = () =>{
           <div className="hotel-details__summary-left-location">
             <div className="hotel-details__summary-left-details">
               <SVGIcon src={Icons.Users} width={20} height={20} className="" />
-              <p>4 passengers</p>
-            </div>
-            <div className="hotel-details__summary-left-location--dots"></div>
-            <div className="hotel-details__summary-left-details">
-              <SVGIcon src={Icons.Users} width={20} height={20} className="" />
-              <p>2 baggages</p>
+              <p>{data?.data?.quantity ?? 0} passengers</p>
             </div>
           </div>
         </div>
@@ -162,8 +197,8 @@ const CarDetailsSummary = () =>{
           <div className="hotel-details__summary-benefit">
             <SVGIcon src={Icons.MapPinOutline} width={24} height={24} color="#616161" />
             <div className="mb-1">
-              <p className="hotel-details__summary-benefit-title">King Abdulaziz International Airport</p>
-              <p className="hotel-details__summary-benefit-subtitle">Free Shuttle Bus</p>
+              <p className="hotel-details__summary-benefit-title">{data?.data?.book_details?.pickup}</p>
+              <p className="hotel-details__summary-benefit-subtitle">{data?.data?.city}</p>
             </div>
           </div>
           <div className="hotel-details__summary-benefit">
@@ -195,13 +230,13 @@ const CarDetailsSummary = () =>{
           </div>          
           <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
             <SVGIcon src={Icons.Compas} width={20} height={20} />
-            <p>Manual</p>
+            <p>{data?.data?.transmission}</p>
           </div>          
           <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
             <SVGIcon src={Icons.AirConditioner} width={20} height={20} />
             <p>Air Conditioning</p>
           </div>          
-          <button className="hotel-details__desc-facilities-more btn btn-lg btn-outline-success text-neutral-primary">See more fasilities</button>
+          {/* <button className="hotel-details__desc-facilities-more btn btn-lg btn-outline-success text-neutral-primary">See more fasilities</button> */}
         </div>
           
         </div>
@@ -251,11 +286,11 @@ const CarDetailsSummary = () =>{
             <BlurPlaceholderImage className="hotel-details__sidecontent-booking-image" src={Images.Placeholder} alt="Booking Details Preview" width={71} height={38} />
             <div className="hotel-details__sidecontent-booking-desc">
               <p className="hotel-details__sidecontent-booking-tag">Pick-up</p>
-              <p className="hotel-details__sidecontent-booking-name">King Abdulaziz International Airport - Jeddah</p>
+              <p className="hotel-details__sidecontent-booking-name">{data?.data?.book_details?.pickup}</p>
               <div className="hotel-details__sidecontent-booking-date">
-                <p>Fri, 05 Oct 22</p>
+                <p>{formatDate(data?.data?.book_details?.pickup_date_time)}</p>
                 <div className="hotel-details__sidecontent-booking-date--dots"></div>
-                <p>10:00</p>
+                <p>{formatTime(data?.data?.book_details?.pickup_date_time)}</p>
               </div>
             </div>
           </div>
@@ -264,11 +299,11 @@ const CarDetailsSummary = () =>{
             <BlurPlaceholderImage className="hotel-details__sidecontent-booking-image" src={Images.Placeholder} alt="Booking Details Preview" width={71} height={38} />
             <div className="hotel-details__sidecontent-booking-desc">
               <p className="hotel-details__sidecontent-booking-tag">Drop - off</p>
-              <p className="hotel-details__sidecontent-booking-name">Makkah Station - Mekkah</p>
+              <p className="hotel-details__sidecontent-booking-name">{data?.data?.book_details?.dropoff}</p>
               <div className="hotel-details__sidecontent-booking-date">
-                <p>Mon, 8 Oct 22</p>
+                <p>{formatDate(data?.data?.book_details?.dropoff_date_time)}</p>
                 <div className="hotel-details__sidecontent-booking-date--dots"></div>
-                <p>02:40</p>
+                <p>{formatTime(data?.data?.book_details?.dropoff_date_time)}</p>
               </div>
             </div>
           </div>
@@ -276,7 +311,7 @@ const CarDetailsSummary = () =>{
           <div className="hotel-details__sidecontent-price">
             <p className="hotel-details__sidecontent-price-title">Total</p>
             <div className="hotel-details__sidecontent-price-column">
-              <h5>$ 305.00</h5>
+              <h5>$ {data?.data?.book_details?.total_price}</h5>
               <Link href="#" className="hotel-details__sidecontent-price-link">See pricing details</Link>
             </div>
           </div>
@@ -285,8 +320,8 @@ const CarDetailsSummary = () =>{
         <div className="hotel-details__sidecontent-flag">
           <SVGIcon src={Icons.Warning} width={28} height={28} color="#475BCA" />
           <div className="hotel-details__sidecontent-flag-content">
-            <p className="hotel-details__sidecontent-flag-header">This car is costing you just $34.28 – a fantastic deal…</p>
-            <p className="hotel-details__sidecontent-flag-text">At that time of year, the average small car at London Luton Airport costs $114.58!</p>
+            <p className="hotel-details__sidecontent-flag-header">This car is costing you just {data?.data?.book_details?.total_price} – a fantastic deal…</p>
+            <p className="hotel-details__sidecontent-flag-text">At that time of year, the average small car at London Luton Airport costs ${data?.data?.book_details?.total_price * 2.5}!</p>
           </div>
         </div>
       </div>
@@ -296,7 +331,7 @@ const CarDetailsSummary = () =>{
 
 const CarDetailsPassengerReview = () =>{  
   return(
-    <div className="hotel-details__guest">
+    <div id="Reviews" className="hotel-details__guest">
       <h4>Passengers Reviews</h4>
       <div className="hotel-details__guest-header">
         <div className="hotel-details__guest-header-rating">
@@ -490,153 +525,108 @@ const CarDetailsPassengerReview = () =>{
   )
 }
 
-const CarDetailsMoreInformation = () =>{  
-  return(
-    <div className="hotel-details__information">
-      <h4>Important Information</h4>
-      <div className="hotel-details__information-wrapper">              
-        <div className="hotel-details__information-content">
-          <p className="hotel-details__information-content-title">Requirements</p>
-          <div className="hotel-details__information-content-details">            
-            <div className="hotel-details__information-content-desc">
-              <div>
-                <p className="mb-2">When you pick the car up, you'll need:</p>
-                <ul className="hotel-details__information-content-list">
-                  <li>Passport or national ID card</li>
-                  <li>Driving licence</li>
-                  <li>Credit or debit card</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="hotel-details__information-content">
-          <p className="hotel-details__information-content-title">Security Deposit</p>
-          <div className="hotel-details__information-content-details">            
-            <div className="hotel-details__information-content-desc">              
-              <ul>
-                <li>At pick-up, the main driver will leave a refundable security deposit of <b>US$ 300.00</b> on their credit or debit card.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div className="hotel-details__information-content">
-          <p className="hotel-details__information-content-title">Damage Excess</p>
-          <div className="hotel-details__information-content-details">            
-            <div className="hotel-details__information-content-desc">
-              <div>                
-                <ul className="hotel-details__information-content-list">
-                  <li>If the car’s bodywork was damaged during your rental, you wouldn't pay anything at all towards repairs.</li>
-                  <li>
-                    This cover is only valid if you stick to the terms of the rental agreement. It doesn't cover other parts of 
-                    the car (e.g. windows, wheels, interior or undercarriage), or charges (e.g. for towing or off-road time), 
-                    or anything in the car (e.g. child seats, GPS devices or personal belongings).
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="hotel-details__information-content">
-          <p className="hotel-details__information-content-title">Fuel Policy</p>
-          <div className="hotel-details__information-content-details">            
-            <div className="hotel-details__information-content-desc">              
-              <ul>
-                <li>
-                  When you pick your car up, the fuel tank will be full or partly full. 
-                  You will leave a deposit to cover the cost of the fuel: the counter staff 
-                  will block this money on your credit card. Just before you return your car, 
-                  please replace the fuel you’ve used.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>   
-        <div className="hotel-details__information-content">
-          <p className="hotel-details__information-content-title">Mileage</p>
-          <div className="hotel-details__information-content-details">            
-            <div className="hotel-details__information-content-desc">              
-              <ul>
-                <li>Your rental includes unlimited free kilometre.</li>
-              </ul>
-            </div>
-          </div>
-        </div>   
-        <Link href="#" className="hotel-details__information-link">Show more information</Link>
-      </div>
-    </div>
-  )
-}
+// const CarDetailsMoreInformation = () =>{  
+//   return(
+//     <div className="hotel-details__information">
+//       <h4>Important Information</h4>
+//       <div className="hotel-details__information-wrapper">              
+//         <div className="hotel-details__information-content">
+//           <p className="hotel-details__information-content-title">Requirements</p>
+//           <div className="hotel-details__information-content-details">            
+//             <div className="hotel-details__information-content-desc">
+//               <div>
+//                 <p className="mb-2">When you pick the car up, you'll need:</p>
+//                 <ul className="hotel-details__information-content-list">
+//                   <li>Passport or national ID card</li>
+//                   <li>Driving licence</li>
+//                   <li>Credit or debit card</li>
+//                 </ul>
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+//         <div className="hotel-details__information-content">
+//           <p className="hotel-details__information-content-title">Security Deposit</p>
+//           <div className="hotel-details__information-content-details">            
+//             <div className="hotel-details__information-content-desc">              
+//               <ul>
+//                 <li>At pick-up, the main driver will leave a refundable security deposit of <b>US$ 300.00</b> on their credit or debit card.</li>
+//               </ul>
+//             </div>
+//           </div>
+//         </div>
+//         <div className="hotel-details__information-content">
+//           <p className="hotel-details__information-content-title">Damage Excess</p>
+//           <div className="hotel-details__information-content-details">            
+//             <div className="hotel-details__information-content-desc">
+//               <div>                
+//                 <ul className="hotel-details__information-content-list">
+//                   <li>If the car’s bodywork was damaged during your rental, you wouldn't pay anything at all towards repairs.</li>
+//                   <li>
+//                     This cover is only valid if you stick to the terms of the rental agreement. It doesn't cover other parts of 
+//                     the car (e.g. windows, wheels, interior or undercarriage), or charges (e.g. for towing or off-road time), 
+//                     or anything in the car (e.g. child seats, GPS devices or personal belongings).
+//                   </li>
+//                 </ul>
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+//         <div className="hotel-details__information-content">
+//           <p className="hotel-details__information-content-title">Fuel Policy</p>
+//           <div className="hotel-details__information-content-details">            
+//             <div className="hotel-details__information-content-desc">              
+//               <ul>
+//                 <li>
+//                   When you pick your car up, the fuel tank will be full or partly full. 
+//                   You will leave a deposit to cover the cost of the fuel: the counter staff 
+//                   will block this money on your credit card. Just before you return your car, 
+//                   please replace the fuel you’ve used.
+//                 </li>
+//               </ul>
+//             </div>
+//           </div>
+//         </div>   
+//         <div className="hotel-details__information-content">
+//           <p className="hotel-details__information-content-title">Mileage</p>
+//           <div className="hotel-details__information-content-details">            
+//             <div className="hotel-details__information-content-desc">              
+//               <ul>
+//                 <li>Your rental includes unlimited free kilometre.</li>
+//               </ul>
+//             </div>
+//           </div>
+//         </div>   
+//         <Link href="#" className="hotel-details__information-link">Show more information</Link>
+//       </div>
+//     </div>
+//   )
+// }
 
-const CarDetailSimilar = () => {  
+const CarDetailSimilar = (data: any) => {  
+  console.log("CarDetailSimilar ", data);
   return (
     <div className="hotel-details__similar">
       <h4>Similar Car</h4>
       <div className="hotel-details__similar-list">
-        <div className="hotel-details__similar-card">
-          <BlurPlaceholderImage className="hotel-details__similar-card-image" src={Images.Placeholder} alt="Similar Car" width={265} height={169} />
-          <div className="hotel-details__similar-card-content">
-            <div className="hotel-details__similar-card-text">
-              <p className="hotel-details__similar-card-title">Mercedez-Benz E-Class Estate</p>
-              <div className="hotel-details__similar-card-location">
-                <SVGIcon src={Icons.MapPin} className="hotel-details__similar-card-location--icon" width={20} height={20} />
-                <p>Hotel in Ayjad, Makkah</p>
-              </div>
-              <div className="hotel-details__similar-card-price">
-                <p className="hotel-details__similar-card-price--total">$ 350.00</p>
-                <p className="hotel-details__similar-card-price--range">/ Day</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="hotel-details__similar-card">
-          <BlurPlaceholderImage className="hotel-details__similar-card-image" src={Images.Placeholder} alt="Similar Car" width={265} height={169} />
-          <div className="hotel-details__similar-card-content">
-            <div className="hotel-details__similar-card-text">
-              <p className="hotel-details__similar-card-title">Mercedez-Benz E-Class Estate</p>
-              <div className="hotel-details__similar-card-location">
-                <SVGIcon src={Icons.MapPin} className="hotel-details__similar-card-location--icon" width={20} height={20} />
-                <p>Hotel in Ayjad, Makkah</p>
-              </div>
-              <div className="hotel-details__similar-card-price">
-                <p className="hotel-details__similar-card-price--total">$ 350.00</p>
-                <p className="hotel-details__similar-card-price--range">/ Day</p>
+        {data?.data?.related_car.slice(0, 3).map((related_car, index) => (
+          <div key={index} className="hotel-details__similar-card">
+            <BlurPlaceholderImage className="hotel-details__similar-card-image" src={Images.Placeholder} alt="Similar Car" width={265} height={169} />
+            <div className="hotel-details__similar-card-content">
+              <div className="hotel-details__similar-card-text">
+                <p className="hotel-details__similar-card-title">{related_car?.car_brand} {related_car?.edition}</p>
+                <div className="hotel-details__similar-card-location">
+                  <SVGIcon src={Icons.MapPin} className="hotel-details__similar-card-location--icon" width={20} height={20} />
+                  <p>{related_car?.city} {related_car?.region}</p>
+                </div>
+                <div className="hotel-details__similar-card-price">
+                  <p className="hotel-details__similar-card-price--total">$ {related_car?.price ?? 0}</p>
+                  <p className="hotel-details__similar-card-price--range">/ Day</p>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-        <div className="hotel-details__similar-card">
-          <BlurPlaceholderImage className="hotel-details__similar-card-image" src={Images.Placeholder} alt="Similar Car" width={265} height={169} />
-          <div className="hotel-details__similar-card-content">
-            <div className="hotel-details__similar-card-text">
-              <p className="hotel-details__similar-card-title">Mercedez-Benz E-Class Estate</p>
-              <div className="hotel-details__similar-card-location">
-                <SVGIcon src={Icons.MapPin} className="hotel-details__similar-card-location--icon" width={20} height={20} />
-                <p>Hotel in Ayjad, Makkah</p>
-              </div>
-              <div className="hotel-details__similar-card-price">
-                <p className="hotel-details__similar-card-price--total">$ 350.00</p>
-                <p className="hotel-details__similar-card-price--range">/ Night</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="hotel-details__similar-card">
-          <BlurPlaceholderImage className="hotel-details__similar-card-image" src={Images.Placeholder} alt="Similar Car" width={265} height={169} />
-          <div className="hotel-details__similar-card-content">
-            <div className="hotel-details__similar-card-text">
-              <p className="hotel-details__similar-card-title">Mercedez-Benz E-Class Estate</p>
-              <div className="hotel-details__similar-card-location">
-                <SVGIcon src={Icons.MapPin} className="hotel-details__similar-card-location--icon" width={20} height={20} />
-                <p>Hotel in Ayjad, Makkah</p>
-              </div>
-              <div className="hotel-details__similar-card-price">
-                <p className="hotel-details__similar-card-price--total">$ 350.00</p>
-                <p className="hotel-details__similar-card-price--range">/ Night</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   )

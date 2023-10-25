@@ -26,3 +26,7 @@
     @include flex(row, center);
   }
 }
+
+*{
+  scroll-behavior: smooth;
+}
