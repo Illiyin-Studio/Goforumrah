@@ -34,11 +34,11 @@ const companyDetails = () => {
   })
 
   useEffect(() => {
-    // Mendapatkan daftar mata uang dan negara dari API
+    // Get currency from API
     fetch('https://openexchangerates.org/api/currencies.json')
       .then(response => response.json())
       .then(data => {
-        // Mengubah objek mata uang dan negara menjadi array
+        // Change currency object to array
         const currencyArray = Object.entries(data).map(([currency, country]) => ({
           currency,
           country,
@@ -46,7 +46,7 @@ const companyDetails = () => {
         setCurrencies(currencyArray);
       })
       .catch(error => console.error(error));
-  }, []); // Efek hanya berjalan sekali setelah komponen dimuat
+  }, []);
 
   const onMutate = (e) => {
     let boolean = null
@@ -76,6 +76,7 @@ const companyDetails = () => {
 
     console.log('Form Data : ', formData);
 
+    // Set error data when field is empty
     if (formData.company_name === '') {
       errorMessage.companyValidation = 'Company name is required';
       hasError = true
