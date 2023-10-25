@@ -41,10 +41,10 @@ const HeaderReservation = () => {
     <header>
       <div className="car-dashboard__header">
         <div className="container car-dashboard__content-header">
-          <Link href={"/business/book-transfer/car-dashboard-user/"}>
+          <Link href={"/business/car"} className='car-dashboard__content-header car-dashboard__content-header--link'>
             <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
+            <h4 className='car-dashboard__content-title-heading'>All Reservation</h4>
           </Link>
-          <h4 className='car-dashboard__content-title-heading'>All Reservation</h4>
         </div>
       </div>
     </header>
@@ -106,8 +106,8 @@ const ReservationContent = () => {
               </div>
               <div className="car-reservation__info">
                 <p className="car-reservation__info-danger">Car wasn’t picked up</p>
-                <a href={'#popup'}>
-                  <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success">
+                <a data-bs-toggle="modal" data-bs-target="#downloadModal">
+                  <button type="button" className="car-reservation__top-header-btn btn btn-md btn-outline-success">
                     Download
                     <SVGIcon src={Icons.Download} width={18} height={18} color='#1CB78D' />
                   </button>
@@ -180,8 +180,8 @@ const ReservationContent = () => {
               </div>
               <div className="car-reservation__info">
                 <p className="car-reservation__info-danger">Car wasn’t picked up</p>
-                <a href={'#popup'}>
-                  <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success">
+                <a data-bs-toggle="modal" data-bs-target="#downloadModal">
+                  <button type="button" className="car-reservation__top-header-btn btn btn-md btn-outline-success">
                     Download
                     <SVGIcon src={Icons.Download} width={18} height={18} color='#1CB78D' />
                   </button>
@@ -254,8 +254,8 @@ const ReservationContent = () => {
               </div>
               <div className="car-reservation__info">
                 <p className="car-reservation__info-danger">Car wasn’t picked up</p>
-                <a href={'#popup'}>
-                  <button type="button" className="admin-business__top-header-btn btn btn-md btn-outline-success">
+                <a data-bs-toggle="modal" data-bs-target="#downloadModal">
+                  <button type="button" className="car-reservation__top-header-btn btn btn-md btn-outline-success">
                     Download
                     <SVGIcon src={Icons.Download} width={18} height={18} color='#1CB78D' />
                   </button>
@@ -323,49 +323,54 @@ const ReservationContent = () => {
 
 const Popup = () => {
   return (
-    <div className="company-detail__popup" id='popup'>
-      <div className="company-detail__popup-form car-reservation__popup-form">
-        <div className="car-reservation__popup-header">
-          <h4>Car wasn’t pickup</h4>
-          <a href="#">
-            <SVGIcon src={Icons.Cancel} width={21} height={21} color="##616161" className='car-dashboard__svg-button' />
-          </a>
-        </div>
-        <div className="car-reservation__popup-content">
-          <div className="car-reservation__radio-list">
-            <div className="car-reservation__popup-radio form-check form-check-inline">
-              <input className="form-check-input" type="radio" name="acRadioOptions" id="acRadio1" defaultValue="all" />
-              <div className="car-reservation__popup-wrapper">
-                <p className="car-reservation__caption-bold">No show</p>
-                <p>The customer didn’t arrive to pick up their car</p>
+
+    <div className="modal fade" id="downloadModal" tabIndex={-1} aria-labelledby="reviewLabel" aria-hidden="true">
+      <div className="modal-dialog car-reservation__modal">
+        <div className="modal-content car-reservation__modal-body">
+          <div className="car-reservation__modal-header">
+            <div>
+              <h4 className="">Car wasn’t pickup</h4>
+            </div>
+            <button type="button" className="car-reservation__popup-btn btn-close" data-bs-dismiss="modal">
+              <SVGIcon src={Icons.Cancel} width={21} height={21} color="#616161" className='car-dashboard__svg-button' />
+            </button>
+          </div>
+          <div className="car-reservation__popup-content">
+            <div className="car-reservation__radio-list">
+              <div className="car-reservation__popup-radio form-check form-check-inline">
+                <input className="form-check-input" type="radio" name="acRadioOptions" id="acRadio1" defaultValue="all" />
+                <label className="car-reservation__popup-wrapper" htmlFor='acRadio1'>
+                  <p className="car-reservation__caption-bold">No show</p>
+                  <p>The customer didn’t arrive to pick up their car</p>
+                </label>
+              </div>
+              <div className="car-reservation__popup-radio form-check form-check-inline">
+                <input className="form-check-input" type="radio" name="acRadioOptions" id="acRadio2" defaultValue="all" />
+                <label className="car-reservation__popup-wrapper" htmlFor='acRadio2'>
+                  <p className="car-reservation__caption-bold">Fleet Fail</p>
+                  <p>We didn’t have a car for the customercar</p>
+                </label>
+              </div>
+              <div className="car-reservation__popup-radio form-check form-check-inline">
+                <input className="form-check-input" type="radio" name="acRadioOptions" id="acRadio3" defaultValue="all" />
+                <label className="car-reservation__popup-wrapper" htmlFor='acRadio3'>
+                  <p className="car-reservation__caption-bold">Other</p>
+                </label>
               </div>
             </div>
-            <div className="car-reservation__popup-radio form-check form-check-inline">
-              <input className="form-check-input" type="radio" name="acRadioOptions" id="acRadio1" defaultValue="all" />
-              <div className="car-reservation__popup-wrapper">
-                <p className="car-reservation__caption-bold">Fleet fail</p>
-                <p>We didn’t have a car for the customer</p>
-              </div>
-            </div>
-            <div className="car-reservation__popup-radio form-check form-check-inline">
-              <input className="form-check-input" type="radio" name="acRadioOptions" id="acRadio1" defaultValue="all" />
-              <div className="car-reservation__popup-wrapper">
-                <p className="car-reservation__caption-bold">Other</p>
-              </div>
+            <div className="add-location__content-label">
+              <label htmlFor="smookingPolicy" className="form-label goform-label">Please explain</label>
+              <input type="text" placeholder='---' className="form-control goform-input goform-input__desc" id="directionLocation" aria-describedby="directionLocationHelp" />
             </div>
           </div>
-          <div className="add-location__content-label">
-            <label htmlFor="smookingPolicy" className="form-label goform-label">Please explain</label>
-            <input type="text" placeholder='---' className="form-control goform-input goform-input__desc" id="directionLocation" aria-describedby="directionLocationHelp" />
+          <div className='company-detail__button-list-group row'>
+            <a href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+              <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item' data-bs-dismiss="modal">Cancel</button>
+            </a>
+            <Link href={"/admin_business/reservation-checkin/"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+              <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Confirm</button>
+            </Link>
           </div>
-        </div>
-        <div className='company-detail__button-list-group row'>
-          <a href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-            <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Cancel</button>
-          </a>
-          <Link href={"/admin_business/reservation-checkin/"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-            <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Confirm</button>
-          </Link>
         </div>
       </div>
     </div>
