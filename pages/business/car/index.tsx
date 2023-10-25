@@ -76,7 +76,7 @@ export default function DashboardUser() {
               overview={getChartData(dataOverview.overview)}
 
             />
-            <DashboardTable dataRecentOrder={dataRecentOrder}/>
+            <DashboardTable />
           </div>
         </div>
       </div>
@@ -341,22 +341,33 @@ const getChartData = (overviewData: any[]) => {
   }
 }
 
-interface DashboardTableProps {
-  dataRecentOrder: any
-}
 
-const DashboardTable = (props: DashboardTableProps) => {
 
-  const data = props.dataRecentOrder.map(item => {
-    return {
-      id: item.id_car_booking,
-      date: item.created_at,
-      customer: item.fullname,
-      car: item.car_brand,
-      rentDate: item.pickup_date_time,
-      returnDate: item.dropoff_date_time,
+const DashboardTable = () => {
+  const {data: session, status} = useSession()
+  const id_car_business = (status === 'authenticated' || session ? Number(session.user.id) : null)
+  console.log(id_car_business);
+
+
+  const [dataRecentOrder, setDataRecentOrder] = useState([])
+  const [sort, setSort] = useState('ASC')
+
+  useEffect(() => {
+    if(!id_car_business) return
+
+    const getRecentOrder = async () => {
+      const {data, error, ok} = await callAPI('/car-business-dashboard/recent-order', 'POST', {id_car_business: id_car_business, sort: sort}, true)
+      if (error) {
+        console.log(error);
+      }
+      if (ok && data) {
+        setDataRecentOrder(data)
+      }
     }
-  })
+
+    getRecentOrder()
+
+  }, [id_car_business, sort])
 
   const [showFilterDropdown, setShowFilterDropdown] = useState(false);
   const [showSortDropdown, setShowSortDropdown] = useState(false);
@@ -370,6 +381,11 @@ const DashboardTable = (props: DashboardTableProps) => {
     setShowSortDropdown(!showSortDropdown);
     setShowFilterDropdown(false); // Menutup dropdown filter saat dropdown sort diklik
   };
+
+  const handleSort = (sort) => {
+    setSort(sort)
+    setShowSortDropdown(false)
+  }
 
   return (
     <div className="dashboard__data">
@@ -405,20 +421,17 @@ const DashboardTable = (props: DashboardTableProps) => {
           <div className="custom-dropdown">
             <div onClick={handleSortToggle} className="custom-dropdown-toggle">
               <SVGIcon src={Icons.Filter} width={20} height={20} />
-              <div style={{ whiteSpace: "nowrap" }}>Sort by</div>
+              <div style={{ whiteSpace: "nowrap" }}>{(sort === 'ASC') ? ('Newest'):('Oldest')}</div>
               <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
             </div>
             {showSortDropdown && (
               <div className="admin-customer__header-dropdown-menu" style={{ marginTop: 8, position: 'absolute', top: '100%', left: '0', zIndex: '1', backgroundColor: '#ffffff', padding: '0.5rem', border: '1px solid #C2C8ED', borderRadius: '12px' }}>
                 <div className="custom-dropdown-menu__options">
-                  <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                    Id
+                  <Link href="#" onClick={() => handleSort('ASC')} className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                    Newest
                   </Link>
-                  <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                    Date
-                  </Link>
-                  <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                    Customer
+                  <Link href="#" onClick={() => handleSort('DESC')} className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                    Oldest
                   </Link>
                 </div>
               </div>
@@ -440,7 +453,7 @@ const DashboardTable = (props: DashboardTableProps) => {
             </tr>
           </thead>
           <tbody>
-            {props.dataRecentOrder.map((item, index) => (
+            {dataRecentOrder.map((item, index) => (
               <tr key={index} className="dashboard__data-list">
                 <td>{item.id_car_booking}</td>
                 <td>{item.created_at}</td>
