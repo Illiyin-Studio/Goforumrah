@@ -11,8 +11,55 @@ import { useState } from "react"
 import carImage from 'assets/images/car_details_image_2.png'
 import { useSession } from 'next-auth/react'
 import { callAPI } from '@/lib/axiosHelper'
+import moment from 'moment'
 
 export default function LocationManagement() {
+  const {data: session, status} = useSession()
+  const id_car_business = (status === 'authenticated' || session ? Number(session.user.id) : null)
+  const [dataEvents, setDataEvents] = useState([])
+  const [currentMonth, setCurrentMonth] = useState('');
+  const [dateSelect, setDateSelect] = useState(null)
+
+  const handleDatesSet = (arg) => {
+    const viewTitle = arg.view.title;
+    const formattedDate = moment(`${viewTitle}-01`, 'MMM YYYY-DD').format('YYYY-MM-DD');
+    setCurrentMonth(formattedDate);
+  }
+
+  console.log('Current Month: ', currentMonth);
+  
+
+  useEffect(()=> {
+    if (!id_car_business) return
+
+    const getDataCalender = async() => {
+      const {data, ok, error} = await callAPI('/car-business-dashboard/calendar', 'POST', {id_car_business: id_car_business, date: currentMonth}, true)
+      if (error) {
+        console.log(error);
+      }
+      if (ok && data) {
+        setDataEvents(data)
+      }
+    }
+
+    getDataCalender()
+
+  }, [currentMonth, id_car_business])
+  
+  console.log(dataEvents);
+
+  const dataEvent = dataEvents.filter(item => item.reservation > 0)
+  .map(item => ({
+    title: String(item.reservation), // Mengubah reservation menjadi string
+    date: item.date,
+    className: 'fc-custom-event-counter'
+  }));
+
+  const handleSelect = (start) => {
+    const date = moment(start).format('YYYY-MM-DD')
+    setDateSelect(date)
+  }
+
   return (
     <Layout>
       <div className="sticky-top">
@@ -25,9 +72,9 @@ export default function LocationManagement() {
             <div className="col">
               <div className='add-location__content-container'>
                 <div className="car-dashboard__content-form">
-                  <CustomFullCalendar />
+                  <CustomFullCalendar events={dataEvent} handleDatesSet={handleDatesSet} handleSelect={handleSelect}/>
                 </div>
-                <ReservationContent />
+                <ReservationContent dateSelect={dateSelect}/>
               </div>
             </div>
           </div>
@@ -53,18 +100,24 @@ const HeaderReservation = () => {
   )
 }
 
-const ReservationContent = () => {
-  const [showFilterDropdown, setShowFilterDropdown] = useState(false);
+const ReservationContent = ({dateSelect}) => {
+
   const {data: session, status} = useSession()
   const id_car_business = (status === 'authenticated' || session ? Number(session.user.id) : null)
+
+  const [showFilterDropdown, setShowFilterDropdown] = useState(false);
+  const [selectedDate, setSelectedDate] = useState('')
   console.log(id_car_business);
+  console.log('Date Select: ', dateSelect);
+  
 
   const [dataReservation, setDataReservation] = useState([])
   useEffect(()=> {
     if (!id_car_business) return
+    if (!dateSelect) return
 
     const getDataReservation = async() => {
-      const {data, ok, error} = await callAPI('/car-business-booking/show-booking', 'POST', {id_car_business: id_car_business}, true)
+      const {data, ok, error} = await callAPI('/car-business-dashboard/list-booking-calendar', 'POST', {id_car_business: id_car_business, date: dateSelect}, true)
       if (error) {
         console.log(error);
       }
@@ -72,16 +125,19 @@ const ReservationContent = () => {
         setDataReservation(data)
       }
     }
-
     getDataReservation()
 
-  }, [id_car_business])
+    const dateFormatted = moment(dateSelect, 'YYYY-MM-DD').format('DD MMM YYYY')
+    setSelectedDate(dateFormatted)
+
+  }, [dateSelect, id_car_business])
   
   console.log('Data Reservation: ', dataReservation);
   
   const handleFilterToggle = () => {
     setShowFilterDropdown(!showFilterDropdown);
   };
+
 
   return (
     <div className="car-reservation__content">
@@ -91,11 +147,11 @@ const ReservationContent = () => {
             <div className="car-reservation__date-caption">
               <p>Selected Date:</p>
               <SVGIcon src={Icons.Calendar} width={20} height={20} color="#1B1B1BF5" className='car-dashboard__svg-button' />
-              <span>10 Jan 2021</span>
+              <span>{selectedDate}</span>
             </div>
-            <div className="car-reservation__date-order">3 Order</div>
+            <div className="car-reservation__date-order">{dataReservation.length} Order</div>
           </div>
-          <div className="custom-dropdown">
+          {/* <div className="custom-dropdown">
             <div onClick={handleFilterToggle} className="custom-dropdown-toggle">
               <div style={{ whiteSpace: "nowrap" }}>All Location</div>
               <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
@@ -115,9 +171,10 @@ const ReservationContent = () => {
                 </div>
               </div>
             )}
-          </div>
+          </div> */}
         </div>
       </div>
+
       <div className="car-reservation__content-wrapper">
 
         {dataReservation.map((reservation, index) => (
@@ -129,7 +186,7 @@ const ReservationContent = () => {
                     <circle cx="7" cy="7" r="5" fill="white" stroke="#1CB78D" stroke-width="4" />
                   </svg>
                   <p className="car-reservation__caption-bold">{reservation.fullname}</p>
-                  <p className='car-reservation__caption-id--large'>0123456789</p>
+                  <p className='car-reservation__caption-id--large'>{reservation.id_car_booking}</p>
                 </div>
                 <div className="car-reservation__info">
                   <p className="car-reservation__info-danger">Car wasn’t picked up</p>
