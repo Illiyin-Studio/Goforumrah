@@ -26,9 +26,19 @@ const carDashboard = () => {
   const [companyOk, setCompanyOk] = useState(false)
   const [companyLoading, setCompanyLoading] = useState(true)
 
+  const [locationData, setLocationData] = useState(null)
+  const [locationOk, setLocationOk] = useState(false)
+  const [locationLoading, setLocationLoading] = useState(true)
+
+  const [fleetData, setFleetData] = useState(null)
+  const [fleetOk, setFleetOk] = useState(false)
+  const [fleetLoading, setFleetLoading] = useState(true)
+
   useEffect(() => {
     if (!id_car_business) return
     if (companyData) return
+    if (locationData) return
+    if (fleetData) return
 
     const fetchCompanyData = async () => {
       const { status, data, ok, error } = await callAPI('/car-business/details/show', 'POST', { "id_car_business": id_car_business }, true);
@@ -38,16 +48,47 @@ const carDashboard = () => {
       }
       setCompanyLoading(false)
     }
+
+    const fetchLocationData = async () => {
+      const { status, data, ok, error } = await callAPI('/car-business/location/show', 'POST', { "id_car_business": id_car_business }, true);
+      if (ok) {
+        setLocationData(data)
+        setLocationOk(ok)
+      }
+      setLocationLoading(false)
+    }
+
+    const fetchFleetData = async () => {
+      const { status, data, ok, error } = await callAPI('/car-business/fleet/show', 'POST', { "id_car_business": id_car_business }, true);
+      if (ok) {
+        setFleetData(data)
+        setFleetOk(ok)
+      }
+      setFleetLoading(false)
+    }
+
     fetchCompanyData()
+    fetchLocationData()
+    fetchFleetData()
+
   }, [id_car_business])
 
-  console.log('company data : ', companyData);
+  useEffect(() => {
+    // Check if all data is available and route if true
+    if (companyOk && locationOk && fleetOk) {
+      router.push('/business/car/setup')
+    }
+  }, [companyOk, locationOk, fleetOk, router])
 
-  if (companyLoading) {
+  if (companyLoading || locationLoading || fleetLoading) {
     return <div className="text-center">Loading...</div>
   }
 
-  if (companyOk) {
+  console.log('Company', companyData);
+  console.log('Location', locationData);
+  console.log('Fleet', fleetData);
+
+  if (companyOk && locationOk && fleetOk) {
     return (
       <Layout>
         <Navbar showHelp={false} hideAuthButtons={true} />
@@ -69,6 +110,7 @@ const carDashboard = () => {
                       <h3 className='car-dashboard__content-title-heading'>First let’s sort the basics</h3>
                       <div className="car-dashboard__step-card row">
                         <div className='col-xl-4 col-lg-4 col-md-12 col-sm-12'>
+                          {/* Check if company data is available make disable */}
                           {!companyData
                             ? <Link href={"/business/car/registration/company"}>
                               <div className="car-dashboard__step-card--page">
@@ -89,26 +131,46 @@ const carDashboard = () => {
                           }
                         </div>
                         <div className='col-xl-4 col-lg-4 col-md-12 col-sm-12'>
-                          <Link href={"/business/car/registration/location"}>
-                            <div className="car-dashboard__step-card--page">
+                          {/* Check if location data is available make disable */}
+                          {!locationData
+                            ? <Link href={"/business/car/registration/location"}>
+                              <div className="car-dashboard__step-card--page">
+                                <div className="car-dashboard__step-card--left">
+                                  <BlurPlaceholderImage className='' alt='image' src={iconMap} width={40} height={40} />
+                                  <p className='car-dashboard__step-card--title'>Add location</p>
+                                </div>
+                                <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
+                              </div>
+                            </Link>
+                            : <div className="car-dashboard__step-card--page">
                               <div className="car-dashboard__step-card--left">
-                                <BlurPlaceholderImage className='' alt='image' src={iconMap} width={40} height={40} />
+                                <BlurPlaceholderImage className='' alt='image' src={iconCheck} width={40} height={40} />
                                 <p className='car-dashboard__step-card--title'>Add location</p>
                               </div>
                               <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
                             </div>
-                          </Link>
+                          }
                         </div>
                         <div className='col-xl-4 col-lg-4 col-md-12 col-sm-12'>
-                          <Link href={"/business/car/registration/fleet"}>
-                            <div className="car-dashboard__step-card--page">
+                          {/* Check if fleet data is available make disable */}
+                          {!fleetData
+                            ? <Link href={"/business/car/registration/fleet"}>
+                              <div className="car-dashboard__step-card--page">
+                                <div className="car-dashboard__step-card--left">
+                                  <BlurPlaceholderImage className='' alt='image' src={iconCar} width={40} height={40} />
+                                  <p className='car-dashboard__step-card--title'>Add fleet</p>
+                                </div>
+                                <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
+                              </div>
+                            </Link>
+                            : <div className="car-dashboard__step-card--page">
                               <div className="car-dashboard__step-card--left">
-                                <BlurPlaceholderImage className='' alt='image' src={iconCar} width={40} height={40} />
+                                <BlurPlaceholderImage className='' alt='image' src={iconCheck} width={40} height={40} />
                                 <p className='car-dashboard__step-card--title'>Add fleet</p>
                               </div>
                               <BlurPlaceholderImage className='car-dashboard__step-card--link' alt='image' src={iconRight} width={24} height={24} />
                             </div>
-                          </Link>
+                          }
                         </div>
                       </div>
                     </div>
