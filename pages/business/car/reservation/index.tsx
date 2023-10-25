@@ -25,8 +25,6 @@ export default function LocationManagement() {
     const formattedDate = moment(`${viewTitle}-01`, 'MMM YYYY-DD').format('YYYY-MM-DD');
     setCurrentMonth(formattedDate);
   }
-
-  console.log('Current Month: ', currentMonth);
   
 
   useEffect(()=> {
@@ -108,7 +106,6 @@ const ReservationContent = ({dateSelect}) => {
   const [showFilterDropdown, setShowFilterDropdown] = useState(false);
   const [selectedDate, setSelectedDate] = useState('')
   console.log(id_car_business);
-  console.log('Date Select: ', dateSelect);
   
 
   const [dataReservation, setDataReservation] = useState([])
@@ -132,7 +129,6 @@ const ReservationContent = ({dateSelect}) => {
 
   }, [dateSelect, id_car_business])
   
-  console.log('Data Reservation: ', dataReservation);
   
   const handleFilterToggle = () => {
     setShowFilterDropdown(!showFilterDropdown);

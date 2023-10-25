@@ -17,7 +17,7 @@ export default function DashboardUser() {
 
   const {data: session, status} = useSession()
   const id_car_business = (status === 'authenticated' || session ? Number(session.user.id) : null)
-  console.log(id_car_business);
+
 
   const [dataOverview, setDataOverview] = useState({
     "new_reservation": false,
@@ -59,7 +59,6 @@ export default function DashboardUser() {
 
   }, [id_car_business])
 
-  console.log('Data Overview: ', dataOverview);
 
   return (
     <Layout>
@@ -346,8 +345,6 @@ const getChartData = (overviewData: any[]) => {
 const DashboardTable = () => {
   const {data: session, status} = useSession()
   const id_car_business = (status === 'authenticated' || session ? Number(session.user.id) : null)
-  console.log(id_car_business);
-
 
   const [dataRecentOrder, setDataRecentOrder] = useState([])
   const [sort, setSort] = useState('ASC')
@@ -374,12 +371,12 @@ const DashboardTable = () => {
 
   const handleFilterToggle = () => {
     setShowFilterDropdown(!showFilterDropdown);
-    setShowSortDropdown(false); // Menutup dropdown sort saat dropdown filter diklik
+    setShowSortDropdown(false);
   };
 
   const handleSortToggle = () => {
     setShowSortDropdown(!showSortDropdown);
-    setShowFilterDropdown(false); // Menutup dropdown filter saat dropdown sort diklik
+    setShowFilterDropdown(false);
   };
 
   const handleSort = (sort) => {
