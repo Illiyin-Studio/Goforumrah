@@ -76,8 +76,6 @@ const gettingPricing = () => {
                     <div className="car-finishing__content-form col-xl-8 col-lg-8 col-md-8 col-sm-12">
                       <p className="company-detail__content-title">Decide which vehicle you want to allocate</p>
                       <div className="goform-group">
-
-                        {carData.map}
                         <div className="car-finishing__fleet row">
                           <div className="car-finishing__fleet-content col-xl-5 col-lg-6 col-md-5 col-sm-5">
                             <BlurPlaceholderImage className='car-finishing__fleet-img' alt='image' src={carImage} width={48} height={48} />
