@@ -6,8 +6,13 @@ import BookingPayment from '@/components/pages/booking/book-transfer/payment'
 
 type WizardStep = 'details' | 'payment' | 'confirmation'
 
-const BookingCar = () => {
+interface BookingCarProps {
+  data: any;
+}
+
+const BookingCar = (props: BookingCarProps) => {
   const [activeStep, setActiveStep] = useState<WizardStep>('details')
+  const { data } = props
 
   const handleNextStep = () => {
     const nextSteps = {
