@@ -40,6 +40,16 @@ const gettingPricing = () => {
 
   console.log('CarData : ', carData);
 
+  const [formInput, setFormInput] = useState(null)
+
+  const onChangeData = (e) => {
+    setFormInput((prevState) => {
+      return { ...prevState, [e.target.name]: e.target.value }
+    })
+  }
+
+  // console.log(formInput)
+
 
   return (
     <Layout>
@@ -97,9 +107,9 @@ const gettingPricing = () => {
                                 <div className="goform-dollar" aria-expanded="false">$</div>
                                 <input type="number"
                                   placeholder='00.00'
-                                  // className={formInput?.input1 ? "car-finishing__pricing-form form-control has-value" : "car-finishing__pricing-form form-control"}
+                                  className={formInput?.input1 ? "car-finishing__pricing-form form-control has-value" : "car-finishing__pricing-form form-control"}
                                   aria-label="OnlinePricePerDay"
-                                  // onChange={onChangeData}
+                                  onChange={onChangeData}
                                   name="input1" />
                               </div>
                             </div>
@@ -107,7 +117,7 @@ const gettingPricing = () => {
                               <label htmlFor="OnlinePricePerDay" className="form-label goform-label">What we pay you</label>
                               <div className="car-finishing__pricing-content">
                                 <div className="car-finishing__pricing-text">$</div>
-                                {/* <div className={formInput?.input1 ? "car-finishing__pricing-text has-value" : "car-finishing__pricing-text"}>{formInput?.input1 || "00.00"}</div> */}
+                                <div className={formInput?.input1 ? "car-finishing__pricing-text has-value" : "car-finishing__pricing-text"}>{formInput?.input1 || "00.00"}</div>
                               </div>
                             </div>
                           </div>
