@@ -27,6 +27,13 @@ const allocateFleet = () => {
   })
 
   const [carForms, setCarForms] = useState([formData]);
+  let hasError = false
+
+  const [carError, setCarError] = useState({
+    total_carValidation: '',
+  })
+
+  const [errorMessage, setErrorMessage] = useState([]);
 
   useEffect(() => {
     if (!id_car_business) return
@@ -42,7 +49,7 @@ const allocateFleet = () => {
     }
 
     fetchCarData()
-  }, [])
+  }, [id_car_business])
 
   const onMutate = (e, index, fieldName, id_car_business_fleet) => {
     const { value } = e.target
@@ -56,19 +63,53 @@ const allocateFleet = () => {
       }
       return updatedCarForms;
     })
+
+    setErrorMessage((prevErrors) => {
+      const updatedErrors = [...prevErrors];
+      updatedErrors[index] = { ...updatedErrors[index], [`${fieldName}Validation`]: '' };
+      return updatedErrors;
+    });
   }
 
   const onSubmit = async (e) => {
     e.preventDefault();
     console.log('Car Forms : ', carForms);
 
+    const newErrorMessage = [];
+
     for (let i = 0; i < carForms.length; i++) {
-      const { ok, error } = await callAPI('/car-business/allocate-fleet', 'POST', carForms[i], true)
-      if (ok) {
-        console.log('Success');
+      if (carForms[i].total_car === '') {
+        newErrorMessage[i] = { ...newErrorMessage[i], total_carValidation: 'Total car is required' };
+        hasError = true;
+      } else {
+        newErrorMessage[i] = { ...newErrorMessage[i], total_carValidation: '' };
       }
+
+      // Set the error messages for this form
+      setErrorMessage((prevErrors) => {
+        const updatedErrors = [...prevErrors];
+        updatedErrors[i] = newErrorMessage[i];
+        return updatedErrors;
+      });
     }
-    router.push('/business/car/setup');
+
+    if (!hasError) {
+      hasError = false
+    }
+
+    if (!hasError) {
+      for (let i = 0; i < carForms.length; i++) {
+        try {
+          const { ok, error } = await callAPI('/car-business/allocate-fleet', 'POST', carForms[i], true)
+          if (ok) {
+            console.log('Success');
+          }
+        } catch (error) {
+          console.log(error);
+        }
+      }
+      router.push('/business/car/setup');
+    }
   }
 
   if (carLoading) {
@@ -137,19 +178,23 @@ const allocateFleet = () => {
                               <div className='car-finishing__content-label  col-xl-7 col-lg-6 col-md-7 col-sm-7'>
                                 <label htmlFor="total_car" className="form-label goform-label">Total Car</label>
                                 <input type="text" placeholder='Total car' className="form-control goform-input" id="total_car" aria-describedby="total_carHelp"
-                                  onChange={(e) => onMutate(e, index, "total_car", car.id_car_business_fleet)}
+                                  onChange={(e) => {
+                                    onMutate(e, index, "total_car", car.id_car_business_fleet)
+                                  }}
                                 />
+                              </div>
+                              <div className="form-control-message form-control-message--error">
+                                {errorMessage[index]?.total_carValidation}
                               </div>
                             </div>
                           ))}
-
                         </div>
                       </div>
                       <div className="col-xl-4 col-lg-4 col-md-4 col-sm-0"></div>
                       <div className='col-xl-8 col-lg-8 col-md-8 col-sm-12 hotel-registration__button-list hotel-registration__button-list--payment'>
                         <div className='hotel-registration__button-list-group'>
                           <button className='button goform-button goform-button--outline-green goform-button--large-text hotel-registration__button-list-item hotel-registration__button-list-item'>Save & Close</button>
-                          <button className='button goform-button goform-button--fill-green goform-button--large-text hotel-registration__button-list-item'>Complete</button>
+                          <button type='submit' className='button goform-button goform-button--fill-green goform-button--large-text hotel-registration__button-list-item'>Complete</button>
                         </div>
                       </div>
                     </div>
