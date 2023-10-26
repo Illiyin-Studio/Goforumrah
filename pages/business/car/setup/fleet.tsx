@@ -85,10 +85,10 @@ const allocateFleet = () => {
         <header>
           <div className="car-dashboard__header">
             <div className="container car-dashboard__content-header">
-              <Link href={"/business/car/setup"}>
+              <Link href={"/business/car/setup"} className='car-dashboard__content-header car-dashboard__content-header--link'>
                 <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
+                <h4 className='car-dashboard__content-title-heading'>Getting your pricing</h4>
               </Link>
-              <h4 className='car-dashboard__content-title-heading'>Allocate your fleet</h4>
             </div>
           </div>
         </header>

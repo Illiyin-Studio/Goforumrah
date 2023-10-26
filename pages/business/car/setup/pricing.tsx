@@ -25,7 +25,7 @@ const GettingPricing = () => {
       <header>
         <div className="car-dashboard__header">
           <div className="container car-dashboard__content-header">
-            <Link href={"/business/car/setup/"}>
+            <Link href={"/business/car/setup"} className='car-dashboard__content-header car-dashboard__content-header--link'>
               <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
               <h4 className='car-dashboard__content-title-heading'>Getting your pricing</h4>
             </Link>
@@ -166,7 +166,7 @@ const GettingPricing = () => {
                         </div>
                       </div>
                     </div>
-                    <div className='col-xl-8 col-lg-8 col-md-8 col-sm-12 hotel-registration__button-list hotel-registration__button-list--payment'>
+                    <div className='col-xl-12 col-lg-12 col-md-12 col-sm-12 hotel-registration__button-list hotel-registration__button-list--payment'>
                       <div className='hotel-registration__button-list-group'>
                         <button className='button goform-button goform-button--outline-green goform-button--large-text hotel-registration__button-list-item hotel-registration__button-list-item'>Save & Close</button>
                         <button className='button goform-button goform-button--fill-green goform-button--large-text hotel-registration__button-list-item'>Complete</button>
