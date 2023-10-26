@@ -6,7 +6,7 @@ import BookingPayment from '@/components/pages/booking/book-transfer/payment'
 
 type WizardStep = 'details' | 'payment' | 'confirmation'
 
-const BookingFlights = () => {
+const BookingCar = () => {
   const [activeStep, setActiveStep] = useState<WizardStep>('details')
 
   const handleNextStep = () => {
@@ -47,4 +47,4 @@ const BookingFlights = () => {
   )
 }
 
-export default BookingFlights
+export default BookingCar
