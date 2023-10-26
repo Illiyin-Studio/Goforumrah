@@ -1,5 +1,6 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import Layout from '@/components/layout'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Navbar from '@/components/layout/navbar'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import iconCheck from 'assets/images/icon_check_soft.svg'
@@ -7,18 +8,39 @@ import arrowLeft from 'assets/images/arrow_left_green.svg'
 import iconInfo from 'assets/images/alert_info.svg'
 import carImage from 'assets/images/car_details_image_2.png'
 import Link from 'next/link';
+import { useRouter } from 'next/router'
+import { useSession } from 'next-auth/react'
+import { callAPI } from '@/lib/axiosHelper'
 
-const GettingPricing = () => {
+const gettingPricing = () => {
 
-  const [formInput, setFormInput] = useState(null)
+  const router = useRouter()
+  const { data: session, status } = useSession();
+  const id_car_business = (status === 'authenticated' || session) ? Number(session.user.id) : null
 
-  const onChangeData = (e) => {
-    setFormInput((prevState) => {
-      return { ...prevState, [e.target.name]: e.target.value }
-    })
-  }
+  const [carData, setCarData] = useState(null)
+  const [carLoading, setCarLoading] = useState(true)
+  const [carOk, setCarOk] = useState(null)
 
-  // console.log(formInput)
+  useEffect(() => {
+    if (!id_car_business) return
+    if (carData) return
+
+    const fetchCarData = async () => {
+      const { status, data, ok, error } = await callAPI('/car-business/fleet/show', 'POST', { "id_car_business": id_car_business }, true);
+      if (ok) {
+        setCarData(data)
+      }
+      setCarOk(ok)
+      setCarLoading(false)
+    }
+
+    fetchCarData()
+  }, [id_car_business])
+
+  console.log('CarData : ', carData);
+
+
   return (
     <Layout>
       <Navbar showHelp={false} hideAuthButtons={true} />
@@ -75,9 +97,9 @@ const GettingPricing = () => {
                                 <div className="goform-dollar" aria-expanded="false">$</div>
                                 <input type="number"
                                   placeholder='00.00'
-                                  className={formInput?.input1 ? "car-finishing__pricing-form form-control has-value" : "car-finishing__pricing-form form-control"}
+                                  // className={formInput?.input1 ? "car-finishing__pricing-form form-control has-value" : "car-finishing__pricing-form form-control"}
                                   aria-label="OnlinePricePerDay"
-                                  onChange={onChangeData}
+                                  // onChange={onChangeData}
                                   name="input1" />
                               </div>
                             </div>
@@ -85,81 +107,7 @@ const GettingPricing = () => {
                               <label htmlFor="OnlinePricePerDay" className="form-label goform-label">What we pay you</label>
                               <div className="car-finishing__pricing-content">
                                 <div className="car-finishing__pricing-text">$</div>
-                                <div className={formInput?.input1 ? "car-finishing__pricing-text has-value" : "car-finishing__pricing-text"}>{formInput?.input1 || "00.00"}</div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="car-finishing__fleet row">
-                          <div className="car-finishing__fleet-content col-xl-5 col-lg-6 col-md-5 col-sm-5">
-                            <BlurPlaceholderImage className='car-finishing__fleet-img' alt='image' src={carImage} width={48} height={48} />
-                            <div className="car-finishing__fleet-text">
-                              <p className="car-finishing__content-caption car-finishing__content-caption--bold">BMW 1 Series</p>
-                              <div className="car-finishing__fleet-info">
-                                <div className="car-finishing__fleet-info--left">
-                                  <p className='car-finishing__fleet-caption'>1 1 6i 5dr</p>
-                                  <div className="car-finishing__fleet-elipse"></div>
-                                </div>
-                                <p className="car-finishing__fleet-caption">Automatic</p>
-                              </div>
-                            </div>
-                          </div>
-                          <div className='col-xl-7 col-lg-6 col-md-7 col-sm-7 row car-finishing__pricing-wrapper'>
-                            <div className="col-xl-6 col-lg-12 col-md-12 col-sm-12">
-                              <label htmlFor="OnlinePricePerDay" className="form-label goform-label">Online Price per day</label>
-                              <div className="input-group goform-dropdown-phone">
-                                <div className="goform-dollar" aria-expanded="false">$</div>
-                                <input
-                                  type="number"
-                                  onChange={onChangeData}
-                                  name="input2"
-                                  placeholder='00.00'
-                                  className={formInput?.input2 ? "car-finishing__pricing-form form-control has-value" : "car-finishing__pricing-form form-control"}
-                                  aria-label="OnlinePricePerDay" />
-                              </div>
-                            </div>
-                            <div className="col-xl-6 col-lg-12 col-md-12 col-sm-12">
-                              <label htmlFor="OnlinePricePerDay" className="form-label goform-label">What we pay you</label>
-                              <div className="car-finishing__pricing-content">
-                                <div className="car-finishing__pricing-text">$</div>
-                                <div className={formInput?.input2 ? "car-finishing__pricing-text has-value" : "car-finishing__pricing-text"}>{formInput?.input2 || "00.00"}</div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="car-finishing__fleet row">
-                          <div className="car-finishing__fleet-content col-xl-5 col-lg-6 col-md-5 col-sm-5">
-                            <BlurPlaceholderImage className='car-finishing__fleet-img' alt='image' src={carImage} width={48} height={48} />
-                            <div className="car-finishing__fleet-text">
-                              <p className="car-finishing__content-caption car-finishing__content-caption--bold">BMW 1 Series</p>
-                              <div className="car-finishing__fleet-info">
-                                <div className="car-finishing__fleet-info--left">
-                                  <p className='car-finishing__fleet-caption'>1 1 6i 5dr</p>
-                                  <div className="car-finishing__fleet-elipse"></div>
-                                </div>
-                                <p className="car-finishing__fleet-caption">Automatic</p>
-                              </div>
-                            </div>
-                          </div>
-                          <div className='col-xl-7 col-lg-6 col-md-7 col-sm-7 row car-finishing__pricing-wrapper'>
-                            <div className="col-xl-6 col-lg-12 col-md-12 col-sm-12">
-                              <label htmlFor="OnlinePricePerDay" className="form-label goform-label">Online Price per day</label>
-                              <div className="input-group goform-dropdown-phone">
-                                <div className="goform-dollar" aria-expanded="false">$</div>
-                                <input
-                                  type="number"
-                                  name="input3"
-                                  placeholder='00.00'
-                                  className={formInput?.input3 ? "car-finishing__pricing-form form-control has-value" : "car-finishing__pricing-form form-control"}
-                                  aria-label="OnlinePricePerDay"
-                                  onChange={onChangeData} />
-                              </div>
-                            </div>
-                            <div className="col-xl-6 col-lg-12 col-md-12 col-sm-12">
-                              <label htmlFor="OnlinePricePerDay" className="form-label goform-label">What we pay you</label>
-                              <div className="car-finishing__pricing-content">
-                                <div className="car-finishing__pricing-text">$</div>
-                                <div className={formInput?.input3 ? "car-finishing__pricing-text has-value" : "car-finishing__pricing-text"}>{formInput?.input3 || "00.00"}</div>
+                                {/* <div className={formInput?.input1 ? "car-finishing__pricing-text has-value" : "car-finishing__pricing-text"}>{formInput?.input1 || "00.00"}</div> */}
                               </div>
                             </div>
                           </div>
@@ -183,4 +131,4 @@ const GettingPricing = () => {
   )
 }
 
-export default GettingPricing
+export default gettingPricing
