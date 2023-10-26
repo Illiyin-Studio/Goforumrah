@@ -1116,4 +1116,70 @@
     }
   }
 
+  &__invoice {
+    display: flex;
+    flex-direction: column;
+    gap: toRem(100);
+    padding: toRem(24);
+    width: 100%;
+  }
+
+  &__invoice-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+
+    &--payment {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+
+      span {
+        font-weight: $font-weight-semibold;
+        color: $neutral-primary;
+        font-size: $font-size-xl;
+      }
+    }
+
+    &--customer {
+      display:flex;
+      justify-content: space-around;
+    
+      span {
+          font-weight: $font-weight-semibold;
+          color: $neutral-primary;
+          font-size: $font-size-xl;
+        }
+    }
+
+      span {
+        font-weight: $font-weight-semibold;
+        color: $neutral-primary;
+        font-size: $font-size-xl;
+      }
+
+  }
+
+  &__invoice-header {
+    background-color: $blue-whale-01;
+    color: $white;
+    padding: toRem(24);
+
+    &--customer {
+      display: flex;
+      justify-content: space-around;
+    }
+  }
+
+  &__invoice-header-title {
+    color: $white;
+  }
+
+}
+
+
+@media screen {
+  .booking-hotel__invoice {
+    display: none;
+  }
 }

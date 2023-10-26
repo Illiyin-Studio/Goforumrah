@@ -113,7 +113,7 @@ const BookingHotelDetails = (props) => {
             {personalAndHotelData && (
               <>
                 <Utterance personalAndHotelData={personalAndHotelData} isStatusCompleted={isStatusCompleted} />
-                {!isStatusCompleted && <TicketCombo />}
+                {/* {!isStatusCompleted && <TicketCombo />} */}
                 <Payment personalAndHotelData={personalAndHotelData} />
                 <HotelDetail personalAndHotelData={personalAndHotelData} />
               </>
@@ -207,7 +207,8 @@ const Payment = (props: personalAndHotelDataProps) => {
           <p className="cancelation__payment-total-text">Total payment</p>
           <h5>$ {hotelData?.price_amount}</h5>
         </div>
-        <Link className="cancelation__payment-link" href="#">Show More</Link>
+        {/* This content is unavailable For a moment */}
+        {/* <Link className="cancelation__payment-link" href="#">Show More</Link> */}
       </div>
     </div>
   )
@@ -300,10 +301,10 @@ const HotelDetail = (props: personalAndHotelDataProps) => {
             <div className="cancelation__hotel-location-map">
               <BlurPlaceholderImage src={locationMapImage} alt="Trending City" width={240} height={117} />
               <div className="cancelation__hotel-location-overlay"></div>
-              <button className="cancelation__hotel-location-button btn btn-sm btn-success">
+              <Link href={`https://www.google.com/maps?q=${hotelData?.hotel?.street_address}`} target='_blank' className="cancelation__hotel-location-button btn btn-sm btn-success">
                 <SVGIcon src={Icons.Upload} width={20} height={20} />
                 Show Map
-              </button>
+              </Link>
             </div>
             <div className="cancelation__hotel-location-text">
               <p className="cancelation__hotel-location-name">{hotelData?.hotel?.city}, {hotelData?.hotel?.country}</p>
@@ -343,7 +344,9 @@ const HotelDetail = (props: personalAndHotelDataProps) => {
 const HotelManage = (props: idHotelBookingProps & personalAndHotelDataProps) => {
   const personalData = props.personalAndHotelData?.personalData;
   const hotelData = props.personalAndHotelData?.hotelData;
+
   return (
+    /* confirmation from Mas Fahmi, managing bookings is left for now*/
     <div className="cancelation__flight border-0">
       <p className="cancelation__card-title">Manage your Booking</p>
       <div>
