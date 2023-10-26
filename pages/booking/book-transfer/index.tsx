@@ -21,38 +21,38 @@ const Booking = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const { id : id_car_business_fleet, checkin, checkout} = router.query;
-  console.log("id_car_business_fleet : ", id_car_business_fleet);
-  console.log("checkin : ", checkin);
-  console.log("checkout : ", checkout);
+  // console.log("id_car_business_fleet : ", id_car_business_fleet);
+  // console.log("checkin : ", checkin);
+  // console.log("checkout : ", checkout);
   
   if (session.status === "unauthenticated") {
     router.push(`/car/detail?id=${id_car_business_fleet}&checkin=${checkin}&checkout=${checkout}&status=unauthenticated`);  
   }
 
-  useEffect(() => {
-    if(data) return
+  // useEffect(() => {
+  //   if(data) return
 
-    const fetchData = async () => {
+  //   const fetchData = async () => {
         
-      const payload = {
-        id_car_business_fleet: id_car_business_fleet,
-        pickup_date_time: checkin,
-        dropoff_date_time: checkout,
-      };
-      try {
-        const { status, data, ok, error } = await callAPI('/car-business-booking/car-details', 'POST', payload, true);
-        console.log(status, data, ok, error);
-        setData(data)
-        setLoading(false)
-      } catch (error) {
-        return {
-          notFound: true,
-        };
-      }
-    }
+  //     const payload = {
+  //       id_car_business_fleet: id_car_business_fleet,
+  //       pickup_date_time: checkin,
+  //       dropoff_date_time: checkout,
+  //     };
+  //     try {
+  //       const { status, data, ok, error } = await callAPI('/car-business-booking/car-details', 'POST', payload, true);
+  //       console.log(status, data, ok, error);
+  //       setData(data)
+  //       setLoading(false)
+  //     } catch (error) {
+  //       return {
+  //         notFound: true,
+  //       };
+  //     }
+  //   }
 
-    fetchData();
-  }, []); // Trigger the fetch when the currentPage changes
+  //   fetchData();
+  // }, []); // Trigger the fetch when the currentPage changes
 
   return (
     <Layout>

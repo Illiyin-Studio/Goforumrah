@@ -7,6 +7,7 @@ import BannerInfo from '@/components/pages/home/bannerInfo'
 
 interface IProps {
   handleNextStep: () => void
+  data?: any
 }
 
 const BookingPayment = (props: IProps) => {
