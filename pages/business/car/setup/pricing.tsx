@@ -31,11 +31,12 @@ const gettingPricing = () => {
   })
 
   const [carForms, setCarForms] = useState([formData]);
-  let hasError = false
+
   const [carError, setCarError] = useState({
     priceValidation: '',
   })
 
+  let hasError = false
   const [errorMessage, setErrorMessage] = useState([]);
 
   useEffect(() => {
@@ -46,6 +47,11 @@ const gettingPricing = () => {
       const { status, data, ok, error } = await callAPI('/car-business/fleet/show', 'POST', { "id_car_business": id_car_business }, true);
       if (ok) {
         setCarData(data)
+        const newData = data.map((car) => ({
+          id_car_business_fleet: car.id_car_business_fleet,
+          price: ""
+        }))
+        setCarForms(newData)
       }
       setCarOk(ok)
       setCarLoading(false)
