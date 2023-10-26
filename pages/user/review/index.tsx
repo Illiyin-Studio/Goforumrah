@@ -225,8 +225,40 @@ const ManageReview = (props: ManageReviewProps) => {
     hotel_review: data.hotel_review
   }));
 
+  console.log("ManageReview : ", props.hotelData)
+  console.log("managesHotel ManageReview : ", managesHotel)
+
   const [idHotelBooking, setIdHotelBooking] = useState<any | null>(null); // State to store selected booking
   const [idCustomer, setIdCustomer] = useState<any | null>(null); // State to store selected booking
+
+
+  const starRating = managesHotel?.hotel_review?.star;
+  let stars = [];
+  if (starRating >= 1) {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
+  } else {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
+  }
+  if (starRating >= 2) {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
+  } else {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
+  }
+  if (starRating >= 3) {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
+  } else {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
+  }
+  if (starRating >= 4) {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
+  } else {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
+  }
+  if (starRating >= 5) {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
+  } else {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
+  }
 
   return (
     <div className="manage-review__content-list">
@@ -279,7 +311,8 @@ const ManageReview = (props: ManageReviewProps) => {
                       >Write Review</button>
                       : <div style={{ display: 'flex' }}>
                         {Array.from({ length: data.hotel_review.star }, (_, index) => (
-                          <SVGIcon key={index} src={Icons.StarOutline} width={24} height={24} />
+                          <SVGIcon key={index} src={Icons.Star} width={24} height={24} color="#EECA32" />
+                          // <SVGIcon key={index} src={Icons.StarOutline} width={24} height={24} />
                         ))}
                       </div>
                     }
