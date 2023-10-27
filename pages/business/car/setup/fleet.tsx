@@ -43,6 +43,11 @@ const allocateFleet = () => {
       const { status, data, ok, error } = await callAPI('/car-business/fleet/show', 'POST', { "id_car_business": id_car_business }, true);
       if (ok) {
         setCarData(data)
+        const newData = data.map((car) => ({
+          id_car_business_fleet: car.id_car_business_fleet,
+          total_car: ""
+        }))
+        setCarForms(newData)
       }
       setCarOk(ok)
       setCarLoading(false)

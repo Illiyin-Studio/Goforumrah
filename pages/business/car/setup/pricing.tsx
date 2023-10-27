@@ -117,10 +117,10 @@ const gettingPricing = () => {
     if (!hasError) {
       for (let i = 0; i < carForms.length; i++) {
         try {
-          // const { ok, error } = await callAPI('/car-business/allocate-fleet', 'POST', carForms[i], true)
-          // if (ok) {
-          //   console.log('Success');
-          // }
+          const { ok, error } = await callAPI('/car-business/allocate-fleet', 'POST', carForms[i], true)
+          if (ok) {
+            console.log('Success');
+          }
         } catch (error) {
           console.log(error);
         }
