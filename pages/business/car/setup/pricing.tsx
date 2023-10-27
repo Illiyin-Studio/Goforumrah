@@ -40,6 +40,16 @@ const gettingPricing = () => {
 
   console.log('CarData : ', carData);
 
+  const [formInput, setFormInput] = useState(null)
+
+  const onChangeData = (e) => {
+    setFormInput((prevState) => {
+      return { ...prevState, [e.target.name]: e.target.value }
+    })
+  }
+
+  // console.log(formInput)
+
 
   return (
     <Layout>
@@ -47,7 +57,7 @@ const gettingPricing = () => {
       <header>
         <div className="car-dashboard__header">
           <div className="container car-dashboard__content-header">
-            <Link href={"/business/car/setup/"}>
+            <Link href={"/business/car/setup"} className='car-dashboard__content-header car-dashboard__content-header--link'>
               <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
               <h4 className='car-dashboard__content-title-heading'>Getting your pricing</h4>
             </Link>
@@ -97,9 +107,9 @@ const gettingPricing = () => {
                                 <div className="goform-dollar" aria-expanded="false">$</div>
                                 <input type="number"
                                   placeholder='00.00'
-                                  // className={formInput?.input1 ? "car-finishing__pricing-form form-control has-value" : "car-finishing__pricing-form form-control"}
+                                  className={formInput?.input1 ? "car-finishing__pricing-form form-control has-value" : "car-finishing__pricing-form form-control"}
                                   aria-label="OnlinePricePerDay"
-                                  // onChange={onChangeData}
+                                  onChange={onChangeData}
                                   name="input1" />
                               </div>
                             </div>
@@ -107,14 +117,14 @@ const gettingPricing = () => {
                               <label htmlFor="OnlinePricePerDay" className="form-label goform-label">What we pay you</label>
                               <div className="car-finishing__pricing-content">
                                 <div className="car-finishing__pricing-text">$</div>
-                                {/* <div className={formInput?.input1 ? "car-finishing__pricing-text has-value" : "car-finishing__pricing-text"}>{formInput?.input1 || "00.00"}</div> */}
+                                <div className={formInput?.input1 ? "car-finishing__pricing-text has-value" : "car-finishing__pricing-text"}>{formInput?.input1 || "00.00"}</div>
                               </div>
                             </div>
                           </div>
                         </div>
                       </div>
                     </div>
-                    <div className='col-xl-8 col-lg-8 col-md-8 col-sm-12 hotel-registration__button-list hotel-registration__button-list--payment'>
+                    <div className='col-xl-12 col-lg-12 col-md-12 col-sm-12 hotel-registration__button-list hotel-registration__button-list--payment'>
                       <div className='hotel-registration__button-list-group'>
                         <button className='button goform-button goform-button--outline-green goform-button--large-text hotel-registration__button-list-item hotel-registration__button-list-item'>Save & Close</button>
                         <button className='button goform-button goform-button--fill-green goform-button--large-text hotel-registration__button-list-item'>Complete</button>

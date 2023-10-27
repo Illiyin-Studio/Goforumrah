@@ -43,8 +43,8 @@ const SearchHotel = ({ }: IProps) => {
     room_facilities: [],
     property_type: []
   })
-  const { data: starRatings }: { data: { rating: string | number, many_hotels: number }[] } = useFetch('/hotel/filters/star-rating', 'POST')
-  const { data: regions }: { data: { region: string, many_hotels: number }[] } = useFetch('/hotel/filters/region', 'POST')
+  const { data: starRatings }: { data: { rating: string | number, many_hotels: number }[] } = useFetch('/hotel/filters/star-rating', 'POST', { city: search })
+  const { data: regions }: { data: { region: string, many_hotels: number }[] } = useFetch('/hotel/filters/region', 'POST', { city: search })
   const [data, setData] = useState<Hotel[]>([])
   const [totalData, setTotalData] = useState<number>(0)
   const [currentPage, setCurrentPage] = useState<number>(1)
@@ -126,7 +126,8 @@ const SearchHotel = ({ }: IProps) => {
   useEffect(() => {
     loadHotels()
   }, [search, filters, currentPage])
-  console.log(data);
+
+
   return (
     <main className="search-hotel">
       <div className="search-hotel__header-form">
@@ -398,97 +399,100 @@ const HeaderFilters = (props: {
                 </DropdownMenu>
               </div>
             )}
-            <div className="custom-dropdown">
-              <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
-                <SVGIcon src={Icons.ThumbsUp} width={20} height={20} />
-                <div>Review</div>
-                <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+            {/* 
+              //TODO: Implement this review filter when the API is ready
+              <div className="custom-dropdown">
+                <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
+                  <SVGIcon src={Icons.ThumbsUp} width={20} height={20} />
+                  <div>Review</div>
+                  <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+                </div>
+                <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="search-hotel__filter-dropdown-menu" style={{ marginTop: 28, width: 396 }}>
+                  <div className="custom-dropdown-menu__header">
+                    <div className="custom-dropdown-menu__title">Review</div>
+                    <div onClick={() => { }} className="link-green-01 fw-bold" style={{ cursor: 'pointer' }}>Reset</div>
+                  </div>
+                  <div className="custom-dropdown-menu__options">
+                    <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
+                      <div className="form-check">
+                        <input type="checkbox" id="review-rating-5" className="form-check-input" />
+                        <label htmlFor="review-rating-5" className="form-check-label">
+                          <div className="d-flex flex-row align-items-center">
+                            <div className="d-flex gap-1 flex-row align-items-center me-2">
+                              <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
+                              <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
+                              <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
+                              <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
+                              <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
+                              <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
+                            </div>
+                            <span className="text-neutral-subtle fw-normal">(90 Property)</span>
+                          </div>
+                        </label>
+                      </div>
+                    </div>
+                    <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
+                      <div className="form-check">
+                        <input type="checkbox" id="review-rating-4" className="form-check-input" />
+                        <label htmlFor="review-rating-4" className="form-check-label">
+                          <div className="d-flex flex-row align-items-center">
+                            <div className="d-flex gap-1 flex-row align-items-center me-2">
+                              <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
+                              <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
+                              <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
+                              <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
+                            </div>
+                            <span className="text-neutral-subtle fw-normal">(90 Property)</span>
+                          </div>
+                        </label>
+                      </div>
+                    </div>
+                    <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
+                      <div className="form-check">
+                        <input type="checkbox" id="review-rating-3" className="form-check-input" />
+                        <label htmlFor="review-rating-3" className="form-check-label">
+                          <div className="d-flex flex-row align-items-center">
+                            <div className="d-flex gap-1 flex-row align-items-center me-2">
+                              <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
+                              <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
+                              <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
+                            </div>
+                            <span className="text-neutral-subtle fw-normal">(90 Property)</span>
+                          </div>
+                        </label>
+                      </div>
+                    </div>
+                    <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
+                      <div className="form-check">
+                        <input type="checkbox" id="review-rating-2" className="form-check-input" />
+                        <label htmlFor="review-rating-2" className="form-check-label">
+                          <div className="d-flex flex-row align-items-center">
+                            <div className="d-flex gap-1 flex-row align-items-center me-2">
+                              <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
+                              <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
+                            </div>
+                            <span className="text-neutral-subtle fw-normal">(90 Property)</span>
+                          </div>
+                        </label>
+                      </div>
+                    </div>
+                    <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
+                      <div className="form-check">
+                        <input type="checkbox" id="review-rating-1" className="form-check-input" />
+                        <label htmlFor="review-rating-1" className="form-check-label">
+                          <div className="d-flex flex-row align-items-center">
+                            <div className="d-flex gap-1 flex-row align-items-center me-2">
+                              <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
+                            </div>
+                            <span className="text-neutral-subtle fw-normal">(90 Property)</span>
+                          </div>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </DropdownMenu>
               </div>
-              <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="search-hotel__filter-dropdown-menu" style={{ marginTop: 28, width: 396 }}>
-                <div className="custom-dropdown-menu__header">
-                  <div className="custom-dropdown-menu__title">Review</div>
-                  <div onClick={() => { }} className="link-green-01 fw-bold" style={{ cursor: 'pointer' }}>Reset</div>
-                </div>
-                <div className="custom-dropdown-menu__options">
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="form-check">
-                      <input type="checkbox" id="review-rating-5" className="form-check-input" />
-                      <label htmlFor="review-rating-5" className="form-check-label">
-                        <div className="d-flex flex-row align-items-center">
-                          <div className="d-flex gap-1 flex-row align-items-center me-2">
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                          </div>
-                          <span className="text-neutral-subtle fw-normal">(90 Property)</span>
-                        </div>
-                      </label>
-                    </div>
-                  </div>
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="form-check">
-                      <input type="checkbox" id="review-rating-4" className="form-check-input" />
-                      <label htmlFor="review-rating-4" className="form-check-label">
-                        <div className="d-flex flex-row align-items-center">
-                          <div className="d-flex gap-1 flex-row align-items-center me-2">
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                          </div>
-                          <span className="text-neutral-subtle fw-normal">(90 Property)</span>
-                        </div>
-                      </label>
-                    </div>
-                  </div>
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="form-check">
-                      <input type="checkbox" id="review-rating-3" className="form-check-input" />
-                      <label htmlFor="review-rating-3" className="form-check-label">
-                        <div className="d-flex flex-row align-items-center">
-                          <div className="d-flex gap-1 flex-row align-items-center me-2">
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                          </div>
-                          <span className="text-neutral-subtle fw-normal">(90 Property)</span>
-                        </div>
-                      </label>
-                    </div>
-                  </div>
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="form-check">
-                      <input type="checkbox" id="review-rating-2" className="form-check-input" />
-                      <label htmlFor="review-rating-2" className="form-check-label">
-                        <div className="d-flex flex-row align-items-center">
-                          <div className="d-flex gap-1 flex-row align-items-center me-2">
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                          </div>
-                          <span className="text-neutral-subtle fw-normal">(90 Property)</span>
-                        </div>
-                      </label>
-                    </div>
-                  </div>
-                  <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly custom-dropdown-menu__option--border">
-                    <div className="form-check">
-                      <input type="checkbox" id="review-rating-1" className="form-check-input" />
-                      <label htmlFor="review-rating-1" className="form-check-label">
-                        <div className="d-flex flex-row align-items-center">
-                          <div className="d-flex gap-1 flex-row align-items-center me-2">
-                            <SVGIcon src={Icons.Star} width={16} height={16} color="#EECA32" />
-                          </div>
-                          <span className="text-neutral-subtle fw-normal">(90 Property)</span>
-                        </div>
-                      </label>
-                    </div>
-                  </div>
-                </div>
-              </DropdownMenu>
-            </div>
+             */}
             <div className="custom-dropdown">
               <div onClick={() => setShowMoreFilterDropdown(true)} className="custom-dropdown-toggle">
                 <SVGIcon src={Icons.Sliders} width={20} height={20} />

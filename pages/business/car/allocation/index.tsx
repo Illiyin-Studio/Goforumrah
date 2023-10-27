@@ -385,6 +385,38 @@ const ContentReservation = () => {
 }
 
 const SidebarOffcanvas = () => {
+  const [showDateDropdown, setShowDateDropdown] = useState<boolean>(false)
+  const [showEndDateDropdown, setShowEndDateDropdown] = useState<boolean>(false)
+
+  const [departureOnly, setDepartureOnly] = useState<Date>(null)
+  const [departureEndOnly, setDepartureEndOnly] = useState<Date>(null)
+
+
+
+  // Handle date, month change
+  const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const months = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+  ];
+  const shortenedMoths = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+  ]
+
+
+  // Current day in a month
+  const getDaysInMonth = (year, month) => {
+    return new Date(year, month + 1, 0).getDate();
+  };
+
+  const currentDate = new Date();
+  const year = currentDate.getFullYear();
+  const month = currentDate.getMonth();
+  const day = currentDate.getDay();
+  const date = currentDate.getDate();
+  const formatedDay = days[day] + ', ' + shortenedMoths[month] + ' ' + date;
+
+  const daysInMonth = getDaysInMonth(year, month);
 
   const [showFilterDropdown, setShowFilterDropdown] = useState(false);
   const [showSortDropdown, setShowSortDropdown] = useState(false);
@@ -440,34 +472,42 @@ const SidebarOffcanvas = () => {
               <div className="allocation-car__content-label">
                 <p className="allocation-car__caption--semibold">Start date</p>
                 <div className="custom-dropdown">
-                  <div onClick={handleStartToggle} className="custom-dropdown-toggle custom-dropdown-toggle--reservation">
-                    <div style={{ whiteSpace: "nowrap" }}>22 Nov 2022</div>
+                  <div onClick={() => setShowDateDropdown(true)} className="custom-dropdown-toggle custom-dropdown-toggle--reservation">
+                    <div style={{ whiteSpace: 'nowrap' }}>{departureOnly ? moment(departureOnly).format('ddd, MMM DD') : formatedDay}</div>
                     <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                   </div>
-                  {showDateStartDropdown && (
-                    <div className="admin-customer__header-dropdown-menu" style={{ marginTop: 8, position: 'absolute', top: '100%', left: '0', zIndex: '1', backgroundColor: '#ffffff', padding: '0.5rem', border: '1px solid #C2C8ED', borderRadius: '12px' }}>
-                      <div className="custom-dropdown-menu__options">
-                        <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                          23 Nov 2022
-                        </Link>
-                        <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                          24 Nov 2022
-                        </Link>
-                        <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                          25 Nov 2022
-                        </Link>
-                      </div>
-                    </div>
-                  )}
+                  <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 16, overflow: 'hidden' }}>
+                    <Calendar
+                      months={1}
+                      direction="horizontal"
+                      date={departureOnly}
+                      onChange={date => setDepartureOnly(date)}
+                    />
+                  </DropdownMenu>
                 </div>
               </div>
               <div className="allocation-car__content-label">
                 <p className="allocation-car__caption--semibold">End date</p>
                 <div className="custom-dropdown">
+                  <div onClick={() => setShowEndDateDropdown(true)} className="custom-dropdown-toggle custom-dropdown-toggle--reservation">
+                    <div style={{ whiteSpace: 'nowrap' }}>{departureEndOnly ? moment(departureEndOnly).format('ddd, MMM DD') : formatedDay}</div>
+                    <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+                  </div>
+                  <DropdownMenu show={showEndDateDropdown} setShow={setShowEndDateDropdown} style={{ marginTop: 16,marginRight: 64, overflow: 'hidden' }}>
+                    <Calendar
+                      months={1}
+                      direction="horizontal"
+                      date={departureEndOnly}
+                      onChange={date => setDepartureEndOnly(date)}
+                    />
+                  </DropdownMenu>
+                </div>
+                {/* <div className="custom-dropdown">
                   <div onClick={handleEndToggle} className="custom-dropdown-toggle custom-dropdown-toggle--reservation">
                     <div style={{ whiteSpace: "nowrap" }}>20 Nov 2022</div>
                     <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                   </div>
+                  
                   {showDateEndDropdown && (
                     <div className="admin-customer__header-dropdown-menu" style={{ marginTop: 8, position: 'absolute', top: '100%', left: '0', zIndex: '1', backgroundColor: '#ffffff', padding: '0.5rem', border: '1px solid #C2C8ED', borderRadius: '12px' }}>
                       <div className="custom-dropdown-menu__options">
@@ -483,7 +523,7 @@ const SidebarOffcanvas = () => {
                       </div>
                     </div>
                   )}
-                </div>
+                </div> */}
               </div>
             </div>
             <div className="allocation-car__sidebar-radio">
