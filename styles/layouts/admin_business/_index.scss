@@ -30,6 +30,10 @@
         padding: toRem(24) toRem(24) toRem(48);
         min-height: calc(100vh - 92px);
         background-color: $neutral-light;
-    }
+    
+        @include media-breakpoint-down(xl) {
+          margin-left: 0;
+        }
+      }
   }
 }
