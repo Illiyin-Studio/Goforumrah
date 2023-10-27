@@ -19,6 +19,12 @@ export default function LocationManagement() {
   const [dataEvents, setDataEvents] = useState([])
   const [currentMonth, setCurrentMonth] = useState('');
   const [dateSelect, setDateSelect] = useState(null)
+  const [dataNotPickup, setDataNotPickup] = useState({
+    id_car_booking: null,
+    reservation_status: null,
+    note: null
+  })
+  // const [dataNotPickup, setDataNotPickup] = useState(null)
 
   const handleDatesSet = (arg) => {
     const viewTitle = arg.view.title;
@@ -44,7 +50,6 @@ export default function LocationManagement() {
 
   }, [currentMonth, id_car_business])
   
-  console.log(dataEvents);
 
   const dataEvent = dataEvents.filter(item => item.reservation > 0)
   .map(item => ({
@@ -56,6 +61,10 @@ export default function LocationManagement() {
   const handleSelect = (start) => {
     const date = moment(start).format('YYYY-MM-DD')
     setDateSelect(date)
+  }
+
+  const handleNotPickup = (reservation) => {
+    setDataNotPickup(reservation)
   }
 
   return (
@@ -72,13 +81,14 @@ export default function LocationManagement() {
                 <div className="car-dashboard__content-form">
                   <CustomFullCalendar events={dataEvent} handleDatesSet={handleDatesSet} handleSelect={handleSelect}/>
                 </div>
-                <ReservationContent dateSelect={dateSelect}/>
+                <ReservationContent dateSelect={dateSelect} handleNotPickup={handleNotPickup}/>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <Popup />
+      <Popup id_car_booking={dataNotPickup.id_car_booking} reservation_status={dataNotPickup.reservation_status} note={dataNotPickup.note}/>
+      {/* <Popup data={dataNotPickup}/> */}
     </Layout>
   )
 };
@@ -98,14 +108,13 @@ const HeaderReservation = () => {
   )
 }
 
-const ReservationContent = ({dateSelect}) => {
+const ReservationContent = ({dateSelect, handleNotPickup}) => {
 
   const {data: session, status} = useSession()
   const id_car_business = (status === 'authenticated' || session ? Number(session.user.id) : null)
 
   const [showFilterDropdown, setShowFilterDropdown] = useState(false);
   const [selectedDate, setSelectedDate] = useState('')
-  console.log(id_car_business);
   
 
   const [dataReservation, setDataReservation] = useState([])
@@ -185,8 +194,17 @@ const ReservationContent = ({dateSelect}) => {
                   <p className='car-reservation__caption-id--large'>{reservation.id_car_booking}</p>
                 </div>
                 <div className="car-reservation__info">
-                  <p className="car-reservation__info-danger">Car wasn’t picked up</p>
-                  <a data-bs-toggle="modal" data-bs-target="#downloadModal">
+                  {reservation.reservation_status >= 3 && 
+                  <a onClick={() => handleNotPickup(reservation)} data-bs-toggle="modal" data-bs-target="#downloadModal">
+                    <button  type="button" className="car-reservation__top-header-btn btn btn-md car-reservation__info-danger">
+                      Car wasn’t picked up
+                    </button>
+                  </a>
+                  }
+
+                  {/* <p className="car-reservation__info-danger">Car wasn’t picked up</p> */}
+
+                  <a >
                     <button type="button" className="car-reservation__top-header-btn btn btn-md btn-outline-success">
                       Download
                       <SVGIcon src={Icons.Download} width={18} height={18} color='#1CB78D' />
@@ -256,8 +274,47 @@ const ReservationContent = ({dateSelect}) => {
   )
 }
 
-const Popup = () => {
+const Popup = ({id_car_booking, reservation_status, note}) => {
+
+  const [idBooking, setIdBooking] = useState(0)
+  const [explanation, setExplanation] = useState('')
+  const [selectedOption, setSelectedOption] = useState(0)
+
+  useEffect(() => {
+    if (id_car_booking && reservation_status && note) {
+      setIdBooking(id_car_booking)
+      setExplanation(note)
+      setSelectedOption(reservation_status)
+    }
+  }, [id_car_booking, note, reservation_status])
+
+  const handleExplanation = (e) => {
+    setExplanation(e.target.value)
+  }
+
+  // console.log(
+  //   "Id car booking: ", idBooking,
+  //   "Explanation: ", explanation,
+  //   "selectedOption: ", selectedOption
+  // );
+
+  const handleNotPickup = async () => {
+    const payload = {
+      id_car_booking: idBooking,
+      reservation_status: selectedOption,
+      note: explanation
+    }
+
+    const {ok, error, status} = await callAPI('/car-business-dashboard/not-pickup', 'POST', payload, true)
+    if (error) {
+      console.log(error);
+    }
+    if (ok) {
+      alert('success')
+    }
+  }
   return (
+
 
     <div className="modal fade" id="downloadModal" tabIndex={-1} aria-labelledby="reviewLabel" aria-hidden="true">
       <div className="modal-dialog car-reservation__modal">
@@ -273,21 +330,44 @@ const Popup = () => {
           <div className="car-reservation__popup-content">
             <div className="car-reservation__radio-list">
               <div className="car-reservation__popup-radio form-check form-check-inline">
-                <input className="form-check-input" type="radio" name="acRadioOptions" id="acRadio1" defaultValue="all" />
+                <input 
+                  className="form-check-input" 
+                  type="radio" 
+                  name="acRadioOptions" 
+                  id="acRadio1"
+                  onChange={() => setSelectedOption(3)}
+                  checked={selectedOption === 3}
+                />
                 <label className="car-reservation__popup-wrapper" htmlFor='acRadio1'>
                   <p className="car-reservation__caption-bold">No show</p>
                   <p>The customer didn’t arrive to pick up their car</p>
                 </label>
+
               </div>
               <div className="car-reservation__popup-radio form-check form-check-inline">
-                <input className="form-check-input" type="radio" name="acRadioOptions" id="acRadio2" defaultValue="all" />
+                <input 
+                  className="form-check-input" 
+                  type="radio" 
+                  name="acRadioOptions" 
+                  id="acRadio2" 
+                  onChange={() => setSelectedOption(4)}
+                  checked={selectedOption === 4}
+                />
                 <label className="car-reservation__popup-wrapper" htmlFor='acRadio2'>
                   <p className="car-reservation__caption-bold">Fleet Fail</p>
                   <p>We didn’t have a car for the customercar</p>
                 </label>
               </div>
+
               <div className="car-reservation__popup-radio form-check form-check-inline">
-                <input className="form-check-input" type="radio" name="acRadioOptions" id="acRadio3" defaultValue="all" />
+                <input 
+                className="form-check-input" 
+                type="radio" 
+                name="acRadioOptions" 
+                id="acRadio3" 
+                onChange={() => setSelectedOption(5)}
+                checked={selectedOption === 5}                
+                />
                 <label className="car-reservation__popup-wrapper" htmlFor='acRadio3'>
                   <p className="car-reservation__caption-bold">Other</p>
                 </label>
@@ -295,15 +375,29 @@ const Popup = () => {
             </div>
             <div className="add-location__content-label">
               <label htmlFor="smookingPolicy" className="form-label goform-label">Please explain</label>
-              <input type="text" placeholder='---' className="form-control goform-input goform-input__desc" id="directionLocation" aria-describedby="directionLocationHelp" />
+              <input 
+                type="text" 
+                placeholder='---' 
+                className="form-control goform-input goform-input__desc" 
+                id="directionLocation" 
+                aria-describedby="directionLocationHelp" 
+                value={explanation}
+                onChange={handleExplanation}
+              />
             </div>
           </div>
           <div className='company-detail__button-list-group row'>
-            <a href={"#"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+            <Link href={"#"} onClick={() => (
+              setSelectedOption(reservation_status),
+              setExplanation(note)
+            )} 
+              className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
               <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item' data-bs-dismiss="modal">Cancel</button>
-            </a>
-            <Link href={"/admin_business/reservation-checkin/"} className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-              <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Confirm</button>
+            </Link>
+            <Link
+              href={'/business/car/reservation'}
+              className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+              <button onClick={handleNotPickup} type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form' data-bs-dismiss="modal">Confirm</button>
             </Link>
           </div>
         </div>
