@@ -53,8 +53,13 @@ export interface BookTransfer {
   company_name: string
   trading_as: string
   country: string
-  address_line1: string
+  address_line: string
   region: string
+  car_photo_thumbnail?: string
+  checkInDate?: string
+  checkOutDate?: string
+  pickupTime?: string
+  dropOffTime?: string
 }
 
 export interface FlightSearchList {

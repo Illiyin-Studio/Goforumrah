@@ -76,6 +76,64 @@ export default function PartnerHotel() {
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
+  const [searchTerm, setSearchTerm] = useState('');
+  const [filteredData, setFilteredData] = useState(null);
+  
+  // Handle search
+  const handleSearch = (event) => {
+    const searchValue = event.target.value.toLowerCase();
+    setSearchTerm(searchValue);
+
+    // Create a copy of the original tabs data
+    const updatedTabs = { ...tabs };
+
+    // Iterate through tabs and update visibility and reassign item.number
+    Object.keys(updatedTabs).forEach((tabName) => {
+      let newNumber = 1;
+      updatedTabs[tabName].forEach((item) => {
+        const isVisible = 
+          item.businessName.toLowerCase().includes(searchValue) ||
+          item.ownerName.toLowerCase().includes(searchValue) ||
+          item.location.toLowerCase().includes(searchValue);
+
+        // Set 'visible' property for each item in the tab
+        item.visible = isVisible;
+
+        // Reassign item.number based on visibility
+        if (isVisible) {
+          item.number = newNumber;
+          newNumber++;
+        }
+      });
+    });
+
+    // Set the updated tabs state
+    setTabs(updatedTabs);
+  };
+
+  // Function to reset the data to its original state
+  const resetData = () => {
+    setSearchTerm('');
+
+    // Create a copy of the original tabs data
+    const updatedTabs = { ...tabs };
+
+    // Iterate through tabs, reset visibility to true, and reassign item.number
+    Object.keys(updatedTabs).forEach((tabName) => {
+      let newNumber = 1;
+      updatedTabs[tabName].forEach((item) => {
+        item.visible = true;
+
+        // Reassign item.number based on visibility
+        item.number = newNumber;
+        newNumber++;
+      });
+    });
+
+    // Set the updated tabs state
+    setTabs(updatedTabs);
+  };
+
 
   const [dataHotel, setDataHotel] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -160,6 +218,7 @@ export default function PartnerHotel() {
       type: 'Hotel',
       status: hotel.status,
       lastActive: hotel.last_active,
+      visible: true,
       linkURL: '/admin/partner/hotel'
     }));
   };
@@ -217,7 +276,7 @@ export default function PartnerHotel() {
                   </div>
                   <div className="admin-partner__header-separator"></div>
                   <div className="admin-partner__header-search">
-                    <input type="text" className="form-control" placeholder="Search" />
+                    <input type="text" className="form-control" placeholder="Search" value={searchTerm} onChange={handleSearch} />
                     <SVGIcon src={Icons.Search} width={20} height={20} />
                   </div>
                 </div>
@@ -523,14 +582,15 @@ interface PartnerListProps {
   lastActive: string,
   type: string,
   status: number,
+  visible: boolean,
   linkURL: string,
 }
 const PartnerList = (props: PartnerListProps) => {
-  const { number, id, businessName, ownerName, location, type, status, lastActive, linkURL } = props
+  const { number, id, businessName, ownerName, location, type, status, visible, lastActive, linkURL } = props
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
   return (
-    <tr className="admin-partner__table-list">
+    <tr className="admin-partner__table-list" style={{ display: visible ? 'table-row' : 'none' }}>
       <td>{number}</td>
       <td>{businessName}</td>
       <td>{ownerName}</td>
@@ -558,7 +618,7 @@ const PartnerList = (props: PartnerListProps) => {
       <td>
         <div className="admin-partner__table-list--icon">
           <SVGIcon src={Icons.CircleTime} width={20} height={20} className="" />
-          {lastActive} ago
+          {lastActive}
         </div>
       </td>
       <td>

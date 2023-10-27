@@ -38,7 +38,7 @@ const SearchBookTransfer = () => {
   const passengerOptions = [{ id: 0, display: 'All' }, { id: 1, display: '<5 Passenger' }, { id: 2, display: '5-6 Passenger' }, { id: 3, display: '>6 Passenger' }]
 
   const [filters, setFilters] = useState<Filters>({
-    price_range: [30, 120],
+    price_range: [0, 200],
     sort_by: 1,
     supplier: [],
     passenger: 0,
@@ -56,6 +56,9 @@ const SearchBookTransfer = () => {
     const savedPickupTime = localStorage.getItem('search-book-transfer-pickup-time')
 
     const savedDropOffTime = localStorage.getItem('search-book-transfer-dropoff-time')
+
+    console.log("savedPickupTime : ", savedPickupTime);
+    console.log("savedDropOffTime : ", savedDropOffTime);
 
     if (!pickup || !dropoff || !initialDateRange || !savedPickupTime || !savedDropOffTime) return
 
@@ -78,18 +81,33 @@ const SearchBookTransfer = () => {
       }),
     }
 
+    const checkInDate = moment(initialDateRange.startDate).format('YYYY-MM-DD')
+    const checkOutDate = moment(initialDateRange.endDate).format('YYYY-MM-DD')
+    const currentDateString = moment().format('YYYY-MM-DD'); // Get the current date in a valid format
+    const pickupTime = moment(currentDateString + ' ' + savedPickupTime).format('HH:mm');
+    const dropOffTime = moment(currentDateString + ' ' + savedDropOffTime).format('HH:mm');
+    console.log("pickupTime : ", pickupTime);
+    console.log("dropOffTime : ", dropOffTime);
+
     const payload = {
       drop_off: dropoff,
-      check_in: moment(initialDateRange.startDate).format('YYYY-MM-DD'),
-      check_out: moment(initialDateRange.endDate).format('YYYY-MM-DD'),
-      // passenger: 0,
+      check_in: checkInDate,
+      check_out: checkOutDate,
       ...updatedFilters,
     }
 
     const { ok, error, data } = await callAPI('/car-business-booking/show', 'POST', payload)
 
     if (ok && data) {
-      setData(data)
+      const modifiedData = data?.map((car) => ({
+        ...car,
+        checkInDate,
+        checkOutDate,
+        pickupTime,
+        dropOffTime,
+        car_photo_thumbnail: car?.car_photo?.[0]?.photo || carListImage,
+      }))
+      setData(modifiedData)
     } else {
       // TODO: Handle the error
     }
@@ -100,6 +118,8 @@ const SearchBookTransfer = () => {
   useEffect(() => {
     loadBookTransfer()
   }, [pickup, dropoff, filters, sortBy])
+
+  console.log("fetched Car : ", data)
 
   return (
     <main className="search-transfer">
@@ -139,7 +159,7 @@ const SearchBookTransfer = () => {
           />
           <div className="search-transfer__content">
             <div className="search-transfer__content-header">
-              <div className="search-transfer__content-header-title">Showing 500+ best accomodation with best deals</div>
+              <div className="search-transfer__content-header-title">Showing {data.length > 500 ? '500+' : data.length} best accomodation with best deals</div>
               <div className="custom-dropdown">
                 <div className="custom-dropdown-toggle" onClick={() => setShowSortByDropdown(true)}>
                   <div style={{ whiteSpace: 'nowrap' }}>Show Price : {sortByOptions[sortBy].display}</div>
@@ -159,11 +179,18 @@ const SearchBookTransfer = () => {
             </div>
             <CarType />
             <div className="search-transfer__content-list">
-              {loading ? (
-                <div className="text-center">Loading...</div>
-              ) : !!data.length && data.map(({ car_brand, edition, address_line1, price, quantity, transmission, fuel_type }, index) => (
-                <CarTransferCard key={index} image={carListImage} name={`${car_brand} ${edition}`} location={address_line1} price={`$${price}`} linkURL='/car-details' seats={quantity} transmission={transmission} fuelType={fuel_type} />
-              ))}
+            {loading ? (
+              <div className="text-center">Loading...</div>
+            ) : data && data.length ? (
+              data.map(({ id_car_business_fleet, car_brand, edition, address_line, price, quantity, transmission, fuel_type, checkInDate, checkOutDate, pickupTime, dropOffTime, car_photo_thumbnail }, index) => (
+                <CarTransferCard key={index} image={carListImage} name={`${car_brand} ${edition}`} location={address_line} price={`$${price}`} linkURL={`/car/detail?id=${id_car_business_fleet}&checkin=${checkInDate} ${pickupTime}&checkout=${checkOutDate} ${dropOffTime}`}
+                 seats={quantity} transmission={transmission} fuelType={fuel_type} />
+              ))
+            ) : (
+              <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>
+                It seems that there are no cars currently available.
+              </div>
+            )}
             </div>
             <div className="search-transfer__pagination">
               <div className="pagination">
@@ -250,7 +277,7 @@ const Sidebar = ({ filters, price }: {
   }
 }) => {
   const { data, loading }: { loading: boolean, data: SidebarFilters } = useFetch('/car-business-booking/filters', 'POST')
-
+  console.log("allData : ", data);
   return loading ? (
     <div>Loading...</div>
   ) : (
@@ -276,11 +303,11 @@ const Sidebar = ({ filters, price }: {
             </div>
             <div>
               <div className="mt-2 pt-1 px-2">
-                <RangeSlider domain={[30, 120]} values={price.values} onChange={(values) => price.onChange([values[0], values[1]])} step={1} />
+                <RangeSlider domain={[0, 200]} values={price.values} onChange={(values) => price.onChange([values[0], values[1]])} step={1} />
               </div>
               <div className="search-transfer__sidemenu-filter-range">
-                <p>$30</p>
-                <p>$120</p>
+                <p>$0</p>
+                <p>$200</p>
               </div>
             </div>
           </div>
