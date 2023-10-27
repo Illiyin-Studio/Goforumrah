@@ -285,6 +285,7 @@ const HotelDetailsDescription = (props: HotelDetailsDescriptionProps) => {
 
   const { hotel_facilities } = props;
   const facilitiesArray = hotel_facilities?.facilities.split(',').slice(0, 3);
+  console.log(facilitiesArray)
   const { description } = props
 
   const excerpt = description ? `${description.split(' ').slice(0, 30).join(' ')} ... ` : '';
@@ -962,7 +963,7 @@ const HotelDetailsMoreInformation = (props: HotelDetailsMoreInformationProps) =>
           }
         </div>
       </div>
-      
+
     </>
   )
 }

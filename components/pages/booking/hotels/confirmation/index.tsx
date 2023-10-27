@@ -31,6 +31,8 @@ const BookingConfirmation = (props: IProps) => {
 
   console.log(props)
 
+  const facilitiesArray = props.data?.hotel_facilities?.split(',').slice(0, 3);
+  console.log(facilitiesArray)
   const starRating = props.data.star_rating;
 
   let stars = [];
@@ -79,21 +81,50 @@ const BookingConfirmation = (props: IProps) => {
             </div>
             <div className="booking-hotel__confirmation-top-buttons">
               <Link href={'/contact-us'} className="btn btn-lg btn-outline-success" target="_blank">Contact Us</Link>
-              {/* <button className="btn btn-lg btn-success" onClick={() => printJs({
-                printable: 'bookingHotelInvoice', type: 'html',
-                targetStyles: ['*'],
-              })}>
-                <SVGIcon src={Icons.Printer} width={20} height={20} />
-                Print</button> */}
               <button className="btn btn-lg btn-success" onClick={handlePrint}>
                 <SVGIcon src={Icons.Printer} width={20} height={20} />
                 Print</button>
             </div>
             {/* Booking Invoice */}
-            <div className='booking-hotel__invoice' id='bookingHotelInvoice' ref={componentRef}>
-              {/* <Image className='d-flex justify-content-center w-100' src={logoTextDark} alt="Logo" width={300} /> */}
-              <Image className='d-flex justify-content-center w-100' src={Icons.LogoTextDark} width={300} height={48} alt="Logo" />
-              <div className="booking-hotel__invoice-wrapper">
+            <div className='booking-hotel__invoice' id='bookingHotelInvoice' ref={componentRef} >
+              <Image className='d-flex justify-content-center w-100' src={logoTextDark} alt="Logo" width={300} />
+              <div className="booking-hotel__invoice-wrapper--top">
+                <div className='booking-hotel__invoice-top-header'>
+                  <div className='booking-hotel__invoice-top-header booking-hotel__invoice-top-header--booking'>
+                    <span className='booking-hotel__invoice-top-header-label'>Itinerary ID</span>
+                    <div className='booking-hotel__invoice-top-header-value'>{props.bookingDetailData.id_hotel_booking}</div>
+                  </div>
+                  <div className="booking-hotel__confirmation-separator"></div>
+                  <div className='booking-hotel__invoice-top-header booking-hotel__invoice-top-header--hotel'>
+                    <span className='booking-hotel__invoice-top-header-label'>Hotel ID</span>
+                    <div className='booking-hotel__invoice-top-header-value'>{props.data.id_hotel}</div>
+                  </div>
+                </div>
+                <div className="booking-hotel__invoice-top-header">
+                  <div className="booking-hotel__invoice-top-header">
+                    <h4 className='booking-hotel__invoice-top-header--title'>
+                      {props.data.property_name}
+                    </h4>
+                    <div className="booking-hotel__invoice-top-header-star">
+                      {stars}
+                    </div>
+                  </div>
+                  <p className='booking-hotel__invoice-top-header-address'>
+                    {props.data.street_address}
+                  </p>
+                  <div className="booking-hotel__invoice-top-header-checkin">
+                    <div className='booking-hotel__invoice-top-header-checkin--wrap'>
+                      <span className='booking-hotel__invoice-top-header-checkin'>Checkin</span>
+                      <span className='booking-hotel__invoice-top-header-checkin booking-hotel__invoice-top-header-checkin--date'>{new Date(props.data.checkin).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                    </div>
+                    <div className='booking-hotel__invoice-top-header-checkin--wrap'>
+                      <span>Checkout</span>
+                      <span className='booking-hotel__invoice-top-header-checkin--date'>{new Date(props.data.checkout).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {/* <div className="booking-hotel__invoice-wrapper">
                 <div className="booking-hotel__invoice-header">
                   <h4 className='booking-hotel__invoice-header-title'>Payment Details</h4>
                 </div>
@@ -103,8 +134,8 @@ const BookingConfirmation = (props: IProps) => {
                   <span>CVV : 113</span>
                   <span>Expired Date : 09 / 2027</span>
                 </div>
-              </div>
-              <div className="booking-hotel__invoice-wrapper">
+              </div> */}
+              {/* <div className="booking-hotel__invoice-wrapper">
                 <div className="booking-hotel__invoice-header">
                   <h4 className='booking-hotel__invoice-header-title'>Customer Details</h4>
                 </div>
@@ -116,8 +147,8 @@ const BookingConfirmation = (props: IProps) => {
                     <span>Title : Owner</span>
                   </div>
                 </div>
-              </div>
-              <div className="booking-hotel__invoice-wrapper">
+              </div> */}
+              {/* <div className="booking-hotel__invoice-wrapper">
                 <div className="booking-hotel__invoice-header">
                   <h4 className='booking-hotel__invoice-header-title'>Hotel Details</h4>
                 </div>
@@ -129,36 +160,94 @@ const BookingConfirmation = (props: IProps) => {
                     <span>Title : Owner</span>
                   </div>
                 </div>
-              </div>
+              </div> */}
               <div className="booking-hotel__invoice-wrapper">
                 <div className="booking-hotel__invoice-header">
                   <h4 className='booking-hotel__invoice-header-title'>Booking Details</h4>
                 </div>
                 <div className="booking-hotel__invoice-wrapper">
-                  <table>
-                    <tr>
-                      <th>No</th>
-                      <th>Guest Name</th>
-                      <th>Email</th>
-                      <th>Hotel Name</th>
-                      <th>Qty</th>
-                      <th>Price / 1 Unit</th>
-                      <th>Total</th>
-                    </tr>
-                    <tr>
-                      <td>1</td>
-                      <td>Laksamana AryaPutra</td>
-                      <td>laksamana.arya1412@gmail.com</td>
-                      <td>Savana Hotel</td>
-                      <td>1</td>
-                      <td>$120.98</td>
-                      <td>$120.98</td>
-                    </tr>
+                  <table className='booking-hotel__invoice-booking'>
+                    <thead>
+                      <tr>
+                        <th>No</th>
+                        <th>Guest Name</th>
+                        <th>Email</th>
+                        <th>Room Name</th>
+                        <th>Guets Per Room</th>
+                        <th>Total</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>1</td>
+                        <td className='booking-hotel__invoice-booking-important'>{props.bookingDetailData.fullname}</td>
+                        <td>{props.bookingDetailData.email}</td>
+                        <td className='booking-hotel__invoice-booking-important'>{props.data.hotel_layout[0].room_type}</td>
+                        <td>{props.data.hotel_layout[0].guest_count}</td>
+                        <td>{props.bookingDetailData.price_amount}</td>
+                      </tr>
+                    </tbody>
                   </table>
                 </div>
               </div>
+              <div className="booking-hotel__invoice-wrapper--includes">
+                <div className='booking-hotel__invoice-top-header'>
+                  <h4 className='booking-hotel__invoice-top-header-title'><i>Includes</i></h4>
+                  <div className="booking-hotel__invoice-includes-wrapper">
+                    {facilitiesArray && facilitiesArray.length > 0 ? (
+                      facilitiesArray.map((facility, index) => (
+                        facility ? (
+                          <div key={index} className="hotel-details__desc-facilities-item">
+                            {index === 0 && (
+                              <SVGIcon src={Icons.CircleTime} width={20} height={20} />
+                            )}
+                            {index === 1 && (
+                              <SVGIcon src={Icons.FacilitiesRestauran} width={20} height={20} />
+                            )}
+                            {index === 2 && (
+                              <SVGIcon src={Icons.FacilitiesWifi} width={20} height={20} />
+                            )}
+                            <p>{facility}</p>
+                          </div>
+                        ) : null
+                      ))
+                    ) : (
+                      <h4>
+                        <span><i>-</i></span>
+                      </h4>
+                    )}
+                  </div>
+                </div>
+                <div className='booking-hotel__invoice-top-header'>
+                  <h4 className='booking-hotel__invoice-top-header-title'><i>Special Request</i></h4>
+                  <div className="booking-hotel__invoice-includes-wrapper">
+                    {facilitiesArray && facilitiesArray.length > 0 ? (
+                      facilitiesArray.map((facility, index) => (
+                        facility ? (
+                          <div key={index} className="hotel-details__desc-facilities-item">
+                            {index === 0 && (
+                              <SVGIcon src={Icons.CircleTime} width={20} height={20} />
+                            )}
+                            {index === 1 && (
+                              <SVGIcon src={Icons.FacilitiesRestauran} width={20} height={20} />
+                            )}
+                            {index === 2 && (
+                              <SVGIcon src={Icons.FacilitiesWifi} width={20} height={20} />
+                            )}
+                            <p>{facility}</p>
+                          </div>
+                        ) : null
+                      ))
+                    ) : (
+                      <h4>
+                        <span><i>-</i></span>
+                      </h4>
+                    )}
+                  </div>
+                </div>
+              </div>
             </div>
-
+            {/* Booking Invoice */}
           </div>
           <div className="booking-hotel__confirmation-separator"></div>
           <div className="booking-hotel__confirmation-details">
@@ -244,79 +333,79 @@ const BookingConfirmation = (props: IProps) => {
   )
 }
 
-const BookingHotelInvoce = forwardRef((props, ref) => {
-  const componentRef = useRef();
+// const BookingHotelInvoce = forwardRef((props, ref) => {
+//   const componentRef = useRef();
 
-  return (
-    <div className='booking-hotel__invoice' id='bookingHotelInvoice' ref={componentRef}>
-      <Image className='d-flex justify-content-center w-100' src={logoTextDark} alt="Logo" width={300} />
-      <div className="booking-hotel__invoice-wrapper">
-        <div className="booking-hotel__invoice-header">
-          <h4 className='booking-hotel__invoice-header-title'>Payment Details</h4>
-        </div>
-        <div className="booking-hotel__invoice-wrapper--payment">
-          <span>Card Type : Visa</span>
-          <span>Card Number : 1234 5678</span>
-          <span>CVV : 113</span>
-          <span>Expired Date : 09 / 2027</span>
-        </div>
-      </div>
-      <div className="booking-hotel__invoice-wrapper">
-        <div className="booking-hotel__invoice-header">
-          <h4 className='booking-hotel__invoice-header-title'>Customer Details</h4>
-        </div>
-        <div className="booking-hotel__invoice-wrapper">
-          <div className="booking-hotel__invoice-wrapper">
-            <span>Full Name : Visa</span>
-            <span>Email : 1234 5678</span>
-            <span>Phone : +1</span>
-            <span>Title : Owner</span>
-          </div>
-        </div>
-      </div>
-      <div className="booking-hotel__invoice-wrapper">
-        <div className="booking-hotel__invoice-header">
-          <h4 className='booking-hotel__invoice-header-title'>Hotel Details</h4>
-        </div>
-        <div className="booking-hotel__invoice-wrapper">
-          <div className="booking-hotel__invoice-wrapper">
-            <span>Full Name : Visa</span>
-            <span>Email : 1234 5678</span>
-            <span>Phone : +1</span>
-            <span>Title : Owner</span>
-          </div>
-        </div>
-      </div>
-      <div className="booking-hotel__invoice-wrapper">
-        <div className="booking-hotel__invoice-header">
-          <h4 className='booking-hotel__invoice-header-title'>Booking Details</h4>
-        </div>
-        <div className="booking-hotel__invoice-wrapper">
-          <table>
-            <tr>
-              <th>No</th>
-              <th>Guest Name</th>
-              <th>Email</th>
-              <th>Hotel Name</th>
-              <th>Qty</th>
-              <th>Price / 1 Unit</th>
-              <th>Total</th>
-            </tr>
-            <tr>
-              <td>1</td>
-              <td>Laksamana AryaPutra</td>
-              <td>laksamana.arya1412@gmail.com</td>
-              <td>Savana Hotel</td>
-              <td>1</td>
-              <td>$120.98</td>
-              <td>$120.98</td>
-            </tr>
-          </table>
-        </div>
-      </div>
-    </div>
-  )
-})
+//   return (
+//     <div className='booking-hotel__invoice' id='bookingHotelInvoice' ref={componentRef}>
+//       <Image className='d-flex justify-content-center w-100' src={logoTextDark} alt="Logo" width={300} />
+//       <div className="booking-hotel__invoice-wrapper">
+//         <div className="booking-hotel__invoice-header">
+//           <h4 className='booking-hotel__invoice-header-title'>Payment Details</h4>
+//         </div>
+//         <div className="booking-hotel__invoice-wrapper--payment">
+//           <span>Card Type : Visa</span>
+//           <span>Card Number : 1234 5678</span>
+//           <span>CVV : 113</span>
+//           <span>Expired Date : 09 / 2027</span>
+//         </div>
+//       </div>
+//       <div className="booking-hotel__invoice-wrapper">
+//         <div className="booking-hotel__invoice-header">
+//           <h4 className='booking-hotel__invoice-header-title'>Customer Details</h4>
+//         </div>
+//         <div className="booking-hotel__invoice-wrapper">
+//           <div className="booking-hotel__invoice-wrapper">
+//             <span>Full Name : Visa</span>
+//             <span>Email : 1234 5678</span>
+//             <span>Phone : +1</span>
+//             <span>Title : Owner</span>
+//           </div>
+//         </div>
+//       </div>
+//       <div className="booking-hotel__invoice-wrapper">
+//         <div className="booking-hotel__invoice-header">
+//           <h4 className='booking-hotel__invoice-header-title'>Hotel Details</h4>
+//         </div>
+//         <div className="booking-hotel__invoice-wrapper">
+//           <div className="booking-hotel__invoice-wrapper">
+//             <span>Full Name : Visa</span>
+//             <span>Email : 1234 5678</span>
+//             <span>Phone : +1</span>
+//             <span>Title : Owner</span>
+//           </div>
+//         </div>
+//       </div>
+//       <div className="booking-hotel__invoice-wrapper">
+//         <div className="booking-hotel__invoice-header">
+//           <h4 className='booking-hotel__invoice-header-title'>Booking Details</h4>
+//         </div>
+//         <div className="booking-hotel__invoice-wrapper">
+//           <table>
+//             <tr>
+//               <th>No</th>
+//               <th>Guest Name</th>
+//               <th>Email</th>
+//               <th>Hotel Name</th>
+//               <th>Qty</th>
+//               <th>Price / 1 Unit</th>
+//               <th>Total</th>
+//             </tr>
+//             <tr>
+//               <td>1</td>
+//               <td>Laksamana AryaPutra</td>
+//               <td>laksamana.arya1412@gmail.com</td>
+//               <td>Savana Hotel</td>
+//               <td>1</td>
+//               <td>$120.98</td>
+//               <td>$120.98</td>
+//             </tr>
+//           </table>
+//         </div>
+//       </div>
+//     </div>
+//   )
+// })
 
 
 
