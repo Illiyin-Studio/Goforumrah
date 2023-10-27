@@ -1,13 +1,19 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect, ChangeEvent } from 'react'
 import { Icons, Images } from '@/types/enums'
+import { callAPI } from '@/lib/axiosHelper'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
 import BookingSummary from '@/components/pages/booking/book-transfer/summary'
 import BannerInfo from '@/components/pages/home/bannerInfo'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/router'
-import { callAPI } from '@/lib/axiosHelper'
-
+import AuthModal from '@/components/modals/auth';
+import { getCountries, getCountryCallingCode } from 'react-phone-number-input/input'
+import { CountryCode } from 'libphonenumber-js/types'
+import countryLabels from 'react-phone-number-input/locale/en.json'
+import PhoneInput from 'react-phone-number-input/input'
+import { RFHDate, RFHInput, RFHSelect } from '@/components/forms/fields'
+import moment from 'moment'
 interface IProps {
   handleNextStep: () => void
   data?: any
@@ -18,7 +24,7 @@ interface statusProps{
 }
 interface formProps {
   formData: {
-    id_customer: number
+    id_customer: any
     id_car_business_fleet: number
     pickup_date_time: any
     dropoff_date_time: any
@@ -31,11 +37,11 @@ interface formProps {
     passenger_firstname: string
     passenger_lastname: string
     passenger_nationality: string
-    passenger_datebirth: string
+    passenger_datebirth: any
     passenger_passport: string
-    passenger_issued_date: string
+    passenger_issued_date: any
     passenger_issueing_country: string
-    passenger_expiry_date: string
+    passenger_expiry_date: any
     insurance: number
     smoking: number
     personal_request: string
@@ -62,8 +68,8 @@ interface handlePhoneCodeChangeProps {
 interface handlePhoneSelectAndInputProps {
   handlePhoneSelectAndInput: (event: React.ChangeEvent<HTMLInputElement>) => void
 }
-interface handleCheckboxGuestIdentityChangeProps {
-  handleCheckboxGuestIdentityChange: (event: React.ChangeEvent<HTMLInputElement>) => void
+interface handleCheckboxPassengerIdentityChangeProps {
+  handleCheckboxPassengerIdentityChange: (event: React.ChangeEvent<HTMLInputElement>) => void
 }
 interface AggreementSectionProps {
   agreementChecked: boolean
@@ -88,22 +94,19 @@ const BookingDetails = (props: IProps) => {
   const { id : id_car_business_fleet, checkin, checkout} = router.query;
   const queryParams = `id=${id_car_business_fleet}&checkin=${checkin}&checkout=${checkout}`;
   // console.log(queryParams)
-  
-  const id_customer = (status === 'authenticated' || session) ? Number(session.user.id) : null;
-  // console.log(status)
 
   //Forms
   const [formData, setFormData] = useState({
-    id_customer: id_customer,
+    id_customer: session?.user?.id ? Number(session?.user?.id) : null,
     id_car_business_fleet: id_car_business_fleet ? Number(id_car_business_fleet) : null,
     pickup_date_time: checkin,
     dropoff_date_time: checkout,
-    title: "",
+    title: "Mr",
     fullname: "",
     country: "",
     phone: "",
     email: "",
-    passenger_title: "",
+    passenger_title: "Mr",
     passenger_firstname: "",
     passenger_lastname: "",
     passenger_nationality: "",
@@ -117,7 +120,7 @@ const BookingDetails = (props: IProps) => {
     personal_request: "",
   });
 
-  console.log('Detail Booking', formData);
+  console.log('Update FormData : ', formData);
   
   const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     event.preventDefault();
@@ -144,7 +147,7 @@ const BookingDetails = (props: IProps) => {
       [name]: value,
     }));
 
-    console.log('Detail Booking', formData);
+    console.log('Update FormData : ', formData);
   };
 
   const handleTextareaChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -154,7 +157,7 @@ const BookingDetails = (props: IProps) => {
       [name]: value,
     }));
 
-    console.log('Detail Booking', formData);
+    console.log('Update FormData : ', formData);
   };
 
   const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
@@ -164,7 +167,7 @@ const BookingDetails = (props: IProps) => {
       [name]: value,
     }));
 
-    console.log('Detail Booking', formData);
+    console.log('Update FormData : ', formData);
   };
 
   const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -174,7 +177,7 @@ const BookingDetails = (props: IProps) => {
       [name]: checked,
     }));
 
-    console.log('Detail Booking', formData);
+    console.log('Update FormData : ', formData);
   };
 
 
@@ -199,6 +202,64 @@ const BookingDetails = (props: IProps) => {
         phone: phone,
       };
     });
+    console.log('Update FormData : ', formData);
+  };
+
+  // Inside the GuestSection component
+  const [passengerIdentity, setPassengerIdentity] = useState(false);
+
+  const handleCheckboxPassengerIdentityChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { checked } = event.target;
+    setPassengerIdentity(checked);
+
+    // If the checkbox is checked, copy title and fullname from formData to guest_title and guest_fullname
+    if (checked) {
+      setFormData((prevFormData) => {
+        const fullNameParts = prevFormData.fullname.split(' ');
+        let passenger_firstname = '';
+        let passenger_lastname = '';
+      
+        if (fullNameParts.length === 1) {
+          passenger_firstname = fullNameParts[0];
+        } else if (fullNameParts.length === 2) {
+          passenger_firstname = fullNameParts[0];
+          passenger_lastname = fullNameParts[1];
+        } else if (fullNameParts.length >= 3) {
+          passenger_firstname = fullNameParts[0];
+          passenger_lastname = fullNameParts.slice(1).join(' '); // Join the remaining parts as the last name
+        }
+      
+        return {
+          ...prevFormData,
+          passenger_title: prevFormData.title,
+          passenger_firstname: passenger_firstname,
+          passenger_lastname: passenger_lastname,
+        };
+      });      
+    } else {
+      // If the checkbox is unchecked, reset guest_title and guest_fullname to empty strings
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        passenger_title: '',
+        passenger_firstname: '',
+        passenger_lastname: '',
+      }));
+    }
+  };
+
+  const handlePassengerDateBirthChange = (date) => {
+    setFormData({
+      ...formData,
+      passenger_datebirth: moment(date).format('YYYY-MM-DD'), // Convert the date to the appropriate format
+    });
+  };
+  
+  
+  const handleDateChange = (date, inputName) => {
+    setFormData({
+      ...formData,
+      [inputName]: moment(date).format('YYYY-MM-DD'), // Convert the date to the appropriate format
+    });
   };
   
   // Add a state for the checkbox
@@ -207,6 +268,7 @@ const BookingDetails = (props: IProps) => {
   // Handle the checkbox change event
   const handleAgreementChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setAgreementChecked(event.target.checked);
+    console.log('Update FormData : ', formData);
   };
 
   return (
@@ -222,7 +284,7 @@ const BookingDetails = (props: IProps) => {
             handlePhoneSelectAndInput={handlePhoneSelectAndInput} // Pass the handler to the ContactSection
             selectedPhoneCode={selectedPhoneCode}
             />
-          <PassengerSection />
+          <PassengerSection handleInputChange={handleInputChange} handleSelectChange={handleSelectChange} handleCheckboxPassengerIdentityChange={handleCheckboxPassengerIdentityChange} formData={formData} onDateChange={handleDateChange} />
           <SpecialRequestSection />
           <AggreementSection agreementChecked={agreementChecked} handleAgreementChange={handleAgreementChange} />
           <FooterSection agreementChecked={agreementChecked} handleSubmit={handleSubmit} {...props} />
@@ -259,41 +321,56 @@ const ContactSection = (props : statusProps & formProps & handleInputChangeProps
           <div className="booking-hotel__contact-block">
             <label htmlFor="contact-title">Title</label>
             <select name="title" id="contact-title" placeholder="Your title" onChange={props.handleSelectChange}>
-              <option value="mr">Mr</option>
-              <option value="mrs">Mrs</option>
+              <option value="Mr">Mr</option>
+              <option value="Mrs">Mrs</option>
               <option value="-">-</option>
             </select>
           </div>
           <div className="booking-hotel__contact-block w-100">
-            <label htmlFor="contact-name">Full name</label>
-            <input type="text" name="contact-name" id="contact-name" placeholder="Enter your full name" />
+            <label htmlFor="fullnameBooking">Full name</label>
+            <input type="text" name="fullname" id="fullnameBooking" placeholder="Enter your full name" onChange={props.handleInputChange} />
           </div>
         </div>
         <div className="booking-hotel__contact-block">
           <label htmlFor="contact-country">Country/Region</label>
-          <select name="contact-title" id="contact-title" placeholder="Select your country">
-            <option value="asia">Asia</option>
-            <option value="europe">Europe</option>
-            <option value="rusia">Rusia</option>
+          <select name="country" id="countryBooking" placeholder="Select your country" onChange={props.handleSelectChange}>
+            {getCountries().map((country) => (
+              <option key={country} value={country}>
+                {countryLabels[country]}
+              </option>
+            ))}
           </select>
         </div>
-        <div className="booking-hotel__contact-block">
-          <label htmlFor="contact-phone">Phone Number</label>
-          <div className="booking-hotel__contact-combobox">
-            <select name="contact-title" id="contact-title" placeholder="Select your country" defaultValue="us">
-              <option value="id">+62</option>
-              <option value="us">+1</option>
-              <option value="arab">+966</option>
-            </select>
-            <div className="booking-hotel__contact-combobox-separator"></div>
-            <input type="number" name="contact-phone" id="contact-phone" placeholder="(888) 888-8888" />
+        <div className="PhoneInput form-control-wrapper">
+          <div className="booking-hotel__contact-block">
+            <label htmlFor="phoneBooking">Phone Number</label>
+            <div className={`form-control-field`}>
+              <div className="PhoneInputCountry">
+                <select
+                  value={props.selectedPhoneCode}
+                  onChange={props.handlePhoneCodeChange}
+                  name="phone-code">
+                  {getCountries().map((country) => (
+                    <option key={country} value={country}>
+                      {countryLabels[country]} +{getCountryCallingCode(country)}
+                    </option>
+                  ))}
+                </select>
+                <div className={`PhoneInputSelectedValue ${props.selectedPhoneCode ? 'HasValue' : ''}`}>+{getCountryCallingCode(props.selectedPhoneCode as CountryCode)}</div>
+              </div>
+              <PhoneInput
+                international={true}
+                country={props.selectedPhoneCode as CountryCode}
+                onChange={() => props.handlePhoneSelectAndInput}
+                placeholder="(888) 888-8888"
+              />
+            </div>
           </div>
         </div>
         <div className="booking-hotel__contact-block">
-          <label htmlFor="contact-email">Email Address</label>
-          <input type="email" name="contact-email" id="contact-email" placeholder="Enter your email address" />
-        </div>
-        
+          <label htmlFor="emailBooking">Email Address</label>
+          <input type="email" name="email" id="emailBooking" placeholder="Enter your email address" onChange={props.handleInputChange} />
+        </div>        
         {props?.status === 'unauthenticated' && (
           <div className="booking-hotel__contact-banner">
             <div className="booking-hotel__contact-banner-icon">
@@ -307,69 +384,135 @@ const ContactSection = (props : statusProps & formProps & handleInputChangeProps
   )
 }
 
-const PassengerSection = () => {
+const PassengerSection = (props) => {
+
+  // Add the state for passengerIdentity using useState
+  const [passengerIdentity, setPassengerIdentity] = useState<boolean>(false);
+  // Check if passengerIdentity is true, if so, set passenger_title and passenger_firstname and lastname from formData, otherwise, use empty strings
+  const passengerTitle = passengerIdentity ? props.formData.passenger_title : '';
+  const passengerFirstName = passengerIdentity ? props.formData.passenger_firstname : '';
+  const passengerLastName = passengerIdentity ? props.formData.passenger_lastname : '';
+
+  const [passengerDateBirth, setPassengerDateBirth] = useState<Date>()
+  const [passengerIssuedDate, setPassengerIssuedDate] = useState<Date>()
+  const [passengerExpiredDate, setPassengerExpiredDate] = useState<Date>()
+
+  // This function will be called when the passengerDateBirth changes
+
+  // This function will be called when a date field changes
+  const handleDateChange = (date, inputName) => {
+    switch (inputName) {
+      case 'passenger_datebirth':
+        setPassengerDateBirth(new Date(date));
+        break;
+      case 'passenger_issued_date':
+        setPassengerIssuedDate(new Date(date));
+        break;
+      case 'passenger_expiry_date':
+        setPassengerExpiredDate(new Date(date));
+        break;
+      // Add cases for other date fields as needed
+      default:
+        break;
+    }
+    // Notify the parent component about the change
+    if (props.onDateChange) {
+      props.onDateChange(new Date(date), inputName);
+    }
+  };
   return (
     <div className="booking-hotel__card">
       <p className="booking-hotel__card-title">Passenger Details</p>
       <div className="booking-hotel__guest">
         <div className="booking-hotel__guest-toggle">
-          <input type="checkbox" name="same-contact" id="same-contact" />
+          <input type="checkbox" name="sameIdentityBooking" id="sameIdentityBooking" onChange={(event) => {
+              props.handleCheckboxPassengerIdentityChange(event); // Call the first function from props
+              setPassengerIdentity((prevPassengerIdentity) => !prevPassengerIdentity); // Toggle the passengerIdentity state
+            }} />
           <p>Same as contact details</p>
         </div>
-        <div className="booking-hotel__guest-row">
+        
+        {passengerIdentity ? (
+          // Show the passenger details from the formData if passengerIdentity is true
+          <div className="booking-hotel__guest-row">
           <div className="booking-hotel__guest-block">
             <label htmlFor="passenger-title">Title</label>
-            <select name="passenger-title" id="passenger-title" placeholder="Your title">
-              <option value="owner">Owner</option>
-              <option value="manager">Manager</option>
-              <option value="member">Member</option>
+            <select name="passenger-title" id="passenger-title" placeholder="Your title" value={passengerTitle} onChange={props.handleSelectChange}>
+              <option value="Mr">Mr</option>
+              <option value="Mrs">Mrs</option>
+              <option value="-">-</option>
             </select>
           </div>
           <div className="booking-hotel__guest-block w-100">
             <label htmlFor="passenger-first-name">First name</label>
-            <input type="text" name="passenger-first-name" id="passenger-first-name" placeholder="Enter your first name" />
+            <input type="text" name="passenger-first-name" id="passenger-first-name" placeholder="Enter your first name" value={passengerFirstName} onChange={props.handleInputChange}/>
           </div>
           <div className="booking-hotel__guest-block w-100">
             <label htmlFor="passenger-last-name">Last name</label>
-            <input type="text" name="passenger-last-name" id="passenger-last-name" placeholder="Enter your last name" />
+            <input type="text" name="passenger-last-name" id="passenger-last-name" placeholder="Enter your last name" value={passengerLastName} onChange={props.handleInputChange}/>
           </div>
         </div>
+        ) : (
+          // Show the input fields if guestIdentity is false
+          <div className="booking-hotel__guest-row">
+            <div className="booking-hotel__guest-block">
+              <label htmlFor="passenger-title">Title</label>
+              <select name="passenger-title" id="passenger-title" placeholder="Your title" onChange={props.handleSelectChange}>
+                <option value="Mr">Mr</option>
+                <option value="Mrs">Mrs</option>
+                <option value="-">-</option>
+              </select>
+            </div>
+            <div className="booking-hotel__guest-block w-100">
+              <label htmlFor="passenger-first-name">First name</label>
+              <input type="text" name="passenger-first-name" id="passenger-first-name" placeholder="Enter your first name" onChange={props.handleInputChange} />
+            </div>
+            <div className="booking-hotel__guest-block w-100">
+              <label htmlFor="passenger-last-name">Last name</label>
+              <input type="text" name="passenger-last-name" id="passenger-last-name" placeholder="Enter your last name" onChange={props.handleInputChange} />
+            </div>
+          </div>
+        )}
         <div className="booking-hotel__guest-row">
           <div className="booking-hotel__guest-block w-100">
-            <label htmlFor="passenger-nationality">Nationality</label>
-            <select name="passenger-nationality" id="passenger-nationality" placeholder="Your title">
-              <option value="Afghanistan">Afghanistan</option>
-              <option value="Albania">Albania</option>
-              <option value="Algeria">Algeria</option>
+            <label htmlFor="passengerNationality">Nationality</label>
+            <select name="passenger_nationality" id="passengerNationality" placeholder="Select your country" onChange={props.handleSelectChange}>
+              {getCountries().map((country) => (
+                <option key={country} value={country}>
+                  {countryLabels[country]}
+                </option>
+              ))}
             </select>
           </div>
           <div className="booking-hotel__guest-block w-100">
-            <label htmlFor="passenger-birth">Date of birth</label>
-            <input type="text" name="passenger-birth" id="passenger-birth" placeholder="MM / DD / YYYY" />
+            <label htmlFor="passenger_datebirth">Date of birth</label>
+            <RFHDate date={passengerDateBirth} id='passenger_datebirth' name='passenger_datebirth' onDateChange={(date) => handleDateChange(date, 'passenger_datebirth')} type="text" placeholder="DD / MM / YY"/>
           </div>
         </div>
         <div className="booking-hotel__guest-row">
           <div className="booking-hotel__guest-block w-100">
-            <label htmlFor="passenger-passport">Passport No.</label>
-            <input type="text" name="passenger-passport" id="passenger-passport" placeholder="Enter your passport number" />
+            <label htmlFor="passenger_passport">Passport No.</label>
+            <input type="text" name="passenger_passport" id="passenger_passport" placeholder="Enter your passport number" onChange={props.handleInputChange} />
           </div>
           <div className="booking-hotel__guest-block w-100">
-            <label htmlFor="passenger-passport-date">Issued date</label>
-            <input type="text" name="passenger-passport-date" id="passenger-passport-date" placeholder="MM / DD / YYYY" />
+            <label htmlFor="passenger_issued_date">Issued date</label>
+            <RFHDate date={passengerIssuedDate} id='passenger_issued_date' name='passenger_issued_date' onDateChange={(date) => handleDateChange(date, 'passenger_issued_date')} type="text" placeholder="DD / MM / YY"/>
           </div>
         </div>
         <div className="booking-hotel__guest-row">
           <div className="booking-hotel__guest-block w-100">
-            <label htmlFor="passenger-country">Issueing Country</label>
-            <select name="passenger-country" id="passenger-country" placeholder="Your title">
-              <option value="Afghanistan">Afghanistan</option>
-              <option value="Albania">Albania</option>
-              <option value="Algeria">Algeria</option>
+            <label htmlFor="passengerIssueingCountry">Issueing Country</label>
+            <select name="passenger_issueing_country" id="passengerIssueingCountry" placeholder="Select your country" onChange={props.handleSelectChange}>
+              {getCountries().map((country) => (
+                <option key={country} value={country}>
+                  {countryLabels[country]}
+                </option>
+              ))}
             </select>
           </div>
           <div className="booking-hotel__guest-block w-100">
-            <label htmlFor="passenger-expiry-date">Expiry date</label>
-            <input type="text" name="passenger-expiry-date" id="passenger-expiry-date" placeholder="MM / DD / YYYY" />
+            <label htmlFor="passenger_expiry_date">Expiry date</label>
+            <RFHDate date={passengerExpiredDate} id='passenger_expiry_date' name='passenger_expiry_date' onDateChange={(date) => handleDateChange(date, 'passenger_expiry_date')} type="text" placeholder="DD / MM / YY" />
           </div>
         </div>
       </div>

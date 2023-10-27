@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, ChangeEvent } from 'react'
 import { Icons, Images } from '@/types/enums'
 import { callAPI } from '@/lib/axiosHelper'
-import { ChangeEvent } from 'react'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
 import HotelBookingSummary from '@/components/pages/booking/hotels/summary'
@@ -85,7 +84,7 @@ const BookingDetails = (props: IProps) => {
 
   const { id, checkin, checkout } = router.query;
   const queryParams = `id=${id}&checkin=${checkin}&checkout=${checkout}`;
-  console.log(queryParams)
+  // console.log(queryParams)
 
   const { data: session, status } = useSession()
   const [specialReqSmoking, setSpecialReqSmoking] = useState("Non-smoking");
@@ -101,12 +100,12 @@ const BookingDetails = (props: IProps) => {
     id_hotel_layout: props.data.hotel_layout[0].id_hotel_layout,
     checkin: props.data.checkin,
     checkout: props.data.checkout,
-    title: 'owner',
+    title: 'Mr',
     fullname: '',
     country: 'asia',
     phone: '+1 ',
     email: '',
-    guest_title: 'owner',
+    guest_title: 'Mr',
     guest_fullname: '',
     special_request: [],
     note: '',
@@ -320,8 +319,8 @@ const ContactSection = (props: formProps & handleInputChangeProps & handleSelect
           <div className="booking-hotel__contact-block">
             <label htmlFor="contact-title">Title</label>
             <select name="title" id="contact-title" placeholder="Your title" onChange={props.handleSelectChange}>
-              <option value="mr">Mr</option>
-              <option value="mrs">Mrs</option>
+              <option value="Mr">Mr</option>
+              <option value="Mrs">Mrs</option>
               <option value="-">-</option>
             </select>
           </div>
@@ -414,8 +413,8 @@ const GuestSection = (props: formProps & handleInputChangeProps & handleCheckbox
             <div className="booking-hotel__guest-block">
               <label htmlFor="guest_title">Title</label>
               <select name="guest_title" id="guest_title" placeholder="Your title" value={guestTitle}>
-                <option value="mr">Mr</option>
-                <option value="mrs">Mrs</option>
+                <option value="Mr">Mr</option>
+                <option value="Mrs">Mrs</option>
                 <option value="-">-</option>
               </select>
             </div>
@@ -436,9 +435,9 @@ const GuestSection = (props: formProps & handleInputChangeProps & handleCheckbox
             <div className="booking-hotel__guest-block">
               <label htmlFor="guest_title">Title</label>
               <select name="guest_title" id="guest_title" placeholder="Your title" onChange={props.handleSelectChange}>
-                <option value="owner">Owner</option>
-                <option value="manager">Manager</option>
-                <option value="member">Member</option>
+                <option value="Mr">Mr</option>
+                <option value="Mrs">Mrs</option>
+                <option value="-">-</option>
               </select>
             </div>
             <div className="booking-hotel__guest-block w-100">
