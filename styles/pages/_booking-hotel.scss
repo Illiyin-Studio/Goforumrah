@@ -1298,14 +1298,64 @@
     }
   }
 
-  &__invoice-footer {
-    margin-top: auto;
-    padding: toRem(24);
-  }
-
   &__invoice-header-title {
     color: $white;
     margin-left: toRem(16);
+  }
+
+  &__invoice-footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-top: auto;
+    border-top: toRem(1) solid $neutral-separator;
+
+  }
+
+  &__invoice-footer-top {
+      display: flex;
+      justify-content: space-between;
+      margin-top: auto;
+      border-top: toRem(1) solid $neutral-separator;
+      padding: toRem(24);
+  }
+
+  &__invoice-footer-item {
+    display: flex;
+    flex-direction: column;
+    gap: toRem(8);
+  }
+
+  &__invoice-footer-link {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: toRem(8);
+    color: $green-01 !important;
+
+    a {
+      color: $green-01 !important;
+    }
+
+    span {
+      font-weight: $font-weight-semibold;
+    }
+  }
+
+  &__invoice-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: $primary;
+    color: $white;
+    font-weight: $font-weight-base;
+    padding: toRem(16);
+    font-weight: $font-weight-semibold !important;
+
+    a {
+      color: white;
+      font-weight: $font-weight-semibold !important;
+    }
   }
 
 }

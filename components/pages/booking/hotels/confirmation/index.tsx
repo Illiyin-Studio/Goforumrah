@@ -252,8 +252,40 @@ const BookingConfirmation = (props: IProps) => {
                   </div>
                 </div>
               </main>
-              <footer className="footer booking-hotel__invoice-footer" style={{ marginTop: "auto !important" }}>
-                <h1>Footer</h1>
+              <footer className="booking-hotel__invoice-footer">
+                <div className="booking-hotel__invoice-footer-top">
+                  <div className="booking-hotel__invoice-footer-item">
+                    <span className='booking-hotel__invoice-footer-title'> FOR ANY QUESTIONS, VISIT GOFORUMARAH HELP CENTER :</span>
+                    <div className="booking-hotel__invoice-footer-link">
+                      <SVGIcon src={Icons.Help} width={24} height={24} />
+                      <Link href={'https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us'}>
+                        https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us
+                      </Link>
+                    </div>
+                  </div>
+                  <div className="booking-hotel__invoice-footer-item">
+                    <span className='booking-hotel__invoice-footer-title'>  CUSTOMER SERVICE (ID)</span>
+                    <div className="booking-hotel__invoice-footer-link">
+                      <SVGIcon src={Icons.Phone} width={24} height={24} />
+                      <span>+91 1234567890</span>
+                    </div>
+                  </div>
+                  <div className="booking-hotel__invoice-footer-item">
+                    <span className='booking-hotel__invoice-footer-title'>  BOOKING ID </span>
+                    <div className="booking-hotel__invoice-footer-link">
+                      <SVGIcon src={Icons.BookingComplete} width={24} height={24} />
+                      {props.bookingDetailData.id_hotel_booking}
+                    </div>
+                  </div>
+                </div>
+                <div className="booking-hotel__invoice-footer-bottom">
+                  <p>
+                    Terms and Conditions apply. Please refer to
+                    <Link href={'https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us'}>
+                      https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us
+                    </Link>
+                  </p>
+                </div>
               </footer>
 
             </div>
