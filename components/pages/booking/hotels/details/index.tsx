@@ -468,8 +468,6 @@ const SpecialRequestSection = (props: formProps & handleTextareaChangeProps & ha
         <div className="booking-hotel__card-header-desc">Have any requests to make your stay more comfortable? Ask here! The requests are subject to availability and might cause additional charges.</div>
       </div>
       <div className="booking-hotel__special collapse" id="SepecialRequestSection">
-
-
         <div className="booking-hotel__special-question">
           <p className="booking-hotel__special-question-title">Do you have a smoking preference?</p>
           <div className="booking-hotel__special-question-row">

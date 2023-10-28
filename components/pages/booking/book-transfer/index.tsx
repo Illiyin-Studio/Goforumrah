@@ -54,6 +54,23 @@ const BookingCar = (props: BookingCarProps) => {
     setActiveStep('payment');
   };
 
+  const handleDataPaymentSubmit = (formData: any) => {
+    // This function is called when the child component (BookingDetails) submits the data
+    // You can handle the data here or pass it to the next step (BookingPayment) as needed
+    console.log('Form data submitted from BookingPayment : ', formData);
+
+    // Set the bookingData state to the received formData
+    setBookingPaymentData(formData);
+
+    // Move to the next step (BookingPayment)
+    setActiveStep('confirmation');
+  };
+
+  // Add an effect to scroll to the top whenever activeStep changes
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [activeStep]); // This effect will trigger whenever activeStep changes
+
   const handlePreviousStep = () => {
     const previousSteps = {
       'confirmation': 'payment',
@@ -98,8 +115,8 @@ const BookingCar = (props: BookingCarProps) => {
   return (
     <main className="booking-hotel">
       <BookingHeader current={activeStep} handlePreviousStep={handlePreviousStep} />
-      {activeStep === 'details' && <BookingDetails handleNextStep={handleNextStep} data={fetchedData} onDataSubmit={handleDataSubmit}  />}
-      {activeStep === 'payment' && <BookingPayment handleNextStep={handleNextStep} data={fetchedData} />}
+      {activeStep === 'details' && <BookingDetails handleNextStep={handleNextStep} data={fetchedData} onDataSubmit={handleDataSubmit} bookingDetailData={bookingDetailData}  />}
+      {activeStep === 'payment' && <BookingPayment handleNextStep={handleNextStep} data={fetchedData} bookingDetailData={bookingDetailData} onDataPaymentSubmit={handleDataPaymentSubmit} />}
       {activeStep === 'confirmation' && <BookingConfirmation />}
     </main>
   )

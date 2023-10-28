@@ -7,16 +7,16 @@ import BookingSummary from '@/components/pages/booking/book-transfer/summary'
 import BannerInfo from '@/components/pages/home/bannerInfo'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/router'
-import AuthModal from '@/components/modals/auth';
-import { getCountries, getCountryCallingCode } from 'react-phone-number-input/input'
+import AuthModal from '@/components/modals/auth'
 import { CountryCode } from 'libphonenumber-js/types'
 import countryLabels from 'react-phone-number-input/locale/en.json'
-import PhoneInput from 'react-phone-number-input/input'
+import PhoneInput, { getCountries, getCountryCallingCode, parsePhoneNumber } from 'react-phone-number-input/input'
 import { RFHDate, RFHInput, RFHSelect } from '@/components/forms/fields'
 import moment from 'moment'
 interface IProps {
   handleNextStep: () => void
   data?: any
+  bookingDetailData?: any
   onDataSubmit: (formData: any) => void // Add this prop for the callback function
 }
 interface statusProps{
@@ -115,29 +115,34 @@ const BookingDetails = (props: IProps) => {
     passenger_issued_date: "",
     passenger_issueing_country: "",
     passenger_expiry_date: "",
-    insurance: 0,
+    insurance: 1,
     smoking: 0,
     personal_request: "",
   });
 
   console.log('Update FormData : ', formData);
   
+  // const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+  //   event.preventDefault();
+
+  //   const { status, data, ok, error } = await callAPI('/hotel-booking/store', 'POST', formData, true)
+  //   console.log(status, data, ok, error);
+  //   if (ok) {
+  //     console.log("success api handle submit detail booking store   ", status, data, ok, error);
+  //     // Call the callback function with the formData when the API call is successful
+  //     props.onDataSubmit(data);
+  //   } else {
+  //     console.log("fail to handle submit post api detail booking store   ", status, data, ok, error);
+  //     if (status === 400) {
+  //       // Redirect back to the booking details page with the query parameters
+  //       router.push(`/hotel/detail?${queryParams}`);
+  //     }
+  //   }
+  // };
+  
   const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     event.preventDefault();
-
-    const { status, data, ok, error } = await callAPI('/hotel-booking/store', 'POST', formData, true)
-    console.log(status, data, ok, error);
-    if (ok) {
-      console.log("success api handle submit detail booking store   ", status, data, ok, error);
-      // Call the callback function with the formData when the API call is successful
-      props.onDataSubmit(data);
-    } else {
-      console.log("fail to handle submit post api detail booking store   ", status, data, ok, error);
-      if (status === 400) {
-        // Redirect back to the booking details page with the query parameters
-        router.push(`/hotel/detail?${queryParams}`);
-      }
-    }
+    props.onDataSubmit(formData);
   };
 
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -184,6 +189,9 @@ const BookingDetails = (props: IProps) => {
   // Add a new state for the selected phone code
   const [selectedPhoneCode, setSelectedPhoneCode] = useState<string>('ID');
 
+  const [phoneCountry, setPhoneCountry] = useState<string>()
+  const [phone, setPhone] = useState<string>()
+
   // Add a new state for the merged phone number
   const [mergedPhoneNumber, setMergedPhoneNumber] = useState<string>('');
 
@@ -194,6 +202,8 @@ const BookingDetails = (props: IProps) => {
 
   const handlePhoneSelectAndInput = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { value } = event.target;
+    console.log('selectedPhoneCode : ', selectedPhoneCode);
+    console.log('value : ', value);
     // Update the phone number and country code in formData
     setFormData((prevFormData) => {
       const phone = `${selectedPhoneCode} ${value}`.trim();
@@ -202,6 +212,8 @@ const BookingDetails = (props: IProps) => {
         phone: phone,
       };
     });
+    console.log('selectedPhoneCode : ', selectedPhoneCode);
+    console.log('value : ', value);
     console.log('Update FormData : ', formData);
   };
 
@@ -261,6 +273,14 @@ const BookingDetails = (props: IProps) => {
       [inputName]: moment(date).format('YYYY-MM-DD'), // Convert the date to the appropriate format
     });
   };
+
+    // Add a function to update formData.phone
+  const updatePhone = (newPhone) => {
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      phone: newPhone,
+    }));
+  };
   
   // Add a state for the checkbox
   const [agreementChecked, setAgreementChecked] = useState(false);
@@ -271,6 +291,18 @@ const BookingDetails = (props: IProps) => {
     console.log('Update FormData : ', formData);
   };
 
+  
+  useEffect(() => {
+    if(data === null) return
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      id_customer: session?.user?.id ? Number(session?.user?.id) : null,
+      id_car_business_fleet: id_car_business_fleet ? Number(id_car_business_fleet) : null,
+      pickup_date_time: checkin,
+      dropoff_date_time: checkout,
+    }));
+  }, [data, session?.user?.id, router.query]); // Trigger the fetch when the currentPage changes
+
   return (
     <div className="container">
       <div className="booking-hotel__wrapper">
@@ -280,12 +312,13 @@ const BookingDetails = (props: IProps) => {
             handleInputChange={handleInputChange}
             handleSelectChange={handleSelectChange}
             formData={formData}
-            handlePhoneCodeChange={handlePhoneCodeChange} // Pass the handler to the ContactSection
-            handlePhoneSelectAndInput={handlePhoneSelectAndInput} // Pass the handler to the ContactSection
+            handlePhoneCodeChange={handlePhoneCodeChange} 
+            handlePhoneSelectAndInput={handlePhoneSelectAndInput} 
             selectedPhoneCode={selectedPhoneCode}
+            updatePhone={updatePhone} // Pass the callback function
             />
           <PassengerSection handleInputChange={handleInputChange} handleSelectChange={handleSelectChange} handleCheckboxPassengerIdentityChange={handleCheckboxPassengerIdentityChange} formData={formData} onDateChange={handleDateChange} />
-          <SpecialRequestSection />
+          <SpecialRequestSection handleTextareaChange={handleTextareaChange} handleInputChange={handleInputChange} formData={formData} />
           <AggreementSection agreementChecked={agreementChecked} handleAgreementChange={handleAgreementChange} />
           <FooterSection agreementChecked={agreementChecked} handleSubmit={handleSubmit} {...props} />
         </form>
@@ -312,7 +345,18 @@ const BannerSection = () => {
   )
 }
 
-const ContactSection = (props : statusProps & formProps & handleInputChangeProps & handleSelectChangeProps & handlePhoneCodeChangeProps & handlePhoneSelectAndInputProps & selectedPhoneCodeProps) => {
+const ContactSection = (props) => {
+  const [phoneCountry, setPhoneCountry] = useState<string>('US')
+  const [phone, setPhone] = useState<string>()
+  console.log("phoneCountry : ", phoneCountry)
+  console.log("phone : ", phone)
+
+  // Update the phone state whenever it changes
+  const handlePhoneChange = (phone) => {
+    setPhone(phone);
+    props.updatePhone(phone);
+  };
+
   return (
     <div className="booking-hotel__card">
       <p className="booking-hotel__card-title">Contact Details</p>
@@ -347,8 +391,8 @@ const ContactSection = (props : statusProps & formProps & handleInputChangeProps
             <div className={`form-control-field`}>
               <div className="PhoneInputCountry">
                 <select
-                  value={props.selectedPhoneCode}
-                  onChange={props.handlePhoneCodeChange}
+                  value={phoneCountry}
+                  onChange={event => setPhoneCountry(event.target.value || null)}
                   name="phone-code">
                   {getCountries().map((country) => (
                     <option key={country} value={country}>
@@ -356,14 +400,9 @@ const ContactSection = (props : statusProps & formProps & handleInputChangeProps
                     </option>
                   ))}
                 </select>
-                <div className={`PhoneInputSelectedValue ${props.selectedPhoneCode ? 'HasValue' : ''}`}>+{getCountryCallingCode(props.selectedPhoneCode as CountryCode)}</div>
+                <div className={`PhoneInputSelectedValue ${phoneCountry ? 'HasValue' : ''}`}>+{getCountryCallingCode(phoneCountry as CountryCode)}</div>
               </div>
-              <PhoneInput
-                international={true}
-                country={props.selectedPhoneCode as CountryCode}
-                onChange={() => props.handlePhoneSelectAndInput}
-                placeholder="(888) 888-8888"
-              />
+              <PhoneInput international={true} country={phoneCountry as CountryCode} onChange={(phone) => handlePhoneChange(phone)} value={phone} placeholder="(888) 888-8888"/>
             </div>
           </div>
         </div>
@@ -520,7 +559,12 @@ const PassengerSection = (props) => {
   )
 }
 
-const SpecialRequestSection = () => {
+const SpecialRequestSection = (props) => {
+  const [moreRequest, setMoreRequest] = useState(false);
+
+  const handleMoreRequestToggle = () => {
+    setMoreRequest((prevMoreRequest) => !prevMoreRequest);
+  };
   return (
     <div className="booking-hotel__card">
       <div className="booking-hotel__card-header">
@@ -535,12 +579,12 @@ const SpecialRequestSection = () => {
           <p className="booking-hotel__special-question-title">Are you sure you don't want Full Protection Insurance for $40? </p>
           <div className="booking-hotel__special-question-row">
             <div className="booking-hotel__special-question-block form-check">
-              <input type="radio" name="protection-insurance" id="with-protection-insurance" className="form-check-input" defaultChecked />
-              <label htmlFor="with-protection-insurance">Yes</label>
+              <input type="radio" name="insurance" id="insurance-1" className="form-check-input" value={1} defaultChecked onChange={props.handleInputChange} />
+              <label htmlFor="insurance-1">Yes</label>
             </div>
             <div className="booking-hotel__special-question-block form-check">
-              <input type="radio" name="protection-insurance" id="without-protection-insurance" className="form-check-input" />
-              <label htmlFor="without-protection-insurance">No</label>
+              <input type="radio" name="insurance" id="insurance-0" className="form-check-input" value={0} onChange={props.handleInputChange} />
+              <label htmlFor="insurance-0">No</label>
             </div>
           </div>
         </div>
@@ -548,24 +592,24 @@ const SpecialRequestSection = () => {
           <p className="booking-hotel__special-question-title">Do you have a smoking preference?</p>
           <div className="booking-hotel__special-question-row">
             <div className="booking-hotel__special-question-block form-check">
-              <input type="radio" name="special-smoking" id="special-nosmoking" className="form-check-input" defaultChecked />
-              <label htmlFor="special-nosmoking">Non-smoking</label>
+              <input type="radio" name="smoking" id="smoking" className="form-check-input" value={0} onChange={props.handleInputChange} defaultChecked />
+              <label htmlFor="smoking">Non-smoking</label>
             </div>
             <div className="booking-hotel__special-question-block form-check">
-              <input type="radio" name="special-smoking" id="special-smoking" className="form-check-input" />
-              <label htmlFor="special-smoking">Smoking</label>
+              <input type="radio" name="smoking" id="smoking-1" className="form-check-input"  value={1} onChange={props.handleInputChange}/>
+              <label htmlFor="smoking-1">Smoking</label>
             </div>
           </div>
         </div>
         <div className="booking-hotel__special-separator"></div>
-        <a className="booking-hotel__special-toggle" data-bs-toggle="collapse" href="#MoreRequestSection" role="button" aria-expanded="false" aria-controls="MoreRequestSection">
-          Hide more requests
+        <a className="booking-hotel__special-toggle" data-bs-toggle="collapse" href="#MoreRequestSection" role="button" aria-expanded="false" aria-controls="MoreRequestSection" onClick={handleMoreRequestToggle}>
+          {moreRequest ? 'Show' : 'Hide'} more requests
           <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
         </a>
         <div className="booking-hotel__special-inner collapse" id="MoreRequestSection">          
           <div className="booking-hotel__special-question">
             <p className="booking-hotel__special-question-title">Any personal requests? Let us know in English or Arabic</p>
-            <textarea name="text-request" id="text-request" className="form-control" rows={5} placeholder="Write your request here.."></textarea>
+            <textarea name="note" id="note" className="form-control" rows={5} placeholder="Write your request here.." onChange={props.handleTextareaChange} ></textarea>
           </div>
         </div>
       </div>

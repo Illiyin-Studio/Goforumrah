@@ -8,9 +8,12 @@ import BannerInfo from '@/components/pages/home/bannerInfo'
 interface IProps {
   handleNextStep: () => void
   data?: any
+  bookingDetailData?: any
+  onDataPaymentSubmit: (formData: any) => void; // Add this prop for the callback function
 }
 
 const BookingPayment = (props: IProps) => {
+  console.log('Booking Detail Data :', props.bookingDetailData);
   return (
     <>
       <TimerSection />
