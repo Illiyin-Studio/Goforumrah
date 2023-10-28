@@ -126,11 +126,11 @@ const BookingConfirmation = (props: IProps) => {
                     </span>
                     <div className="booking-hotel__invoice-top-header-checkin">
                       <div className='booking-hotel__invoice-top-header-checkin--wrap'>
-                        <span className='booking-hotel__invoice-top-header-checkin'>Checkin</span>
+                        <span className='booking-hotel__invoice-top-header-checkin'>Check-in</span>
                         <span className='booking-hotel__invoice-top-header-checkin booking-hotel__invoice-top-header-checkin--date'>{new Date(props.data.checkin).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span>
                       </div>
                       <div className='booking-hotel__invoice-top-header-checkin--wrap'>
-                        <span>Checkout</span>
+                        <span>Check-out</span>
                         <span className='booking-hotel__invoice-top-header-checkin--date'>{new Date(props.data.checkout).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span>
                       </div>
                     </div>
@@ -138,7 +138,7 @@ const BookingConfirmation = (props: IProps) => {
                 </div>
                 <div className="booking-hotel__invoice-wrapper">
                   <div className="booking-hotel__invoice-header">
-                    <h4 className='booking-hotel__invoice-header-title'>Booking Details</h4>
+                    <h4 className='booking-hotel__invoice-header-title'><i>Booking Details</i></h4>
                   </div>
                   <div className="booking-hotel__invoice-wrapper">
                     <table className='booking-hotel__invoice-booking'>
@@ -167,7 +167,10 @@ const BookingConfirmation = (props: IProps) => {
                 </div>
                 <div className="booking-hotel__invoice-wrapper--includes">
                   <div className='booking-hotel__invoice-top-header'>
-                    <h4 className='booking-hotel__invoice-top-header-title'><i>Facilities</i></h4>
+                    <div className="booking-hotel__invoice-header">
+                      <h4 className='booking-hotel__invoice-header-title'><i>Facilities</i></h4>
+                    </div>
+                    {/* <h4 className='booking-hotel__invoice-top-header-title'><i>Facilities</i></h4> */}
                     {props.data?.hotel_facilities ? (
                       Object.entries(props.data.hotel_facilities)
                         .filter(([key, value]) => key !== 'breakfast_price') // Filter breakfast_price
@@ -193,7 +196,10 @@ const BookingConfirmation = (props: IProps) => {
                     )}
                   </div>
                   <div className='booking-hotel__invoice-top-header'>
-                    <h4 className='booking-hotel__invoice-top-header-title'><i>Hotel Cancellation Policies</i></h4>
+                    <div className="booking-hotel__invoice-header">
+                      <h4 className='booking-hotel__invoice-header-title'><i>Hotel Cancellation Policies</i></h4>
+                    </div>
+                    {/* <h4 className='booking-hotel__invoice-top-header-title'><i>Hotel Cancellation Policies</i></h4> */}
                     <div className="booking-hotel__invoice-includes-wrapper">
                       {props.data?.hotel_policies ? (
                         <>
