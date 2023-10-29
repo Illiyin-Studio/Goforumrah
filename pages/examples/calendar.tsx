@@ -7,7 +7,7 @@ const BigCalendarExample = () => {
       <div className="container my-5">
         <div className="row">
           <div className="col">
-            <CustomFullCalendar />
+            {/* <CustomFullCalendar /> */}
           </div>
         </div>
       </div>
