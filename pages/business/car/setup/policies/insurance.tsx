@@ -119,7 +119,7 @@ const CompanyDocument = () => {
 
         const { ok, error } = await callAPI('/car-business/policies/store-insurance', 'POST', formData, true)
         if (ok) {
-          router.push(`/business/car/setup`)
+          router.push(`/business/car/setup/policies`)
           console.log('Success')
         }
         else {
