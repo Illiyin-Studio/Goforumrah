@@ -1,56 +1,141 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Icons, Images } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
 import BookingSummary from '@/components/pages/booking/book-transfer/summary'
 import BannerInfo from '@/components/pages/home/bannerInfo'
+import { callAPI } from '@/lib/axiosHelper'
 
 interface IProps {
   handleNextStep: () => void
   data?: any
   bookingDetailData?: any
-  onDataPaymentSubmit: (formData: any) => void; // Add this prop for the callback function
+  onDataPaymentSubmit: (formData: any) => void;
+}
+interface formProps{
+  formData: {
+    id_car_booking: number,
+    card_name: string,
+    card_number: string,
+    card_type: string,
+    expired_date: string,
+    cvv: number,
+  };
+}
+interface handleInputChangeProps{
+  handleInputChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+}
+interface handleSelectChangeProps {
+  handleSelectChange: (event: React.ChangeEvent<HTMLSelectElement>) => void;
+}
+interface handleSubmitProps{
+  handleSubmit: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
 }
 
 const BookingPayment = (props: IProps) => {
-  console.log('Booking Detail Data :', props.bookingDetailData);
+  const { data, bookingDetailData } = props
+  console.log('Booking Detail Data :', bookingDetailData);
+
+  //Forms
+  const [formData, setFormData] = useState({
+    id_car_booking: null,
+    card_name: "",
+    card_number: "",
+    card_type: "",
+    expired_date: "",
+    cvv: null,
+  });
+
+  const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+    event.preventDefault();
+
+    const { status, data, ok, error } = await callAPI('/hotel-booking/payment', 'POST', formData, true)
+    console.log(status, data, ok, error);
+    if (ok) {
+      console.log("success api handle submit BOOKING PAYMENT store   ", status, data, ok, error);
+      // Call the callback function with the formData when the API call is successful
+      props.onDataPaymentSubmit(data);
+    } else {
+      console.log("fail to handle submit post api BOOKING PAYMENT store   ", status, data, ok, error);
+    }
+  };
+
+  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = event.target;
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      [name]: value,
+    }));
+
+    console.log('Booking Payment Form Data Update : ', formData);
+  };
+  
+  const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    const { name, value } = event.target;
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      [name]: value,
+    }));
+
+    console.log('Booking Payment Form Data Update : ', formData);
+  };
+
+  // Create a state variable for the remaining time (in seconds)
+  const [remainingTime, setRemainingTime] = useState(24 * 60 * 60);
+
+  // Create a function to format the remaining time as HH:mm:ss
+  const formatTime = (time) => {
+    const hours = Math.floor(time / 3600);
+    const minutes = Math.floor((time % 3600) / 60);
+    const seconds = time % 60;
+    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+  };
+
+  // Update the countdown every second
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setRemainingTime((prevTime) => prevTime - 1);
+    }, 1000);
+
+    // Clear the interval when the component unmounts
+    return () => {
+      clearInterval(timer);
+    };
+  }, []);
+
+
+  console.log('Booking Payment Form Data Update : ', formData);
   return (
     <>
-      <TimerSection />
+      <div className="booking-hotel__timer">
+        <div className="container">
+          <div className="booking-hotel__timer-wrapper">
+            <p>Complete our payment in</p>
+            <div className="booking-hotel__timer-countdown">
+            <div className="booking-hotel__timer-number">{Math.floor(remainingTime / 3600).toString().padStart(2, '0')}</div>
+            <p>:</p>
+            <div className="booking-hotel__timer-number">{Math.floor((remainingTime % 3600) / 60).toString().padStart(2, '0')}</div>
+            <p>:</p>
+            <div className="booking-hotel__timer-number">{(remainingTime % 60).toString().padStart(2, '0')}</div>
+            </div>
+          </div>
+        </div>
+      </div>
       <div className="container">
         <div className="booking-hotel__wrapper">
           <form action="#" className="booking-hotel__inner">
-            <PaymentSection />
+            <PaymentSection handleInputChange={handleInputChange} handleSelectChange={handleSelectChange} formData={formData}/>
             <AggreementSection />
             <FooterSection {...props} />
           </form>
-          <BookingSummary />
+          <BookingSummary data={data}/>
         </div>
       </div>
     </>
   )
 }
 
-const TimerSection = () => {
-  return (
-    <div className="booking-hotel__timer">
-      <div className="container">
-        <div className="booking-hotel__timer-wrapper">
-          <p>Complete our payment in</p>
-          <div className="booking-hotel__timer-countdown">
-            <div className="booking-hotel__timer-number">00</div>
-            <p>:</p>
-            <div className="booking-hotel__timer-number">30</div>
-            <p>:</p>
-            <div className="booking-hotel__timer-number">59</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const PaymentSection = () => {
+const PaymentSection = (props) => {
   return (
     <div className="booking-hotel__card">
       <div className="booking-hotel__card-row">
@@ -116,7 +201,7 @@ const FooterSection = (props: IProps) => {
         <div className="booking-hotel__footer-total">
           <p>Total :</p>
           <div className="booking-hotel__footer-price">
-            <h5>$ 305.00</h5>
+            <h5>$ {props.data?.book_details?.total_price}</h5>
             <a href="#" className="booking-hotel__footer-details">See pricing details</a>
           </div>
         </div>

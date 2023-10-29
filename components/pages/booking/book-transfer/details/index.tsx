@@ -88,7 +88,7 @@ interface selectedPhoneCodeProps {
 
 const BookingDetails = (props: IProps) => {
   const router = useRouter();
-  const { data } = props
+  const { data, bookingDetailData } = props
   const { data: session, status } = useSession()
 
   const { id : id_car_business_fleet, checkin, checkout} = router.query;
@@ -300,25 +300,55 @@ const BookingDetails = (props: IProps) => {
       id_car_business_fleet: id_car_business_fleet ? Number(id_car_business_fleet) : null,
       pickup_date_time: checkin,
       dropoff_date_time: checkout,
-    }));
+    }));    
   }, [data, session?.user?.id, router.query]); // Trigger the fetch when the currentPage changes
+
+  useEffect(() => {
+    if(bookingDetailData){
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        id_customer: bookingDetailData?.id_customer,
+        id_car_business_fleet: bookingDetailData?.id_car_business_fleet,
+        pickup_date_time: bookingDetailData?.pickup_date_time,
+        dropoff_date_time: bookingDetailData?.dropoff_date_time,
+        title: bookingDetailData?.title,
+        fullname: bookingDetailData?.fullname,
+        country: bookingDetailData?.country,
+        phone: bookingDetailData?.phone,
+        email: bookingDetailData?.email,
+        passenger_title: bookingDetailData?.passenger_title,
+        passenger_firstname: bookingDetailData?.passenger_firstname,
+        passenger_lastname: bookingDetailData?.passenger_lastname,
+        passenger_nationality: bookingDetailData?.passenger_nationality,
+        passenger_datebirth: bookingDetailData?.passenger_datebirth,
+        passenger_passport: bookingDetailData?.passenger_passport,
+        passenger_issued_date: bookingDetailData?.passenger_issued_date,
+        passenger_issueing_country: bookingDetailData?.passenger_issueing_country,
+        passenger_expiry_date: bookingDetailData?.passenger_expiry_date,
+        insurance: bookingDetailData?.insurance,
+        smoking: bookingDetailData?.smoking,
+        personal_request: bookingDetailData?.personal_request,
+      }));
+      
+      const mergedName = `${bookingDetailData.passenger_firstname} ${bookingDetailData.passenger_lastname}`.trim();
+
+      if(bookingDetailData?.passenger_title === bookingDetailData?.title && mergedName === bookingDetailData?.fullname){
+        setPassengerIdentity(true);
+      }
+
+      console.log("bookingDetailData : ", bookingDetailData);
+      console.log("formData from bookingDetailData : ", formData);
+    }    
+  }, [bookingDetailData]); // Trigger the fetch when the currentPage changes
 
   return (
     <div className="container">
       <div className="booking-hotel__wrapper">
         <form action="#" className="booking-hotel__inner">
           <BannerSection />
-          <ContactSection status={status} 
-            handleInputChange={handleInputChange}
-            handleSelectChange={handleSelectChange}
-            formData={formData}
-            handlePhoneCodeChange={handlePhoneCodeChange} 
-            handlePhoneSelectAndInput={handlePhoneSelectAndInput} 
-            selectedPhoneCode={selectedPhoneCode}
-            updatePhone={updatePhone} // Pass the callback function
-            />
-          <PassengerSection handleInputChange={handleInputChange} handleSelectChange={handleSelectChange} handleCheckboxPassengerIdentityChange={handleCheckboxPassengerIdentityChange} formData={formData} onDateChange={handleDateChange} />
-          <SpecialRequestSection handleTextareaChange={handleTextareaChange} handleInputChange={handleInputChange} formData={formData} />
+          <ContactSection status={status} handleInputChange={handleInputChange} handleSelectChange={handleSelectChange} formData={formData} bookingDetailData={bookingDetailData} handlePhoneCodeChange={handlePhoneCodeChange}  handlePhoneSelectAndInput={handlePhoneSelectAndInput} selectedPhoneCode={selectedPhoneCode} updatePhone={updatePhone}/>
+          <PassengerSection bookingDetailData={bookingDetailData} handleInputChange={handleInputChange} handleSelectChange={handleSelectChange} handleCheckboxPassengerIdentityChange={handleCheckboxPassengerIdentityChange} formData={formData} onDateChange={handleDateChange} />
+          <SpecialRequestSection bookingDetailData={bookingDetailData} handleTextareaChange={handleTextareaChange} handleInputChange={handleInputChange} formData={formData} />
           <AggreementSection agreementChecked={agreementChecked} handleAgreementChange={handleAgreementChange} />
           <FooterSection agreementChecked={agreementChecked} handleSubmit={handleSubmit} {...props} />
         </form>
@@ -357,6 +387,18 @@ const ContactSection = (props) => {
     props.updatePhone(phone);
   };
 
+  useEffect(() => {
+    if (props.bookingDetailData) {
+      if (props.bookingDetailData.phone) {
+        const phoneNumber = parsePhoneNumber(props.bookingDetailData.phone)
+        if (phoneNumber) {
+          setPhoneCountry(phoneNumber.country)
+          setPhone(props.bookingDetailData.phone)
+        }
+      }
+    }
+  }, [props.bookingDetailData])
+
   return (
     <div className="booking-hotel__card">
       <p className="booking-hotel__card-title">Contact Details</p>
@@ -364,7 +406,7 @@ const ContactSection = (props) => {
         <div className="booking-hotel__contact-row">
           <div className="booking-hotel__contact-block">
             <label htmlFor="contact-title">Title</label>
-            <select name="title" id="contact-title" placeholder="Your title" onChange={props.handleSelectChange}>
+            <select name="title" id="contact-title" placeholder="Your title" onChange={props.handleSelectChange} defaultValue={props.bookingDetailData?.title}>
               <option value="Mr">Mr</option>
               <option value="Mrs">Mrs</option>
               <option value="-">-</option>
@@ -372,12 +414,12 @@ const ContactSection = (props) => {
           </div>
           <div className="booking-hotel__contact-block w-100">
             <label htmlFor="fullnameBooking">Full name</label>
-            <input type="text" name="fullname" id="fullnameBooking" placeholder="Enter your full name" onChange={props.handleInputChange} />
+            <input type="text" name="fullname" id="fullnameBooking" placeholder="Enter your full name" onChange={props.handleInputChange} value={props.bookingDetailData?.fullname} />
           </div>
         </div>
         <div className="booking-hotel__contact-block">
           <label htmlFor="contact-country">Country/Region</label>
-          <select name="country" id="countryBooking" placeholder="Select your country" onChange={props.handleSelectChange}>
+          <select name="country" id="countryBooking" placeholder="Select your country" onChange={props.handleSelectChange} value={props.bookingDetailData?.country}>
             {getCountries().map((country) => (
               <option key={country} value={country}>
                 {countryLabels[country]}
@@ -408,7 +450,7 @@ const ContactSection = (props) => {
         </div>
         <div className="booking-hotel__contact-block">
           <label htmlFor="emailBooking">Email Address</label>
-          <input type="email" name="email" id="emailBooking" placeholder="Enter your email address" onChange={props.handleInputChange} />
+          <input type="email" name="email" id="emailBooking" placeholder="Enter your email address" onChange={props.handleInputChange} value={props.bookingDetailData?.email} />
         </div>        
         {props?.status === 'unauthenticated' && (
           <div className="booking-hotel__contact-banner">
@@ -459,6 +501,18 @@ const PassengerSection = (props) => {
       props.onDateChange(new Date(date), inputName);
     }
   };
+
+  useEffect(() => {
+    if(props.bookingDetailData){
+      const mergedName = `${props.bookingDetailData.passenger_firstname} ${props.bookingDetailData.passenger_lastname}`.trim();if(props.bookingDetailData?.passenger_title === props.bookingDetailData?.title && mergedName === props.bookingDetailData?.fullname){
+        setPassengerIdentity(true);
+      }
+
+      props.bookingDetailData.passenger_datebirth && setPassengerDateBirth(moment(props.bookingDetailData.passenger_datebirth).toDate())
+      props.bookingDetailData.passenger_issued_date && setPassengerIssuedDate(moment(props.bookingDetailData.passenger_issued_date).toDate())
+      props.bookingDetailData.passenger_expiry_date && setPassengerExpiredDate(moment(props.bookingDetailData.passenger_expiry_date).toDate())
+    }
+  }, [props.bookingDetailData]);
   return (
     <div className="booking-hotel__card">
       <p className="booking-hotel__card-title">Passenger Details</p>
@@ -467,7 +521,7 @@ const PassengerSection = (props) => {
           <input type="checkbox" name="sameIdentityBooking" id="sameIdentityBooking" onChange={(event) => {
               props.handleCheckboxPassengerIdentityChange(event); // Call the first function from props
               setPassengerIdentity((prevPassengerIdentity) => !prevPassengerIdentity); // Toggle the passengerIdentity state
-            }} />
+            }} checked={passengerIdentity}/>
           <p>Same as contact details</p>
         </div>
         
@@ -515,7 +569,7 @@ const PassengerSection = (props) => {
         <div className="booking-hotel__guest-row">
           <div className="booking-hotel__guest-block w-100">
             <label htmlFor="passengerNationality">Nationality</label>
-            <select name="passenger_nationality" id="passengerNationality" placeholder="Select your country" onChange={props.handleSelectChange}>
+            <select name="passenger_nationality" id="passengerNationality" placeholder="Select your country" onChange={props.handleSelectChange} value={props.bookingDetailData?.passenger_nationality}>
               {getCountries().map((country) => (
                 <option key={country} value={country}>
                   {countryLabels[country]}
@@ -531,7 +585,7 @@ const PassengerSection = (props) => {
         <div className="booking-hotel__guest-row">
           <div className="booking-hotel__guest-block w-100">
             <label htmlFor="passenger_passport">Passport No.</label>
-            <input type="text" name="passenger_passport" id="passenger_passport" placeholder="Enter your passport number" onChange={props.handleInputChange} />
+            <input type="text" name="passenger_passport" id="passenger_passport" placeholder="Enter your passport number" onChange={props.handleInputChange} defaultValue={props.bookingDetailData?.passenger_passport}/>
           </div>
           <div className="booking-hotel__guest-block w-100">
             <label htmlFor="passenger_issued_date">Issued date</label>
@@ -541,7 +595,7 @@ const PassengerSection = (props) => {
         <div className="booking-hotel__guest-row">
           <div className="booking-hotel__guest-block w-100">
             <label htmlFor="passengerIssueingCountry">Issueing Country</label>
-            <select name="passenger_issueing_country" id="passengerIssueingCountry" placeholder="Select your country" onChange={props.handleSelectChange}>
+            <select name="passenger_issueing_country" id="passengerIssueingCountry" placeholder="Select your country" onChange={props.handleSelectChange} value={props.bookingDetailData?.passenger_issueing_country}>
               {getCountries().map((country) => (
                 <option key={country} value={country}>
                   {countryLabels[country]}
@@ -561,10 +615,23 @@ const PassengerSection = (props) => {
 
 const SpecialRequestSection = (props) => {
   const [moreRequest, setMoreRequest] = useState(false);
+  const [insurance, setInsurance] = useState(null);
+  const [smoking, setSmoking] = useState(null);
 
   const handleMoreRequestToggle = () => {
     setMoreRequest((prevMoreRequest) => !prevMoreRequest);
   };
+
+  
+
+  useEffect(() => {
+    if(props.bookingDetailData){
+      props.bookingDetailData.insurance && setInsurance(Number(props.bookingDetailData.insurance))
+      props.bookingDetailData.smoking && setSmoking(Number(props.bookingDetailData.smoking))
+    }
+  }, [props.bookingDetailData]);
+
+
   return (
     <div className="booking-hotel__card">
       <div className="booking-hotel__card-header">
@@ -579,11 +646,11 @@ const SpecialRequestSection = (props) => {
           <p className="booking-hotel__special-question-title">Are you sure you don't want Full Protection Insurance for $40? </p>
           <div className="booking-hotel__special-question-row">
             <div className="booking-hotel__special-question-block form-check">
-              <input type="radio" name="insurance" id="insurance-1" className="form-check-input" value={1} defaultChecked onChange={props.handleInputChange} />
+              <input type="radio" name="insurance" id="insurance-1" className="form-check-input" value={1} onChange={props.handleInputChange} defaultChecked={insurance === 1 || insurance === null}/>
               <label htmlFor="insurance-1">Yes</label>
             </div>
             <div className="booking-hotel__special-question-block form-check">
-              <input type="radio" name="insurance" id="insurance-0" className="form-check-input" value={0} onChange={props.handleInputChange} />
+              <input type="radio" name="insurance" id="insurance-0" className="form-check-input" value={0} onChange={props.handleInputChange} defaultChecked={insurance === 0}/>
               <label htmlFor="insurance-0">No</label>
             </div>
           </div>
@@ -592,24 +659,24 @@ const SpecialRequestSection = (props) => {
           <p className="booking-hotel__special-question-title">Do you have a smoking preference?</p>
           <div className="booking-hotel__special-question-row">
             <div className="booking-hotel__special-question-block form-check">
-              <input type="radio" name="smoking" id="smoking" className="form-check-input" value={0} onChange={props.handleInputChange} defaultChecked />
+              <input type="radio" name="smoking" id="smoking" className="form-check-input" value={0} onChange={props.handleInputChange} defaultChecked={smoking === 0 || smoking === null} />
               <label htmlFor="smoking">Non-smoking</label>
             </div>
             <div className="booking-hotel__special-question-block form-check">
-              <input type="radio" name="smoking" id="smoking-1" className="form-check-input"  value={1} onChange={props.handleInputChange}/>
+              <input type="radio" name="smoking" id="smoking-1" className="form-check-input"  value={1} onChange={props.handleInputChange} defaultChecked={smoking === 1}/>
               <label htmlFor="smoking-1">Smoking</label>
             </div>
           </div>
         </div>
         <div className="booking-hotel__special-separator"></div>
         <a className="booking-hotel__special-toggle" data-bs-toggle="collapse" href="#MoreRequestSection" role="button" aria-expanded="false" aria-controls="MoreRequestSection" onClick={handleMoreRequestToggle}>
-          {moreRequest ? 'Show' : 'Hide'} more requests
+          {moreRequest ? 'Hide' : 'Show'} more requests
           <SVGIcon src={Icons.ArrowDown} width={20} height={20} />
         </a>
         <div className="booking-hotel__special-inner collapse" id="MoreRequestSection">          
           <div className="booking-hotel__special-question">
             <p className="booking-hotel__special-question-title">Any personal requests? Let us know in English or Arabic</p>
-            <textarea name="note" id="note" className="form-control" rows={5} placeholder="Write your request here.." onChange={props.handleTextareaChange} ></textarea>
+            <textarea name="note" id="note" className="form-control" rows={5} placeholder="Write your request here.." onChange={props.handleTextareaChange} value={props.bookingDetailData?.note}></textarea>
           </div>
         </div>
       </div>

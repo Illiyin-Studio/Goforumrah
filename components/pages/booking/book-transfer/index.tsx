@@ -71,6 +71,7 @@ const BookingCar = (props: BookingCarProps) => {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [activeStep]); // This effect will trigger whenever activeStep changes
 
+
   const handlePreviousStep = () => {
     const previousSteps = {
       'confirmation': 'payment',
@@ -79,7 +80,12 @@ const BookingCar = (props: BookingCarProps) => {
 
     const previousStep = previousSteps[activeStep]
 
-    if (!previousStep) return
+    // if (!previousStep) {
+    //   if (activeStep === 'details') {
+    //     router.push(`/car/detail?id=${data.id_hotel}`)
+    //   }
+    //   return
+    // }
 
     setActiveStep(previousStep)
     window.scrollTo({ top: 0, behavior: 'auto' })
