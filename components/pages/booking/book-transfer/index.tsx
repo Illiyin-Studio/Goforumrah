@@ -123,7 +123,7 @@ const BookingCar = (props: BookingCarProps) => {
       <BookingHeader current={activeStep} handlePreviousStep={handlePreviousStep} />
       {activeStep === 'details' && <BookingDetails handleNextStep={handleNextStep} data={fetchedData} onDataSubmit={handleDataSubmit} bookingDetailData={bookingDetailData}  />}
       {activeStep === 'payment' && <BookingPayment handleNextStep={handleNextStep} data={fetchedData} bookingDetailData={bookingDetailData} onDataPaymentSubmit={handleDataPaymentSubmit} />}
-      {activeStep === 'confirmation' && <BookingConfirmation />}
+      {activeStep === 'confirmation' && <BookingConfirmation data={fetchedData} bookingDetailData={bookingDetailData} bookingPaymentData={bookingPaymentData}/>}
     </main>
   )
 }

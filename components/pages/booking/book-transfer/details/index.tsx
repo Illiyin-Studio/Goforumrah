@@ -325,7 +325,7 @@ const BookingDetails = (props: IProps) => {
         passenger_issued_date: bookingDetailData?.passenger_issued_date,
         passenger_issueing_country: bookingDetailData?.passenger_issueing_country,
         passenger_expiry_date: bookingDetailData?.passenger_expiry_date,
-        insurance: bookingDetailData?.insurance,
+        insurance: bookingDetailData?.insurance ?? 1,
         smoking: bookingDetailData?.smoking,
         personal_request: bookingDetailData?.personal_request,
       }));
@@ -626,8 +626,8 @@ const SpecialRequestSection = (props) => {
 
   useEffect(() => {
     if(props.bookingDetailData){
-      props.bookingDetailData.insurance && setInsurance(Number(props.bookingDetailData.insurance))
-      props.bookingDetailData.smoking && setSmoking(Number(props.bookingDetailData.smoking))
+      props.bookingDetailData.insurance && setInsurance(Number(props.bookingDetailData?.insurance))
+      props.bookingDetailData.smoking && setSmoking(Number(props.bookingDetailData?.smoking))
     }
   }, [props.bookingDetailData]);
 
@@ -645,27 +645,57 @@ const SpecialRequestSection = (props) => {
         <div className="booking-hotel__special-question">
           <p className="booking-hotel__special-question-title">Are you sure you don't want Full Protection Insurance for $40? </p>
           <div className="booking-hotel__special-question-row">
-            <div className="booking-hotel__special-question-block form-check">
-              <input type="radio" name="insurance" id="insurance-1" className="form-check-input" value={1} onChange={props.handleInputChange} defaultChecked={insurance === 1 || insurance === null}/>
-              <label htmlFor="insurance-1">Yes</label>
-            </div>
-            <div className="booking-hotel__special-question-block form-check">
-              <input type="radio" name="insurance" id="insurance-0" className="form-check-input" value={0} onChange={props.handleInputChange} defaultChecked={insurance === 0}/>
-              <label htmlFor="insurance-0">No</label>
-            </div>
+            {props.bookingDetailData?.insurance === 1 || props.bookingDetailData?.insurance === null ? (
+              <>
+                <div className="booking-hotel__special-question-block form-check">
+                  <input type="radio" name="insurance" id="insurance-1" className="form-check-input" value={1} onChange={props.handleInputChange} defaultChecked/>
+                  <label htmlFor="insurance-1">Yes</label>
+                </div>
+                <div className="booking-hotel__special-question-block form-check">
+                  <input type="radio" name="insurance" id="insurance-0" className="form-check-input" value={0} onChange={props.handleInputChange}/>
+                  <label htmlFor="insurance-0">No</label>
+                </div>
+              </>
+            ) : (
+              <>
+              <div className="booking-hotel__special-question-block form-check">
+                <input type="radio" name="insurance" id="insurance-1" className="form-check-input" value={1} onChange={props.handleInputChange}/>
+                <label htmlFor="insurance-1">Yes</label>
+              </div>
+              <div className="booking-hotel__special-question-block form-check">
+                <input type="radio" name="insurance" id="insurance-0" className="form-check-input" value={0} onChange={props.handleInputChange} defaultChecked/>
+                <label htmlFor="insurance-0">No</label>
+              </div>
+              </>
+            )}
           </div>
         </div>
         <div className="booking-hotel__special-question">
           <p className="booking-hotel__special-question-title">Do you have a smoking preference?</p>
           <div className="booking-hotel__special-question-row">
-            <div className="booking-hotel__special-question-block form-check">
-              <input type="radio" name="smoking" id="smoking" className="form-check-input" value={0} onChange={props.handleInputChange} defaultChecked={smoking === 0 || smoking === null} />
-              <label htmlFor="smoking">Non-smoking</label>
-            </div>
-            <div className="booking-hotel__special-question-block form-check">
-              <input type="radio" name="smoking" id="smoking-1" className="form-check-input"  value={1} onChange={props.handleInputChange} defaultChecked={smoking === 1}/>
-              <label htmlFor="smoking-1">Smoking</label>
-            </div>
+            {props.bookingDetailData?.smoking === 0 || props.bookingDetailData?.smoking === null ? (
+              <>
+                <div className="booking-hotel__special-question-block form-check">
+                  <input type="radio" name="smoking" id="smoking" className="form-check-input" value={0} onChange={props.handleInputChange} defaultChecked/>
+                  <label htmlFor="smoking">Non-smoking</label>
+                </div>
+                <div className="booking-hotel__special-question-block form-check">
+                  <input type="radio" name="smoking" id="smoking-1" className="form-check-input"  value={1} onChange={props.handleInputChange}/>
+                  <label htmlFor="smoking-1">Smoking</label>
+                </div>
+              </>
+            ) : (
+              <>
+              <div className="booking-hotel__special-question-block form-check">
+                <input type="radio" name="smoking" id="smoking" className="form-check-input" value={0} onChange={props.handleInputChange}/>
+                <label htmlFor="smoking">Non-smoking</label>
+              </div>
+              <div className="booking-hotel__special-question-block form-check">
+                <input type="radio" name="smoking" id="smoking-1" className="form-check-input"  value={1} onChange={props.handleInputChange} defaultChecked/>
+                <label htmlFor="smoking-1">Smoking</label>
+              </div>
+              </>
+            )}
           </div>
         </div>
         <div className="booking-hotel__special-separator"></div>
@@ -676,7 +706,7 @@ const SpecialRequestSection = (props) => {
         <div className="booking-hotel__special-inner collapse" id="MoreRequestSection">          
           <div className="booking-hotel__special-question">
             <p className="booking-hotel__special-question-title">Any personal requests? Let us know in English or Arabic</p>
-            <textarea name="note" id="note" className="form-control" rows={5} placeholder="Write your request here.." onChange={props.handleTextareaChange} value={props.bookingDetailData?.note}></textarea>
+            <textarea name="personal_request" id="personal_request" className="form-control" rows={5} placeholder="Write your request here.." onChange={props.handleTextareaChange} value={props.bookingDetailData?.personal_request}></textarea>
           </div>
         </div>
       </div>
@@ -687,14 +717,13 @@ const SpecialRequestSection = (props) => {
 const AggreementSection = (props: AggreementSectionProps) => {
   return (
     <div className="booking-hotel__aggreement form-check">
-    <input type="checkbox" name="privacy-policy-tos" className="form-check-input" checked={props.agreementChecked} onChange={props.handleAgreementChange}
-    />
+    <input type="checkbox" name="privacy-policy-tos" className="form-check-input" checked={props.agreementChecked} onChange={props.handleAgreementChange}/>
       <p>By clicking the button below, you have agreed to our <a href="#" className="booking-hotel__aggreement-link">Privacy Policy</a> and <a href="#" className="booking-hotel__aggreement-link">Terms & Conditions.</a></p>
     </div>
   )
 }
 
-const FooterSection = (props: IProps & AggreementCheckedProps & handleSubmitProps) => {
+const FooterSection = (props) => {
   const {data : dataCarBooking} = props
   const { data, status } = useSession()
 
