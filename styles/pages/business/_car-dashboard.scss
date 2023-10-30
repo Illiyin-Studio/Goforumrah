@@ -474,6 +474,11 @@
     min-width: toRem(132);
     width: 100%;
   }
+  &__reservation-status{
+    span {
+      font-size: 1rem;
+    }
+  }
 
   &__caption-content{
     color: $neutral-primary;

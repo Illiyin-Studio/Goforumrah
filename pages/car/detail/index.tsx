@@ -54,6 +54,18 @@ const CarDetails = (props: DetailProps) => {
     fetchData();
   }, []); // Trigger the fetch when the currentPage changes
 
+  
+
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  if (error) {
+    return {
+      notFound: true,
+    }
+  }
+
   console.log("data : ", data);
   return (
     <Layout>
@@ -66,7 +78,7 @@ const CarDetails = (props: DetailProps) => {
             <div className="hotel-details__content">
               <CarDetailBrand data={data} />
               <CarDetailsImagery />
-              <CarDetailsSummary data={data}/>              
+              <CarDetailsSummary data={data} id_car_business_fleet={id_car_business_fleet} checkin={checkin} checkout={checkout}/>              
               <CarDetailsPassengerReview />
               {/* <CarDetailsMoreInformation /> */}
               <CarDetailSimilar data={data} />
@@ -133,7 +145,7 @@ const CarDetailsImagery = () =>{
   )
 }
 
-const CarDetailsSummary = (data : any) =>{
+const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout }) =>{
   
   function formatDate(inputDate) {
     // Parse the input date string
@@ -178,7 +190,7 @@ const CarDetailsSummary = (data : any) =>{
     <div className="hotel-details__summary">
       <div className="hotel-details__summary-main">
         <div className="hotel-details__summary-item">
-          <h3>{data?.data?.car_brand} {data?.data?.edition}</h3>
+          <h3>{data?.car_brand} {data?.edition}</h3>
           <div className="hotel-details__summary-left-stars">
               <SVGIcon src={Icons.Star} width={32} height={32} color="#EECA32" />
               <SVGIcon src={Icons.Star} width={32} height={32} color="#EECA32" />
@@ -189,7 +201,7 @@ const CarDetailsSummary = (data : any) =>{
           <div className="hotel-details__summary-left-location">
             <div className="hotel-details__summary-left-details">
               <SVGIcon src={Icons.Users} width={20} height={20} className="" />
-              <p>{data?.data?.quantity ?? 0} passengers</p>
+              <p>{data?.quantity ?? 0} passengers</p>
             </div>
           </div>
         </div>
@@ -197,8 +209,8 @@ const CarDetailsSummary = (data : any) =>{
           <div className="hotel-details__summary-benefit">
             <SVGIcon src={Icons.MapPinOutline} width={24} height={24} color="#616161" />
             <div className="mb-1">
-              <p className="hotel-details__summary-benefit-title">{data?.data?.book_details?.pickup}</p>
-              <p className="hotel-details__summary-benefit-subtitle">{data?.data?.city}</p>
+              <p className="hotel-details__summary-benefit-title">{data?.book_details?.pickup}</p>
+              <p className="hotel-details__summary-benefit-subtitle">{data?.city}</p>
             </div>
           </div>
           <div className="hotel-details__summary-benefit">
@@ -230,7 +242,7 @@ const CarDetailsSummary = (data : any) =>{
           </div>          
           <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
             <SVGIcon src={Icons.Compas} width={20} height={20} />
-            <p>{data?.data?.transmission}</p>
+            <p>{data?.transmission}</p>
           </div>          
           <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
             <SVGIcon src={Icons.AirConditioner} width={20} height={20} />
@@ -286,11 +298,11 @@ const CarDetailsSummary = (data : any) =>{
             <BlurPlaceholderImage className="hotel-details__sidecontent-booking-image" src={Images.Placeholder} alt="Booking Details Preview" width={71} height={38} />
             <div className="hotel-details__sidecontent-booking-desc">
               <p className="hotel-details__sidecontent-booking-tag">Pick-up</p>
-              <p className="hotel-details__sidecontent-booking-name">{data?.data?.book_details?.pickup}</p>
+              <p className="hotel-details__sidecontent-booking-name">{data?.book_details?.pickup}</p>
               <div className="hotel-details__sidecontent-booking-date">
-                <p>{formatDate(data?.data?.book_details?.pickup_date_time)}</p>
+                <p>{formatDate(data?.book_details?.pickup_date_time)}</p>
                 <div className="hotel-details__sidecontent-booking-date--dots"></div>
-                <p>{formatTime(data?.data?.book_details?.pickup_date_time)}</p>
+                <p>{formatTime(data?.book_details?.pickup_date_time)}</p>
               </div>
             </div>
           </div>
@@ -299,11 +311,11 @@ const CarDetailsSummary = (data : any) =>{
             <BlurPlaceholderImage className="hotel-details__sidecontent-booking-image" src={Images.Placeholder} alt="Booking Details Preview" width={71} height={38} />
             <div className="hotel-details__sidecontent-booking-desc">
               <p className="hotel-details__sidecontent-booking-tag">Drop - off</p>
-              <p className="hotel-details__sidecontent-booking-name">{data?.data?.book_details?.dropoff}</p>
+              <p className="hotel-details__sidecontent-booking-name">{data?.book_details?.dropoff}</p>
               <div className="hotel-details__sidecontent-booking-date">
-                <p>{formatDate(data?.data?.book_details?.dropoff_date_time)}</p>
+                <p>{formatDate(data?.book_details?.dropoff_date_time)}</p>
                 <div className="hotel-details__sidecontent-booking-date--dots"></div>
-                <p>{formatTime(data?.data?.book_details?.dropoff_date_time)}</p>
+                <p>{formatTime(data?.book_details?.dropoff_date_time)}</p>
               </div>
             </div>
           </div>
@@ -311,17 +323,17 @@ const CarDetailsSummary = (data : any) =>{
           <div className="hotel-details__sidecontent-price">
             <p className="hotel-details__sidecontent-price-title">Total</p>
             <div className="hotel-details__sidecontent-price-column">
-              <h5>$ {data?.data?.book_details?.total_price}</h5>
+              <h5>$ {data?.book_details?.total_price}</h5>
               <Link href="#" className="hotel-details__sidecontent-price-link">See pricing details</Link>
             </div>
           </div>
-          <button className="btn btn-success">Book</button>
+          <Link href={`/booking/book-transfer?id=${id_car_business_fleet}&checkin=${checkin}&checkout=${checkout}`} className="btn btn-success">Book</Link>
         </div>
         <div className="hotel-details__sidecontent-flag">
           <SVGIcon src={Icons.Warning} width={28} height={28} color="#475BCA" />
           <div className="hotel-details__sidecontent-flag-content">
-            <p className="hotel-details__sidecontent-flag-header">This car is costing you just {data?.data?.book_details?.total_price} – a fantastic deal…</p>
-            <p className="hotel-details__sidecontent-flag-text">At that time of year, the average small car at London Luton Airport costs ${data?.data?.book_details?.total_price * 2.5}!</p>
+            <p className="hotel-details__sidecontent-flag-header">This car is costing you just {data?.book_details?.total_price} – a fantastic deal…</p>
+            <p className="hotel-details__sidecontent-flag-text">At that time of year, the average small car at London Luton Airport costs ${data?.book_details?.total_price * 2.5}!</p>
           </div>
         </div>
       </div>
@@ -617,7 +629,7 @@ const CarDetailSimilar = (data: any) => {
                 <p className="hotel-details__similar-card-title">{related_car?.car_brand} {related_car?.edition}</p>
                 <div className="hotel-details__similar-card-location">
                   <SVGIcon src={Icons.MapPin} className="hotel-details__similar-card-location--icon" width={20} height={20} />
-                  <p>{related_car?.city} {related_car?.region}</p>
+                  <p>{related_car?.address_line}</p>
                 </div>
                 <div className="hotel-details__similar-card-price">
                   <p className="hotel-details__similar-card-price--total">$ {related_car?.price ?? 0}</p>
