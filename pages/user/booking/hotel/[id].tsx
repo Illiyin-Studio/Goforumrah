@@ -53,12 +53,23 @@ const BookingHotelDetails = (props) => {
 
   // Define a state to hold the merged data
   const [personalAndHotelData, setPersonalAndHotelData] = useState(null);
+  console.log("PERSONAL HOTEL DATA : ", personalAndHotelData)
 
   useEffect(() => {
     if (!id_customer || !id_hotel_booking) return
 
     // Check if personalData or hotelData is already available
     if (personalData || hotelData) return;
+
+    const fetchPoliciesData = async () => {
+      try {
+        const { status, data, ok, error } = await callAPI('/hotel-booking/policies', 'POST', { id_hotel_booking: id_hotel_booking }, true);
+        console.log()
+      } catch (error) {
+        setPersonalError(error)
+        setPersonalLoading(false)
+      }
+    }
 
     const fetchPersonalData = async () => {
       try {
@@ -75,6 +86,8 @@ const BookingHotelDetails = (props) => {
       try {
         const { status, data, ok, error } = await callAPI('/hotel-booking/detail', 'POST', { id_hotel_booking: id_hotel_booking }, true);
         setHotelData(data);
+        // setHotelPoliciesData(data);
+
         if (data?.status >= 2) {
           setIsStatusCompleted(true);
         }
@@ -146,6 +159,7 @@ interface UtteranceProps {
 }
 
 const Utterance = (props: UtteranceProps & personalAndHotelDataProps) => {
+
   console.log(props);
 
   const statusReservationValue = ['Need to fill out the payment form', 'Waiting Payment Verification', 'Confirmed', 'Rejected', 'Cancelled'];
@@ -294,15 +308,15 @@ const Utterance = (props: UtteranceProps & personalAndHotelDataProps) => {
                 <h4>-</h4>
               )}
             </div>
-            <div className='booking-hotel__invoice-top-header'>
+            {/* <div className='booking-hotel__invoice-top-header'>
               <div className="booking-hotel__invoice-header">
                 <h4 className='booking-hotel__invoice-header-title'><i>Hotel Cancellation Policies</i></h4>
               </div>
-              {/* <h4 className='booking-hotel__invoice-top-header-title'><i>Hotel Cancellation Policies</i></h4> */}
+              <h4 className='booking-hotel__invoice-top-header-title'><i>Hotel Cancellation Policies</i></h4>
               <div className="booking-hotel__invoice-includes-wrapper">
 
               </div>
-            </div>
+            </div> */}
           </div>
         </main>
         <footer className="booking-hotel__invoice-footer">
