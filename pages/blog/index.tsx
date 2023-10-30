@@ -161,7 +161,10 @@ const ExploreCategories = ({blogs, blogCategories}) => {
                 <button
                   key={index}
                   className={`btn ${tab === selectedTab ? 'active' : ''}`}
-                  onClick={() => setSelectedTab(tab)}>
+                  onClick={() => {
+                    setSelectedTab(tab);
+                    setNumBlogsToShow(8);
+                  }}>
                   {tab}
                 </button>
               ))}
@@ -181,13 +184,18 @@ const ExploreCategories = ({blogs, blogCategories}) => {
             </div>
           )}
         </div>
-
+        
+        {tabs[selectedTab]?.length >= numBlogsToShow ? 
         <div className="blog__explore-button">
-          <a className="link-green-01" onClick={handleReadMore}>
-            <div>Read more</div>
-            <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
-          </a>
-        </div>
+        <a className="link-green-01" onClick={handleReadMore}>
+          <div>Show more</div>
+          <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
+        </a>
+        </div> :
+        ''
+        }
+
+        
       </div>
     </section>
   );  
