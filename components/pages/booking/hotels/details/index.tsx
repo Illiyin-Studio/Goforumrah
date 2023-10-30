@@ -97,7 +97,7 @@ const BookingDetails = (props: IProps) => {
     id_hotel_booking: null,
     id_customer: id_customer,
     id_hotel: props.data.id_hotel,
-    id_hotel_layout: props.data.hotel_layout[0].id_hotel_layout,
+    id_hotel_layout: props.data?.hotel_layout[0].id_hotel_layout,
     checkin: props.data.checkin,
     checkout: props.data.checkout,
     title: 'Mr',

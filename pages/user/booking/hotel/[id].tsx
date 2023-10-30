@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/router'
 import { callAPI } from '@/lib/axiosHelper'
 import { Icons, Images } from '@/types/enums'
@@ -12,8 +12,13 @@ import Link from 'next/link'
 import sheratonHotel from '@/assets/images/hotel_details_imagery_1.png'
 import locationMapImage from '@/assets/images/sidemenu_maps.png'
 import { useSession } from 'next-auth/react'
+import { useReactToPrint } from 'react-to-print';
+import logoTextDark from '@/assets/images/logo_text_dark.svg';
+import Image from 'next/image';
 
-
+interface HotelRoomProps {
+  data: any;
+}
 
 interface personalAndHotelDataProps {
   personalAndHotelData: any;
@@ -22,7 +27,10 @@ interface idHotelBookingProps {
   idHotelBooking: any;
 }
 
+
+
 const BookingHotelDetails = (props) => {
+  // console.log(props)
   const [isStatusCompleted, setIsStatusCompleted] = useState(false)
   const { data: session, status } = useSession()
   const router = useRouter()
@@ -41,6 +49,7 @@ const BookingHotelDetails = (props) => {
   const [hotelData, setHotelData] = useState(null);
   const [hotelLoading, setHotelLoading] = useState(true);
   const [hotelError, setHotelError] = useState(null);
+  const [hotelPoliciesData, setHotelPoliciesData] = useState(null);
 
   // Define a state to hold the merged data
   const [personalAndHotelData, setPersonalAndHotelData] = useState(null);
@@ -112,7 +121,10 @@ const BookingHotelDetails = (props) => {
           <div className="cancelation__list">
             {personalAndHotelData && (
               <>
-                <Utterance personalAndHotelData={personalAndHotelData} isStatusCompleted={isStatusCompleted} />
+                <Utterance
+                  personalAndHotelData={personalAndHotelData}
+                  isStatusCompleted={isStatusCompleted}
+                  hotelPoliciesData={hotelPoliciesData} />
                 {/* {!isStatusCompleted && <TicketCombo />} */}
                 <Payment personalAndHotelData={personalAndHotelData} />
                 <HotelDetail personalAndHotelData={personalAndHotelData} />
@@ -129,18 +141,208 @@ const BookingHotelDetails = (props) => {
 }
 
 interface UtteranceProps {
-  isStatusCompleted?: boolean
+  isStatusCompleted?: boolean;
+  hotelPoliciesData: any;
 }
 
 const Utterance = (props: UtteranceProps & personalAndHotelDataProps) => {
+  console.log(props);
+
   const statusReservationValue = ['Need to fill out the payment form', 'Waiting Payment Verification', 'Confirmed', 'Rejected', 'Cancelled'];
   const personalData = props.personalAndHotelData?.personalData;
   const hotelData = props.personalAndHotelData?.hotelData;
 
   const statusIndex = hotelData?.status || 0; // Default to 0 if status is not available
   const statusMessage = statusReservationValue[statusIndex];
+
+  const componentRef = useRef();
+  const handlePrint = useReactToPrint({
+    content: () => componentRef.current,
+    // documentTitle: `${props?.bookingDetailData?.fullname}-${props?.bookingDetailData?.id_hotel_booking}-${props?.data?.property_name} [${props?.data?.id_hotel}]`,
+  });
+
+  const starRating = hotelData?.hotel?.star_rating
+  // console.log(starRating)
+
+  let stars = [];
+  if (starRating >= 1) {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
+  } else {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
+  }
+  if (starRating >= 2) {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
+  } else {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
+  }
+  if (starRating >= 3) {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
+  } else {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
+  }
+  if (starRating >= 4) {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
+  } else {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
+  }
+  if (starRating >= 5) {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
+  } else {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
+  }
+
   return (
     <div className="cancelation__card cancelation__card--row">
+      {/* Booking Invoice */}
+      <div className='booking-hotel__invoice-container' id='bookingHotelInvoice' ref={componentRef}>
+        <main className='booking-hotel__invoice'>
+          <Image className='d-flex justify-content-center w-100' src={logoTextDark} alt="Logo" width={300} />
+          <div className="booking-hotel__invoice-wrapper--top">
+            <div className='booking-hotel__invoice-top-header'>
+              <div className='booking-hotel__invoice-top-header booking-hotel__invoice-top-header--booking'>
+                <span className='booking-hotel__invoice-top-header-label'>Booking ID</span>
+                <div className="booking-hotel__invoice-top-header-value">{hotelData?.id_hotel_booking}</div>
+              </div>
+              <div className="booking-hotel__confirmation-separator"></div>
+              <div className='booking-hotel__invoice-top-header booking-hotel__invoice-top-header--hotel'>
+                <span className='booking-hotel__invoice-top-header-label'>Hotel ID</span>
+                {/* <div className='booking-hotel__invoice-top-header-value'>{props.data.id_hotel}</div> */}
+                <div className="booking-hotel__invoice-top-header-value">{hotelData?.id_hotel}</div>
+
+              </div>
+            </div>
+            <div className="booking-hotel__invoice-top-header">
+              <div className="booking-hotel__invoice-top-header">
+                <h4 className='booking-hotel__invoice-top-header--title'>
+                  {hotelData?.hotel?.property_name}
+                </h4>
+                <div className="booking-hotel__invoice-top-header-star">
+                  {stars}
+                </div>
+              </div>
+              <span className='booking-hotel__invoice-top-header-address'>
+                <SVGIcon src={Icons.MapPin} width={24} height={24} />
+                {hotelData?.hotel?.street_address}
+              </span>
+              <div className="booking-hotel__invoice-top-header-checkin">
+                <div className='booking-hotel__invoice-top-header-checkin--wrap'>
+                  <span className='booking-hotel__invoice-top-header-checkin'>Check-in</span>
+                  <div className="booking-hotel__invoice-top-header-checkin booking-hotel__invoice-top-header-checkin--date">
+                    {new Date(hotelData?.checkin).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}
+                  </div>
+                </div>
+                <div className='booking-hotel__invoice-top-header-checkin--wrap'>
+                  <span>Check-out</span>
+                  <div className="booking-hotel__invoice-top-header-checkin booking-hotel__invoice-top-header-checkin--date">
+                    {new Date(hotelData?.checkout).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="booking-hotel__invoice-wrapper">
+            <div className="booking-hotel__invoice-header">
+              <h4 className='booking-hotel__invoice-header-title'><i>Booking Details</i></h4>
+            </div>
+            <div className="booking-hotel__invoice-wrapper">
+              <table className='booking-hotel__invoice-booking'>
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Guest Name</th>
+                    <th>Email</th>
+                    <th>Room Name</th>
+                    <th>Guets Per Room</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>{personalData?.guest_title} {personalData?.fullname}</td>
+                    <td>{personalData?.email}</td>
+                    <td>{hotelData?.hotel_layout?.room_name}</td>
+                    <td>{hotelData?.hotel_layout?.guest_count}</td>
+                    <td>{hotelData?.price_amount}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div className="booking-hotel__invoice-wrapper--includes">
+            <div className='booking-hotel__invoice-top-header'>
+              <div className="booking-hotel__invoice-header">
+                <h4 className='booking-hotel__invoice-header-title'><i>Facilities</i></h4>
+              </div>
+              {hotelData?.hotel_facilities ? (
+                Object.entries(hotelData?.hotel_facilities)
+                  .filter(([key, value]) => key !== 'breakfast_price') // Filter breakfast_price
+                  .map(([key, value], index) => (
+                    <div key={index}>
+                      {typeof value === 'string' && key !== 'breakfast_price' ? (
+                        <ul>
+                          <li style={{ fontSize: '16px', fontWeight: '500' }}>
+                            {key === 'breakfast' ? `${value} (${hotelData?.hotel_facilities?.breakfast_price})` : value}
+                          </li>
+                        </ul>
+                      ) : (
+                        <h6>No facilities</h6>
+                      )}
+                    </div>
+                  ))
+              ) : (
+                <h4>-</h4>
+              )}
+            </div>
+            <div className='booking-hotel__invoice-top-header'>
+              <div className="booking-hotel__invoice-header">
+                <h4 className='booking-hotel__invoice-header-title'><i>Hotel Cancellation Policies</i></h4>
+              </div>
+              {/* <h4 className='booking-hotel__invoice-top-header-title'><i>Hotel Cancellation Policies</i></h4> */}
+              <div className="booking-hotel__invoice-includes-wrapper">
+
+              </div>
+            </div>
+          </div>
+        </main>
+        <footer className="booking-hotel__invoice-footer">
+          <div className="booking-hotel__invoice-footer-top">
+            <div className="booking-hotel__invoice-footer-item">
+              <span className='booking-hotel__invoice-footer-title'> FOR ANY QUESTIONS, VISIT GOFORUMARAH HELP CENTER :</span>
+              <div className="booking-hotel__invoice-footer-link">
+                <SVGIcon src={Icons.Help} width={24} height={24} />
+                <Link href={'https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us'}>
+                  https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us
+                </Link>
+              </div>
+            </div>
+            <div className="booking-hotel__invoice-footer-item">
+              <span className='booking-hotel__invoice-footer-title'>  CUSTOMER SERVICE (ID)</span>
+              <div className="booking-hotel__invoice-footer-link">
+                <SVGIcon src={Icons.Phone} width={24} height={24} />
+                <span>+91 1234567890</span>
+              </div>
+            </div>
+            <div className="booking-hotel__invoice-footer-item">
+              <span className='booking-hotel__invoice-footer-title'>  BOOKING ID </span>
+              <div className="booking-hotel__invoice-footer-link">
+                <SVGIcon src={Icons.BookingComplete} width={24} height={24} />
+                {hotelData?.id_hotel_booking}
+              </div>
+            </div>
+          </div>
+          <div className="booking-hotel__invoice-footer-bottom">
+            <p>
+              Terms and Conditions apply. Please refer to &nbsp;
+              <Link href={'https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us'}>
+                https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us
+              </Link>
+            </p>
+          </div>
+        </footer>
+
+      </div>
+      {/* Booking Invoice */}
       <div className="cancelation__utterance ">
         <div className="cancelation__utterance-icon">
           <SVGIcon src={Icons.CheckRounded} width={48} height={48} />
@@ -152,11 +354,11 @@ const Utterance = (props: UtteranceProps & personalAndHotelDataProps) => {
       </div>
       {!props.isStatusCompleted && (
         <div className="cancelation__utterance-action">
-          <button className="btn btn-lg btn-success">
+          <button className="btn btn-lg btn-success" onClick={handlePrint}>
             <SVGIcon src={Icons.Printer} width={20} height={20} />
             Print Confirmation
           </button>
-          <button className="btn btn-lg btn-outline-success">
+          <button className="btn btn-lg btn-outline-success" onClick={handlePrint}>
             <SVGIcon src={Icons.Download} width={20} height={20} />
             Save File
           </button>

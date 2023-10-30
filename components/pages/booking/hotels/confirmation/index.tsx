@@ -2,14 +2,11 @@ import React, { useState, useEffect, useRef, forwardRef } from 'react'
 import { Icons, Images } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
-import printJs from 'print-js'
 import Link from 'next/link'
 import Image from 'next/image';
 import logoText from '@/assets/images/logo_text.svg';
 import logoTextDark from '@/assets/images/logo_text_dark.svg';
 import { useReactToPrint } from 'react-to-print';
-
-
 
 interface IProps {
   data: any;
@@ -182,13 +179,9 @@ const BookingConfirmation = (props: IProps) => {
                                   {key === 'breakfast' ? `${value} (${props.data?.hotel_facilities?.breakfast_price})` : value}
                                 </li>
                               </ul>
-                            ) : typeof value === 'number' ? (
-                              <ul>
-                                <li style={{ fontSize: '16px', fontWeight: '500' }}>
-                                  <i>{`${key} : ${value}`}</i>
-                                </li>
-                              </ul>
-                            ) : null}
+                            ) : (
+                              <h6>No facilities</h6>
+                            )}
                           </div>
                         ))
                     ) : (
@@ -280,7 +273,7 @@ const BookingConfirmation = (props: IProps) => {
                 </div>
                 <div className="booking-hotel__invoice-footer-bottom">
                   <p>
-                    Terms and Conditions apply. Please refer to
+                    Terms and Conditions apply. Please refer to &nbsp;
                     <Link href={'https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us'}>
                       https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us
                     </Link>
