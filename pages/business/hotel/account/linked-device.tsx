@@ -5,8 +5,9 @@ import { useState, useEffect } from "react"
 import { useRouter } from "next/router"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
-import { signOut } from "next-auth/react"
+import { signOut, useSession } from "next-auth/react"
 import Link from "next/link"
+import { callAPI } from "@/lib/axiosHelper"
 
 const SidebarMenus = [
     {
@@ -69,6 +70,39 @@ const SidebarSettings = () => {
 }
 
 const ContentLinkedDevice = () => {
+
+    const [linkedDevice, setLinkedDevice] = useState([])
+
+    const { data: session, status } = useSession()
+    const id_hotel_business = (status === 'authenticated' || session) ? Number(session.user.id) : null;
+
+    useEffect(() => {
+        if (!id_hotel_business) return
+
+        const getData = async () => {
+            const {data, error, ok} = await callAPI('/hotel-business/linked-devices/show', 'POST', {id_hotel_business: id_hotel_business}, true)
+            if (ok && data) {
+                setLinkedDevice(data)
+            }
+            if (error) {
+                console.log(error);
+            }
+        }
+
+        getData()
+    }, [id_hotel_business])
+    
+
+    const handleLogout = async (value) => {
+        const {ok, error} = await callAPI('/hotel-business/linked-devices/logout', 'POST', {id_authentication_token: value}, true)
+        if (ok) {
+            alert('Success Logout')
+        }
+        if (error) {
+            console.log(error);
+        }
+    }
+
     return (
         <div className="admin-menu-settings__content">
             <div className="admin-linked-device__content-header">
@@ -77,40 +111,28 @@ const ContentLinkedDevice = () => {
             </div>
             <div className="table-responsive">
                 <div className="admin-linked-device__content-item-wrapper">
-                    <div className="admin-linked-device__content-item">
-                        <div className="admin-linked-device__content-platform">
-                            <div className="admin-linked-device__content-platform--rounded"></div>
-                            <div className="admin-linked-device__content-platform-name">Windows</div>
-                        </div>
-                        <div className="admin-linked-device__content-info">
-                            <div className="admin-linked-device__content-info-location">
-                                <p className="admin-linked-device__content-info-location--name">Jeddah, Saudi Arabia</p>
-                                <p className="admin-linked-device__content-info-location--date">October 20, 9:09 PM</p>
+                    {linkedDevice.map((device, index) => (
+                        <div className="admin-linked-device__content-item" key={index}>
+                            <div className="admin-linked-device__content-platform">
+                                <div className="admin-linked-device__content-platform--rounded"></div>
+                                <div className="admin-linked-device__content-platform-name">{device.device_info}</div>
                             </div>
-                            <div className="admin-linked-device__content-info-status">
-                                <SVGIcon src={Icons.Dot} width={8} height={8} className="#" />
-                                <Link href="#" className="admin-linked-device__content-info-status">Online</Link>
+                            <div className="admin-linked-device__content-info">
+                                <div className="admin-linked-device__content-info-location">
+                                    <p className="admin-linked-device__content-info-location--name">{device.location_info}</p>
+                                    <p className="admin-linked-device__content-info-location--date">{device.datetime}</p>
+                                </div>
+                                <div className="admin-linked-device__content-info-status">
+                                    <SVGIcon src={Icons.Dot} width={8} height={8} className="#" />
+                                    <Link href="#" className="admin-linked-device__content-info-status">
+                                        {device.online === 1 ? 'Online' : 'Offline'}
+                                    </Link>
+                                </div>
                             </div>
+                            <Link href="#" onClick={() => handleLogout(device.id_authentication_token)} className="admin-linked-device__content-info-status--out">Logout</Link>
                         </div>
-                        <Link href={"#"} className="admin-linked-device__content-info-status--out">Logout</Link>
-                    </div>
-                    <div className="admin-linked-device__content-item">
-                        <div className="admin-linked-device__content-platform">
-                            <div className="admin-linked-device__content-platform--rounded"></div>
-                            <div className="admin-linked-device__content-platform-name">Windows</div>
-                        </div>
-                        <div className="admin-linked-device__content-info">
-                            <div className="admin-linked-device__content-info-location">
-                                <p className="admin-linked-device__content-info-location--name">Jeddah, Saudi Arabia</p>
-                                <p className="admin-linked-device__content-info-location--date">October 20, 9:09 PM</p>
-                            </div>
-                            <div className="admin-linked-device__content-info-status">
-                                <SVGIcon src={Icons.Dot} width={8} height={8} className="#" />
-                                <Link href="#" className="admin-linked-device__content-info-status">Online</Link>
-                            </div>
-                        </div>
-                        <Link href={"#"} className="admin-linked-device__content-info-status--out">Logout</Link>
-                    </div>
+                    ))}
+                    
                 </div>
             </div>
         </div>
@@ -123,7 +145,7 @@ export default function LinkedDevice() {
             <InnerLayout>
                 <div className="container container-menusettings">
                     <div className="admin-settings__wrapper">
-                        <SidebarSettings />
+                        {/* <SidebarSettings /> */}
                         <ContentLinkedDevice />
                     </div>
                 </div>

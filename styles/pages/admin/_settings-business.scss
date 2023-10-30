@@ -604,8 +604,8 @@
         gap: toRem(8);
 
         label {
-            color: $neutral-secondary;
-            font-weight: $font-weight-semibold;
+            color: $neutral-primary;
+            font-weight: $font-weight-bold;
             line-height: 22px;
         }
     }
@@ -633,6 +633,21 @@
             font-weight: 600;
             line-height: 20px;
             cursor: pointer;
+            transition: all .2s;
+
+            label {
+                cursor: pointer;
+                transition: all .2s;
+            }
+
+            &:hover {
+                background-color: $green-01;
+                color: $white;
+
+                label {
+                    color: $white;
+                }
+            }
     }
 
     &__property-content-header-label {
@@ -683,7 +698,7 @@
         }
 
     &__property-content-header-inner {
-        @include flex(row);
+        @include flex(row,center);
         gap: toRem(24);
 
     }

@@ -10,18 +10,25 @@ import { Icons, Images } from "@/types/enums"
 import Link from "next/link"
 import moment from 'moment';
 import { DateRange, Calendar, Range } from 'react-date-range';
+import { getSession, useSession } from "next-auth/react"
 
-export default function Reservation() {
+export default function Reservation({ propertyHotel }) {
+
+  const [propertyHotelData, setPropertyHotelData] = useState(null);
+
   const router = useRouter();
   // Retrive Data from API
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  // const [hotelBusinessID, sethotelBusinessID] = useState(null);
+
   const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled'];
 
   const [showDateInDropdown, setShowDateInDropdown] = useState<boolean>(false)
   const [showDateOutDropdown, setShowDateOutDropdown] = useState<boolean>(false)
   const [dateIn, setDateIn] = useState<Date>(null)
   const [dateOut, setDateOut] = useState<Date>(null)
+
 
   const [tabs, setTabs] = useState({
     'Reservation': [
@@ -49,10 +56,67 @@ export default function Reservation() {
     return `${month}/${day}/${year}`;
   }
 
+  const { data: session, status } = useSession();
+  const id_user = (status === 'authenticated' || session) ? Number(session.user.id) : null
+
+  // Get last index of hotel 
+  const lastIndex = propertyHotel.length - 1;
+  const id_hotel = propertyHotel[lastIndex];
+  console.log(id_hotel)
+  // console.log(propertyHotel)
+
+  // Fetch Data Hotel Business
+
+  useEffect(() => {
+    if (propertyHotel) {
+      // Assuming propertyHotel is an array
+      const lastIndex = propertyHotel.length - 1;
+      console.log(lastIndex)
+      if (lastIndex >= 0) {
+        setPropertyHotelData(propertyHotel[lastIndex]);
+        // sethotelBusinessID(propertyHotel[lastIndex]?.id_hotel)
+      }
+    }
+  }, [propertyHotel]);
+
+  // useEffect(() => {
+
+  //   const fetchDataHotelBusiness = async () => {
+  //     const payload = {
+  //       id_hotel_business: id_user
+  //     }
+
+  //     try {
+  //       const { status, data, ok, error } = await callAPI('/hotel/list-property', 'POST', payload, true)
+  //       console.log('Hotel List property : ', data)
+  //       console.log('User Id : ', id_user)
+  //       console.log('Id Hotel Business : ', id_hotel)
+  //       // console.log(data[0].id_hotel) // Error Causes
+  //       if (data) {
+  //         // data.map(hotel => (
+  //         //   console.log(hotel.id_hotel)
+  //         //   // sethotelBusinessID(hotel.id_hotel)
+  //         // ))
+  //         console.log(data)
+  //       };
+  //       setLoading(false);
+  //     } catch (error) {
+  //       setError(error);
+  //       console.log('Error : ', error);
+  //       setLoading(false);
+  //     }
+  //   };
+  //   fetchDataHotelBusiness();
+  //   console.log('Updated Id Hotel Business : ', hotelBusinessID);
+
+  // }, []);
+
+  // Fetch Data Departure
+
   useEffect(() => {
     const fetchDataDeparture = async () => {
       const payload = {
-        id_hotel: 1,
+        id_hotel: id_hotel,
         reservation_type: null,
         date_from: "2023-01-01",
         date_to: "2023-12-31",
@@ -60,6 +124,7 @@ export default function Reservation() {
       }
 
       try {
+        // Requires a user_id reference for the endpoint below
         const { status, data, ok, error } = await callAPI('/hotel-business-reservation/show', 'POST', payload, true)
         console.log(status, data, ok, error)
         if (data) {
@@ -101,9 +166,11 @@ export default function Reservation() {
     }
   }
 
+  // console.log("propertyHotel : ", propertyHotel[0]?.id_hotel)
+  // console.log("propertyHotelData : ", propertyHotelData)
   return (
     <Layout>
-      <InnerLayout>
+      <InnerLayout propertyHotel={propertyHotelData}>
         <div className="container">
           <div className="admin-latest-business__top-header">
             <div className="admin-latest-business__top-header-wrapper">
@@ -180,6 +247,7 @@ export default function Reservation() {
                     </tr>
                   </thead>
                   <tbody>
+                    
                     {tabs[selectedTab].map((hotel, index) => (
                       <tr key={index} className="admin-booking__table-list">
                         <td>
@@ -244,4 +312,25 @@ export default function Reservation() {
       </InnerLayout>
     </Layout>
   )
+}
+
+export const getServerSideProps = async (ctx) => {
+  const session = await getSession(ctx)
+
+  const { ok, data } = await callAPI('/hotel/list-property', 'POST', { id_hotel_business: session?.user?.id }, true)
+
+  if (ok && data?.length) {
+    return {
+      props: {
+        propertyHotel: data
+      }
+    }
+  } else {
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/business/hotel/empty',
+      },
+    }
+  }
 }

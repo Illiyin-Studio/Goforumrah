@@ -33,7 +33,9 @@
         gap: toRem(20);
 
         @include media-breakpoint-down(lg){
-            grid-template-columns: repeat(1, 1fr);
+            display: flex;
+            flex-direction: column;
+gap: toRem(16);
         }
     }
 
@@ -325,6 +327,11 @@
             display: flex;
             gap: toRem(20);
             align-items: center;
+
+            @include media-breakpoint-down(xs-3) {
+                @include flex(column,center,center);
+                gap: toRem(16);
+            }
         }
 
         &-icon{

@@ -91,7 +91,6 @@ const Header = (props: HeaderProps) => {
         </div>
         <div className="admin-header__user custom-dropdown">
           <div className="admin-header__user-toggle" onClick={() => setShowUserDropdown(true)}>
-            <BlurPlaceholderImage src={defaultProfileImage} alt="Administrator" width={64} height={64} className="admin-header__user-image" />
             <div className="admin-header__user-group">
               <div className="admin-header__user-name">John Doe</div>
               <div className="admin-header__user-title">Administrator</div>

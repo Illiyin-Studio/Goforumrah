@@ -27,13 +27,13 @@ const BookingHotelDetails = (props) => {
   const { data: session, status } = useSession()
   const router = useRouter()
   const { id } = router.query;
-  const id_hotel_booking  = props.id ?? id;
+  const id_hotel_booking = props.id ?? id;
   const idHotelBooking = id_hotel_booking;
   const id_customer = session?.user.id;
   const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled']
   console.log("id_hotel_booking : ", id_hotel_booking)
   console.log("id_customer : ", id_customer)
-  
+
   //Retrive Data from API
   const [personalData, setPersonalData] = useState(null);
   const [personalLoading, setPersonalLoading] = useState(true);
@@ -41,19 +41,19 @@ const BookingHotelDetails = (props) => {
   const [hotelData, setHotelData] = useState(null);
   const [hotelLoading, setHotelLoading] = useState(true);
   const [hotelError, setHotelError] = useState(null);
-  
+
   // Define a state to hold the merged data
   const [personalAndHotelData, setPersonalAndHotelData] = useState(null);
-  
+
   useEffect(() => {
-    if(!id_customer || !id_hotel_booking) return
-  
+    if (!id_customer || !id_hotel_booking) return
+
     // Check if personalData or hotelData is already available
     if (personalData || hotelData) return;
 
     const fetchPersonalData = async () => {
       try {
-        const { status, data, ok, error } = await callAPI('/customer/personal/show','POST',{ id_customer: id_customer },true);
+        const { status, data, ok, error } = await callAPI('/customer/personal/show', 'POST', { id_customer: id_customer }, true);
         setPersonalData(data);
         setPersonalLoading(false);
       } catch (error) {
@@ -64,7 +64,7 @@ const BookingHotelDetails = (props) => {
 
     const fetchHotelData = async () => {
       try {
-        const { status, data, ok, error } = await callAPI('/hotel-booking/detail','POST',{ id_hotel_booking: id_hotel_booking },true);
+        const { status, data, ok, error } = await callAPI('/hotel-booking/detail', 'POST', { id_hotel_booking: id_hotel_booking }, true);
         setHotelData(data);
         if (data?.status >= 2) {
           setIsStatusCompleted(true);
@@ -84,7 +84,7 @@ const BookingHotelDetails = (props) => {
   useEffect(() => {
     // Check if personalAndHotelData is already available
     if (personalAndHotelData) return;
-    
+
     if (personalData && hotelData) {
       const mergedData = {
         personalData: personalData,
@@ -102,7 +102,7 @@ const BookingHotelDetails = (props) => {
   if (personalError || hotelError) {
     return <div>Error Fetching Data</div>;
   }
-  
+
   console.log("data : ", personalAndHotelData)
   return (
     <Layout>
@@ -114,11 +114,11 @@ const BookingHotelDetails = (props) => {
               <>
                 <Utterance personalAndHotelData={personalAndHotelData} isStatusCompleted={isStatusCompleted} />
                 {!isStatusCompleted && <TicketCombo />}
-                <Payment personalAndHotelData={personalAndHotelData}/>
-                <HotelDetail personalAndHotelData={personalAndHotelData}/>
+                <Payment personalAndHotelData={personalAndHotelData} />
+                <HotelDetail personalAndHotelData={personalAndHotelData} />
               </>
             )}
-            {!isStatusCompleted && <HotelManage idHotelBooking={id_hotel_booking} personalAndHotelData={personalAndHotelData}/>}
+            {!isStatusCompleted && <HotelManage idHotelBooking={id_hotel_booking} personalAndHotelData={personalAndHotelData} />}
             <HotelHelp />
           </div>
         </div>
@@ -132,11 +132,11 @@ interface UtteranceProps {
   isStatusCompleted?: boolean
 }
 
-const Utterance = (props: UtteranceProps & personalAndHotelDataProps) => {  
+const Utterance = (props: UtteranceProps & personalAndHotelDataProps) => {
   const statusReservationValue = ['Need to fill out the payment form', 'Waiting Payment Verification', 'Confirmed', 'Rejected', 'Cancelled'];
   const personalData = props.personalAndHotelData?.personalData;
   const hotelData = props.personalAndHotelData?.hotelData;
-  
+
   const statusIndex = hotelData?.status || 0; // Default to 0 if status is not available
   const statusMessage = statusReservationValue[statusIndex];
   return (
@@ -190,7 +190,7 @@ const TicketCombo = () => {
   )
 }
 
-const Payment = ( props : personalAndHotelDataProps ) => {
+const Payment = (props: personalAndHotelDataProps) => {
   const personalData = props.personalAndHotelData?.personalData;
   const hotelData = props.personalAndHotelData?.hotelData;
   return (
@@ -198,14 +198,14 @@ const Payment = ( props : personalAndHotelDataProps ) => {
       <div className="cancelation__payment">
         <div className="cancelation__payment-flight">
           <div className="cancelation__payment-flight-destination">
-            <h4>{ hotelData?.hotel?.property_name }</h4>
+            <h4>{hotelData?.hotel?.property_name}</h4>
           </div>
-          <p className="cancelation__payment-flight">Order ID : { hotelData?.id_hotel_booking }</p>
+          <p className="cancelation__payment-flight">Order ID : {hotelData?.id_hotel_booking}</p>
         </div>
         <hr className="cancelation__card-separator" />
         <div className="cancelation__payment-total">
           <p className="cancelation__payment-total-text">Total payment</p>
-          <h5>$ { hotelData?.price_amount }</h5>
+          <h5>$ {hotelData?.price_amount}</h5>
         </div>
         <Link className="cancelation__payment-link" href="#">Show More</Link>
       </div>
@@ -213,7 +213,7 @@ const Payment = ( props : personalAndHotelDataProps ) => {
   )
 }
 
-const HotelDetail = ( props : personalAndHotelDataProps ) => {
+const HotelDetail = (props: personalAndHotelDataProps) => {
   const personalData = props.personalAndHotelData?.personalData;
   const hotelData = props.personalAndHotelData?.hotelData;
   return (
@@ -325,7 +325,7 @@ const HotelDetail = ( props : personalAndHotelDataProps ) => {
               </div>
             ))}
             {hotelData?.hotel_amenities.length > 4 && (
-              <button className="cancelation__hotel-facility-button btn btn-lg btn-outline-success text-neutral-primary">See more facilities</button>
+              <button className="cancelation__hotel-facility-button btn btn-lg btn-outline-success">See more facilities</button>
             )}
           </div>
         </div>
@@ -340,7 +340,7 @@ const HotelDetail = ( props : personalAndHotelDataProps ) => {
   )
 }
 
-const HotelManage = ( props : idHotelBookingProps & personalAndHotelDataProps ) => {
+const HotelManage = (props: idHotelBookingProps & personalAndHotelDataProps) => {
   const personalData = props.personalAndHotelData?.personalData;
   const hotelData = props.personalAndHotelData?.hotelData;
   return (

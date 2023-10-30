@@ -31,6 +31,7 @@ interface IProps {
 const Navbar = (props: IProps) => {
   const router = useRouter()
   const { data, status } = useSession()
+  const { asPath } = useRouter();
 
   const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'customer'
   const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'customer')
@@ -53,7 +54,15 @@ const Navbar = (props: IProps) => {
   return (
     <nav className={`navbar navbar-expand-lg ${lightMode ? 'navbar--light' : ''}`}>
       <div className="container container--navbar">
-        <Link className="navbar-brand" href="/">
+        <Link className="navbar-brand" href={
+          asPath.startsWith('/business/car')
+            ? (
+              '/business/car'
+            ) : asPath.startsWith('/business/hotel') ? (
+              '/business/hotel'
+            ) : (
+              '/' 
+            )}>
           {lightMode && (
             <Image src={logoTextDark} alt="GoForUmrah" height={26} />
           )}
@@ -111,7 +120,7 @@ const Navbar = (props: IProps) => {
             {(isNotAuthenticated && !hideAuthButtons) && (
               <>
                 <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>
-                <button type="button" className="btn btn-sm btn-outline-success text-white" data-bs-toggle="modal" data-bs-target="#auth-modal">Login</button>
+                <button type="button" className="btn btn-sm btn-outline-success text-white" data-bs-toggle="modal" data-bs-target="#auth-modal" id='auth-login-button'>Login</button>
                 <button type="button" className="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#auth-modal">Register</button>
               </>
             )}

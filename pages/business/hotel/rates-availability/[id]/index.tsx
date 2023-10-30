@@ -176,8 +176,7 @@ export default function Page({
             </div>
           </div>
         </div>
-        <h6 className="mt-3 text-neutral-secondary fw-semibold">{layoutData?.room_type ? `${layoutData?.room_type} ${layoutData?.number_of_room ? `(Room Number: ${layoutData?.number_of_room})` : ''}` : ''}</h6>
-
+        <h6 className="admin-rate-availability__custom-text mt-3 text-neutral-secondary fw-semibold">{layoutData?.room_type ? `${layoutData?.room_type} ${layoutData?.number_of_room ? `(Room Number: ${layoutData?.number_of_room})` : ''}` : ''}</h6>
         <div className="container container-rate-availability my-5">
           <div className="row">
             <div className="col">
@@ -323,7 +322,7 @@ export default function Page({
                     setNonRefundable(false)
                     setMinimumStay(1)
                   }}
-                  className="btn btn-md btn-outline-success text-black w-100">Cancel</button>
+                  className="btn btn-md btn-outline-success w-100">Cancel</button>
                 <button
                   type="button"
                   disabled={loading}

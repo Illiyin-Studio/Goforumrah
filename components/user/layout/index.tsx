@@ -11,7 +11,7 @@ interface IProps {
     title?: string
     url?: string
   }
-  breadcrumb?: { text: string, url?: string }[]
+  breadcrumb?: { text: string, url?: string, type?: string, category?: string }[]
   hideSidebar?: boolean
 }
 

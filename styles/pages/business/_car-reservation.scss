@@ -20,6 +20,11 @@
     &__date{
         display: flex;
         gap: toRem(24);
+
+        @include media-breakpoint-down(xs-3) {
+            flex-direction: column;
+            align-items: center;
+        }
     }
     
     &__date-caption{
@@ -44,6 +49,12 @@
         background-color: $green-06;
         border-radius: toRem(40);
         font-weight: $font-weight-semibold;
+
+        @include media-breakpoint-down(xs-3) {
+            align-items: center;
+            width: 100%;
+            max-width: toRem(75);
+        }
     }
 
     &__car-list{
@@ -89,6 +100,65 @@
         font-weight: $font-weight-bold;
     }
 
+    &__top-header-btn {
+        padding: 0.75rem 1.25rem !important;
+        font-size: 0.75rem !important;
+        font-weight: 600 !important;
+        background: #ffffff;
+        transition: all .2s ease-in-out;
+
+        &:hover {
+            .react-svg {
+                svg {
+                    color: $white !important;
+                }
+            }
+        }
+    }
+
+    &__modal {
+        margin: auto;
+        top: 50%;
+        transform: translateY(-50%) !important;
+    }
+
+    &__modal-body {
+        border: none;
+        border-radius: 1rem;
+        gap: 1.5rem;
+        padding: 1.5rem;
+
+        @include media-breakpoint-down(sm){
+            border: none;
+            max-width: toRem(380) !important;
+            border-radius: toRem(16);
+            gap: toRem(24);
+            padding: toRem(24);
+            margin-top: toRem(64);
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @include media-breakpoint-down(xs-2) {
+            border: none;
+            max-width: toRem(320) !important;
+            border-radius: toRem(16);
+            gap: toRem(24);
+            padding: toRem(24);
+            margin-top: toRem(64);
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+    }
+
+    &__modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: unset !important;
+    }
+
     &__caption-bold{
         @extend .fs-xl;
         font-weight: $font-weight-bold;
@@ -108,7 +178,7 @@
         display: flex;
         gap: toRem(24);
 
-        @include media-breakpoint-down(xs-2){
+        @include media-breakpoint-down(xs-3){
             flex-direction: column;
         }
     }
@@ -117,10 +187,12 @@
         display: flex;
         gap: toRem(24);
 
-        @include media-breakpoint-down(md){
+        @include media-breakpoint-down(lg){
             flex-direction: column;
         }
     }
+
+
 
     &__car-list-wrapper{
         display: flex;
@@ -139,17 +211,22 @@
             align-items: center;
             gap: toRem(12);
 
+            @include media-breakpoint-down(xl){
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
             @include media-breakpoint-down(lg){
                 flex-direction: column;
                 align-items: flex-start;
             }
 
-            @include media-breakpoint-down(md){
+            @include media-breakpoint-down(md) {
                 flex-direction: row;
                 align-items: center;
             }
 
-            @include media-breakpoint-down(sm){
+            @include media-breakpoint-down(sm) {
                 flex-direction: column;
                 align-items: flex-start;
             }
@@ -216,6 +293,7 @@
         flex-direction: column;
         gap: toRem(20);
         position: relative;
+        border-bottom: 1px solid var(--neutral-separator, #F1F3F5);
     }
 
     &__radio-list{
@@ -225,9 +303,13 @@
         position: relative;
     }
 
-    
-
     &__popup-radio{
         position: relative;
+    }
+
+    &__popup-btn {
+        button.btn-close {
+            color: $black !important;
+        }
     }
 }

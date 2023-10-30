@@ -5,6 +5,7 @@ import { useRouter } from 'next/router'
 
 interface IProps {
   children: React.ReactNode
+  propertyHotel?: any
 }
 
 const Layout = (props: IProps) => {
@@ -13,10 +14,10 @@ const Layout = (props: IProps) => {
   return (
     <>
       <div className="admin-layout">
-        <Header />
+        <Header propertyHotel={props?.propertyHotel} />
         <Sidebar />
-        <div className="admin-layout__content">
-          {props.children}
+        <div className="admin-layout__content-guest-review">
+          {props?.children}
         </div>
       </div>
     </>

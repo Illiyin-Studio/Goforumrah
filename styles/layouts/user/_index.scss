@@ -18,6 +18,7 @@
     padding: toRem(24);
     border-radius: toRem(16);
     background-color: $white;
+    height: fit-content;
 
     @include media-breakpoint-down(lg){
       flex: 1;

@@ -1,7 +1,7 @@
 import Layout from "@/components/layout"
 import InnerLayout from "@/components/business/hotel/layout"
 import Navbar from "@/components/layout/navbar"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { useRouter } from "next/router"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
@@ -73,6 +73,18 @@ const SidebarSettings = () => {
 
 const ContentChangePassword = () => {
 
+
+  const [isPasswordShow, setIsPasswordShow] = useState(false);
+  const [isConfirmPasswordShow, setIsConfirmPasswordShow] = useState(false);
+
+  const handlePasswordShow = () => {
+    setIsPasswordShow(!isPasswordShow)
+  }
+
+  const handleConfirmPasswordShow = () => {
+    setIsConfirmPasswordShow(!isConfirmPasswordShow)
+  }
+
   const [newPassword, setNewPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [validations, setValidations] = useState({
@@ -99,7 +111,7 @@ const ContentChangePassword = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-  
+
     // Validation newPassword
     handleValidation(newPassword)
 
@@ -109,7 +121,7 @@ const ContentChangePassword = () => {
     }
 
     if (Object.values(validations).every(Boolean)) {
-      const {ok, error} = await callAPI(`/hotel-business/store`, 'POST', {"id_hotel_business": id_hotel_business,'password': newPassword}, true)
+      const { ok, error } = await callAPI(`/hotel-business/store`, 'POST', { "id_hotel_business": id_hotel_business, 'password': newPassword }, true)
       if (ok) {
         router.push('/business/hotel/account/success')
       }
@@ -132,7 +144,7 @@ const ContentChangePassword = () => {
                   <SVGIcon src={Icons.Check} width={20} height={20} className="admin-change-password__content-require-item--icon" />
                   <p>At least 8 characters</p>
                 </>
-              ):(
+              ) : (
                 <p className="text-danger">At least 8 character</p>
               )}
             </div>
@@ -143,7 +155,7 @@ const ContentChangePassword = () => {
                   <SVGIcon src={Icons.Check} width={20} height={20} className="admin-change-password__content-require-item--icon" />
                   <p>At least 1 Uppercase Letter</p>
                 </>
-              ):(
+              ) : (
                 <p className="text-danger">At least 1 Uppercase Letter</p>
               )}
             </div>
@@ -153,48 +165,87 @@ const ContentChangePassword = () => {
                   <SVGIcon src={Icons.Check} width={20} height={20} className="admin-change-password__content-require-item--icon" />
                   <p>At least 1 Number</p>
                 </>
-              ):(
+              ) : (
                 <p className="text-danger">At least 1 Number</p>
               )}
             </div>
           </div>
         </div>
-        <div className="booking-tour__contact w-100">     
+        <div className="booking-tour__contact w-100">
           <div className="booking-tour__contact-block w-100">
             <label htmlFor="contact-name">New Password</label>
             <input
-              type="password" 
-              name="contact-name" 
-              id="contact-name" 
-              placeholder="Enter your current password" 
+              type={isPasswordShow ? "text" : "password"}
+              name="contact-name"
+              id="contact-name"
+              placeholder="Enter your current password"
               value={newPassword}
               onChange={(e) => {
                 setNewPassword(e.target.value);
                 handleValidation(e.target.value);
+
               }}
             />
+            <div onClick={handlePasswordShow} className="booking-tour__contact-icon">
+              <SVGIcon src={isPasswordShow ? Icons.EyeSlash : Icons.Eye} width={20} height={20} />
+            </div>
           </div>
           <div className="booking-tour__contact-block w-100">
             <label htmlFor="contact-name">Confirm new password</label>
-            <input 
-              type="password" 
-              name="contact-name" 
-              id="contact-name" 
-              placeholder="Confirm new password" 
+            <input
+              type={isConfirmPasswordShow ? 'text' : 'password'}
+              name="contact-name"
+              id="contact-name"
+              placeholder="Confirm new password"
               value={confirmPassword}
               onChange={(e) => {
                 setConfirmPassword(e.target.value);
               }}
-              
             />
+            <div onClick={handleConfirmPasswordShow} className="booking-tour__contact-icon">
+              <SVGIcon src={isConfirmPasswordShow ? Icons.EyeSlash : Icons.Eye} width={20} height={20} />
+            </div>
           </div>
         </div>
       </div>
       <div className="admin-change-password__content-bottom">
         {/* <Link href="/business/hotel/account/success" type="button" className="btn btn-lg btn-password btn-success">Save</Link> */}
-        <button type="submit" className="btn btn-lg btn-password btn-success">Save</button>
+        <button type="submit" className="btn btn-lg btn-password btn-success" data-bs-toggle="modal" data-bs-target="#success-modal">Save</button>
       </div>
     </form >
+  )
+}
+
+const SuccessModal = () => {
+  const modalRef = useRef<HTMLDivElement>(null)
+  return (
+    <div ref={modalRef} className="modal login-modal create-account-modal fade" id="success-modal" aria-hidden="true" tabIndex={-1}>
+      <div className="modal-dialog modal-md">
+        <div className="modal-content">
+          <div className="modal-header">
+            <div className="flex-grow-1 text-center text-neutral-primary fs-lg fw-bold">
+            </div>
+          </div>
+          <div className="modal-body">
+            {/* Sign in success modal */}
+            <div className="login-modal__success" style={{ padding: "0 !Important" }}>
+              <div className="login-modal__success-icon">
+                <SVGIcon src={Icons.CheckRounded} width={48} height={48} />
+              </div>
+              <div>
+                <h3 className="login-modal__title">Change Password Succesfully</h3>
+                <div className="login-modal__subtitle">You’re successfully change your password, You can use them when you login</div>
+              </div>
+              <div className="align-self-stretch d-flex flex-column align-items-stretch">
+                <button type="button" data-bs-dismiss="modal" className="btn btn-success">Okay !</button>
+              </div>
+            </div>
+
+
+          </div>
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -206,6 +257,7 @@ export default function ChangePassword() {
           <div className="admin-settings__wrapper">
             <SidebarSettings />
             <ContentChangePassword />
+            <SuccessModal />
           </div>
         </div>
       </InnerLayout>

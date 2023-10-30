@@ -225,8 +225,8 @@ label {
     background-color: $white !important;
 
     &::placeholder {
-      color: $neutral-primary;
-      font-weight: 500;
+      color: $neutral-subtle;
+      font-weight: 400;
     }
   }
 
@@ -290,12 +290,19 @@ label {
 
   &-white{
     background-color: $white !important;
-    color: $neutral-primary !important;
+    color: $neutral-primary;
+    font-weight: 500;
+
+    option[disabled]:first-child {
+      color: $neutral-secondary !important;
+    }
   }
+
 
   &:focus {
     box-shadow: none;
   }
+
 }
 
 .goform-dollar {
@@ -308,8 +315,6 @@ label {
   font-weight: 400;
   border-right: 1px solid $neutral-input;
 }
-
-
 
 
 .goform-dropdown-phone {
@@ -403,11 +408,12 @@ label {
     background-color: $white;
     border-color: $green-01;
     color: $neutral-primary;
+    transition: all .2s ease;
 
     &:hover {
-      color: $neutral-primary;
+      color: $white;
       border-color: $green-01;
-      background-color: $neutral-light;
+      background-color: $green-01;
     }
   }
 
@@ -733,6 +739,7 @@ label {
   input {
     @extend .form-control;
     padding-left: toRem(92) !important;
+    background-color: $neutral-light;
   }
 }
 
