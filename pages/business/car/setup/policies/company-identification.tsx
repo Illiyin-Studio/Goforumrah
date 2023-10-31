@@ -1,12 +1,14 @@
 import Layout from '@/components/layout'
-import React, { useState, useRef } from 'react'
+import React, { useState, useRef, useCallback } from 'react'
 import { useRouter } from 'next/router';
 import ReactDOM from 'react-dom';
 import Navbar from '@/components/layout/navbar'
 import SVGIcon from '@/components/elements/icons'
 import { Icons, Images, Services } from '@/types/enums'
-import { callAPI } from '@/lib/axiosHelper';
 import { useSession } from 'next-auth/react';
+import { callAPI } from '@/lib/axiosHelper';
+import { useDropzone } from 'react-dropzone';
+import CustomDropzone from './custom-dropzone';
 
 export default function InsuranceDocumentUpload() {
   return (
@@ -27,59 +29,14 @@ const CompanyDocument = () => {
   const { data: session, status } = useSession();
   const id_car_business = (status === 'authenticated' || session) ? Number(session.user.id) : null
 
-  const [files, setFiles] = useState([]);
   const [dragging, setDragging] = useState(false);
 
-  const [test, setTest] = useState(null)
-
-  const [formData, setFormData] = useState({
-    id_car_business: id_car_business,
-    files: []
-  })
-
-  const handleDragEnter = (e) => {
-    e.preventDefault();
-    setDragging(true);
-  };
-
-  const handleDragLeave = (e) => {
-    e.preventDefault();
-    setDragging(false);
-  };
-
-  const handleDrop = (e) => {
-    e.preventDefault();
-    setDragging(false);
-
-    const droppedFiles = Array.from(e.dataTransfer.files);
-
-    setFiles([...files, ...droppedFiles]);
-    setFormData((prevState) => ({
-      ...prevState,
-      files: [...files, ...droppedFiles],
-    }))
-
-    console.log(droppedFiles);
-  };
-
-  const handleFileInputChange = (e) => {
-    e.preventDefault()
-    const selectedFiles = Array.from(e.target.files);
-    setFiles([...files, ...selectedFiles]);
-    setFormData((prevState) => ({
-      ...prevState,
-      files: [...files, ...selectedFiles],
-    }))
-  };
+  const [documents, setDocuments] = useState<{ name: string, url: string }[]>([])
 
   const handleRemoveFile = (index) => {
-    const updatedFiles = [...files];
+    const updatedFiles = [...documents];
     updatedFiles.splice(index, 1);
-    setFiles(updatedFiles);
-    setFormData((prevState) => ({
-      ...prevState,
-      files: updatedFiles,
-    }))
+    setDocuments(updatedFiles);
   };
 
   let hasError = false
@@ -88,47 +45,61 @@ const CompanyDocument = () => {
     fileValidation: '',
   })
 
-  const allowedFileTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
-
-  const validateFileTypes = (files) => {
-    for (const file of files) {
-      if (!allowedFileTypes.includes(file.type)) {
-        return false;
-      }
-    }
-    return true;
-  };
-
   const onSubmit = async (e) => {
     e.preventDefault()
 
-    // Check file types
-    if (!validateFileTypes(files)) {
-      setErrorMessage({
-        fileValidation: 'Please upload only PDF or DOC files.',
-      });
-      hasError = true
-    } else {
-      setErrorMessage({
-        fileValidation: '',
-      });
-      hasError = false
+    const payload = {
+      id_car_business: id_car_business,
+      files: documents.map(({ url }) => url)
+    }
 
-      if (!hasError) {
-        console.log('FormData : ', formData);
+    if (!hasError) {
+      console.log('Payload : ', payload);
 
-        const { ok, error } = await callAPI('/car-business/policies/store-company', 'POST', formData, true)
-        if (ok) {
-          router.push(`/business/car/setup/policies`)
-          console.log('Success')
-        }
-        else {
-          console.log(error)
-        }
+      const { ok, error } = await callAPI('/car-business/policies/store-company', 'POST', payload, true)
+      if (ok) {
+        router.push(`/business/car/setup/policies`)
+        console.log('Success')
+      }
+      else {
+        console.log(error)
       }
     }
 
   }
+
+  const dropzoneOptions = {
+    accept: {
+      'application/pdf': ['.pdf'],
+    },
+    maxFiles: 10,
+    maxSize: 10000000,
+    multiple: true,
+    onDropAccepted: useCallback((acceptedFiles) => {
+      acceptedFiles.forEach((file) => {
+        if (file.type === 'application/pdf') {
+          const reader = new FileReader();
+
+          reader.onabort = () => console.log('file reading was aborted');
+          reader.onerror = () => console.log('file reading has failed');
+          reader.onloadend = () => {
+            setDocuments((prevState) => [...prevState, { name: file.name || '', url: reader.result.toString() }]);
+          };
+          reader.readAsDataURL(file);
+        } else {
+          // File is not a PDF, set an error message
+          setErrorMessage((prevState) => ({
+            ...prevState,
+            fileValidation: 'Please upload only PDF files.',
+          }));
+          hasError = true;
+        }
+      })
+
+    }, []),
+  }
+  const { getRootProps: getRootPropsImages, getInputProps: getInputPropsImages } = useDropzone(dropzoneOptions)
+
 
   return (
     <div>
@@ -145,42 +116,12 @@ const CompanyDocument = () => {
           </div>
         </section>
         <div className='company'>
-          <div
-            className={`file-upload ${dragging ? 'dragging' : ''}`}
-            onDragEnter={handleDragEnter}
-            onDragOver={handleDragEnter}
-            onDragLeave={handleDragLeave}
-            onDrop={handleDrop}
-          >
-            {!files.length && (
-              <div className='file-upload__inner'>
-                <div className='file-upload__text'>
-                  <p className='file-upload__text-title'>Upload Your Files</p>
-                  <p className='file-upload__text-subtitle'>or drag and drop them here</p>
-                </div>
-                <input
-                  type="file"
-                  id="fileInput"
-                  multiple
-                  onChange={handleFileInputChange}
-                  style={{ display: 'none' }}
-                />
-                <label htmlFor="fileInput" className="file-upload__button btn btn-sm btn-outline-success">
-                  <SVGIcon src={Icons.Plus} height={20} width={20} />
-                  Browse
-                </label>
-              </div>
-            )}
-            <ul className='file-upload__list'>
-              {files.map((file, index) => (
-                <li key={index} className='file-upload__list-item'>
-                  {file.name}
-                  <button onClick={() => handleRemoveFile(index)}>
-                    <SVGIcon src={Icons.Cancel} height={24} width={24} />
-                  </button>
-                </li>
-              ))}
-            </ul>
+          <CustomDropzone
+            documents={documents}
+            setDocuments={setDocuments}
+          />
+          <div className="form-control-message form-control-message--error">
+            {errorMessage.fileValidation}
           </div>
         </div>
       </form>
