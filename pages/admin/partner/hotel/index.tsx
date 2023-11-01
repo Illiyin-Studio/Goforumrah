@@ -78,7 +78,7 @@ export default function PartnerHotel() {
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
   const [searchTerm, setSearchTerm] = useState('');
   const [filteredData, setFilteredData] = useState(null);
-  
+
   // Handle search
   const handleSearch = (event) => {
     const searchValue = event.target.value.toLowerCase();
@@ -91,7 +91,7 @@ export default function PartnerHotel() {
     Object.keys(updatedTabs).forEach((tabName) => {
       let newNumber = 1;
       updatedTabs[tabName].forEach((item) => {
-        const isVisible = 
+        const isVisible =
           item.businessName.toLowerCase().includes(searchValue) ||
           item.ownerName.toLowerCase().includes(searchValue) ||
           item.location.toLowerCase().includes(searchValue);
@@ -191,7 +191,7 @@ export default function PartnerHotel() {
       console.log('Need Review: ', dataNeedReview.data.data)
       console.log('Active: ', dataActive.data.data)
       console.log('Not Active: ', dataNotActive.data.data)
-      
+
 
       // Calculate the total number of pages based on the total count and items per page
       const totalCount = dataAll.data.total; // You can choose any of the data objects; they should have the same total count.
@@ -237,7 +237,7 @@ export default function PartnerHotel() {
 
   console.log('hotel: ', tabs);
   console.log('selected tabs: ', selectedTab);
-  
+
 
   return (
 
@@ -329,7 +329,7 @@ export default function PartnerHotel() {
                         </tr>
                       )
                     }
-                    
+
                   </tbody>
                 </table>
               </div>

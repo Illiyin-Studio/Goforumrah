@@ -47,6 +47,8 @@ body {
   div#__next {
   scroll-behavior: smooth;
   }
+
+  overflow: unset !important;
 }
 
 section {

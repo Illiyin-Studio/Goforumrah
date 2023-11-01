@@ -1437,7 +1437,10 @@
 
     @include media-breakpoint-down(sm){
       max-width: none;
+      top: 60%;
       width: 80%;
+      margin-top: 24px;
+      margin-bottom: 24px;
     }
   }
 

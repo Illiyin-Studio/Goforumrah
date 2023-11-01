@@ -476,7 +476,7 @@
         &__about {
             @include flex(column, center, flex-start);
             gap: toRem(57);
-            padding: toRem(120) 0;
+            padding: toRem(80) 0;
 
             h3 {
                 text-align: center;

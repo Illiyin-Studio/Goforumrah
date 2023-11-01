@@ -600,6 +600,11 @@
     &__popup-form-note__wrapper{
       max-width: toRem(429) !important;
       margin: 0 auto;
+
+      @include media-breakpoint-down(xs-3) {
+        max-width: toRem(300) !important;
+        margin: 0 auto;
+      }
     }
 
     &__popup-contents {
@@ -676,8 +681,10 @@
       }
 
       @include media-breakpoint-down(md) {
-        width: 85% !important;
+        width: 100% !important;
       }
+
+
     }
 
     &__popup-form-content {

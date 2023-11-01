@@ -81,7 +81,7 @@
     @include media-breakpoint-down(lg){
       flex-direction: column;
       align-items: flex-start;
-      gap: toRem(16);
+      gap: toRem(24);
     }
   }
   &__header-split{
@@ -224,6 +224,11 @@
     display: flex;
     flex-direction: column;
     gap: toRem(24);
+
+    @include media-breakpoint-down(sm) {
+      max-width: toRem(500);
+      overflow: auto;
+    }
   }
   &__table{
     border: none;
@@ -1540,10 +1545,10 @@
       }
     }
 
-    input::placeholder{
-      color: $neutral-primary;
-      font-weight: 500;
-    }
+    // input::placeholder{
+    //   color: $neutral-primary;
+    //   font-weight: 500;
+    // }
   }
   &__popup-edit-wrapper{
     display: flex;

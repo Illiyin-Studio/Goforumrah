@@ -9,13 +9,13 @@ import Link from "next/link"
 import { BlurPlaceholderImage } from "@/components/elements/images"
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import { Images } from "@/types/enums"
-import { Chart as ChartJS, ScriptableContext, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Filler, Legend} from "chart.js";
+import { Chart as ChartJS, ScriptableContext, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Filler, Legend } from "chart.js";
 import { Chart, Line } from "react-chartjs-2"
 
 
-export default function AdminCustomerDetail() {    
+export default function AdminCustomerDetail() {
   return (
-    <Layout>      
+    <Layout>
       <AdminLayout pageTitle="Customer Details" enableBack={true}>
         <div className="admin-customer">
           <div className="container">
@@ -24,19 +24,19 @@ export default function AdminCustomerDetail() {
               <div className="admin-customer__detail-wrapper">
                 <AdminCustomerDetailContent />
                 <DashboardTable />
-              </div>          
+              </div>
             </div>
           </div>
           <EditModal />
           <BlockModal />
-        </div>      
-      </AdminLayout>      
+        </div>
+      </AdminLayout>
     </Layout>
   )
 }
 
 const BannerBlocked = () => {
-  return(
+  return (
     <div className="admin-customer__banner-blocked">
       <div className="admin-customer__banner-blocked-content">
         <div className="admin-customer__banner-blocked-content--left">
@@ -60,9 +60,9 @@ const BannerBlocked = () => {
   )
 }
 
-const AdminCustomerDetailContent = () => {  
+const AdminCustomerDetailContent = () => {
 
-  return(
+  return (
     <div className="admin-customer__detail-content">
       <div className="admin-customer__detail-content__header">
         <BlurPlaceholderImage className="admin-customer__detail-image" src={Images.Placeholder} alt="Review Image" width={154} height={154} />
@@ -89,28 +89,28 @@ const AdminCustomerDetailContent = () => {
                   <div className="admin-customer__detail-content__info-profile-wrapper--column">
                     <p className="">Joined Since</p>
                     <div className="admin-customer__detail-content__info-profile-time">
-                      <SVGIcon src={Icons.Calendar} className="admin-customer__detail-header-back--icon" width={16} height={16} color="#1B1B1B"/>
+                      <SVGIcon src={Icons.Calendar} className="admin-customer__detail-header-back--icon" width={16} height={16} color="#1B1B1B" />
                       <p>24 Aug 2023</p>
                     </div>
                   </div>
                   <div className="admin-customer__detail-content__info-profile-wrapper--column">
                     <p className="">Joined Since</p>
                     <div className="admin-customer__detail-content__info-profile-time">
-                      <SVGIcon src={Icons.CircleTime} className="admin-customer__detail-header-back--icon" width={16} height={16} color="#1B1B1B"/>
+                      <SVGIcon src={Icons.CircleTime} className="admin-customer__detail-header-back--icon" width={16} height={16} color="#1B1B1B" />
                       <p>24min ago</p>
                     </div>
                   </div>
-                </div> 
+                </div>
               </div>
             </div>
           </div>
           <div className="admin-customer__detail-content__action">
             <button type="button" className="admin-customer__action-button admin-customer__action-button--suspend" data-bs-toggle="modal" data-bs-target="#blockModal">
-              <SVGIcon src={Icons.Disabled} className="admin-customer__detail-header-back--icon" width={20} height={20} color="#FFFFFF"/>
+              <SVGIcon src={Icons.Disabled} className="admin-customer__detail-header-back--icon" width={20} height={20} color="#FFFFFF" />
               <p>Suspend</p>
             </button>
             <button type="button" className="admin-customer__action-button admin-customer__action-button--danger">
-              <SVGIcon src={Icons.Trash} className="admin-customer__detail-header-back--icon" width={20} height={20} color="#FFFFFF"/>
+              <SVGIcon src={Icons.Trash} className="admin-customer__detail-header-back--icon" width={20} height={20} color="#FFFFFF" />
               <p>Delete</p>
             </button>
             <button type="button" className='button goform-button goform-button--outline-green goform-button--large-text hotel-registration__button-list-item admin-customer__action-button-edit' data-bs-toggle="modal" data-bs-target="#editModal">Edit</button>
@@ -124,15 +124,15 @@ const AdminCustomerDetailContent = () => {
 
 const DashboardTable = () => {
   const data = [
-    { id: '11045211312', type:'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
-    { id: '11045211312', type:'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
-    { id: '11045211312', type:'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
-    { id: '11045211312', type:'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
-    { id: '11045211312', type:'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
-    { id: '11045211312', type:'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
-    
+    { id: '11045211312', type: 'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
+    { id: '11045211312', type: 'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
+    { id: '11045211312', type: 'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
+    { id: '11045211312', type: 'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
+    { id: '11045211312', type: 'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
+    { id: '11045211312', type: 'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
+
   ]
-  return(
+  return (
     <div className="admin-customer__data">
       <div className="table-responsive">
         <table className="admin-customer__data-table">
@@ -148,30 +148,30 @@ const DashboardTable = () => {
             </tr>
           </thead>
           <tbody>
-          {data.map((d, index) => (
-            <tr key={index} className="admin-customer__data-list">
-              <td>0{index+1}</td>
-              <td>{d.name}</td>
-              <td>{d.type}</td>
-              <td>
-                <div className="admin-customer__table-list--icon">
-                  <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />                
-                  {d.date}
-                </div>
-              </td>
-              <td>
-                {(d.status === "Waiting") && (
-                <div className="admin-customer__data-status admin-customer__data-status--waiting">Complete</div>
-                )}
-              </td>
-              <td>{d.total}</td>
-              <td>
-                <div className="admin-customer__data-list--center">
-                  <button className='button goform-button goform-button--outline-green goform-button--large-text admin-customer__data-button'>Detail</button>
-                </div>
-              </td>
-            </tr>
-          ))}
+            {data.map((d, index) => (
+              <tr key={index} className="admin-customer__data-list">
+                <td>0{index + 1}</td>
+                <td>{d.name}</td>
+                <td>{d.type}</td>
+                <td>
+                  <div className="admin-customer__table-list--icon">
+                    <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />
+                    {d.date}
+                  </div>
+                </td>
+                <td>
+                  {(d.status === "Waiting") && (
+                    <div className="admin-customer__data-status admin-customer__data-status--waiting">Complete</div>
+                  )}
+                </td>
+                <td>{d.total}</td>
+                <td>
+                  <div className="admin-customer__data-list--center">
+                    <button className='button goform-button goform-button--outline-green goform-button--large-text admin-customer__data-button'>Detail</button>
+                  </div>
+                </td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
@@ -180,9 +180,9 @@ const DashboardTable = () => {
 }
 
 const EditModal = () => {
-  return(
+  return (
     <>
-      <div  className="modal fade" id="editModal" tabIndex={-1} aria-labelledby="editModalLabel" aria-hidden="true">
+      <div className="modal fade" id="editModal" tabIndex={-1} aria-labelledby="editModalLabel" aria-hidden="true">
         <div className="modal-dialog cancelation__modal admin-customer__modal-edit">
           <div className="modal-content admin-customer__add-modal-content">
             <div className="admin-customer__modal-edit-wrapper">
@@ -198,7 +198,7 @@ const EditModal = () => {
                 </div>
                 <div className="admin-customer__popup-edit-label admin-customer__popup-edit-full">
                   <label htmlFor="customerDetailsFullName" className="admin-customer__popup-edit-caption">Full Name</label>
-                  <input type="text" placeholder='Customer Full Name' defaultValue={'John Doe'} className="form-control goform-input admin-customer__popup-edit-input" id="customerDetailsFullName" aria-describedby="categoryHelp"/>
+                  <input type="text" placeholder='Customer Full Name' defaultValue={'John Doe'} className="form-control goform-input admin-customer__popup-edit-input" id="customerDetailsFullName" aria-describedby="categoryHelp" />
                 </div>
               </div>
               <div className='admin-customer__popup-edit-input admin-customer__popup-edit-addres'>
@@ -208,11 +208,11 @@ const EditModal = () => {
               <div className="admin-customer__modal-edit-group--email">
                 <div className="admin-customer__popup-edit-label admin-customer__popup-edit-full">
                   <label htmlFor="customerDetailsEmail" className="admin-customer__popup-edit-caption ">Email/address</label>
-                  <input type="email" defaultValue={'Johndoe@gmail.com'} placeholder='Enter your title here' className="form-control goform-input admin-customer__popup-edit-input" id="customerDetailsEmail" aria-describedby="categoryHelp"/>
+                  <input type="email" defaultValue={'Johndoe@gmail.com'} placeholder='Enter your title here' className="form-control goform-input admin-customer__popup-edit-input" id="customerDetailsEmail" aria-describedby="categoryHelp" />
                 </div>
                 <button type="button" className="admin-customer__room-btn--popup btn btn-md goform-button--fill-green">Verify</button>
               </div>
-              <div className="admin-customer__modal-edit-form">                
+              <div className="admin-customer__modal-edit-form">
                 <div className="admin-customer__popup-edit-label admin-customer__popup-edit-label--dropdown">
                   <label htmlFor="customerDetailsNationality" className="admin-customer__popup-edit-caption">Nationality</label>
                   <select id="customerDetailsNationality" className="form-select goform-select admin-customer__popup-edit-dropdown admin-customer__popup-edit-input" aria-label="nationalitySelect">
@@ -223,7 +223,7 @@ const EditModal = () => {
                 </div>
                 <div className='admin-customer__popup-edit-label'>
                   <label htmlFor="customerDetailsBirth" className="admin-customer__popup-edit-caption">Date Of Birth</label>
-                  <input type="text" placeholder='09 / 12 / 2022' className="admin-customer__popup-edit-input form-control goform-select goform-select--date-birth" id="customerDetailsBirth" aria-describedby="dateOfBirthHelp"/>
+                  <input type="text" placeholder='09 / 12 / 2022' className="admin-customer__popup-edit-input form-control goform-select goform-select--date-birth" id="customerDetailsBirth" aria-describedby="dateOfBirthHelp" />
                 </div>
                 <div className="admin-customer__popup-edit-label admin-customer__popup-edit-label--dropdown">
                   <label htmlFor="customerDetailsRegion" className="admin-customer__popup-edit-caption">Country / region</label>
@@ -235,7 +235,7 @@ const EditModal = () => {
                 </div>
                 <div className="admin-customer__popup-edit-label admin-customer__popup-edit-label--dropdown">
                   <label htmlFor="gender" className="admin-customer__popup-edit-caption">Gender</label>
-                  <select className="form-select goform-select admin-customer__popup-edit-dropdown admin-customer__popup-edit-input" aria-label="genderSelect">                    
+                  <select className="form-select goform-select admin-customer__popup-edit-dropdown admin-customer__popup-edit-input" aria-label="genderSelect">
                     <option value={1}>Male</option>
                     <option value={2}>Female</option>
                   </select>
@@ -264,9 +264,9 @@ const EditModal = () => {
 }
 
 const BlockModal = () => {
-  return(
+  return (
     <>
-      <div  className="modal fade" id="blockModal" tabIndex={-1} aria-labelledby="blockModalLabel" aria-hidden="true">
+      <div className="modal fade" id="blockModal" tabIndex={-1} aria-labelledby="blockModalLabel" aria-hidden="true">
         <div className="modal-dialog cancelation__modal admin-customer__modal-block">
           <div className="modal-content admin-customer__add-modal-content">
             <div className="admin-customer__modal-block-wrapper">
@@ -279,7 +279,7 @@ const BlockModal = () => {
                   <p className="admin-customer__modal-block-paragraph">Please give a reason before to continue suspend this booking</p>
                 </div>
                 <div className='admin-customer__modal-block-input w-100'>
-                  <input type="text" placeholder='Give a reason' className="form-control goform-input goform-input--modal-block" id="directionLocation" aria-describedby="directionLocationHelp"/>
+                  <input type="text" placeholder='Give a reason' className="form-control goform-input goform-input--modal-block" id="directionLocation" aria-describedby="directionLocationHelp" />
                 </div>
               </div>
               <div className="admin-customer__modal-edit-action">
