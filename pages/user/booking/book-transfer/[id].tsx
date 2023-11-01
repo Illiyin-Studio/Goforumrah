@@ -17,8 +17,7 @@ const BookingCarDetails = (props) => {
   const [isStatusCompleted, setIsStatusCompleted] = useState(true)
   const router = useRouter()
   const { data: session, status } = useSession()
-  const { id } = router.query;
-  const idCarBooking = id;
+  const idCarBooking = props?.id;
   const idCustomer = session?.user.id;
   const bookingStatus = ['Payment Needed', 'Waiting Credit Card Verification', 'Confirmed', 'Rejected', 'Cancelled']
   console.log("idCarBooking : ", idCarBooking)
@@ -276,40 +275,31 @@ const BookingCarDetails = (props) => {
                 </div>
               </div>
             </div>
-
-            {!isStatusCompleted && 
-              <div className="cancelation__flight border-0">
-                <p className="cancelation__card-title">Manage your Booking</p>
-                <div>
-                  <Link href="#" className="cancelation__flight-manage">
-                    <SVGIcon src={Icons.User} className="cancelation__flight-manage-icon" width={24} height={24} />
-                    <p>Edit guest details</p>
-                    <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
-                  </Link>
-                  <Link href="#" className="cancelation__flight-manage">
-                    <SVGIcon src={Icons.Pencil} className="cancelation__flight-manage-icon" width={24} height={24} />
-                    <p>Change your room</p>
-                    <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
-                  </Link>
-                  <Link href="#" className="cancelation__flight-manage">
-                    <SVGIcon src={Icons.SandClock} className="cancelation__flight-manage-icon" width={24} height={24} />
-                    <p>Reschedule</p>
-                    <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
-                  </Link>
-                  <Link href="#" className="cancelation__flight-manage">
-                    <SVGIcon src={Icons.Door} className="cancelation__flight-manage-icon" width={24} height={24} />
-                    <p>Change your room</p>
-                    <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
-                  </Link>
-                  <Link href="/cancelation/car/reason" className="cancelation__flight-manage cancelation__flight-manage--cancel">
-                    <SVGIcon src={Icons.Cancel} width={24} height={24} />
-                    <p>Cancel booking</p>
-                    <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
-                  </Link>
-                </div>
+            <div className="cancelation__flight border-0">
+              <p className="cancelation__card-title">Manage your Booking</p>
+              <div>
+                <Link href={`/user/booking/book-transfer/cancellation/${idCarBooking}`}className="cancelation__flight-manage cancelation__flight-manage--cancel">
+                  <SVGIcon src={Icons.Cancel} width={24} height={24} />
+                  <p>Cancel booking</p>
+                  <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
+                </Link>
+                <Link href="#" className="cancelation__flight-manage">
+                  <SVGIcon src={Icons.User} className="cancelation__flight-manage-icon" width={24} height={24} />
+                  <p>Edit Passenger Details</p>
+                  <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
+                </Link>
+                <Link href="#" className="cancelation__flight-manage">
+                  <SVGIcon src={Icons.Pencil} className="cancelation__flight-manage-icon" width={24} height={24} />
+                  <p>Change Car</p>
+                  <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
+                </Link>
+                <Link href="#" className="cancelation__flight-manage">
+                  <SVGIcon src={Icons.SandClock} className="cancelation__flight-manage-icon" width={24} height={24} />
+                  <p>Reschedule</p>
+                  <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
+                </Link>
               </div>
-            }
-            
+            </div>
             <div className="cancelation__flight border-0">
               <p className="cancelation__card-title">Need a help ?</p>
               <div className="cancelation__flight-help">
@@ -395,19 +385,20 @@ const TicketCombo = () => {
   )
 }
 
-export async function getStaticPaths() {
-  return {
-    paths: [{ params: { id: '1' } }],
-    fallback: false
-  }
-}
+export async function getServerSideProps(context) {
+  const { params } = context;
+  const id = params.id;
 
-export async function getStaticProps(context) {
+  // Fetch data based on the id here
+  // For example, you can fetch data from a database
+
   return {
     props: {
-      id: context.params.id
+      id,
+      // Add other data fetched based on the id
     },
-  }
+  };
 }
+
 
 export default BookingCarDetails
