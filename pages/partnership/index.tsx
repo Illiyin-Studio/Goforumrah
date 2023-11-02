@@ -155,17 +155,18 @@ const PartnershipTabs = () => {
         <div className="partnership__content-header-split">
           <div className="partnership__content-header-tab-menu">
             {Object.keys(tabs).map((tab, index) => (
-              <button
+              <a
+                href={`#${tab}`}
                 key={index}
                 className={`btn partnership__btn ${tab === selectedTab ? 'active' : ''}`}
                 onClick={() => setSelectedTab(tab)}>
                 {tab}
-              </button>
+              </a>
             ))}
           </div>
         </div>
       </div>
-      <div className="partnership__content-tabs">
+      <div className="partnership__content-tabs" id={'About Us'}>
         {selectedTab === 'About Us' && tabs[selectedTab].map((aboutUs, index) => (
           <div key={index} className="container">
             <div className="partnership__about">
@@ -213,7 +214,7 @@ const PartnershipTabs = () => {
         ))}
 
         {selectedTab === 'Attract Audience' && tabs[selectedTab].map((aboutUs, index) => (
-          <div key={index} className="container">
+          <div key={index} className="container" id={'Attract Audience'}>
             <div className="partnership__about">
               <div className="partnership__about-content">
                 <div className="partnership__about-content-left">
@@ -259,7 +260,7 @@ const PartnershipTabs = () => {
         ))}
 
         {selectedTab === 'Why GoForUmrah ?' && tabs[selectedTab].map((aboutUs, index) => (
-          <div key={index} className="container">
+          <div key={index} className="container" id={'Why GoForUmrah ?'}>
             <div className="partnership__about">
               <div className="partnership__about-content">
                 <div className="partnership__about-content-left">
@@ -305,7 +306,7 @@ const PartnershipTabs = () => {
         ))}
 
         {selectedTab === 'Start partnership' && tabs[selectedTab].map((aboutUs, index) => (
-          <div key={index} className="container">
+          <div key={index} className="container" id={'Start partnership'}>
             <div className="partnership__about">
               <div className="partnership__about-content">
                 <div className="partnership__about-content-left">
@@ -351,7 +352,7 @@ const PartnershipTabs = () => {
         ))}
 
         {selectedTab === 'FAQ' && tabs[selectedTab].map((aboutUs, index) => (
-          <div key={index} className="container">
+          <div key={index} className="container" id={'FAQ'}>
             <div className="partnership__about">
               <div className="partnership__about-content">
                 <div className="partnership__about-content-left">

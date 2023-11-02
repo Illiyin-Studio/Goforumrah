@@ -5,7 +5,56 @@ import SVGIcon from '@/components/elements/icons'
 import carConfirmationPreview from '@/assets/images/car_details_image_1.png'
 import kingAbdulazizAirport from '@/assets/images/king_abdulaziz_international_airport.png'
 
-const BookingConfirmation = () => {
+interface IProps {
+  data: any;
+  bookingDetailData: any;
+  bookingPaymentData: any;
+}
+const BookingConfirmation = (props) => {
+  const { data, bookingDetailData, bookingPaymentData } = props
+  console.log('Booking Confrimation Page - Data : ', data);
+  console.log('Booking Confrimation Page - Detail : ', bookingDetailData);
+  console.log('Booking Confrimation Page - Payment : ', bookingPaymentData);
+  
+  function formatDate(inputDate) {
+    // Parse the input date string
+    const parsedDate = new Date(inputDate);
+  
+    // Create an array of month names
+    const monthNames = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    ];
+  
+    // Create an array of day names
+    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  
+    // Get the day, month, year, and day of the week
+    const day = dayNames[parsedDate.getDay()];
+    const date = parsedDate.getDate();
+    const month = monthNames[parsedDate.getMonth()];
+    const year = parsedDate.getFullYear() % 100; // Get the last two digits of the year
+  
+    // Format the date in the desired format
+    const formattedDate = `${day}, ${date} ${month} ${year}`;
+  
+    return formattedDate;
+  }
+
+  function formatTime(inputDateTime) {
+    // Parse the input date and time string
+    const parsedDateTime = new Date(inputDateTime);
+  
+    // Get hours and minutes
+    const hours = parsedDateTime.getHours().toString().padStart(2, '0');
+    const minutes = parsedDateTime.getMinutes().toString().padStart(2, '0');
+  
+    // Format the time in the desired format
+    const formattedTime = `${hours}:${minutes}`;
+  
+    return formattedTime;
+  }
+
   return (
     <div className="container">
       <div className="booking-hotel__confirmation">
@@ -15,15 +64,16 @@ const BookingConfirmation = () => {
               <SVGIcon src={Icons.CheckRounded} width={48} height={48} />
             </div>
             <div className="booking-hotel__confirmation-top-title">
-              <p className="booking-hotel__confirmation-top-title--name">Thanks, John!</p>
+              <p className="booking-hotel__confirmation-top-title--name">Thanks, {bookingDetailData?.fullname}!</p>
               <h4>Your booking is confirmed.</h4>
             </div>
           </div>
           <div className="booking-hotel__confirmation-top-buttons">
-            <button className="btn btn-lg btn-outline-success">Contact Hotel</button>
+            <button className="btn btn-lg btn-outline-success">Contact Book Transfer</button>
             <button className="btn btn-lg btn-success">
               <SVGIcon src={Icons.Printer} width={20} height={20} />
-              Contact Hotel</button>
+              Print Confirmation  
+            </button>
           </div>
         </div>
         <div className="booking-hotel__confirmation-separator"></div>
@@ -31,15 +81,15 @@ const BookingConfirmation = () => {
           <BlurPlaceholderImage className="booking-hotel__confirmation-image" src={carConfirmationPreview} alt="Hotel Preview" width={600} height={465} />
           <div className="booking-hotel__confirmation-content">
             <div className="booking-hotel__confirmation-content__title">
-              <h5>Mercedez-Benz E-Class Estate </h5>
+              <h5>{data?.car_brand} {data?.edition}</h5>
               <div className="booking-hotel__confirmation-content__title-brand">
                 <BlurPlaceholderImage src={Images.Placeholder} className="booking-hotel__confirmation-content__title-brand-image" alt="Trending City" width={24} height={24} />                
-                <p>Hotel in Ayjad, Makkah</p>
+                <p>Green Motion Rental</p>
               </div>
               <div className="booking-hotel__confirmation-content__details-row">
                 <div className="booking-hotel__confirmation-content__details-row">
                   <SVGIcon src={Icons.User} width={20} height={20} />
-                  <p>4 passengers</p>
+                  <p>{data?.quantity} passengers</p>
                 </div>
                 <div className="booking-hotel__confirmation-content__details-dot"></div>
                 <div className="booking-hotel__confirmation-content__details-row">
@@ -54,11 +104,11 @@ const BookingConfirmation = () => {
                 <BlurPlaceholderImage className="booking-hotel__confirmation-preview__booking-image" src={kingAbdulazizAirport} alt="Booking Details Preview" width={71} height={38} />
                 <div className="booking-hotel__confirmation-preview__booking-desc">
                   <p className="booking-hotel__confirmation-preview__booking-tag">Pick-up</p>
-                  <p className="booking-hotel__confirmation-preview__booking-name">King Abdulaziz International Airport - Jeddah</p>
-                  <div className="booking-hotel__confirmation-preview__booking-date">
-                    <p>Fri, 05 Oct 22</p>
+                  <p className="booking-hotel__confirmation-preview__booking-name">{data?.book_details?.pickup}</p>
+                  <div className="booking-hotel__confirmation-preview__booking-date">                    
+                    <p>{formatDate(data?.book_details?.pickup_date_time)}</p>
                     <div className="booking-hotel__confirmation-preview__booking-date--dots"></div>
-                    <p>10:00</p>
+                    <p>{formatTime(data?.book_details?.pickup_date_time)}</p>
                   </div>
                 </div>
               </div>              
@@ -66,11 +116,11 @@ const BookingConfirmation = () => {
                 <BlurPlaceholderImage className="booking-hotel__confirmation-preview__booking-image" src={kingAbdulazizAirport} alt="Booking Details Preview" width={71} height={38} />
                 <div className="booking-hotel__confirmation-preview__booking-desc">
                   <p className="booking-hotel__confirmation-preview__booking-tag">Drop - off</p>
-                  <p className="booking-hotel__confirmation-preview__booking-name">Makkah Station - Mekkah</p>
-                  <div className="booking-hotel__confirmation-preview__booking-date">
-                    <p>Mon, 8 Oct 22</p>
+                  <p className="booking-hotel__confirmation-preview__booking-name">{data?.book_details?.dropoff}</p>
+                  <div className="booking-hotel__confirmation-preview__booking-date">       
+                    <p>{formatDate(data?.book_details?.dropoff_date_time)}</p>
                     <div className="booking-hotel__confirmation-preview__booking-date--dots"></div>
-                    <p>02:40</p>
+                    <p>{formatTime(data?.book_details?.dropoff_date_time)}</p>
                   </div>
                 </div>
               </div>
@@ -81,7 +131,7 @@ const BookingConfirmation = () => {
                 <SVGIcon className="booking-hotel__confirmation-content__info-icon" src={Icons.Check} width={20} height={20} />
                 <div className="booking-hotel__confirmation-content__info-text">
                   We’ve sent your confirmation email to
-                  <span className="booking-hotel__confirmation-content__info-text--highlighted"> johnmaulana@gmail.com.</span>
+                  <span className="booking-hotel__confirmation-content__info-text--highlighted"> {bookingDetailData?.email}.</span>
                   <a href="#" className="booking-hotel__confirmation-content__info-text--link"> Change email</a>
                 </div>
               </div>

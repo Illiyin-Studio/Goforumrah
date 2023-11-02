@@ -190,7 +190,7 @@ const MyBooking = () => {
             orderId={item?.id_car_booking}
             name={{ name: `${item?.car_brand} ${item?.edition}` }}
             status={bookingStatus[item?.status]}
-            tenant={`I don't know :(  :(  :(`}
+            tenant={`undifined`}
             id_booking={item?.id_car_booking}
             desc={{
               date: moment(item?.pickup_date_time).format('ddd, DD MMM YYYY'),
@@ -222,7 +222,8 @@ const MyBooking = () => {
     }
   };
   
-  
+  console.log("carBookings : ", carBookings);
+  console.log("hotelBookings : ", hotelBookings);
 
   return (
     <Layout>

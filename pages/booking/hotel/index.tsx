@@ -27,10 +27,10 @@ const Booking = (props: IProps) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const { id, checkin, checkout } = router.query;
-  console.log(id, checkin, checkout);
-  
+  console.log("Router Query : ", id, checkin, checkout);
+
   if (session.status === "unauthenticated") {
-    router.push(`/hotel/detail?id=${id}&checkin=${checkin}&checkout=${checkout}&status=unauthenticated`);  
+    router.push(`/hotel/detail?id=${id}&checkin=${checkin}&checkout=${checkout}&status=unauthenticated`);
   }
 
   useEffect(() => {

@@ -7,6 +7,7 @@ import { Icons, Images, Services } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import { useSession } from 'next-auth/react'
 
+import Image from 'next/image';
 import SVGIcon from '@/components/elements/icons'
 import Layout from '@/components/layout'
 import Navbar from '@/components/layout/navbar'
@@ -26,6 +27,9 @@ import hotelImagery5 from '@/assets/images/hotel_details_imagery_5.png'
 import reviewerProfile1 from '@/assets/images/reviewer_profile_1.png'
 import reviewerProfile2 from '@/assets/images/reviewer_profile_2.png'
 import reviewerProfile3 from '@/assets/images/reviewer_profile_3.png'
+import logoText from '@/assets/images/logo_text.svg';
+import logoTextDark from '@/assets/images/logo_text_dark.svg';
+
 
 interface DetailProps {
   hotel: any
@@ -36,16 +40,16 @@ const HotelDetails = (props: DetailProps) => {
   const { id, checkin, checkout, status, search } = router.query;
   const { hotel } = props;
   const { hotel_layout } = hotel;
-  
+
   const [buttonReady, setButtonReady] = useState(false);
   const [fromHomepage, setFromHomepage] = useState(true)
-  
+
   useEffect(() => {
     if (search) {
-    setFromHomepage(false)
+      setFromHomepage(false)
     }
   }, [])
-  
+
   useEffect(() => {
     // Check if the button is ready
     const button = document.getElementById('auth-login-button');
@@ -95,13 +99,13 @@ const HotelDetails = (props: DetailProps) => {
         />
         <div className="container">
           <div className="hotel-details__header">
-            {!fromHomepage && 
-            <>
-              <HotelBreadCrumb name={hotel.property_name} />
-              <div className="hotel-details__header-filter">
-                <HotelSearchBar useVariant={true} search={search as string}/>
-              </div>
-            </>
+            {!fromHomepage &&
+              <>
+                <HotelBreadCrumb name={hotel.property_name} />
+                <div className="hotel-details__header-filter">
+                  <HotelSearchBar useVariant={true} search={search as string} />
+                </div>
+              </>
             }
             <div className="hotel-details__content">
               <HotelDetailsImagery hotel_photo={hotel.hotel_photo} />
@@ -281,6 +285,7 @@ const HotelDetailsDescription = (props: HotelDetailsDescriptionProps) => {
 
   const { hotel_facilities } = props;
   const facilitiesArray = hotel_facilities?.facilities.split(',').slice(0, 3);
+  console.log(facilitiesArray)
   const { description } = props
 
   const excerpt = description ? `${description.split(' ').slice(0, 30).join(' ')} ... ` : '';
@@ -479,7 +484,7 @@ interface HotelDetailsRoomProps {
   }[];
 }
 const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
-  
+
   const [showMoreRooms, setShowMoreRooms] = useState(2)
   const { data: session, status } = useSession();
 
@@ -536,7 +541,7 @@ const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
                     <div className="hotel-details__room-detail-title">
                       <p>{hotel_layout.room_type}</p>
                       <div className="hotel-details__room-detail-facilities">
-                      <div className="hotel-details__room-detail-facilities__dots"></div>
+                        <div className="hotel-details__room-detail-facilities__dots"></div>
                         <div className="hotel-details__room-detail-facilities__item">
                           {/* <SVGIcon src={Icons.FacilitiesDimension} width={20} height={20} /> */}
                           <p>{hotel_layout.room_size}</p>
@@ -903,60 +908,63 @@ interface HotelDetailsMoreInformationProps {
 }
 const HotelDetailsMoreInformation = (props: HotelDetailsMoreInformationProps) => {
   return (
-    <div className="hotel-details__information">
-      <h4>Policies</h4>
-      <div className="hotel-details__information-wrapper">
-        <div className="hotel-details__information-content">
-          <p className="hotel-details__information-content-title">Check - in/out Time</p>
-          <div className="hotel-details__information-content-details">
-            <div className="hotel-details__information-content-clock">
-              <div className="hotel-details__information-content-item">
-                <SVGIcon src={Icons.CircleTime} width={20} height={20} />
-                <p>Check-in Time : </p>
-                <p className="hotel-details__information-content-item--time">{props?.hotel_policies?.checkin_from}</p>
-              </div>
-              <div className="hotel-details__information-content-item">
-                <SVGIcon src={Icons.CircleTime} width={20} height={20} />
-                <p>Check-out Time : </p>
-                <p className="hotel-details__information-content-item--time">{props?.hotel_policies?.checkout_to}</p>
-              </div>
-            </div>
-            <div className="hotel-details__information-content-item">
-              <SVGIcon src={Icons.Warning} width={20} height={20} />
-              <p>Guests are required to show a photo identification and credit card upon check-in</p>
-            </div>
-          </div>
-        </div>
-        <div className="hotel-details__information-content">
-          <p className="hotel-details__information-content-title">Cancellation Day</p>
-          <div className="hotel-details__information-content-details">
-            <div className="hotel-details__information-content-desc">
-              <p>{props?.hotel_policies?.cancellation_day} Day</p>
-            </div>
-          </div>
-        </div>
-        {!(props?.hotel_policies?.children === 0) &&
+    <>
+      <div className="hotel-details__information">
+        <h4>Policies</h4>
+        <div className="hotel-details__information-wrapper">
           <div className="hotel-details__information-content">
-            <p className="hotel-details__information-content-title">Children</p>
+            <p className="hotel-details__information-content-title">Check - in/out Time</p>
+            <div className="hotel-details__information-content-details">
+              <div className="hotel-details__information-content-clock">
+                <div className="hotel-details__information-content-item">
+                  <SVGIcon src={Icons.CircleTime} width={20} height={20} />
+                  <p>Check-in Time : </p>
+                  <p className="hotel-details__information-content-item--time">{props?.hotel_policies?.checkin_from}</p>
+                </div>
+                <div className="hotel-details__information-content-item">
+                  <SVGIcon src={Icons.CircleTime} width={20} height={20} />
+                  <p>Check-out Time : </p>
+                  <p className="hotel-details__information-content-item--time">{props?.hotel_policies?.checkout_to}</p>
+                </div>
+              </div>
+              <div className="hotel-details__information-content-item">
+                <SVGIcon src={Icons.Warning} width={20} height={20} />
+                <p>Guests are required to show a photo identification and credit card upon check-in</p>
+              </div>
+            </div>
+          </div>
+          <div className="hotel-details__information-content">
+            <p className="hotel-details__information-content-title">Cancellation Day</p>
             <div className="hotel-details__information-content-details">
               <div className="hotel-details__information-content-desc">
-                <SVGIcon src={Icons.CheckRoundedGreen} width={20} height={20} />
+                <p>{props?.hotel_policies?.cancellation_day} Day</p>
               </div>
             </div>
           </div>
-        }
-        {!(props?.hotel_policies?.pets === 0) &&
-          <div className="hotel-details__information-content">
-            <p className="hotel-details__information-content-title">Pets</p>
-            <div className="hotel-details__information-content-details">
-              <div className="hotel-details__information-content-desc">
-                <SVGIcon src={Icons.CheckRoundedGreen} width={20} height={20} />
+          {!(props?.hotel_policies?.children === 0) &&
+            <div className="hotel-details__information-content">
+              <p className="hotel-details__information-content-title">Children</p>
+              <div className="hotel-details__information-content-details">
+                <div className="hotel-details__information-content-desc">
+                  <SVGIcon src={Icons.CheckRoundedGreen} width={20} height={20} />
+                </div>
               </div>
             </div>
-          </div>
-        }
+          }
+          {!(props?.hotel_policies?.pets === 0) &&
+            <div className="hotel-details__information-content">
+              <p className="hotel-details__information-content-title">Pets</p>
+              <div className="hotel-details__information-content-details">
+                <div className="hotel-details__information-content-desc">
+                  <SVGIcon src={Icons.CheckRoundedGreen} width={20} height={20} />
+                </div>
+              </div>
+            </div>
+          }
+        </div>
       </div>
-    </div>
+
+    </>
   )
 }
 // End Of : HotelDetailsMoreInformation
@@ -1001,7 +1009,7 @@ const BannerSection = () => {
 // Retrieve Data from APIs
 export async function getServerSideProps(context) {
   const { id: id_hotel, checkin: check_in, checkout: check_out } = context.query || {};
-  
+
   const isCheckinValid = moment(check_in, 'YYYY-MM-DD', true).isValid();
   const isCheckoutValid = moment(check_out, 'YYYY-MM-DD', true).isValid();
 
