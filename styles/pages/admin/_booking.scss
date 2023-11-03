@@ -217,6 +217,7 @@
       gap: toRem(24);
       background: $white;
       border-radius: toRem(12);
+      overflow: auto;
     }
 
     &__summary {
@@ -299,7 +300,7 @@
 
       @include media-breakpoint-down(lg) {
         flex-direction: column;
-        gap: toRem(12);        
+        gap: toRem(24);        
       }
     }
 
