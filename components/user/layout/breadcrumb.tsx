@@ -40,6 +40,8 @@ const Breadcrumb = ({ breadcrumb }: IProps) => {
                     <SVGIcon className='user-layout-breadcrumb__resp active' src={Icons.Hotel} width={28} height={28} />
                   ) : category === 'flight' ? (
                     <SVGIcon className='user-layout-breadcrumb__resp active' src={Icons.Flight} width={28} height={28} />
+                  ) : category === 'car' ? (
+                    <SVGIcon className='user-layout-breadcrumb__resp active' src={Icons.Car} width={28} height={28} />
                   ) : (
                     <SVGIcon className='user-layout-breadcrumb__resp active' src={Icons.Calendar} width={28} height={28} />
                   )}
