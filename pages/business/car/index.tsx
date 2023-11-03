@@ -12,6 +12,7 @@ import { Chart as ChartJS, ScriptableContext, CategoryScale, LinearScale, PointE
 import { Chart, Line } from "react-chartjs-2"
 import { useSession } from 'next-auth/react';
 import { callAPI } from '@/lib/axiosHelper';
+import moment from 'moment';
 
 export default function DashboardUser() {
 
@@ -30,8 +31,6 @@ export default function DashboardUser() {
     "customer_feedback": null
   })
 
-  const [dataRecentOrder, setDataRecentOrder] = useState([])
-
   useEffect(() => {
     if(!id_car_business) return
 
@@ -44,18 +43,8 @@ export default function DashboardUser() {
         setDataOverview(data)
       }
     }
-    const getRecentOrder = async () => {
-      const {data, error, ok} = await callAPI('/car-business-dashboard/recent-order', 'POST', {id_car_business: id_car_business}, true)
-      if (error) {
-        console.log(error);
-      }
-      if (ok && data) {
-        setDataRecentOrder(data)
-      }
-    }
 
     getDataOverview()
-    getRecentOrder()
 
   }, [id_car_business])
 
@@ -347,24 +336,42 @@ const DashboardTable = () => {
   const id_car_business = (status === 'authenticated' || session ? Number(session.user.id) : null)
 
   const [dataRecentOrder, setDataRecentOrder] = useState([])
+
+  // Sort
   const [sort, setSort] = useState('ASC')
+
+  // Filter
+  const [filter, setFilter] = useState<string>(null)
+  const [displayFilter, setDisplayFilter] = useState<string>('Filter')
+
+  // Search
+  const [search, setSearch] = useState<string>('')
+  const [searchResult, setSearchResult] = useState([])
 
   useEffect(() => {
     if(!id_car_business) return
 
+    const payload = {
+      id_car_business: id_car_business,
+      sort: sort,
+      date_range: filter
+    }
+
+
     const getRecentOrder = async () => {
-      const {data, error, ok} = await callAPI('/car-business-dashboard/recent-order', 'POST', {id_car_business: id_car_business, sort: sort}, true)
+      const {data, error, ok} = await callAPI('/car-business-dashboard/recent-order', 'POST', payload, true)
       if (error) {
         console.log(error);
       }
       if (ok && data) {
         setDataRecentOrder(data)
+        setSearchResult(data)
       }
     }
 
     getRecentOrder()
 
-  }, [id_car_business, sort])
+  }, [id_car_business, sort, filter])
 
   const [showFilterDropdown, setShowFilterDropdown] = useState(false);
   const [showSortDropdown, setShowSortDropdown] = useState(false);
@@ -384,31 +391,68 @@ const DashboardTable = () => {
     setShowSortDropdown(false)
   }
 
+  const handleFilter = (filter) => {
+    setFilter(filter)
+    setShowFilterDropdown(false)
+  }
+
+  const handleSearch = (e) => {
+    const search = e.target.value
+    setSearch(search)
+
+    const searchResult = dataRecentOrder.filter(item =>
+      item.fullname.toLowerCase().includes(search.toLowerCase())
+    )
+
+    setSearchResult(searchResult)
+  }
+
   return (
     <div className="dashboard__data">
       <h5 className="car-dashboard__content-title">Recent Order</h5>
       <div className="car-dashboard__content-wrappers">
         <div className="admin-customer__header-search">
-          <input type="text" className="form-control car-dashboard__input-search" placeholder="Search" />
+          <input type="text" value={search} onChange={handleSearch} className="form-control car-dashboard__input-search" placeholder="Search" />
           <SVGIcon src={Icons.Search} width={20} height={20} />
         </div>
         <div className="car-dashboard__content-filter">
           <div className="custom-dropdown">
             <div onClick={handleFilterToggle} className="custom-dropdown-toggle">
               <SVGIcon src={Icons.Filter} width={20} height={20} />
-              <div style={{ whiteSpace: "nowrap" }}>Filter</div>
+              <div style={{ whiteSpace: "nowrap" }}>{displayFilter}</div>
               <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
             </div>
             {showFilterDropdown && (
               <div className="admin-customer__header-dropdown-menu" style={{ marginTop: 8, position: 'absolute', top: '100%', left: '0', zIndex: '1', backgroundColor: '#ffffff', padding: '0.5rem', border: '1px solid #C2C8ED', borderRadius: '12px' }}>
                 <div className="custom-dropdown-menu__options">
-                  <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                  <Link
+                    href={'#'} 
+                    onClick={() => {
+                      handleFilter('today')
+                      setDisplayFilter('Today')
+                    }} 
+                    className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                  >
                     Today
                   </Link>
-                  <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                  <Link
+                    href={'#'} 
+                    onClick={() => {
+                      handleFilter('weekly')
+                      setDisplayFilter('This Week')
+                    }} 
+                    className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                  >
                     This Week
                   </Link>
-                  <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                  <Link
+                    href={'#'} 
+                    onClick={() => {
+                      handleFilter('monthly')
+                      setDisplayFilter('This Month')
+                    }} 
+                    className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                  >
                     This Month
                   </Link>
                 </div>
@@ -450,21 +494,21 @@ const DashboardTable = () => {
             </tr>
           </thead>
           <tbody>
-            {dataRecentOrder.map((item, index) => (
-              <tr key={index} className="dashboard__data-list">
-                <td>{item.id_car_booking}</td>
-                <td>{item.created_at}</td>
-                <td>{item.fullname}</td>
-                <td>{item.car_brand}</td>
-                <td>
-                  {item.pickup_date_time}
-                </td>
-                <td>
-                  {item.dropoff_date_time}
-                </td>
-                <td><Link href="#" className="dashboard__data-link">See Details</Link></td>
-              </tr>
-            ))}
+          {searchResult.map((item, index) => (
+                <tr key={index} className="dashboard__data-list">
+                  <td>{item.id_car_booking}</td>
+                  <td>{item.created_at}</td>
+                  <td>{item.fullname}</td>
+                  <td>{item.car_brand}</td>
+                  <td>
+                    {item.pickup_date_time}
+                  </td>
+                  <td>
+                    {item.dropoff_date_time}
+                  </td>
+                  <td><Link href="#" className="dashboard__data-link">See Details</Link></td>
+                </tr>
+              ))}
           </tbody>
         </table>
       </div>
