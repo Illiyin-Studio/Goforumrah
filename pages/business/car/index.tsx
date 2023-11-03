@@ -494,23 +494,28 @@ const DashboardTable = () => {
             </tr>
           </thead>
           <tbody>
-          {searchResult.map((item, index) => (
-                <tr key={index} className="dashboard__data-list">
-                  <td>{item.id_car_booking}</td>
-                  <td>{item.created_at}</td>
-                  <td>{item.fullname}</td>
-                  <td>{item.car_brand}</td>
-                  <td>
-                    {item.pickup_date_time}
-                  </td>
-                  <td>
-                    {item.dropoff_date_time}
-                  </td>
-                  <td><Link href="#" className="dashboard__data-link">See Details</Link></td>
-                </tr>
-              ))}
+            {searchResult.map((item, index) => (
+              <tr key={index} className="dashboard__data-list">
+                <td>{item.id_car_booking}</td>
+                <td>{item.created_at}</td>
+                <td>{item.fullname}</td>
+                <td>{item.car_brand}</td>
+                <td>
+                  {item.pickup_date_time}
+                </td>
+                <td>
+                  {item.dropoff_date_time}
+                </td>
+                <td><Link href="#" className="dashboard__data-link">See Details</Link></td>
+              </tr>
+            ))}
+
           </tbody>
         </table>
+        
+        {searchResult.length === 0 &&
+        <p className='text-center w-100'>Data not found</p>
+        }
       </div>
     </div>
   )
