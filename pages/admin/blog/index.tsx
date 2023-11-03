@@ -36,8 +36,8 @@ export default function PartnerHotel() {
   const tabs = {
     'All': null,
     'Draft': 0,
-    'Published': 1,
-    'Schedule': 2,
+    'Schedule': 1,
+    'Published': 2,
   }
 
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
@@ -80,7 +80,7 @@ export default function PartnerHotel() {
     const filteredBlogs = blogData
       .filter((item) => {
         return (
-          selectedTab === 'All' || item.featured === tabs[selectedTab]
+          selectedTab === 'All' || item.status === tabs[selectedTab]
         ) && (
             search.toLocaleLowerCase() === '' || item.title.toLowerCase().includes(search)
           );
@@ -132,7 +132,7 @@ export default function PartnerHotel() {
                     ) : (!filteredBlogs.length ? (
                       <div className="text-center">Sorry, there aren't any blogs that match your filter.</div>
                     ) : currentFilteredBlogs.map(item => (
-                      <Blog okCategory={okCategory} dataCategory={dataCategory} blog_id={item.id_blog} key={item.id_blog} title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.featured} idBlogtoDelete={blogToDelete} openPopupDelete={openPopupDelete} onActionForm={onActionForm} />
+                      <Blog okCategory={okCategory} dataCategory={dataCategory} blog_id={item.id_blog} key={item.id_blog} title={item.title} category={item.id_blog_category} thumbnail={item?.title_icon || Images.Placeholder} published={moment(item.datetime).format('D MMM YYYY')} status={item.status} idBlogtoDelete={blogToDelete} openPopupDelete={openPopupDelete} onActionForm={onActionForm} />
                     )))}
                   </div>
                   {!!currentFilteredBlogs.length
@@ -154,7 +154,6 @@ const Blog = ({ title, category, thumbnail, published, status, blog_id, okCatego
   const handleSubmitDelete = async (event) => {
     event.preventDefault();
 
-    console.log('ID to Delete', idBlogtoDelete);
     const formDataDelete = {
       id_blog: idBlogtoDelete,
       soft_delete: 1,
@@ -207,10 +206,10 @@ const Blog = ({ title, category, thumbnail, published, status, blog_id, okCatego
           {status === 0 && (
             <span className="admin-blog__list-item__status admin-blog__list-item__status--draft">Draft</span>
           )}
-          {status === 2 && (
+          {status === 1 && (
             <span className="admin-blog__list-item__status admin-blog__list-item__status--scheduled">Scheduled</span>
           )}
-          {status === 1 && (
+          {status === 2 && (
             <span className="admin-blog__list-item__status admin-blog__list-item__status--published">Published</span>
           )}
         </div>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Icons, Images, Services } from '@/types/enums'
 import { StaticImageData } from 'next/image'
@@ -59,6 +59,40 @@ const BlogHero = ({search, filter}) => {
 }
 
 const BlogSearchResult = ({blogResult, search, filter}) => {
+  const [categories, setCategories] = useState([])
+
+  useEffect(() => {
+    if (categories.length !== 0) return
+
+    const getDataCategories = async () => {
+  
+      const {data,  error, ok} = await callAPI('/blog-category/show', 'POST')
+      if (error) {
+        console.log(error);
+      }
+      if (ok && data) {
+        setCategories(data)
+      }
+    }
+
+    getDataCategories()
+  }, [categories.length])
+
+
+  const getCategoryName = (categoryId) => {
+    const category = categories.find(cat => cat.id_blog_category === categoryId);
+    return category ? category.name : 'Unknown Category';
+  }
+
+  const titleExcerpt = (title) => {
+    const words = title.split(' ');
+    if (words.length > 7) {
+      return words.slice(0, 7).join(' ') + '...';
+    } else {
+      return title;
+    }
+  }
+
   return(
     <section className='blog__result'>
       <div className='container'>
@@ -77,9 +111,9 @@ const BlogSearchResult = ({blogResult, search, filter}) => {
               blogResult.map((result, index) => (
                 <BlogResultCard
                   key={index}
-                  // thumbnail={result.title_icon || placeholder} 
-                  thumbnail={exploreCategories1} 
-                  title={result.title} 
+                  thumbnail={result.title_icon || placeholder} 
+                  category={getCategoryName(result.id_blog_category)}
+                  title={titleExcerpt(result.title)} 
                   description={result.content} 
                   linkURL={`/blog/detail?id=${result.id_blog}`}
                 />  
@@ -97,15 +131,16 @@ interface BlogSearchResultProps{
   title: string
   description?: string
   linkURL?: string
+  category: string
 }
 
 const BlogResultCard = (props: BlogSearchResultProps) => {
   return(
     <div className='blog__result-card'>
-      <BlurPlaceholderImage src={props.thumbnail} alt={props.title} className='blog__result-card__thumbnail' />
+      <BlurPlaceholderImage width={200} height={200} src={props.thumbnail} alt={props.title} className='blog__result-card__thumbnail' />
       <div className='blog__result-card__content'>
         <div className='blog__result-card__content-inner'>
-          <span className='blog__result-card__content-label'>Prototyping</span>
+          <span className='blog__result-card__content-label'>{props.category}</span>
           <h4 className='blog__result-card__content-title'>{props.title}</h4>
           <p className='blog__result-card__content-description'>{props.description}</p>
         </div>

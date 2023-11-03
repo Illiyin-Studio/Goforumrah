@@ -20,11 +20,13 @@ export default function PartnerHotel() {
   const [showDateDropdown, setShowDateDropdown] = useState<boolean>(false)
   const [showPickupTimeDropdown, setShowPickupTimeDropdown] = useState<boolean>(false)
   const [departureOnly, setDepartureOnly] = useState<Date>(null)
-  const [pickupTime, setPickupTime] = useState<string>('')
+  const [pickupTime, setPickupTime] = useState<string>(null)
   const handleClickPickupTimeOption = (pickupTime: string) => {
     setPickupTime(pickupTime)
     setShowPickupTimeDropdown(false)
   }
+
+  const [blogStatus, setBlogStatus] = useState<number>(0)
 
   const router = useRouter()
   const id_blog = router.query.id
@@ -51,7 +53,6 @@ export default function PartnerHotel() {
     content: "",
     soft_delete: 0,
     title_icon: "",
-    datetime: moment().format("YYYY-MM-DD"),
     featured: 1,
   })
 
@@ -86,7 +87,6 @@ export default function PartnerHotel() {
             content: blogData.content,
             soft_delete: 0,
             title_icon: blogData.title_icon,
-            datetime: moment().format("YYYY-MM-DD"),
             featured: 1,
           }))
           setImage(blogData.title_icon)
@@ -113,63 +113,66 @@ export default function PartnerHotel() {
     fetchCategoryData()
   }, [id_blog])
 
+  function getDatetime(departure, time) {
+    const parsedDeparture = moment(departure);
+    const date = parsedDeparture.format('YYYY-MM-DD');
+    const formattedDatetime = `${date} ${time}:00`;
+  
+    return formattedDatetime
+  }
   const onSubmit = async (e) => {
 
     e.preventDefault()
 
     const formDataCopy = {
-      ...formData
+      ...formData,
+      datetime: (departureOnly || pickupTime) ? getDatetime(departureOnly, pickupTime) : moment().format('YYYY-MM-DD HH:mm:ss')
     }
 
+    let newError = {...errorMessage}
+
     if (image == null || image === '') {
-      errorMessage.imageValidation = 'Image Required'
+      newError.imageValidation = 'Image Required'
       setError(true)
     } else {
-      errorMessage.imageValidation = ''
+      newError.imageValidation = ''
     }
 
     if (formData.title == null || formData.title === '') {
-      errorMessage.titleValidation = 'Title is required';
+      newError.titleValidation = 'Title is required';
       setError(true)
     } else {
-      errorMessage.titleValidation = '';
+      newError.titleValidation = '';
     }
 
     if (formData.content == null || formData.content === '') {
-      errorMessage.contentValidation = 'Content is required';
+      newError.contentValidation = 'Content is required';
       setError(true)
     } else {
-      errorMessage.contentValidation = '';
+      newError.contentValidation = '';
     }
 
     if (formData.id_blog_category == null || formData.id_blog_category === '') {
-      errorMessage.categoryValidation = 'Category is required';
+      newError.categoryValidation = 'Category is required';
       setError(true)
     } else {
-      errorMessage.categoryValidation = '';
+      newError.categoryValidation = '';
     }
 
-    setErrorMessage({
-      contentValidation: errorMessage.contentValidation,
-      imageValidation: errorMessage.imageValidation,
-      titleValidation: errorMessage.titleValidation,
-      categoryValidation: errorMessage.categoryValidation
-    })
+    setErrorMessage(newError)
 
-    if (formData.content && formData.id_blog_category && formData.title && formData.title_icon != null) {
-      setError(false)
-    }
+    const hasErrors = Object.values(newError).some((error) => error !== '');
 
-    console.log('Submit Data : ', formDataCopy);
-
-    if (!error) {
+    if (!hasErrors) {
       const { ok: okStore, error: errorStore } = await callAPI('/blog/store', 'POST', formDataCopy, true)
-      if (okStore) {
+      const {ok: okStatus, error: errorStatus} = await callAPI('/blog/update-status', 'POST', {id_blog: formDataCopy.id_blog , status: blogStatus}, true)
+      if (okStore && okStatus) {
         router.push(`/admin/blog`)
-        console.log('Success')
+        console.log('Blog edited successfully')
       }
       else {
         console.log(errorStore)
+        console.log(errorStatus)
       }
     }
   }
@@ -356,9 +359,9 @@ export default function PartnerHotel() {
                     </div>
                     <div className="admin-blog__edit-footer__buttons">
                       <Link href="#">Preview Post</Link>
-                      <button type="button" className="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#scheduleModal">Save as Draft</button>
-                      <button type="button" className="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#scheduleModal">Schedule</button>
-                      <button type="button" className="btn btn-success" data-bs-toggle="modal" data-bs-target="#postModal">Post</button>
+                      <button type="button" onClick={() => {setBlogStatus(0), setDepartureOnly(null), setPickupTime(null)}} className="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#draftModal">Save as Draft</button>
+                      <button type="button" onClick={() => setBlogStatus(1)} className="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#scheduleModal">Schedule</button>
+                      <button type="button" onClick={() => {setBlogStatus(2), setDepartureOnly(null), setPickupTime(null)}} className="btn btn-success" data-bs-toggle="modal" data-bs-target="#postModal">Post</button>
                     </div>
                   </div>
                 </div>
@@ -384,6 +387,26 @@ export default function PartnerHotel() {
               </div>
             </div>
           </div>
+          <div className="modal fade" id="draftModal" tabIndex={-1} aria-labelledby="postLabel" aria-hidden="true">
+            <div className="modal-dialog admin-blog__modal">
+              <div className="modal-content admin-blog__modal-body">
+                <div className="admin-blog__modal-content">
+                  <div className="admin-blog__modal-image">
+                    <SVGIcon src={Icons.CheckRounded} width={48} height={48} />
+                  </div>
+                  <div className="admin-blog__modal-text">
+                    <h3>Save this Blog</h3>
+                    <p className="admin-blog__modal-desc">Do you really want to save as draft this blog?</p>
+                  </div>
+                </div>
+                <div className="admin-blog__modal-footer">
+                  <button type="button" className="btn btn-outline-secondary admin-blog__modal-button" data-bs-dismiss="modal">Cancel</button>
+                  <button type="submit" className="btn btn-success admin-blog__modal-button" data-bs-dismiss="modal">Yes, Save</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div className="modal fade" id="scheduleModal" tabIndex={-1} aria-labelledby="scheduleLabel" aria-hidden="true">
             <div className="modal-dialog admin-blog__modal">
               <div className="modal-content admin-blog__modal-body">
@@ -435,7 +458,7 @@ export default function PartnerHotel() {
                 </div>
                 <div className="admin-blog__modal-footer">
                   <button type="button" className="btn btn-outline-secondary admin-blog__modal-button" data-bs-dismiss="modal">Cancel</button>
-                  <button type="button" className="btn btn-success admin-blog__modal-button" data-bs-dismiss="modal">Scheduled Post</button>
+                  <button type="submit" disabled={!departureOnly || !pickupTime} className="btn btn-success admin-blog__modal-button" data-bs-dismiss="modal">Scheduled Post</button>
                 </div>
               </div>
             </div>
