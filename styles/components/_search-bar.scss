@@ -219,6 +219,12 @@
     }
   }
 
+  &__date-range {
+    @include media-breakpoint-down(xs-2) {
+      margin-left: toRem(-32) !important;
+    }
+  }
+
   &__date-split {
     @include flex(row, center);
     gap: toRem(40);

@@ -46,7 +46,8 @@ const AgentNavbar = (props: IProps) => {
         )}
 
         <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-          <span className="navbar-toggler-icon" />
+          {/* <span className="navbar-toggler-icon" /> */}
+          <SVGIcon src={Icons.Sort} height={24} width={24} />
         </button>
 
         <div className="collapse navbar-collapse" id="navbarSupportedContent">
@@ -63,7 +64,7 @@ const AgentNavbar = (props: IProps) => {
               <span>Report</span>
               <div className="navbar__agent-link--dots"></div>
             </Link>
-            <Link href={'/help'} className={`navbar__agent-link ${pathname === '/help' ? 'active' : ''}`}>
+            <Link href={'#'} className={`navbar__agent-link ${pathname === '/help' ? 'active' : ''}`}>
               <span>Help</span>
               <div className="navbar__agent-link--dots"></div>
             </Link>
@@ -76,7 +77,7 @@ const AgentNavbar = (props: IProps) => {
               <div onClick={() => setShowRatingDropdown(true)} className="navbar__user">
                 <SVGIcon src={Icons.User} className="navbar__user-icon" height={20} width={20} />
               </div>
-              <DropdownMenu show={showRatingDropdown} setShow={setShowRatingDropdown} className="navbar__dropdown" style={{ marginTop: 32, width: 396 }}>
+              <DropdownMenu show={showRatingDropdown} setShow={setShowRatingDropdown} className="navbar__dropdown agent" style={{ marginTop: 32, width: 396 }}>
                 <Link href="/user" className="navbar__dropdown-menu-link">
                   <SVGIcon src={Icons.Globe} width={20} height={20} />
                   <p>General</p>

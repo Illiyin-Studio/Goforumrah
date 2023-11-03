@@ -5,6 +5,12 @@
     display: none !important;
   }
 
+  .rdrMonths {
+    @include media-breakpoint-down(md) {
+      flex-direction: column !important;
+    }
+  }
+
   &.rdrDateRangeWrapper {
     .rdrMonthAndYearWrapper {
       position: absolute !important;
