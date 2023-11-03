@@ -121,6 +121,7 @@ const ExploreCategories = ({blogs, blogCategories}) => {
 
   const [selectedTab, setSelectedTab] = useState('All');
   const [tabs, setTabs] = useState({});
+  const [numBlogsToShow, setNumBlogsToShow] = useState(8);
 
 
   if (categoriesData && blogsData && Object.keys(tabs).length === 0) {
@@ -129,7 +130,7 @@ const ExploreCategories = ({blogs, blogCategories}) => {
         image: blog.title_icon || placeholder,
         title: blog.title,
         linkURL: `/blog/detail?id=${blog.id_blog}`,
-      })).slice(0, 8),
+      })),
     };
 
     categoriesData.forEach(category => {
@@ -144,6 +145,10 @@ const ExploreCategories = ({blogs, blogCategories}) => {
     setTabs(formattedTabs);
   }
 
+  const handleReadMore = () => {
+    setNumBlogsToShow(prev => prev + 8);
+  }
+
   return (
     <section className="blog__explore">
       <div className="container">
@@ -156,7 +161,10 @@ const ExploreCategories = ({blogs, blogCategories}) => {
                 <button
                   key={index}
                   className={`btn ${tab === selectedTab ? 'active' : ''}`}
-                  onClick={() => setSelectedTab(tab)}>
+                  onClick={() => {
+                    setSelectedTab(tab);
+                    setNumBlogsToShow(8);
+                  }}>
                   {tab}
                 </button>
               ))}
@@ -164,24 +172,30 @@ const ExploreCategories = ({blogs, blogCategories}) => {
           </div>
         </div>
         <div className="blog__articles row g-4">
-          {tabs[selectedTab]?.length > 0 ? (tabs[selectedTab]?.map((blog, index) => (
-            <div key={index} className="col-lg-3 col-md-4 col-sm-12">
-              <ArticleCard {...blog} />    
-            </div>
-          ))
+          {tabs[selectedTab]?.length > 0 ? (
+            tabs[selectedTab]?.slice(0, numBlogsToShow).map((blog, index) => (
+              <div key={index} className="col-lg-3 col-md-4 col-sm-12">
+                <ArticleCard {...blog} />    
+              </div>
+            ))
           ) : (
-            <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>We're sorry, but we couldn't find any featured blogs on {selectedTab}. It seems that there are no blogs currently published.</div>
-          )
-          
-        }
+            <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>
+              We're sorry, but we couldn't find any featured blogs on {selectedTab}. It seems that there are no blogs currently published.
+            </div>
+          )}
         </div>
-
+        
+        {tabs[selectedTab]?.length >= numBlogsToShow ? 
         <div className="blog__explore-button">
-          <Link href="#" className="link-green-01">
-            <div>Read all blogs</div>
-            <SVGIcon src={Icons.ArrowCircleRight} width={24} height={24} />
-          </Link>
-        </div>
+        <a className="link-green-01" onClick={handleReadMore}>
+          <div>Show more</div>
+          <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
+        </a>
+        </div> :
+        ''
+        }
+
+        
       </div>
     </section>
   );  
