@@ -86,7 +86,7 @@ const Login = () => {
 
 
       if (ok && status == 200) {
-        // router.replace('/business/hotel')
+        router.replace('/business/hotel')
       } else {
         setError(error || 'Unknown error')
       }

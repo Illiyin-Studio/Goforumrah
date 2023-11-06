@@ -198,7 +198,7 @@ const allocateFleet = () => {
                       <div className="col-xl-4 col-lg-4 col-md-4 col-sm-0"></div>
                       <div className='col-xl-8 col-lg-8 col-md-8 col-sm-12 hotel-registration__button-list hotel-registration__button-list--payment'>
                         <div className='hotel-registration__button-list-group'>
-                          <button className='button goform-button goform-button--outline-green goform-button--large-text hotel-registration__button-list-item hotel-registration__button-list-item'>Save & Close</button>
+                          <Link href={'/business/car/setup'} className='button goform-button goform-button--outline-green goform-button--large-text hotel-registration__button-list-item hotel-registration__button-list-item'>Cancel</Link>
                           <button type='submit' className='button goform-button goform-button--fill-green goform-button--large-text hotel-registration__button-list-item'>Complete</button>
                         </div>
                       </div>

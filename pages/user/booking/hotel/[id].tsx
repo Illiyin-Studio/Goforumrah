@@ -622,20 +622,19 @@ const HotelHelp = () => {
   )
 }
 
+export async function getServerSideProps(context) {
+  const { params } = context;
+  const id = params.id;
 
-export async function getStaticPaths() {
-  return {
-    paths: [{ params: { id: '50' } }],
-    fallback: false
-  }
-}
+  // Fetch data based on the id here
+  // For example, you can fetch data from a database
 
-export async function getStaticProps(context) {
   return {
     props: {
-      id: context.params.id
+      id,
+      // Add other data fetched based on the id
     },
-  }
+  };
 }
 
 export default BookingHotelDetails
