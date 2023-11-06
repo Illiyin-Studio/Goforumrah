@@ -133,7 +133,7 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
             className="search-bar__input"
             placeholder="Where are you going?" />
         </div>
-        <DropdownMenu show={showSearchDropdown} setShow={setShowSearchDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
+        <DropdownMenu show={showSearchDropdown} setShow={setShowSearchDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, maxWidth: 396 }}>
           {search ? (
             <div className="custom-dropdown-menu__options">
               {!!locations.length && locations.map((location, index) => (
@@ -215,7 +215,7 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
           </div>
         )}
 
-        <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+        <DropdownMenu className="search-bar__date-range--homepage" show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
           <DateRange
             months={2}
             direction="horizontal"
@@ -577,7 +577,7 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
               <SVGIcon src={Icons.Calendar} width={20} height={20} />
               <div>{isDateRangeHasChanged ? moment(dateRange.startDate).format('ddd, MMM DD') : 'Departure'}</div>
             </div>
-            <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+            <DropdownMenu className="search-bar__date-range--homepage" show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
               <DateRange
                 months={2}
                 direction="horizontal"
@@ -604,7 +604,7 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
               <SVGIcon src={Icons.Calendar} width={20} height={20} />
               <div>{departureDate ? moment(departureDate).format('ddd, MMM DD') : 'Departure'}</div>
             </div>
-            <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+            <DropdownMenu className="search-bar__date-range--homepage" show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
               <Calendar
                 months={1}
                 direction="horizontal"
@@ -1037,7 +1037,7 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
             </div>
           </div>
 
-          <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+          <DropdownMenu className='search-bar__date-range--homepage' show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
             <DateRange
               months={2}
               direction="horizontal"
@@ -1187,7 +1187,7 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
               <SVGIcon src={Icons.Calendar} width={20} height={20} />
               <div>{isDateRangeHasChanged ? moment(dateRange.startDate).format('ddd, MMM DD') : 'Pick-up Date'}</div>
             </div>
-            <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+            <DropdownMenu className='search-bar__date-range--homepage' show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
               <DateRange
                 months={2}
                 direction="horizontal"
@@ -1324,7 +1324,7 @@ export const TourPackageSearchBar = (props: TourPackageSearchBarProps) => {
           <SVGIcon src={Icons.Calendar} width={20} height={20} />
           <div>{date ? moment(date).format('ddd, MMM DD') : 'Date'}</div>
         </div>
-        <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+        <DropdownMenu className='search-bar__date-range--homepage' show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
           <Calendar
             months={1}
             direction="horizontal"
@@ -1633,7 +1633,7 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
               <SVGIcon src={Icons.Calendar} width={20} height={20} />
               <div>{isDateRangeHasChanged ? moment(dateRange.startDate).format('ddd, MMM DD') : 'Departure'}</div>
             </div>
-            <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+            <DropdownMenu className='search-bar__date-range--homepage' show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
               <DateRange
                 months={2}
                 direction="horizontal"
@@ -1660,7 +1660,7 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
               <SVGIcon src={Icons.Calendar} width={20} height={20} />
               <div>{departureDate ? moment(departureDate).format('ddd, MMM DD') : 'Departure'}</div>
             </div>
-            <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+            <DropdownMenu className='search-bar__date-range--homepage' show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
               <Calendar
                 months={1}
                 direction="horizontal"
