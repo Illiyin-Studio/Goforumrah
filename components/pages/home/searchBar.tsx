@@ -220,6 +220,7 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
             months={2}
             direction="horizontal"
             ranges={[dateRange]}
+            minDate={moment().toDate()}
             onChange={item => setDateRange(item.selection)}
           />
         </DropdownMenu>
@@ -582,6 +583,7 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
                 months={2}
                 direction="horizontal"
                 ranges={[dateRange]}
+                minDate={moment().toDate()}
                 onChange={item => setDateRange(item.selection)}
               />
             </DropdownMenu>
@@ -609,6 +611,7 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
                 months={1}
                 direction="horizontal"
                 date={departureDate}
+                minDate={moment().toDate()}
                 onChange={date => setDepartureDate(date)}
               />
             </DropdownMenu>
@@ -1042,6 +1045,7 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
               months={2}
               direction="horizontal"
               ranges={[dateRange]}
+              minDate={moment().toDate()}
               onChange={item => setDateRange(item.selection)}
             />
           </DropdownMenu>
@@ -1192,6 +1196,7 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
                 months={2}
                 direction="horizontal"
                 ranges={[dateRange]}
+                minDate={moment().toDate()}
                 onChange={item => setDateRange(item.selection)}
               />
             </DropdownMenu>
@@ -1329,6 +1334,7 @@ export const TourPackageSearchBar = (props: TourPackageSearchBarProps) => {
             months={1}
             direction="horizontal"
             date={date}
+            minDate={moment().toDate()}
             onChange={date => setDate(date)}
           />
         </DropdownMenu>
@@ -1638,6 +1644,7 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
                 months={2}
                 direction="horizontal"
                 ranges={[dateRange]}
+                minDate={moment().toDate()}
                 onChange={item => setDateRange(item.selection)}
               />
             </DropdownMenu>
@@ -1665,6 +1672,7 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
                 months={1}
                 direction="horizontal"
                 date={departureDate}
+                minDate={moment().toDate()}
                 onChange={date => setDepartureDate(date)}
               />
             </DropdownMenu>
@@ -1898,6 +1906,7 @@ export const CarSearchBar = () => {
             months={2}
             direction="horizontal"
             ranges={[dateRange]}
+            minDate={moment().toDate()}
             onChange={item => setDateRange(item.selection)}
           />
         </DropdownMenu>
