@@ -76,66 +76,11 @@ export default function PartnerHotel() {
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
-  const [searchTerm, setSearchTerm] = useState('');
-  const [filteredData, setFilteredData] = useState(null);
-
-  // Handle search
-  const handleSearch = (event) => {
-    const searchValue = event.target.value.toLowerCase();
-    setSearchTerm(searchValue);
-
-    // Create a copy of the original tabs data
-    const updatedTabs = { ...tabs };
-
-    // Iterate through tabs and update visibility and reassign item.number
-    Object.keys(updatedTabs).forEach((tabName) => {
-      let newNumber = 1;
-      updatedTabs[tabName].forEach((item) => {
-        const isVisible =
-          item.businessName.toLowerCase().includes(searchValue) ||
-          item.ownerName.toLowerCase().includes(searchValue) ||
-          item.location.toLowerCase().includes(searchValue);
-
-        // Set 'visible' property for each item in the tab
-        item.visible = isVisible;
-
-        // Reassign item.number based on visibility
-        if (isVisible) {
-          item.number = newNumber;
-          newNumber++;
-        }
-      });
-    });
-
-    // Set the updated tabs state
-    setTabs(updatedTabs);
-  };
-
-  // Function to reset the data to its original state
-  const resetData = () => {
-    setSearchTerm('');
-
-    // Create a copy of the original tabs data
-    const updatedTabs = { ...tabs };
-
-    // Iterate through tabs, reset visibility to true, and reassign item.number
-    Object.keys(updatedTabs).forEach((tabName) => {
-      let newNumber = 1;
-      updatedTabs[tabName].forEach((item) => {
-        item.visible = true;
-
-        // Reassign item.number based on visibility
-        item.number = newNumber;
-        newNumber++;
-      });
-    });
-
-    // Set the updated tabs state
-    setTabs(updatedTabs);
-  };
-
 
   const [dataHotel, setDataHotel] = useState(null);
+  const [filterPage, setfilterPage] = useState(1); // 1 = today, 2 = this week, 3 = this Month, 4 = this year
+  const filterString = ['Today', 'This Week', 'This Month', 'This Year'];
+  const [search, setSearch] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const itemsPerPage = 10; // Number of items per page
@@ -143,27 +88,37 @@ export default function PartnerHotel() {
 
   useEffect(() => {
     fetchData(currentPage);
-  }, [currentPage]); // Trigger the fetch when the currentPage changes
+  }, [currentPage, filterPage, search]); // Trigger the fetch when the currentPage changes
 
   const fetchData = async (page) => {
     const payloadAll = {
       status: null,
+      filter: filterPage,
+      search: search,
       show_per_page: itemsPerPage
     };
     const payloadNeedReview = {
-      status: "0",
+      status: 0,
+      filter: filterPage,
+      search: search,
       show_per_page: itemsPerPage
     };
     const payloadActive = {
       status: 1,
+      filter: filterPage,
+      search: search,
       show_per_page: itemsPerPage
     };
     const payloadNotActive = {
       status: 2,
+      filter: filterPage,
+      search: search,
       show_per_page: itemsPerPage
     };
     const payloadDeclined = {
       status: 3,
+      filter: filterPage,
+      search: search,
       show_per_page: itemsPerPage
     };
 
@@ -210,7 +165,7 @@ export default function PartnerHotel() {
 
   const formatHotelData = (hotelData) => {
     return hotelData.map((hotel, index) => ({
-      number: index + 1,
+      number: (currentPage - 1) * itemsPerPage + index + 1,
       id: hotel.id_hotel,
       businessName: hotel.property_name,
       ownerName: `${hotel?.hotel_business?.firstname} ${hotel?.hotel_business?.lastname}`,
@@ -276,26 +231,29 @@ export default function PartnerHotel() {
                   </div>
                   <div className="admin-partner__header-separator"></div>
                   <div className="admin-partner__header-search">
-                    <input type="text" className="form-control" placeholder="Search" value={searchTerm} onChange={handleSearch} />
+                    <input type="text" className="form-control" placeholder="Search" onChange={(e) => setSearch(e.target.value)} />
                     <SVGIcon src={Icons.Search} width={20} height={20} />
                   </div>
                 </div>
                 <div className="custom-dropdown">
                   <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
                     <SVGIcon src={Icons.Filter} width={20} height={20} />
-                    <div style={{ whiteSpace: "nowrap" }}>This Month</div>
+                    <div style={{ whiteSpace: "nowrap" }}>{filterString[filterPage - 1]}</div>
                     <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                   </div>
                   <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-partner__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
                     <div className="custom-dropdown-menu__options">
-                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href="#" onClick={() => setfilterPage(1)} className="admin-partner__dropdown-menu-option custom-dropdown-menu__option">
                         Today
                       </Link>
-                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href="#" onClick={() => setfilterPage(2)} className="admin-partner__dropdown-menu-option custom-dropdown-menu__option">
                         This Week
                       </Link>
-                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href="#" onClick={() => setfilterPage(3)} className="admin-partner__dropdown-menu-option custom-dropdown-menu__option">
                         This Month
+                      </Link>
+                      <Link href="#" onClick={() => setfilterPage(4)} className="admin-partner__dropdown-menu-option custom-dropdown-menu__option">
+                        This Year
                       </Link>
                     </div>
                   </DropdownMenu>

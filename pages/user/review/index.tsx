@@ -90,6 +90,9 @@ const Pages = () => {
     setImageHotel(imageHotel);
   };
 
+  console.log("hotelBookings : ", hotelBookings)
+  console.log("carBookings : ", carBookings)
+
   return (
     <Layout>
       <Navbar showCurrency={true} />
@@ -198,17 +201,6 @@ interface ManageReviewProps {
 const ManageReview = (props: ManageReviewProps) => {
   const { data: session } = useSession()
   const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled']
-  const manages = [
-    {
-      type: Services.Hotel,
-      image: Images.Placeholder,
-      name: { name: 'Sheraton Makkah Jabal Al Kaaba' },
-      status: 'confirm',
-      location: 'Hotel in Ayjad, Makkah',
-      desc: { date: 'Sun, 27 Oct 2022', people: '2 Guest', duration: '1 Day' },
-      linkURL: '#'
-    },
-  ]
   const managesHotel = props.hotelData.map(data => ({
     type: Services.Hotel,
     image: data.profile_icon || Images.Placeholder,
@@ -320,7 +312,6 @@ const ManageReview = (props: ManageReviewProps) => {
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       ))}
