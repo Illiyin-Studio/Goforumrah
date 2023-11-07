@@ -34,7 +34,7 @@ const BookingCarDetails = (props) => {
   // Define a state to hold the merged data
   const [personalAndCarData, setPersonalAndCarData] = useState(null);
 
-  
+
   useEffect(() => {
     if (!idCustomer || !idCarBooking) return
 
@@ -92,43 +92,43 @@ const BookingCarDetails = (props) => {
   if (personalError || carError) {
     return <div>Error Fetching Data</div>;
   }
-  
+
   function formatDate(inputDate) {
     // Parse the input date string
     const parsedDate = new Date(inputDate);
-  
+
     // Create an array of month names
     const monthNames = [
       'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
       'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
     ];
-  
+
     // Create an array of day names
     const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  
+
     // Get the day, month, year, and day of the week
     const day = dayNames[parsedDate.getDay()];
     const date = parsedDate.getDate();
     const month = monthNames[parsedDate.getMonth()];
     const year = parsedDate.getFullYear() % 100; // Get the last two digits of the year
-  
+
     // Format the date in the desired format
     const formattedDate = `${day}, ${date} ${month} ${year}`;
-  
+
     return formattedDate;
   }
 
   function formatTime(inputDateTime) {
     // Parse the input date and time string
     const parsedDateTime = new Date(inputDateTime);
-  
+
     // Get hours and minutes
     const hours = parsedDateTime.getHours().toString().padStart(2, '0');
     const minutes = parsedDateTime.getMinutes().toString().padStart(2, '0');
-  
+
     // Format the time in the desired format
     const formattedTime = `${hours}:${minutes}`;
-  
+
     return formattedTime;
   }
 
@@ -278,7 +278,7 @@ const BookingCarDetails = (props) => {
             <div className="cancelation__flight border-0">
               <p className="cancelation__card-title">Manage your Booking</p>
               <div>
-                <Link href={`/user/booking/book-transfer/cancellation/${idCarBooking}`}className="cancelation__flight-manage cancelation__flight-manage--cancel">
+                <Link href={`/user/booking/book-transfer/cancellation/${idCarBooking}`} className="cancelation__flight-manage cancelation__flight-manage--cancel">
                   <SVGIcon src={Icons.Cancel} width={24} height={24} />
                   <p>Cancel booking</p>
                   <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
@@ -303,7 +303,7 @@ const BookingCarDetails = (props) => {
             <div className="cancelation__flight border-0">
               <p className="cancelation__card-title">Need a help ?</p>
               <div className="cancelation__flight-help">
-                <Link href="#" className="cancelation__flight-help-card">
+                <Link href="/contact-us" target='_blank' className="cancelation__flight-help-card">
                   <SVGIcon src={Icons.Help} className="cancelation__flight-help-icon" width={24} height={24} />
                   <div className="cancelation__flight-help-text">
                     <p className="cancelation__flight-help-title">Help center</p>
@@ -311,7 +311,7 @@ const BookingCarDetails = (props) => {
                   </div>
                   <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-help-arrow" width={24} height={24} />
                 </Link>
-                <Link href="#" className="cancelation__flight-help-card">
+                <Link href="/contact-us" target='_blank' className="cancelation__flight-help-card">
                   <SVGIcon src={Icons.Help} className="cancelation__flight-help-icon" width={24} height={24} />
                   <div className="cancelation__flight-help-text">
                     <p className="cancelation__flight-help-title">Call Customer care</p>
