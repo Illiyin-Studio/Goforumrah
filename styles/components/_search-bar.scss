@@ -269,6 +269,11 @@
 
     &--blog {
       max-height: unset !important;
+
+      @include media-breakpoint-down(sm) {
+        max-width: toRem(396) !important;
+        width: unset !important;
+      }
     }
 
     @include media-breakpoint-down(xs-3) {

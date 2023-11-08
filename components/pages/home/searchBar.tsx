@@ -1993,7 +1993,7 @@ export const BlogPageSearchBar = ({ search: initialSearch, filter: initialFilter
   }
 
   return (
-    <div className="search-bar">
+    <div className="search-bar search-bar--homepage">
       <div className={`search-bar__item search-bar__item--grow ${showSearchDropdown ? 'search-bar__item--active' : ''}`}>
         <div className={`search-bar__field ${search ? 'has-value' : ''} `}>
           <SVGIcon src={Icons.Search} width={20} height={20} />

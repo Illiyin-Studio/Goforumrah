@@ -60,6 +60,9 @@ export interface BookTransfer {
   checkOutDate?: string
   pickupTime?: string
   dropOffTime?: string
+  spec_name?: string
+  spec_total?:string
+  
 }
 
 export interface FlightSearchList {

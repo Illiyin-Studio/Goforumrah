@@ -67,17 +67,17 @@ const SearchBookTransfer = () => {
     const updatedFilters = {
       price_range: `${filters.price_range[0]}-${filters.price_range[1]}`,
       sort_by: sortByOptions[sortBy].id,
-      ...(filters.passenger !== 0 && {
-        passenger: filters.passenger
+      ...(filters?.passenger !== 0 && {
+        passenger: filters?.passenger
       }),
-      ...(filters.supplier.length && {
-        supplier: filters.supplier
+      ...(filters?.supplier?.length && {
+        supplier: filters?.supplier
       }),
-      ...(filters.car_brand.length && {
-        car_brand: filters.car_brand
+      ...(filters?.car_brand?.length && {
+        car_brand: filters?.car_brand
       }),
-      ...(filters.specification.length && {
-        specification: filters.specification
+      ...(filters?.specification?.length && {
+        specification: filters?.specification
       }),
     }
 
@@ -98,20 +98,25 @@ const SearchBookTransfer = () => {
 
     const { ok, error, data } = await callAPI('/car-business-booking/show', 'POST', payload)
 
-    if (ok && data) {
-      const modifiedData = data?.map((car) => ({
-        ...car,
-        checkInDate,
-        checkOutDate,
-        pickupTime,
-        dropOffTime,
-        car_photo_thumbnail: car?.car_photo?.[0]?.photo || carListImage,
-      }))
-      setData(modifiedData)
-    } else {
-      // TODO: Handle the error
-    }
+    console.log(data)
 
+    try {
+      if (data) {
+        const modifiedData = data?.map((car) => ({
+          ...car,
+          checkInDate,
+          checkOutDate,
+          pickupTime,
+          dropOffTime,
+          car_photo_thumbnail: car?.car_photo?.[0]?.photo || carListImage,
+        }))
+        setData(modifiedData)
+      } else {
+        setLoading(true)
+      }
+    } catch (err) {
+      console.log(err)
+    }
     setLoading(false)
   }
 
@@ -179,18 +184,35 @@ const SearchBookTransfer = () => {
             </div>
             <CarType />
             <div className="search-transfer__content-list">
-            {loading ? (
-              <div className="text-center">Loading...</div>
-            ) : data && data.length ? (
-              data.map(({ id_car_business_fleet, car_brand, edition, address_line, price, quantity, transmission, fuel_type, checkInDate, checkOutDate, pickupTime, dropOffTime, car_photo_thumbnail }, index) => (
-                <CarTransferCard key={index} image={carListImage} name={`${car_brand} ${edition}`} location={address_line} price={`$${price}`} linkURL={`/car/detail?id=${id_car_business_fleet}&checkin=${checkInDate} ${pickupTime}&checkout=${checkOutDate} ${dropOffTime}`}
-                 seats={quantity} transmission={transmission} fuelType={fuel_type} />
-              ))
-            ) : (
-              <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>
-                It seems that there are no cars currently available.
-              </div>
-            )}
+              {loading ? (
+                <div className="text-center">Loading...</div>
+              ) : data && data.length ? (
+                data.map(({ id_car_business_fleet, car_brand, edition, address_line, price, quantity, transmission, fuel_type, checkInDate, checkOutDate, pickupTime, dropOffTime, car_photo_thumbnail, spec_name, spec_total }, index) => (
+                  <CarTransferCard key={index} image={carListImage} name={`${car_brand} ${edition}`} location={address_line} price={`$${price}`} linkURL={`/car/detail?id=${id_car_business_fleet}&checkin=${checkInDate} ${pickupTime}&checkout=${checkOutDate} ${dropOffTime}`}
+                    seats={quantity} transmission={transmission} fuelType={fuel_type} />
+                ))
+              ) : (
+                <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>
+                  It seems that there are no cars currently available.
+                </div>
+              )}
+              {/* {Array.isArray(data) && data?.length > 0 ? (
+                data?.map((item, index) => (
+                  <CarTransferCard
+                    key={index}
+                    image={carListImage}
+                    name={`${item.car_brand} ${item.edition}`}
+                    location={item.address_line}
+                    price={`$${item.price}`}
+                    linkURL={`/car/detail?id=${item.id_car_business_fleet}&checkin=${item.checkInDate} ${item.pickupTime}&checkout=${item.checkOutDate} ${item.dropOffTime}`}
+                    seats={item.quantity}
+                    transmission={item.transmission}
+                    fuelType={item.fuel_type}
+                  />
+                ))
+              ) : (
+                <p>No cars available</p>
+              )} */}
             </div>
             <div className="search-transfer__pagination">
               <div className="pagination">
@@ -248,7 +270,7 @@ interface SidebarFilters {
   dropoff: { region: string }[]
   supplier: { id_car_business: number, trading_as: string, fleet_count: number }[]
   car_brand: { brand_name: string }[]
-  specification: string[]
+  specification: { spec_name: string, spec_total: number }[]
 }
 
 const Sidebar = ({ filters, price }: {
@@ -380,7 +402,7 @@ const Sidebar = ({ filters, price }: {
             <div className="search-transfer__sidemenu-filter-divider"></div>
           </>
         )}
-        {!!data?.specification?.length && (
+        {/* {!!data?.specification?.length && (
           <>
             <div className="search-transfer__sidemenu-filter-block">
               <a className="search-transfer__sidemenu-filter-head" data-bs-toggle="collapse" href="#cardSpesificationFilterCollapse" role="button" aria-expanded="true" aria-controls="cardSpesificationFilterCollapse">
@@ -399,6 +421,32 @@ const Sidebar = ({ filters, price }: {
                     }} />
                     <label htmlFor={`sidebar-specification-${index}`} className="form-check-label">{item}</label>
                     <p className="search-transfer__sidemenu-filter-counter">{124}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="search-transfer__sidemenu-filter-divider"></div>
+          </>
+        )} */}
+        {Array.isArray(data?.specification) && data?.specification.length > 0 && (
+          <>
+            <div className="search-transfer__sidemenu-filter-block">
+              <a className="search-transfer__sidemenu-filter-head" data-bs-toggle="collapse" href="#cardSpesificationFilterCollapse" role="button" aria-expanded="true" aria-controls="cardSpesificationFilterCollapse">
+                <div className="search-transfer__sidemenu-filter-head--title">Car Specifications</div>
+                <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
+              </a>
+              <div id="cardSpesificationFilterCollapse" className="collapse show search-transfer__sidemenu-filter-block">
+                {data?.specification.map((item, index) => (
+                  <div key={index} className="search-transfer__sidemenu-filter-item form-check">
+                    <input type="checkbox" id={`sidebar-specification-${index}`} className="form-check-input" checked={filters.specification.values.includes(item.spec_name)} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                      const checked = e.target.checked;
+                      let values = filters.specification.values;
+                      if (checked) values = !values.includes(item.spec_name) ? [...values, item.spec_name] : values;
+                      else values = values.filter((v) => v !== item.spec_name);
+                      filters.specification.onChange(values);
+                    }} />
+                    <label htmlFor={`sidebar-specification-${index}`} className="form-check-label">{item.spec_name}</label>
+                    <p className="search-transfer__sidemenu-filter-counter">{typeof item === 'string' ? 0 : item.spec_total}</p>
                   </div>
                 ))}
               </div>

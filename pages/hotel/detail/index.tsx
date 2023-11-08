@@ -691,9 +691,12 @@ interface HotelDetailsGuestReviewProps {
   hotel_review_money: number;
 }
 const HotelDetailsGuestReview = (props: HotelDetailsGuestReviewProps) => {
+
   const [currentPage, setCurrentPage] = useState(1)
   const [sortOption, setSortOption] = useState('highestRating')
   const itemsPerPage = 3
+
+  // console.log(Math.ceil(props.hotel_review.length / itemsPerPage))
 
   function calculateFillWidth(fillValue) {
     return `${(fillValue / 5) * 100}%`;
@@ -836,12 +839,13 @@ const HotelDetailsGuestReview = (props: HotelDetailsGuestReviewProps) => {
                       type="button"
                       className="pagination__button pagination__button--arrow"
                       onClick={() => setCurrentPage(currentPage > 1 ? currentPage - 1 : 1)}
-                      disabled={currentPage === 1}
+                    disabled={currentPage === 1}
                     >
                       <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
                     </button>
 
                     {Array.from({ length: Math.ceil(props.hotel_review.length / itemsPerPage) }).map((_, index) => {
+                      console.log(index)
                       if (index < Math.ceil(props.hotel_review.length / itemsPerPage)) {
                         if (
                           index === 0 ||
