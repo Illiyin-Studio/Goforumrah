@@ -133,14 +133,16 @@ const MyBooking = () => {
     }
   };
 
+  // Pagination Settings
+
   const numToShow = getNumToShow();
   const totalPages = Math.ceil(numToShow / itemsPerPage);
   // console.log(totalPages)
 
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = Math.min(startIndex + itemsPerPage, numToShow);
-  // console.log(startIndex)
-  // console.log(endIndex)
+  console.log(startIndex)
+  console.log(endIndex)
 
 
   const renderManageCards = () => {
@@ -225,9 +227,10 @@ const MyBooking = () => {
 
     // Slice Card to 4 items only
     // const manageDisplayedCard = allManageCard.slice(startIndex, endIndex);
+    const manageDisplayedCard = allManageCard.slice(0, itemsPerPage);
     // console.log(manageDisplayedCard)
 
-    return allManageCard;
+    return manageDisplayedCard;
   };
 
   return (
