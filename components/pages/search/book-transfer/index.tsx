@@ -270,7 +270,7 @@ interface SidebarFilters {
   dropoff: { region: string }[]
   supplier: { id_car_business: number, trading_as: string, fleet_count: number }[]
   car_brand: { brand_name: string }[]
-  specification: { spec_name: string, spec_total: number }[]
+  specification: { spec_name: string, spec_total: number }[]  
 }
 
 const Sidebar = ({ filters, price }: {
