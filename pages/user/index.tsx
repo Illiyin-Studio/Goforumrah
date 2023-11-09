@@ -141,10 +141,9 @@ const MyBooking = () => {
 
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = Math.min(startIndex + itemsPerPage, numToShow);
-  console.log(startIndex)
-  console.log(endIndex)
-
-
+  // console.log(startIndex)
+  // console.log(endIndex)
+ 
   const renderManageCards = () => {
     const allManageCard = [];
 
