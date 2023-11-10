@@ -47,9 +47,13 @@
       &--link{
         font-weight: $font-weight-semibold;
         color: $green-01;
+        white-space: nowrap;
       }
       &--current{
         color: $neutral-subtle;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
     }
 
@@ -1121,22 +1125,22 @@
           background: $neutral-separator;
           border-radius: toRem(32);
         
-          @include media-breakpoint-down(xs-3) {
+          @include media-breakpoint-down(xl) {
             display: none;
           }
         }
 
-        @include media-breakpoint-down(xs-3) {
-          display: grid;
-          gap: toRem(8);
-          grid-template-columns:repeat(3,1fr);
-        }
+        // @include media-breakpoint-down(xs-3) {
+        //   display: grid;
+        //   gap: toRem(8);
+        //   grid-template-columns:repeat(3,1fr);
+        // }
 
-        @include media-breakpoint-down(xs-1) {
-          display: grid;
-          gap: toRem(8);
-          grid-template-columns: repeat(2, 1fr);
-        }
+        // @include media-breakpoint-down(xs-1) {
+        //   display: grid;
+        //   gap: toRem(8);
+        //   grid-template-columns: repeat(2, 1fr);
+        // }
       }
 
       &-specification{
@@ -1771,5 +1775,11 @@
         @extend .fs-base;
       }
     }
+  }
+}
+
+@media screen {
+  .booking-hotel__invoice-container {
+    display: none;
   }
 }

@@ -100,12 +100,12 @@ const BookingDetails = (props: IProps) => {
     id_hotel_layout: props.data?.hotel_layout[0].id_hotel_layout,
     checkin: props.data.checkin,
     checkout: props.data.checkout,
-    title: 'Mr',
+    title: '',
     fullname: '',
     country: 'asia',
     phone: '+1 ',
     email: '',
-    guest_title: 'Mr',
+    guest_title: '',
     guest_fullname: '',
     special_request: [],
     note: '',
@@ -239,7 +239,8 @@ const BookingDetails = (props: IProps) => {
 
   const handleCheckboxGuestIdentityChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { checked } = event.target;
-    setGuestIdentity(checked);
+    // setGuestIdentity(checked);
+    console.log(checked)
 
     // If the checkbox is checked, copy title and fullname from formData to guest_title and guest_fullname
     if (checked) {
@@ -384,10 +385,13 @@ const ContactSection = (props: formProps & handleInputChangeProps & handleSelect
 
 const GuestSection = (props: formProps & handleInputChangeProps & handleCheckboxGuestIdentityChangeProps & handleSelectChangeProps) => {
 
+  console.log(props)
+
   // Add the state for guestIdentity using useState
   const [guestIdentity, setGuestIdentity] = useState<boolean>(false);
+
   // Check if guestIdentity is true, if so, set guest_title and guest_fullname from formData, otherwise, use empty strings
-  const guestTitle = guestIdentity ? props.formData.guest_title : '';
+  const guestTitle = guestIdentity ? props.formData.guest_title : '-';
   const guestFullname = guestIdentity ? props.formData.guest_fullname : '';
 
   return (
@@ -402,7 +406,10 @@ const GuestSection = (props: formProps & handleInputChangeProps & handleCheckbox
             onChange={(event) => {
               props.handleCheckboxGuestIdentityChange(event); // Call the first function from props
               setGuestIdentity((prevGuestIdentity) => !prevGuestIdentity); // Toggle the guestIdentity state
+              console.log('Guest Identity : ', guestIdentity);
+              // console.log(event);
             }}
+            checked={guestIdentity}
           />
           <p>Same as contact details</p>
         </div>
@@ -434,7 +441,7 @@ const GuestSection = (props: formProps & handleInputChangeProps & handleCheckbox
           <div className="booking-hotel__guest-row">
             <div className="booking-hotel__guest-block">
               <label htmlFor="guest_title">Title</label>
-              <select name="guest_title" id="guest_title" placeholder="Your title" onChange={props.handleSelectChange}>
+              <select name="guest_title" id="guest_title" placeholder="Your title" onChange={props.handleSelectChange} value={guestTitle ?? '-'}>
                 <option value="Mr">Mr</option>
                 <option value="Mrs">Mrs</option>
                 <option value="-">-</option>
@@ -442,7 +449,7 @@ const GuestSection = (props: formProps & handleInputChangeProps & handleCheckbox
             </div>
             <div className="booking-hotel__guest-block w-100">
               <label htmlFor="guest_fullname">Full name</label>
-              <input type="text" name="guest_fullname" id="guest_fullname" placeholder="Enter your full name" onChange={props.handleInputChange} />
+              <input type="text" name="guest_fullname" id="guest_fullname" placeholder="Enter your full name" onChange={props.handleInputChange} value={guestFullname ?? ''} />
             </div>
           </div>
         )}

@@ -165,6 +165,12 @@
           background: $neutral-separator;
           border-radius: toRem(100);
         }
+
+        @include media-breakpoint-down(sm) {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
       }
 
       @include media-breakpoint-down(xs-1) {
@@ -463,6 +469,10 @@
       &-row {
         display: flex;
         gap: toRem(24);
+
+        @include media-breakpoint-down(xs-3) {
+          flex-direction: column;
+        }
       }
 
       &-block {
@@ -515,6 +525,10 @@
       &-row {
         display: flex;
         gap: toRem(24);
+
+        @include media-breakpoint-down(xs-3) {
+          flex-direction: column;
+        }
       }
 
       &-block {

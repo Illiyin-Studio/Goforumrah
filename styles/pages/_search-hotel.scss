@@ -299,7 +299,10 @@
         height: 100%;
         object-fit: cover;
         object-position: center;
+
         @include media-breakpoint-down(md){
+          border-bottom-right-radius: toRem(16);
+          border-top-right-radius: toRem(16);
           max-height: toRem(360);
           width: 100%;
         }

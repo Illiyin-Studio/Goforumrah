@@ -1142,6 +1142,10 @@
     align-items: center;
     justify-content: space-between;
     gap: toRem(16);
+
+    @include media-breakpoint-down(xs-3) {
+      flex-direction: column;
+    }
   }
 
   &__car-location-text {

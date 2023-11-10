@@ -5,11 +5,12 @@ import DropdownMenu from "@/components/elements/dropdownMenu"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
 import Link from "next/link"
+import useFetch from "@/hooks/useFetch"
 
 
 export default function BookingHotel() {
   const tabs = {
-    'All': [      
+    'All': [
       { id: '01', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '12 / 06 / 22', total: '2 Room', status: '2', linkURL: '#' },
       { id: '02', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '13 / 06 / 22', total: '4 Room', status: '2', linkURL: '#' },
       { id: '03', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '14 / 06 / 22', total: '1 Room', status: '1', linkURL: '#' },
@@ -130,7 +131,7 @@ export default function BookingHotel() {
                         <PartnerList {...hotel} key={index} />
                       ))}
                     </tbody>
-                  </table>  
+                  </table>
                 </div>
               </div>
               <div className="admin-booking-hotel__pagination">
@@ -157,58 +158,88 @@ export default function BookingHotel() {
 }
 
 const BookingSummary = () => {
+  const { ok, loading, data, error } = useFetch('/admin-hotel-booking/summary', 'GET', null, true)
+
   return (
     <div className="admin-booking-hotel__summary">
       <div className="admin-booking-hotel__summary-box">
         <div className="admin-booking-hotel__summary-row">
-          <p className="admin-booking-hotel__summary-header-text">Revenue</p>
+          <p className="admin-booking-hotel__summary-header-text">{loading ? 'Loading...' : 'Revenue'}</p>
           <SVGIcon src={Icons.Money} width={20} height={20} className="admin-booking-hotel__summary-header-icon" />
         </div>
         <div className="admin-booking-hotel__summary-row">
-          <p className="admin-booking-hotel__summary-content-value">100 Partner</p>
-          <div className="admin-booking-hotel__summary-content-recap admin-booking-hotel__summary-content-recap--success">
-            <p className="admin-booking-hotel__summary-content-recap--text">20%</p>
-            <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-booking-hotel__summary-header-icon" />
-          </div>
+          <p className="admin-booking-hotel__summary-content-value">{loading ? '-' : `$ ${data?.total_revenue ? (parseFloat(data?.total_revenue) || 0).toFixed(2) : 0}`}</p>
+          {!loading && (
+            <div className={`admin-booking-hotel__summary-content-recap ${data?.percentage_total_revenue > 0 ? 'admin-booking-hotel__summary-content-recap--success' : (data?.percentage_total_revenue < 0 ? 'admin-booking-hotel__summary-content-recap--unsuccessfull' : '')}`}>
+              <p className="admin-booking-hotel__summary-content-recap--text">{data?.percentage_total_revenue ? (parseFloat(data?.percentage_total_revenue) || 0).toFixed(2) : 0}%</p>
+              {data?.percentage_total_revenue > 0 && (
+                <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-booking-hotel__summary-header-icon" />
+              )}
+              {data?.percentage_total_revenue < 0 && (
+                <SVGIcon src={Icons.TrendDown} width={20} height={20} className="summary-header-icon--unsuccessfull" />
+              )}
+            </div>
+          )}
         </div>
       </div>
       <div className="admin-booking-hotel__summary-box">
         <div className="admin-booking-hotel__summary-row">
-          <p className="admin-booking-hotel__summary-header-text">Total Booking</p>
+          <p className="admin-booking-hotel__summary-header-text">{loading ? 'Loading...' : 'Total Booking'}</p>
           <SVGIcon src={Icons.Book} width={20} height={20} className="admin-booking-hotel__summary-header-icon" />
         </div>
         <div className="admin-booking-hotel__summary-row">
-          <p className="admin-booking-hotel__summary-content-value">$ 100</p>
-          <div className="admin-booking-hotel__summary-content-recap admin-booking-hotel__summary-content-recap--unsuccessfull">
-            <p className="admin-booking-hotel__summary-content-recap--text">20%</p>
-            <SVGIcon src={Icons.TrendDown} width={20} height={20} className="summary-header-icon--unsuccessfull" />
-          </div>
+          <p className="admin-booking-hotel__summary-content-value">{loading ? '-' : `${data?.total_booking || 0}`}</p>
+          {!loading && (
+            <div className={`admin-booking-hotel__summary-content-recap ${data?.percentage_total_booking > 0 ? 'admin-booking-hotel__summary-content-recap--success' : (data?.percentage_total_booking < 0 ? 'admin-booking-hotel__summary-content-recap--unsuccessfull' : '')}`}>
+              <p className="admin-booking-hotel__summary-content-recap--text">{data?.percentage_total_booking ? (parseFloat(data?.percentage_total_booking) || 0).toFixed(2) : 0}%</p>
+              {data?.percentage_total_booking > 0 && (
+                <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-booking-hotel__summary-header-icon" />
+              )}
+              {data?.percentage_total_booking < 0 && (
+                <SVGIcon src={Icons.TrendDown} width={20} height={20} className="summary-header-icon--unsuccessfull" />
+              )}
+            </div>
+          )}
         </div>
       </div>
       <div className="admin-booking-hotel__summary-box">
         <div className="admin-booking-hotel__summary-row">
-          <p className="admin-booking-hotel__summary-header-text">Booking Cancelled</p>
+          <p className="admin-booking-hotel__summary-header-text">{loading ? 'Loading...' : 'Booking Cancelled'}</p>
           <SVGIcon src={Icons.BookingCancel} width={20} height={20} className="admin-booking-hotel__summary-header-icon" />
         </div>
         <div className="admin-booking-hotel__summary-row">
-          <p className="admin-booking-hotel__summary-content-value">200 Transaction</p>
-          <div className="admin-booking-hotel__summary-content-recap admin-booking-hotel__summary-content-recap--unsuccessfull">
-            <p className="admin-booking-hotel__summary-content-recap--text">20%</p>
-            <SVGIcon src={Icons.TrendDown} width={20} height={20} className="summary-header-icon--unsuccessfull" />
-          </div>
+          <p className="admin-booking-hotel__summary-content-value">{loading ? '-' : `${data?.booking_canceled || 0}`}</p>
+          {!loading && (
+            <div className={`admin-booking-hotel__summary-content-recap ${data?.percentage_booking_canceled > 0 ? 'admin-booking-hotel__summary-content-recap--success' : (data?.percentage_booking_canceled < 0 ? 'admin-booking-hotel__summary-content-recap--unsuccessfull' : '')}`}>
+              <p className="admin-booking-hotel__summary-content-recap--text">{data?.percentage_booking_canceled ? (parseFloat(data?.percentage_booking_canceled) || 0).toFixed(2) : 0}%</p>
+              {data?.percentage_booking_canceled > 0 && (
+                <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-booking-hotel__summary-header-icon" />
+              )}
+              {data?.percentage_booking_canceled < 0 && (
+                <SVGIcon src={Icons.TrendDown} width={20} height={20} className="summary-header-icon--unsuccessfull" />
+              )}
+            </div>
+          )}
         </div>
       </div>
       <div className="admin-booking-hotel__summary-box">
         <div className="admin-booking-hotel__summary-row">
-          <p className="admin-booking-hotel__summary-header-text">Booking Complete</p>
+          <p className="admin-booking-hotel__summary-header-text">{loading ? 'Loading...' : 'Booking Complete'}</p>
           <SVGIcon src={Icons.BookingComplete} width={20} height={20} className="admin-booking-hotel__summary-header-icon" />
         </div>
         <div className="admin-booking-hotel__summary-row">
-          <p className="admin-booking-hotel__summary-content-value">200 Transaction</p>
-          <div className="admin-booking-hotel__summary-content-recap admin-booking-hotel__summary-content-recap--unsuccessfull">
-            <p className="admin-booking-hotel__summary-content-recap--text">20%</p>
-            <SVGIcon src={Icons.TrendDown} width={20} height={20} className="summary-header-icon--unsuccessfull" />
-          </div>
+          <p className="admin-booking-hotel__summary-content-value">{loading ? '-' : `${data?.booking_complete || 0}`}</p>
+          {!loading && (
+            <div className={`admin-booking-hotel__summary-content-recap ${data?.percentage_booking_complete > 0 ? 'admin-booking-hotel__summary-content-recap--success' : (data?.percentage_booking_complete < 0 ? 'admin-booking-hotel__summary-content-recap--unsuccessfull' : '')}`}>
+              <p className="admin-booking-hotel__summary-content-recap--text">{data?.percentage_booking_complete ? (parseFloat(data?.percentage_booking_complete) || 0).toFixed(2) : 0}%</p>
+              {data?.percentage_booking_complete > 0 && (
+                <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-booking-hotel__summary-header-icon" />
+              )}
+              {data?.percentage_booking_complete < 0 && (
+                <SVGIcon src={Icons.TrendDown} width={20} height={20} className="summary-header-icon--unsuccessfull" />
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>
