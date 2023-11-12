@@ -6,7 +6,33 @@ import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
 import Link from "next/link"
 import useFetch from "@/hooks/useFetch"
+import moment from "moment"
 
+interface HotelBookingItem {
+  id_hotel_booking: number,
+  id_customer: number,
+  id_hotel: number,
+  id_hotel_layout: number,
+  checkin: string,
+  checkout: string,
+  title: string,
+  fullname: string,
+  country: string,
+  phone: string,
+  email: string,
+  guest_title: string,
+  guest_fullname: string,
+  price_amount: number,
+  room_number: string,
+  status: number,
+  reservation_status: number,
+  note: string,
+  soft_delete: number,
+  created_at: string,
+  updated_at: string,
+}
+
+const BOOKING_STATUSES = ['Waiting for Payment', 'Ongoing', 'Confirmed', 'Rejected', 'Cancelled']
 
 export default function BookingHotel() {
   const tabs = {
@@ -61,8 +87,33 @@ export default function BookingHotel() {
       { id: '08', customerName: 'John Doe', type: 'Double or Twin Room', hotelName: 'Sheraton Hotel', location: 'Makkah, Saudi Arab', date: '19 / 06 / 22', total: '3 Room', status: '2', linkURL: '#' },
     ]
   }
-  const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
+  const [selectedTab, setSelectedTab] = useState<number>(-1)
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
+  const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
+
+  const { ok, loading, data, error }: { ok: boolean, loading: boolean, data: HotelBookingItem[], error: string } = useFetch('/admin-hotel-booking/show-all', 'GET', null, true)
+
+  const itemsPerPage = 10
+  const [currentPage, setCurrentPage] = useState<number>(1)
+
+  const [search, setSearch] = useState<string>('')
+  const [filter, setFilter] = useState<number>(-1)
+
+  const filteredData = (data || []).filter(({ reservation_status, fullname, country, created_at }) => {
+    const isFilteredTabs = selectedTab > -1 ? reservation_status === selectedTab : true
+
+    const isSearch = search ? ((fullname || '').toLowerCase().includes(search.toLowerCase()) || (country || '').toLowerCase().includes(search.toLowerCase())) : true
+
+    const isDateFiltered = filter > -1 ? (
+      (filter === 0 && moment(created_at).isSame(new Date(), 'day'))
+      || (filter === 1 && moment(created_at).isSame(new Date(), 'week'))
+      || (filter === 2 && moment(created_at).isSame(new Date(), 'month'))
+    ) : true
+
+    return isFilteredTabs && isSearch && isDateFiltered
+  })
+
+  const pageCounts = Math.ceil(filteredData.length / itemsPerPage)
 
   return (
     <Layout>
@@ -74,18 +125,23 @@ export default function BookingHotel() {
               <div className="admin-booking-hotel__header">
                 <div className="admin-booking-hotel__header-split">
                   <div className="admin-booking-hotel__header-tab-menu">
-                    {Object.keys(tabs).map((tab, index) => (
+                    <button
+                      className={`btn ${selectedTab === -1 ? 'active' : ''}`}
+                      onClick={() => setSelectedTab(-1)}>
+                      All
+                    </button>
+                    {BOOKING_STATUSES.map((tab, index) => (
                       <button
                         key={index}
-                        className={`btn ${tab === selectedTab ? 'active' : ''}`}
-                        onClick={() => setSelectedTab(tab)}>
+                        className={`btn ${selectedTab === index ? 'active' : ''}`}
+                        onClick={() => setSelectedTab(index)}>
                         {tab}
                       </button>
                     ))}
                   </div>
                   <div className="admin-booking-hotel__header-separator"></div>
                   <div className="admin-header__search">
-                    <input type="text" className="form-control" placeholder="Search" />
+                    <input value={search} onChange={(e) => setSearch(e.target.value)} type="text" className="form-control" placeholder="Search" />
                     <SVGIcon src={Icons.Search} width={20} height={20} />
                   </div>
                 </div>
@@ -97,15 +153,30 @@ export default function BookingHotel() {
                   </div>
                   <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-booking-hotel__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
                     <div className="custom-dropdown-menu__options">
-                      <Link href="#" className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <a type="button" onClick={() => {
+                        setFilter(-1)
+                        setShowReviewDropdown(false)
+                      }} className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                        All
+                      </a >
+                      <a type="button" onClick={() => {
+                        setFilter(0)
+                        setShowReviewDropdown(false)
+                      }} className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         Today
-                      </Link>
-                      <Link href="#" className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      </a >
+                      <a type="button" onClick={() => {
+                        setFilter(1)
+                        setShowReviewDropdown(false)
+                      }} className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         This Week
-                      </Link>
-                      <Link href="#" className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      </a >
+                      <a type="button" onClick={() => {
+                        setFilter(2)
+                        setShowReviewDropdown(false)
+                      }} className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         This Month
-                      </Link>
+                      </a >
                     </div>
                   </DropdownMenu>
                 </div>
@@ -127,28 +198,51 @@ export default function BookingHotel() {
                       </tr>
                     </thead>
                     <tbody>
-                      {tabs[selectedTab].map((hotel, index) => (
-                        <PartnerList {...hotel} key={index} />
-                      ))}
+                      {error ? (
+                        <tr className="admin-booking-hotel__table-list">
+                          <td colSpan={9} style={{ textAlign: 'center' }}>{error || 'Unknown error'}</td>
+                        </tr>
+                      ) : (loading ? (
+                        <tr className="admin-booking-hotel__table-list">
+                          <td colSpan={9} style={{ textAlign: 'center' }}>Loading...</td>
+                        </tr>
+                      ) : (filteredData.length ? filteredData
+                        .map((item, index) => (index >= ((currentPage - 1) * itemsPerPage) && index < (currentPage * itemsPerPage)) && (
+                          <PartnerList {...item} index={index} key={`table-row-index-${index}`} />
+                        )) : (
+                        <tr className="admin-booking-hotel__table-list">
+                          <td colSpan={9} style={{ textAlign: 'center' }}>There's no data found.</td>
+                        </tr>
+                      )))}
                     </tbody>
                   </table>
                 </div>
               </div>
-              <div className="admin-booking-hotel__pagination">
-                <div className="pagination">
-                  <button type="button" className="pagination__button pagination__button--arrow">
-                    <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
-                  </button>
-                  <button type="button" className="pagination__button active">1</button>
-                  <button type="button" className="pagination__button">2</button>
-                  <button type="button" className="pagination__button">3</button>
-                  <button type="button" className="pagination__button">...</button>
-                  <button type="button" className="pagination__button">12</button>
-                  <button type="button" className="pagination__button pagination__button--arrow">
-                    <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
-                  </button>
+              {(!loading && !!filteredData.length) && (
+                <div className="admin-booking-hotel__pagination">
+                  <div className="pagination">
+                    <button type="button" onClick={() => currentPage > 1 && setCurrentPage(currentPage - 1)} className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(90deg)', cursor: currentPage === 1 ? 'default' : 'pointer' }}>
+                      <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
+                    </button>
+                    {Array.from({ length: pageCounts }, (_, i) => i + 1).map((number) => {
+                      const isCloseToCurrent = number >= currentPage - 2 && number <= currentPage + 2
+                      const hasMoreOnLeft = number !== 1 && number === currentPage - 3
+                      const hasMoreOnRight = number !== pageCounts && number === currentPage + 3
+                      const isFirst = number === 1
+                      const isLast = number === pageCounts
+
+                      const isVisible = isCloseToCurrent || hasMoreOnLeft || hasMoreOnRight || isFirst || isLast
+
+                      return isVisible && (
+                        <button key={number} onClick={() => !(hasMoreOnLeft || hasMoreOnRight) && setCurrentPage(number)} type="button" className={`pagination__button ${number === currentPage ? 'active' : ''}`} style={{ cursor: hasMoreOnLeft || hasMoreOnRight ? 'default' : 'pointer' }}>{(hasMoreOnLeft || hasMoreOnRight) ? '...' : number}</button>
+                      )
+                    })}
+                    <button type="button" onClick={() => currentPage < pageCounts && setCurrentPage(currentPage + 1)} className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(-90deg)', cursor: currentPage === pageCounts ? 'default' : 'pointer' }}>
+                      <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
+                    </button>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </div>
@@ -246,57 +340,49 @@ const BookingSummary = () => {
   )
 }
 
-interface PartnerListProps {
-  id: string,
-  customerName: string,
-  type: string,
-  hotelName: string,
-  location: string,
-  date: string,
-  total: string,
-  status: string,
-  linkURL: string,
-}
-const PartnerList = (props: PartnerListProps) => {
-  const { id, customerName, type, hotelName, location, date, total, status, linkURL } = props
+const PartnerList = (props: HotelBookingItem & { index: number }) => {
+  const { fullname, country, created_at, reservation_status, index } = props
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
   return (
-    <tr className="admin-booking-hotel__table-list">
-      <td>{id}</td>
-      <td>{customerName}</td>
-      <td>{hotelName}</td>
-      <td>{type}</td>
+    <tr key={`table-row-index-${index}`} className="admin-booking-hotel__table-list">
+      <td>{index + 1}</td>
+      <td>{fullname}</td>
+      <td>{''}</td>
+      <td>{''}</td>
       <td>
         <div className="admin-booking-hotel__table-list--icon">
           <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="" />
-          {location}
+          {country}
         </div>
       </td>
       <td>
         <div className="admin-booking-hotel__table-list--icon">
           <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />
-          {date}
+          {moment(created_at).isValid() ? moment(created_at).format('DD / MM / YY') : '-'}
         </div>
       </td>
       <td>
         <div className="admin-booking-hotel__table-list--icon admin-booking-hotel__table-list--room">
           <SVGIcon src={Icons.Door} width={20} height={20} className="" />
-          {total}
+          {''}
         </div>
       </td>
       <td>
-        {(status === '0') && (
-          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--waiting">Waiting</div>
+        {(reservation_status === 0) && (
+          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--waiting">{BOOKING_STATUSES[reservation_status]}</div>
         )}
-        {(status === '1') && (
-          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--paid">Done</div>
+        {(reservation_status === 1) && (
+          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--ongoing">{BOOKING_STATUSES[reservation_status]}</div>
         )}
-        {(status === '2') && (
-          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--canceled">Canceled</div>
+        {(reservation_status === 2) && (
+          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--paid">{BOOKING_STATUSES[reservation_status]}</div>
         )}
-        {(status === '3') && (
-          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--ongoing">Ongoing</div>
+        {(reservation_status === 3) && (
+          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--canceled">{BOOKING_STATUSES[reservation_status]}</div>
+        )}
+        {(reservation_status === 4) && (
+          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--canceled">{BOOKING_STATUSES[reservation_status]}</div>
         )}
       </td>
       <td>
