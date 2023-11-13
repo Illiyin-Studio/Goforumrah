@@ -108,6 +108,7 @@ export default function BookingHotel() {
       (filter === 0 && moment(created_at).isSame(new Date(), 'day'))
       || (filter === 1 && moment(created_at).isSame(new Date(), 'week'))
       || (filter === 2 && moment(created_at).isSame(new Date(), 'month'))
+      || (filter === 3 && moment(created_at).isSame(new Date(), 'year'))
     ) : true
 
     return isFilteredTabs && isSearch && isDateFiltered
@@ -176,6 +177,12 @@ export default function BookingHotel() {
                         setShowReviewDropdown(false)
                       }} className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         This Month
+                      </a >
+                      <a type="button" onClick={() => {
+                        setFilter(3)
+                        setShowReviewDropdown(false)
+                      }} className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                        This Year
                       </a >
                     </div>
                   </DropdownMenu>
