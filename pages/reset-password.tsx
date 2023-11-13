@@ -13,6 +13,7 @@ import { callAPI } from '@/lib/axiosHelper';
 import Link from 'next/link';
 
 interface IProps {
+  type: 'agent' | 'customer'
   email: string,
   code: string
 }
@@ -29,7 +30,7 @@ const schema = yup.object().shape(fieldShapes)
 
 const ResetPassword = (props: IProps) => {
   const [isSuccess, setIsSuccess] = useState<boolean>(false)
-  const [isTravelAgent, setIsTravelAgent] = useState<boolean>(false)
+  const [isTravelAgent, setIsTravelAgent] = useState<boolean>(props.type === 'agent')
   const [error, setError] = useState<string>()
 
   const { register, handleSubmit, reset, formState: { errors, isValid }, getValues, setValue, clearErrors, setError: setFieldError } = useForm({ resolver: yupResolver(schema) })
@@ -125,7 +126,7 @@ const ResetPassword = (props: IProps) => {
 }
 
 export const getServerSideProps = async ({ query }) => {
-  const { email, c: code } = query
+  const { email, code, type } = query
 
   if (!email || !code) {
     return {
@@ -138,7 +139,7 @@ export const getServerSideProps = async ({ query }) => {
 
   return {
     props: {
-      email, code
+      email, code, type: type === 'agent' ? 'agent' : 'customer'
     }
   }
 }
