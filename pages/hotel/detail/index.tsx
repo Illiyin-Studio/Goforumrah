@@ -218,7 +218,7 @@ interface HotelDetailsSummaryProps {
   star_rating: number;
 }
 const HotelDetailsSummary = (props: HotelDetailsSummaryProps) => {
-  const starRating = props.star_rating;
+  const starRating = Math.round(props.star_rating)
 
   let stars = [];
   if (starRating >= 1) {
