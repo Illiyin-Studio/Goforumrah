@@ -48,8 +48,10 @@ const SearchBookTransfer = () => {
 
   const [data, setData] = useState<BookTransfer[]>([])
   const [loading, setLoading] = useState<boolean>(false)
+  const [currentPage, setCurrentPage] = useState<number>(1)
+  const [totalPages, setTotalPages] = useState<number>(1);
 
-  const loadBookTransfer = async () => {
+  const loadBookTransfer = async (page) => {
     const savedDateRange = localStorage.getItem('search-book-transfer-date')
     let initialDateRange: Range = JSON.parse(savedDateRange)
 
@@ -86,6 +88,7 @@ const SearchBookTransfer = () => {
     const currentDateString = moment().format('YYYY-MM-DD'); // Get the current date in a valid format
     const pickupTime = moment(currentDateString + ' ' + savedPickupTime).format('HH:mm');
     const dropOffTime = moment(currentDateString + ' ' + savedDropOffTime).format('HH:mm');
+
     console.log("pickupTime : ", pickupTime);
     console.log("dropOffTime : ", dropOffTime);
 
@@ -96,13 +99,19 @@ const SearchBookTransfer = () => {
       ...updatedFilters,
     }
 
-    const { ok, error, data } = await callAPI('/car-business-booking/show', 'POST', payload)
+    const { ok, error, data } = await callAPI(`/car-business-booking/show?page=${page}`, 'POST', payload)
 
-    console.log(data)
+    console.log("data car business show from apis first time: ", data)
+
+    // Calculate the total number of pages based on the total count and items per page
+    const totalCount = data.total; // You can choose any of the data objects; they should have the same total count.
+    const totalPages = Math.ceil(totalCount / 10);
+    // Set the total pages in the state
+    setTotalPages(totalPages);
 
     try {
       if (data) {
-        const modifiedData = data?.map((car) => ({
+        const modifiedData = data?.data?.map((car) => ({
           ...car,
           checkInDate,
           checkOutDate,
@@ -121,17 +130,17 @@ const SearchBookTransfer = () => {
   }
 
   useEffect(() => {
-    loadBookTransfer()
-  }, [pickup, dropoff, filters, sortBy])
+    loadBookTransfer(currentPage)
+  }, [pickup, dropoff, filters, sortBy, currentPage, totalPages])
 
-  console.log("fetched Car : ", data)
+  console.log("setData fetched Car : ", data)
 
   return (
     <main className="search-transfer">
       <div className="search-transfer__header-form">
         <div className="container">
           <BookTransferBreadCrumb />
-          <BookTransferSearchBar useVariant={true} pickupSearch={pickup} dropOffSearch={dropoff} onSearchChange={() => loadBookTransfer()} />
+          <BookTransferSearchBar useVariant={true} pickupSearch={pickup} dropOffSearch={dropoff} onSearchChange={() => loadBookTransfer(currentPage)} />
           {/* <CarSearchBar /> */}
         </div>
       </div>
@@ -216,15 +225,30 @@ const SearchBookTransfer = () => {
             </div>
             <div className="search-transfer__pagination">
               <div className="pagination">
-                <button type="button" className="pagination__button pagination__button--arrow">
+                <button
+                  type="button"
+                  className={`pagination__button pagination__button--arrow ${currentPage === 1 ? 'disabled' : ''}`}
+                  onClick={() => setCurrentPage(currentPage - 1)}
+                  disabled={currentPage === 1}
+                >
                   <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
                 </button>
-                <button type="button" className="pagination__button active">1</button>
-                <button type="button" className="pagination__button">2</button>
-                <button type="button" className="pagination__button">3</button>
-                <button type="button" className="pagination__button">...</button>
-                <button type="button" className="pagination__button">12</button>
-                <button type="button" className="pagination__button pagination__button--arrow">
+                {Array.from({ length: totalPages }, (_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    className={`pagination__button ${i + 1 === currentPage ? 'active' : ''}`}
+                    onClick={() => setCurrentPage(i + 1)}
+                  >
+                    {i + 1}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  className={`pagination__button pagination__button--arrow ${currentPage === totalPages ? 'disabled' : ''}`}
+                  onClick={() => setCurrentPage(currentPage + 1)}
+                  disabled={currentPage === totalPages}
+                >
                   <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
                 </button>
               </div>
@@ -269,7 +293,7 @@ const CarType = () => {
 interface SidebarFilters {
   dropoff: { region: string }[]
   supplier: { id_car_business: number, trading_as: string, fleet_count: number }[]
-  car_brand: { brand_name: string }[]
+  car_brand: { brand_name: string, brand_total: number }[]
   specification: { spec_name: string, spec_total: number }[]  
 }
 
@@ -384,7 +408,7 @@ const Sidebar = ({ filters, price }: {
                 <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
               </a>
               <div id="cardBrandFilterCollapse" className="collapse show search-transfer__sidemenu-filter-block">
-                {data.car_brand.map(({ brand_name }, index) => (
+                {data.car_brand.map(({ brand_name, brand_total }, index) => (
                   <div key={index} className="search-transfer__sidemenu-filter-item form-check">
                     <input type="checkbox" id={`sidebar-car_brand-${index}`} className="form-check-input" checked={filters.car_brand.values.includes(brand_name)} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                       const checked = e.target.checked
@@ -394,7 +418,7 @@ const Sidebar = ({ filters, price }: {
                       filters.car_brand.onChange(values)
                     }} />
                     <label htmlFor={`sidebar-car_brand-${index}`} className="form-check-label">{brand_name}</label>
-                    <p className="search-transfer__sidemenu-filter-counter">{124}</p>
+                    <p className="search-transfer__sidemenu-filter-counter">{brand_total}</p>
                   </div>
                 ))}
               </div>

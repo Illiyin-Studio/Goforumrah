@@ -10,6 +10,7 @@ import moment from 'moment'
 import { callMystiflyAPI, callSkyscannerAPI } from '@/lib/axiosHelper'
 import DropdownMenu from '@/components/elements/dropdownMenu'
 import mystiflyResponseExample from '@/mystifly-response-example.json'
+import airlines from '@/lib/db/airlines.json'
 
 const SearchFlights = () => {
   const MYSTIFLY_PASSENGERS = {
@@ -145,7 +146,8 @@ const SearchFlights = () => {
             cabinClass: segment?.CabinClassType,
             airline: {
               code: segment?.MarketingAirlineCode,
-              flightNumber: segment?.FlightNumber
+              flightNumber: segment?.FlightNumber,
+              name: airlines.find(({ code, name }) => code === segment?.MarketingAirlineCode)?.name || ''
             },
             mealCode: segment?.MealCode
           }
@@ -153,7 +155,7 @@ const SearchFlights = () => {
         const firstLegCarriers = []
         firstLegSegmentsData.map(segment => {
           firstLegCarriers.findIndex(carrier => carrier?.name === segment?.MarketingAirlineCode) === -1 && firstLegCarriers.push({
-            name: segment?.MarketingAirlineCode,
+            name: airlines.find(({ code, name }) => code === segment?.MarketingAirlineCode)?.name || segment?.MarketingAirlineCode || '',
             imageUrl: '',
           })
         })
@@ -180,7 +182,8 @@ const SearchFlights = () => {
             cabinClass: segment?.CabinClassType,
             airline: {
               code: segment?.MarketingAirlineCode,
-              flightNumber: segment?.FlightNumber
+              flightNumber: segment?.FlightNumber,
+              name: airlines.find(({ code, name }) => code === segment?.MarketingAirlineCode)?.name || ''
             },
             mealCode: segment?.MealCode
           }
@@ -397,7 +400,7 @@ const SearchFlights = () => {
                     />
                   )
                 })
-              )}              
+              )}
             </div>
             {(!loading && !!filteredData.length) && (
               <div className="search-hotel__pagination">
@@ -632,6 +635,7 @@ interface FlightCardProps {
       airline: {
         code: string
         flightNumber: string
+        name: string
       }
       mealCode: string
     }[]
@@ -657,6 +661,7 @@ interface FlightCardProps {
       airline: {
         code: string
         flightNumber: string
+        name: string
       }
       mealCode: string
     }[]
@@ -687,7 +692,7 @@ const FlightCard = (props: FlightCardProps) => {
                   <BlurPlaceholderImage src={firstLeg.carriers[0].imageUrl || Images.Placeholder} alt={firstLeg.carriers[0].name} width={160} height={48} />
                 </div>
                 {firstLeg.carriers.length > 1 && (
-                  <div className="fs-sm">{firstLeg.carriers.filter((_, index) => index !== 0).map(({ name }) => ` + ${name}`)}</div>
+                  <div className="fs-sm">{firstLeg.carriers.filter(({ name }, index) => index !== 0 && name !== firstLeg.carriers[0].name).map(({ name }) => ` + ${name}`)}</div>
                 )}
               </div>
             )}
@@ -728,7 +733,7 @@ const FlightCard = (props: FlightCardProps) => {
                     <BlurPlaceholderImage src={props.secondLeg.carriers[0].imageUrl || Images.Placeholder} alt={props.secondLeg.carriers[0].name} width={160} height={48} />
                   </div>
                   {props.secondLeg.carriers.length > 1 && (
-                    <div className="fs-sm">{props.secondLeg.carriers.filter((_, index) => index !== 0).map(({ name }) => ` + ${name}`)}</div>
+                    <div className="fs-sm">{props.secondLeg.carriers.filter(({ name }, index) => index !== 0 && name !== props.secondLeg.carriers[0].name).map(({ name }) => ` + ${name}`)}</div>
                   )}
                 </div>
               )}
@@ -1026,7 +1031,7 @@ const FlightBreadCrumb = () => {
     <div className="search-flight__breadcrumb">
       <Link className="search-flight__breadcrumb--link" href="/">Home</Link>
       <p>/</p>
-      <p className="search-flight__breadcrumb--current">Search Flight</p>      
+      <p className="search-flight__breadcrumb--current">Search Flight</p>
     </div>
   )
 }

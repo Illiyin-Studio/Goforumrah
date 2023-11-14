@@ -29,5 +29,10 @@
       background-color: $primary;
       border-color: $neutral-primary;
     }
+
+    &.disabled{
+      background-color: $neutral-light;
+      cursor: not-allowed;
+    }
   }
 }
