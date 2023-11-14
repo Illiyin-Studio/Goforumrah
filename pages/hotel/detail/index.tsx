@@ -85,6 +85,9 @@ const HotelDetails = (props: DetailProps) => {
     }
   };
 
+
+
+
   return (
     <Layout>
       <Navbar showCurrency={true} />
@@ -288,6 +291,25 @@ const HotelDetailsDescription = (props: HotelDetailsDescriptionProps) => {
   console.log(facilitiesArray)
   const { description } = props
 
+  const renderFacilities = () => {
+    return facilitiesArray.slice(0, 3).map((facility, index) => (
+      <div key={index} className="hotel-details__desc-facilities-item">
+
+        {/* !!! Waiting All Facility Icon Ready !!!*/}
+
+        {/* {facility === "Free Parking" && <SVGIcon src={Icons.CircleTime} width={20} height={20} />}
+        {facility === "Restaurant" && <SVGIcon src={Icons.FacilitiesRestauran} width={20} height={20} />}
+        {facility === "Free Wifi" && <SVGIcon src={Icons.FacilitiesWifi} width={20} height={20} />}
+        {facility === "Swimming Pool" && <SVGIcon src={Icons.AirConditioner} width={20} height={20} />}
+        {facility === "Ac" && <SVGIcon src={Icons.AirConditioner} width={20} height={20} />}
+        {facility === "Airport Suffle" && <SVGIcon src={Icons.Car} width={20} height={20} />}
+        {facility === "Spa" && <SVGIcon src={Icons.FacilitiesDimension} width={20} height={20} />} */}
+
+        <p>{facility}</p>
+      </div>
+    ));
+  };
+
   const excerpt = description ? `${description.split(' ').slice(0, 30).join(' ')} ... ` : '';
   const displayedDescription = showMore ? description : excerpt;
 
@@ -323,7 +345,7 @@ const HotelDetailsDescription = (props: HotelDetailsDescriptionProps) => {
         <p className="hotel-details__desc-right-title">Facilities</p>
         <div className="hotel-details__desc-facilities-wrapper">
           <div className="hotel-details__desc-facilities">
-            {facilitiesArray?.map((facility, index) => (
+            {/* {facilitiesArray?.map((facility, index) => (
               <div key={index} className="hotel-details__desc-facilities-item">
                 {index === 0 && (
                   <SVGIcon src={Icons.CircleTime} width={20} height={20} />
@@ -336,7 +358,8 @@ const HotelDetailsDescription = (props: HotelDetailsDescriptionProps) => {
                 )}
                 <p>{facility}</p>
               </div>
-            ))}
+            ))} */}
+            {renderFacilities()}
           </div>
           <a href='#AmenitiesFacilities' className="hotel-details__desc-facilities-more btn btn-lg btn-outline-success">See more facilities</a>
         </div>
@@ -839,7 +862,7 @@ const HotelDetailsGuestReview = (props: HotelDetailsGuestReviewProps) => {
                       type="button"
                       className="pagination__button pagination__button--arrow"
                       onClick={() => setCurrentPage(currentPage > 1 ? currentPage - 1 : 1)}
-                    disabled={currentPage === 1}
+                      disabled={currentPage === 1}
                     >
                       <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
                     </button>
