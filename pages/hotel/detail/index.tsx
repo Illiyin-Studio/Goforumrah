@@ -215,7 +215,7 @@ interface HotelDetailsSummaryProps {
   star_rating: number;
 }
 const HotelDetailsSummary = (props: HotelDetailsSummaryProps) => {
-  const starRating = props.star_rating;
+  const starRating = Math.round(props.star_rating)
 
   let stars = [];
   if (starRating >= 1) {
@@ -839,7 +839,7 @@ const HotelDetailsGuestReview = (props: HotelDetailsGuestReviewProps) => {
                       type="button"
                       className="pagination__button pagination__button--arrow"
                       onClick={() => setCurrentPage(currentPage > 1 ? currentPage - 1 : 1)}
-                    disabled={currentPage === 1}
+                      disabled={currentPage === 1}
                     >
                       <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
                     </button>
