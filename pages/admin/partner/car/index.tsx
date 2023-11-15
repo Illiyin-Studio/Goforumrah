@@ -1,11 +1,12 @@
 import Layout from "@/components/layout"
 import AdminLayout from "@/components/admin/layout"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
 import Link from "next/link"
 import axios from "axios"
+import { callAPI } from "@/lib/axiosHelper"
 
 
 export default function PartnerCar() {
@@ -268,50 +269,116 @@ const ExportModal = () => {
 
 
 const PartnerSummary = () => {
+  const [dataSummary, setDataSummary] = useState(null);
+
+  useEffect(() => {
+    const getDataSummary = async () => {
+      const { data, error, ok } = await callAPI(
+        "/admin-car-business/car-partner-statistic",
+        "GET",
+        {},
+        true
+      );
+      if (error) {
+        console.log(error);
+      }
+      if (ok && data) {
+        setDataSummary(data);
+      }
+    };
+
+    if (!dataSummary) {
+      getDataSummary();
+    }
+  }, [dataSummary]);
+
+
   return (
     <div className="admin-partner__summary">
       <div className="admin-partner__summary-box">
         <div className="admin-partner__summary-row">
           <p className="admin-partner__summary-header-text">Listed Partner</p>
-          <SVGIcon src={Icons.Car} width={20} height={20} className="admin-partner__summary-header-icon" />
+          <SVGIcon
+            src={Icons.Car}
+            width={20}
+            height={20}
+            className="admin-partner__summary-header-icon"
+          />
         </div>
         <div className="admin-partner__summary-row">
-          <p className="admin-partner__summary-content-value">302</p>
+          <p className="admin-partner__summary-content-value">
+            {dataSummary ? dataSummary.listed_partner : "0"}
+          </p>
           <div className="admin-partner__summary-content-recap admin-partner__summary-content-recap--success">
-            <p className="admin-partner__summary-content-recap--text">20%</p>
-            <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-partner__summary-header-icon" />
+            <p className="admin-partner__summary-content-recap--text">
+              {dataSummary ? `${dataSummary.listed_partner_percentage}%` : "0%"}
+            </p>
+            <SVGIcon
+              src={Icons.TrendUp}
+              width={20}
+              height={20}
+              className="admin-partner__summary-header-icon"
+            />
           </div>
         </div>
       </div>
       <div className="admin-partner__summary-box">
         <div className="admin-partner__summary-row">
           <p className="admin-partner__summary-header-text">New Partner</p>
-          <SVGIcon src={Icons.UserPlus} width={20} height={20} className="admin-partner__summary-header-icon" />
+          <SVGIcon
+            src={Icons.UserPlus}
+            width={20}
+            height={20}
+            className="admin-partner__summary-header-icon"
+          />
         </div>
         <div className="admin-partner__summary-row">
-          <p className="admin-partner__summary-content-value">182</p>
+          <p className="admin-partner__summary-content-value">
+            {dataSummary ? dataSummary.new_partner : "0"}
+          </p>
           <div className="admin-partner__summary-content-recap admin-partner__summary-content-recap--success">
-            <p className="admin-partner__summary-content-recap--text">20%</p>
-            <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-partner__summary-header-icon" />
+            <p className="admin-partner__summary-content-recap--text">
+              {dataSummary ? `${dataSummary.new_partner_percentage}%` : "0%"}
+            </p>
+            <SVGIcon
+              src={Icons.TrendUp}
+              width={20}
+              height={20}
+              className="admin-partner__summary-header-icon"
+            />
           </div>
         </div>
       </div>
       <div className="admin-partner__summary-box">
         <div className="admin-partner__summary-row">
           <p className="admin-partner__summary-header-text">Active Partner</p>
-          <SVGIcon src={Icons.UserFocus} width={20} height={20} className="admin-partner__summary-header-icon" />
+          <SVGIcon
+            src={Icons.UserFocus}
+            width={20}
+            height={20}
+            className="admin-partner__summary-header-icon"
+          />
         </div>
         <div className="admin-partner__summary-row">
-          <p className="admin-partner__summary-content-value">200</p>
+          <p className="admin-partner__summary-content-value">
+            {dataSummary ? dataSummary.active_partner : "0"}
+          </p>
           <div className="admin-partner__summary-content-recap admin-partner__summary-content-recap--success">
-            <p className="admin-partner__summary-content-recap--text">20%</p>
-            <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-partner__summary-header-icon" />
+            <p className="admin-partner__summary-content-recap--text">
+              {dataSummary ? `${dataSummary.active_partner_percentage}%` : "0%"}
+            </p>
+            <SVGIcon
+              src={Icons.TrendUp}
+              width={20}
+              height={20}
+              className="admin-partner__summary-header-icon"
+            />
           </div>
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
 interface PartnerListProps {
   id: string,
