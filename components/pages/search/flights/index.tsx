@@ -770,12 +770,9 @@ const FlightCard = (props: FlightCardProps) => {
         <div className="flight-card__details" style={{ flex: 'none' }}>
           <div className="flight-card__details-top">
             <div className="flight-card__details-facilities">
-              <SVGIcon src={Icons.Suitcase} width={20} height={20} />
               {(!!firstLeg?.segments.filter(({ mealCode }) => mealCode).length || !!props?.secondLeg?.segments.filter(({ mealCode }) => mealCode).length) && (
                 <SVGIcon src={Icons.ForkKnife} width={20} height={20} />
               )}
-              <SVGIcon src={Icons.WifiHigh} width={20} height={20} />
-              <div>3+</div>
             </div>
             <div className="flight-card__details-price">
               <div>$ {(price.amount / (priceUnits[price.unit] || 1)).toFixed(2)}</div>
