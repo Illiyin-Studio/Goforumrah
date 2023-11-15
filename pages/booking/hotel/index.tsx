@@ -13,6 +13,7 @@ import BookingFlights from '@/components/pages/booking/flights'
 import BookingBookTransfer from '@/components/pages/booking/book-transfer'
 import BookingTourPackage from '@/components/pages/booking/tour'
 import { getSession, useSession } from "next-auth/react"
+import LoadingOverlay from '@/components/loadingOverlay/index'
 
 interface IProps {
 }
@@ -73,7 +74,7 @@ const Booking = (props: IProps) => {
   }, [router.query]);
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <LoadingOverlay />
   }
 
   if (error) {
