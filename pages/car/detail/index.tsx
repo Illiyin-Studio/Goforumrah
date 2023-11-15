@@ -74,7 +74,7 @@ const CarDetails = (props: DetailProps) => {
         <CarTopNav />
         <div className="container">
           <div className="hotel-details__header">
-            <CarBreadCrumb/>            
+            <CarBreadCrumb data={data} />            
             <div className="hotel-details__content">
               <CarDetailBrand data={data} />
               <CarDetailsImagery />
@@ -102,14 +102,14 @@ const CarTopNav = () =>
   )
 }
 
-const CarBreadCrumb = () => {  
+const CarBreadCrumb = (data : any) => {  
   return (
     <div className="hotel-details__header-breadcrumb">
       <Link className="hotel-details__header-breadcrumb--link" href="/">Home</Link>
       <p>/</p>
       <Link className="hotel-details__header-breadcrumb--link" href="#" onClick={() => window.history.back()}>Search Car</Link>
       <p>/</p>
-      <p className="hotel-details__header-breadcrumb--current">Mercedez-Benz E-Class Estate</p>
+      <p className="hotel-details__header-breadcrumb--current">{data?.data?.car_brand} {data?.data?.edition}</p>
     </div>
   )
 }
@@ -118,12 +118,12 @@ const CarDetailBrand = (data : any) => {
   return(
     <div id='#Details'>
       <div className="hotel-details__brand">
-        <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__brand-logo" alt="Trending City" width={60} height={60} />
+        <BlurPlaceholderImage src={data?.data?.car_company?.profile_icon ? data?.data?.car_company?.profile_icon : Images.Placeholder} className="hotel-details__brand-logo" alt="Trending City" width={60} height={60} />
         <div className="hotel-details__brand-content">
-          <h5>{data?.data?.car_brand} {data?.data?.edition}</h5>
+          <h5>{data?.data?.car_company?.name}</h5>
           <div className="hotel-details__brand-rating">
             <SVGIcon src={Icons.Star} width={20} height={20} color="#EECA32" />
-            <div className="hotel-details__brand-chips">4.9</div>
+            <div className="hotel-details__brand-chips">{data?.data?.car_company?.rating}</div>
           </div>
         </div>
       </div>
@@ -185,6 +185,53 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout }) =
   
     return formattedTime;
   }
+  const [showAllFacilities, setShowAllFacilities] = useState(false);
+
+  // Function to get the facility object based on name_facility
+  const getFacilityObject = (nameFacility) => {
+    return data?.car_facilities.find(facility => facility.name_facility === nameFacility);
+  };
+
+  // Mapping between facility names and their corresponding icons
+  const facilityIcons = {
+    'Seat': Icons.Seats,
+    'Doors': Icons.Door,
+    'Transmission': Icons.Compas,
+    'Air Condition': Icons.AirConditioner,
+    'Baggage': Icons.Car,
+    'Baby Seat': Icons.Seats,
+    'Wifi': Icons.FacilitiesWifi,
+    'Child Seat': Icons.Seats,
+    // Add more mappings as needed
+  };
+
+  // Function to render a facility item
+  const renderFacilityItem = (nameFacility) => {
+    const facility = getFacilityObject(nameFacility);
+    const icon = facilityIcons[nameFacility] || Icons.Car; // Use a default icon if not found
+
+    if (nameFacility === 'Seat' || nameFacility === 'Doors') {
+      // Customize rendering for 'Seat' and 'Doors'
+      return (
+        facility?.status === 1 && (
+          <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
+            <SVGIcon src={icon} width={20} height={20} />
+            <p>{facility?.amount} {nameFacility}</p>
+          </div>
+        )
+      );
+    } else {
+      // Default rendering for other facilities
+      return (
+        facility?.status === 1 && (
+          <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
+            <SVGIcon src={icon} width={20} height={20} />
+            <p>{facility?.amount ?? nameFacility}</p>
+          </div>
+        )
+      );
+    }
+  };
 
   return(
     <div className="hotel-details__summary">
@@ -232,26 +279,72 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout }) =
         <div className="hotel-details__summary-item">
           <p className="hotel-details__summary-item-title">Facilities</p>
           <div className="hotel-details__desc-facilities">
-          <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
-            <SVGIcon src={Icons.Seats} width={20} height={20} />
-            <p>4 Seats</p>
-          </div>          
-          <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
-            <SVGIcon src={Icons.Door} width={20} height={20} />
-            <p>4 Doors</p>
-          </div>          
-          <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
-            <SVGIcon src={Icons.Compas} width={20} height={20} />
-            <p>{data?.transmission}</p>
-          </div>          
-          <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
-            <SVGIcon src={Icons.AirConditioner} width={20} height={20} />
-            <p>Air Conditioning</p>
-          </div>          
-          {/* <button className="hotel-details__desc-facilities-more btn btn-lg btn-outline-success text-neutral-primary">See more fasilities</button> */}
+          {showAllFacilities ?
+            data?.car_facilities.map(({ name_facility }) => renderFacilityItem(name_facility)) : ['Seat', 'Doors', 'Transmission', 'Air Condition'].map(nameFacility =>
+              renderFacilityItem(nameFacility)
+            )}
+          {data?.car_facilities.length > 4 && (
+            <button
+              onClick={() => setShowAllFacilities(!showAllFacilities)}
+              className="hotel-details__desc-facilities-more btn btn-lg btn-outline-success text-neutral-primary"
+            >
+              {showAllFacilities ? 'See less facilities' : 'See more facilities'}
+            </button>
+          )}
+          </div>
+          {/* <div className="hotel-details__desc-facilities">            
+            {getFacilityObject("Seat")?.status === 1 && (
+              <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
+                <SVGIcon src={Icons.Seats} width={20} height={20} />
+                <p>{getFacilityObject("Seat")?.amount} Seats</p>
+              </div>   
+            )}                   
+            {getFacilityObject("Doors")?.status === 1 && (    
+              <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
+                <SVGIcon src={Icons.Door} width={20} height={20} />
+                <p>{getFacilityObject("Doors")?.amount} Doors</p>
+              </div>      
+            )}                     
+            {getFacilityObject("Transmission")?.status === 1 && (    
+            <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
+              <SVGIcon src={Icons.Compas} width={20} height={20} />
+              <p>{getFacilityObject("Transmission")?.amount}</p>
+            </div>     
+            )}                   
+            {getFacilityObject("Air Condition")?.status === 1 && (    
+            <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
+              <SVGIcon src={Icons.AirConditioner} width={20} height={20} />
+              <p>Air Conditioning</p>
+            </div>     
+            )}                       
+            {getFacilityObject("Baggage")?.status === 1 && (    
+            <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
+              <SVGIcon src={Icons.AirConditioner} width={20} height={20} />
+              <p>Baggage</p>
+            </div>     
+            )}                        
+            {getFacilityObject("Baby Seat")?.status === 1 && (    
+            <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
+              <SVGIcon src={Icons.AirConditioner} width={20} height={20} />
+              <p>Baby Seat</p>
+            </div>     
+            )}                         
+            {getFacilityObject("Wifi")?.status === 1 && (    
+            <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
+              <SVGIcon src={Icons.AirConditioner} width={20} height={20} />
+              <p>Wifi</p>
+            </div>     
+            )}                         
+            {getFacilityObject("Child Seat")?.status === 1 && (    
+            <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
+              <SVGIcon src={Icons.AirConditioner} width={20} height={20} />
+              <p>Child Seat</p>
+            </div>     
+            )}  
+            <button className="hotel-details__desc-facilities-more btn btn-lg btn-outline-success text-neutral-primary">See more fasilities</button>
+          </div> */}
         </div>
-          
-        </div>
+        
         <div className="hotel-details__summary-item hotel-details__summary-item--row">          
           <div className="hotel-details__summary-item hotel-details__summary-item--borderless">
             <p className="hotel-details__summary-item-title">Included</p>

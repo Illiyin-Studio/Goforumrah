@@ -8,6 +8,7 @@ import { Icons, Images, Services } from '@/types/enums'
 import Sidebar from '@/components/user/account/sidebar'
 import { useSession } from 'next-auth/react'
 import { callAPI } from '@/lib/axiosHelper'
+import LoadingOverlay from '@/components/loadingOverlay/index'
 
 interface NotificationData {
   pad_deal: number
@@ -199,7 +200,7 @@ const AccountNotification = () => {
         <div className="search-hotel__wrapper" style={{ padding: 0 }}>
           <Sidebar activeMenu='notification' />
           {loading ? (
-            <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">Loading...</div>
+            <LoadingOverlay />
           ) : (
             <form className="search-hotel__content" onSubmit={() => handleSave()}>
               <div className="manage-account__card">

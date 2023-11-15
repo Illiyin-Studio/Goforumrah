@@ -11,6 +11,7 @@ import { callMystiflyAPI, callSkyscannerAPI } from '@/lib/axiosHelper'
 import DropdownMenu from '@/components/elements/dropdownMenu'
 import mystiflyResponseExample from '@/mystifly-response-example.json'
 import airlines from '@/lib/db/airlines.json'
+import LoadingOverlay from '@/components/loadingOverlay/index'
 
 const SearchFlights = () => {
   const MYSTIFLY_PASSENGERS = {
@@ -364,7 +365,7 @@ const SearchFlights = () => {
             )}
             <div className="flight-list">
               {loading ? (
-                <div className="text-center">Loading...</div>
+                <LoadingOverlay />
               ) : (!filteredData.length ? (
                 <div className="text-center">Sorry, there aren't any flights that match your filters.</div>
               ) : filteredData
