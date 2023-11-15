@@ -391,7 +391,7 @@ const GuestSection = (props: formProps & handleInputChangeProps & handleCheckbox
   const [guestIdentity, setGuestIdentity] = useState<boolean>(false);
 
   // Check if guestIdentity is true, if so, set guest_title and guest_fullname from formData, otherwise, use empty strings
-  const guestTitle = guestIdentity ? props.formData.guest_title : '-';
+  const guestTitle = guestIdentity ? props.formData.guest_title : '';
   const guestFullname = guestIdentity ? props.formData.guest_fullname : '';
 
   return (
@@ -419,7 +419,7 @@ const GuestSection = (props: formProps & handleInputChangeProps & handleCheckbox
           <div className="booking-hotel__guest-row">
             <div className="booking-hotel__guest-block">
               <label htmlFor="guest_title">Title</label>
-              <select name="guest_title" id="guest_title" placeholder="Your title" value={guestTitle}>
+              <select name="guest_title" id="guest_title" placeholder="Your title" value={guestTitle} onChange={props.handleSelectChange}>
                 <option value="Mr">Mr</option>
                 <option value="Mrs">Mrs</option>
                 <option value="-">-</option>
@@ -441,7 +441,7 @@ const GuestSection = (props: formProps & handleInputChangeProps & handleCheckbox
           <div className="booking-hotel__guest-row">
             <div className="booking-hotel__guest-block">
               <label htmlFor="guest_title">Title</label>
-              <select name="guest_title" id="guest_title" placeholder="Your title" onChange={props.handleSelectChange} value={guestTitle ?? '-'}>
+              <select name="guest_title" id="guest_title" placeholder="Your title" onChange={props.handleSelectChange} >
                 <option value="Mr">Mr</option>
                 <option value="Mrs">Mrs</option>
                 <option value="-">-</option>
@@ -449,7 +449,7 @@ const GuestSection = (props: formProps & handleInputChangeProps & handleCheckbox
             </div>
             <div className="booking-hotel__guest-block w-100">
               <label htmlFor="guest_fullname">Full name</label>
-              <input type="text" name="guest_fullname" id="guest_fullname" placeholder="Enter your full name" onChange={props.handleInputChange} value={guestFullname ?? ''} />
+              <input type="text" name="guest_fullname" id="guest_fullname" placeholder="Enter your full name" onChange={props.handleInputChange} />
             </div>
           </div>
         )}

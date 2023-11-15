@@ -74,7 +74,7 @@ const CarDetails = (props: DetailProps) => {
         <CarTopNav />
         <div className="container">
           <div className="hotel-details__header">
-            <CarBreadCrumb/>            
+            <CarBreadCrumb data={data} />            
             <div className="hotel-details__content">
               <CarDetailBrand data={data} />
               <CarDetailsImagery />
@@ -102,14 +102,14 @@ const CarTopNav = () =>
   )
 }
 
-const CarBreadCrumb = () => {  
+const CarBreadCrumb = (data : any) => {  
   return (
     <div className="hotel-details__header-breadcrumb">
       <Link className="hotel-details__header-breadcrumb--link" href="/">Home</Link>
       <p>/</p>
       <Link className="hotel-details__header-breadcrumb--link" href="#" onClick={() => window.history.back()}>Search Car</Link>
       <p>/</p>
-      <p className="hotel-details__header-breadcrumb--current">Mercedez-Benz E-Class Estate</p>
+      <p className="hotel-details__header-breadcrumb--current">{data?.data?.car_brand} {data?.data?.edition}</p>
     </div>
   )
 }
@@ -120,10 +120,10 @@ const CarDetailBrand = (data : any) => {
       <div className="hotel-details__brand">
         <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__brand-logo" alt="Trending City" width={60} height={60} />
         <div className="hotel-details__brand-content">
-          <h5>{data?.data?.car_brand} {data?.data?.edition}</h5>
+          <h5>{data?.data?.car_company?.name}</h5>
           <div className="hotel-details__brand-rating">
             <SVGIcon src={Icons.Star} width={20} height={20} color="#EECA32" />
-            <div className="hotel-details__brand-chips">4.9</div>
+            <div className="hotel-details__brand-chips">{data?.data?.car_company?.rating}</div>
           </div>
         </div>
       </div>
