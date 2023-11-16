@@ -291,10 +291,10 @@ const SearchFlights = () => {
       return 0
     }
     if (sortBy === 'fastest') {
-      if ((a?.price?.firstLegDurationInMinutes + a?.price?.secondLegDurationInMinutes) < (b?.price?.firstLegDurationInMinutes + b?.price?.secondLegDurationInMinutes)) {
+      if ((a?.firstLegDurationInMinutes + a?.secondLegDurationInMinutes) < (b?.firstLegDurationInMinutes + b?.secondLegDurationInMinutes)) {
         return -1
       }
-      if ((a?.price?.firstLegDurationInMinutes + a?.price?.secondLegDurationInMinutes) > (b?.price?.firstLegDurationInMinutes + b?.price?.secondLegDurationInMinutes)) {
+      if ((a?.firstLegDurationInMinutes + a?.secondLegDurationInMinutes) > (b?.firstLegDurationInMinutes + b?.secondLegDurationInMinutes)) {
         return 1
       }
       return 0
