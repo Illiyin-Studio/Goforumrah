@@ -143,7 +143,7 @@ const MyBooking = () => {
   const endIndex = Math.min(startIndex + itemsPerPage, numToShow);
   // console.log(startIndex)
   // console.log(endIndex)
- 
+
   const renderManageCards = () => {
     const allManageCard = [];
 
@@ -159,10 +159,10 @@ const MyBooking = () => {
             orderId={data?.TripDetailsResult?.TravelItinerary?.MFRef || ''}
             name={{ from: data?.TripDetailsResult?.TravelItinerary?.Origin || '', to: data?.TripDetailsResult?.TravelItinerary?.Destination || '' }}
             status={data?.TripDetailsResult?.TravelItinerary?.BookingStatus || ''}
-            tenant={itineraries.length ? itineraries.map((itinerary) => itinerary?.MarketingAirlineCode || itinerary?.OperatingAirlineCode || null).filter((value, index, array) => value && array.indexOf(value) === index).join(', ') : ''}
+            tenant={itineraries?.length ? itineraries.map((itinerary) => itinerary?.MarketingAirlineCode || itinerary?.OperatingAirlineCode || null).filter((value, index, array) => value && array.indexOf(value) === index).join(', ') : ''}
             desc={{
-              date: (itineraries.length && itineraries[0]?.DepartureDateTime) ? moment(itineraries[0].DepartureDateTime).format('ddd, DD MMM YYYY') : '',
-              time: (itineraries.length && itineraries[0]?.DepartureDateTime) ? moment(itineraries[0].DepartureDateTime).format('HH:mm') : '',
+              date: (itineraries?.length && itineraries[0]?.DepartureDateTime) ? moment(itineraries[0].DepartureDateTime).format('ddd, DD MMM YYYY') : '',
+              time: (itineraries?.length && itineraries[0]?.DepartureDateTime) ? moment(itineraries[0].DepartureDateTime).format('HH:mm') : '',
               people: data?.TripDetailsResult?.TravelItinerary?.PassengerInfos?.length ? `${data?.TripDetailsResult?.TravelItinerary?.PassengerInfos?.length} passenger` : '',
             }}
             linkURL="#"
