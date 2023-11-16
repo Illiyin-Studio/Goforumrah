@@ -14,6 +14,8 @@ import PhoneInput, { getCountries, getCountryCallingCode, parsePhoneNumber } fro
 import { CountryCode } from 'libphonenumber-js/types'
 import countryLabels from 'react-phone-number-input/locale/en.json'
 import moment from 'moment'
+import LoadingOverlay from '@/components/loadingOverlay/index'
+
 
 interface PersonalData {
   id_customer_personal: number
@@ -169,7 +171,7 @@ const AccountPersonal = () => {
         <div className="search-hotel__wrapper" style={{ padding: 0 }}>
           <Sidebar activeMenu='personal' />
           {loading ? (
-            <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">Loading...</div>
+            <LoadingOverlay />
           ) : (
             <form className="search-hotel__content" onSubmit={handleSubmit(onSubmit, onSubmit)}>
               <div className="manage-account__card">

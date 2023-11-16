@@ -11,6 +11,7 @@ import { callMystiflyAPI, callSkyscannerAPI } from '@/lib/axiosHelper'
 import DropdownMenu from '@/components/elements/dropdownMenu'
 import mystiflyResponseExample from '@/mystifly-response-example.json'
 import airlines from '@/lib/db/airlines.json'
+import LoadingOverlay from '@/components/loadingOverlay/index'
 
 const SearchFlights = () => {
   const MYSTIFLY_PASSENGERS = {
@@ -364,7 +365,7 @@ const SearchFlights = () => {
             )}
             <div className="flight-list">
               {loading ? (
-                <div className="text-center">Loading...</div>
+                <LoadingOverlay />
               ) : (!filteredData.length ? (
                 <div className="text-center">Sorry, there aren't any flights that match your filters.</div>
               ) : filteredData
@@ -770,12 +771,9 @@ const FlightCard = (props: FlightCardProps) => {
         <div className="flight-card__details" style={{ flex: 'none' }}>
           <div className="flight-card__details-top">
             <div className="flight-card__details-facilities">
-              <SVGIcon src={Icons.Suitcase} width={20} height={20} />
               {(!!firstLeg?.segments.filter(({ mealCode }) => mealCode).length || !!props?.secondLeg?.segments.filter(({ mealCode }) => mealCode).length) && (
                 <SVGIcon src={Icons.ForkKnife} width={20} height={20} />
               )}
-              <SVGIcon src={Icons.WifiHigh} width={20} height={20} />
-              <div>3+</div>
             </div>
             <div className="flight-card__details-price">
               <div>$ {(price.amount / (priceUnits[price.unit] || 1)).toFixed(2)}</div>

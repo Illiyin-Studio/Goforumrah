@@ -22,6 +22,12 @@ const BookingConfirmation = (props: IProps) => {
     documentTitle: `${props?.bookingDetailData?.fullname}-${props?.bookingDetailData?.id_hotel_booking}-${props?.data?.property_name} [${props?.data?.id_hotel}]`,
   });
 
+  const paymentRef = useRef();
+  const handlePaymentPrint = useReactToPrint({
+    content: () => paymentRef.current,
+    documentTitle: `${props?.bookingDetailData?.fullname}-${props?.bookingDetailData?.id_hotel_booking}-${props?.data?.property_name} [${props?.data?.id_hotel}]`,
+  });
+
   console.log('Booking Confrimation Page - Data :   ', props.data);
   console.log('Booking Confrimation Page - Detail :   ', props.bookingDetailData);
   console.log('Booking Confrimation Page - Payment :   ', props.bookingPaymentData);
@@ -42,32 +48,12 @@ const BookingConfirmation = (props: IProps) => {
 
   const starRating = props.data.star_rating;
 
-  let stars = [];
-  if (starRating >= 1) {
-    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
-  } else {
-    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
+  const stars = [];
+  for (let i = 1; i <= 5; i++) {
+    const starColor = starRating >= i ? "#EECA32" : "#D9E0E4";
+    stars.push(<SVGIcon key={i} src={Icons.Star} width={24} height={24} color={starColor} />);
   }
-  if (starRating >= 2) {
-    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
-  } else {
-    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
-  }
-  if (starRating >= 3) {
-    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
-  } else {
-    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
-  }
-  if (starRating >= 4) {
-    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
-  } else {
-    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
-  }
-  if (starRating >= 5) {
-    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
-  } else {
-    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
-  }
+
   return (
     <>
       <div className="container" >
@@ -92,6 +78,7 @@ const BookingConfirmation = (props: IProps) => {
                 <SVGIcon src={Icons.Printer} width={20} height={20} />
                 Print</button>
             </div>
+
             {/* Booking Invoice */}
             <div className='booking-hotel__invoice-container' id='bookingHotelInvoice' ref={componentRef}>
               <main className='booking-hotel__invoice'>
@@ -156,7 +143,7 @@ const BookingConfirmation = (props: IProps) => {
                           <td>{props.bookingDetailData.email}</td>
                           <td className='booking-hotel__invoice-booking-important'>{props.data.hotel_layout[0].room_type}</td>
                           <td>{props.data.hotel_layout[0].guest_count}</td>
-                          <td>{props.bookingDetailData.price_amount}</td>
+                          <td>${props.bookingDetailData.price_amount}</td>
                         </tr>
                       </tbody>
                     </table>
@@ -283,6 +270,116 @@ const BookingConfirmation = (props: IProps) => {
 
             </div>
             {/* Booking Invoice */}
+
+            {/* Booking Payment Invoice */}
+            <div className='booking-hotel__invoice-container' id='bookingHotelPaymentInvoice' ref={paymentRef}>
+              <main className='booking-hotel__invoice'>
+                <Image className='d-flex justify-content-center w-100 booking-hotel__invoice-image--keep-visible' src={logoTextDark} alt="Logo" width={300} />
+                <div className="booking-hotel__invoice-wrapper--top">
+                  <div className='booking-hotel__invoice-top-header'>
+                    <div className='booking-hotel__invoice-top-header booking-hotel__invoice-top-header--booking'>
+                      <span className='booking-hotel__invoice-top-header-label'>Booking ID</span>
+                      <div className='booking-hotel__invoice-top-header-value'>{props.bookingDetailData.id_hotel_booking}</div>
+                    </div>
+                    <div className="booking-hotel__confirmation-separator"></div>
+                    <div className='booking-hotel__invoice-top-header booking-hotel__invoice-top-header--hotel'>
+                      <span className='booking-hotel__invoice-top-header-label'>Hotel ID</span>
+                      <div className='booking-hotel__invoice-top-header-value'>{props.data.id_hotel}</div>
+                    </div>
+                  </div>
+                  <div className="booking-hotel__invoice-top-header">
+                    <div className="booking-hotel__invoice-top-header">
+                      <h4 className='booking-hotel__invoice-top-header--title'>
+                        {props.data.property_name}
+                      </h4>
+                      <div className="booking-hotel__invoice-top-header-star">
+                        {stars}
+                      </div>
+                    </div>
+                    <span className='booking-hotel__invoice-top-header-address'>
+                      <SVGIcon src={Icons.MapPin} width={24} height={24} />
+                      {props.data.street_address}
+                    </span>
+                    <div className="booking-hotel__invoice-top-header-checkin">
+                      <div className='booking-hotel__invoice-top-header-checkin--wrap'>
+                        <span className='booking-hotel__invoice-top-header-checkin'>Check-in</span>
+                        <span className='booking-hotel__invoice-top-header-checkin booking-hotel__invoice-top-header-checkin--date'>{new Date(props.data.checkin).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                      </div>
+                      <div className='booking-hotel__invoice-top-header-checkin--wrap'>
+                        <span>Check-out</span>
+                        <span className='booking-hotel__invoice-top-header-checkin--date'>{new Date(props.data.checkout).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="booking-hotel__invoice-wrapper">
+                  <div className="booking-hotel__invoice-header">
+                    <h4 className='booking-hotel__invoice-header-title'><i>Payment Details</i></h4>
+                  </div>
+                  <div className="booking-hotel__invoice-wrapper">
+                    <table className='booking-hotel__invoice-booking'>
+                      <thead>
+                        <tr>
+                          <th>Card Name</th>
+                          <th>Card Number</th>
+                          <th>Card Type</th>
+                          <th>CVV</th>
+                          <th>Expired Date</th>
+                          <th>Total</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td className='booking-hotel__invoice-booking-important'>{props?.bookingPaymentData?.card_name}</td>
+                          <td>{props?.bookingPaymentData?.card_number}</td>
+                          <td className='booking-hotel__invoice-booking-important'>{props?.bookingPaymentData?.card_type}</td>
+                          <td>{props?.bookingPaymentData?.cvv}</td>
+                          <td>{props?.bookingPaymentData?.expired_date}</td>
+                          <td>${props.bookingDetailData.price_amount}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </main>
+              <footer className="booking-hotel__invoice-footer">
+                <div className="booking-hotel__invoice-footer-top">
+                  <div className="booking-hotel__invoice-footer-item">
+                    <span className='booking-hotel__invoice-footer-title'> FOR ANY QUESTIONS, VISIT GOFORUMARAH HELP CENTER :</span>
+                    <div className="booking-hotel__invoice-footer-link">
+                      <SVGIcon src={Icons.Help} width={24} height={24} />
+                      <Link href={'https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us'}>
+                        https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us
+                      </Link>
+                    </div>
+                  </div>
+                  <div className="booking-hotel__invoice-footer-item">
+                    <span className='booking-hotel__invoice-footer-title'>  CUSTOMER SERVICE (ID)</span>
+                    <div className="booking-hotel__invoice-footer-link">
+                      <SVGIcon src={Icons.Phone} width={24} height={24} />
+                      <span>+91 1234567890</span>
+                    </div>
+                  </div>
+                  <div className="booking-hotel__invoice-footer-item">
+                    <span className='booking-hotel__invoice-footer-title'>  BOOKING ID </span>
+                    <div className="booking-hotel__invoice-footer-link">
+                      <SVGIcon src={Icons.BookingComplete} width={24} height={24} />
+                      {props.bookingDetailData.id_hotel_booking}
+                    </div>
+                  </div>
+                </div>
+                <div className="booking-hotel__invoice-footer-bottom">
+                  <p>
+                    Terms and Conditions apply. Please refer to &nbsp;
+                    <Link href={'https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us'}>
+                      https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us
+                    </Link>
+                  </p>
+                </div>
+              </footer>
+
+            </div>
+            {/* Booking Payment Invoice */}
           </div>
           <div className="booking-hotel__confirmation-separator"></div>
           <div className="booking-hotel__confirmation-details">
@@ -346,7 +443,7 @@ const BookingConfirmation = (props: IProps) => {
                   <div className="booking-hotel__confirmation-content__info-text">
                     Your payment will be handled by
                     <span className="booking-hotel__confirmation-content__info-text--handler"> {props.data.property_name}.</span>
-                    <a href="#" className="booking-hotel__confirmation-content__info-text--link"> Click here </a>
+                    <a href="#" className="booking-hotel__confirmation-content__info-text--link" onClick={handlePaymentPrint}> Click here </a>
                     for the  payment details.
                   </div>
                 </div>
