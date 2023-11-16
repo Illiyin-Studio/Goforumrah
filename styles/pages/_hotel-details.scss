@@ -1781,7 +1781,13 @@
 }
 
 @media screen {
-  .booking-hotel__invoice-container {
+  .booking-hotel__invoice-container:not(.invoice-image) {
     display: none;
   }
+
+  .booking-hotel__invoice-image--keep-visible {
+    display: block;
+    visibility: visible;
+  }
+  
 }
