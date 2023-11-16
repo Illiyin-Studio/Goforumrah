@@ -304,8 +304,6 @@ const SearchFlights = () => {
 
   const pageCounts = Math.ceil(filteredData.length / itemsPerPage)
 
-  console.log(data);
-
 
   return (
     <main className="search-hotel search-flight">
