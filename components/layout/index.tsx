@@ -33,7 +33,7 @@ const Layout = (props: IProps) => {
         <meta property="twitter:image" content={thumbnail} />
         <meta property="twitter:card" content="summary_large_image" />
 
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" href="/IconLogo.png" />
       </Head>
 
       {children}
