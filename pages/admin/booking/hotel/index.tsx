@@ -10,26 +10,14 @@ import moment from "moment"
 
 interface HotelBookingItem {
   id_hotel_booking: number,
-  id_customer: number,
   id_hotel: number,
-  id_hotel_layout: number,
+  customer_name: string,
+  hotel_name: string,
+  room_type: string,
+  street_address: string,
   checkin: string,
-  checkout: string,
-  title: string,
-  fullname: string,
-  country: string,
-  phone: string,
-  email: string,
-  guest_title: string,
-  guest_fullname: string,
-  price_amount: number,
-  room_number: string,
   status: number,
-  reservation_status: number,
-  note: string,
-  soft_delete: number,
-  created_at: string,
-  updated_at: string,
+  total_room: number,
 }
 
 const BOOKING_STATUSES = ['Waiting for Payment', 'Ongoing', 'Confirmed', 'Rejected', 'Cancelled']
@@ -99,16 +87,21 @@ export default function BookingHotel() {
   const [search, setSearch] = useState<string>('')
   const [filter, setFilter] = useState<number>(-1)
 
-  const filteredData = (data || []).filter(({ reservation_status, fullname, country, created_at }) => {
-    const isFilteredTabs = selectedTab > -1 ? reservation_status === selectedTab : true
+  const filteredData = (data || []).filter(({ customer_name, hotel_name, room_type, street_address, checkin, status, total_room }) => {
+    const isFilteredTabs = selectedTab > -1 ? status === selectedTab : true
 
-    const isSearch = search ? ((fullname || '').toLowerCase().includes(search.toLowerCase()) || (country || '').toLowerCase().includes(search.toLowerCase())) : true
+    const isSearch = search ? (
+      (customer_name || '').toLowerCase().includes(search.toLowerCase())
+      || (hotel_name || '').toLowerCase().includes(search.toLowerCase())
+      || (room_type || '').toLowerCase().includes(search.toLowerCase())
+      || (street_address || '').toLowerCase().includes(search.toLowerCase())
+    ) : true
 
     const isDateFiltered = filter > -1 ? (
-      (filter === 0 && moment(created_at).isSame(new Date(), 'day'))
-      || (filter === 1 && moment(created_at).isSame(new Date(), 'week'))
-      || (filter === 2 && moment(created_at).isSame(new Date(), 'month'))
-      || (filter === 3 && moment(created_at).isSame(new Date(), 'year'))
+      (filter === 0 && moment(checkin).isSame(new Date(), 'day'))
+      || (filter === 1 && moment(checkin).isSame(new Date(), 'week'))
+      || (filter === 2 && moment(checkin).isSame(new Date(), 'month'))
+      || (filter === 3 && moment(checkin).isSame(new Date(), 'year'))
     ) : true
 
     return isFilteredTabs && isSearch && isDateFiltered
@@ -348,48 +341,48 @@ const BookingSummary = () => {
 }
 
 const PartnerList = (props: HotelBookingItem & { index: number }) => {
-  const { fullname, country, created_at, reservation_status, index } = props
+  const { customer_name, hotel_name, room_type, street_address, checkin, total_room, status, index } = props
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
   return (
     <tr key={`table-row-index-${index}`} className="admin-booking-hotel__table-list">
       <td>{index + 1}</td>
-      <td>{fullname}</td>
-      <td>{''}</td>
-      <td>{''}</td>
+      <td>{customer_name}</td>
+      <td>{hotel_name}</td>
+      <td>{room_type}</td>
       <td>
         <div className="admin-booking-hotel__table-list--icon">
           <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="" />
-          {country}
+          {street_address}
         </div>
       </td>
       <td>
         <div className="admin-booking-hotel__table-list--icon">
           <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />
-          {moment(created_at).isValid() ? moment(created_at).format('DD / MM / YY') : '-'}
+          {moment(checkin).isValid() ? moment(checkin).format('DD / MM / YY') : '-'}
         </div>
       </td>
       <td>
         <div className="admin-booking-hotel__table-list--icon admin-booking-hotel__table-list--room">
           <SVGIcon src={Icons.Door} width={20} height={20} className="" />
-          {''}
+          {total_room}
         </div>
       </td>
       <td>
-        {(reservation_status === 0) && (
-          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--waiting">{BOOKING_STATUSES[reservation_status]}</div>
+        {(status === 0) && (
+          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--waiting">{BOOKING_STATUSES[status]}</div>
         )}
-        {(reservation_status === 1) && (
-          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--ongoing">{BOOKING_STATUSES[reservation_status]}</div>
+        {(status === 1) && (
+          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--ongoing">{BOOKING_STATUSES[status]}</div>
         )}
-        {(reservation_status === 2) && (
-          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--paid">{BOOKING_STATUSES[reservation_status]}</div>
+        {(status === 2) && (
+          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--paid">{BOOKING_STATUSES[status]}</div>
         )}
-        {(reservation_status === 3) && (
-          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--canceled">{BOOKING_STATUSES[reservation_status]}</div>
+        {(status === 3) && (
+          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--canceled">{BOOKING_STATUSES[status]}</div>
         )}
-        {(reservation_status === 4) && (
-          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--canceled">{BOOKING_STATUSES[reservation_status]}</div>
+        {(status === 4) && (
+          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--canceled">{BOOKING_STATUSES[status]}</div>
         )}
       </td>
       <td>
