@@ -102,7 +102,7 @@ const SearchHotel = ({ }: IProps) => {
         region: filters.region
       }),
       ...(filters.review.length && {
-        review: filters.review
+        review_rating: filters.review
       }),
       ...(filters.benefits.length && {
         benefits: filters.benefits
