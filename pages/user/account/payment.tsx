@@ -12,6 +12,7 @@ import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 import { RFHDate, RFHInput, RFHSelect } from '@/components/forms/fields'
+import LoadingOverlay from '@/components/loadingOverlay/index'
 
 interface PaymentData {
   id_customer_payment: number
@@ -131,7 +132,7 @@ const AccountPayment = () => {
         <div className="search-hotel__wrapper" style={{ padding: 0 }}>
           <Sidebar activeMenu='payment' />
           {loading ? (
-            <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">Loading...</div>
+            <LoadingOverlay />
           ) : (
             <form className="search-hotel__content" onSubmit={handleSubmit(onSubmit)}>
               <div className="manage-account__card">

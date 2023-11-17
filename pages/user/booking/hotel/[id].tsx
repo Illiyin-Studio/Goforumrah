@@ -15,6 +15,7 @@ import { useSession } from 'next-auth/react'
 import { useReactToPrint } from 'react-to-print';
 import logoTextDark from '@/assets/images/logo_text_dark.svg';
 import Image from 'next/image';
+import LoadingOverlay from '@/components/loadingOverlay'
 
 interface HotelRoomProps {
   data: any;
@@ -118,7 +119,7 @@ const BookingHotelDetails = (props) => {
   }, [personalData, hotelData]);
 
   if (personalLoading || hotelLoading) {
-    return <div>Loading...</div>;
+    return <LoadingOverlay />
   }
 
   if (personalError || hotelError) {
@@ -601,7 +602,7 @@ const HotelHelp = () => {
     <div className="cancelation__flight border-0">
       <p className="cancelation__card-title">Need a help ?</p>
       <div className="cancelation__flight-help">
-        <Link href="#" className="cancelation__flight-help-card">
+        <Link href="/contact-us" target="_blank" className="cancelation__flight-help-card">
           <SVGIcon src={Icons.Help} className="cancelation__flight-help-icon" width={24} height={24} />
           <div className="cancelation__flight-help-text">
             <p className="cancelation__flight-help-title">Help center</p>
@@ -609,7 +610,7 @@ const HotelHelp = () => {
           </div>
           <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-help-arrow" width={24} height={24} />
         </Link>
-        <Link href="#" className="cancelation__flight-help-card">
+        <Link href="/contact-us" target="_blank" className="cancelation__flight-help-card">
           <SVGIcon src={Icons.Help} className="cancelation__flight-help-icon" width={24} height={24} />
           <div className="cancelation__flight-help-text">
             <p className="cancelation__flight-help-title">Call Customer care</p>

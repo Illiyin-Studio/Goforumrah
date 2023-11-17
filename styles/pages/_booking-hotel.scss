@@ -1189,6 +1189,12 @@
         flex-direction: column;
         gap: toRem(4);
       }
+
+      @include media-breakpoint-down(lg) {
+        display: grid;
+        grid-template-columns: repeat(1,1fr);
+        gap: toRem(32);
+      }
     }
 
       span {
@@ -1376,7 +1382,8 @@
 
 
 @media screen { 
-  .booking-hotel__invoice-container {
+  #bookingHotelInvoice,
+  #bookingHotelPaymentInvoice {
       opacity: 0;
       position: absolute;
       pointer-events: none;

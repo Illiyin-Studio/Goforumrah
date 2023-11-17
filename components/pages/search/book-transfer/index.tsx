@@ -48,8 +48,10 @@ const SearchBookTransfer = () => {
 
   const [data, setData] = useState<BookTransfer[]>([])
   const [loading, setLoading] = useState<boolean>(false)
+  const [currentPage, setCurrentPage] = useState<number>(1)
+  const [totalPages, setTotalPages] = useState<number>(1);
 
-  const loadBookTransfer = async () => {
+  const loadBookTransfer = async (page) => {
     const savedDateRange = localStorage.getItem('search-book-transfer-date')
     let initialDateRange: Range = JSON.parse(savedDateRange)
 
@@ -67,17 +69,17 @@ const SearchBookTransfer = () => {
     const updatedFilters = {
       price_range: `${filters.price_range[0]}-${filters.price_range[1]}`,
       sort_by: sortByOptions[sortBy].id,
-      ...(filters.passenger !== 0 && {
-        passenger: filters.passenger
+      ...(filters?.passenger !== 0 && {
+        passenger: filters?.passenger
       }),
-      ...(filters.supplier.length && {
-        supplier: filters.supplier
+      ...(filters?.supplier?.length && {
+        supplier: filters?.supplier
       }),
-      ...(filters.car_brand.length && {
-        car_brand: filters.car_brand
+      ...(filters?.car_brand?.length && {
+        car_brand: filters?.car_brand
       }),
-      ...(filters.specification.length && {
-        specification: filters.specification
+      ...(filters?.specification?.length && {
+        specification: filters?.specification
       }),
     }
 
@@ -86,6 +88,7 @@ const SearchBookTransfer = () => {
     const currentDateString = moment().format('YYYY-MM-DD'); // Get the current date in a valid format
     const pickupTime = moment(currentDateString + ' ' + savedPickupTime).format('HH:mm');
     const dropOffTime = moment(currentDateString + ' ' + savedDropOffTime).format('HH:mm');
+
     console.log("pickupTime : ", pickupTime);
     console.log("dropOffTime : ", dropOffTime);
 
@@ -96,37 +99,48 @@ const SearchBookTransfer = () => {
       ...updatedFilters,
     }
 
-    const { ok, error, data } = await callAPI('/car-business-booking/show', 'POST', payload)
+    const { ok, error, data } = await callAPI(`/car-business-booking/show?page=${page}`, 'POST', payload)
 
-    if (ok && data) {
-      const modifiedData = data?.map((car) => ({
-        ...car,
-        checkInDate,
-        checkOutDate,
-        pickupTime,
-        dropOffTime,
-        car_photo_thumbnail: car?.car_photo?.[0]?.photo || carListImage,
-      }))
-      setData(modifiedData)
-    } else {
-      // TODO: Handle the error
+    console.log("data car business show from apis first time: ", data)
+
+    // Calculate the total number of pages based on the total count and items per page
+    const totalCount = data.total; // You can choose any of the data objects; they should have the same total count.
+    const totalPages = Math.ceil(totalCount / 10);
+    // Set the total pages in the state
+    setTotalPages(totalPages);
+
+    try {
+      if (data) {
+        const modifiedData = data?.data?.map((car) => ({
+          ...car,
+          checkInDate,
+          checkOutDate,
+          pickupTime,
+          dropOffTime,
+          car_photo_thumbnail: car?.car_photo?.[0]?.photo || carListImage,
+        }))
+        setData(modifiedData)
+      } else {
+        setLoading(true)
+      }
+    } catch (err) {
+      console.log(err)
     }
-
     setLoading(false)
   }
 
   useEffect(() => {
-    loadBookTransfer()
-  }, [pickup, dropoff, filters, sortBy])
+    loadBookTransfer(currentPage)
+  }, [pickup, dropoff, filters, sortBy, currentPage, totalPages])
 
-  console.log("fetched Car : ", data)
+  console.log("setData fetched Car : ", data)
 
   return (
     <main className="search-transfer">
       <div className="search-transfer__header-form">
         <div className="container">
           <BookTransferBreadCrumb />
-          <BookTransferSearchBar useVariant={true} pickupSearch={pickup} dropOffSearch={dropoff} onSearchChange={() => loadBookTransfer()} />
+          <BookTransferSearchBar useVariant={true} pickupSearch={pickup} dropOffSearch={dropoff} onSearchChange={() => loadBookTransfer(currentPage)} />
           {/* <CarSearchBar /> */}
         </div>
       </div>
@@ -179,30 +193,62 @@ const SearchBookTransfer = () => {
             </div>
             <CarType />
             <div className="search-transfer__content-list">
-            {loading ? (
-              <div className="text-center">Loading...</div>
-            ) : data && data.length ? (
-              data.map(({ id_car_business_fleet, car_brand, edition, address_line, price, quantity, transmission, fuel_type, checkInDate, checkOutDate, pickupTime, dropOffTime, car_photo_thumbnail }, index) => (
-                <CarTransferCard key={index} image={carListImage} name={`${car_brand} ${edition}`} location={address_line} price={`$${price}`} linkURL={`/car/detail?id=${id_car_business_fleet}&checkin=${checkInDate} ${pickupTime}&checkout=${checkOutDate} ${dropOffTime}`}
-                 seats={quantity} transmission={transmission} fuelType={fuel_type} />
-              ))
-            ) : (
-              <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>
-                It seems that there are no cars currently available.
-              </div>
-            )}
+              {loading ? (
+                <div className="text-center">Loading...</div>
+              ) : data && data.length ? (
+                data.map(({ id_car_business_fleet, car_brand, edition, address_line, price, quantity, transmission, fuel_type, checkInDate, checkOutDate, pickupTime, dropOffTime, car_photo_thumbnail, spec_name, spec_total }, index) => (
+                  <CarTransferCard key={index} image={carListImage} name={`${car_brand} ${edition}`} location={address_line} price={`$${price}`} linkURL={`/car/detail?id=${id_car_business_fleet}&checkin=${checkInDate} ${pickupTime}&checkout=${checkOutDate} ${dropOffTime}`}
+                    seats={quantity} transmission={transmission} fuelType={fuel_type} />
+                ))
+              ) : (
+                <div style={{ width: '100%', margin: 'auto', textAlign: 'center' }}>
+                  It seems that there are no cars currently available.
+                </div>
+              )}
+              {/* {Array.isArray(data) && data?.length > 0 ? (
+                data?.map((item, index) => (
+                  <CarTransferCard
+                    key={index}
+                    image={carListImage}
+                    name={`${item.car_brand} ${item.edition}`}
+                    location={item.address_line}
+                    price={`$${item.price}`}
+                    linkURL={`/car/detail?id=${item.id_car_business_fleet}&checkin=${item.checkInDate} ${item.pickupTime}&checkout=${item.checkOutDate} ${item.dropOffTime}`}
+                    seats={item.quantity}
+                    transmission={item.transmission}
+                    fuelType={item.fuel_type}
+                  />
+                ))
+              ) : (
+                <p>No cars available</p>
+              )} */}
             </div>
             <div className="search-transfer__pagination">
               <div className="pagination">
-                <button type="button" className="pagination__button pagination__button--arrow">
+                <button
+                  type="button"
+                  className={`pagination__button pagination__button--arrow ${currentPage === 1 ? 'disabled' : ''}`}
+                  onClick={() => setCurrentPage(currentPage - 1)}
+                  disabled={currentPage === 1}
+                >
                   <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
                 </button>
-                <button type="button" className="pagination__button active">1</button>
-                <button type="button" className="pagination__button">2</button>
-                <button type="button" className="pagination__button">3</button>
-                <button type="button" className="pagination__button">...</button>
-                <button type="button" className="pagination__button">12</button>
-                <button type="button" className="pagination__button pagination__button--arrow">
+                {Array.from({ length: totalPages }, (_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    className={`pagination__button ${i + 1 === currentPage ? 'active' : ''}`}
+                    onClick={() => setCurrentPage(i + 1)}
+                  >
+                    {i + 1}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  className={`pagination__button pagination__button--arrow ${currentPage === totalPages ? 'disabled' : ''}`}
+                  onClick={() => setCurrentPage(currentPage + 1)}
+                  disabled={currentPage === totalPages}
+                >
                   <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
                 </button>
               </div>
@@ -247,8 +293,8 @@ const CarType = () => {
 interface SidebarFilters {
   dropoff: { region: string }[]
   supplier: { id_car_business: number, trading_as: string, fleet_count: number }[]
-  car_brand: { brand_name: string }[]
-  specification: string[]
+  car_brand: { brand_name: string, brand_total: number }[]
+  specification: { spec_name: string, spec_total: number }[]  
 }
 
 const Sidebar = ({ filters, price }: {
@@ -362,7 +408,7 @@ const Sidebar = ({ filters, price }: {
                 <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
               </a>
               <div id="cardBrandFilterCollapse" className="collapse show search-transfer__sidemenu-filter-block">
-                {data.car_brand.map(({ brand_name }, index) => (
+                {data.car_brand.map(({ brand_name, brand_total }, index) => (
                   <div key={index} className="search-transfer__sidemenu-filter-item form-check">
                     <input type="checkbox" id={`sidebar-car_brand-${index}`} className="form-check-input" checked={filters.car_brand.values.includes(brand_name)} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                       const checked = e.target.checked
@@ -372,7 +418,7 @@ const Sidebar = ({ filters, price }: {
                       filters.car_brand.onChange(values)
                     }} />
                     <label htmlFor={`sidebar-car_brand-${index}`} className="form-check-label">{brand_name}</label>
-                    <p className="search-transfer__sidemenu-filter-counter">{124}</p>
+                    <p className="search-transfer__sidemenu-filter-counter">{brand_total}</p>
                   </div>
                 ))}
               </div>
@@ -380,7 +426,7 @@ const Sidebar = ({ filters, price }: {
             <div className="search-transfer__sidemenu-filter-divider"></div>
           </>
         )}
-        {!!data?.specification?.length && (
+        {/* {!!data?.specification?.length && (
           <>
             <div className="search-transfer__sidemenu-filter-block">
               <a className="search-transfer__sidemenu-filter-head" data-bs-toggle="collapse" href="#cardSpesificationFilterCollapse" role="button" aria-expanded="true" aria-controls="cardSpesificationFilterCollapse">
@@ -399,6 +445,32 @@ const Sidebar = ({ filters, price }: {
                     }} />
                     <label htmlFor={`sidebar-specification-${index}`} className="form-check-label">{item}</label>
                     <p className="search-transfer__sidemenu-filter-counter">{124}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="search-transfer__sidemenu-filter-divider"></div>
+          </>
+        )} */}
+        {Array.isArray(data?.specification) && data?.specification.length > 0 && (
+          <>
+            <div className="search-transfer__sidemenu-filter-block">
+              <a className="search-transfer__sidemenu-filter-head" data-bs-toggle="collapse" href="#cardSpesificationFilterCollapse" role="button" aria-expanded="true" aria-controls="cardSpesificationFilterCollapse">
+                <div className="search-transfer__sidemenu-filter-head--title">Car Specifications</div>
+                <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
+              </a>
+              <div id="cardSpesificationFilterCollapse" className="collapse show search-transfer__sidemenu-filter-block">
+                {data?.specification.map((item, index) => (
+                  <div key={index} className="search-transfer__sidemenu-filter-item form-check">
+                    <input type="checkbox" id={`sidebar-specification-${index}`} className="form-check-input" checked={filters.specification.values.includes(item.spec_name)} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                      const checked = e.target.checked;
+                      let values = filters.specification.values;
+                      if (checked) values = !values.includes(item.spec_name) ? [...values, item.spec_name] : values;
+                      else values = values.filter((v) => v !== item.spec_name);
+                      filters.specification.onChange(values);
+                    }} />
+                    <label htmlFor={`sidebar-specification-${index}`} className="form-check-label">{item.spec_name}</label>
+                    <p className="search-transfer__sidemenu-filter-counter">{typeof item === 'string' ? 0 : item.spec_total}</p>
                   </div>
                 ))}
               </div>

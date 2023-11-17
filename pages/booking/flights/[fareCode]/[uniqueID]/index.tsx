@@ -8,9 +8,10 @@ import Layout from '@/components/layout'
 import Navbar from '@/components/layout/navbar'
 import BookingHeader from '@/components/pages/booking/header'
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next'
-import { callMystiflyAPI, callSkyscannerAPI } from '@/lib/axiosHelper'
+import { callAPI, callMystiflyAPI, callSkyscannerAPI } from '@/lib/axiosHelper'
 import moment from 'moment'
 import { useRouter } from 'next/router'
+import { useSession } from 'next-auth/react'
 
 export const getServerSideProps: GetServerSideProps<{
   tripDetails: any
@@ -63,6 +64,7 @@ export default function Page({
   uniqueID
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const router = useRouter()
+  const { data: session } = useSession();
 
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string>()
@@ -104,15 +106,24 @@ export default function Page({
       data: payload
     })
 
-    setLoading(false)
 
     if (ok && response?.Data && response?.Data?.UniqueID && response?.Success) {
-      router.push(router.asPath + '/complete')
+      const { ok, error } = await callAPI('/flight-booking/store', 'POST', {
+        id_customer: session?.user?.id,
+        mfref: response?.Data?.UniqueID
+      }, true)
+
+      if (ok) {
+        router.push(router.asPath + '/complete')
+      } else {
+        setError(error || 'Unknown error')
+      }
     } else {
       setError(response?.Message || error || 'Unknown error')
     }
-  }
 
+    setLoading(false)
+  }
 
   return (
     <Layout>
@@ -150,7 +161,7 @@ export default function Page({
                       <input type="number" name="payment-cardNumber" id="payment-cardNumber" placeholder="0000 0000 0000 0000" />
                     </div>
                     <div className="booking-hotel__payment-block w-100">
-                      <label htmlFor="payment-cardType">Country/Region</label>
+                      <label htmlFor="payment-cardType">Payment Type</label>
                       <select name="payment-cardType" id="payment-cardType" placeholder="Select your card type">
                         <option value="asia">Credit Card</option>
                         <option value="europe">Debit Card</option>

@@ -10,6 +10,8 @@ import moment from 'moment'
 import { callMystiflyAPI, callSkyscannerAPI } from '@/lib/axiosHelper'
 import DropdownMenu from '@/components/elements/dropdownMenu'
 import mystiflyResponseExample from '@/mystifly-response-example.json'
+import airlines from '@/lib/db/airlines.json'
+import LoadingOverlay from '@/components/loadingOverlay/index'
 
 const SearchFlights = () => {
   const MYSTIFLY_PASSENGERS = {
@@ -145,7 +147,8 @@ const SearchFlights = () => {
             cabinClass: segment?.CabinClassType,
             airline: {
               code: segment?.MarketingAirlineCode,
-              flightNumber: segment?.FlightNumber
+              flightNumber: segment?.FlightNumber,
+              name: airlines.find(({ code, name }) => code === segment?.MarketingAirlineCode)?.name || ''
             },
             mealCode: segment?.MealCode
           }
@@ -153,7 +156,7 @@ const SearchFlights = () => {
         const firstLegCarriers = []
         firstLegSegmentsData.map(segment => {
           firstLegCarriers.findIndex(carrier => carrier?.name === segment?.MarketingAirlineCode) === -1 && firstLegCarriers.push({
-            name: segment?.MarketingAirlineCode,
+            name: airlines.find(({ code, name }) => code === segment?.MarketingAirlineCode)?.name || segment?.MarketingAirlineCode || '',
             imageUrl: '',
           })
         })
@@ -180,7 +183,8 @@ const SearchFlights = () => {
             cabinClass: segment?.CabinClassType,
             airline: {
               code: segment?.MarketingAirlineCode,
-              flightNumber: segment?.FlightNumber
+              flightNumber: segment?.FlightNumber,
+              name: airlines.find(({ code, name }) => code === segment?.MarketingAirlineCode)?.name || ''
             },
             mealCode: segment?.MealCode
           }
@@ -287,10 +291,10 @@ const SearchFlights = () => {
       return 0
     }
     if (sortBy === 'fastest') {
-      if ((a?.price?.firstLegDurationInMinutes + a?.price?.secondLegDurationInMinutes) < (b?.price?.firstLegDurationInMinutes + b?.price?.secondLegDurationInMinutes)) {
+      if ((a?.firstLegDurationInMinutes + a?.secondLegDurationInMinutes) < (b?.firstLegDurationInMinutes + b?.secondLegDurationInMinutes)) {
         return -1
       }
-      if ((a?.price?.firstLegDurationInMinutes + a?.price?.secondLegDurationInMinutes) > (b?.price?.firstLegDurationInMinutes + b?.price?.secondLegDurationInMinutes)) {
+      if ((a?.firstLegDurationInMinutes + a?.secondLegDurationInMinutes) > (b?.firstLegDurationInMinutes + b?.secondLegDurationInMinutes)) {
         return 1
       }
       return 0
@@ -299,8 +303,6 @@ const SearchFlights = () => {
   })
 
   const pageCounts = Math.ceil(filteredData.length / itemsPerPage)
-
-  console.log(data);
 
 
   return (
@@ -361,7 +363,7 @@ const SearchFlights = () => {
             )}
             <div className="flight-list">
               {loading ? (
-                <div className="text-center">Loading...</div>
+                <LoadingOverlay />
               ) : (!filteredData.length ? (
                 <div className="text-center">Sorry, there aren't any flights that match your filters.</div>
               ) : filteredData
@@ -397,7 +399,7 @@ const SearchFlights = () => {
                     />
                   )
                 })
-              )}              
+              )}
             </div>
             {(!loading && !!filteredData.length) && (
               <div className="search-hotel__pagination">
@@ -632,6 +634,7 @@ interface FlightCardProps {
       airline: {
         code: string
         flightNumber: string
+        name: string
       }
       mealCode: string
     }[]
@@ -657,6 +660,7 @@ interface FlightCardProps {
       airline: {
         code: string
         flightNumber: string
+        name: string
       }
       mealCode: string
     }[]
@@ -687,7 +691,7 @@ const FlightCard = (props: FlightCardProps) => {
                   <BlurPlaceholderImage src={firstLeg.carriers[0].imageUrl || Images.Placeholder} alt={firstLeg.carriers[0].name} width={160} height={48} />
                 </div>
                 {firstLeg.carriers.length > 1 && (
-                  <div className="fs-sm">{firstLeg.carriers.filter((_, index) => index !== 0).map(({ name }) => ` + ${name}`)}</div>
+                  <div className="fs-sm">{firstLeg.carriers.filter(({ name }, index) => index !== 0 && name !== firstLeg.carriers[0].name).map(({ name }) => ` + ${name}`)}</div>
                 )}
               </div>
             )}
@@ -728,7 +732,7 @@ const FlightCard = (props: FlightCardProps) => {
                     <BlurPlaceholderImage src={props.secondLeg.carriers[0].imageUrl || Images.Placeholder} alt={props.secondLeg.carriers[0].name} width={160} height={48} />
                   </div>
                   {props.secondLeg.carriers.length > 1 && (
-                    <div className="fs-sm">{props.secondLeg.carriers.filter((_, index) => index !== 0).map(({ name }) => ` + ${name}`)}</div>
+                    <div className="fs-sm">{props.secondLeg.carriers.filter(({ name }, index) => index !== 0 && name !== props.secondLeg.carriers[0].name).map(({ name }) => ` + ${name}`)}</div>
                   )}
                 </div>
               )}
@@ -765,12 +769,9 @@ const FlightCard = (props: FlightCardProps) => {
         <div className="flight-card__details" style={{ flex: 'none' }}>
           <div className="flight-card__details-top">
             <div className="flight-card__details-facilities">
-              <SVGIcon src={Icons.Suitcase} width={20} height={20} />
               {(!!firstLeg?.segments.filter(({ mealCode }) => mealCode).length || !!props?.secondLeg?.segments.filter(({ mealCode }) => mealCode).length) && (
                 <SVGIcon src={Icons.ForkKnife} width={20} height={20} />
               )}
-              <SVGIcon src={Icons.WifiHigh} width={20} height={20} />
-              <div>3+</div>
             </div>
             <div className="flight-card__details-price">
               <div>$ {(price.amount / (priceUnits[price.unit] || 1)).toFixed(2)}</div>
@@ -1026,7 +1027,7 @@ const FlightBreadCrumb = () => {
     <div className="search-flight__breadcrumb">
       <Link className="search-flight__breadcrumb--link" href="/">Home</Link>
       <p>/</p>
-      <p className="search-flight__breadcrumb--current">Search Flight</p>      
+      <p className="search-flight__breadcrumb--current">Search Flight</p>
     </div>
   )
 }

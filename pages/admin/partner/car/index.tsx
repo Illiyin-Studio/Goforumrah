@@ -1,68 +1,62 @@
 import Layout from "@/components/layout"
 import AdminLayout from "@/components/admin/layout"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
 import Link from "next/link"
 import axios from "axios"
+import { callAPI } from "@/lib/axiosHelper"
 
 
 export default function PartnerCar() {
   const tabs = {
-    'All': [
-      { id: '01', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '0', lastActive: '2min', linkURL: '#' },
-      { id: '02', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '1', lastActive: '2min', linkURL: '#' },
-      { id: '03', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '0', lastActive: '2min', linkURL: '#' },
-      { id: '04', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '1', lastActive: '2min', linkURL: '#' },
-      { id: '05', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '3', lastActive: '2min', linkURL: '#' },
-      { id: '06', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '2', lastActive: '2min', linkURL: '#' },
-      { id: '07', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '1', lastActive: '2min', linkURL: '#' },
-      { id: '08', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '3', lastActive: '2min', linkURL: '#' },
-    ],
-    'Need Review': [
-      { id: '01', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '0', lastActive: '2min', linkURL: '#' },
-      { id: '02', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '0', lastActive: '2min', linkURL: '#' },
-      { id: '03', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '0', lastActive: '2min', linkURL: '#' },
-      { id: '04', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '0', lastActive: '2min', linkURL: '#' },
-      { id: '05', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '0', lastActive: '2min', linkURL: '#' },
-      { id: '06', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '0', lastActive: '2min', linkURL: '#' },
-      { id: '07', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '0', lastActive: '2min', linkURL: '#' },
-      { id: '08', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '0', lastActive: '2min', linkURL: '#' },
-    ],
-    'Active': [
-      { id: '01', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '1', lastActive: '2min', linkURL: '#' },
-      { id: '02', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '1', lastActive: '2min', linkURL: '#' },
-      { id: '03', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '1', lastActive: '2min', linkURL: '#' },
-      { id: '04', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '1', lastActive: '2min', linkURL: '#' },
-      { id: '05', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '1', lastActive: '2min', linkURL: '#' },
-      { id: '06', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '1', lastActive: '2min', linkURL: '#' },
-      { id: '07', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '1', lastActive: '2min', linkURL: '#' },
-      { id: '08', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '1', lastActive: '2min', linkURL: '#' },
-    ],
-    'Not Active': [
-      { id: '01', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '2', lastActive: '2min', linkURL: '#' },
-      { id: '02', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '2', lastActive: '2min', linkURL: '#' },
-      { id: '03', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '2', lastActive: '2min', linkURL: '#' },
-      { id: '04', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '2', lastActive: '2min', linkURL: '#' },
-      { id: '05', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '2', lastActive: '2min', linkURL: '#' },
-      { id: '06', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '2', lastActive: '2min', linkURL: '#' },
-      { id: '07', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '2', lastActive: '2min', linkURL: '#' },
-      { id: '08', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '2', lastActive: '2min', linkURL: '#' },
-    ],
-    'Declined': [
-      { id: '01', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '3', lastActive: '2min', linkURL: '#' },
-      { id: '02', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '3', lastActive: '2min', linkURL: '#' },
-      { id: '03', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '3', lastActive: '2min', linkURL: '#' },
-      { id: '04', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '3', lastActive: '2min', linkURL: '#' },
-      { id: '05', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '3', lastActive: '2min', linkURL: '#' },
-      { id: '06', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '3', lastActive: '2min', linkURL: '#' },
-      { id: '07', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '3', lastActive: '2min', linkURL: '#' },
-      { id: '08', businessName: 'Big Makkah Hotel', ownerName: 'John Doe', location: 'Riyadh, Saudi Arabia', fleet: '20', status: '3', lastActive: '2min', linkURL: '#' },
-    ]
+    'All': null,
+    'Need Review': 0,
+    'Active': 1,
+    'Not Active': 2,
+    'Declined': 3
   }
+
+  const [dataCarPartner, setDataCarPartner] = useState(null)
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
-  const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
+  const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false)
+  const [filter, setFilter] = useState(4)
+  const [displayFilter, setDisplayFilter] = useState('This Year')
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
+
+  useEffect(() => {
+    const getDataCarPartner = async () => {
+      const {data, ok, error} = await callAPI(`/admin-car-business/car-partner`, 'POST', {"filter": filter, "status": null,}, true)
+      if (error) {
+        console.log(error);
+      }
+      if (data && ok) {
+        setDataCarPartner(data)
+      }
+    }
+    
+    if (dataCarPartner === null) {
+      getDataCarPartner()
+    }
+    setCurrentPage(1)
+  
+  }, [dataCarPartner, filter, selectedTab])  
+
+  const filteredData = selectedTab === 'All' 
+  ? dataCarPartner?.data 
+  : dataCarPartner?.data.filter(item => {
+      if (selectedTab === 'Need Review' || selectedTab === 'Active' || selectedTab === 'Not Active') {
+        return item.status === tabs[selectedTab];
+      } else {
+        return item.status === tabs[selectedTab];
+      }
+    });
+
+  const indexOfLastItem = currentPage * itemsPerPage;
+  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+  const currentItems = filteredData?.slice(indexOfFirstItem, indexOfLastItem);
 
   // Progress Bar
   const [showExportDropdown, setShowExportDropdown] = useState<boolean>(false)
@@ -73,6 +67,19 @@ export default function PartnerCar() {
     });
   }
   // Progress Bar
+
+  const handleFilter = (value) => {
+    if (value !== filter) {
+      setFilter(value);
+  
+      if (value === 1) setDisplayFilter('Today');
+      if (value === 2) setDisplayFilter('This Week');
+      if (value === 3) setDisplayFilter('This Month');
+      if (value === 4) setDisplayFilter('This Year');
+    }
+
+    setShowFilterDropdown(false)
+  }
 
 
   return (
@@ -100,6 +107,7 @@ export default function PartnerCar() {
               <div className="admin-partner__header">
                 <div className="admin-partner__header-split">
                   <div className="admin-partner__header-tab-menu">
+
                     {Object.keys(tabs).map((tab, index) => (
                       <button
                         key={index}
@@ -108,6 +116,7 @@ export default function PartnerCar() {
                         {tab}
                       </button>
                     ))}
+
                   </div>
                   <div className="admin-partner__header-separator"></div>
                   <div className="admin-partner__header-search">
@@ -116,21 +125,24 @@ export default function PartnerCar() {
                   </div>
                 </div>
                 <div className="custom-dropdown">
-                  <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
+                  <div onClick={() => setShowFilterDropdown(true)} className="custom-dropdown-toggle">
                     <SVGIcon src={Icons.Filter} width={20} height={20} />
-                    <div style={{ whiteSpace: "nowrap" }}>This Month</div>
+                    <div style={{ whiteSpace: "nowrap" }}>{displayFilter}</div>
                     <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                   </div>
-                  <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-partner__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
+                  <DropdownMenu show={showFilterDropdown} setShow={setShowFilterDropdown} className="admin-booking-car__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
                     <div className="custom-dropdown-menu__options">
-                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href={'#'} onClick={() => handleFilter(1) } className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         Today
                       </Link>
-                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href={'#'} onClick={() => handleFilter(2) } className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         This Week
                       </Link>
-                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href={'#'} onClick={() => handleFilter(3) } className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         This Month
+                      </Link>
+                      <Link href={'#'} onClick={() => handleFilter(4) } className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                        This Year
                       </Link>
                     </div>
                   </DropdownMenu>
@@ -141,7 +153,7 @@ export default function PartnerCar() {
                   <table className="admin-partner__table w-100">
                     <thead>
                       <tr className="admin-partner__table-list">
-                        <th>No.</th>
+                        <th>Id</th>
                         <th>Business Name</th>
                         <th>Owner Name</th>
                         <th>Location</th>
@@ -152,12 +164,42 @@ export default function PartnerCar() {
                       </tr>
                     </thead>
                     <tbody>
-                      {tabs[selectedTab].map((car, index) => (
+                      {currentItems && currentItems.map((car, index) => (
                         <PartnerList {...car} key={index} />
                       ))}
                     </tbody>
                   </table>
                 </div>
+                <div className="admin-booking-car__pagination">
+                <div className="pagination">
+                  <button
+                    type="button"
+                    className="pagination__button pagination__button--arrow"
+                    onClick={() => setCurrentPage(currentPage - 1)}
+                    disabled={currentPage === 1}
+                  >
+                    <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
+                  </button>
+                  {Array.from({ length: Math.ceil(filteredData?.length / itemsPerPage) }, (_, i) => (
+                    <button
+                      type="button"
+                      className={`pagination__button ${currentPage === i + 1 ? 'active' : ''}`}
+                      key={i}
+                      onClick={() => setCurrentPage(i + 1)}
+                    >
+                      {i + 1}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    className="pagination__button pagination__button--arrow"
+                    onClick={() => setCurrentPage(currentPage + 1)}
+                    disabled={currentPage === Math.ceil(filteredData?.length / itemsPerPage)}
+                  >
+                    <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
+                  </button>
+                </div>
+              </div>
               </div>
             </div>
           </div>
@@ -268,70 +310,139 @@ const ExportModal = () => {
 
 
 const PartnerSummary = () => {
+  const [dataSummary, setDataSummary] = useState(null);
+
+  useEffect(() => {
+    const getDataSummary = async () => {
+      const { data, error, ok } = await callAPI(
+        "/admin-car-business/car-partner-statistic",
+        "GET",
+        {},
+        true
+      );
+      if (error) {
+        console.log(error);
+      }
+      if (ok && data) {
+        setDataSummary(data);
+      }
+    };
+
+    if (!dataSummary) {
+      getDataSummary();
+    }
+  }, [dataSummary]);
+
+
   return (
     <div className="admin-partner__summary">
       <div className="admin-partner__summary-box">
         <div className="admin-partner__summary-row">
           <p className="admin-partner__summary-header-text">Listed Partner</p>
-          <SVGIcon src={Icons.Car} width={20} height={20} className="admin-partner__summary-header-icon" />
+          <SVGIcon
+            src={Icons.Car}
+            width={20}
+            height={20}
+            className="admin-partner__summary-header-icon"
+          />
         </div>
         <div className="admin-partner__summary-row">
-          <p className="admin-partner__summary-content-value">302</p>
+          <p className="admin-partner__summary-content-value">
+            {dataSummary ? dataSummary.listed_partner : "0"}
+          </p>
           <div className="admin-partner__summary-content-recap admin-partner__summary-content-recap--success">
-            <p className="admin-partner__summary-content-recap--text">20%</p>
-            <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-partner__summary-header-icon" />
+            <p className="admin-partner__summary-content-recap--text">
+              {dataSummary ? `${dataSummary.listed_partner_percentage}%` : "0%"}
+            </p>
+            <SVGIcon
+              src={Icons.TrendUp}
+              width={20}
+              height={20}
+              className="admin-partner__summary-header-icon"
+            />
           </div>
         </div>
       </div>
       <div className="admin-partner__summary-box">
         <div className="admin-partner__summary-row">
           <p className="admin-partner__summary-header-text">New Partner</p>
-          <SVGIcon src={Icons.UserPlus} width={20} height={20} className="admin-partner__summary-header-icon" />
+          <SVGIcon
+            src={Icons.UserPlus}
+            width={20}
+            height={20}
+            className="admin-partner__summary-header-icon"
+          />
         </div>
         <div className="admin-partner__summary-row">
-          <p className="admin-partner__summary-content-value">182</p>
+          <p className="admin-partner__summary-content-value">
+            {dataSummary ? dataSummary.new_partner : "0"}
+          </p>
           <div className="admin-partner__summary-content-recap admin-partner__summary-content-recap--success">
-            <p className="admin-partner__summary-content-recap--text">20%</p>
-            <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-partner__summary-header-icon" />
+            <p className="admin-partner__summary-content-recap--text">
+              {dataSummary ? `${dataSummary.new_partner_percentage}%` : "0%"}
+            </p>
+            <SVGIcon
+              src={Icons.TrendUp}
+              width={20}
+              height={20}
+              className="admin-partner__summary-header-icon"
+            />
           </div>
         </div>
       </div>
       <div className="admin-partner__summary-box">
         <div className="admin-partner__summary-row">
           <p className="admin-partner__summary-header-text">Active Partner</p>
-          <SVGIcon src={Icons.UserFocus} width={20} height={20} className="admin-partner__summary-header-icon" />
+          <SVGIcon
+            src={Icons.UserFocus}
+            width={20}
+            height={20}
+            className="admin-partner__summary-header-icon"
+          />
         </div>
         <div className="admin-partner__summary-row">
-          <p className="admin-partner__summary-content-value">200</p>
+          <p className="admin-partner__summary-content-value">
+            {dataSummary ? dataSummary.active_partner : "0"}
+          </p>
           <div className="admin-partner__summary-content-recap admin-partner__summary-content-recap--success">
-            <p className="admin-partner__summary-content-recap--text">20%</p>
-            <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-partner__summary-header-icon" />
+            <p className="admin-partner__summary-content-recap--text">
+              {dataSummary ? `${dataSummary.active_partner_percentage}%` : "0%"}
+            </p>
+            <SVGIcon
+              src={Icons.TrendUp}
+              width={20}
+              height={20}
+              className="admin-partner__summary-header-icon"
+            />
           </div>
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
 interface PartnerListProps {
-  id: string,
-  businessName: string,
-  ownerName: string,
-  location: string,
-  lastActive: string,
-  fleet: string,
-  status: string,
+  id_car_business: number,
+  company_detail: any,
+  firstname: string,
+  car_location: any,
+  car_fleet: any,
+  last_active: string,
+  status: number,
   linkURL: string,
 }
 const PartnerList = (props: PartnerListProps) => {
-  const { id, businessName, ownerName, location, fleet, status, lastActive, linkURL } = props
+  const { id_car_business, company_detail, firstname, car_location, car_fleet, status, last_active, linkURL } = props
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
+  const businessName = company_detail?.company_name
+  const location = car_location?.region
+  const fleet = car_fleet?.length
   return (
     <tr className="admin-partner__table-list">
-      <td>{id}</td>
+      <td>{id_car_business}</td>
       <td>{businessName}</td>
-      <td>{ownerName}</td>
+      <td>{firstname}</td>
       <td>
         <div className="admin-partner__table-list--icon">
           <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="" />
@@ -340,23 +451,23 @@ const PartnerList = (props: PartnerListProps) => {
       </td>
       <td>{fleet}</td>
       <td>
-        {(status === '0') && (
+        {(status === 0) && (
           <div className="admin-partner__table-status admin-partner__table-status--waiting">Need Review</div>
         )}
-        {(status === '1') && (
+        {(status === 1) && (
           <div className="admin-partner__table-status admin-partner__table-status--paid">Active</div>
         )}
-        {(status === '2') && (
+        {(status === 2) && (
           <div className="admin-partner__table-status admin-partner__table-status--ongoing">Not Active</div>
         )}
-        {(status === '3') && (
+        {(status === 3) && (
           <div className="admin-partner__table-status admin-partner__table-status--canceled">Declined</div>
         )}
       </td>
       <td>
         <div className="admin-partner__table-list--icon">
           <SVGIcon src={Icons.CircleTime} width={20} height={20} className="" />
-          {lastActive} ago
+          {last_active} ago
         </div>
       </td>
       <td>
