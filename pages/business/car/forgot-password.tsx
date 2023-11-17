@@ -18,7 +18,7 @@ const ForgotPassword = () => {
     <Layout>
       <Navbar showHelp={true} hideAuthButtons={true} />
       {isLinkSent ? (
-        <CheckInbox />
+        <CheckInbox email={''} />
       ) : (
         <div className="signup-business">
           <div className='container signup-business__container'>
