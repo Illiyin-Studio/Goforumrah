@@ -15,6 +15,7 @@ import { useSession } from 'next-auth/react'
 import { useReactToPrint } from 'react-to-print';
 import logoTextDark from '@/assets/images/logo_text_dark.svg';
 import Image from 'next/image';
+import LoadingOverlay from '@/components/loadingOverlay'
 
 interface HotelRoomProps {
   data: any;
@@ -118,7 +119,7 @@ const BookingHotelDetails = (props) => {
   }, [personalData, hotelData]);
 
   if (personalLoading || hotelLoading) {
-    return <div>Loading...</div>;
+    return <LoadingOverlay />
   }
 
   if (personalError || hotelError) {

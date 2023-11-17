@@ -11,6 +11,7 @@ import { callAPI, callMystiflyAPI } from '@/lib/axiosHelper';
 import moment from 'moment';
 import DropdownMenu from "@/components/elements/dropdownMenu";
 import Link from "next/link";
+import LoadingOverlay from '@/components/loadingOverlay';
 
 const MyBooking = () => {
   const { data: session, status } = useSession();
@@ -237,7 +238,7 @@ const MyBooking = () => {
       <Navbar showCurrency={true} />
       <UserLayout activeMenu='booking' header={{ title: 'Back', url: '/' }}>
         {loading ? (
-          <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">Loading...</div>
+          <LoadingOverlay />
         ) : (!hotelBookings.length ? (
           <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">You don't have any active booking.</div>
         ) : (
