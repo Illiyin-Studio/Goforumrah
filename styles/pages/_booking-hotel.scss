@@ -16,6 +16,11 @@
       display: flex;
       justify-content: space-between;
       gap: toRem(120);
+
+      @include media-breakpoint-down(xl) {
+        flex-direction: column;
+        gap: toRem(48);
+      }
     }
 
     &-title {
@@ -82,6 +87,12 @@
         color: $neutral-primary;
         @extend .fs-base
       }
+
+      @include media-breakpoint-down(xs-3) {
+        display: flex;
+        flex-direction: column;
+        gap: toRem(16);
+      }
     }
   }
 
@@ -91,6 +102,10 @@
     gap: toRem(20);
     padding-top: toRem(40);
     padding-bottom: toRem(80);
+
+    @include media-breakpoint-down(lg) {
+      flex-direction: column;
+    }
   }
 
   &__summary {
@@ -150,6 +165,17 @@
           background: $neutral-separator;
           border-radius: toRem(100);
         }
+
+        @include media-breakpoint-down(sm) {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+      }
+
+      @include media-breakpoint-down(xs-1) {
+        flex-direction: column;
+        gap: toRem(16);
       }
     }
 
@@ -211,6 +237,12 @@
         }
       }
     }
+
+    @include media-breakpoint-down(lg) {
+      min-width: 0;
+      width: 100%;
+    }
+
   }
 
   &__inner {
@@ -218,6 +250,10 @@
     display: flex;
     flex-direction: column;
     gap: toRem(20);
+
+    @include media-breakpoint-down(xs-2) {
+      width: 100%;
+    }
   }
 
   &__card {
@@ -258,6 +294,10 @@
       display: flex;
       justify-content: space-between;
       gap: toRem(20);
+
+      @include media-breakpoint-down(xs-3) {
+        flex-direction: column;
+      }
     }
 
     &-title {
@@ -400,6 +440,7 @@
       flex-direction: column;
       align-items: stretch;
       gap: toRem(8);
+      cursor: pointer;
     }
 
     &-row {
@@ -428,6 +469,10 @@
       &-row {
         display: flex;
         gap: toRem(24);
+
+        @include media-breakpoint-down(xs-3) {
+          flex-direction: column;
+        }
       }
 
       &-block {
@@ -480,6 +525,10 @@
       &-row {
         display: flex;
         gap: toRem(24);
+
+        @include media-breakpoint-down(xs-3) {
+          flex-direction: column;
+        }
       }
 
       &-block {
@@ -592,6 +641,10 @@
     &-row {
       display: flex;
       gap: toRem(24);
+
+      @include media-breakpoint-down(xs-3){
+        flex-direction: column;
+      }
     }
 
     &-input {
@@ -786,6 +839,15 @@
     margin-top: toRem(40);
     margin-bottom: toRem(80);
 
+    &-image {
+      @include media-breakpoint-down(xs-3) {
+        width: 100% !important;
+        img {
+          width: 100% !important;
+        }
+    }
+  }
+
     &-top {
       display: flex;
       align-items: flex-start;
@@ -826,6 +888,15 @@
       &-buttons {
         display: flex;
         gap: toRem(12);
+
+        @include media-breakpoint-down(xs-3) {
+          flex-direction: column;
+          width: 100%;
+        }
+      }
+
+      @include media-breakpoint-down(xs-3) {
+        flex-direction: column;
       }
     }
 
@@ -838,6 +909,11 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: toRem(64);
+
+      @include media-breakpoint-down(xs-3) {
+        flex-direction: column;
+        gap: toRem(48);
+      }
     }
 
     &-content {
@@ -1047,6 +1123,272 @@
     &-details {
       font-weight: $font-weight-base;
     }
+
+    @include media-breakpoint-down(xs-3) {
+      flex-direction: column;
+      gap: toRem(24);
+    }
   }
 
+  &__invoice {
+    display: flex;
+    flex-direction: column;
+    gap: toRem(48);
+    padding: toRem(24);
+    width: 100%;
+  }
+
+  &__invoice-container {
+      display: flex;
+      flex-direction: column;
+      gap: toRem(48);
+      min-height: 100vh;
+  }
+
+  &__invoice-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+
+    &--payment {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+
+      span {
+        font-weight: $font-weight-semibold;
+        color: $neutral-primary;
+        font-size: $font-size-xl;
+      }
+    }
+
+    &--customer {
+      display:flex;
+      justify-content: space-around;
+    
+      span {
+          font-weight: $font-weight-semibold;
+          color: $neutral-primary;
+          font-size: $font-size-xl;
+        }
+    }
+
+    &--top {
+      display: grid;
+      grid-template-columns: 300px auto;
+      gap: toRem(32);
+    }
+
+    &--includes {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: toRem(32);
+
+      &-item {
+        display: flex;
+        flex-direction: column;
+        gap: toRem(4);
+      }
+
+      @include media-breakpoint-down(lg) {
+        display: grid;
+        grid-template-columns: repeat(1,1fr);
+        gap: toRem(32);
+      }
+    }
+
+      span {
+        font-weight: $font-weight-semibold;
+        color: $neutral-primary;
+        font-size: $font-size-xl;
+      }
+
+  }
+
+
+    &__invoice-booking {
+
+      thead {
+        border-bottom: toRem(1) solid $neutral-separator;
+      }
+
+      th {
+        font-size: toRem(14);
+        padding: toRem(16);
+      }
+
+      td {
+        font-size: toRem(20);
+        color: $neutral-primary;
+        padding: toRem(16);
+        font-weight: $font-weight-base;
+      }
+  }
+
+  &__invoice-booking-important {
+    font-weight: $font-weight-semibold;
+    font-style: italic;
+  }
+
+  
+
+  &__invoice-top-header {
+    display: flex;
+    flex-direction: column;
+    gap: toRem(20);
+
+    &--separator {
+      background-color: $neutral-secondary;
+      height: toRem(1);
+    }
+
+    &--row {
+      display: flex;
+      flex-direction: row !important;
+      gap: toRem(8);
+    }
+
+  }
+
+  &__invoice-top-header-label {
+    font-size: $h6-font-size;
+    color: $neutral-primary;
+    font-weight: $font-weight-semibold;
+  }
+
+  &__invoice-top-header-value {
+    font-size: $h3-font-size;
+    color: $neutral-primary;
+    font-weight: $font-weight-bold;
+  }
+
+  &__invoice-top-header-address {
+    display: flex;
+    align-items: center;
+    gap: toRem(4);
+    font-size: $font-size-xl;
+    color: $neutral-primary;
+    font-weight: $font-weight-semibold;
+
+    .react-svg {
+      svg {
+        color: $green-01 !important
+      }
+    }
+  }
+
+  &__invoice-top-header-checkin {
+    font-size: $font-size-xl;
+    color: $neutral-primary;
+    font-weight: $font-weight-semibold;
+
+    &--date {
+      font-size: $h4-font-size !important;
+    }
+
+  }
+
+  &__invoice-top-header-star {
+    display: flex;
+    flex-direction: row;
+    gap: toRem(4);
+    color: $warning-main;
+  }
+
+  &__invoice-top-header-checkin {
+    display: flex;
+    flex-direction: row;
+    gap: toRem(56);
+
+    &--wrap {
+      display: flex;
+      flex-direction: column;
+      gap: toRem(8);
+    }
+  }
+
+  &__invoice-header {
+    background-color: $blue-whale-01;
+    color: $white;
+    padding: toRem(8);
+
+    &--customer {
+      display: flex;
+      justify-content: space-around;
+    }
+  }
+
+  &__invoice-header-title {
+    color: $white;
+    margin-left: toRem(16);
+  }
+
+  &__invoice-footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-top: auto;
+    border-top: toRem(1) solid $neutral-separator;
+
+  }
+
+  &__invoice-footer-top {
+      display: flex;
+      justify-content: space-between;
+      margin-top: auto;
+      border-top: toRem(1) solid $neutral-separator;
+      padding: toRem(24);
+  }
+
+  &__invoice-footer-item {
+    display: flex;
+    flex-direction: column;
+    gap: toRem(8);
+  }
+
+  &__invoice-footer-link {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: toRem(8);
+    color: $green-01 !important;
+
+    a {
+      color: $green-01 !important;
+    }
+
+    span {
+      font-weight: $font-weight-semibold;
+    }
+  }
+
+  &__invoice-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: $primary;
+    color: $white;
+    font-weight: $font-weight-base;
+    padding: toRem(16);
+    font-weight: $font-weight-semibold !important;
+
+    a {
+      color: white;
+      font-weight: $font-weight-semibold !important;
+    }
+  }
+
+}
+
+
+@media screen { 
+  #bookingHotelInvoice,
+  #bookingHotelPaymentInvoice {
+      opacity: 0;
+      position: absolute;
+      pointer-events: none;
+      overflow: hidden;
+      left: 0;
+      z-index: -1;
+  }
 }

@@ -59,9 +59,9 @@ const ResetPassword = (props: IProps) => {
 }
 
 export const getServerSideProps = async ({ query }) => {
-  const { u: email, c: code, t: type } = query
+  const { email, code, type } = query
 
-  if (!email || !code || !type) {
+  if (!email || !code) {
     return {
       redirect: {
         permanent: true,

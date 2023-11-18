@@ -76,13 +76,23 @@
     padding: toRem(72) 0 toRem(32);
     gap: 30px;
   }
+  
   &__showcase-main{
     display: flex;
     gap: toRem(32);
+    @include media-breakpoint-down (lg) {
+      display: contents;
+    }
   }
   &__showcase-main-imagery{
     border-radius: toRem(16);
     object-fit: cover;
+    width: toRem(692);
+    height: toRem(288);
+    @include media-breakpoint-down (lg) {
+      width: 100%;
+    }
+    // width={692} height={288}
   }
   &__showcase-main-content{
     display: flex;
@@ -121,6 +131,13 @@
     position: relative;
     z-index: 1;
     width: 100%;
+    margin-top: toRem(24);
+
+    @include media-breakpoint-down (md) {
+      overflow-x: auto;
+      white-space: nowrap;
+      justify-content: left;
+    }
 
     &::before {
       content: "";
@@ -179,6 +196,10 @@
     padding: toRem(64);
     background: $blue-whale-01;
     border-radius: toRem(20);
+    overflow: hidden;
+    @include media-breakpoint-down (sm) {
+      padding: toRem(32);
+    }
     
   }
   &__cta-text{
@@ -189,6 +210,9 @@
   }
   &__cta-text-title{
     color: $white;
+    @include media-breakpoint-down (sm) {
+      font-size: $h3-font-size;
+    }
   }
   &__cta-text-subtitle{
     font-size: $font-size-xl;
@@ -203,6 +227,110 @@
     z-index: -1;
     right: 0;
     bottom: 0;
+    height: 80%;
+
+    @include media-breakpoint-down (lg) {
+      height: 60%;
+      transform: translateX(toRem(100));
+    }
+    @include media-breakpoint-down (md) {
+      display: none;
+    }
+  }
+
+  // Search Result
+  &__result{
+    padding-top: toRem(68);
+    padding-bottom: toRem(80);
+  }
+  &__result-wrapper{
+    @include flex(column, stretch);
+    gap: toRem(30);
+  }
+  &__result-summary{
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $neutral-primary;
+    padding-bottom: toRem(24);
+    border-bottom: toRem(1) solid $neutral-separator;
+
+    strong{
+      font-weight: $font-weight-bold;
+    }
+  }
+  &__result-card{
+    @include flex(row, stretch);
+    background: $white;
+    border: toRem(1) solid $neutral-light;
+    border-radius: toRem(24);
+
+    @include media-breakpoint-down(md){
+      @include flex(column, stretch);
+    }
+  }
+  &__result-card__thumbnail{
+    border-top-left-radius: toRem(24);
+    border-bottom-left-radius: toRem(24);
+    object-fit: cover;
+    object-position: center;
+    max-width: toRem(247);    
+
+    @include media-breakpoint-down(lg){
+      max-width: toRem(220);
+    }
+    @include media-breakpoint-down(md){
+      max-width: unset;
+      width: 100%;
+      border-bottom-left-radius: unset;
+      border-top-right-radius: toRem(24);
+    }
+  }
+  &__result-card__content{
+    @include flex(row, flex-start);
+    gap: toRem(40);
+    padding: toRem(24);
+    padding-left: toRem(40);    
+
+    @include media-breakpoint-down(lg){
+      gap: toRem(24);
+      padding: toRem(24);
+    }
+    @include media-breakpoint-down(md){
+      flex-direction: column;
+    }
+  }
+  &__result-card__content-inner{
+    @include flex(column, flex-start);
+    gap: toRem(12);    
+  }
+  &__result-card__content-label{
+    @include flex(row, center, center);
+    padding: toRem(4) toRem(12);
+    background: $green-06;
+    border: toRem(1) solid $green-01;
+    border-radius: toRem(30);
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $green-01;
+  }
+  &__result-card__content-title{
+    color: $neutral-primary;
+  }
+  &__result-card__content-description{
+    font-size: $font-size-lg;
+    font-weight: $font-weight-base;
+    color: $neutral-subtle;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 2; /* Number of lines to show */
+    max-height: calc($line-height-font-lg * 2);
+    line-height: $line-height-font-lg;
+  }
+  &__result-card__content-link{
+    white-space: nowrap;
+    color: $green-01;
   }
 }
 
@@ -232,6 +360,14 @@
   &__thumbnail{
     border-radius: toRem(12);
     object-fit: cover;
+    width: toRem(794);
+    height: toRem(412);
+    @include media-breakpoint-down (lg) {
+      width: 100%;
+      height: 60%;
+    }
+
+    // width={794} height={412}
   }
   &__header{
     display: flex;

@@ -143,7 +143,7 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
             </div>
           )}
 
-          <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+          <DropdownMenu className={'search-bar__date-range'} show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
             <DateRange
               months={2}
               direction="horizontal"
@@ -151,14 +151,14 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
               onChange={item => setDateRange(item.selection)}
             />
           </DropdownMenu>
-        </div>        
+        </div>
         <div className={`search-bar__item search-bar__item--grow ${showPassengerDropdown ? 'search-bar__item--active' : ''}`}>
           {useVariant && (
             <div className="search-bar__item-title">Room & Guest</div>
           )}
           <div onClick={() => setShowPassengerDropdown(true)} className={`search-bar__field search-bar__field-bordered ${passengerHasChanged ? 'has-value' : ''} ${useVariant ? 'search-bar__field--variant' : ''}`} style={{ cursor: 'pointer' }}>
             <SVGIcon src={Icons.Users} width={20} height={20} />
-            <div>Room & Guest</div>            
+            <div>Room & Guest</div>
           </div>
           <DropdownMenu show={showPassengerDropdown} setShow={setShowPassengerDropdown} className="search-bar__passenger-dropdown" style={{ marginTop: 36 }}>
             <div className="custom-dropdown-menu__header">
@@ -222,8 +222,8 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
           ) : (
             <Link href="/agent/hotel" className="btn btn-success rounded-pill search-bar__search-button">Search Hotel</Link>
           )}
-        </div>          
-      </div>      
+        </div>
+      </div>
     </div>
   )
 }

@@ -12,6 +12,12 @@
     display: grid;
     gap: toRem(16);
     grid-template-columns: repeat(3, 1fr);
+
+      @include media-breakpoint-down(md) {
+           display: grid;
+          gap: toRem(16);
+          grid-template-columns: repeat(1, 1fr);
+      }
   }
   &__summary-box{
     display: flex;
@@ -58,7 +64,14 @@
     display: flex;
     gap: toRem(24);
     margin-bottom: toRem(24);
+
+    @include media-breakpoint-down(lg) {
+      display: flex;
+      flex-direction: column;
+      gap: toRem(24);
+    }
   }
+
   &__content-split{
     display: flex;
     flex-direction: column;
@@ -144,6 +157,7 @@
   &__customer{
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: toRem(24);
     padding: toRem(24);
     background: $white;
@@ -154,12 +168,20 @@
     justify-content: space-between;
     align-items: center;
     gap: toRem(20);
+  width: 100%;
   }
 
   &__book{
     display: flex;
     align-items: center;
     gap: toRem(32);
+
+      @include media-breakpoint-down(xs-2) {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: toRem(32);
+      }
   }
   &__book-legend{
     display: flex;
@@ -195,6 +217,10 @@
     padding: toRem(20);
     background: $white;
     border-radius: toRem(12);
+
+      @include media-breakpoint-down(lg) {
+        overflow: auto;
+      }
   }
   &__data-table{
     border: none;

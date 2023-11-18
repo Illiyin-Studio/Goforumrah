@@ -7,6 +7,32 @@
     position: relative;
     padding: toRem(40) 0 toRem(124);
     margin-bottom: toRem(44);
+
+    &--hotel{
+      @include media-breakpoint-down(lg){
+        margin-bottom: toRem(180);
+      }
+    }
+    &--flights{
+      @include media-breakpoint-down(lg){
+        margin-bottom: toRem(348);
+      }
+    }
+    &--book-transfer{
+      @include media-breakpoint-down(lg){
+        margin-bottom: toRem(280);
+      }
+    }
+    &--tour-package{
+      @include media-breakpoint-down(lg){
+        margin-bottom: toRem(180);
+      }
+    }
+    &--skyscanner{
+      @include media-breakpoint-down(lg){
+        margin-bottom: toRem(320);
+      }
+    }
   }
 
   &__header-bg {
@@ -53,6 +79,9 @@
 
     .tabs {
       margin-bottom: toRem(88);
+      @include media-breakpoint-down(lg){
+        width: 100%;
+      }
     }
 
     .heading {
@@ -85,7 +114,8 @@
 
     @include media-breakpoint-down(sm){
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
+      margin-top: toRem(56)
     }
 
     .icon {
@@ -105,9 +135,13 @@
 
   // Plan trip section
   &__plan-trip {
+    // @include media-breakpoint-down(lg){
+    //   display: grid;
+    //   grid-template-columns: repeat(2, 1fr);        
+    // }
     .plan-trip {
       @include flex(column, center);
-      text-align: center;
+      text-align: center;      
 
       &__image {
         width: 100%;
@@ -145,6 +179,11 @@
     position: relative;
     z-index: 1;
     width: 100%;
+
+    @include media-breakpoint-down(md){
+      overflow: auto;
+      justify-content: flex-start;
+    }
 
     &::before {
       content: "";

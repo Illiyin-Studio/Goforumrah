@@ -14,6 +14,8 @@ import PhoneInput, { getCountries, getCountryCallingCode, parsePhoneNumber } fro
 import { CountryCode } from 'libphonenumber-js/types'
 import countryLabels from 'react-phone-number-input/locale/en.json'
 import moment from 'moment'
+import LoadingOverlay from '@/components/loadingOverlay/index'
+
 
 interface PersonalData {
   id_customer_personal: number
@@ -164,12 +166,12 @@ const AccountPersonal = () => {
 
   return (
     <Layout>
-      <Navbar showCurrency={true} hideAuthButtons={true} />
+      <Navbar showCurrency={true} />
       <UserLayout hideSidebar={true} header={{ title: 'Account Settings', url: '/user/account' }}>
         <div className="search-hotel__wrapper" style={{ padding: 0 }}>
           <Sidebar activeMenu='personal' />
           {loading ? (
-            <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">Loading...</div>
+            <LoadingOverlay />
           ) : (
             <form className="search-hotel__content" onSubmit={handleSubmit(onSubmit, onSubmit)}>
               <div className="manage-account__card">
@@ -186,9 +188,9 @@ const AccountPersonal = () => {
                         customClasses=''
                         onChange={(e) => setValue('title', e.target.value, { shouldValidate: true })}
                       >
-                        <option value="owner">Owner</option>
-                        <option value="manager">Manager</option>
-                        <option value="member">Member</option>
+                        <option value="" selected disabled>Your title</option>
+                        <option value="Mr">Mr</option>
+                        <option value="Mrs">Mrs</option>
                       </RFHSelect>
                     </div>
                     <div className="manage-account__form-block w-100">

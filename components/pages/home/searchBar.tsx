@@ -10,6 +10,7 @@ import { callAPI, callSkyscannerAPI } from '@/lib/axiosHelper';
 import { useRouter } from 'next/router';
 import { getName } from 'country-list';
 import { FlightSearchList, HotelPassenger } from '@/types/types';
+import useFetch from '@/hooks/useFetch';
 
 interface FlightPassenger {
   adult: number
@@ -23,6 +24,7 @@ interface TourPackagePassenger {
 }
 
 interface HotelSearchBarProps {
+  homepage?: boolean
   useVariant?: boolean
   search?: string
   onSearchChange?: () => void
@@ -31,7 +33,7 @@ interface HotelSearchBarProps {
 
 // Start:: Home Page Search Bar & Each Service Header Search Bar
 export const HotelSearchBar = (props: HotelSearchBarProps) => {
-  const { useVariant, onSearchChange } = props
+  const { useVariant, homepage, onSearchChange } = props
   const router = useRouter()
   const [search, setSearch] = useState<string>(props.search || '')
   const [showSearchDropdown, setShowSearchDropdown] = useState<boolean>(false)
@@ -115,7 +117,7 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
   }, [search])
 
   return (
-    <div className={`search-bar ${useVariant ? 'search-bar--variant' : ''}`}>
+    <div className={`search-bar ${useVariant ? 'search-bar--variant' : ''} ${homepage ? 'search-bar--homepage' : ''}`}>
       <div className={`search-bar__item search-bar__item--grow ${showSearchDropdown ? 'search-bar__item--active' : ''}`}>
         {useVariant && (
           <div className="search-bar__item-title">Destination</div>
@@ -131,7 +133,7 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
             className="search-bar__input"
             placeholder="Where are you going?" />
         </div>
-        <DropdownMenu show={showSearchDropdown} setShow={setShowSearchDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
+        <DropdownMenu show={showSearchDropdown} setShow={setShowSearchDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, maxWidth: 396 }}>
           {search ? (
             <div className="custom-dropdown-menu__options">
               {!!locations.length && locations.map((location, index) => (
@@ -213,11 +215,12 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
           </div>
         )}
 
-        <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+        <DropdownMenu className="search-bar__date-range--homepage" show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
           <DateRange
             months={2}
             direction="horizontal"
             ranges={[dateRange]}
+            minDate={moment().toDate()}
             onChange={item => setDateRange(item.selection)}
           />
         </DropdownMenu>
@@ -298,26 +301,54 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
             pathname: '/search/hotel',
             query: { search }
           })
-        }} className="btn btn-success rounded-pill search-bar__search-button">{useVariant ? 'Change Search' : 'Search Hotel'}</button>
+        }} className="btn btn-success rounded-pill search-bar__search-button">
+          <p className="search-bar__search-button--text">{useVariant ? 'Change Search' : 'Search Hotel'}</p>
+          <SVGIcon src={Icons.Search} width={20} height={20} className="search-bar__search-button--icon" />
+        </button>
       </div>
     </div>
   )
 }
 
-export const FlightSearchBar = () => {
+
+interface FlightSearchBarProps {
+  homepage?: boolean
+  useVariant?: boolean
+  from?: string
+  to?: string
+  onSearchChange?: () => void
+}
+
+export const FlightSearchBar = (props: FlightSearchBarProps) => {
+  const MYSTIFLY_CABIN_CLASSES = {
+    [CabinClasses.Economy]: 'Y',
+    [CabinClasses.PremiumEconomy]: 'S',
+    [CabinClasses.Business]: 'C',
+    [CabinClasses.First]: 'F'
+  }
+
+  const { useVariant, homepage, onSearchChange } = props
+  const router = useRouter()
+
   const [isOneWay, setIsOneWay] = useState<boolean>(false)
 
   const [showFlightFromDropdown, setShowFlightFromDropdown] = useState<boolean>(false)
-  const [flightFrom, setFlightFrom] = useState<string>('')
-  const handleClickFlightFromOption = (flightFrom: string) => {
+  const [flightFromSearch, setFlightFromSearch] = useState<string>('')
+  const [flightFrom, setFlightFrom] = useState<FlightSearchList | null>(null)
+  const [flightFromList, setFlightFromList] = useState<FlightSearchList[]>([])
+  const handleClickFlightFromOption = (flightFrom: FlightSearchList) => {
     setFlightFrom(flightFrom)
+    setFlightFromSearch(`${flightFrom.cityName || flightFrom.name} (${flightFrom.iataCode || flightFrom?.airportInformation?.iataCode})`)
     setShowFlightFromDropdown(false)
   }
 
   const [showFlightToDropdown, setShowFlightToDropdown] = useState<boolean>(false)
-  const [flightTo, setFlightTo] = useState<string>('')
-  const handleClickFlightToOption = (flightTo: string) => {
+  const [flightToSearch, setFlightToSearch] = useState<string>('')
+  const [flightTo, setFlightTo] = useState<FlightSearchList | null>(null)
+  const [flightToList, setFlightToList] = useState<FlightSearchList[]>([])
+  const handleClickFlightToOption = (flightTo: FlightSearchList) => {
     setFlightTo(flightTo)
+    setFlightToSearch(`${flightTo.cityName || flightTo.name} (${flightTo.iataCode || flightTo?.airportInformation?.iataCode})`)
     setShowFlightToDropdown(false)
   }
 
@@ -337,114 +368,205 @@ export const FlightSearchBar = () => {
   })
   const isDateRangeHasChanged = dateRange.startDate.getTime() !== dateRange.endDate.getTime()
 
-  const [departureOnly, setDepartureOnly] = useState<Date>(null)
+  const [departureDate, setDepartureDate] = useState<Date | null>(null)
+
+  useEffect(() => {
+    const delayDebounceFn = setTimeout(async () => {
+      setFlightFromList([])
+
+      const payload = {
+        query: {
+          market: 'US',
+          locale: 'en-US',
+          searchTerm: flightFromSearch
+        }
+      }
+
+      const { ok, data, status } = await callSkyscannerAPI({
+        url: 'https://partners.api.skyscanner.net/apiservices/v3/autosuggest/flights',
+        method: 'POST',
+        data: payload
+      })
+
+      if (ok && data) {
+        if (data?.places) setFlightFromList(data.places as FlightSearchList[])
+      }
+    }, 1000)
+
+    return () => clearTimeout(delayDebounceFn)
+  }, [flightFromSearch])
+
+  useEffect(() => {
+    const delayDebounceFn = setTimeout(async () => {
+      setFlightToList([])
+
+      const payload = {
+        query: {
+          market: 'US',
+          locale: 'en-US',
+          searchTerm: flightToSearch
+        }
+      }
+
+      const { ok, data, status } = await callSkyscannerAPI({
+        url: 'https://partners.api.skyscanner.net/apiservices/v3/autosuggest/flights',
+        method: 'POST',
+        data: payload
+      })
+
+      if (ok && data) {
+        if (data?.places) setFlightToList(data.places as FlightSearchList[])
+      }
+    }, 1000)
+
+    return () => clearTimeout(delayDebounceFn)
+  }, [flightToSearch])
+
+
+  useEffect(() => {
+    // Load saved date
+    const savedDateRange = localStorage.getItem('search-flights-roundtrip-date')
+    let initialDateRange: Range = JSON.parse(savedDateRange)
+
+    if (initialDateRange) {
+      initialDateRange.startDate = new Date(initialDateRange.startDate)
+      initialDateRange.endDate = new Date(initialDateRange.endDate)
+      setDateRange(initialDateRange)
+    }
+
+    const savedDepartureDate = localStorage.getItem('search-flights-departure-date')
+    let initialDepartureDate = savedDepartureDate
+
+    if (initialDepartureDate) {
+      setDepartureDate(new Date(initialDepartureDate))
+    }
+
+    const savedIsOneWay = localStorage.getItem('search-flights-isoneway')
+    let initialIsOneWay = JSON.parse(savedIsOneWay)
+
+    setIsOneWay(initialIsOneWay)
+  }, [])
+
+  useEffect(() => {
+    if (dateRange.startDate.getTime() !== dateRange.endDate.getTime()) {
+      localStorage.setItem('search-flights-roundtrip-date', JSON.stringify(dateRange))
+    }
+  }, [dateRange])
+
+  useEffect(() => {
+    if (departureDate) {
+      localStorage.setItem('search-flights-departure-date', departureDate.toString())
+    }
+  }, [departureDate])
+
+
+  const handleSearch = () => {
+
+    onSearchChange && onSearchChange()
+
+    if (!(((isOneWay && departureDate) || (!isOneWay && isDateRangeHasChanged)) && flightFrom && flightTo)) return
+
+    router.push({
+      pathname: '/search/flights',
+      query: {
+        origin: flightFrom.iataCode || flightFrom?.airportInformation?.iataCode,
+        destination: flightTo.iataCode || flightTo?.airportInformation?.iataCode,
+        ...(isOneWay ? {
+          dyear: departureDate.getFullYear(),
+          dmonth: departureDate.getMonth() + 1,
+          dday: departureDate.getDate()
+        } : {
+          dyear: dateRange.startDate.getFullYear(),
+          dmonth: dateRange.startDate.getMonth() + 1,
+          dday: dateRange.startDate.getDate(),
+          ryear: dateRange.endDate.getFullYear(),
+          rmonth: dateRange.endDate.getMonth() + 1,
+          rday: dateRange.endDate.getDate()
+        }),
+        adt: passenger.adult,
+        chd: passenger.children,
+        inf: passenger.baby,
+        cabin: MYSTIFLY_CABIN_CLASSES[passenger.class],
+      }
+    })
+  }
 
   return (
-    <div className="search-bar">
+    <div className={`search-bar ${homepage ? 'search-bar--homepage' : ''}`}>
       <div className="search-bar__radio-fields">
         <div className="form-check">
-          <input checked={!isOneWay} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setIsOneWay(!e.currentTarget.checked)} className="form-check-input" type="radio" name="flight-search-type" id="flight-search-round-trip" />
+          <input checked={!isOneWay} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+            setIsOneWay(!e.currentTarget.checked)
+            localStorage.setItem('search-skyscanner-isoneway', JSON.stringify(!e.currentTarget.checked))
+          }} className="form-check-input" type="radio" name="flight-search-type" id="flight-search-round-trip" />
           <label className="form-check-label" htmlFor="flight-search-round-trip">
             Round-trip
           </label>
         </div>
         <div className="form-check">
-          <input checked={isOneWay} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setIsOneWay(e.currentTarget.checked)} className="form-check-input" type="radio" name="flight-search-type" id="flight-search-one-way" />
+          <input checked={isOneWay} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+            setIsOneWay(e.currentTarget.checked)
+            localStorage.setItem('search-skyscanner-isoneway', JSON.stringify(e.currentTarget.checked))
+          }} className="form-check-input" type="radio" name="flight-search-type" id="flight-search-one-way" />
           <label className="form-check-label" htmlFor="flight-search-one-way">
             One-way
           </label>
         </div>
       </div>
       <div className={`search-bar__item search-bar__item--grow ${showFlightFromDropdown ? 'search-bar__item--active' : ''}`}>
-        <div className={`search-bar__field ${flightFrom ? 'has-value' : ''}`}>
+        <div className={`search-bar__field ${flightFromSearch ? 'has-value' : ''}`}>
           <SVGIcon src={Icons.AirplaneTakeOff} width={20} height={20} />
           <input
             type="text"
-            value={flightFrom}
-            onChange={(e) => setFlightFrom(e.currentTarget.value)}
+            value={flightFromSearch}
+            onChange={(e) => setFlightFromSearch(e.currentTarget.value)}
             onFocus={() => setShowFlightFromDropdown(true)}
             onClick={() => setShowFlightFromDropdown(true)}
+            onBlur={() => setFlightFromSearch(flightFrom ? `${flightFrom.cityName || flightFrom.name} (${flightFrom.iataCode || flightFrom?.airportInformation?.iataCode})` : '')}
             className="search-bar__input"
             placeholder="Where from?" />
         </div>
         <DropdownMenu show={showFlightFromDropdown} setShow={setShowFlightFromDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
           <div className="custom-dropdown-menu__options">
-            <div onClick={() => { handleClickFlightFromOption('Abha, Saudi Arabia') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Flight} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Abha, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Abha</div>
+            {flightFromList.map((item) => (
+              <div key={item.entityId} onClick={() => { handleClickFlightFromOption(item) }} className="custom-dropdown-menu__option">
+                <SVGIcon src={Icons.Flight} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                <div>
+                  <div className="custom-dropdown-menu__option-title">{[item.cityName || item.name, item.countryName].filter(value => value).join(', ')}</div>
+                  <div className="custom-dropdown-menu__option-description">{[item.iataCode || item?.airportInformation?.iataCode, item.type === 'PLACE_TYPE_CITY' ? `All Airports in ${item.cityName}` : item.name].filter(value => value).join(' - ')}</div>
+                </div>
               </div>
-            </div>
-            <div onClick={() => { handleClickFlightFromOption('Al Baha, Saudi Arabia') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Flight} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Al Baha, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Al Baha</div>
-              </div>
-            </div>
-            <div onClick={() => { handleClickFlightFromOption('Al Kharj, Saudi Arabia') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Flight} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Al Kharj, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Al Kharj</div>
-              </div>
-            </div>
-            <div onClick={() => { handleClickFlightFromOption('Al Ula, Saudi Arabia') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Flight} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Al Ula, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Al Ula</div>
-              </div>
-            </div>
+            ))}
           </div>
         </DropdownMenu>
       </div>
       <div style={{ marginInline: -16, flex: 'none', alignSelf: 'center' }}>
-        <SVGIcon src={Icons.ArrowLeftRight} width={20} height={20} color="#9E9E9E" />
+        <SVGIcon src={isOneWay ? Icons.ArrowRight : Icons.ArrowLeftRight} width={20} height={20} color="#9E9E9E" />
       </div>
       <div className={`search-bar__item search-bar__item--grow ${showFlightToDropdown ? 'search-bar__item--active' : ''}`}>
         <div className={`search-bar__field ${flightTo ? 'has-value' : ''}`}>
           <SVGIcon src={Icons.AirplaneLanding} width={20} height={20} />
           <input
             type="text"
-            value={flightTo}
-            onChange={(e) => setFlightTo(e.currentTarget.value)}
+            value={flightToSearch}
+            onChange={(e) => setFlightToSearch(e.currentTarget.value)}
             onFocus={() => setShowFlightToDropdown(true)}
             onClick={() => setShowFlightToDropdown(true)}
+            onBlur={() => setFlightToSearch(flightTo ? `${flightTo.cityName || flightTo.name} (${flightTo?.airportInformation?.iataCode})` : '')}
             className="search-bar__input"
             placeholder="Where to?" />
         </div>
         <DropdownMenu show={showFlightToDropdown} setShow={setShowFlightToDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
           <div className="custom-dropdown-menu__options">
-            <div onClick={() => { handleClickFlightToOption('Abha, Saudi Arabia') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Flight} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Abha, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Abha</div>
+            {flightToList.map((item) => (
+              <div key={item.entityId} onClick={() => { handleClickFlightToOption(item) }} className="custom-dropdown-menu__option">
+                <SVGIcon src={Icons.Flight} width={20} height={20} className="custom-dropdown-menu__option-icon" />
+                <div>
+                  <div className="custom-dropdown-menu__option-title">{[item.cityName || item.name, item.countryName].filter(value => value).join(', ')}</div>
+                  <div className="custom-dropdown-menu__option-description">{[item.iataCode || item?.airportInformation?.iataCode, item.type === 'PLACE_TYPE_CITY' ? `All Airports in ${item.cityName}` : item.name].filter(value => value).join(' - ')}</div>
+                </div>
               </div>
-            </div>
-            <div onClick={() => { handleClickFlightToOption('Al Baha, Saudi Arabia') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Flight} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Al Baha, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Al Baha</div>
-              </div>
-            </div>
-            <div onClick={() => { handleClickFlightToOption('Al Kharj, Saudi Arabia') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Flight} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Al Kharj, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Al Kharj</div>
-              </div>
-            </div>
-            <div onClick={() => { handleClickFlightToOption('Al Ula, Saudi Arabia') }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Flight} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-              <div>
-                <div className="custom-dropdown-menu__option-title">Al Ula, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Al Ula</div>
-              </div>
-            </div>
+            ))}
           </div>
         </DropdownMenu>
       </div>
@@ -456,11 +578,12 @@ export const FlightSearchBar = () => {
               <SVGIcon src={Icons.Calendar} width={20} height={20} />
               <div>{isDateRangeHasChanged ? moment(dateRange.startDate).format('ddd, MMM DD') : 'Departure'}</div>
             </div>
-            <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+            <DropdownMenu className="search-bar__date-range--homepage" show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
               <DateRange
                 months={2}
                 direction="horizontal"
                 ranges={[dateRange]}
+                minDate={moment().toDate()}
                 onChange={item => setDateRange(item.selection)}
               />
             </DropdownMenu>
@@ -479,16 +602,17 @@ export const FlightSearchBar = () => {
       {isOneWay && (
         <>
           <div className={`search-bar__item ${showDateDropdown ? 'search-bar__item--active' : ''}`}>
-            <div onClick={() => setShowDateDropdown(true)} className={`search-bar__field ${departureOnly ? 'has-value' : ''}`} style={{ cursor: 'pointer' }}>
+            <div onClick={() => setShowDateDropdown(true)} className={`search-bar__field ${departureDate ? 'has-value' : ''}`} style={{ cursor: 'pointer' }}>
               <SVGIcon src={Icons.Calendar} width={20} height={20} />
-              <div>{departureOnly ? moment(departureOnly).format('ddd, MMM DD') : 'Departure'}</div>
+              <div>{departureDate ? moment(departureDate).format('ddd, MMM DD') : 'Departure'}</div>
             </div>
-            <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+            <DropdownMenu className="search-bar__date-range--homepage" show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
               <Calendar
                 months={1}
                 direction="horizontal"
-                date={departureOnly}
-                onChange={date => setDepartureOnly(date)}
+                date={departureDate}
+                minDate={moment().toDate()}
+                onChange={date => setDepartureDate(date)}
               />
             </DropdownMenu>
           </div>
@@ -534,7 +658,7 @@ export const FlightSearchBar = () => {
                   </div>
                   <div className="search-bar__passenger-option-value">{passenger.adult}</div>
                   <div>
-                    <button onClick={() => handleUpdatePassenger({ ...passenger, adult: passenger.adult + 1 })} type="button" className="search-bar__passenger-option-button" disabled={passenger.adult >= 99}>
+                    <button onClick={() => handleUpdatePassenger({ ...passenger, adult: passenger.adult + 1 })} type="button" className="search-bar__passenger-option-button" disabled={passenger.adult >= 8}>
                       <SVGIcon src={Icons.Plus} width={20} height={20} />
                     </button>
                   </div>
@@ -544,7 +668,7 @@ export const FlightSearchBar = () => {
                 <div className="search-bar__passenger-option">
                   <div className="search-bar__passenger-option-type">
                     <div>Children</div>
-                    <div className="search-bar__passenger-option-type-small">Age 2 - 12</div>
+                    <div className="search-bar__passenger-option-type-small">Age 0 - 12</div>
                   </div>
                   <div>
                     <button onClick={() => handleUpdatePassenger({ ...passenger, children: passenger.children - 1 })} type="button" className="search-bar__passenger-option-button" disabled={passenger.children <= 0}>
@@ -553,7 +677,7 @@ export const FlightSearchBar = () => {
                   </div>
                   <div className="search-bar__passenger-option-value">{passenger.children}</div>
                   <div>
-                    <button onClick={() => handleUpdatePassenger({ ...passenger, children: passenger.children + 1 })} type="button" className="search-bar__passenger-option-button" disabled={passenger.children >= 99}>
+                    <button onClick={() => handleUpdatePassenger({ ...passenger, children: passenger.children + 1 })} type="button" className="search-bar__passenger-option-button" disabled={passenger.children >= 8}>
                       <SVGIcon src={Icons.Plus} width={20} height={20} />
                     </button>
                   </div>
@@ -572,7 +696,7 @@ export const FlightSearchBar = () => {
                   </div>
                   <div className="search-bar__passenger-option-value">{passenger.baby}</div>
                   <div>
-                    <button onClick={() => handleUpdatePassenger({ ...passenger, baby: passenger.baby + 1 })} type="button" className="search-bar__passenger-option-button" disabled={passenger.baby >= 99}>
+                    <button onClick={() => handleUpdatePassenger({ ...passenger, baby: passenger.baby + 1 })} type="button" className="search-bar__passenger-option-button" disabled={passenger.baby >= 8}>
                       <SVGIcon src={Icons.Plus} width={20} height={20} />
                     </button>
                   </div>
@@ -597,7 +721,7 @@ export const FlightSearchBar = () => {
         </DropdownMenu>
       </div>
       <div className="search-bar__item">
-        <Link href="/search/flights" className="btn btn-success rounded-pill search-bar__search-button">Search Flight</Link>
+        <button onClick={handleSearch} type="button" className="btn btn-success rounded-pill search-bar__search-button">Search Flight</button>
       </div>
     </div>
   )
@@ -605,6 +729,7 @@ export const FlightSearchBar = () => {
 
 
 interface BookTransferSearchBarProps {
+  homepage?: boolean
   useVariant?: boolean
   pickupSearch?: string
   dropOffSearch?: string
@@ -614,7 +739,7 @@ interface BookTransferSearchBarProps {
 export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
   const times = ['00:00', '00:30', '01:00', '01:30', '02:00', '02:30', '03:00', '03:30', '04:00', '04:30', '05:00', '05:30', '06:00', '06:30', '07:00', '07:30', '08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '12:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30', '22:00', '22:30', '23:00', '23:30']
 
-  const { useVariant, onSearchChange } = props
+  const { useVariant, homepage, onSearchChange } = props
   const router = useRouter()
 
   const [isDifferentLocation, setIsDifferentLocation] = useState<boolean>(false)
@@ -748,7 +873,7 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
   }, [dropOffSearch])
 
   return (
-    <div className={`search-bar ${useVariant ? 'search-bar--variant search-bar--single' : ''}`}>
+    <div className={`search-bar ${useVariant ? 'search-bar--variant search-bar--single' : ''} ${homepage ? 'search-bar--homepage' : ''}`}>
       {useVariant ? (
         <div>
           <div className="search-bar__date-split">
@@ -915,11 +1040,12 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
             </div>
           </div>
 
-          <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+          <DropdownMenu className='search-bar__date-range--homepage' show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
             <DateRange
               months={2}
               direction="horizontal"
               ranges={[dateRange]}
+              minDate={moment().toDate()}
               onChange={item => setDateRange(item.selection)}
             />
           </DropdownMenu>
@@ -1065,11 +1191,12 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
               <SVGIcon src={Icons.Calendar} width={20} height={20} />
               <div>{isDateRangeHasChanged ? moment(dateRange.startDate).format('ddd, MMM DD') : 'Pick-up Date'}</div>
             </div>
-            <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+            <DropdownMenu className='search-bar__date-range--homepage' show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
               <DateRange
                 months={2}
                 direction="horizontal"
                 ranges={[dateRange]}
+                minDate={moment().toDate()}
                 onChange={item => setDateRange(item.selection)}
               />
             </DropdownMenu>
@@ -1128,7 +1255,13 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
   )
 }
 
-export const TourPackageSearchBar = () => {
+interface TourPackageSearchBarProps {
+  homepage?: boolean
+  useVariant?: boolean
+}
+
+export const TourPackageSearchBar = (props: TourPackageSearchBarProps) => {
+  const { useVariant, homepage } = props
   const [showLocationDropdown, setShowLocationDropdown] = useState<boolean>(false)
   const [location, setLocation] = useState<string>('')
   const handleClickLocationOption = (location: string) => {
@@ -1148,7 +1281,7 @@ export const TourPackageSearchBar = () => {
   }
 
   return (
-    <div className="search-bar">
+    <div className={`search-bar ${homepage ? 'search-bar--homepage' : ''}`}>
       <div className={`search-bar__item search-bar__item--grow ${showLocationDropdown ? 'search-bar__item--active' : ''}`}>
         <div className={`search-bar__field ${location ? 'has-value' : ''}`}>
           <SVGIcon src={Icons.Hotel} width={20} height={20} />
@@ -1196,11 +1329,12 @@ export const TourPackageSearchBar = () => {
           <SVGIcon src={Icons.Calendar} width={20} height={20} />
           <div>{date ? moment(date).format('ddd, MMM DD') : 'Date'}</div>
         </div>
-        <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+        <DropdownMenu className='search-bar__date-range--homepage' show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
           <Calendar
             months={1}
             direction="horizontal"
             date={date}
+            minDate={moment().toDate()}
             onChange={date => setDate(date)}
           />
         </DropdownMenu>
@@ -1246,6 +1380,7 @@ export const TourPackageSearchBar = () => {
 
 
 interface SkyscannerSearchBarProps {
+  homepage?: boolean
   useVariant?: boolean
   from?: string
   to?: string
@@ -1253,7 +1388,7 @@ interface SkyscannerSearchBarProps {
 }
 
 export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
-  const { useVariant, onSearchChange } = props
+  const { useVariant, homepage, onSearchChange } = props
   const router = useRouter()
 
   const [isOneWay, setIsOneWay] = useState<boolean>(false)
@@ -1264,7 +1399,7 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
   const [flightFromList, setFlightFromList] = useState<FlightSearchList[]>([])
   const handleClickFlightFromOption = (flightFrom: FlightSearchList) => {
     setFlightFrom(flightFrom)
-    setFlightFromSearch(`${flightFrom.cityName || flightFrom.name} (${flightFrom.iataCode})`)
+    setFlightFromSearch(`${flightFrom.cityName || flightFrom.name} (${flightFrom.iataCode || flightFrom?.airportInformation?.iataCode})`)
     setShowFlightFromDropdown(false)
   }
 
@@ -1274,7 +1409,7 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
   const [flightToList, setFlightToList] = useState<FlightSearchList[]>([])
   const handleClickFlightToOption = (flightTo: FlightSearchList) => {
     setFlightTo(flightTo)
-    setFlightToSearch(`${flightTo.cityName || flightTo.name} (${flightTo.iataCode})`)
+    setFlightToSearch(`${flightTo.cityName || flightTo.name} (${flightTo.iataCode || flightTo?.airportInformation?.iataCode})`)
     setShowFlightToDropdown(false)
   }
 
@@ -1395,8 +1530,8 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
     router.push({
       pathname: '/search/skyscanner',
       query: {
-        origin: flightFrom.iataCode,
-        destination: flightTo.iataCode,
+        origin: flightFrom.iataCode || flightFrom?.airportInformation?.iataCode,
+        destination: flightTo.iataCode || flightTo?.airportInformation?.iataCode,
         ...(isOneWay ? {
           dyear: departureDate.getFullYear(),
           dmonth: departureDate.getMonth() + 1,
@@ -1418,7 +1553,7 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
   }
 
   return (
-    <div className="search-bar">
+    <div className={`search-bar ${homepage ? 'search-bar--homepage' : ''}`}>
       <div className="search-bar__radio-fields">
         <div className="form-check">
           <input checked={!isOneWay} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
@@ -1448,7 +1583,7 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
             onChange={(e) => setFlightFromSearch(e.currentTarget.value)}
             onFocus={() => setShowFlightFromDropdown(true)}
             onClick={() => setShowFlightFromDropdown(true)}
-            // onBlur={() => flightFrom && setFlightFromSearch(`${flightFrom.cityName || flightFrom.name} (${flightFrom.iataCode})`)}
+            onBlur={() => setFlightFromSearch(flightFrom ? `${flightFrom.cityName || flightFrom.name} (${flightFrom?.airportInformation?.iataCode})` : '')}
             className="search-bar__input"
             placeholder="Where from?" />
         </div>
@@ -1458,8 +1593,8 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
               <div key={item.entityId} onClick={() => { handleClickFlightFromOption(item) }} className="custom-dropdown-menu__option">
                 <SVGIcon src={Icons.Flight} width={20} height={20} className="custom-dropdown-menu__option-icon" />
                 <div>
-                  <div className="custom-dropdown-menu__option-title">{item.cityName || item.name}, {item.countryName}</div>
-                  <div className="custom-dropdown-menu__option-description">{item.iataCode} - {item.type === 'PLACE_TYPE_CITY' ? `All Airports in ${item.cityName}` : item.name}</div>
+                  <div className="custom-dropdown-menu__option-title">{[item.cityName || item.name, item.countryName].filter(value => value).join(', ')}</div>
+                  <div className="custom-dropdown-menu__option-description">{[item.iataCode || item?.airportInformation?.iataCode, item.type === 'PLACE_TYPE_CITY' ? `All Airports in ${item.cityName}` : item.name].filter(value => value).join(' - ')}</div>
                 </div>
               </div>
             ))}
@@ -1467,7 +1602,7 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
         </DropdownMenu>
       </div>
       <div style={{ marginInline: -16, flex: 'none', alignSelf: 'center' }}>
-        <SVGIcon src={Icons.ArrowLeftRight} width={20} height={20} color="#9E9E9E" />
+        <SVGIcon src={isOneWay ? Icons.ArrowRight : Icons.ArrowLeftRight} width={20} height={20} color="#9E9E9E" />
       </div>
       <div className={`search-bar__item search-bar__item--grow ${showFlightToDropdown ? 'search-bar__item--active' : ''}`}>
         <div className={`search-bar__field ${flightTo ? 'has-value' : ''}`}>
@@ -1478,6 +1613,7 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
             onChange={(e) => setFlightToSearch(e.currentTarget.value)}
             onFocus={() => setShowFlightToDropdown(true)}
             onClick={() => setShowFlightToDropdown(true)}
+            onBlur={() => setFlightToSearch(flightTo ? `${flightTo.cityName || flightTo.name} (${flightTo?.airportInformation?.iataCode})` : '')}
             className="search-bar__input"
             placeholder="Where to?" />
         </div>
@@ -1487,8 +1623,8 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
               <div key={item.entityId} onClick={() => { handleClickFlightToOption(item) }} className="custom-dropdown-menu__option">
                 <SVGIcon src={Icons.Flight} width={20} height={20} className="custom-dropdown-menu__option-icon" />
                 <div>
-                  <div className="custom-dropdown-menu__option-title">{item.cityName || item.name}, {item.countryName}</div>
-                  <div className="custom-dropdown-menu__option-description">{item.iataCode} - {item.type === 'PLACE_TYPE_CITY' ? `All Airports in ${item.cityName}` : item.name}</div>
+                  <div className="custom-dropdown-menu__option-title">{[item.cityName || item.name, item.countryName].filter(value => value).join(', ')}</div>
+                  <div className="custom-dropdown-menu__option-description">{[item.iataCode || item?.airportInformation?.iataCode, item.type === 'PLACE_TYPE_CITY' ? `All Airports in ${item.cityName}` : item.name].filter(value => value).join(' - ')}</div>
                 </div>
               </div>
             ))}
@@ -1503,11 +1639,12 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
               <SVGIcon src={Icons.Calendar} width={20} height={20} />
               <div>{isDateRangeHasChanged ? moment(dateRange.startDate).format('ddd, MMM DD') : 'Departure'}</div>
             </div>
-            <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+            <DropdownMenu className='search-bar__date-range--homepage' show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
               <DateRange
                 months={2}
                 direction="horizontal"
                 ranges={[dateRange]}
+                minDate={moment().toDate()}
                 onChange={item => setDateRange(item.selection)}
               />
             </DropdownMenu>
@@ -1530,11 +1667,12 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
               <SVGIcon src={Icons.Calendar} width={20} height={20} />
               <div>{departureDate ? moment(departureDate).format('ddd, MMM DD') : 'Departure'}</div>
             </div>
-            <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+            <DropdownMenu className='search-bar__date-range--homepage' show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
               <Calendar
                 months={1}
                 direction="horizontal"
                 date={departureDate}
+                minDate={moment().toDate()}
                 onChange={date => setDepartureDate(date)}
               />
             </DropdownMenu>
@@ -1572,7 +1710,7 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
                 <div className="search-bar__passenger-option">
                   <div className="search-bar__passenger-option-type">
                     <div>Adult</div>
-                    <div className="search-bar__passenger-option-type-small">Age 12+</div>
+                    <div className="search-bar__passenger-option-type-small">Age 16+</div>
                   </div>
                   <div>
                     <button onClick={() => handleUpdatePassenger({ ...passenger, adult: passenger.adult - 1 })} type="button" className="search-bar__passenger-option-button" disabled={passenger.adult <= 1}>
@@ -1768,6 +1906,7 @@ export const CarSearchBar = () => {
             months={2}
             direction="horizontal"
             ranges={[dateRange]}
+            minDate={moment().toDate()}
             onChange={item => setDateRange(item.selection)}
           />
         </DropdownMenu>
@@ -1779,7 +1918,7 @@ export const CarSearchBar = () => {
   )
 }
 
-export const BlogPageSearchBar = () => {
+export const BBlogPageSearchBar = () => {
   return (
     <div className="search-bar">
       <div className="search-bar__item search-bar__item--grow">
@@ -1802,21 +1941,177 @@ export const BlogPageSearchBar = () => {
   )
 }
 
-export const CareerPageSearchBar = () => {
+export const BlogPageSearchBar = ({ search: initialSearch, filter: initialFilter }) => {
+  const [filter, setFilter] = useState(null)
+  const [search, setSearch] = useState(initialSearch || '')
+  const [showSearchDropdown, setShowSearchDropdown] = useState<boolean>(false)
+  const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false)
+  const [selectedFilter, setSelectedFilter] = useState(initialFilter || '')
+  const [autocompleteOptions, setAutocompleteOptions] = useState([]);
+
+  const getAutocompleteOptions = async (inputValue) => {
+    const { data, ok, error } = await callAPI('/blog/show', 'POST');
+    if (ok) {
+      const filteredOptions = data.map(blog => blog.title)
+        .filter(option => option.toLowerCase().includes(inputValue.toLowerCase()));
+      setAutocompleteOptions(filteredOptions);
+    } else {
+      console.error('Error fetching blog titles:', error);
+    }
+  };
+
+  const getFilterData = async () => {
+    const { data, ok, error } = await callAPI('/blog-category/show', 'POST');
+    if (ok) {
+      setFilter(data || [])
+    }
+  }
+
+
+  useEffect(() => {
+    getFilterData()
+  }, [])
+
+  useEffect(() => {
+    getAutocompleteOptions(search);
+  }, [search]);
+
+
+  const handleClickPickupTimeOption = (selectedFilter) => {
+    setSelectedFilter(selectedFilter)
+    setShowFilterDropdown(false)
+  }
+  const handleClickLocationOption = (search: string) => {
+    setSearch(search)
+    setShowSearchDropdown(false)
+  }
+
+  const handleChange = (value) => {
+    setShowSearchDropdown(true)
+    setSearch(value)
+    getAutocompleteOptions(value);
+  }
+
   return (
-    <div className="search-bar">
-      <div className="search-bar__item search-bar__item--grow">
-        <div className="search-bar__field">
+    <div className="search-bar search-bar--homepage">
+      <div className={`search-bar__item search-bar__item--grow ${showSearchDropdown ? 'search-bar__item--active' : ''}`}>
+        <div className={`search-bar__field ${search ? 'has-value' : ''} `}>
           <SVGIcon src={Icons.Search} width={20} height={20} />
-          <input className="career__search-bar-input" type="text" placeholder="Search for jobs by title or keyboard" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => handleChange(e.target.value)}
+            className="search-bar__input"
+            placeholder="Search your articles" />
         </div>
+        <DropdownMenu show={showSearchDropdown} setShow={setShowSearchDropdown} className="search-bar__location-dropdown--blog" style={{ marginTop: 24, width: 396 }}>
+          <div className="custom-dropdown-menu__header">
+            <div className="custom-dropdown-menu__title">Popular Blog</div>
+          </div>
+          <div className="custom-dropdown-menu__options">
+            {autocompleteOptions.map((option, index) => (
+              <div key={index} onClick={() => handleClickLocationOption(option)} className="custom-dropdown-menu__option">
+                <SVGIcon src={Icons.Search} width={16} height={16} />
+                <div className="custom-dropdown-menu__option-title">{option}</div>
+              </div>
+            ))}
+          </div>
+        </DropdownMenu>
       </div>
       <div className="search-bar__separator"></div>
-      <div className="search-bar__item">
-        <div className="search-bar__field">
-          <SVGIcon src={Icons.MapPinOutline} width={20} height={20} />
-          <div>Location</div>
+      <div className={`search-bar__item ${showFilterDropdown ? 'search-bar__item--active' : ''}`}>
+
+        <div onClick={() => setShowFilterDropdown(true)} className={`search-bar__field ${selectedFilter ? 'has-value' : ''} `} style={{ cursor: 'pointer', marginLeft: 8 }}>
+          <SVGIcon src={Icons.Filter} width={20} height={20} />
+          <div>{selectedFilter || 'Filter'}</div>
         </div>
+        <DropdownMenu show={showFilterDropdown} setShow={setShowFilterDropdown} style={{ marginTop: 36 }}>
+          <div className="custom-dropdown-menu__options">
+            {filter && filter.map((value, index) => (
+              <div key={index} onClick={() => { handleClickPickupTimeOption(value.name) }} className="custom-dropdown-menu__option">
+                <SVGIcon src={Icons.Filter} width={16} height={16} />
+                <div className="custom-dropdown-menu__option-title">{value.name}</div>
+              </div>
+            ))}
+          </div>
+        </DropdownMenu>
+      </div>
+      <div className="search-bar__item">
+        <Link href={`/blog/result?search=${search}&filter=${selectedFilter}`} className="btn btn-success rounded-pill search-bar__search-button">Search Blogs</Link>
+      </div>
+    </div>
+  )
+}
+
+export const CareerPageSearchBar = () => {
+  const jobLocation = ['Dubai, UAE', 'Istanbul, Turkey', 'Singapore, Singapore', 'Mumbai, India', 'Sydney, Australia', 'London, UK', 'Amsterdam, Netherland']
+  const [search, setSearch] = useState<string>('')
+  const [showSearchDropdown, setShowSearchDropdown] = useState<boolean>(false)
+  const [showJobLocationDropdown, setShowJobLocationDropdown] = useState<boolean>(false)
+  const [pickupTime, setPickupTime] = useState<string>('')
+  const handleClickPickupTimeOption = (pickupTime: string) => {
+    setPickupTime(pickupTime)
+    setShowJobLocationDropdown(false)
+  }
+  const handleClickLocationOption = (search: string) => {
+    setSearch(search)
+    setShowSearchDropdown(false)
+  }
+  return (
+    <div className="search-bar search-bar--homepage">
+      <div className={`search-bar__item search-bar__item--grow ${showSearchDropdown ? 'search-bar__item--active' : ''}`}>
+        <div className={`search-bar__field ${search ? 'has-value' : ''} `}>
+          <SVGIcon src={Icons.Search} width={20} height={20} />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.currentTarget.value)}
+            onFocus={() => setShowSearchDropdown(true)}
+            onClick={() => setShowSearchDropdown(true)}
+            className="search-bar__input"
+            placeholder="Search for jobs by title or keyboard" />
+        </div>
+        <DropdownMenu show={showSearchDropdown} setShow={setShowSearchDropdown} className="search-bar__location-dropdown" style={{ marginTop: 24, width: 396 }}>
+          <div className="custom-dropdown-menu__header">
+            <div className="custom-dropdown-menu__title">Popular Jobs</div>
+          </div>
+          <div className="custom-dropdown-menu__options">
+            <div onClick={() => { handleClickLocationOption('Software Engineer') }} className="custom-dropdown-menu__option">
+              <div>
+                <div className="custom-dropdown-menu__option-title">Software Engineer</div>
+                <div className="custom-dropdown-menu__option-description">Microsoft - Technology</div>
+              </div>
+            </div>
+            <div onClick={() => { handleClickLocationOption('Customer Support') }} className="custom-dropdown-menu__option">
+              <div>
+                <div className="custom-dropdown-menu__option-title">Customer Support</div>
+                <div className="custom-dropdown-menu__option-description">Netflix - Entertainment</div>
+              </div>
+            </div>
+            <div onClick={() => { handleClickLocationOption('Sales Associate') }} className="custom-dropdown-menu__option">
+              <div>
+                <div className="custom-dropdown-menu__option-title">Sales Associate</div>
+                <div className="custom-dropdown-menu__option-description">Coca-Cola - Beverage</div>
+              </div>
+            </div>
+          </div>
+        </DropdownMenu>
+      </div>
+      <div className="search-bar__separator"></div>
+      <div className={`search-bar__item ${showJobLocationDropdown ? 'search-bar__item--active' : ''}`}>
+        <div onClick={() => setShowJobLocationDropdown(true)} className={`search-bar__field ${pickupTime ? 'has-value' : ''} `} style={{ cursor: 'pointer' }}>
+          <SVGIcon src={Icons.MapPinOutline} width={20} height={20} />
+          <div>{pickupTime || 'Location'}</div>
+        </div>
+        <DropdownMenu show={showJobLocationDropdown} setShow={setShowJobLocationDropdown} style={{ marginTop: 36 }}>
+          <div className="custom-dropdown-menu__options">
+            {jobLocation.map((value, index) => (
+              <div key={index} onClick={() => { handleClickPickupTimeOption(value) }} className="custom-dropdown-menu__option">
+                <div className="custom-dropdown-menu__option-title">{value}</div>
+              </div>
+            ))}
+          </div>
+        </DropdownMenu>
       </div>
       <div className="search-bar__item">
         <button className="btn btn-success rounded-pill search-bar__search-button">Search Jobs</button>

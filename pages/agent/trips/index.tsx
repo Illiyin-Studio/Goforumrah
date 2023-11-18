@@ -64,9 +64,11 @@ const Home = (props: IProps) => {
     router.push({ pathname: '/agent/trips', query: (service !== AgentServices.Hotel && { search: service }) })
   }, [service])
 
+  // console.log([service]);
+
   return (
     <Layout>
-      <AgentNavbar />      
+      <AgentNavbar />
       <main className="agent">
         <Header
           title={header[service].title}
@@ -104,6 +106,20 @@ const BannerSection = (props: { service: AgentServices }) => {
       title: 'Keep calm with health protocol',
       description: 'Get the advice you need. Check the latest COVID-19 restrictions before you travel.',
       icon: Icons.FaceMask,
+      linkText: 'Learn More',
+      linkURL: '#'
+    },
+    [AgentServices.Flights]: {
+      title: 'Select your preferred seat.',
+      description: "Don't miss out on your next adventure. Book now and soar the skies!",
+      icon: Icons.Flight,
+      linkText: 'Learn More',
+      linkURL: '#'
+    },
+    [AgentServices.TourPackage]: {
+      title: 'Discover the world with our all-inclusive tour packages.',
+      description: 'Explore iconic destinations, savor local cuisine, and create unforgettable memories. Your adventure starts here, book now!',
+      icon: Icons.SunHorizon,
       linkText: 'Learn More',
       linkURL: '#'
     },

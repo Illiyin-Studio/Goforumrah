@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Link from 'next/link';
 import logoText from '@/assets/images/logo_text.svg';
 import logoTextDark from '@/assets/images/logo_text_dark.svg';
@@ -12,6 +12,8 @@ import CreateAccountModal from '../modals/createAccount';
 import LoginModal from '../modals/login';
 import { signOut, useSession } from 'next-auth/react';
 import AuthModal from '../modals/auth';
+import useFetch from '@/hooks/useFetch';
+import { callAPI } from '@/lib/axiosHelper';
 
 interface IProps {
   children?: React.ReactNode
@@ -29,16 +31,38 @@ interface IProps {
 const Navbar = (props: IProps) => {
   const router = useRouter()
   const { data, status } = useSession()
-  const isAuthenticated = status !== 'loading' && status === 'authenticated'
-  const isNotAuthenticated = status !== 'loading' && status === 'unauthenticated'
+  const { asPath } = useRouter();
+
+  const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'customer'
+  const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'customer')
   const { selectedServiceTab, showCurrency, showHelp, showSearch, showNotification, hideAuthButtons, loggedIn, lightMode } = props
   // const [loggedIn, setLoggedIn] = useState(false)
   const [showRatingDropdown, setShowRatingDropdown] = useState<boolean>(false)
 
+  const [profile, setProfile] = useState<any>(null)
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      (async () => {
+        const { data: profile } = isAuthenticated && await callAPI('/customer/personal/show', 'POST', { id_customer: data?.user.id }, true)
+        setProfile(profile)
+      })()
+    }
+  }, [isAuthenticated])
+
+
   return (
     <nav className={`navbar navbar-expand-lg ${lightMode ? 'navbar--light' : ''}`}>
       <div className="container container--navbar">
-        <Link className="navbar-brand" href="/">
+        <Link className="navbar-brand" href={
+          asPath.startsWith('/business/car')
+            ? (
+              '/business/car'
+            ) : asPath.startsWith('/business/hotel') ? (
+              '/business/hotel'
+            ) : (
+              '/' 
+            )}>
           {lightMode && (
             <Image src={logoTextDark} alt="GoForUmrah" height={26} />
           )}
@@ -53,7 +77,7 @@ const Navbar = (props: IProps) => {
           </div>
         )}
         {selectedServiceTab && (
-          <div className="navbar-services">
+          <div className="navbar-services navbar-services-tab">
             <ServiceTabs selected={selectedServiceTab} onChange={(selected) => router.push('/search/' + selected)} />
           </div>
         )}
@@ -93,15 +117,15 @@ const Navbar = (props: IProps) => {
               </>
             )}
 
-            {isNotAuthenticated && (
+            {(isNotAuthenticated && !hideAuthButtons) && (
               <>
                 <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>
-                <button type="button" className="btn btn-sm btn-outline-success text-white" data-bs-toggle="modal" data-bs-target="#auth-modal">Login</button>
+                <button type="button" className="btn btn-sm btn-outline-success text-white" data-bs-toggle="modal" data-bs-target="#auth-modal" id='auth-login-button'>Login</button>
                 <button type="button" className="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#auth-modal">Register</button>
               </>
             )}
 
-            {isAuthenticated && (
+            {(isAuthenticated && !hideAuthButtons) && (
               <>
                 <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>
                 <Link className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark' : ''}`} href="#">
@@ -120,10 +144,10 @@ const Navbar = (props: IProps) => {
                         <SVGIcon src={Icons.User} width={20} height={20} />
                       </div>
                       <div className="navbar__dropdown-text">
-                        <p className="navbar__dropdown-text-name">{data?.user.name}</p>
-                        <p className="navbar__dropdown-text-email">{data?.user.email}</p>
+                        <p className="navbar__dropdown-text-name">{profile?.fullname || ''}</p>
+                        <p className="navbar__dropdown-text-email">{profile?.email || data?.user.email || ''}</p>
                       </div>
-                      <Link className="navbar__dropdown-edit" href="#">
+                      <Link className="navbar__dropdown-edit" href="/user/account/personal">
                         <SVGIcon src={Icons.Pencil} height={20} width={20} />
                       </Link>
                     </div>

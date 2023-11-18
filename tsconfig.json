@@ -27,7 +27,7 @@
     "**/*.ts",
     "**/*.tsx", 
     ".next/types/**/*.ts"
-  ],
+, "pages/business/hotel/registration/layout"  ],
   "exclude": [
     "node_modules"
   ]

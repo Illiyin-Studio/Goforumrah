@@ -25,9 +25,74 @@ export const RFHInput = ({ register, error, success, info, customClasses, ...pro
 
         {isPasswordField && (
           <div onClick={() => setOpen(prevState => !prevState)} className="form-control-icon">
-            <SVGIcon src={open ? Icons.Eye /* Icons.EyeSlash */ : Icons.Eye} width={20} height={20} />
+            <SVGIcon src={open ? Icons.EyeSlash : Icons.Eye} width={20} height={20} />
           </div>
         )}
+      </div>
+
+      {error ? (
+        <div className="form-control-message form-control-message--error">{error}</div>
+      ) : (success ? (
+        <div className="form-control-message form-control-message--success">{success}</div>
+      ) : (info && (
+        <div className="form-control-message">{info}</div>
+      )))}
+    </div>
+  )
+}
+
+interface RFHSelectAndInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  selectValue: any
+  selectOnChange: (e: React.ChangeEvent<HTMLSelectElement>) => void
+  selectOptions: { value: any, label: any }[]
+  register?: UseFormRegisterReturn
+  error?: string
+  success?: string
+  info?: string
+  customClasses?: string
+}
+
+export const RFHSelectAndInput = ({ selectValue, selectOnChange, selectOptions, register, error, success, info, customClasses, ...props }: RFHSelectAndInputProps) => {
+  return (
+    <div className="form-control-wrapper">
+      <div className={`form-control-field form-control-select-and-input ${error ? 'form-control-field--error' : (success ? 'form-control-field--success' : '')}`}>
+        <div className="form-control-select">
+          <select
+            value={selectValue}
+            onChange={selectOnChange}>
+            {selectOptions.map(({ value, label }, index) => (
+              <option data-test={`${register?.name || 'select'}-option-${index}`} key={`${register.name}-option-${index}`} value={value}>{label}</option>
+            ))}
+          </select>
+          <div className={`form-control-selected ${selectValue ? 'has-value' : ''}`}>{selectValue}</div>
+        </div>
+        <input {...props} {...register} className={`${customClasses !== undefined ? customClasses : 'form-control'}`} />
+      </div>
+
+      {error ? (
+        <div className="form-control-message form-control-message--error">{error}</div>
+      ) : (success ? (
+        <div className="form-control-message form-control-message--success">{success}</div>
+      ) : (info && (
+        <div className="form-control-message">{info}</div>
+      )))}
+    </div>
+  )
+}
+
+interface RFHTextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
+  register?: UseFormRegisterReturn
+  error?: string
+  success?: string
+  info?: string
+  customClasses?: string
+}
+
+export const RFHTextarea = ({ register, error, success, info, customClasses, ...props }: RFHTextareaProps) => {
+  return (
+    <div className="form-control-wrapper">
+      <div className={`form-control-field ${error ? 'form-control-field--error' : (success ? 'form-control-field--success' : '')}`}>
+        <textarea {...props} {...register} className={`${customClasses !== undefined ? customClasses : 'form-control'}`} />
       </div>
 
       {error ? (
@@ -53,7 +118,7 @@ interface RFHSelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
 export const RFHSelect = ({ register, error, success, info, customClasses, children, ...props }: RFHSelectProps) => {
   return (
     <div className="form-control-wrapper">
-      <div className={`form-control-field ${error ? 'form-control-field--error' : (success ? 'form-control-field--success' : '')}`}>
+      <div className={`form-control-field form-control-field--has-icon ${error ? 'form-control-field--error' : (success ? 'form-control-field--success' : '')}`}>
         <select {...props} {...register} className={`${customClasses !== undefined ? customClasses : 'form-control'}`} >
           {children}
         </select>

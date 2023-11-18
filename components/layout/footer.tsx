@@ -16,9 +16,9 @@ const handleSubscribe = (e: React.FormEvent<HTMLFormElement>) => {
 const Footer = (props: IProps) => {
   return (
     <footer className="footer">
-      <div className="container">
-        <div className="row gx-4">
-          <div className="col">
+      <div className="container footer-container">
+        <div className="row gx-4 footer-content-top ">
+          <div className="col-4 col-md">
             <div className="footer-menu">
               <h5 className="footer-menu__title">Explore</h5>
               <div className="footer-menu__links">
@@ -30,7 +30,7 @@ const Footer = (props: IProps) => {
               </div>
             </div>
           </div>
-          <div className="col">
+          <div className="col-4 col-md">
             <div className="footer-menu">
               <h5 className="footer-menu__title">About Us</h5>
               <div className="footer-menu__links">
@@ -42,7 +42,7 @@ const Footer = (props: IProps) => {
               </div>
             </div>
           </div>
-          <div className="col">
+          <div className="col-4 col-md">
             <div className="footer-menu">
               <h5 className="footer-menu__title">Helps</h5>
               <div className="footer-menu__links">
@@ -52,8 +52,9 @@ const Footer = (props: IProps) => {
               </div>
             </div>
           </div>
-          <div className="col-5">
-            <div className="footer-menu">
+          <div className='footer-content-top--separator'></div>
+          <div className="col col-md-5">
+            <div className="footer-menu subscribe-wrap">
               <h5 className="footer-menu__title">Join Our Newsletter</h5>
               <div>
                 <div>Sign up and we'll send the best deals to you</div>
@@ -65,7 +66,6 @@ const Footer = (props: IProps) => {
             </div>
           </div>
         </div>
-
         <div className="footer-content-middle">
           <div>
             <div className="footer-brand">
@@ -88,7 +88,6 @@ const Footer = (props: IProps) => {
             </Link>
           </div>
         </div>
-
         <div className="footer-content-bottom">
           <Link href="#">How the site works</Link>
           <Link href="#">Cookie consent</Link>

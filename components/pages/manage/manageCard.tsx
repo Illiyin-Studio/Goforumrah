@@ -13,6 +13,7 @@ interface ManageCardProps {
     name?: string,
   },
   tenant?: string,
+  tenantImage?: string,
   location?: string,
   desc: {
     date?: string,
@@ -24,14 +25,15 @@ interface ManageCardProps {
   orderId: string,
   status: string,
   linkURL: string,
+  id_booking?: number,
 }
 
 const ManageCard = (props: ManageCardProps) => {
-  const { type, image, tenant, name, linkURL, location, desc, orderId, status } = props
-
+  const { type, image, tenantImage, tenant, name, linkURL, location, desc, orderId, status, id_booking } = props
+  console.log(props)
   return (
     <div className="manage__card">
-      <BlurPlaceholderImage className="manage__card-image" src={image} alt="Booking Image" width={220} height={220} />
+      <BlurPlaceholderImage className="manage__card-image" src={image} alt="Booking Image" width={220} height={240} />
       <div className="manage__card-content">
         <div className="manage__card-header">
           <div className="manage__card-header-type">
@@ -96,8 +98,14 @@ const ManageCard = (props: ManageCardProps) => {
           {status === 'completed' && (
             <div className="manage__card-status manage__card-status--checkin">Completed</div>
           )}
-          {!['check-in', 'confirm', 'completed'].includes(status) && (
-            <div className="manage__card-status manage__card-status--confirm">{status}</div>
+          {status === 'Cancelled' && (
+            <div className="manage__card-status manage__card-status--cancelled">Cancelled</div>
+          )}
+          {status === 'Payment Needed' && (
+            <div className="manage__card-status manage__card-status--confirm">Payment Needed</div>
+          )}
+          {!['check-in', 'confirm', 'completed', 'Cancelled', 'Payment Needed'].includes(status) && (
+            <div className="manage__card-status manage__card-status--warning">{status}</div>
           )}
         </div>
         <div className="manage__card-desc">
@@ -149,7 +157,7 @@ const ManageCard = (props: ManageCardProps) => {
             {type === Services.BookTransfer && (
               <>
                 <div className="manage__card-desc-tenant">
-                  <BlurPlaceholderImage alt="Tenant Logo" className="manage__card-desc-tenant--icon" src={Images.Placeholder} width={24} height={24} />
+                  <BlurPlaceholderImage alt="Tenant Logo" className="manage__card-desc-tenant--icon" src={tenantImage || Images.Placeholder} width={24} height={24} />
                   <p>{tenant}</p>
                 </div>
                 <div className="manage__card-desc-detail">
@@ -169,7 +177,8 @@ const ManageCard = (props: ManageCardProps) => {
               </>
             )}
           </div>
-          <Link className="manage__card-desc-link" href={`/user/booking/${type}/test?status=${status}`}>See details</Link>
+          {/* //TODO: Please change the url with linkURL prop */}
+          <Link className="manage__card-desc-link" href={`/user/booking/${type}/${id_booking}`}>See details</Link>
         </div>
       </div>
     </div>

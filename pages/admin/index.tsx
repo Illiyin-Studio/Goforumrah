@@ -2,12 +2,13 @@ import { useState } from "react"
 import Link from "next/link"
 import Layout from "@/components/layout"
 import AdminLayout from "@/components/admin/layout"
+import DropdownMenu from "@/components/elements/dropdownMenu"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
-import { Chart as ChartJS, ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend, ScriptableContext} from "chart.js";
+import { Chart as ChartJS, ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend, ScriptableContext } from "chart.js";
 import { Bar, Line } from "react-chartjs-2";
 
-ChartJS.register( ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend);
+ChartJS.register(ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend);
 
 export const options = {
   elements: {
@@ -24,7 +25,7 @@ export const options = {
         display: false
       }
     },
-    y:{
+    y: {
       ticks: {
         stepSize: 100
       }
@@ -33,37 +34,37 @@ export const options = {
   plugins: {
     legend: { display: false },
     title: { display: false },
-    tooltip: { enabled: false },    
+    tooltip: { enabled: false },
   }
 };
-export const earningOptions = {  
-  maintainAspectRatio: false,  
+export const earningOptions = {
+  maintainAspectRatio: false,
   responsive: true,
   scales: {
     x: {
-      grid: {display: false}
+      grid: { display: false }
     },
-    y:{
-      ticks: {stepSize: 500}
+    y: {
+      ticks: { stepSize: 500 }
     }
   },
   plugins: {
     legend: { display: false },
     title: { display: false },
-    tooltip: { enabled: false },    
+    tooltip: { enabled: false },
   }
 };
 
-const getChartData = () => {  
-  return{
-    labels : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+const getChartData = () => {
+  return {
+    labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     datasets: [
       {
         fill: true,
-        label: "Sales",        
+        label: "Sales",
         data: [80, 600, 400, 550, 400, 650],
-        borderColor: 'rgba(28, 183, 141, 0.4',       
-        borderWidth: 1, 
+        borderColor: 'rgba(28, 183, 141, 0.4',
+        borderWidth: 1,
         backgroundColor: (context: ScriptableContext<"line">) => {
           const ctx = context.chart.ctx;
           const gradient = ctx.createLinearGradient(0, 0, 0, 200);
@@ -80,8 +81,8 @@ const getChartData = () => {
         pointRadius: 4,
         pointHoverRadius: 5
       },
-    ],    
-  }  
+    ],
+  }
 }
 
 const labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -117,7 +118,7 @@ export const dataPage = {
       data: [350, 150, 320, 240, 100, 250, 50, 290, 310, 190, 110, 290],
       backgroundColor: "#1CB78D",
       barThickness: 10
-    },    
+    },
   ]
 };
 
@@ -144,7 +145,7 @@ const DashboardContent = () => {
   const [selectedTab, setSelectedTab] = useState<String>(Object.keys(tabs)[0])
   const [selectedTabOverview, setSelectedTabOverview] = useState<String>(Object.keys(tabs)[0])
 
-  return(
+  return (
     <>
       <div className="dashboard__summary">
         <div className="dashboard__summary-box">
@@ -211,7 +212,7 @@ const DashboardContent = () => {
                 {Object.keys(tabs).map((tab, index) => (
                   <button
                     key={index}
-                    className={`btn ${ tab === selectedTabOverview ? 'active' : ''}`}
+                    className={`btn ${tab === selectedTabOverview ? 'active' : ''}`}
                     onClick={() => setSelectedTabOverview(tab)}>
                     {tab}
                   </button>
@@ -259,7 +260,7 @@ const DashboardContent = () => {
                         <SVGIcon src={Icons.TrendDown} width={16} height={16} />
                       </div>
                     </div>
-                  </div>                  
+                  </div>
                 </div>
                 <Bar options={options} data={dataOverview} />
               </div>
@@ -305,7 +306,7 @@ const DashboardContent = () => {
                         <SVGIcon src={Icons.TrendDown} width={16} height={16} />
                       </div>
                     </div>
-                  </div>                  
+                  </div>
                 </div>
                 <Bar options={options} data={dataOverview} />
               </div>
@@ -351,7 +352,7 @@ const DashboardContent = () => {
                         <SVGIcon src={Icons.TrendDown} width={16} height={16} />
                       </div>
                     </div>
-                  </div>                  
+                  </div>
                 </div>
                 <Bar options={options} data={dataOverview} />
               </div>
@@ -397,17 +398,17 @@ const DashboardContent = () => {
                         <SVGIcon src={Icons.TrendDown} width={16} height={16} />
                       </div>
                     </div>
-                  </div>                  
+                  </div>
                 </div>
                 <Bar options={options} data={dataOverview} />
               </div>
             )}
-            
+
           </div>
           <div className="dashboard__overview">
             <div className="dashboard__overview-header">
               <h5 className="dashboard__overview-header-title">Earning Overview</h5>
-            </div>            
+            </div>
             <div style={{ height: 278 }}>
               <Line options={earningOptions} data={getChartData()} height={200} />
             </div>
@@ -426,7 +427,7 @@ const DashboardContent = () => {
                 {Object.keys(tabs).map((tab, index) => (
                   <button
                     key={index}
-                    className={`btn ${ tab === selectedTab ? 'active' : ''}`}
+                    className={`btn ${tab === selectedTab ? 'active' : ''}`}
                     onClick={() => setSelectedTab(tab)}>
                     {tab}
                   </button>
@@ -619,7 +620,7 @@ const DashboardContent = () => {
 
               </div>
             </div>
-          </div>        
+          </div>
         </div>
       </div>
     </>
@@ -628,45 +629,67 @@ const DashboardContent = () => {
 
 const DashboardTable = () => {
   const data = [
-    { id: '11045211312', date: '7/Sept/2022', name:'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
-    { id: '11045211312', date: '7/Sept/2022', name:'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
-    { id: '11045211312', date: '7/Sept/2022', name:'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
-    { id: '11045211312', date: '7/Sept/2022', name:'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
-    { id: '11045211312', date: '7/Sept/2022', name:'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
-    { id: '11045211312', date: '7/Sept/2022', name:'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+    { id: '11045211312', date: '7/Sept/2022', name: 'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+    { id: '11045211312', date: '7/Sept/2022', name: 'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+    { id: '11045211312', date: '7/Sept/2022', name: 'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+    { id: '11045211312', date: '7/Sept/2022', name: 'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+    { id: '11045211312', date: '7/Sept/2022', name: 'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+    { id: '11045211312', date: '7/Sept/2022', name: 'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
   ]
-  return(
+  return (
     <div className="dashboard__data">
-      <table className="dashboard__data-table">
-        <thead>
-          <tr className="dashboard__data-list">
-            <th>Order ID</th>
-            <th>Date</th>
-            <th>Name</th>
-            <th>Address</th>
-            <th className="dashboard__data-list--center">Payment status</th>
-            <th>Total</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody>
-        {data.map((d, index) => (
-          <tr key={index} className="dashboard__data-list">
-            <td>{d.id}</td>
-            <td>{d.date}</td>
-            <td>{d.name}</td>
-            <td>{d.address}</td>
-            <td>
-              {(d.status === "paid") && (
-               <div className="dashboard__data-status dashboard__data-status--paid">paid</div>
-              )}
-            </td>
-            <td>{d.total}</td>
-            <td><Link href="#" className="dashboard__data-link">See Details</Link></td>
-          </tr>
-        ))}
-        </tbody>
-      </table>
+      <div className="table-responsive">
+        <table className="dashboard__data-table w-100">
+          <thead>
+            <tr className="dashboard__data-list">
+              <th>Order ID</th>
+              <th>Date</th>
+              <th>Name</th>
+              <th>Address</th>
+              <th className="dashboard__data-list--center">Payment status</th>
+              <th>Total</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.map((d, index) => (
+              <tr key={index} className="dashboard__data-list">
+                <td>{d.id}</td>
+                <td>{d.date}</td>
+                <td>{d.name}</td>
+                <td>{d.address}</td>
+                <td>
+                  {(d.status === "paid") && (
+                    <div className="dashboard__data-status dashboard__data-status--paid">paid</div>
+                  )}
+                </td>
+                <td>{d.total}</td>
+                <td><Link href="#" className="dashboard__data-link">See Details</Link></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )
+}
+
+const DashboardList = () => {
+  const data = [
+    { id: '11045211312', date: '7/Sept/2022', name: 'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+    { id: '11045211312', date: '7/Sept/2022', name: 'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+    { id: '11045211312', date: '7/Sept/2022', name: 'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+    { id: '11045211312', date: '7/Sept/2022', name: 'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+    { id: '11045211312', date: '7/Sept/2022', name: 'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+    { id: '11045211312', date: '7/Sept/2022', name: 'John Doe', address: 'Makkah, Saudi Arab', status: 'paid', total: '$120.00' },
+  ]
+  return (
+    <div className="dashboard__list">
+      <div className="dashboard__list-header">Order ID</div>
+
+      <div className="dashboard__list-item custom-dropdown">
+
+      </div>
     </div>
   )
 }

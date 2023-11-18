@@ -1,49 +1,78 @@
 import Layout from "@/components/layout"
 import AdminLayout from "@/components/admin/layout"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
 import Link from "next/link"
+import { callAPI } from "@/lib/axiosHelper"
+import moment from "moment"
 
 
 export default function BookingHotel() {
   const tabs = {
-    'All': [
-      { id: '01', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '3', linkURL: '#' },
-      { id: '02', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '3', linkURL: '#' },
-      { id: '03', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '3', linkURL: '#' },
-      { id: '04', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '3', linkURL: '#' },
-      { id: '05', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '3', linkURL: '#' },
-      { id: '06', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '3', linkURL: '#' },
-    ],
-    'Ongoing': [
-      { id: '01', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '2', linkURL: '#' },
-      { id: '02', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '2', linkURL: '#' },
-      { id: '03', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '1', linkURL: '#' },
-      { id: '04', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '0', linkURL: '#' },
-      { id: '05', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '1', linkURL: '#' },
-      { id: '06', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '0', linkURL: '#' },
-    ],
-    'Complete': [
-      { id: '01', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '1', linkURL: '#' },
-      { id: '02', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '1', linkURL: '#' },
-      { id: '03', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '1', linkURL: '#' },
-      { id: '04', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '1', linkURL: '#' },
-      { id: '05', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '1', linkURL: '#' },
-      { id: '06', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '1', linkURL: '#' },
-    ],
-    'Canceled': [
-      { id: '01', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '2', linkURL: '#' },
-      { id: '02', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '2', linkURL: '#' },
-      { id: '03', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '2', linkURL: '#' },
-      { id: '04', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '2', linkURL: '#' },
-      { id: '05', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '2', linkURL: '#' },
-      { id: '06', customerName: 'John Doe', carType: 'Mercedez-Benz E-...', pickUp: 'King Abdulaziz Internati...', pickUpDate: 'Fri, 05 Oct 22', dropOff: 'Makkah Station - Mekkah', dropOffDate: 'Mon, 8 Oct 22', date: '12 / 06 / 22', status: '2', linkURL: '#' },
-    ]
+    'All': null,
+    'Ongoing': [0, 1],
+    'Complete': 2,
+    'Canceled': [3, 4]
   }
+  
+  const [dataCarBooking, setDataCarBooking] = useState(null)
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
-  const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
+  const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false)
+  const [filter, setFilter] = useState(4)
+  const [displayFilter, setDisplayFilter] = useState('This Year')
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
+
+  
+  useEffect(() => {
+    const getDataCarBooking = async () => {
+      const {data, ok, error} = await callAPI(`/admin-car-booking/data`, 'POST', {filter: filter}, true)
+      if (error) {
+        console.log(error);
+      }
+      if (data && ok) {
+        setDataCarBooking(data)
+      }
+    }
+  
+    getDataCarBooking()
+    setCurrentPage(1)
+  
+  }, [filter, selectedTab])
+  
+  
+  const filteredData = selectedTab === 'All' 
+    ? dataCarBooking?.data 
+    : dataCarBooking?.data.filter(item => {
+        if (selectedTab === 'Ongoing') {
+          return tabs[selectedTab].includes(item.status);
+        } else if (selectedTab === 'Canceled') {
+          return tabs[selectedTab].includes(item.status);
+        } else {
+          return item.status === tabs[selectedTab];
+        }
+      });
+
+  const indexOfLastItem = currentPage * itemsPerPage;
+  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+  const currentItems = filteredData?.slice(indexOfFirstItem, indexOfLastItem);
+  
+  const handleFilter = (value) => {
+    if (value !== filter) {
+      setFilter(value);
+  
+      if (value === 1) setDisplayFilter('Today');
+      if (value === 2) setDisplayFilter('This Week');
+      if (value === 3) setDisplayFilter('This Month');
+      if (value === 4) setDisplayFilter('This Year');
+    }
+
+    setShowFilterDropdown(false)
+  }
+
 
   return (
     <Layout>
@@ -55,6 +84,7 @@ export default function BookingHotel() {
               <div className="admin-booking-car__header">
                 <div className="admin-booking-car__header-split">
                   <div className="admin-booking-car__header-tab-menu">
+                    
                     {Object.keys(tabs).map((tab, index) => (
                       <button
                         key={index}
@@ -63,6 +93,7 @@ export default function BookingHotel() {
                         {tab}
                       </button>
                     ))}
+                    
                   </div>
                   <div className="admin-booking-car__header-separator"></div>
                   <div className="admin-header__search">
@@ -71,21 +102,24 @@ export default function BookingHotel() {
                   </div>
                 </div>
                 <div className="custom-dropdown">
-                  <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
+                  <div onClick={() => setShowFilterDropdown(true)} className="custom-dropdown-toggle">
                     <SVGIcon src={Icons.Filter} width={20} height={20} />
-                    <div style={{ whiteSpace: "nowrap" }}>This Month</div>
+                    <div style={{ whiteSpace: "nowrap" }}>{displayFilter}</div>
                     <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                   </div>
-                  <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-booking-car__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
+                  <DropdownMenu show={showFilterDropdown} setShow={setShowFilterDropdown} className="admin-booking-car__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
                     <div className="custom-dropdown-menu__options">
-                      <Link href="#" className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href={'#'} onClick={() => handleFilter(1) } className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         Today
                       </Link>
-                      <Link href="#" className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href={'#'} onClick={() => handleFilter(2) } className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         This Week
                       </Link>
-                      <Link href="#" className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href={'#'} onClick={() => handleFilter(3) } className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         This Month
+                      </Link>
+                      <Link href={'#'} onClick={() => handleFilter(4) } className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                        This Year
                       </Link>
                     </div>
                   </DropdownMenu>
@@ -95,7 +129,7 @@ export default function BookingHotel() {
                 <table className="admin-booking-car__table">
                   <thead>
                     <tr className="admin-booking-car__table-list">
-                      <th>No.</th>
+                      <th>Id</th>
                       <th>Name</th>
                       <th>Car Type</th>
                       <th>Pick Up</th>
@@ -106,27 +140,43 @@ export default function BookingHotel() {
                     </tr>
                   </thead>
                   <tbody>
-                    {tabs[selectedTab].map((hotel, index) => (
-                      <PartnerList {...hotel} key={index} />
+                    {currentItems && currentItems.map((item, index) => (
+                      <PartnerList {...item} key={index} />
                     ))}
                   </tbody>
                 </table>
               </div>
               <div className="admin-booking-car__pagination">
                 <div className="pagination">
-                  <button type="button" className="pagination__button pagination__button--arrow">
+                  <button
+                    type="button"
+                    className="pagination__button pagination__button--arrow"
+                    onClick={() => setCurrentPage(currentPage - 1)}
+                    disabled={currentPage === 1}
+                  >
                     <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
                   </button>
-                  <button type="button" className="pagination__button active">1</button>
-                  <button type="button" className="pagination__button">2</button>
-                  <button type="button" className="pagination__button">3</button>
-                  <button type="button" className="pagination__button">...</button>
-                  <button type="button" className="pagination__button">12</button>
-                  <button type="button" className="pagination__button pagination__button--arrow">
+                  {Array.from({ length: Math.ceil(filteredData?.length / itemsPerPage) }, (_, i) => (
+                    <button
+                      type="button"
+                      className={`pagination__button ${currentPage === i + 1 ? 'active' : ''}`}
+                      key={i}
+                      onClick={() => setCurrentPage(i + 1)}
+                    >
+                      {i + 1}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    className="pagination__button pagination__button--arrow"
+                    onClick={() => setCurrentPage(currentPage + 1)}
+                    disabled={currentPage === Math.ceil(filteredData?.length / itemsPerPage)}
+                  >
                     <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
                   </button>
                 </div>
               </div>
+
             </div>
           </div>
         </div>
@@ -136,6 +186,24 @@ export default function BookingHotel() {
 }
 
 const BookingSummary = () => {
+  const [dataSummary, setDataSummary] = useState(null)
+
+  useEffect(() => {
+    if (dataSummary) return
+    const getData = async () => {
+      const {ok, error, data} = await callAPI(`/admin-car-booking/summary`, 'GET', {}, true)
+      if (error) {
+        console.log(error);
+      }
+      if (ok && data) {
+        setDataSummary(data)
+      }
+    }
+
+    getData()
+  }, [dataSummary])
+
+  
   return (
     <div className="admin-booking-car__summary">
       <div className="admin-booking-car__summary-box">
@@ -144,9 +212,11 @@ const BookingSummary = () => {
           <SVGIcon src={Icons.Money} width={20} height={20} className="admin-booking-car__summary-header-icon" />
         </div>
         <div className="admin-booking-car__summary-row">
-          <p className="admin-booking-car__summary-content-value">100 Partner</p>
+          <p className="admin-booking-car__summary-content-value">
+            $ {dataSummary?.total_revenue}
+          </p>
           <div className="admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap--success">
-            <p className="admin-booking-car__summary-content-recap--text">20%</p>
+            <p className="admin-booking-car__summary-content-recap--text">{dataSummary?.percentage_total_revenue}%</p>
             <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-booking-car__summary-header-icon" />
           </div>
         </div>
@@ -157,9 +227,9 @@ const BookingSummary = () => {
           <SVGIcon src={Icons.Book} width={20} height={20} className="admin-booking-car__summary-header-icon" />
         </div>
         <div className="admin-booking-car__summary-row">
-          <p className="admin-booking-car__summary-content-value">$ 100</p>
+          <p className="admin-booking-car__summary-content-value">{dataSummary?.total_booking}</p>
           <div className="admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap--unsuccessfull">
-            <p className="admin-booking-car__summary-content-recap--text">20%</p>
+            <p className="admin-booking-car__summary-content-recap--text">{dataSummary?.percentage_total_booking}%</p>
             <SVGIcon src={Icons.TrendDown} width={20} height={20} className="summary-header-icon--unsuccessfull" />
           </div>
         </div>
@@ -170,9 +240,9 @@ const BookingSummary = () => {
           <SVGIcon src={Icons.BookingCancel} width={20} height={20} className="admin-booking-car__summary-header-icon" />
         </div>
         <div className="admin-booking-car__summary-row">
-          <p className="admin-booking-car__summary-content-value">200 Transaction</p>
+          <p className="admin-booking-car__summary-content-value">{dataSummary?.booking_canceled}</p>
           <div className="admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap--unsuccessfull">
-            <p className="admin-booking-car__summary-content-recap--text">20%</p>
+            <p className="admin-booking-car__summary-content-recap--text">{dataSummary?.percentage_booking_canceled}%</p>
             <SVGIcon src={Icons.TrendDown} width={20} height={20} className="summary-header-icon--unsuccessfull" />
           </div>
         </div>
@@ -183,9 +253,9 @@ const BookingSummary = () => {
           <SVGIcon src={Icons.BookingComplete} width={20} height={20} className="admin-booking-car__summary-header-icon" />
         </div>
         <div className="admin-booking-car__summary-row">
-          <p className="admin-booking-car__summary-content-value">200 Transaction</p>
+          <p className="admin-booking-car__summary-content-value">{dataSummary?.booking_complete}</p>
           <div className="admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap--unsuccessfull">
-            <p className="admin-booking-car__summary-content-recap--text">20%</p>
+            <p className="admin-booking-car__summary-content-recap--text">{dataSummary?.percentage_booking_complete}%</p>
             <SVGIcon src={Icons.TrendDown} width={20} height={20} className="summary-header-icon--unsuccessfull" />
           </div>
         </div>
@@ -195,58 +265,67 @@ const BookingSummary = () => {
 }
 
 interface PartnerListProps {
-  id: string,
-  customerName: string,
-  pickUp: string,
-  pickUpDate: string,
-  carType: string,
-  dropOff: string,
-  dropOffDate: string,
-  date: string,
-  total: string,
-  status: string,
-  linkURL: string,
+  id_car_booking: number,
+  fullname: string,
+  pickup: string,
+  pickup_date_time: string,
+  dropoff: string,
+  dropoff_date_time: string,
+  created_at: string
+  status: number
 }
 const PartnerList = (props: PartnerListProps) => {
-  const { id, customerName, pickUp, pickUpDate, carType, dropOff, dropOffDate, date, total, status, linkURL } = props
+  const { id_car_booking, fullname, pickup, pickup_date_time, dropoff, dropoff_date_time, created_at, status } = props
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
+
+  function formatDate(date) {
+    return moment(date).format('ddd, DD MMM YY');
+  }
+
+  function date(date) {
+    return moment(date).format('DD / MM / YY');
+  }
 
   return (
     <tr className="admin-booking-car__table-list">
-      <td>{id}</td>
-      <td>{customerName}</td>
-      <td>{carType}</td>
-      <td>
+      <td>{id_car_booking}</td>
+      <td className="text-start">{fullname}</td>
+      <td>(Waiting response)</td>
+      <td className="text-start">
         <div className="admin-booking-car__table-list--pickup">
-          <p>{pickUp}</p>
-          <p className="admin-booking-car__table-list--date">{pickUpDate}</p>
+          <p>{pickup}</p>
+          <p className="admin-booking-car__table-list--date">{formatDate(pickup_date_time)}</p>
 
         </div>
       </td>
-      <td>
+      <td className="text-start">
         <div className="admin-booking-car__table-list--pickup">
-          <p>{dropOff}</p>
-          <p className="admin-booking-car__table-list--date">{dropOffDate}</p>
+          <p>{dropoff}</p>
+          <p className="admin-booking-car__table-list--date">{formatDate(dropoff_date_time)}</p>
         </div>
       </td>
       <td>
         <div className="admin-booking-car__table-list--icon">
           <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />
-          {date}
+          {date(pickup_date_time)}
         </div>
       </td>
       <td>
-        {(status === '0') && (
-          <div className="admin-booking-car__table-status admin-booking-car__table-status--waiting">Waiting</div>
+
+        {(status === 0) && (
+          <div className="admin-booking-car__table-status admin-booking-car__table-status--waiting">Ongoing</div>
         )}
-        {(status === '1') && (
-          <div className="admin-booking-car__table-status admin-booking-car__table-status--paid">Done</div>
+        {(status === 1) && (
+          <div className="admin-booking-car__table-status admin-booking-car__table-status--waiting">Ongoing</div>
         )}
-        {(status === '2') && (
+        {(status === 2) && (
+          <div className="admin-booking-car__table-status admin-booking-car__table-status--paid">Complete</div>
+        )}
+        {(status === 3) && (
           <div className="admin-booking-car__table-status admin-booking-car__table-status--canceled">Canceled</div>
         )}
-        {(status === '3') && (
-          <div className="admin-booking-car__table-status admin-booking-car__table-status--ongoing">Ongoing</div>
+        {(status === 4) && (
+          <div className="admin-booking-car__table-status admin-booking-car__table-status--canceled">Canceled</div>
         )}
       </td>
       <td>
@@ -256,7 +335,7 @@ const PartnerList = (props: PartnerListProps) => {
           </div>
           <DropdownMenu show={showActionDropdown} setShow={setShowActionDropdown} className="admin-booking-car__header-dropdown-menu" style={{ marginTop: 8, marginLeft: -110, width: 155 }}>
             <div className="custom-dropdown-menu__options">
-              <Link href="/admin/booking/car/detail" className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+              <Link href={`/admin/booking/car/detail/${id_car_booking}`} className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                 <div className="admin-booking-car__dropdown-menu-option-details">
                   <SVGIcon src={Icons.Eye} width={20} height={20} className="" />
                   <p>See Details</p>

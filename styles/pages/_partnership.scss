@@ -13,6 +13,12 @@
     &__about-content {
         @include flex(row);
         gap: toRem(40);
+
+        @include media-breakpoint-down(lg) {
+            @include flex(column);
+            gap: toRem(40);
+            width: 100%
+        }
     }
 
     &__about-content-left {
@@ -45,7 +51,18 @@
             color: $neutral-secondary;
             font-size: $font-size-xl;
             font-weight: $font-weight-base;
+
+            @include media-breakpoint-down(xs-3) {
+                font-size: $font-size-lg;
+            }
         }
+
+        @include media-breakpoint-down(lg) {
+            max-width: 100% !important;
+            padding: toRem(72) 0;
+        }
+
+        
     }
 
     &__about-content-right {
@@ -86,6 +103,17 @@
             background: $blue-whale-01;
 
         }
+
+        @include media-breakpoint-down(lg) {
+            padding: 0 ;
+        }
+
+        @include media-breakpoint-down(xs-3) {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            grid-row-gap: toRem(60);
+            grid-column-gap: toRem(32);
+        }
     }
 
     &__container {
@@ -105,7 +133,15 @@
             font-weight: $font-weight-bold;
             padding: toRem(20) toRem(40) !important;
             border-radius: toRem(1000) !important;
+            
+            @include media-breakpoint-down(xs-3) {
+                font-size: $font-size-base;
+                font-weight: $font-weight-bold;
+                padding: toRem(16) toRem(32) !important;
+                border-radius: toRem(1000) !important;
+            }
         }
+
     }
 
     &__left-content {
@@ -117,16 +153,16 @@
             padding-right: 3rem;
         }
 
-        @include media-breakpoint-down(lg) {
-            padding-left: 3rem;
-            padding-right: 3rem;
-        }
-
         &-wrapper {
             display: flex;
             flex-direction: column;
             gap: toRem(16);
             width: toRem(565);
+
+            @include media-breakpoint-down(md) {
+                width: 100%;
+                padding-right: 0;
+            }
         }
     }
 
@@ -134,12 +170,28 @@
         &--green {
             color: $green-01;
         }
+
+        @include media-breakpoint-down(md) {
+            font-size: $h1-mobile-font-size !important;
+        }
+
+        @include media-breakpoint-down(xs-3) {
+            font-size: $h2-mobile-font-size !important;
+        }
+
+        @include media-breakpoint-down(xs-2) {
+            font-size: $h3-mobile-font-size !important;
+        }
     }
 
     &__left-subheading {
         color: $neutral-secondary;
         font-size: $font-size-xl;
         font-weight: $font-weight-base;
+
+        @include media-breakpoint-down(xs-3) {
+            font-size: $font-size-base !important;
+        }
     }
 
     &__left-content &__left-info {
@@ -172,6 +224,8 @@
         right: 0;
         z-index: 3;
 
+     
+
         @include media-breakpoint-down(lg) {
             display: none;
         }
@@ -184,6 +238,10 @@
         justify-items: center;
         align-items: center;
         background: $neutral-light;
+
+        @include media-breakpoint-down(lg) {
+            padding-bottom: toRem(56);
+        }
     }
 
     &__content-header {
@@ -193,12 +251,22 @@
         padding-top: toRem(16);
         width: 100%;
         border-bottom: toRem(1) solid $neutral-input;
+
+        @include media-breakpoint-down(md) {
+            @include flex(column, stretch, center);
+            width: 100%;
+            border-bottom: 0 ;
+        }
     }
 
     &__content-header-split {
         display: flex;
         align-items: center;
         gap: toRem(24);
+
+        @include media-breakpoint-down(md) {
+            width: 100%;
+        }
 
         @include media-breakpoint-down(sm) {
             width: 100%;
@@ -217,6 +285,10 @@
         width: 100%;
 
         .btn.partnership__btn {
+            @include media-breakpoint-down(md) {
+                width: 100% !important;
+            }
+
             @include media-breakpoint-down(sm) {
                 min-width: toRem(102) !important;
                 padding: toRem(16) !important;
@@ -251,7 +323,7 @@
             &.active {
                 font-weight: $font-weight-bold;
                 color: $blue-whale-01;
-                border-bottom: 2px solid $green-01;
+                border-bottom: 2px solid $green-01 !important;
 
                 &::after {
                     background-color: $blue-whale-01 !important;
@@ -271,6 +343,16 @@
 
                 }
             }
+
+            @include media-breakpoint-down(md) {
+                border-bottom: 0.0625rem solid #d9e0e4;
+            }
+        }
+
+        @include media-breakpoint-down(md) {
+            @include flex(column, stretch, center);
+            width: 100%;
+            border-bottom: unset !important;
         }
     }
 
@@ -310,17 +392,16 @@
 
             @include media-breakpoint-down(xl) {
                 padding-right: 3rem;
-            }
-
-            @include media-breakpoint-down(lg) {
-                padding-left: 3rem;
-                padding-right: 3rem;
-            }
+            }  
 
             &-wrapper {
                 @include flex(column);
                 gap: toRem(16);
                 width: toRem(565);
+
+                @include media-breakpoint-down(lg) {
+                    width: 100%;
+                }
             }
         }
 
@@ -372,6 +453,16 @@
             padding: toRem(80) 0;
             z-index: 3;
 
+            @include media-breakpoint-down(xl-1) {
+                width: 100%;
+                max-width: 400px !important;
+            }
+
+            @include media-breakpoint-down(xl) {
+                width: 100%;
+                max-width: 300px !important;
+            }
+
             @include media-breakpoint-down(lg) {
                 display: none;
             }
@@ -385,7 +476,7 @@
         &__about {
             @include flex(column, center, flex-start);
             gap: toRem(57);
-            padding: toRem(120) 0;
+            padding: toRem(80) 0;
 
             h3 {
                 text-align: center;
@@ -395,6 +486,11 @@
         &__about-content {
             @include flex(row);
             gap: toRem(32);
+
+            @include media-breakpoint-down(lg) {
+                @include flex(column);
+                gap: toRem(32);
+            }
         }
 
         &__about-content-left {
@@ -413,6 +509,10 @@
                 @include flex(column);
                 height: toRem(412);
                 gap: toRem(16);
+
+                @include media-breakpoint-down(lg) {
+                    height: fit-content
+                }
             }
 
             &-label {
@@ -431,6 +531,16 @@
                 color: $neutral-secondary;
                 font-size: $font-size-xl;
                 font-weight: $font-weight-base;
+            }
+
+            @include media-breakpoint-down(lg) {
+                max-width: 100% !important;
+                padding: toRem(24);
+            }
+
+            @include media-breakpoint-down(md) {
+                max-width: 100% !important;
+                max-height: 100% !important;
             }
         }
 
@@ -460,6 +570,10 @@
                     font-weight: $font-weight-base;
                     text-align: center;
                     height: toRem(72);
+
+                    @include media-breakpoint-down(xs-3) {
+                        height: unset
+                    }
                 }
 
             }
@@ -467,6 +581,12 @@
             &-info {
                 @include flex(column, center, flex-start);
                 gap: toRem(8);
+            }
+
+            @include media-breakpoint-down(md) {
+                display: grid;
+                grid-template-columns: repeat(1, 1fr);
+                gap: toRem(32);
             }
         }
     }
@@ -487,7 +607,7 @@
                 @include flex(column, flex-start);
                 gap: toRem(24);
 
-                &-wrapper {
+                &-container {
                     @include flex(row, flex-start);
                     gap: toRem(57);
                     position: relative;
@@ -500,9 +620,82 @@
                         top: 0;
                         bottom: -32px;
                         transform: translate(0%, 6%);
-                        // background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='black' stroke-width='1' stroke-dasharray='10%2c 14' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+                    
+                    }
+                    
+                    @include media-breakpoint-down(xl-1) {
+                        @include flex(row, center,center);
+                        width: 100%;
+
+                        &::before {
+                            content: "";
+                            position: absolute;
+                            border-top: toRem(2) dashed $blue-whale-01;
+                            width: 100%;
+                            top: 0;
+                            bottom: -32px;
+                            transform: translate(0%, 6%); 
+                            display: none !important;   
+                        }
+                    }
+
+                    @include media-breakpoint-down(xl-1) {
+                        @include flex(column, center, center); 
+                        gap: toRem(57);
+                        position: relative;
+                    }
+
+                }
+
+                &-wrapper {
+                    @include flex(row,flex-start);
+                    gap: toRem(57);
+                    position: relative;
+
+                    @include media-breakpoint-down(md) {
+                        @include flex(column, flex-start);
+                        gap: toRem(57);
                     }
                 }
+                
+                @include media-breakpoint-down(xl-1) {
+                    &::before {
+                        content: "";
+                        position: absolute;
+                        border-top: toRem(2) dashed $blue-whale-01;
+                        width: 60%;
+                        top: 0;
+                        bottom: -32px;
+                        transform: translate(-13.5%, 6%);
+                    }
+                }
+
+                @include media-breakpoint-down(md) {
+                    &::before {
+                        content: "";
+                        position: absolute;
+                        border-top: 0 !important;
+                        border-left: toRem(2) dashed $blue-whale-01;
+                        width: 60%;
+                        top: 0;
+                        bottom: -52px;
+                        transform: translate(-13.5%, 1%);
+                    }
+                }
+
+                @include media-breakpoint-down(xs-1) {
+                    &::before {
+                        content: "";
+                        position: absolute;
+                        border-top: 0 !important;
+                        border-left: toRem(2) dashed $blue-whale-01;
+                        width: 60%;
+                        top: 0;
+                        bottom: -52px;
+                        transform: translate(-9.5%, 1%);
+                    }
+                }
+                
             }
 
             &-number {
@@ -551,6 +744,10 @@
                 }
             }
 
+            @include media-breakpoint-down(xs-3) {
+                padding: toRem(80) 0;
+            }
+
         }
 
     }
@@ -564,7 +761,7 @@
         }
 
         &__content {
-            padding: toRem(120) 0;
+            padding: toRem(120) toRem(20);
             @include flex(column, center);
             gap: toRem(40);
 
@@ -588,7 +785,19 @@
                     @include flex(column, flex-start);
                     position: relative;
                     width: 100%;
+
+                    @include media-breakpoint-down(xl) {
+                        padding: toRem(32);
+                    }
+
+                    @include media-breakpoint-down(xs-3) {
+                        padding: 0;
+                    }
                 }
+            }
+
+            @include media-breakpoint-down(xs-3) {
+                padding: toRem(80) 0;
             }
 
         }
@@ -686,6 +895,7 @@
                 display: flex;
                 gap: toRem(8);
             }
+
         }
 
         &__special {
@@ -741,8 +951,31 @@
                         font-size: $font-size-xl;
                         font-weight: $font-weight-base
                     }
+
+                    @include media-breakpoint-down(xl) {
+                        @include flex(column,center,center);
+                        gap: toRem(8);
+                        text-align: center;
+                    }
                 }
 
+                @include media-breakpoint-down(xl) {
+                    @include flex(column,center,center);
+                    gap:toRem(40);
+                    padding: toRem(56);
+                }                
+
+            }
+
+            &-right {
+                @include media-breakpoint-down(xl) {
+                    display: none !important;
+                }
+            }
+
+            @include media-breakpoint-down(xl) {
+                height: 100% !important;
+                @include flex(column, center, center)
             }
         }
 
@@ -773,6 +1006,10 @@
                     position: relative;
                     width: 100%;
                 }
+            }
+
+            @include media-breakpoint-down(xs-3) {
+                padding: toRem(80) 0;
             }
         }
 

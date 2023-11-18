@@ -16,11 +16,37 @@
     gap: toRem(32);
   }
 
+  &__breadcrumb{
+    display: none;
+    gap: toRem(16);
+    padding: toRem(24) 0;
+    padding-top: 0;
+    font-size: $font-size-base;
+    color: $green-01;
+    font-weight: $font-weight-base;
+
+    @include media-breakpoint-down(xl-1){
+      display: flex;
+    }
+    
+    &--link{
+      font-weight: $font-weight-semibold;
+      color: $green-01;
+    }
+    &--current{
+      color: $neutral-subtle;
+    }
+  }
+
   // Header Filters
   &__filters {
     background-color: $white;
     border-bottom: 1px solid $neutral-separator;
     padding: toRem(16) 0;
+
+    @include media-breakpoint-down(lg){
+      display: none
+    }
   }
 
   &__filters-inner-wrapper {
@@ -71,6 +97,10 @@
     gap: toRem(32);
     padding-bottom: toRem(104);
     padding-top: toRem(32);
+
+    @include media-breakpoint-down(lg) {
+      flex-direction: column;
+    }
   }
 
   // Sidebar
@@ -80,6 +110,11 @@
     gap: toRem(24);
     flex: 0 0 auto;
     width: 25%;
+
+    @include media-breakpoint-down(lg){
+      width: 100%;
+      display: none;
+    }
   }
   &__sidemenu-quota{
     @include flex(column, center);
@@ -135,11 +170,27 @@
     gap: toRem(48);
     padding: toRem(24);
     border-radius: toRem(16);
+
+    @include media-breakpoint-down(lg){
+      flex-direction: row;
+    }
+    @include media-breakpoint-down(sm){
+      flex-direction: column;
+    }
   }
   &__sidemenu-filter-block {
     display: flex;
     flex-direction: column;
     gap: toRem(20);
+
+    &--dropdown{
+      @include media-breakpoint-down(lg){
+        width: 50%;
+      }
+      @include media-breakpoint-down(sm){
+        width: unset;
+      }
+    }
   }
   &__sidemenu-filter-head {
     display: flex;
@@ -204,6 +255,11 @@
       align-items: center;
       justify-content: space-between;
 
+      @include media-breakpoint-down(md){
+        flex-direction: column;
+        gap: toRem(24);
+      }
+
       &-title {
         font-size: $font-size-lg;
         font-weight: $font-weight-base;
@@ -216,6 +272,10 @@
       display: flex;
       flex-direction: column;
       gap: toRem(16);
+
+      @include media-breakpoint-down(md){
+        gap: toRem(24);
+      }
     }
   }
 
@@ -226,6 +286,10 @@
     border-radius: toRem(16);
     border: 1px solid $neutral-input;
 
+    @include media-breakpoint-down(md){
+      flex-direction: column;
+    }
+
     &-image {
       position: relative;
 
@@ -235,6 +299,13 @@
         height: 100%;
         object-fit: cover;
         object-position: center;
+
+        @include media-breakpoint-down(md){
+          border-bottom-right-radius: toRem(16);
+          border-top-right-radius: toRem(16);
+          max-height: toRem(360);
+          width: 100%;
+        }
       }
 
       &-favorite {

@@ -42,6 +42,16 @@
     right: 0;
     max-width: toRem(289);
     padding: toRem(8);
+
+    &.agent {
+      @include media-breakpoint-down(xs-3) {
+        margin-right: toRem(32);
+      }
+
+      @include media-breakpoint-down(xs-2) {
+        margin-right: toRem(56);
+      }
+    }
   }
 
   &__dropdown-profile {
@@ -158,6 +168,12 @@
 .navbar-services {
   margin-right: toRem(40);
   margin-left: toRem(40);
+}
+
+.navbar-services-tab {
+  @include media-breakpoint-down(xl-1){
+    display: none;
+  }
 }
 
 .navbar-toggler{

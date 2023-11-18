@@ -18,12 +18,18 @@
       align-items: center;
       padding: toRem(24) toRem(24);
       gap: toRem(24);
+      width: 100%;
+
+      &--link {
+        padding: unset !important;
+      }
 
       &--time{
         display: flex;
         justify-content: space-between;
         align-items: center;
       }
+
   }
 
   &__header-left{
@@ -34,6 +40,7 @@
 
   &__content-title-heading{
     margin-bottom: 0 !important;
+    text-align: center;
   }
 
     &__content-container {
@@ -360,6 +367,12 @@
       font-weight: 400;
     }
 
+    &__notification-btn{
+      background-color: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
     //opening time
 
     &__time-table{
@@ -460,6 +473,11 @@
     gap: toRem(13.5);
     min-width: toRem(132);
     width: 100%;
+  }
+  &__reservation-status{
+    span {
+      font-size: 1rem;
+    }
   }
 
   &__caption-content{

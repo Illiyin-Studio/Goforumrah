@@ -32,6 +32,10 @@
     border-radius: toRem(16);    
     max-width: toRem(326);
     width: 100%;
+
+    @include media-breakpoint-down(lg){
+      max-width: none;
+    }
   }
 
   &__menu-profile{
@@ -106,14 +110,27 @@
     background: $white;
     border: toRem(1) solid $neutral-input;
     border-radius: toRem(16);
+
+    @include media-breakpoint-down(md){
+      flex-direction: column;
+    }
   }
 
   &__card-image{
-    height: 100%;
+    // height: 100%;
     object-fit: cover;
     object-position: center;
     border-top-left-radius: toRem(16);
     border-bottom-left-radius: toRem(16);
+
+    @include media-breakpoint-down(xl){
+      height: inherit;
+    }
+    @include media-breakpoint-down(md){
+      width: 100%;
+      height: toRem(220);
+      border-radius: toRem(16);
+    }
   }
 
   &__card-content{
@@ -164,6 +181,16 @@
     justify-content: space-between;
     align-items: center;    
     gap: toRem(16);
+
+    @include media-breakpoint-down(xl) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    @include media-breakpoint-down(xs-2){
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
   &__card-title-name{
     display: flex;
@@ -186,6 +213,8 @@
 
     &--checkin{background: $success-main;}
     &--confirm{background: $info-main;}
+    &--cancelled {background: $danger-main;}
+    &--warning {background: $warning-main;}
   }
 
   &__card-desc{
@@ -193,12 +222,26 @@
     justify-content: space-between;
     align-items: flex-end;    
     gap: toRem(16);
+
+    @include media-breakpoint-down(xl) {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    @include media-breakpoint-down(sm){
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
   &__card-desc-content{
     display: flex;    
     flex-direction: column;
     align-items: flex-start;    
     gap: toRem(16);
+
+    @include media-breakpoint-down(xl) {
+      width: 100%;
+    }
   }
   &__card-desc-tenant{
     display: flex;
@@ -225,6 +268,11 @@
     display: flex;
     align-items: center;
     gap: toRem(12);
+
+    @include media-breakpoint-down(xl) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
   &__card-desc-item{
     display: flex;

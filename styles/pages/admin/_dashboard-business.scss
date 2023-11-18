@@ -1,11 +1,12 @@
 .admin-business {
   display: flex;
-  flex-direction: column;
+  flex-direction: column !important;
   overflow: auto;
   padding: toRem(24);
   gap: toRem(24);
   background: $white;
   border-radius: toRem(12);
+  min-height: unset !important;
 
   &__card {
     display: flex;
@@ -302,13 +303,14 @@
   &__top-header {
     display: flex;
     justify-content: space-between;
-    margin-bottom: toRem(24);
+    // margin-bottom: toRem(24);
 
     &-wrapper {
       display: flex;
       align-items: center;
-      gap: toRem(24);
       width: 100%;
+      gap: toRem(24);
+      margin-bottom: toRem(24) !important;
 
       @include media-breakpoint-down(md) {
         display: flex;
@@ -338,6 +340,7 @@
         padding: toRem(12) toRem(20) !important;
         font-size: $font-size-sm !important;
         font-weight: $font-weight-bold !important;
+        background: $white;
 
         @include media-breakpoint-down(xs-2) {
           border: none;
@@ -383,46 +386,39 @@
     width: 100%;
 
     .btn.admin-business {
+      display: flex;
+      flex-direction: row !important;
+      align-items: center;
+      justify-content: center;
       min-width: toRem(137);
       overflow: hidden;
+      gap: toRem(8);
 
-      &:nth-child(2) {
-        min-width: toRem(165) !important;
+      .data-new-total {
+        background-color: $green-01;
+        color: $white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
         position: relative;
-
-        &::after {
-          content: "1";
-          background-color: $green-01;
-          color: $white;
+        height: toRem(20);
+        width: toRem(20);
+        border-radius: toRem(10);
+        padding: toRem(4) toRem(9);
+        font-weight: $font-weight-bold;
+        font-size: $font-size-sm;
+      
+        &.visible {
           display: flex;
-          justify-content: center;
-          align-items: center;
-          position: absolute;
-          height: toRem(20);
-          width: toRem(20);
-          border-radius: toRem(10);
-          padding: toRem(4) toRem(9);
-          font-weight: $font-weight-bold;
-          font-size: $font-size-sm;
-          left: toRem(110);
-
-          @include media-breakpoint-down(sm) {
-            left: toRem(111.6);
-          }
-
-          @include media-breakpoint-down(xs-3) {
-            left: toRem(88);
-          }
-
-          @include media-breakpoint-down(xs-2) {
-            left: toRem(73.6);
-            
-          }
         }
-
-        @include media-breakpoint-down(sm) {
-          min-width: toRem(98) !important;
+        
+        &.hidden {
+          display: none;
         }
+      }
+
+      @include media-breakpoint-down(sm) {
+        min-width: toRem(98) !important;
       }
 
       @include media-breakpoint-down(sm) {
@@ -498,6 +494,11 @@
     gap: toRem(16);
     padding: toRem(24);
     border-bottom: toRem(1) solid $neutral-separator;
+    width: 100%;
+
+    @include media-breakpoint-up(xxl){
+      justify-content: space-between;
+    }
 
     &-arrival {
       display: flex;
@@ -593,6 +594,12 @@
     gap: toRem(40);
     padding: toRem(24);
     border-bottom: toRem(1) solid $neutral-separator;
+    width: 100%;
+
+    @include media-breakpoint-up(xxl){
+      justify-content: space-between;
+      gap: 0;
+    }
 
     &-header {
       &--wrapper {
@@ -703,6 +710,29 @@
     @include media-breakpoint-down(sm) {
       display: none;
 
+    }
+
+    &-button{
+      padding: toRem(16) toRem(32);
+      border-radius: 10px;
+      border: none;
+      display: flex;
+      gap: toRem(12);
+      transition: all .2s ease;
+      white-space: nowrap;
+
+      &:hover{
+        opacity: (0.75);
+      }
+
+      &-caption{
+        @extend .fs-lg;
+        font-weight: 600;
+        color: $white;
+      }
+
+      &--checkin{background-color: $green-01;}
+      &--checkout{background-color: $danger-main;}
     }
 
   }
@@ -872,6 +902,10 @@
     display: flex;
     flex-direction: column;
     gap: toRem(8);
+
+    @include media-breakpoint-down(sm){
+       max-width: none;
+    }
   }
 
   &__content-desc {
@@ -893,6 +927,7 @@
 .admin-latest-business {
   display: flex;
   flex-direction: column;
+  align-items: center;
   overflow: auto;
   padding: toRem(24);
   gap: toRem(24);
@@ -908,6 +943,7 @@
       display: flex;
       align-items: center;
       gap: toRem(24);
+      
     }
 
     &-btn {
@@ -915,6 +951,7 @@
         padding: toRem(12) toRem(20) !important;
         font-size: $font-size-sm !important;
         font-weight: $font-weight-bold !important;
+        background: $white;
 
         @include media-breakpoint-down(xs-2) {
           border: none;
@@ -923,10 +960,16 @@
           padding-right: 0 !important;
 
           &:hover {
-            background: none;
+            color: $white;
           }
         }
       }
+    }
+
+    @include media-breakpoint-down(xs-3) {
+      @include flex(column);
+      align-items: unset !important;
+      gap: toRem(16);
     }
   }
 
@@ -1137,6 +1180,14 @@
 
       &--waiting {
         background: $warning-main;
+      }
+
+      &--info {
+        background: $blue-whale-01;
+      }
+
+      &--rejected {
+        background: $neutral-secondary;
       }
     }
 
