@@ -467,7 +467,7 @@ const PartnerList = (props: PartnerListProps) => {
       <td>
         <div className="admin-partner__table-list--icon">
           <SVGIcon src={Icons.CircleTime} width={20} height={20} className="" />
-          {last_active} ago
+          {last_active}
         </div>
       </td>
       <td>
@@ -477,7 +477,7 @@ const PartnerList = (props: PartnerListProps) => {
           </div>
           <DropdownMenu show={showActionDropdown} setShow={setShowActionDropdown} className="admin-partner__header-dropdown-menu" style={{ marginTop: 8, marginLeft: -110, width: 155 }}>
             <div className="custom-dropdown-menu__options">
-              <Link href={`/admin/partner/car/details?status=${status}`} className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+              <Link href={`/admin/partner/car/${id_car_business}`} className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                 <div className="admin-partner__dropdown-menu-option-details">
                   <SVGIcon src={Icons.Eye} width={20} height={20} className="" />
                   <p>See Details</p>

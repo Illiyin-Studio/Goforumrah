@@ -2,6 +2,7 @@ import Layout from "@/components/layout"
 import AdminLayout from "@/components/admin/layout"
 import { useState, useEffect } from "react"
 import { useRouter } from "next/router"
+import { callAPI } from '@/lib/axiosHelper'
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
 import Link from "next/link"
@@ -12,6 +13,8 @@ import profilePlaceholder from '@/assets/images/default_profile_64x64.png'
 import hotelImagery1 from '@/assets/images/hotel_details_imagery_1.png'
 import { Chart as ChartJS, ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend, ScriptableContext} from "chart.js";
 import { Bar, Line } from "react-chartjs-2";
+import placeholder from '@/public/images/placeholder.svg'
+import { useSession } from 'next-auth/react'
 
 ChartJS.register( ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend);
 
@@ -70,33 +73,52 @@ export const dataOverview = {
 };
 
 const PartnerCarDetail = (props) => {  
-  const [isStatusActive, setisStatusActive] = useState(false)
-  const [isStatusReview, setisStatusReview] = useState(false)
-  const [isStatusNotActive, setisStatusNotActive] = useState(false)
-  const [isStatusDeclined, setisStatusDeclined] = useState(false)
   const router = useRouter()
+  const { id } = router.query;
+  const id_car_business  = props.id ?? id;  
+  
+  //Retrive Data from API
+  const [carData, setCarData] = useState(null);
+  const [carLoading, setCarLoading] = useState(true);
+  const [carError, setCarError] = useState(null);
 
   useEffect(() => {
-    if (router.query?.status) {      
-      setisStatusReview(router.query.status === '0')
-    }
-    if (router.query?.status) {      
-      setisStatusActive(router.query.status === '1')
-    }
-    if (router.query?.status) {      
-      setisStatusNotActive(router.query.status === '2')
-    }
-    if (router.query?.status) {      
-      setisStatusDeclined(router.query.status === '3')
-    }
-  }, [router.query?.status])
+    if(!id_car_business) return
+  
+    // Check if personalData or hotelData is already available
+    if (carData) return;
+
+    const fetchCarData = async () => {
+      try {
+        const { status, data, ok, error } = await callAPI('/admin-car-business/car-details','POST',{ id_car_business: id_car_business },true);
+        setCarData(data);
+        setCarLoading(false);
+      } catch (error) {
+        setCarError(error);
+        setCarLoading(false);
+      }
+    };
+
+    fetchCarData();
+  }, [id_car_business]);
+  
+
+  if (carLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (carError) {
+    return <div>Error Fetching Data</div>;
+  }
+  
+  console.log("data : ", carData)
 
   return (
     <Layout>
       <AdminLayout enableBack={true} pageTitle="Car Details">
         <div className="admin-partner__detail">      
           <div className="container">
-            <PartnerCarDetailContent isStatusActive={isStatusActive} isStatusReview={isStatusReview} isStatusNotActive={isStatusNotActive} isStatusDeclined={isStatusDeclined} />
+            <PartnerCarDetailContent data={carData}/>
           </div>
         </div>
       </AdminLayout>
@@ -105,67 +127,44 @@ const PartnerCarDetail = (props) => {
   )
 }
 
-interface HotelApprovedProps {
-  isStatusActive?: boolean
-  isStatusReview?: boolean
-  isStatusNotActive?: boolean
-  isStatusDeclined?: boolean
+interface CarProps {
+  data ?: any
 }
 
-const PartnerCarDetailHeader = (props: HotelApprovedProps) => {
-  return (
-    <div className="admin-partner__detail-header">
-      <div className="container">
-        <div className="admin-partner__detail-header-row">
-          <Link href="/admin/partner/hotel" className="admin-partner__detail-header-back">
-            <SVGIcon src={Icons.ArrowLeft} className="admin-partner__detail-header-back--icon" width={20} height={20}/>
-            <h4 className="">Hotel Details</h4>
-          </Link>
-          {!props.isStatusActive && (
-          <div className="admin-partner__detail-header-buttons">
-            <button type="button" className="btn btn-sm btn-danger" >Reject</button>
-            <button type="button" className="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#confirmationModal" >Approve</button>
-          </div>
-          )}
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const PartnerCarDetailContent = (props: HotelApprovedProps) => {
+const PartnerCarDetailContent = (props: CarProps) => {
   const tabs = {
     'Overview': '',
     'Details': '',    
     'Reviews': '',    
-    'Important Info': '',
   }
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
+  const data = props.data
+
   return(
     <div className="admin-partner__detail-content">
       <div className="admin-partner__detail-split admin-partner__detail-split--main">
         <div className="admin-partner__detail-hotel">
-          <BlurPlaceholderImage src={hotelImagery1} className="admin-partner__detail-hotel__image" alt="Trending City" width={200} height={193} />
+          <BlurPlaceholderImage src={data?.car?.company_detail?.profile_icon ? data?.car?.company_detail?.profile_icon : placeholder} className="admin-partner__detail-hotel__image" alt="Trending City" width={200} height={193} />
           <div className="admin-partner__detail-hotel__content">
             <div className="admin-partner__detail-hotel__row admin-partner__detail-hotel__content-code">
-              <p className="admin-partner__detail-hotel__content-code--text">#1291029122</p> 
+              <p className="admin-partner__detail-hotel__content-code--text">{}</p> 
               <div className="admin-partner__detail-hotel__content-code--divider"></div>
-              <p className="admin-partner__detail-hotel__content-code--text">Since 22 June 2022</p> 
+              <p className="admin-partner__detail-hotel__content-code--text">Since {data?.car?.company_detail?.created_at && new Date(data?.car?.company_detail?.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }).replace(/(\d+)(st|nd|rd|th)/, '$1')}</p> 
             </div>
-            <h5 className="admin-partner__detail-hotel__name">Sheraton Makkah Hotel</h5>
+            <h5 className="admin-partner__detail-hotel__name">{data?.car?.company_detail?.company_name ? data?.car?.company_detail?.company_name : 'Loading...'}</h5>
             <div className="admin-partner__detail-hotel__row">
               <div className="admin-partner__detail-hotel__col">
                 <p className="admin-partner__detail-hotel__content-label">Status</p>
-                {props.isStatusActive && (
+                {data?.car?.status === 1 && (
                   <div className="admin-partner__detail-content__header-chips admin-partner__detail-content__header-chips--active">Active</div>
                 )}
-                {props.isStatusReview && (
+                {data?.car?.status === 0 && (
                   <div className="admin-partner__detail-content__header-chips admin-partner__detail-content__header-chips--review">Waiting Review</div>
                 )}
-                {props.isStatusNotActive && (
+                {data?.car?.status === 2 && (
                   <div className="admin-partner__detail-content__header-chips admin-partner__detail-content__header-chips--inactive">Not Active</div>
                 )}
-                {props.isStatusDeclined && (
+                {data?.car?.status === 3 && (
                   <div className="admin-partner__detail-content__header-chips admin-partner__detail-content__header-chips--declined">Declined</div>
                 )}                
               </div>
@@ -180,7 +179,7 @@ const PartnerCarDetailContent = (props: HotelApprovedProps) => {
                 <p className="admin-partner__detail-hotel__content-label">Last active</p>     
                 <div className="admin-partner__detail-hotel__content-inner">
                   <SVGIcon src={Icons.CircleTime} width={16} height={16} className="admin-partner__detail-hotel__content-text" />   
-                  <p className="admin-partner__detail-hotel__content-text">24min ago</p>
+                  <p className="admin-partner__detail-hotel__content-text">{data?.car?.last_active ? data?.car?.last_active : 'Loading...'}</p>
                 </div>           
               </div>
             </div>
@@ -216,11 +215,6 @@ const PartnerCarDetailContent = (props: HotelApprovedProps) => {
             <CarDetailsGuestReview />
           </div>
         )}
-        {(selectedTab === 'Important Info') && (
-          <div className="admin-partner__detail-content__tab-content">
-            <CarDetailsImportantInfo />
-          </div>
-        )}
       </div>
       <div className="admin-partner__detail-split admin-partner__detail-split--right">
         <div className="admin-partner__detail-hotel__action">            
@@ -239,28 +233,28 @@ const PartnerCarDetailContent = (props: HotelApprovedProps) => {
             <div className="admin-partner__detail-hotel__monthly-box">
               <p className="admin-partner__detail-hotel__monthly-box-label">Transaction</p>
               <div className="admin-partner__detail-hotel__monthly-box-content">
-                <p>120.00</p>
+                <p>{data?.monthly_overview?.transaction}</p>
                 <SVGIcon src={Icons.Money} className="admin-partner__detail-hotel__monthly-box-icon" width={20} height={20} />
               </div>
             </div>
             <div className="admin-partner__detail-hotel__monthly-box">
               <p className="admin-partner__detail-hotel__monthly-box-label">New Booking</p>
               <div className="admin-partner__detail-hotel__monthly-box-content">
-                <p>200</p>
+                <p>{data?.monthly_overview?.new_booking}</p>
                 <SVGIcon src={Icons.Plus} className="admin-partner__detail-hotel__monthly-box-icon" width={20} height={20} />
               </div>
             </div>
             <div className="admin-partner__detail-hotel__monthly-box">
               <p className="admin-partner__detail-hotel__monthly-box-label">Complete Booking</p>
               <div className="admin-partner__detail-hotel__monthly-box-content">
-                <p>100</p>
+                <p>{data?.monthly_overview?.completed_booking}</p>
                 <SVGIcon src={Icons.BookingComplete} className="admin-partner__detail-hotel__monthly-box-icon" width={20} height={20} />
               </div>
             </div>
             <div className="admin-partner__detail-hotel__monthly-box">
               <p className="admin-partner__detail-hotel__monthly-box-label">Cancelled Booking</p>
               <div className="admin-partner__detail-hotel__monthly-box-content">
-                <p>50</p>
+                <p>{data?.monthly_overview?.cancelled_booking}</p>
                 <SVGIcon src={Icons.BookingCancel} className="admin-partner__detail-hotel__monthly-box-icon admin-partner__detail-hotel__monthly-box-icon--cancel " width={20} height={20} />
               </div>
             </div>
@@ -708,84 +702,6 @@ const CarDetailsGuestReview = () => {
   )
 }
 
-const CarDetailsImportantInfo = () => {
-  return (
-    <div className="hotel-details__information">
-      <h4>Important Information</h4>
-      <div className="hotel-details__information-wrapper">              
-        <div className="hotel-details__information-content">
-          <p className="hotel-details__information-content-title">Requirements</p>
-          <div className="hotel-details__information-content-details">            
-            <div className="hotel-details__information-content-desc">
-              <div>
-                <p className="mb-2">When you pick the car up, you'll need:</p>
-                <ul className="hotel-details__information-content-list">
-                  <li>Passport or national ID card</li>
-                  <li>Driving licence</li>
-                  <li>Credit or debit card</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="hotel-details__information-content">
-          <p className="hotel-details__information-content-title">Security Deposit</p>
-          <div className="hotel-details__information-content-details">            
-            <div className="hotel-details__information-content-desc">              
-              <ul>
-                <li>At pick-up, the main driver will leave a refundable security deposit of <b>US$ 300.00</b> on their credit or debit card.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div className="hotel-details__information-content">
-          <p className="hotel-details__information-content-title">Damage Excess</p>
-          <div className="hotel-details__information-content-details">            
-            <div className="hotel-details__information-content-desc">
-              <div>                
-                <ul className="hotel-details__information-content-list">
-                  <li>If the car’s bodywork was damaged during your rental, you wouldn't pay anything at all towards repairs.</li>
-                  <li>
-                    This cover is only valid if you stick to the terms of the rental agreement. It doesn't cover other parts of 
-                    the car (e.g. windows, wheels, interior or undercarriage), or charges (e.g. for towing or off-road time), 
-                    or anything in the car (e.g. child seats, GPS devices or personal belongings).
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="hotel-details__information-content">
-          <p className="hotel-details__information-content-title">Fuel Policy</p>
-          <div className="hotel-details__information-content-details">            
-            <div className="hotel-details__information-content-desc">              
-              <ul>
-                <li>
-                  When you pick your car up, the fuel tank will be full or partly full. 
-                  You will leave a deposit to cover the cost of the fuel: the counter staff 
-                  will block this money on your credit card. Just before you return your car, 
-                  please replace the fuel you’ve used.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>   
-        <div className="hotel-details__information-content">
-          <p className="hotel-details__information-content-title">Mileage</p>
-          <div className="hotel-details__information-content-details">            
-            <div className="hotel-details__information-content-desc">              
-              <ul>
-                <li>Your rental includes unlimited free kilometre.</li>
-              </ul>
-            </div>
-          </div>
-        </div>   
-        <Link href="#" className="hotel-details__information-link">Show more information</Link>
-      </div>
-    </div>
-  )
-}
-
 const ConfirmModal = () => {
   const router = useRouter()
 
@@ -874,19 +790,19 @@ const BookingList = (props: BookingListProps) => {
   )
 }
 
-export async function getStaticPaths() {
-  return {
-    paths: [{ params: { id: 'details' } }],
-    fallback: false
-  }
-}
+export async function getServerSideProps(context) {
+  const { params } = context;
+  const id = params.id;
 
-export async function getStaticProps(context) {
+  // Fetch data based on the id here
+  // For example, you can fetch data from a database
+
   return {
     props: {
-      id: context.params.id
+      id,
+      // Add other data fetched based on the id
     },
-  }
+  };
 }
 
 export default PartnerCarDetail
