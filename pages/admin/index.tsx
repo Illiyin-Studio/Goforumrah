@@ -80,28 +80,31 @@ export const earningOptions = {
   },
 };
 
-
-const getChartData = () => {
+// Earnings
+const getChartData = (labels, dataEarnings) => {
   return {
-    labels: [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec",
-    ],
+    // labels: [
+    //   "Jan",
+    //   "Feb",
+    //   "Mar",
+    //   "Apr",
+    //   "May",
+    //   "Jun",
+    //   "Jul",
+    //   "Aug",
+    //   "Sep",
+    //   "Oct",
+    //   "Nov",
+    //   "Dec",
+    // ],
+    labels: labels,
     datasets: [
       {
         fill: true,
+        // label: "Sales",
+        // data: [80, 600, 400, 550, 400, 650],
         label: "Sales",
-        data: [80, 600, 400, 550, 400, 650],
+        data: dataEarnings,
         borderColor: "rgba(28, 183, 141, 0.4",
         borderWidth: 1,
         backgroundColor: (context: ScriptableContext<"line">) => {
@@ -124,45 +127,14 @@ const getChartData = () => {
   };
 };
 
-// label for booking overview
 const labels = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
+  "Week 1",
+  "Week 2",
+  "Week 3",
+  "Week 4",
+  "Week 5",
 ];
 
-export const dataOverview = {
-  labels,
-  datasets: [
-    {
-      label: "Earnings",
-      data: [180, 350, 340, 240, 100, 250, 50, 290, 310, 190, 110, 290],
-      backgroundColor: "#1CB78D",
-      barThickness: 6,
-    },
-    {
-      label: "Booking",
-      data: [100, 310, 240, 140, 370, 120, 220, 350, 160, 180, 330, 70],
-      backgroundColor: "#8DDBC6",
-      barThickness: 6,
-    },
-    {
-      label: "User",
-      data: [50, 220, 340, 160, 230, 370, 190, 140, 330, 270, 210, 150],
-      backgroundColor: "#E8F8F4",
-      barThickness: 6,
-    },
-  ],
-};
 export const dataPage = {
   labels,
   datasets: [
@@ -174,6 +146,20 @@ export const dataPage = {
     },
   ],
 };
+
+export const dataOverview = {
+  labels,
+  datasets: [
+    {
+      label: "Booking",
+      data: [180, 350, 340, 240, 100],
+      backgroundColor: "#1CB78D",
+      barThickness: 6,
+    }
+  ],
+};
+
+
 
 export default function Dashboard() {
   return (
@@ -189,6 +175,30 @@ export default function Dashboard() {
 }
 
 const DashboardContent = () => {
+  const [chartData, setChartData] = useState(null)
+  
+  useEffect(()=> {
+    let earningOverviewData = {}
+    const fetchDataBookingOverview = async () => {
+      const {data, error, ok} = await callAPI('/admin-dashboard/booking-overview', 'POST', {type: 1}, true)
+      if (error) {
+        console.log(error);
+      }
+      if (ok && data) {
+        earningOverviewData = data.earning_overview
+        const labels = Object.keys(earningOverviewData);
+        const dataEarnings = Object.values(earningOverviewData)
+        const getChart = getChartData(labels, dataEarnings)
+        setChartData(getChart)
+      }
+    }
+
+    if (!chartData) {
+      fetchDataBookingOverview()
+    }
+    
+  }, [chartData])
+
   const tabs = {
     Hotel: "",
     Flight: "",
@@ -604,13 +614,15 @@ const DashboardContent = () => {
                 Earning Overview
               </h5>
             </div>
+            {chartData &&
             <div style={{ height: 278 }}>
               <Line
                 options={earningOptions}
-                data={getChartData()}
+                data={chartData}
                 height={200}
               />
             </div>
+            }
           </div>
         </div>
         <div className="dashboard__content-split">
