@@ -6,6 +6,7 @@ import React, { useEffect, useState } from 'react'
 import SVGIcon from '@/components/elements/icons'
 import { Icons, Images, Services } from '@/types/enums'
 import Link from 'next/link'
+import LoadingOverlay from '@/components/loadingOverlay'
 
 const AccountSettings = () => {
   const [loading, setLoading] = useState<boolean>(false)
@@ -15,7 +16,7 @@ const AccountSettings = () => {
       <Navbar showCurrency={true} />
       <UserLayout activeMenu='account' header={{ title: 'Back', url: '/' }}>
         {loading ? (
-          <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">Loading...</div>
+          <LoadingOverlay />
         ) : (
           <div className="search-hotel__content">
             <div className="manage-account__wrapper">

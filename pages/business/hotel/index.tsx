@@ -12,6 +12,7 @@ import { getSession } from "next-auth/react"
 import { callAPI } from "@/lib/axiosHelper"
 import { log } from "console"
 import moment from "moment"
+import LoadingOverlay from "@/components/loadingOverlay"
 
 export default function Dashboard({ propertyHotel }) {
 
@@ -126,13 +127,13 @@ export default function Dashboard({ propertyHotel }) {
               } else if (filteredData === "This Month") {
                 filterStartDate = moment().startOf('month').format('YYYY-MM-DD');
                 filterEndDate = moment().endOf('month').format('YYYY-MM-DD');
-              } else if(filteredData === "This Year"){
+              } else if (filteredData === "This Year") {
                 filterStartDate = moment().startOf('year').format('YYYY-MM-DD');
                 filterEndDate = moment().endOf('year').format('YYYY-MM-DD');
               } else {
                 filterStartDate = moment().format('YYYY-MM-DD')
                 filterEndDate = moment().format('YYYY-MM-DD')
-              }      
+              }
 
               const { status: statusDeparture, data: dataDeparture, ok: okDeparture, error: errorDeparture } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': 1, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
               const { status: statusArrival, data: dataArrival, ok: okArrival, error: errorArrival } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': 2, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
@@ -228,7 +229,7 @@ export default function Dashboard({ propertyHotel }) {
   console.log('Data : ', latestBooking);
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <LoadingOverlay />
   }
 
   if (error) {

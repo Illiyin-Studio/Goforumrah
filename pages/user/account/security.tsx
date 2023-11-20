@@ -10,6 +10,7 @@ import Link from 'next/link'
 import { callAPI } from '@/lib/axiosHelper'
 import { useRouter } from 'next/router'
 import { signOut, useSession } from 'next-auth/react';
+import LoadingOverlay from '@/components/loadingOverlay'
 
 const AccountSecurity = () => {
   const { data: session, status } = useSession()
@@ -66,7 +67,7 @@ const AccountSecurity = () => {
         <div className="search-hotel__wrapper" style={{ padding: 0 }}>
           <Sidebar activeMenu='security' />
           {loading ? (
-            <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">Loading...</div>
+            <LoadingOverlay />
           ) : (
             <form className="search-hotel__content">
               <div className="manage-account__card">
@@ -109,27 +110,27 @@ const AccountSecurity = () => {
       </UserLayout>
       <Footer />
 
-      <div  className="modal fade" id="DeleteAccountModal" tabIndex={-1} aria-labelledby="DeleteAccountModalLabel" aria-hidden="true">
-      <div className="modal-dialog cancelation__modal manage-account__modal">
-        <div className="modal-content manage-account__modal-content">
-          <div className="manage-account__modal-wrapper">
-            <SVGIcon src={Icons.CircleCancel} width={72} height={72} color="#FFF9F9" className='goform-close' />
-            <div className="manage-account__modal-text">
-              <h3>Do you want to proceed the deleting account</h3>
-              <p className='manage-account__modal-caption'>Once your delete, it will permanently delete your account</p>
+      <div className="modal fade" id="DeleteAccountModal" tabIndex={-1} aria-labelledby="DeleteAccountModalLabel" aria-hidden="true">
+        <div className="modal-dialog cancelation__modal manage-account__modal">
+          <div className="modal-content manage-account__modal-content">
+            <div className="manage-account__modal-wrapper">
+              <SVGIcon src={Icons.CircleCancel} width={72} height={72} color="#FFF9F9" className='goform-close' />
+              <div className="manage-account__modal-text">
+                <h3>Do you want to proceed the deleting account</h3>
+                <p className='manage-account__modal-caption'>Once your delete, it will permanently delete your account</p>
+              </div>
             </div>
-          </div>
-          <div className='row'>
-            <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-              <button type='button' data-bs-dismiss="modal" className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Cancel</button>
-            </div>
-            <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-              <button type='button' onClick={() => permanentDelete()} data-bs-dismiss="modal" className='button goform-button goform-button--fill-red goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Delete</button>
+            <div className='row'>
+              <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+                <button type='button' data-bs-dismiss="modal" className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Cancel</button>
+              </div>
+              <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+                <button type='button' onClick={() => permanentDelete()} data-bs-dismiss="modal" className='button goform-button goform-button--fill-red goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Delete</button>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
     </Layout>
   )
 }
