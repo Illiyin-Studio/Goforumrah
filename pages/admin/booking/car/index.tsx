@@ -17,6 +17,7 @@ export default function BookingHotel() {
   };
 
   const [dataCarBooking, setDataCarBooking] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0]);
   const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false);
   const [search, setsearch] = useState("");
@@ -27,6 +28,7 @@ export default function BookingHotel() {
   const itemsPerPage = 10;
 
   useEffect(() => {
+    setIsLoading(true);
     const getDataCarBooking = async () => {
       const { data, ok, error } = await callAPI(
         `/admin-car-booking/data`,
@@ -36,15 +38,17 @@ export default function BookingHotel() {
       );
       if (error) {
         console.log(error);
+        setIsLoading(false);
       }
       if (data && ok) {
         setDataCarBooking(data);
+        setIsLoading(false);
       }
     };
 
     getDataCarBooking();
     setCurrentPage(1);
-  }, [filter, search, selectedTab]);
+  }, [filter, search]);
 
   const filteredData =
     selectedTab === "All"
@@ -177,18 +181,28 @@ export default function BookingHotel() {
                     </tr>
                   </thead>
                   <tbody>
-                    {currentItems &&
+                    {isLoading && (
+                      <tr>
+                        <td colSpan={8} className="text-center">
+                          Loading...
+                        </td>
+                      </tr>
+                    )}
+                    {!isLoading &&
+                      currentItems &&
                       currentItems.map((item, index) => (
                         <PartnerList {...item} no={index + 1} key={index} />
                       ))}
 
-                    {currentItems && currentItems.length === 0 && (
-                      <tr>
-                        <td colSpan={8} className="text-center">
-                          Data not found
-                        </td>
-                      </tr>
-                    )}
+                    {!isLoading &&
+                      currentItems &&
+                      currentItems.length === 0 && (
+                        <tr>
+                          <td colSpan={8} className="text-center">
+                            Data not found
+                          </td>
+                        </tr>
+                      )}
                   </tbody>
                 </table>
               </div>

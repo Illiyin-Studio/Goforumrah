@@ -1,86 +1,97 @@
-import Layout from "@/components/layout"
-import AdminLayout from "@/components/admin/layout"
-import { useEffect, useState } from "react"
-import DropdownMenu from "@/components/elements/dropdownMenu"
-import SVGIcon from "@/components/elements/icons"
-import { Icons } from "@/types/enums"
-import Link from "next/link"
-import axios from "axios"
-import { callAPI } from "@/lib/axiosHelper"
-
+import Layout from "@/components/layout";
+import AdminLayout from "@/components/admin/layout";
+import { useEffect, useState } from "react";
+import DropdownMenu from "@/components/elements/dropdownMenu";
+import SVGIcon from "@/components/elements/icons";
+import { Icons } from "@/types/enums";
+import Link from "next/link";
+import axios from "axios";
+import { callAPI } from "@/lib/axiosHelper";
 
 export default function PartnerCar() {
   const tabs = {
-    'All': null,
-    'Need Review': 0,
-    'Active': 1,
-    'Not Active': 2,
-    'Declined': 3
-  }
+    All: null,
+    "Need Review": 0,
+    Verified: 1,
+    Active: 2,
+    "Not Active": 3,
+  };
 
-  const [dataCarPartner, setDataCarPartner] = useState(null)
-  const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
-  const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false)
-  const [filter, setFilter] = useState(4)
-  const [displayFilter, setDisplayFilter] = useState('This Year')
+  const [dataCarPartner, setDataCarPartner] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0]);
+  const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false);
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState(4);
+  const [displayFilter, setDisplayFilter] = useState("This Year");
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
 
   useEffect(() => {
+    setIsLoading(true);
     const getDataCarPartner = async () => {
-      const {data, ok, error} = await callAPI(`/admin-car-business/car-partner`, 'POST', {"filter": filter, "status": null,}, true)
+      const { data, ok, error } = await callAPI(
+        `/admin-car-business/car-partner`,
+        "POST",
+        { search: search, filter: filter, status: null },
+        true
+      );
       if (error) {
+        setIsLoading(false);
         console.log(error);
       }
       if (data && ok) {
-        setDataCarPartner(data)
+        setDataCarPartner(data);
+        setIsLoading(false);
       }
-    }
-    
-    if (dataCarPartner === null) {
-      getDataCarPartner()
-    }
-    setCurrentPage(1)
-  
-  }, [dataCarPartner, filter, selectedTab])  
+    };
 
-  const filteredData = selectedTab === 'All' 
-  ? dataCarPartner?.data 
-  : dataCarPartner?.data.filter(item => {
-      if (selectedTab === 'Need Review' || selectedTab === 'Active' || selectedTab === 'Not Active') {
-        return item.status === tabs[selectedTab];
-      } else {
-        return item.status === tabs[selectedTab];
-      }
-    });
+    getDataCarPartner();
+
+    setCurrentPage(1);
+  }, [filter, search]);
+
+  const filteredData =
+    selectedTab === "All"
+      ? dataCarPartner?.data
+      : dataCarPartner?.data.filter((item) => {
+          if (selectedTab === "Need Review") {
+            return item.status === 0;
+          } else if (selectedTab === "Verified") {
+            return item.status === 1;
+          } else if (selectedTab === "Active") {
+            return item.soft_delete === 0;
+          } else if (selectedTab === "Not Active") {
+            return item.soft_delete === 1;
+          }
+        });
 
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentItems = filteredData?.slice(indexOfFirstItem, indexOfLastItem);
 
   // Progress Bar
-  const [showExportDropdown, setShowExportDropdown] = useState<boolean>(false)
+  const [showExportDropdown, setShowExportDropdown] = useState<boolean>(false);
 
   const handleExportShow = () => {
     setShowExportDropdown((prevCondition) => {
       return !prevCondition;
     });
-  }
+  };
   // Progress Bar
 
   const handleFilter = (value) => {
     if (value !== filter) {
-      setFilter(value);
-  
-      if (value === 1) setDisplayFilter('Today');
-      if (value === 2) setDisplayFilter('This Week');
-      if (value === 3) setDisplayFilter('This Month');
-      if (value === 4) setDisplayFilter('This Year');
+      setFilter(Number(value));
+
+      if (value === 1) setDisplayFilter("Today");
+      if (value === 2) setDisplayFilter("This Week");
+      if (value === 3) setDisplayFilter("This Month");
+      if (value === 4) setDisplayFilter("This Year");
     }
 
-    setShowFilterDropdown(false)
-  }
-
+    setShowFilterDropdown(false);
+  };
 
   return (
     <Layout>
@@ -90,14 +101,36 @@ export default function PartnerCar() {
             <PartnerSummary />
             <div className="admin-partner__wrapper">
               <div className="custom-dropdown">
-                <div onClick={handleExportShow} className="custom-dropdown-toggle admin-partner__table-dropdown--hotel">
-                  <SVGIcon src={Icons.More} width={20} height={20} className="" />
+                <div
+                  onClick={handleExportShow}
+                  className="custom-dropdown-toggle admin-partner__table-dropdown--hotel"
+                >
+                  <SVGIcon
+                    src={Icons.More}
+                    width={20}
+                    height={20}
+                    className=""
+                  />
                 </div>
-                <DropdownMenu show={showExportDropdown} setShow={setShowExportDropdown} className="admin-booking-hotel__header-dropdown-menu custom-dropdown-menu__partner-hotel" style={{ marginTop: 5, marginLeft: -110, width: 155 }}>
+                <DropdownMenu
+                  show={showExportDropdown}
+                  setShow={setShowExportDropdown}
+                  className="admin-booking-hotel__header-dropdown-menu custom-dropdown-menu__partner-hotel"
+                  style={{ marginTop: 5, marginLeft: -110, width: 155 }}
+                >
                   <div className="custom-dropdown-menu__options">
-                    <label className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly" data-bs-toggle="modal" data-bs-target="#export-modal">
+                    <label
+                      className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                      data-bs-toggle="modal"
+                      data-bs-target="#export-modal"
+                    >
                       <div className="admin-booking-hotel__dropdown-menu-option-details">
-                        <SVGIcon src={Icons.File} width={20} height={20} className="" />
+                        <SVGIcon
+                          src={Icons.File}
+                          width={20}
+                          height={20}
+                          className=""
+                        />
                         <p>Import</p>
                       </div>
                     </label>
@@ -107,41 +140,74 @@ export default function PartnerCar() {
               <div className="admin-partner__header">
                 <div className="admin-partner__header-split">
                   <div className="admin-partner__header-tab-menu">
-
                     {Object.keys(tabs).map((tab, index) => (
                       <button
                         key={index}
-                        className={`btn ${tab === selectedTab ? 'active' : ''}`}
-                        onClick={() => setSelectedTab(tab)}>
+                        className={`btn ${tab === selectedTab ? "active" : ""}`}
+                        onClick={() => setSelectedTab(tab)}
+                      >
                         {tab}
                       </button>
                     ))}
-
                   </div>
                   <div className="admin-partner__header-separator"></div>
                   <div className="admin-partner__header-search">
-                    <input type="text" className="form-control" placeholder="Search" />
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="Search"
+                      onChange={(e) => setSearch(e.target.value)}
+                    />
                     <SVGIcon src={Icons.Search} width={20} height={20} />
                   </div>
                 </div>
                 <div className="custom-dropdown">
-                  <div onClick={() => setShowFilterDropdown(true)} className="custom-dropdown-toggle">
+                  <div
+                    onClick={() => setShowFilterDropdown(true)}
+                    className="custom-dropdown-toggle"
+                  >
                     <SVGIcon src={Icons.Filter} width={20} height={20} />
                     <div style={{ whiteSpace: "nowrap" }}>{displayFilter}</div>
-                    <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+                    <SVGIcon
+                      src={Icons.ArrowDown}
+                      width={16}
+                      height={16}
+                      className="dropdown-toggle-arrow"
+                    />
                   </div>
-                  <DropdownMenu show={showFilterDropdown} setShow={setShowFilterDropdown} className="admin-booking-car__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
+                  <DropdownMenu
+                    show={showFilterDropdown}
+                    setShow={setShowFilterDropdown}
+                    className="admin-booking-car__header-dropdown-menu"
+                    style={{ marginTop: 8, width: 180 }}
+                  >
                     <div className="custom-dropdown-menu__options">
-                      <Link href={'#'} onClick={() => handleFilter(1) } className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link
+                        href={"#"}
+                        onClick={() => handleFilter(1)}
+                        className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                      >
                         Today
                       </Link>
-                      <Link href={'#'} onClick={() => handleFilter(2) } className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link
+                        href={"#"}
+                        onClick={() => handleFilter(2)}
+                        className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                      >
                         This Week
                       </Link>
-                      <Link href={'#'} onClick={() => handleFilter(3) } className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link
+                        href={"#"}
+                        onClick={() => handleFilter(3)}
+                        className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                      >
                         This Month
                       </Link>
-                      <Link href={'#'} onClick={() => handleFilter(4) } className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link
+                        href={"#"}
+                        onClick={() => handleFilter(4)}
+                        className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                      >
                         This Year
                       </Link>
                     </div>
@@ -153,53 +219,83 @@ export default function PartnerCar() {
                   <table className="admin-partner__table w-100">
                     <thead>
                       <tr className="admin-partner__table-list">
-                        <th>Id</th>
+                        <th>No</th>
                         <th>Business Name</th>
                         <th>Owner Name</th>
                         <th>Location</th>
                         <th>Fleet</th>
-                        <th className="admin-partner__table-list--center">Status</th>
+                        <th className="admin-partner__table-list--center">
+                          Status
+                        </th>
                         <th>Last Active</th>
                         <th>Action</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {currentItems && currentItems.map((car, index) => (
-                        <PartnerList {...car} key={index} />
-                      ))}
+                      {isLoading && (
+                        <tr>
+                          <td colSpan={8} className="text-center">
+                            Loading...
+                          </td>
+                        </tr>
+                      )}
+                      {!isLoading &&
+                        currentItems &&
+                        currentItems.length === 0 && (
+                          <tr>
+                            <td colSpan={8} className="text-center">
+                              Data not found
+                            </td>
+                          </tr>
+                        )}
+                      {!isLoading &&
+                        currentItems &&
+                        currentItems.map((car, index) => (
+                          <PartnerList {...car} no={index + 1} key={index} />
+                        ))}
                     </tbody>
                   </table>
                 </div>
                 <div className="admin-booking-car__pagination">
-                <div className="pagination">
-                  <button
-                    type="button"
-                    className="pagination__button pagination__button--arrow"
-                    onClick={() => setCurrentPage(currentPage - 1)}
-                    disabled={currentPage === 1}
-                  >
-                    <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
-                  </button>
-                  {Array.from({ length: Math.ceil(filteredData?.length / itemsPerPage) }, (_, i) => (
+                  <div className="pagination">
                     <button
                       type="button"
-                      className={`pagination__button ${currentPage === i + 1 ? 'active' : ''}`}
-                      key={i}
-                      onClick={() => setCurrentPage(i + 1)}
+                      className="pagination__button pagination__button--arrow"
+                      onClick={() => setCurrentPage(currentPage - 1)}
+                      disabled={currentPage === 1}
                     >
-                      {i + 1}
+                      <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
                     </button>
-                  ))}
-                  <button
-                    type="button"
-                    className="pagination__button pagination__button--arrow"
-                    onClick={() => setCurrentPage(currentPage + 1)}
-                    disabled={currentPage === Math.ceil(filteredData?.length / itemsPerPage)}
-                  >
-                    <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
-                  </button>
+                    {Array.from(
+                      {
+                        length: Math.ceil(filteredData?.length / itemsPerPage),
+                      },
+                      (_, i) => (
+                        <button
+                          type="button"
+                          className={`pagination__button ${
+                            currentPage === i + 1 ? "active" : ""
+                          }`}
+                          key={i}
+                          onClick={() => setCurrentPage(i + 1)}
+                        >
+                          {i + 1}
+                        </button>
+                      )
+                    )}
+                    <button
+                      type="button"
+                      className="pagination__button pagination__button--arrow"
+                      onClick={() => setCurrentPage(currentPage + 1)}
+                      disabled={
+                        currentPage ===
+                        Math.ceil(filteredData?.length / itemsPerPage)
+                      }
+                    >
+                      <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
+                    </button>
+                  </div>
                 </div>
-              </div>
               </div>
             </div>
           </div>
@@ -207,11 +303,10 @@ export default function PartnerCar() {
         <ExportModal />
       </AdminLayout>
     </Layout>
-  )
+  );
 }
 
 const ExportModal = () => {
-
   const [proggresBar, setProggresBar] = useState<number>(0);
   const [file, setFile] = useState<File | null>(null);
   const [fileUrl, setFileUrl] = useState<string | null>(null);
@@ -222,12 +317,12 @@ const ExportModal = () => {
       setFile(selectedFile);
 
       const formdata = new FormData();
-      formdata.append('file', selectedFile);
+      formdata.append("file", selectedFile);
 
       axios
-        .post('/admin/partner/hotel', formdata, {
+        .post("/admin/partner/hotel", formdata, {
           headers: {
-            'Content-Type': 'multipart/form-data',
+            "Content-Type": "multipart/form-data",
           },
           onUploadProgress: (event) => {
             const progress = (event.loaded / event.total) * 100;
@@ -235,24 +330,30 @@ const ExportModal = () => {
           },
         })
         .then((res) => {
-          console.log('SUCCESS!', res);
+          console.log("SUCCESS!", res);
           setFileUrl(URL.createObjectURL(selectedFile)); // Set URL file preview
         })
         .catch((err) => {
-          console.log('ERROR!', err);
+          console.log("ERROR!", err);
         });
     }
   };
 
   return (
-    <div className="modal fade admin-partner__modal--export" id="export-modal" tabIndex={-1} aria-labelledby="exportModalLabel" aria-hidden="true">
+    <div
+      className="modal fade admin-partner__modal--export"
+      id="export-modal"
+      tabIndex={-1}
+      aria-labelledby="exportModalLabel"
+      aria-hidden="true"
+    >
       <div className="modal-dialog cancelation__modal admin-partner__modal-block">
         <div className="modal-content admin-partner__add-modal-content">
           <div className="admin-partner__modal-block-wrapper">
             <div className="admin-partner__modal-block-content">
               <div className="admin-partner__modal-block-image">
                 {fileUrl ? (
-                  fileUrl.startsWith('blob:') ? (
+                  fileUrl.startsWith("blob:") ? (
                     <a href={fileUrl} target="_blank" rel="noopener noreferrer">
                       {fileUrl}
                     </a>
@@ -261,41 +362,81 @@ const ExportModal = () => {
                   )
                 ) : (
                   <div>
-                    <SVGIcon src={Icons.File} width={48} height={48} color="#1cb78d" />
+                    <SVGIcon
+                      src={Icons.File}
+                      width={48}
+                      height={48}
+                      color="#1cb78d"
+                    />
                   </div>
                 )}
               </div>
               <div className="admin-partner__modal-block-caption text-center">
                 <h3>
-                  {proggresBar > 99 ? "Upload Successfully" : "Upload your file here"}
+                  {proggresBar > 99
+                    ? "Upload Successfully"
+                    : "Upload your file here"}
                 </h3>
               </div>
               <div className="admin-partner__modal-progress">
-                <div className="progress" style={{ height: "16px", borderRadius: "16px", width: "100%" }}>
-                  <div className="progress-bar progress-bar-stripped progress-bar-animated"
-                    role="proggresbar" aria-label="proggresbar" aria-valuenow={proggresBar}
-                    aria-valuemin={0} aria-valuemax={100} style={{ width: `${proggresBar}%`, backgroundColor: "#1cb78d" }}
-                  >
-                  </div>
+                <div
+                  className="progress"
+                  style={{
+                    height: "16px",
+                    borderRadius: "16px",
+                    width: "100%",
+                  }}
+                >
+                  <div
+                    className="progress-bar progress-bar-stripped progress-bar-animated"
+                    role="proggresbar"
+                    aria-label="proggresbar"
+                    aria-valuenow={proggresBar}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    style={{
+                      width: `${proggresBar}%`,
+                      backgroundColor: "#1cb78d",
+                    }}
+                  ></div>
                 </div>
                 <h6>{`${proggresBar}%`}</h6>
               </div>
-              <label htmlFor="ImportData" className="admin-partner__upload-area">
+              <label
+                htmlFor="ImportData"
+                className="admin-partner__upload-area"
+              >
                 <div className="admin-booking-hotel__dropdown-menu-option-details">
-                  <SVGIcon src={Icons.Upload} width={20} height={20} className="" />
-                  <p className="text-black">
-                    Browse File
-                  </p>
+                  <SVGIcon
+                    src={Icons.Upload}
+                    width={20}
+                    height={20}
+                    className=""
+                  />
+                  <p className="text-black">Browse File</p>
                 </div>
-                <input type="file" id="ImportData" onChange={handleFile} hidden />
+                <input
+                  type="file"
+                  id="ImportData"
+                  onChange={handleFile}
+                  hidden
+                />
               </label>
             </div>
             <div className="admin-partner__modal-edit-action">
               <div className="admin-partner__popup-button-bar">
-                <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--outline-green">
+                <button
+                  data-bs-dismiss="modal"
+                  type="button"
+                  className="admin-partner__room-btn--popup btn btn-md goform-button--outline-green"
+                >
                   Cancel
                 </button>
-                <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--fill-green">
+                <button
+                  data-bs-dismiss="modal"
+                  type="button"
+                  className="admin-partner__room-btn--popup btn btn-md goform-button--fill-green"
+                >
                   Confirm
                 </button>
               </div>
@@ -304,10 +445,8 @@ const ExportModal = () => {
         </div>
       </div>
     </div>
-
-  )
-}
-
+  );
+};
 
 const PartnerSummary = () => {
   const [dataSummary, setDataSummary] = useState(null);
@@ -333,7 +472,6 @@ const PartnerSummary = () => {
     }
   }, [dataSummary]);
 
-
   return (
     <div className="admin-partner__summary">
       <div className="admin-partner__summary-box">
@@ -350,15 +488,29 @@ const PartnerSummary = () => {
           <p className="admin-partner__summary-content-value">
             {dataSummary ? dataSummary.listed_partner : "0"}
           </p>
-          <div className="admin-partner__summary-content-recap admin-partner__summary-content-recap--success">
+          <div
+            className={`admin-partner__summary-content-recap admin-partner__summary-content-recap${
+              dataSummary?.listed_partner_percentage >= 0
+                ? "--success"
+                : "--unsuccessfull"
+            }`}
+          >
             <p className="admin-partner__summary-content-recap--text">
               {dataSummary ? `${dataSummary.listed_partner_percentage}%` : "0%"}
             </p>
             <SVGIcon
-              src={Icons.TrendUp}
+              src={
+                dataSummary?.listed_partner_percentage >= 0
+                  ? Icons.TrendUp
+                  : Icons.TrendDown
+              }
               width={20}
               height={20}
-              className="admin-partner__summary-header-icon"
+              className={`${
+                dataSummary?.listed_partner_percentage >= 0
+                  ? "admin-booking-car__summary-header-icon"
+                  : "summary-header-icon--unsuccessfull"
+              }`}
             />
           </div>
         </div>
@@ -377,15 +529,29 @@ const PartnerSummary = () => {
           <p className="admin-partner__summary-content-value">
             {dataSummary ? dataSummary.new_partner : "0"}
           </p>
-          <div className="admin-partner__summary-content-recap admin-partner__summary-content-recap--success">
+          <div
+            className={`admin-partner__summary-content-recap admin-partner__summary-content-recap${
+              dataSummary?.new_partner_percentage >= 0
+                ? "--success"
+                : "--unsuccessfull"
+            }`}
+          >
             <p className="admin-partner__summary-content-recap--text">
               {dataSummary ? `${dataSummary.new_partner_percentage}%` : "0%"}
             </p>
             <SVGIcon
-              src={Icons.TrendUp}
+              src={
+                dataSummary?.new_partner_percentage >= 0
+                  ? Icons.TrendUp
+                  : Icons.TrendDown
+              }
               width={20}
               height={20}
-              className="admin-partner__summary-header-icon"
+              className={`${
+                dataSummary?.new_partner_percentage >= 0
+                  ? "admin-booking-car__summary-header-icon"
+                  : "summary-header-icon--unsuccessfull"
+              }`}
             />
           </div>
         </div>
@@ -404,15 +570,29 @@ const PartnerSummary = () => {
           <p className="admin-partner__summary-content-value">
             {dataSummary ? dataSummary.active_partner : "0"}
           </p>
-          <div className="admin-partner__summary-content-recap admin-partner__summary-content-recap--success">
+          <div
+            className={`admin-partner__summary-content-recap admin-partner__summary-content-recap${
+              dataSummary?.active_partner_percentage >= 0
+                ? "--success"
+                : "--unsuccessfull"
+            }`}
+          >
             <p className="admin-partner__summary-content-recap--text">
               {dataSummary ? `${dataSummary.active_partner_percentage}%` : "0%"}
             </p>
             <SVGIcon
-              src={Icons.TrendUp}
+              src={
+                dataSummary?.active_partner_percentage >= 0
+                  ? Icons.TrendUp
+                  : Icons.TrendDown
+              }
               width={20}
               height={20}
-              className="admin-partner__summary-header-icon"
+              className={`${
+                dataSummary?.active_partner_percentage >= 0
+                  ? "admin-booking-car__summary-header-icon"
+                  : "summary-header-icon--unsuccessfull"
+              }`}
             />
           </div>
         </div>
@@ -422,46 +602,72 @@ const PartnerSummary = () => {
 };
 
 interface PartnerListProps {
-  id_car_business: number,
-  company_detail: any,
-  firstname: string,
-  car_location: any,
-  car_fleet: any,
-  last_active: string,
-  status: number,
-  linkURL: string,
+  id_car_business: number;
+  company_detail: any;
+  firstname: string;
+  car_location: any;
+  car_fleet: any;
+  last_active: string;
+  status: number;
+  soft_delete: number;
+  linkURL: string;
+  no: number;
 }
 const PartnerList = (props: PartnerListProps) => {
-  const { id_car_business, company_detail, firstname, car_location, car_fleet, status, last_active, linkURL } = props
-  const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
+  const {
+    id_car_business,
+    company_detail,
+    firstname,
+    car_location,
+    car_fleet,
+    status,
+    soft_delete,
+    last_active,
+    linkURL,
+    no,
+  } = props;
+  const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false);
 
-  const businessName = company_detail?.company_name
-  const location = car_location?.region
-  const fleet = car_fleet?.length
+  const businessName = company_detail?.company_name;
+  const location = car_location?.region;
+  const fleet = car_fleet?.length;
   return (
     <tr className="admin-partner__table-list">
-      <td>{id_car_business}</td>
+      <td>{no}</td>
       <td>{businessName}</td>
       <td>{firstname}</td>
       <td>
         <div className="admin-partner__table-list--icon">
-          <SVGIcon src={Icons.MapPinOutline} width={20} height={20} className="" />
+          <SVGIcon
+            src={Icons.MapPinOutline}
+            width={20}
+            height={20}
+            className=""
+          />
           {location}
         </div>
       </td>
       <td>{fleet}</td>
       <td>
-        {(status === 0) && (
-          <div className="admin-partner__table-status admin-partner__table-status--waiting">Need Review</div>
+        {status === 0 && (
+          <div className="my-1 admin-partner__table-status admin-partner__table-status--waiting">
+            Need Review
+          </div>
         )}
-        {(status === 1) && (
-          <div className="admin-partner__table-status admin-partner__table-status--paid">Active</div>
+        {status === 1 && (
+          <div className="my-1 admin-partner__table-status admin-partner__table-status--ongoing">
+            Verified
+          </div>
         )}
-        {(status === 2) && (
-          <div className="admin-partner__table-status admin-partner__table-status--ongoing">Not Active</div>
+        {soft_delete === 0 && (
+          <div className="my-1 admin-partner__table-status admin-partner__table-status--paid">
+            Active
+          </div>
         )}
-        {(status === 3) && (
-          <div className="admin-partner__table-status admin-partner__table-status--canceled">Declined</div>
+        {soft_delete === 1 && (
+          <div className="my-1 admin-partner__table-status admin-partner__table-status--canceled">
+            Not Active
+          </div>
         )}
       </td>
       <td>
@@ -472,20 +678,44 @@ const PartnerList = (props: PartnerListProps) => {
       </td>
       <td>
         <div className="custom-dropdown">
-          <div onClick={() => setShowActionDropdown(true)} className="custom-dropdown-toggle admin-partner__table-dropdown">
+          <div
+            onClick={() => setShowActionDropdown(true)}
+            className="custom-dropdown-toggle admin-partner__table-dropdown"
+          >
             <SVGIcon src={Icons.More} width={20} height={20} className="" />
           </div>
-          <DropdownMenu show={showActionDropdown} setShow={setShowActionDropdown} className="admin-partner__header-dropdown-menu" style={{ marginTop: 8, marginLeft: -110, width: 155 }}>
+          <DropdownMenu
+            show={showActionDropdown}
+            setShow={setShowActionDropdown}
+            className="admin-partner__header-dropdown-menu"
+            style={{ marginTop: 8, marginLeft: -110, width: 155 }}
+          >
             <div className="custom-dropdown-menu__options">
-              <Link href={`/admin/partner/car/details?status=${status}`} className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+              <Link
+                href={`/admin/partner/car/details?status=${status}`}
+                className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+              >
                 <div className="admin-partner__dropdown-menu-option-details">
-                  <SVGIcon src={Icons.Eye} width={20} height={20} className="" />
+                  <SVGIcon
+                    src={Icons.Eye}
+                    width={20}
+                    height={20}
+                    className=""
+                  />
                   <p>See Details</p>
                 </div>
               </Link>
-              <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+              <Link
+                href="#"
+                className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+              >
                 <div className="admin-partner__dropdown-menu-option-delete">
-                  <SVGIcon src={Icons.Trash} width={20} height={20} className="" />
+                  <SVGIcon
+                    src={Icons.Trash}
+                    width={20}
+                    height={20}
+                    className=""
+                  />
                   <p>Delete</p>
                 </div>
               </Link>
@@ -494,5 +724,5 @@ const PartnerList = (props: PartnerListProps) => {
         </div>
       </td>
     </tr>
-  )
-}
+  );
+};
