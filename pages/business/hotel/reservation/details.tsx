@@ -10,6 +10,7 @@ import { Icons, Images } from "@/types/enums"
 import Link from "next/link"
 import iconCheck from 'assets/images/icon_check_soft.svg'
 import { getSession, useSession } from 'next-auth/react'
+import LoadingOverlay from '@/components/loadingOverlay'
 
 const ReservationDetails = ({ propertyHotel }) => {
   const router = useRouter();
@@ -110,7 +111,7 @@ const ReservationDetails = ({ propertyHotel }) => {
   }, [data]);
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <LoadingOverlay />
   }
 
   if (error) {
@@ -293,7 +294,7 @@ const ReservationDetails = ({ propertyHotel }) => {
                   <div className="admin-reservation__form-button">
                     <div className={`admin-reservation__form-reservation ${statusReservation === 'Check-In' ? null : 'checked-in'}`}>
                       <p className="admin-reservation__title-bold">Update this reservation</p>
-                      <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? '' : 'd-none'} ${statusReservation === 'Check-Out' ? 'admin-reservation__button-reservation--out' : 'd-none'}`}  data-bs-toggle="modal" data-bs-target="#CheckOutModal" disabled={statusReservation === 'Check-Out'}> Mark as Check-out </button>
+                      <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? '' : 'd-none'} ${statusReservation === 'Check-Out' ? 'admin-reservation__button-reservation--out' : 'd-none'}`} data-bs-toggle="modal" data-bs-target="#CheckOutModal" disabled={statusReservation === 'Check-Out'}> Mark as Check-out </button>
                       <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'} data-bs-toggle="modal" data-bs-target="#CheckInModal"> Mark as Check-in </button>
                       <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'} data-bs-toggle="modal" data-bs-target="#NoShowModal">Mark as no-show</button>
                       <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Change reservation date & price</button>
