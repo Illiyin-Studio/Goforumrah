@@ -84,7 +84,6 @@ const Login = () => {
         redirect: false
       })
 
-
       if (ok && status == 200) {
         router.replace('/business/hotel')
       } else {

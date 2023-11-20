@@ -13,7 +13,7 @@ import { callAPI } from '@/lib/axiosHelper';
 import Link from 'next/link';
 
 interface IProps {
-  type: 'agent' | 'customer'
+  type: 'agent' | 'customer' | 'business-hotel' | 'business-car'
   email: string,
   code: string
 }
@@ -48,7 +48,7 @@ const ResetPassword = (props: IProps) => {
         new_password: password
       }
 
-      const { ok, status, error } = await callAPI(`/${isTravelAgent ? 'agent' : 'customer'}/forgot-password/submit`, 'POST', payload)
+      const { ok, status, error } = await callAPI(`/${props.type === 'agent' ? 'agent' : (props.type === 'business-hotel' ? 'hotel-business' : props.type === 'business-car' ? 'car-business' : 'customer')}/forgot-password/submit`, 'POST', payload)
 
       if (ok) {
         setIsSuccess(true)
@@ -139,7 +139,7 @@ export const getServerSideProps = async ({ query }) => {
 
   return {
     props: {
-      email, code, type: type === 'agent' ? 'agent' : 'customer'
+      email, code, type: ['agent', 'business-hotel', 'business-car'].includes(type) ? type : 'customer'
     }
   }
 }

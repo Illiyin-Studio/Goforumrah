@@ -15,6 +15,7 @@ import moment from 'moment'
 import useFetch from '@/hooks/useFetch'
 import sidemenuMapImage from '@/assets/images/sidemenu_maps.png'
 import { set } from 'react-hook-form'
+import LoadingOverlay from '@/components/loadingOverlay'
 
 interface IProps {
 
@@ -101,7 +102,7 @@ const SearchHotel = ({ }: IProps) => {
         region: filters.region
       }),
       ...(filters.review.length && {
-        review: filters.review
+        review_rating: filters.review
       }),
       ...(filters.benefits.length && {
         benefits: filters.benefits
@@ -227,7 +228,7 @@ const SearchHotel = ({ }: IProps) => {
             </div>
             <div className="search-hotel__content-list">
               {loading ? (
-                <div className="text-center">Loading...</div>
+                <LoadingOverlay />
               ) : !!data.length && data.map(({ id_hotel, property_name, street_address, price, star_rating, checkInDate, checkOutDate, hotel_photo_thumbnail }, index) => (
                 <HotelCard
                   image={hotel_photo_thumbnail}
