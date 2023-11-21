@@ -1,90 +1,285 @@
 import Layout from "@/components/layout"
 import AdminLayout from "@/components/admin/layout"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import SVGIcon from "@/components/elements/icons"
 import Link from "next/link"
+import { callAPI } from "@/lib/axiosHelper"
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import { Icons, Images } from "@/types/enums"
+import LoadingOverlay from "@/components/loadingOverlay"
+import moment from "moment"
+
 
 export default function Customer() {
-  const users = [
-    { id: '01', name: 'John Doe', phone:'+966 11123 4567', email: 'johndoe@gmail.com', total: '120', lastActive: '2min ago', status: '1' },    
-    { id: '02', name: 'John Doe', phone:'+966 11123 4567', email: 'johndoe@gmail.com', total: '120', lastActive: '2min ago', status: '1' },    
-    { id: '03', name: 'John Doe', phone:'+966 11123 4567', email: 'johndoe@gmail.com', total: '120', lastActive: '2min ago', status: '1' },    
-    { id: '04', name: 'John Doe', phone:'+966 11123 4567', email: 'johndoe@gmail.com', total: '120', lastActive: '2min ago', status: '1' },    
-    { id: '05', name: 'John Doe', phone:'+966 11123 4567', email: 'johndoe@gmail.com', total: '120', lastActive: '2min ago', status: '1' },    
-    { id: '06', name: 'John Doe', phone:'+966 11123 4567', email: 'johndoe@gmail.com', total: '120', lastActive: '2min ago', status: '1' },    
-    { id: '07', name: 'John Doe', phone:'+966 11123 4567', email: 'johndoe@gmail.com', total: '120', lastActive: '2min ago', status: '1' },    
-    { id: '08', name: 'John Doe', phone:'+966 11123 4567', email: 'johndoe@gmail.com', total: '120', lastActive: '2min ago', status: '1' },    
-  ]
 
   const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false)
-  
+  const [agentOverview, setAgentOverview] = useState<any>(null)
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [filterStatus, setFilterStatus] = useState<string>('thisYear'); // Current Year
+  const [filterType, setFilterType] = useState<number>(4); // Current Year
+  const [agents, setAgents] = useState<any>([]);
+
+  // Pagination Settings
+  const itemsPerPage = 8;
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [totalPages, setTotalPages] = useState<number>(1);
+
+
+  useEffect(() => {
+
+    // Agent Summary
+    const fetchDataAgentOverview = async () => {
+      const { status, data, ok, error } = await callAPI('/admin-agent/statistic', 'GET', {}, true)
+      try {
+        if (data) {
+          setAgentOverview(data)
+          setIsLoading(false)
+        }
+      } catch (err) {
+        console.error(err.message)
+      }
+    }
+
+    // Format Last Active
+    const formatLastActive = (lastActive: string) => {
+      const lastActiveDate = new Date(lastActive);
+      const now = new Date();
+
+      if (isNaN(lastActiveDate.getTime()) || isNaN(now.getTime())) {
+        return 'Invalid date';
+      }
+
+      const differenceInDays: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60 * 24));
+
+      if (differenceInDays < 1) {
+        const differenceInHours: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60));
+
+        if (differenceInHours < 1) {
+          // Handle Minutes
+          const differenceInMinutes: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60));
+          return `${differenceInMinutes} Mins ago`;
+        } else {
+          // Handle Hours
+          return `${differenceInHours} Hours ago`;
+        }
+      } else {
+        // If more than 1 day
+        return `${differenceInDays} Days ago`;
+      }
+    };
+
+
+    // Agent Table Data
+    const fetchDataAgentTable = async () => {
+
+      const payload = {
+        filter: filterType,
+        show_per_page: agentOverview?.listed_agent,
+        start: (currentPage - 1) * itemsPerPage,
+        end: currentPage * itemsPerPage,
+      }
+
+      const { status, data, ok, error } = await callAPI('/admin-agent/data', 'POST', payload, true)
+
+      try {
+        if (data) {
+          const agentData = data?.data;
+          const totalData = data?.total;
+          // console.log(totalData)
+          const totalPageCount = Math.ceil(totalData / itemsPerPage);
+          setTotalPages(totalPageCount);
+
+          // Temporary (Waiting API Confirmation) 
+          const agentDataWithLastActive = agentData?.map(agent => ({
+            ...agent,
+            lastActive: formatLastActive(agent.updated_at),
+          }));
+
+          setAgents(agentDataWithLastActive)
+          setIsLoading(false)
+        }
+      } catch (err) {
+        console.error(err.message)
+      }
+    }
+
+    fetchDataAgentTable()
+    fetchDataAgentOverview()
+  }, [filterStatus, filterType, currentPage])
+
+  // Handle Filter Change
+  const handleFilterChange = (selectedType, selectedStatus) => {
+    setFilterType(selectedType);
+    setFilterStatus(selectedStatus);
+    setShowFilterDropdown(false);
+    setCurrentPage(1);
+  };
+
+  // console.log(agents)
+
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = Math.min(startIndex + itemsPerPage, agents?.length);
+
+  const visibleAgents = agents?.slice(startIndex, endIndex);
+
   return (
     <Layout>
       <AdminLayout pageTitle="Agent">
         <div className="container">
           <div className="admin-agent">
-            <CustomerSummary />
-            <div className="admin-agent__wrapper">
-              <div className="admin-agent__header">             
-                <div className="admin-partner__header-search admin-agent__header-search">
-                  <input type="text" className="form-control admin-agent__search-input" placeholder="Search" />
-                  <SVGIcon src={Icons.Search} width={20} height={20} />
-                </div>  
-                <div className="custom-dropdown">
-                  <div onClick={() => setShowFilterDropdown(true)} className="custom-dropdown-toggle">
-                    <SVGIcon src={Icons.Filter} width={20} height={20} color="#1B1B1B"/>
-                    <div style={{ whiteSpace: "nowrap" }}>This Month</div>
-                    <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" color="#1B1B1B"/>
-                  </div>
-                  <DropdownMenu show={showFilterDropdown} setShow={setShowFilterDropdown} className="admin-agent__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>                    
-                    <div className="custom-dropdown-menu__options">
-                      <Link href="#" className="admin-agent__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
-                        Today
-                      </Link>
-                      <Link href="#" className="admin-agent__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
-                        This Week
-                      </Link>                      
-                      <Link href="#" className="admin-agent__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
-                        This Month
-                      </Link>                      
+            {isLoading ? (
+              <LoadingOverlay />
+            ) : (
+              <>
+                <CustomerSummary agentOverview={agentOverview} />
+                <div className="admin-agent__wrapper">
+                  <div className="admin-agent__header">
+                    <div className="admin-partner__header-search admin-agent__header-search">
+                      <input type="text" className="form-control admin-agent__search-input" placeholder="Search" />
+                      <SVGIcon src={Icons.Search} width={20} height={20} />
                     </div>
-                  </DropdownMenu>
+                    <div className="custom-dropdown">
+                      <div onClick={() => setShowFilterDropdown(true)} className="custom-dropdown-toggle">
+                        <SVGIcon src={Icons.Filter} width={20} height={20} color="#1B1B1B" />
+                        {filterStatus === 'today' && 'Today'}
+                        {filterStatus === 'thisWeek' && 'This Week'}
+                        {filterStatus === 'thisMonth' && 'This Month'}
+                        {filterStatus === 'thisYear' && 'This Year'}
+                        <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" color="#1B1B1B" />
+                      </div>
+                      <DropdownMenu show={showFilterDropdown} setShow={setShowFilterDropdown} className="admin-agent__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
+                        <div className="custom-dropdown-menu__options">
+                          <Link href="#" onClick={() => handleFilterChange(1, 'today')} className="admin-agent__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                            Today
+                          </Link>
+                          <Link href="#" onClick={() => handleFilterChange(2, 'thisWeek')} className="admin-agent__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                            This Week
+                          </Link>
+                          <Link href="#" onClick={() => handleFilterChange(3, 'thisMonth')} className="admin-agent__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                            This Month
+                          </Link>
+                          <Link href="#" onClick={() => handleFilterChange(4, 'thisYear')} className="admin-agent__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                            This Year
+                          </Link>
+                        </div>
+                      </DropdownMenu>
+                    </div>
+                  </div>
+                  <div className="admin-agent__content">
+                    <table className="admin-agent__table">
+                      <thead>
+                        <tr className="admin-agent__table-list">
+                          <th>No.</th>
+                          <th>Agency Name</th>
+                          <th>Email</th>
+                          <th>Number phone</th>
+                          <th className="admin-agent__table-header-center">Booking Total</th>
+                          <th className="admin-agent__table-header-center">Status</th>
+                          <th >Last Active</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {visibleAgents?.length > 0 ? (
+                          visibleAgents.map((agent, index) => (
+                            <CustomerList {...agent} index={startIndex + index + 1} key={index} />
+                          ))
+                        ) : (
+                          <tr>
+                            <td colSpan={8} className="text-center">
+                              <div className="empty-data-message mt-5">
+                                Regrettably, there are no available data agents at this moment. Kindly consider checking the current time filter please!
+                              </div>
+                            </td>
+                          </tr>
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div className="hotel-details__guest-pagination">
+                    <div className="pagination">
+                      <button
+                        type="button"
+                        className="pagination__button pagination__button--arrow"
+                        onClick={() => setCurrentPage(currentPage > 1 ? currentPage - 1 : 1)}
+                        disabled={currentPage === 1}
+                      >
+                        <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
+                      </button>
+
+                      {Array.from({ length: totalPages }).map((_, index) => {
+                        if (
+                          (index === 0 && currentPage > 3) ||
+                          (index === totalPages - 1 && currentPage < totalPages - 2) ||
+                          (index >= currentPage - 2 && index <= currentPage + 1)
+                        ) {
+                          return (
+                            <button
+                              key={index + 1}
+                              type="button"
+                              className={`pagination__button ${currentPage === index + 1 ? 'active' : ''}`}
+                              onClick={() => setCurrentPage(index + 1)}
+                            >
+                              {index + 1}
+                            </button>
+                          );
+                        } else if ((index === 1 && currentPage > 4) || (index === totalPages - 2 && currentPage < totalPages - 3)) {
+                          return (
+                            <button disabled key={`ellipsis-${index}`} type="button" className="pagination__button">
+                              ...
+                            </button>
+                          );
+                        }
+                        return null;
+                      })}
+
+                      <button
+                        type="button"
+                        className="pagination__button pagination__button--arrow"
+                        onClick={() => setCurrentPage(currentPage < totalPages ? currentPage + 1 : totalPages)}
+                        disabled={currentPage === totalPages}
+                      >
+                        <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
+                      </button>
+                    </div>
+                  </div>
                 </div>
-              </div> 
-              <div className="admin-agent__content">
-                <table className="admin-agent__table">
-                  <thead>
-                    <tr className="admin-agent__table-list">
-                      <th>No.</th>
-                      <th>Customer Name</th>
-                      <th>Email</th>
-                      <th>Number phone</th>
-                      <th className="admin-agent__table-header-center">Booking Total</th>
-                      <th className="admin-agent__table-header-center">Status</th>
-                      <th >Last Active</th>                      
-                      <th>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                  {users.map((hotel, index) => (
-                    <CustomerList {...hotel} key={index} />
-                  ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
+              </>
+            )}
           </div>
         </div>
       </AdminLayout>
     </Layout>
-  )
+  );
 }
 
-const CustomerSummary = () => {
-  return(
+const CustomerSummary = ({ agentOverview }) => {
+  const renderPercentageIcon = (percentage) => {
+    if (percentage > 0) {
+      return <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-agent__summary-header-icon admin-agent__summary-content-recap--success" />;
+    }
+    else if (percentage <= 0) {
+      return <SVGIcon src={Icons.TrendDown} width={20} height={20} className="admin-agent__summary-header-icon admin-agent__summary-content-recap--danger" />;
+    }
+    else {
+      return null;
+    }
+  };
+
+  const getSummaryClass = (percentage) => {
+    if (percentage > 0) {
+      return 'admin-agent__summary-content-recap--success';
+    }
+    else if (percentage <= 0) {
+      return 'admin-agent__summary-content-recap--danger';
+    }
+    else {
+      return '';
+    }
+  };
+
+  return (
     <div className="admin-agent__summary">
       <div className="admin-agent__summary-box">
         <div className="admin-agent__summary-row">
@@ -92,10 +287,10 @@ const CustomerSummary = () => {
           <SVGIcon src={Icons.Money} width={20} height={20} className="admin-agent__summary-header-icon" />
         </div>
         <div className="admin-agent__summary-row">
-          <p className="admin-agent__summary-content-value">$ 100</p>
-          <div className="admin-agent__summary-content-recap admin-agent__summary-content-recap--success">
-            <p className="admin-agent__summary-content-recap--text admin-agent__summary-content-recap--danger">20%</p>
-            <SVGIcon src={Icons.TrendDown} width={20} height={20} className="admin-agent__summary-header-icon" color="#CA3232"/>
+          <p className="admin-agent__summary-content-value">{agentOverview?.new_agent}</p>
+          <div className={`admin-agent__summary-content-recap ${getSummaryClass(agentOverview?.new_agent_percentage)}`}>
+            <p className={`admin-agent__summary-content-recap--text`}>{agentOverview?.new_agent_percentage}%</p>
+            {renderPercentageIcon(agentOverview?.new_agent_percentage)}
           </div>
         </div>
       </div>
@@ -105,10 +300,10 @@ const CustomerSummary = () => {
           <SVGIcon src={Icons.UserList} width={20} height={20} className="admin-agent__summary-header-icon" color="#FFFFFF" />
         </div>
         <div className="admin-agent__summary-row">
-          <p className="admin-agent__summary-content-value">$ 100</p>
-          <div className="admin-agent__summary-content-recap admin-agent__summary-content-recap--success">
-            <p className="admin-agent__summary-content-recap--text">20%</p>
-            <SVGIcon src={Icons.TrendUp} width={20} height={20} className="admin-agent__summary-header-icon" />
+          <p className="admin-agent__summary-content-value">{agentOverview?.listed_agent}</p>
+          <div className={`admin-agent__summary-content-recap ${getSummaryClass(agentOverview?.listed_agent_percentage)}`}>
+            <p className="admin-agent__summary-content-recap--text">{agentOverview?.listed_agent_percentage}%</p>
+            {renderPercentageIcon(agentOverview?.new_agent_percentage)}
           </div>
         </div>
       </div>
@@ -118,10 +313,10 @@ const CustomerSummary = () => {
           <SVGIcon src={Icons.Disabled} width={20} height={20} className="admin-agent__summary-header-icon" />
         </div>
         <div className="admin-agent__summary-row">
-          <p className="admin-agent__summary-content-value">200</p>
-          <div className="admin-agent__summary-content-recap admin-agent__summary-content-recap--success">
-            <p className="admin-agent__summary-content-recap--text admin-agent__summary-content-recap--danger">20%</p>
-            <SVGIcon src={Icons.TrendDown} width={20} height={20} className="admin-agent__summary-header-icon" color="#CA3232 " />
+          <p className="admin-agent__summary-content-value">{agentOverview?.inactive_agent}</p>
+          <div className={`admin-agent__summary-content-recap ${getSummaryClass(agentOverview?.inactive_agent_percentage)}`}>
+            <p className="admin-agent__summary-content-recap--text">{agentOverview?.inactive_agent_percentage}%</p>
+            {renderPercentageIcon(agentOverview?.inactive_agent_percentage)}
           </div>
         </div>
       </div>
@@ -130,55 +325,59 @@ const CustomerSummary = () => {
 }
 
 interface CustomerListProps {
-  id: string,
-  name: string,
+  id: number,
+  agency_name: string,
   phone: string,
-  email: string,  
-  lastActive: string,  
-  status: string,
+  email: string,
+  lastActive: string,
+  status: number,
   total: string,
 }
-const CustomerList = (props: CustomerListProps) => {
-  const { id, name, phone, email, total, lastActive, status } = props
+const CustomerList = (props: CustomerListProps & { index: number }) => {
+  const { index, id, agency_name, phone, email, total, lastActive, status } = props
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
-  return(
+  // console.log(props)
+
+  return (
     <tr className="admin-agent__table-list">
-      <td>{id}</td>
+      <td>
+        {index < 10 ? `0${index}` : index}
+      </td>
       <td>
         <div className="admin-agent__table-name">
-          {name}
+          {agency_name}
         </div>
       </td>
       <td>{email}</td>
       <td>{phone}</td>
       <td>
         <div className="admin-agent__table-header-center">
-          {total}
+          120
         </div>
       </td>
       <td>
-        {(status === '0') && (
+        {(status === 0) && (
           <div className="admin-partner__table-status admin-partner__table-status--waiting">Need Review</div>
-        )}  
-        {(status === '1') && (
+        )}
+        {(status === 1) && (
           <div className="admin-partner__table-status admin-partner__table-status--paid">Active</div>
         )}
-        {(status === '2') && (
+        {(status === 2) && (
           <div className="admin-partner__table-status admin-partner__table-status--ongoing">Not Active</div>
         )}
-        {(status === '3') && (
+        {(status === 3) && (
           <div className="admin-partner__table-status admin-partner__table-status--canceled">Declined</div>
         )}
       </td>
       <td>
         <div className="admin-agent__table-list--icon">
-          <SVGIcon src={Icons.CircleTime} width={20} height={20} className="" />                
+          <SVGIcon src={Icons.CircleTime} width={20} height={20} className="" />
           {lastActive}
         </div>
-      </td>      
-      <td>                        
-      <div className="custom-dropdown">
+      </td>
+      <td>
+        <div className="custom-dropdown">
           <div onClick={() => setShowActionDropdown(true)} className="custom-dropdown-toggle admin-booking-hotel__table-dropdown">
             <SVGIcon src={Icons.More} width={20} height={20} className="" />
           </div>
@@ -193,7 +392,7 @@ const CustomerList = (props: CustomerListProps) => {
               <div className="admin-agent__dropdown-separator"></div>
               <Link href="#" className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                 <div className="admin-booking-hotel__dropdown-menu-option-details">
-                  <SVGIcon src={Icons.Disabled} width={20} height={20} className="" color="#1B1B1B"/>
+                  <SVGIcon src={Icons.Disabled} width={20} height={20} className="" color="#1B1B1B" />
                   <p>Suspend</p>
                 </div>
               </Link>

@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react'
+import React, { Fragment, useState, useRef } from 'react'
 import { Icons, Images, Services } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
@@ -12,6 +12,9 @@ import { callMystiflyAPI, callSkyscannerAPI } from '@/lib/axiosHelper'
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next'
 import { useSession } from 'next-auth/react'
 import moment from 'moment'
+import Link from 'next/link'
+import { useReactToPrint } from 'react-to-print';
+
 
 export const getServerSideProps: GetServerSideProps<{
   tripDetails: any
@@ -55,6 +58,15 @@ export default function Page({
   const { data: session, status } = useSession()
 
   const itineraries = tripDetails?.TravelItinerary?.Itineraries.length ? tripDetails?.TravelItinerary?.Itineraries[0]?.ItineraryInfo?.ReservationItems : []
+  console.log(itineraries)
+  console.log(session?.user?.name)
+
+  const ETicketRef = useRef();
+  const handleETicketPrint = useReactToPrint({
+    content: () => ETicketRef.current,
+    documentTitle: `${session?.user?.email}-${uniqueID}`,
+  });
+  // console.log(airports)
 
   return (
     <Layout>
@@ -70,17 +82,121 @@ export default function Page({
                 </div>
                 <div className="booking-hotel__confirmation-top-title">
                   {(session?.user && status === 'authenticated') && (
-                    <p className="booking-hotel__confirmation-top-title--name">Thanks, {session?.user.name}!</p>
+                    <p className="booking-hotel__confirmation-top-title--name">Thanks, {session?.user?.name}!</p>
                   )}
                   <h4>Your booking is confirmed.</h4>
                 </div>
               </div>
               <div className="booking-hotel__confirmation-top-buttons">
-                <button className="btn btn-lg btn-success">
+                <button className="btn btn-lg btn-success" onClick={handleETicketPrint}>
                   <SVGIcon src={Icons.Printer} width={20} height={20} />
                   <span>Download E-Ticket</span>
                 </button>
               </div>
+              {/* ETicket Invoice */}
+              <div className='booking-hotel__invoice-container' id='bookingHotelPaymentInvoice' ref={ETicketRef}>
+                <main className='booking-hotel__invoice'>
+                  {/* <Image className='d-flex justify-content-center w-100 booking-hotel__invoice-image--keep-visible' src={logoTextDark} alt="Logo" width={300} /> */}
+                  <div className="booking-hotel__invoice-wrapper--top">
+                    <div className='booking-hotel__invoice-top-header'>
+                      <div className='booking-hotel__invoice-top-header booking-hotel__invoice-top-header--booking'>
+                        <span className='booking-hotel__invoice-top-header-label'>Booking ID</span>
+                        <div className='booking-hotel__invoice-top-header-value'></div>
+                      </div>
+                      <div className="booking-hotel__confirmation-separator"></div>
+                      <div className='booking-hotel__invoice-top-header booking-hotel__invoice-top-header--hotel'>
+                        <span className='booking-hotel__invoice-top-header-label'>Hotel ID</span>
+                        <div className='booking-hotel__invoice-top-header-value'></div>
+                      </div>
+                    </div>
+                    <div className="booking-hotel__invoice-top-header">
+                      <div className="booking-hotel__invoice-top-header">
+                        <h4 className='booking-hotel__invoice-top-header--title'>
+
+                        </h4>
+                      </div>
+                      <span className='booking-hotel__invoice-top-header-address'>
+                        <SVGIcon src={Icons.MapPin} width={24} height={24} />
+
+                      </span>
+                      <div className="booking-hotel__invoice-top-header-checkin">
+                        <div className='booking-hotel__invoice-top-header-checkin--wrap'>
+                          <span className='booking-hotel__invoice-top-header-checkin'>Check-in</span>
+                          {/* <span className='booking-hotel__invoice-top-header-checkin booking-hotel__invoice-top-header-checkin--date'>{new Date(props.data.checkin).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span> */}
+                        </div>
+                        <div className='booking-hotel__invoice-top-header-checkin--wrap'>
+                          <span>Check-out</span>
+                          {/* <span className='booking-hotel__invoice-top-header-checkin--date'>{new Date(props.data.checkout).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span> */}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="booking-hotel__invoice-wrapper">
+                    <div className="booking-hotel__invoice-header">
+                      <h4 className='booking-hotel__invoice-header-title'><i>Payment Details</i></h4>
+                    </div>
+                    <div className="booking-hotel__invoice-wrapper">
+                      <table className='booking-hotel__invoice-booking'>
+                        <thead>
+                          <tr>
+                            <th>Card Name</th>
+                            <th>Card Number</th>
+                            <th>Card Type</th>
+                            <th>CVV</th>
+                            <th>Expired Date</th>
+                            <th>Total</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td className='booking-hotel__invoice-booking-important'></td>
+                            <td></td>
+                            <td className='booking-hotel__invoice-booking-important'></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </main>
+                <footer className="booking-hotel__invoice-footer">
+                  <div className="booking-hotel__invoice-footer-top">
+                    <div className="booking-hotel__invoice-footer-item">
+                      <span className='booking-hotel__invoice-footer-title'> FOR ANY QUESTIONS, VISIT GOFORUMARAH HELP CENTER :</span>
+                      <div className="booking-hotel__invoice-footer-link">
+                        <SVGIcon src={Icons.Help} width={24} height={24} />
+                        <Link href={'https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us'}>
+                          https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us
+                        </Link>
+                      </div>
+                    </div>
+                    <div className="booking-hotel__invoice-footer-item">
+                      <span className='booking-hotel__invoice-footer-title'>  CUSTOMER SERVICE (ID)</span>
+                      <div className="booking-hotel__invoice-footer-link">
+                        <SVGIcon src={Icons.Phone} width={24} height={24} />
+                        <span>+91 1234567890</span>
+                      </div>
+                    </div>
+                    <div className="booking-hotel__invoice-footer-item">
+                      <span className='booking-hotel__invoice-footer-title'>  BOOKING ID </span>
+                      <div className="booking-hotel__invoice-footer-link">
+                        <SVGIcon src={Icons.BookingComplete} width={24} height={24} />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="booking-hotel__invoice-footer-bottom">
+                    <p>
+                      Terms and Conditions apply. Please refer to &nbsp;
+                      <Link href={'https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us'}>
+                      </Link>
+                    </p>
+                  </div>
+                </footer>
+
+              </div>
+              {/* ETicket Invoice */}
             </div>
             <div className="booking-hotel__confirmation-separator"></div>
             {!!itineraries?.length && itineraries.map((itinerary, index) => {
