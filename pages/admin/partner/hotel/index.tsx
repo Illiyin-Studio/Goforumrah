@@ -78,6 +78,9 @@ export default function PartnerHotel() {
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
   const [dataHotel, setDataHotel] = useState(null);
+  const [filterPage, setfilterPage] = useState(1); // 1 = today, 2 = this week, 3 = this Month, 4 = this year
+  const filterString = ['Today', 'This Week', 'This Month', 'This Year'];
+  const [search, setSearch] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const itemsPerPage = 10; // Number of items per page
@@ -85,27 +88,37 @@ export default function PartnerHotel() {
 
   useEffect(() => {
     fetchData(currentPage);
-  }, [currentPage]); // Trigger the fetch when the currentPage changes
+  }, [currentPage, filterPage, search]); // Trigger the fetch when the currentPage changes
 
   const fetchData = async (page) => {
     const payloadAll = {
       status: null,
+      filter: filterPage,
+      search: search,
       show_per_page: itemsPerPage
     };
     const payloadNeedReview = {
       status: 0,
-      show_per_page: itemsPerPage
-    };
-    const payloadNotActive = {
-      status: 1,
+      filter: filterPage,
+      search: search,
       show_per_page: itemsPerPage
     };
     const payloadActive = {
+      status: 1,
+      filter: filterPage,
+      search: search,
+      show_per_page: itemsPerPage
+    };
+    const payloadNotActive = {
       status: 2,
+      filter: filterPage,
+      search: search,
       show_per_page: itemsPerPage
     };
     const payloadDeclined = {
       status: 3,
+      filter: filterPage,
+      search: search,
       show_per_page: itemsPerPage
     };
 
@@ -129,6 +142,12 @@ export default function PartnerHotel() {
         'Declined': formatHotelData(dataDeclined.data.data),
       };
 
+      console.log('All: ', dataAll.data.data)
+      console.log('Need Review: ', dataNeedReview.data.data)
+      console.log('Active: ', dataActive.data.data)
+      console.log('Not Active: ', dataNotActive.data.data)
+
+
       // Calculate the total number of pages based on the total count and items per page
       const totalCount = dataAll.data.total; // You can choose any of the data objects; they should have the same total count.
       const totalPages = Math.ceil(totalCount / itemsPerPage);
@@ -146,7 +165,7 @@ export default function PartnerHotel() {
 
   const formatHotelData = (hotelData) => {
     return hotelData.map((hotel, index) => ({
-      number: index + 1,
+      number: (currentPage - 1) * itemsPerPage + index + 1,
       id: hotel.id_hotel,
       businessName: hotel.property_name,
       ownerName: `${hotel?.hotel_business?.firstname} ${hotel?.hotel_business?.lastname}`,
@@ -154,6 +173,7 @@ export default function PartnerHotel() {
       type: 'Hotel',
       status: hotel.status,
       lastActive: hotel.last_active,
+      visible: true,
       linkURL: '/admin/partner/hotel'
     }));
   };
@@ -170,6 +190,8 @@ export default function PartnerHotel() {
   }
 
 
+  console.log('hotel: ', tabs);
+  console.log('selected tabs: ', selectedTab);
 
 
   return (
@@ -209,26 +231,29 @@ export default function PartnerHotel() {
                   </div>
                   <div className="admin-partner__header-separator"></div>
                   <div className="admin-partner__header-search">
-                    <input type="text" className="form-control" placeholder="Search" />
+                    <input type="text" className="form-control" placeholder="Search" onChange={(e) => setSearch(e.target.value)} />
                     <SVGIcon src={Icons.Search} width={20} height={20} />
                   </div>
                 </div>
                 <div className="custom-dropdown">
                   <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
                     <SVGIcon src={Icons.Filter} width={20} height={20} />
-                    <div style={{ whiteSpace: "nowrap" }}>This Month</div>
+                    <div style={{ whiteSpace: "nowrap" }}>{filterString[filterPage - 1]}</div>
                     <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                   </div>
                   <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-partner__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
                     <div className="custom-dropdown-menu__options">
-                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href="#" onClick={() => setfilterPage(1)} className="admin-partner__dropdown-menu-option custom-dropdown-menu__option">
                         Today
                       </Link>
-                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href="#" onClick={() => setfilterPage(2)} className="admin-partner__dropdown-menu-option custom-dropdown-menu__option">
                         This Week
                       </Link>
-                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href="#" onClick={() => setfilterPage(3)} className="admin-partner__dropdown-menu-option custom-dropdown-menu__option">
                         This Month
+                      </Link>
+                      <Link href="#" onClick={() => setfilterPage(4)} className="admin-partner__dropdown-menu-option custom-dropdown-menu__option">
+                        This Year
                       </Link>
                     </div>
                   </DropdownMenu>
@@ -249,9 +274,20 @@ export default function PartnerHotel() {
                     </tr>
                   </thead>
                   <tbody>
-                    {tabs[selectedTab].map((hotel, index) => (
-                      <PartnerList {...hotel} key={index} />
-                    ))}
+                    {
+                      tabs[selectedTab].length > 0 ? (
+                        tabs[selectedTab].map((hotel, index) => (
+                          <PartnerList {...hotel} key={index} />
+                        ))
+                      ) : (
+                        <tr className="admin-partner__table-list">
+                          <td colSpan={8} className="text-center">
+                            There is no data
+                          </td>
+                        </tr>
+                      )
+                    }
+
                   </tbody>
                 </table>
               </div>
@@ -298,65 +334,103 @@ export default function PartnerHotel() {
 }
 
 const ExportModal = () => {
+  const modalRef = useRef<HTMLDivElement>(null)
+  const formRef = useRef<HTMLFormElement>(null)
 
   const [proggresBar, setProggresBar] = useState<number>(0);
   const [file, setFile] = useState<File | null>(null);
   const [fileUrl, setFileUrl] = useState<string | null>(null);
 
-  const handleFile = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const [loading, setLoading] = useState<boolean>(false)
+  const [error, setError] = useState<string>('')
+
+  const handleFile = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = event.target.files?.[0];
     if (selectedFile) {
+      setError('')
+      setLoading(false)
+      setProggresBar(0)
       setFile(selectedFile);
-
-      const formdata = new FormData();
-      formdata.append('file', selectedFile);
-
-      axios
-        .post('/admin/partner/hotel', formdata, {
-          headers: {
-            'Content-Type': 'multipart/form-data',
-          },
-          onUploadProgress: (event) => {
-            // console.log(event.loaded);
-            // console.log(event.total);
-            const progress = (event.loaded / event.total) * 100;
-            setProggresBar(Math.floor(progress));
-          },
-        })
-        .then((res) => {
-          console.log('SUCCESS!', res);
-          setFileUrl(URL.createObjectURL(selectedFile)); // Set URL file preview
-        })
-        .catch((err) => {
-          console.log('ERROR!', err);
-        });
     }
   };
 
+  // Modal event listener
+  useEffect(() => {
+    const modal = modalRef.current
+
+    const onModalShow = () => {
+      setError('')
+      setLoading(false)
+      setProggresBar(0)
+      setFile(null)
+      formRef.current && formRef.current.reset()
+    }
+
+    const onModalHidden = () => {
+      setError('')
+      setLoading(false)
+      setProggresBar(0)
+      setFile(null)
+      formRef.current && formRef.current.reset()
+    }
+
+    modal.addEventListener('show.bs.modal', onModalShow)
+    modal.addEventListener('hidden.bs.modal', onModalHidden)
+
+    return () => {
+      modal.removeEventListener('show.bs.modal', onModalShow)
+      modal.removeEventListener('hidden.bs.modal', onModalHidden);
+    }
+  }, [modalRef])
+
+  const onCancel = () => {
+    setError('')
+    setLoading(false)
+    setProggresBar(0)
+    setFile(null)
+    formRef.current && formRef.current.reset()
+  }
+
+  const onSubmit = async () => {
+    if (file) {
+      setError('')
+      setLoading(true)
+      setProggresBar(0)
+
+      const formdata = new FormData();
+      formdata.append('file', file);
+
+      const { status, data, ok, error } = await callAPI('/hotel/import', 'POST', formdata, true, '', 'multipart/form-data', { onUploadProgress: (e) => setProggresBar(Math.floor((e.loaded / e.total) * 100)) })
+
+      setError(error)
+      setLoading(false)
+      setFile(null)
+      formRef.current && formRef.current.reset()
+    }
+  }
+
   return (
-    <div className="modal fade admin-partner__modal--export" id="export-modal" tabIndex={-1} aria-labelledby="exportModalLabel" aria-hidden="true">
+    <div ref={modalRef} className="modal fade admin-partner__modal--export" id="export-modal" tabIndex={-1} aria-labelledby="exportModalLabel" aria-hidden="true">
       <div className="modal-dialog cancelation__modal admin-partner__modal-block">
         <div className="modal-content admin-partner__add-modal-content">
           <div className="admin-partner__modal-block-wrapper">
-            <div className="admin-partner__modal-block-content">
+            <form ref={formRef} className="admin-partner__modal-block-content">
               <div className="admin-partner__modal-block-image">
-                {fileUrl ? (
-                  fileUrl.startsWith('blob:') ? (
-                    <a href={fileUrl} target="_blank" rel="noopener noreferrer">
-                      {fileUrl}
-                    </a>
-                  ) : (
-                    <h5>Failed, Try Again</h5>
-                  )
+                {error ? (
+                  <p>{error || 'Failed, Try Again'}</p>
                 ) : (
                   <div>
-                    <SVGIcon src={Icons.File} width={48} height={48} color="#1cb78d" />
+                    {!!file ? (
+                      <p>{file.name}</p>
+                    ) : (
+                      <SVGIcon src={Icons.File} width={48} height={48} color="#1cb78d" />
+                    )}
                   </div>
                 )}
               </div>
               <div className="admin-partner__modal-block-caption text-center">
                 <h3>
-                  {proggresBar > 99 ? "Upload Successfully" : "Upload your file here"}
+                  {(loading) ? "Uploading your file..." : (proggresBar > 99 ? (!error ? "Upload Successfully" : "Upload Error") : "Upload your file here")}
                 </h3>
               </div>
               <div className="admin-partner__modal-progress">
@@ -369,23 +443,23 @@ const ExportModal = () => {
                 </div>
                 <h6>{`${proggresBar}%`}</h6>
               </div>
-              <label htmlFor="ImportData" className="admin-partner__upload-area">
+              <label htmlFor="ImportData" className="admin-partner__upload-area" style={{ display: loading ? 'none' : 'flex' }}>
                 <div className="admin-booking-hotel__dropdown-menu-option-details">
                   <SVGIcon src={Icons.Upload} width={20} height={20} className="" />
                   <p className="text-black">
                     Browse File
                   </p>
                 </div>
-                <input type="file" id="ImportData" onChange={handleFile} hidden />
+                <input type="file" id="ImportData" onChange={handleFile} hidden accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" />
               </label>
-            </div>
+            </form>
             <div className="admin-partner__modal-edit-action">
               <div className="admin-partner__popup-button-bar">
-                <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--outline-green">
+                <button data-bs-dismiss="modal" onClick={onCancel} type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--outline-green">
                   Cancel
                 </button>
-                <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--fill-green">
-                  Confirm
+                <button disabled={loading} onClick={onSubmit} type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--fill-green">
+                  {loading ? 'Please wait...' : 'Upload'}
                 </button>
               </div>
             </div>
@@ -466,15 +540,15 @@ interface PartnerListProps {
   lastActive: string,
   type: string,
   status: number,
+  visible: boolean,
   linkURL: string,
 }
 const PartnerList = (props: PartnerListProps) => {
-  const { number, id, businessName, ownerName, location, type, status, lastActive, linkURL } = props
+  const { number, id, businessName, ownerName, location, type, status, visible, lastActive, linkURL } = props
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
-
   return (
-    <tr className="admin-partner__table-list">
+    <tr className="admin-partner__table-list" style={{ display: visible ? 'table-row' : 'none' }}>
       <td>{number}</td>
       <td>{businessName}</td>
       <td>{ownerName}</td>
@@ -502,7 +576,7 @@ const PartnerList = (props: PartnerListProps) => {
       <td>
         <div className="admin-partner__table-list--icon">
           <SVGIcon src={Icons.CircleTime} width={20} height={20} className="" />
-          {lastActive} ago
+          {lastActive}
         </div>
       </td>
       <td>

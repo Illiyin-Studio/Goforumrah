@@ -32,7 +32,7 @@ type CallAPIReturn = {
   error: string
 }
 
-export const callAPI = async (url: string, method: string, data?: any, authorized?: boolean, accessToken?: string): Promise<CallAPIReturn> => {
+export const callAPI = async (url: string, method: string, data?: any, authorized?: boolean, accessToken?: string, contentType?: string, config?: AxiosRequestConfig): Promise<CallAPIReturn> => {
   if (!url || !method) return
 
   const authorization = authorized && await getSession()
@@ -40,12 +40,13 @@ export const callAPI = async (url: string, method: string, data?: any, authorize
   return await axios({
     ...AXIOS_CONFIG,
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': contentType || 'application/json',
       'Authorization': accessToken || (authorization && authorization?.user?.accessToken)
     },
     url: BASE_URL + url,
     method,
-    data
+    data,
+    ...config
   }).then((response) => {
     const { data: { data, errors, error, status_code }, status } = response
 

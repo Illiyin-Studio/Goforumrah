@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, ChangeEvent } from 'react'
 import { Icons, Images } from '@/types/enums'
 import { callAPI } from '@/lib/axiosHelper'
-import { ChangeEvent } from 'react'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
 import HotelBookingSummary from '@/components/pages/booking/hotels/summary'
@@ -85,27 +84,28 @@ const BookingDetails = (props: IProps) => {
 
   const { id, checkin, checkout } = router.query;
   const queryParams = `id=${id}&checkin=${checkin}&checkout=${checkout}`;
-  console.log(queryParams)
+  // console.log(queryParams)
 
   const { data: session, status } = useSession()
   const [specialReqSmoking, setSpecialReqSmoking] = useState("Non-smoking");
   const [specialReqBed, setSpecialReqBed] = useState("I’d like a large bed");
   const id_customer = (status === 'authenticated' || session) ? Number(session.user.id) : null;
+  // console.log(status)
 
   //Forms
   const [formData, setFormData] = useState({
     id_hotel_booking: null,
     id_customer: id_customer,
     id_hotel: props.data.id_hotel,
-    id_hotel_layout: props.data.hotel_layout[0].id_hotel_layout,
+    id_hotel_layout: props.data?.hotel_layout[0].id_hotel_layout,
     checkin: props.data.checkin,
     checkout: props.data.checkout,
-    title: 'owner',
+    title: '',
     fullname: '',
     country: 'asia',
     phone: '+1 ',
     email: '',
-    guest_title: 'owner',
+    guest_title: '',
     guest_fullname: '',
     special_request: [],
     note: '',
@@ -239,7 +239,8 @@ const BookingDetails = (props: IProps) => {
 
   const handleCheckboxGuestIdentityChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { checked } = event.target;
-    setGuestIdentity(checked);
+    // setGuestIdentity(checked);
+    console.log(checked)
 
     // If the checkbox is checked, copy title and fullname from formData to guest_title and guest_fullname
     if (checked) {
@@ -319,8 +320,8 @@ const ContactSection = (props: formProps & handleInputChangeProps & handleSelect
           <div className="booking-hotel__contact-block">
             <label htmlFor="contact-title">Title</label>
             <select name="title" id="contact-title" placeholder="Your title" onChange={props.handleSelectChange}>
-              <option value="mr">Mr</option>
-              <option value="mrs">Mrs</option>
+              <option value="Mr">Mr</option>
+              <option value="Mrs">Mrs</option>
               <option value="-">-</option>
             </select>
           </div>
@@ -342,28 +343,26 @@ const ContactSection = (props: formProps & handleInputChangeProps & handleSelect
         <div className="PhoneInput form-control-wrapper">
           <div className="booking-hotel__contact-block">
             <label htmlFor="phoneBooking">Phone Number</label>
-            <div className="booking-hotel__contact-combobox">
-              <div className={`form-control-field`}>
-                <div className="PhoneInputCountry">
-                  <select
-                    value={props.selectedPhoneCode}
-                    onChange={props.handlePhoneCodeChange}
-                    name="phone-code">
-                    {getCountries().map((country) => (
-                      <option key={country} value={country}>
-                        {countryLabels[country]} +{getCountryCallingCode(country)}
-                      </option>
-                    ))}
-                  </select>
-                  <div className={`PhoneInputSelectedValue ${props.selectedPhoneCode ? 'HasValue' : ''}`}>+{getCountryCallingCode(props.selectedPhoneCode as CountryCode)}</div>
-                </div>
-                <PhoneInput
-                  international={true}
-                  country={props.selectedPhoneCode as CountryCode}
-                  onChange={() => props.handlePhoneSelectAndInput}
-                  placeholder="(888) 888-8888"
-                />
+            <div className={`form-control-field`}>
+              <div className="PhoneInputCountry">
+                <select
+                  value={props.selectedPhoneCode}
+                  onChange={props.handlePhoneCodeChange}
+                  name="phone-code">
+                  {getCountries().map((country) => (
+                    <option key={country} value={country}>
+                      {countryLabels[country]} +{getCountryCallingCode(country)}
+                    </option>
+                  ))}
+                </select>
+                <div className={`PhoneInputSelectedValue ${props.selectedPhoneCode ? 'HasValue' : ''}`}>+{getCountryCallingCode(props.selectedPhoneCode as CountryCode)}</div>
               </div>
+              <PhoneInput
+                international={true}
+                country={props.selectedPhoneCode as CountryCode}
+                onChange={() => props.handlePhoneSelectAndInput}
+                placeholder="(888) 888-8888"
+              />
             </div>
           </div>
         </div>
@@ -371,12 +370,14 @@ const ContactSection = (props: formProps & handleInputChangeProps & handleSelect
           <label htmlFor="emailBooking">Email Address</label>
           <input type="email" name="email" id="emailBooking" placeholder="Enter your email address" onChange={props.handleInputChange} />
         </div>
-        <div className="booking-hotel__contact-banner">
-          <div className="booking-hotel__contact-banner-icon">
-            <SVGIcon src={Icons.Lamp} width={20} height={20} />
+        {status === 'unauthenticated' && (
+          <div className="booking-hotel__contact-banner">
+            <div className="booking-hotel__contact-banner-icon">
+              <SVGIcon src={Icons.Lamp} width={20} height={20} />
+            </div>
+            <p className="booking-hotel__contact-banner-text">Enjoy special discounts & other benefits! <a href="#" className="booking-hotel__contact-banner-link">Log in</a> or <a href="#" className="booking-hotel__contact-banner-link">register</a> now.</p>
           </div>
-          <p className="booking-hotel__contact-banner-text">Enjoy special discounts & other benefits! <a href="#" className="booking-hotel__contact-banner-link">Log in</a> or <a href="#" className="booking-hotel__contact-banner-link">register</a> now.</p>
-        </div>
+        )}
       </div>
     </div>
   )
@@ -384,8 +385,11 @@ const ContactSection = (props: formProps & handleInputChangeProps & handleSelect
 
 const GuestSection = (props: formProps & handleInputChangeProps & handleCheckboxGuestIdentityChangeProps & handleSelectChangeProps) => {
 
+  console.log(props)
+
   // Add the state for guestIdentity using useState
   const [guestIdentity, setGuestIdentity] = useState<boolean>(false);
+
   // Check if guestIdentity is true, if so, set guest_title and guest_fullname from formData, otherwise, use empty strings
   const guestTitle = guestIdentity ? props.formData.guest_title : '';
   const guestFullname = guestIdentity ? props.formData.guest_fullname : '';
@@ -402,7 +406,10 @@ const GuestSection = (props: formProps & handleInputChangeProps & handleCheckbox
             onChange={(event) => {
               props.handleCheckboxGuestIdentityChange(event); // Call the first function from props
               setGuestIdentity((prevGuestIdentity) => !prevGuestIdentity); // Toggle the guestIdentity state
+              console.log('Guest Identity : ', guestIdentity);
+              // console.log(event);
             }}
+            checked={guestIdentity}
           />
           <p>Same as contact details</p>
         </div>
@@ -412,9 +419,9 @@ const GuestSection = (props: formProps & handleInputChangeProps & handleCheckbox
           <div className="booking-hotel__guest-row">
             <div className="booking-hotel__guest-block">
               <label htmlFor="guest_title">Title</label>
-              <select name="guest_title" id="guest_title" placeholder="Your title" value={guestTitle}>
-                <option value="mr">Mr</option>
-                <option value="mrs">Mrs</option>
+              <select name="guest_title" id="guest_title" placeholder="Your title" value={guestTitle} onChange={props.handleSelectChange}>
+                <option value="Mr">Mr</option>
+                <option value="Mrs">Mrs</option>
                 <option value="-">-</option>
               </select>
             </div>
@@ -434,10 +441,10 @@ const GuestSection = (props: formProps & handleInputChangeProps & handleCheckbox
           <div className="booking-hotel__guest-row">
             <div className="booking-hotel__guest-block">
               <label htmlFor="guest_title">Title</label>
-              <select name="guest_title" id="guest_title" placeholder="Your title" onChange={props.handleSelectChange}>
-                <option value="owner">Owner</option>
-                <option value="manager">Manager</option>
-                <option value="member">Member</option>
+              <select name="guest_title" id="guest_title" placeholder="Your title" onChange={props.handleSelectChange} >
+                <option value="Mr">Mr</option>
+                <option value="Mrs">Mrs</option>
+                <option value="-">-</option>
               </select>
             </div>
             <div className="booking-hotel__guest-block w-100">
@@ -468,8 +475,6 @@ const SpecialRequestSection = (props: formProps & handleTextareaChangeProps & ha
         <div className="booking-hotel__card-header-desc">Have any requests to make your stay more comfortable? Ask here! The requests are subject to availability and might cause additional charges.</div>
       </div>
       <div className="booking-hotel__special collapse" id="SepecialRequestSection">
-
-
         <div className="booking-hotel__special-question">
           <p className="booking-hotel__special-question-title">Do you have a smoking preference?</p>
           <div className="booking-hotel__special-question-row">

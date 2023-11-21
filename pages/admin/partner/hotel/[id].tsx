@@ -745,19 +745,19 @@ const ConfirmModal = () => {
   )
 }
 
-export async function getStaticPaths() {
-  return {
-    paths: [{ params: { id: 'details' } }],
-    fallback: false
-  }
-}
+export async function getServerSideProps(context) {
+  const { params } = context;
+  const id = params.id;
 
-export async function getStaticProps(context) {
+  // Fetch data based on the id here
+  // For example, you can fetch data from a database
+
   return {
     props: {
-      id: context.params.id
+      id,
+      // Add other data fetched based on the id
     },
-  }
+  };
 }
 
 export default PartnerHotelDetail

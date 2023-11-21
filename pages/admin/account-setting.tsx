@@ -3,11 +3,14 @@ import AdminLayout from "@/components/admin/layout"
 import Link from "next/link"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
-import { useState } from "react"
+import { useRef, useState } from "react"
 import DropdownMenu from "@/components/elements/dropdownMenu"
 
 import { Images } from "@/types/enums"
 import { BlurPlaceholderImage } from "@/components/elements/images"
+import { useRouter } from "next/router"
+import { useSession } from "next-auth/react"
+import { callAPI } from "@/lib/axiosHelper"
 
 export default function AccountSettings() {
   const [showNotificationSetting, setShowNotificationSetting] = useState<boolean>(true)
@@ -17,6 +20,7 @@ export default function AccountSettings() {
       <AdminLayout>
         <div className="container">
           <AdminCustomerDetailContent />
+          <ContentChangePassword/>
         </div>        
       </AdminLayout>
     </Layout>
@@ -163,62 +167,173 @@ const AdminCustomerDetailContent = () => {
           <h4>Go for Umrah</h4>
           <div className="admin-settings__account-content__header-chips">Administrator</div>                    
         </div>        
-        <Link href="/admin/partner/hotel/edit" className="btn btn-sm btn-outline-success" style={{marginLeft: 'auto'}}>
-          Edit
-          <SVGIcon src={Icons.Pencil} width={20} height={20} className="" />                
-        </Link>
-        {/* <div className="custom-dropdown">
-          <div onClick={() => setShowFilterDropdown(true)} className="custom-dropdown-toggle" style={{ border: 'none' }}>
-            <SVGIcon src={Icons.More} width={20} height={20} className="" />                
-          </div>
-          <DropdownMenu show={showFilterDropdown} setShow={setShowFilterDropdown} className="admin-settings__header-dropdown-menu" style={{ marginTop: 8, marginLeft: -80, width: 180 }}>                    
-            <div className="custom-dropdown-menu__options">
-              <Link href="/admin/customer-details" className="admin-settings__account-content__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
-                <SVGIcon src={Icons.Pencil} width={20} height={20} className="" />  
-                Edit detail
-              </Link>
-              <Link href="#" className="admin-settings__account-content__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
-                <SVGIcon src={Icons.Block} width={20} height={20} className="" />  
-                Block
-              </Link>                      
-              <Link href="#" className="admin-settings__account-content__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">                        
-                <SVGIcon src={Icons.Trash} width={20} height={20} className="" />  
-                Delete
-              </Link>                      
-            </div>
-          </DropdownMenu>
-        </div> */}
+        
       </div>
-      {/* <div className="admin-settings__account-content__divider"></div> */}
+        
       <div className="admin-settings__account-profile">
-        <BlurPlaceholderImage className="admin-settings__account-profile__picture" alt="profilePhoto" src={Images.Placeholder} width={180} height={180} />
         <div className="admin-settings__account-profile__content">
           <div>
-            <p className="admin-settings__account-profile__content-label">Firstname</p>
-            <p className="admin-settings__account-profile__content-desc">Devon</p>
+            <p className="admin-settings__account-profile__content-label">Email</p>
+            <p className="admin-settings__account-profile__content-desc">Admin@Goforumrah.com</p>
           </div>
           <div>
-            <p className="admin-settings__account-profile__content-label">Lastname</p>
-            <p className="admin-settings__account-profile__content-desc">Lane</p>
+            <p className="admin-settings__account-profile__content-label">Username</p>
+            <p className="admin-settings__account-profile__content-desc">Silikon</p>
           </div>                    
-          <div>
-            <p className="admin-settings__account-profile__content-label">Email</p>
-            <p className="admin-settings__account-profile__content-desc">Admin@Goforumrah.com</p>
-          </div>
-          <div>
-            <p className="admin-settings__account-profile__content-label">Phone Number</p>
-            <p className="admin-settings__account-profile__content-desc">+966 11123 4567</p>
-          </div>
-          <div>
-            <p className="admin-settings__account-profile__content-label">Email</p>
-            <p className="admin-settings__account-profile__content-desc">Admin@Goforumrah.com</p>
-          </div>
-          <div>
-            <p className="admin-settings__account-profile__content-label">Phone Number</p>
-            <p className="admin-settings__account-profile__content-desc">+966 11123 4567</p>
-          </div>          
+
         </div>
       </div>
+
     </div>
+  )
+}
+
+const ContentChangePassword = () => {
+  
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmNewPassword, setConfirmNewPassword] = useState("");
+  const [isPasswordShow, setIsPasswordShow] = useState(false);
+  const [isConfirmPasswordShow, setIsConfirmPasswordShow] = useState(false);
+  const [validations, setValidations] = useState({
+    length: false,
+    uppercase: false,
+    number: false
+  })
+
+  const router = useRouter()
+  const { data: session, status } = useSession()
+  const user_id = (status === 'authenticated' || session) ? Number(session.user.id) : null;
+  
+
+
+  const handlePasswordShow = () => {
+    setIsPasswordShow(!isPasswordShow)
+  }
+  const handleConfirmPasswordShow = () => {
+    setIsConfirmPasswordShow(!isConfirmPasswordShow)
+  }
+  const handleValidation = (value) => {
+    const length = value.length >= 8;
+    const uppercase = /[A-Z]/.test(value);
+    const number = /\d/.test(value);
+
+    setValidations({
+      length,
+      uppercase,
+      number,
+    })
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+
+    handleValidation(newPassword)
+    
+    if (newPassword !== confirmNewPassword) {
+      alert('Passwords do not match.');
+      return;
+    }
+
+    if (Object.values(validations).every(Boolean)) {
+      const {ok, error} = await callAPI(`/admin/store`, 'POST', {"id_admin": user_id, "password": newPassword}, true)
+
+      if (ok) {
+        router.push('/admin/account-setting')
+        setNewPassword('')
+        setConfirmNewPassword('')
+        alert('Success')
+      }
+      if (error) {
+        console.log(error)
+      }
+      return
+    }
+  }
+
+  return (
+    <div className="admin-settings__account-content" style={{ marginTop:'12px' }}>
+      <h5 style={{ marginBottom: '24px' }}>
+        Change Password
+      </h5>
+      <div className="admin-change-password__content-top">
+        <div className="admin-change-password__content-require">
+          <p className="admin-change-password__content-require-desc">Password must contain:</p>
+          <div className="admin-change-password__content-require-wrapper">
+            <div className="admin-change-password__content-require-item">
+              {validations.length ? (
+                <>
+                  <SVGIcon src={Icons.Check} width={20} height={20} className="admin-change-password__content-require-item--icon" />
+                  <p>At least 8 characters</p>
+                </>
+              ) : (
+                <p className="text-danger">At least 8 character</p>
+              )}
+            </div>
+
+            <div className="admin-change-password__content-require-item">
+              {validations.uppercase ? (
+                <>
+                  <SVGIcon src={Icons.Check} width={20} height={20} className="admin-change-password__content-require-item--icon" />
+                  <p>At least 1 Uppercase Letter</p>
+                </>
+              ) : (
+                <p className="text-danger">At least 1 Uppercase Letter</p>
+              )}
+            </div>
+            <div className="admin-change-password__content-require-item">
+              {validations.number ? (
+                <>
+                  <SVGIcon src={Icons.Check} width={20} height={20} className="admin-change-password__content-require-item--icon" />
+                  <p>At least 1 Number</p>
+                </>
+              ) : (
+                <p className="text-danger">At least 1 Number</p>
+              )}
+            </div>
+          </div>
+        </div>
+        
+        <div className="booking-tour__contact w-100">
+          <div className="booking-tour__contact-block w-100">
+            <label htmlFor="contact-name">New Password</label>
+            <input
+              type={isPasswordShow ? "text" : "password"}
+              name="contact-name"
+              id="contact-name"
+              placeholder="Enter your current password"
+              value={newPassword}
+              onChange={(e) => {
+                setNewPassword(e.target.value);
+                handleValidation(e.target.value)
+              }}
+            />
+            <div onClick={handlePasswordShow} className="booking-tour__contact-icon">
+              <SVGIcon src={isPasswordShow ? Icons.Eye : Icons.EyeSlash} width={20} height={20} />
+            </div>
+          </div>
+          
+          <div className="booking-tour__contact-block w-100">
+            <label htmlFor="contact-name">Confirm New Password</label>
+            <input
+              type={isConfirmPasswordShow ? "text" : "password"}
+              name="contact-name"
+              id="contact-name"
+              placeholder="Confirm new password"
+              value={confirmNewPassword}
+              onChange={(e) => {
+                setConfirmNewPassword(e.target.value)
+              }}
+            />
+            <div onClick={handleConfirmPasswordShow} className="booking-tour__contact-icon">
+              <SVGIcon src={isConfirmPasswordShow ? Icons.Eye : Icons.EyeSlash} width={20} height={20} />
+            </div>
+          </div>
+  
+        </div>
+      </div>
+      <div className="admin-change-password__content-bottom">
+        <button type="button" onClick={handleSubmit} className="btn btn-lg btn-password btn-success" style={{ marginTop: '24px' }}>Save</button>
+      </div>
+    </div >
   )
 }

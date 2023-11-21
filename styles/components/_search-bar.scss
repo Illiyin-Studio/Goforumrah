@@ -70,6 +70,11 @@
     @include flex(row, center);
     gap: toRem(24);
     padding: toRem(12) toRem(24);
+
+    @include media-breakpoint-down(xs-2) {
+        left: 45px;
+        transform: translate(-5%, -100%);
+    }
   }
 
   &__item {
@@ -109,6 +114,12 @@
     display: flex;
     gap: toRem(12);
     align-items: center;
+
+    @include media-breakpoint-down(lg) {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 
   &__field {
@@ -138,6 +149,10 @@
 
       input {
         @extend .fw-semibold;
+      }
+
+      @include media-breakpoint-down(lg) {
+        margin-left: unset !important;
       }
     }
 
@@ -209,6 +224,21 @@
     }
   }
 
+  &__date-range {
+    @include media-breakpoint-down(xs-3) {
+      margin-left: toRem(-32) !important;
+    }
+    
+    &--homepage {
+      @include media-breakpoint-down(xs-3) {
+        margin-left: toRem(-24) !important;
+      }
+    }
+    
+  }
+
+  
+
   &__date-split {
     @include flex(row, center);
     gap: toRem(40);
@@ -244,10 +274,19 @@
 
     &--blog {
       max-height: unset !important;
+
+      @include media-breakpoint-down(sm) {
+        max-width: toRem(396) !important;
+        width: unset !important;
+      }
     }
 
+    @include media-breakpoint-down(xs-3) {
+      width: unset !important;
+    }
 
   }
+
 
   &__passenger-dropdown {
     width: 100%;
@@ -255,11 +294,24 @@
     &--flex {
       @include flex(row, stretch);
     }
+
+    @include media-breakpoint-down(sm) {
+      @include flex(column);
+    }
+
+    @include media-breakpoint-down(xs-3) {
+      max-width: toRem(275) !important;
+    }
+
   }
 
   &__passenger-dropdown-column {
     flex: 0 0 auto;
     width: 50%;
+
+    @include media-breakpoint-down(sm) {
+      width: 100%;
+    }
   }
 
   &__passenger-option {

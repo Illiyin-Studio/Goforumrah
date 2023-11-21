@@ -11,7 +11,7 @@ import logoText from '@/assets/images/logo_text_dark.svg';
 import { signOut } from 'next-auth/react'
 
 interface HeaderProps {
-  pageTitle? : string,
+  pageTitle?: string,
   enableBack?: Boolean
 }
 const Header = (props: HeaderProps) => {
@@ -24,12 +24,12 @@ const Header = (props: HeaderProps) => {
         <button className="admin-header__sidemenu-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasLeft" aria-controls="offcanvasLeft">
           <SVGIcon src={Icons.Sort} width={24} height={24} />
         </button>
-        {props.enableBack ? (          
-            <button type='button' className="admin-header__title-back" onClick={() => router.back()}>
-              <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
-              <h4 className="admin-header__title">{props.pageTitle ? `${props.pageTitle}` : 'Dashboard'}</h4>
-            </button>          
-        ): (
+        {props.enableBack ? (
+          <button type='button' className="admin-header__title-back" onClick={() => router.back()}>
+            <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
+            <h4 className="admin-header__title">{props.pageTitle ? `${props.pageTitle}` : 'Dashboard'}</h4>
+          </button>
+        ) : (
           <h4 className="admin-header__title">{props.pageTitle ? `${props.pageTitle}` : 'Dashboard'}</h4>
         )}
       </div>
@@ -91,7 +91,6 @@ const Header = (props: HeaderProps) => {
         </div>
         <div className="admin-header__user custom-dropdown">
           <div className="admin-header__user-toggle" onClick={() => setShowUserDropdown(true)}>
-            <BlurPlaceholderImage src={defaultProfileImage} alt="Administrator" width={64} height={64} className="admin-header__user-image" />
             <div className="admin-header__user-group">
               <div className="admin-header__user-name">John Doe</div>
               <div className="admin-header__user-title">Administrator</div>
@@ -117,6 +116,8 @@ const Header = (props: HeaderProps) => {
 
 const AdminOffCanvas = () => {
   const { pathname } = useRouter()
+  const [showNotificationDropdown, setShowNotificationDropdown] = useState<boolean>(false)
+  const [showUserDropdown, setShowUserDropdown] = useState<boolean>(false)
 
   return (
     <div className="offcanvas offcanvas-start admin-sidebar-offcanvas" tabIndex={-1} id="offcanvasLeft" aria-labelledby="offcanvasLeftLabel">
@@ -179,13 +180,21 @@ const AdminOffCanvas = () => {
             <SVGIcon src={Icons.User} width={20} height={20} />
             <span>Customer</span>
           </Link>
+          <Link href={'/admin/agent'} className={`admin-sidebar-menu ${pathname.startsWith('/admin/agent') ? 'active' : ''}`}>
+            <SVGIcon src={Icons.User} width={20} height={20} />
+            <span>Agent</span>
+          </Link>
           <Link href={'/admin/emails'} className={`admin-sidebar-menu ${pathname === '/admin/emails' ? 'active' : ''}`}>
             <SVGIcon src={Icons.Mail} width={20} height={20} />
             <span>Emails</span>
           </Link>
-          <Link href={'/admin/account-settings'} className={`admin-sidebar-menu ${pathname === '/admin/account-settings' ? 'active' : ''}`}>
+          <Link href={'/admin/blog'} className={`admin-sidebar-menu ${pathname.startsWith('/admin/blog') ? 'active' : ''}`}>
+            <SVGIcon src={Icons.Articles} width={20} height={20} />
+            <span>Blog</span>
+          </Link>
+          <Link href={'/admin/setting'} className={`admin-sidebar-menu ${pathname.startsWith('/admin/setting') ? 'active' : ''}`}>
             <SVGIcon src={Icons.Setting} width={20} height={20} />
-            <span>Account Settings</span>
+            <span>Setting</span>
           </Link>
         </div>
 

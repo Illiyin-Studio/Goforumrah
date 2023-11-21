@@ -9,18 +9,36 @@ import { BlurPlaceholderImage } from '@/components/elements/images'
 import { Icons, Images } from "@/types/enums"
 import Link from "next/link"
 import iconCheck from 'assets/images/icon_check_soft.svg'
+import { getSession, useSession } from 'next-auth/react'
+import LoadingOverlay from '@/components/loadingOverlay'
 
-const ReservationDetails = () => {
+const ReservationDetails = ({ propertyHotel }) => {
   const router = useRouter();
+
+  const [propertyHotelData, setPropertyHotelData] = useState(null);
+
 
   //Retrive Data from API
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [statusReservation, setStatusReservation] = useState(null);
-  const statusReservationValue = ['Need Confirmation', 'Check-In', 'No-Show', 'Rejected'];
+  const statusReservationValue = ['Need Confirmation', 'Check-In', 'Check-Out', 'No-Show'];
   const { idBooking } = router.query;
   console.log(idBooking);
+
+  useEffect(() => {
+    if (propertyHotel) {
+      // Assuming propertyHotel is an array
+      const lastIndex = propertyHotel.length - 1;
+      console.log(lastIndex)
+      if (lastIndex >= 0) {
+        setPropertyHotelData(propertyHotel[lastIndex]);
+        // sethotelBusinessID(propertyHotel[lastIndex]?.id_hotel)
+      }
+    }
+  }, [propertyHotel]);
+
 
   // Check if idBooking is available
   useEffect(() => {
@@ -61,7 +79,7 @@ const ReservationDetails = () => {
       const { status, data, ok, error } = await callAPI('/hotel-business-reservation/detail', 'POST', payload, true)
       // Check if the API response status is in the valid status list, otherwise set a default status
       // Convert numeric status to its corresponding value from statusReservationValue
-      const validStatus = statusReservationValue[data?.reservation_status - 1] || statusReservationValue[0];
+      const validStatus = statusReservationValue[data?.reservation_status] || statusReservationValue[0];
 
       setStatusReservation(validStatus); // Set the reservation_status
       console.log("Data Detail Hotel Booking Business reservation_status : ", data?.reservation_status);
@@ -93,7 +111,7 @@ const ReservationDetails = () => {
   }, [data]);
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <LoadingOverlay />
   }
 
   if (error) {
@@ -102,9 +120,11 @@ const ReservationDetails = () => {
     }
   }
 
+  console.log("statusReservation : ", statusReservation);
+
   return (
     <Layout>
-      <InnerLayout>
+      <InnerLayout propertyHotel={propertyHotelData}>
         <div className="admin-reservation">
           <div className="container">
             <div className="admin-latest-business__top-header">
@@ -113,26 +133,32 @@ const ReservationDetails = () => {
               </div>
               <button type="button" className="btn btn-md btn-outline-success"> Export <SVGIcon src={Icons.Download} width={18} height={18} /> </button>
             </div>
-            {statusReservation === 'Check-In' || statusReservation === 'No-Show' ? (
-              <div className={`admin-reservation__notification ${statusReservation === 'Check-In' ? 'admin-reservation__notification--success' : 'admin-reservation__notification--danger'}`}>
+            {statusReservation === 'Check-In' || statusReservation === 'Check-Out' || statusReservation === 'No-Show' ? (
+              <div className={`admin-reservation__notification ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'admin-reservation__notification--success' : 'admin-reservation__notification--danger'}`}>
                 <div className="admin-reservation__notification-wrapper">
                   <div className="admin-reservation__notification-icon admin-reservation__notification-icon--success">
-                    {statusReservation === 'Check-In' ?
+                    {statusReservation === 'Check-In' ? (
                       <div className="admin-reservation__notification-icon admin-reservation__notification-icon--success">
                         <SVGIcon src={Icons.CheckRoundedGreen} width={24} height={24} />
                       </div>
-                      :
+                    ) : statusReservation === 'Check-Out' ? (
+                      <div className="admin-reservation__notification-icon admin-reservation__notification-icon--success">
+                        <SVGIcon src={Icons.CheckRoundedGreen} width={24} height={24} />
+                      </div>
+                    ) : (
                       <div className="admin-reservation__notification-icon admin-reservation__notification-icon--danger">
                         <SVGIcon src={Icons.CircleCancel} width={24} height={24} />
                       </div>
-                    }
+                    )}
                   </div>
                   <p className="admin-reservation__notification-caption">
-                    {statusReservation === 'Check-In' ?
+                    {statusReservation === 'Check-In' ? (
                       <p className='admin-reservation__notification-caption'>The guest has checked-in</p>
-                      :
-                      <p className='admin-reservation__notification-caption  admin-reservation__notification--danger'>Reservation No Show</p>
-                    }
+                    ) : statusReservation === 'Check-Out' ? (
+                      <p className='admin-reservation__notification-caption'>The guest has checked-out</p>
+                    ) : (
+                      <p className='admin-reservation__notification-caption admin-reservation__notification--danger'>Reservation No Show</p>
+                    )}
                   </p>
                 </div>
               </div>
@@ -268,18 +294,18 @@ const ReservationDetails = () => {
                   <div className="admin-reservation__form-button">
                     <div className={`admin-reservation__form-reservation ${statusReservation === 'Check-In' ? null : 'checked-in'}`}>
                       <p className="admin-reservation__title-bold">Update this reservation</p>
-                      <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation admin-reservation__button-reservation--out ${statusReservation === 'Check-In' ? null : 'd-none'}`}> Mark as Check-out </button>
-                      <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'} data-bs-toggle="modal" data-bs-target="#CheckInModal"> Mark as Check-in </button>
-                      <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'} data-bs-toggle="modal" data-bs-target="#NoShowModal">Mark as no-show</button>
-                      <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Change reservation date & price</button>
-                      <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Report guest misconduct</button>
+                      <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? '' : 'd-none'} ${statusReservation === 'Check-Out' ? 'admin-reservation__button-reservation--out' : 'd-none'}`} data-bs-toggle="modal" data-bs-target="#CheckOutModal" disabled={statusReservation === 'Check-Out'}> Mark as Check-out </button>
+                      <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'} data-bs-toggle="modal" data-bs-target="#CheckInModal"> Mark as Check-in </button>
+                      <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'} data-bs-toggle="modal" data-bs-target="#NoShowModal">Mark as no-show</button>
+                      <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Change reservation date & price</button>
+                      <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Report guest misconduct</button>
                       <button type="button" className=" btn btn-md btn-outline-success admin-reservation__button-reservation">Print this page</button>
                     </div>
                     {statusReservation === 'Check-In' ? null : <div className="separator"></div>}
-                    <div className={`admin-reservation__form-reservation ${statusReservation === 'Check-In' ? 'd-none' : null}`}>
+                    <div className={`admin-reservation__form-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null}`}>
                       <p className="admin-reservation__title-bold">Payment</p>
-                      <button type="button" className={`btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Mark credit card as invalid</button>
-                      <button type="button" className={`btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>View credit card details</button>
+                      <button type="button" className={`btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Mark credit card as invalid</button>
+                      <button type="button" className={`btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>View credit card details</button>
                     </div>
                   </div>
                 </div>
@@ -294,7 +320,7 @@ const ReservationDetails = () => {
                     <button type="button" className="admin-reservation__button-info">Show More</button>
                   </div>
                 </div>
-                {statusReservation === 'Check-In' || statusReservation === 'No-Show' ? null : (
+                {statusReservation === 'Check-In' || statusReservation === 'No-Show' || statusReservation === 'Check-Out' ? null : (
                   <div className='goform-tips--mini goform-tips__properties admin-reservation__form-right'>
                     <div className='goform-tips__icon goform-tips__icon-property'>
                       <SVGIcon src={Icons.Info} width={24} height={24} />
@@ -311,8 +337,9 @@ const ReservationDetails = () => {
             </div>
           </div>
         </div>
-        <PopupCheckIn idHotelBooking={idBooking ?? 45} onStatusUpdate={(newStatus) => setStatusReservation(newStatus)} statusReservation={statusReservation} />
-        <PopupNoShow idHotelBooking={idBooking ?? 45} room_type={data && data.room_type} onStatusUpdate={(newStatus) => setStatusReservation(newStatus)} statusReservation={statusReservation} />
+        <PopupCheckIn idHotelBooking={idBooking ?? null} onStatusUpdate={(newStatus) => setStatusReservation(newStatus)} statusReservation={statusReservation} />
+        <PopupCheckOut idHotelBooking={idBooking ?? null} onStatusUpdate={(newStatus) => setStatusReservation(newStatus)} statusReservation={statusReservation} />
+        <PopupNoShow idHotelBooking={idBooking ?? null} room_type={data && data.room_type} onStatusUpdate={(newStatus) => setStatusReservation(newStatus)} statusReservation={statusReservation} />
       </InnerLayout>
     </Layout>
   )
@@ -368,6 +395,64 @@ const PopupCheckIn = ({ idHotelBooking, onStatusUpdate, statusReservation }) => 
             </div>
             <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
               <button type='button' data-bs-dismiss="modal" className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form' onClick={handleSubmit}>Yes, Mark as Check-In</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+
+const PopupCheckOut = ({ idHotelBooking, onStatusUpdate, statusReservation }) => {
+  console.log("Pop Up Check Out : ", idHotelBooking);
+
+  //Forms
+  const [formData, setFormData] = useState({
+    id_hotel_booking: idHotelBooking ?? null,
+  });
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    try {
+      const { status, data, ok, error } = await callAPI('/hotel-business-reservation/mark-as-checkout', 'POST', formData, true);
+
+      if (ok) {
+        console.log("Success: Booking marked as checked-out");
+        // Update the status
+        onStatusUpdate('Check-Out');
+        console.log("Current Status:", statusReservation); // Log the current status prop value
+      } else {
+        console.log("Error: Failed to mark booking as checked-out");
+        // Handle the error condition if the API call was not successful
+      }
+    } catch (error) {
+      console.log("API Error: ", error);
+      // Handle API error
+    }
+  };
+
+
+  return (
+    <div className="modal fade" id="CheckOutModal" tabIndex={-1} aria-labelledby="CheckOutModalLabel" aria-hidden="true">
+      <div className="modal-dialog cancelation__modal admin-reservation__modal">
+        <div className="modal-content admin-reservation__modal-content">
+          <div className="admin-reservation__modal-wrapper">
+            <div className="admin-reservation__notification-icon admin-reservation__notification-icon--success">
+              <SVGIcon src={Icons.CheckRoundedGreen} width={48} height={48} />
+            </div>
+            <div className="company-detail__popup-contents">
+              <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">Mark as Check-Out ?</h3>
+              <p className="company-detail__content-caption--popup">You want to mark this booking that the customer has checked-out</p>
+            </div>
+          </div>
+          <div className='company-detail__button-list-group row'>
+            <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+              <button type='button' data-bs-dismiss="modal" className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Cancel</button>
+            </div>
+            <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+              <button type='button' data-bs-dismiss="modal" className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form' onClick={handleSubmit}>Yes, Mark as Check-Out</button>
             </div>
           </div>
         </div>
@@ -438,6 +523,27 @@ const PopupNoShow = ({ idHotelBooking, room_type, onStatusUpdate, statusReservat
       </div>
     </div>
   )
+}
+
+export const getServerSideProps = async (ctx) => {
+  const session = await getSession(ctx)
+
+  const { ok, data } = await callAPI('/hotel/list-property', 'POST', { id_hotel_business: session?.user?.id }, true)
+
+  if (ok && data?.length) {
+    return {
+      props: {
+        propertyHotel: data
+      }
+    }
+  } else {
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/business/hotel/empty',
+      },
+    }
+  }
 }
 
 export default ReservationDetails

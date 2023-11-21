@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
@@ -10,6 +10,7 @@ import Layout from '@/components/layout'
 import Navbar from '@/components/layout/navbar'
 import businessImage from '@/assets/images/business_login_img.jpg'
 import { BlurPlaceholderImage } from '@/components/elements/images'
+import platform from 'platform'
 
 type wizardStep = 'email' | 'password'
 
@@ -30,6 +31,17 @@ const wizardData: {
 }
 
 const Login = () => {
+  const [latLong, setLatLong] = useState<{ latitude: number, longitude: number } | null>(null)
+
+  useEffect(() => {
+    navigator.geolocation.getCurrentPosition(
+      position => setLatLong({
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude
+      })
+    )
+  }, [])
+
   const fieldShapes = {
     email: yup.string().email('Wrong email format').required('Email address is required'),
     password: yup.string().required('Password is required'),
@@ -66,6 +78,9 @@ const Login = () => {
         role: 'admin-hotel',
         email,
         password,
+        useragent_info: platform?.ua || '-',
+        device_info: platform?.description || '',
+        location_info: latLong?.latitude && latLong?.longitude ? `${latLong.latitude} ${latLong.longitude}` : '',
         redirect: false
       })
 

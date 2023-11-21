@@ -214,7 +214,11 @@
     border-radius: toRem(16);
     max-width: toRem(202);
     padding: toRem(8);
-    left: toRem(-56) !important;
+    left: toRem(-104) !important;
+
+    @include media-breakpoint-down(xs-3) {
+    margin-left: toRem(-64);
+    }
   }
   &__user-dropdown__link{
     padding: toRem(12) toRem(16);

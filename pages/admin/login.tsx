@@ -2,15 +2,27 @@ import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 import { signIn } from 'next-auth/react'
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { RFHInput } from "@/components/forms/fields"
 import { useRouter } from "next/router"
 import Layout from "@/components/layout"
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import brandLogo from '@/assets/images/logo_admin_text_dark.svg'
 import logoText from '@/assets/images/logo_text_dark.svg';
+import platform from "platform"
 
 export default function Login() {
+  const [latLong, setLatLong] = useState<{ latitude: number, longitude: number } | null>(null)
+
+  useEffect(() => {
+    navigator.geolocation.getCurrentPosition(
+      position => setLatLong({
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude
+      })
+    )
+  }, [])
+
   const fieldShapes = {
     email: yup.string().email('Wrong email format').required('Email address is required'),
     password: yup.string().required('Password is required'),
@@ -36,6 +48,9 @@ export default function Login() {
         role: 'admin',
         email,
         password,
+        useragent_info: platform?.ua || '',
+        device_info: platform?.description || '',
+        location_info: latLong?.latitude && latLong?.longitude ? `${latLong.latitude} ${latLong.longitude}` : '',
         redirect: false
       })
 

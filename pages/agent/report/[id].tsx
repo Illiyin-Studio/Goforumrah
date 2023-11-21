@@ -197,7 +197,7 @@ const BookingContent = (props: BookingCancelledProps) => {
             </div>
           </div>
           <div className="agent-booking__facilities">
-            <p>Fasilities</p>
+            <p>Facilities</p>
             <div className="agent-booking__facilities-list">
               <div className="agent-booking__facilities-box">
                 <SVGIcon src={Icons.CircleTime} width={20} height={20} />

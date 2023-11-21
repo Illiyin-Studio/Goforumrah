@@ -11,7 +11,25 @@ const nextConfig = {
       },
       {
         protocol: 'https',
+        hostname: 'goforumrah.com',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
         hostname: 'logos.skyscnr.com',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'flightaware.com',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.flightaware.com',
         port: '',
         pathname: '/**',
       },

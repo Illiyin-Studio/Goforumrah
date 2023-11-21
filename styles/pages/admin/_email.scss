@@ -290,6 +290,20 @@
                 opacity: (.5);
             }
         }
+
+        @include media-breakpoint-down(xs-3) {
+            flex-direction: column;
+            justify-content: unset;
+            align-items: unset;
+
+            button {
+                justify-content: center;
+            }
+        }
+
+        &--horizontal {
+            flex-direction: row !important;
+        }
     }
 
     &__content-caption-btn{
@@ -453,8 +467,16 @@
         transform: translateY(-50%) !important;
 
         @include media-breakpoint-down(md){
-            max-width: none ;
-            width: 80% ;
+            max-width: none;
+            width: 80%;
+        }
+
+        @include media-breakpoint-down(sm) {
+            margin-top: toRem(88)
+        }
+
+        @include media-breakpoint-down(xs-2) {
+            top: 60%;
         }
     }
 

@@ -476,7 +476,7 @@
         &__about {
             @include flex(column, center, flex-start);
             gap: toRem(57);
-            padding: toRem(120) 0;
+            padding: toRem(80) 0;
 
             h3 {
                 text-align: center;
@@ -509,6 +509,10 @@
                 @include flex(column);
                 height: toRem(412);
                 gap: toRem(16);
+
+                @include media-breakpoint-down(lg) {
+                    height: fit-content
+                }
             }
 
             &-label {
@@ -566,6 +570,10 @@
                     font-weight: $font-weight-base;
                     text-align: center;
                     height: toRem(72);
+
+                    @include media-breakpoint-down(xs-3) {
+                        height: unset
+                    }
                 }
 
             }
@@ -736,6 +744,10 @@
                 }
             }
 
+            @include media-breakpoint-down(xs-3) {
+                padding: toRem(80) 0;
+            }
+
         }
 
     }
@@ -782,6 +794,10 @@
                         padding: 0;
                     }
                 }
+            }
+
+            @include media-breakpoint-down(xs-3) {
+                padding: toRem(80) 0;
             }
 
         }
@@ -990,6 +1006,10 @@
                     position: relative;
                     width: 100%;
                 }
+            }
+
+            @include media-breakpoint-down(xs-3) {
+                padding: toRem(80) 0;
             }
         }
 

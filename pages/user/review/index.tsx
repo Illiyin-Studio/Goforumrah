@@ -28,7 +28,7 @@ const Pages = () => {
   const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled']
   const [review, setReview] = useState(null)
 
-  const fetchHotelData = async () => {
+  const fetchReviewData = async () => {
 
     setLoading(true)
 
@@ -37,14 +37,13 @@ const Pages = () => {
     await Promise.all([
       new Promise(async (resolve, reject) => {
         try {
-          const { ok, data, error } = await callAPI('/my-review/show', 'POST', { id_customer: session.user.id }, true)
+          const { ok, data, error } = await callAPI('/hotel-booking/show', 'POST', { id_customer: session.user.id, status: 2,sort: 1 }, true)
 
           if (ok && data) {
-            const updatedData = await Promise.all(data.hotel.map(async (item) => {
-              return ({ ...item })
-            }))
-
-            setHotelBookings(updatedData)
+            // const updatedData = await Promise.all(data.hotel.map(async (item) => {
+            //   return ({ ...item })
+            // }))
+            setHotelBookings(data)
           }
 
           resolve(true)
@@ -54,7 +53,7 @@ const Pages = () => {
       }),
       new Promise(async (resolve, reject) => {
         try {
-          const { ok, data, error } = await callAPI('/car-business-booking/show-booking', 'POST', { id_customer: session.user.id }, true)
+          const { ok, data, error } = await callAPI('/car-business-booking/show-booking', 'POST', { id_customer: session.user.id, status: 2,sort: 1 }, true)
 
           if (ok && data) {
             setCarBookings(data)
@@ -73,22 +72,26 @@ const Pages = () => {
   }
 
   useEffect(() => {
-
-    fetchHotelData()
+    fetchReviewData()
   }, [status])
 
   console.log(hotelBookings);
-  const [idHotelBooking, setIdHotelBooking] = useState<any | null>(null); // State to store selected booking
+  const [typeBooking, setTypeBooking] = useState<any | null>(null); // State to store selected booking
+  const [idBooking, setIdBooking] = useState<any | null>(null); // State to store selected booking
   const [idCustomer, setIdCustomer] = useState<any | null>(null); // State to store selected booking
-  const [nameHotel, setNameHotel] = useState<any | null>(null); // State to store selected booking
-  const [imageHotel, setImageHotel] = useState<any | null>(null); // State to store selected booking
+  const [nameBooking, setNameBooking] = useState<any | null>(null); // State to store selected booking
+  const [imageBooking, setImageBooking] = useState<any | null>(null); // State to store selected booking
 
-  const handleReviewButtonClick = (bookingId: any, customerId: any, nameHotel: any, imageHotel: any) => {
-    setIdHotelBooking(bookingId);
+  const handleReviewButtonClick = (typeBooking:any, bookingId: any, customerId: any, nameBooking: any, imageBooking: any) => {
+    setTypeBooking(typeBooking)
+    setIdBooking(bookingId);
     setIdCustomer(customerId);
-    setNameHotel(nameHotel);
-    setImageHotel(imageHotel);
+    setNameBooking(nameBooking);
+    setImageBooking(imageBooking);
   };
+
+  console.log("hotelBookings : ", hotelBookings)
+  console.log("carBookings : ", carBookings)
 
   return (
     <Layout>
@@ -104,114 +107,69 @@ const Pages = () => {
               <h5 className="manage-review__content-header-title">Rate your trips</h5>
               <div className="manage-review__content-header-subtitle">Share with other travelers what you liked most about the places.</div>
             </div>
-            <ManageReview hotelData={hotelBookings} onReviewButtonClick={handleReviewButtonClick} />
+            <ManageReview hotelData={hotelBookings} carData={carBookings} onReviewButtonClick={handleReviewButtonClick} />
           </div>
         ))}
       </UserLayout>
       <ReviewModal1 />
-      <ReviewModal2 idHotelBooking={idHotelBooking} idCustomer={idCustomer} nameHotel={nameHotel} imageHotel={imageHotel} onActionForm={fetchHotelData} />
+      <ReviewModal2 typeBooking={typeBooking} idBooking={idBooking} idCustomer={idCustomer} nameBooking={nameBooking} imageBooking={imageBooking} onActionForm={fetchReviewData} />
       <ReviewModalConfirmation />
       <Footer />
     </Layout>
   )
 }
 
-const BookingHeader = () => {
-  return (
-    <div className="booking-hotel__header">
-      <div className="container">
-        <div className="booking-hotel__header-wrapper">
-          <Link href="/" className="booking-hotel__header-title">
-            <div className="booking-hotel__header-title-button">
-              <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
-            </div>
-            <h4>Back</h4>
-          </Link>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const BreadCrumb = () => {
-  return (
-    <div className="manage-review__breadcrumb">
-      <Link className="manage-review__breadcrumb--link" href="#">Home</Link>
-      <p>/</p>
-      <p className="manage-review__breadcrumb--current">My Review</p>
-    </div>
-  )
-}
-
-const MenuBar = () => {
-  return (
-    <div className="manage-review__menu">
-      <div className="manage-review__menu-profile">
-        <div className="manage-review__menu-avatar">
-          <SVGIcon src={Icons.User} width={20} height={20} />
-        </div>
-        <div className="manage-review__menu-text">
-          <p className="manage-review__menu-text-name">Abdurrahman</p>
-          <p className="manage-review__menu-text-email">Abdurrahman@gmail.com</p>
-        </div>
-      </div>
-      <div className="manage-review__menu-list">
-        <Link href="/manage-account" className="manage-review__menu-item">
-          <SVGIcon src={Icons.User} width={20} height={20} />
-          <p>My account</p>
-          <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="manage-review__menu-item--arrow" />
-        </Link>
-        <Link href="/manage-booking" className="manage-review__menu-item">
-          <SVGIcon src={Icons.Box} width={20} height={20} />
-          <p>My booking</p>
-          <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="manage-review__menu-item--arrow" />
-        </Link>
-        <Link href="#" className="manage-review__menu-item active">
-          <SVGIcon className="manage-review__menu-item--icon" src={Icons.StarOutline} width={20} height={20} />
-          <p>My review</p>
-          <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="manage-review__menu-item--arrow" />
-        </Link>
-        <Link href="/manage-account" className="manage-review__menu-item">
-          <SVGIcon src={Icons.Setting} width={20} height={20} />
-          <p>Account setting</p>
-          <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="manage-review__menu-item--arrow" />
-        </Link>
-        <Link href="#" className="manage-review__menu-item">
-          <SVGIcon src={Icons.Help} width={20} height={20} />
-          <p>My review</p>
-          <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="manage-review__menu-item--arrow" />
-        </Link>
-        <Link href="#" className="manage-review__menu-item">
-          <SVGIcon src={Icons.Logout} width={20} height={20} />
-          <p>Logout</p>
-          <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="manage-review__menu-item--arrow" />
-        </Link>
-      </div>
-    </div>
-  )
-}
-
 interface ManageReviewProps {
-  hotelData: any;
-  onReviewButtonClick: (idBooking: any, idCustomer: any, nameHotel: any, imageHotel: any) => void; // Callback function
+  hotelData?: any;
+  carData?: any;
+  onReviewButtonClick: (typeBooking:any, idBooking: any, idCustomer: any, nameBooking: any, imageBooking: any) => void; // Callback function
 }
 const ManageReview = (props: ManageReviewProps) => {
   const { data: session } = useSession()
   const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled']
-  const manages = [
-    {
-      type: Services.Hotel,
-      image: Images.Placeholder,
-      name: { name: 'Sheraton Makkah Jabal Al Kaaba' },
-      status: 'confirm',
-      location: 'Hotel in Ayjad, Makkah',
-      desc: { date: 'Sun, 27 Oct 2022', people: '2 Guest', duration: '1 Day' },
-      linkURL: '#'
-    },
-  ]
+
+  function formatDate(inputDate) {
+    // Parse the input date string
+    const parsedDate = new Date(inputDate);
+
+    // Create an array of month names
+    const monthNames = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    ];
+
+    // Create an array of day names
+    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+    // Get the day, month, year, and day of the week
+    const day = dayNames[parsedDate.getDay()];
+    const date = parsedDate.getDate();
+    const month = monthNames[parsedDate.getMonth()];
+    const year = parsedDate.getFullYear() % 100; // Get the last two digits of the year
+
+    // Format the date in the desired format
+    const formattedDate = `${day}, ${date} ${month} ${year}`;
+
+    return formattedDate;
+  }
+
+  function formatTime(inputDateTime) {
+    // Parse the input date and time string
+    const parsedDateTime = new Date(inputDateTime);
+
+    // Get hours and minutes
+    const hours = parsedDateTime.getHours().toString().padStart(2, '0');
+    const minutes = parsedDateTime.getMinutes().toString().padStart(2, '0');
+
+    // Format the time in the desired format
+    const formattedTime = `${hours}:${minutes}`;
+
+    return formattedTime;
+  }
+
   const managesHotel = props.hotelData.map(data => ({
     type: Services.Hotel,
-    image: data.profile_icon || Images.Placeholder,
+    image: data.hotel?.hotel_photo[0]?.photo || Images.Placeholder,
     name: data.hotel.property_name,
     status: bookingStatus[data?.status],
     location: data.hotel.street_address,
@@ -225,8 +183,57 @@ const ManageReview = (props: ManageReviewProps) => {
     hotel_review: data.hotel_review
   }));
 
+  const managesCar = props.carData.map(data => ({
+    type: Services.BookTransfer,
+    image: data?.photo || Images.Placeholder,
+    name: data?.car_brand + ' ' + data?.model,
+    status: bookingStatus[data?.status],
+    location: data?.pickup + ' to ' + data?.dropoff,
+    desc: {
+      date: formatDate(data?.pickup_date_time), people: data?.quantity,
+      duration: `${Math.ceil(Number(new Date(data?.dropoff_date_time)) - Number(new Date(data?.pickup_date_time))) / (1000 * 60 * 60 * 24)} Day`
+    },
+    linkURL: '#',
+    id_booking: data?.id_car_booking,
+    id_customer: session.user.id,
+    hotel_review: data?.car_review
+  }));
+
+  console.log("ManageReview : ", props.hotelData)
+  console.log("managesHotel ManageReview : ", managesHotel)
+  console.log("managesCar ManageReview : ", managesCar)
+
   const [idHotelBooking, setIdHotelBooking] = useState<any | null>(null); // State to store selected booking
   const [idCustomer, setIdCustomer] = useState<any | null>(null); // State to store selected booking
+
+
+  const starRating = managesHotel?.hotel_review?.star;
+  let stars = [];
+  if (starRating >= 1) {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
+  } else {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
+  }
+  if (starRating >= 2) {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
+  } else {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
+  }
+  if (starRating >= 3) {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
+  } else {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
+  }
+  if (starRating >= 4) {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
+  } else {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
+  }
+  if (starRating >= 5) {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
+  } else {
+    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
+  }
 
   return (
     <div className="manage-review__content-list">
@@ -270,6 +277,7 @@ const ManageReview = (props: ManageReviewProps) => {
                         onClick={(e) => {
                           e.preventDefault();
                           props.onReviewButtonClick(
+                            data.type,
                             data.id_booking,
                             data.id_customer,
                             data.name,
@@ -279,7 +287,8 @@ const ManageReview = (props: ManageReviewProps) => {
                       >Write Review</button>
                       : <div style={{ display: 'flex' }}>
                         {Array.from({ length: data.hotel_review.star }, (_, index) => (
-                          <SVGIcon key={index} src={Icons.StarOutline} width={24} height={24} />
+                          <SVGIcon key={index} src={Icons.Star} width={24} height={24} color="#EECA32" />
+                          // <SVGIcon key={index} src={Icons.StarOutline} width={24} height={24} />
                         ))}
                       </div>
                     }
@@ -287,7 +296,68 @@ const ManageReview = (props: ManageReviewProps) => {
                 </div>
               </div>
             </div>
-
+          </div>
+        </div>
+      ))}
+      {managesCar.map((data, index) => (
+        <div key={index} className="manage-review__card">
+          <BlurPlaceholderImage className="manage-review__card-image" src={data.image} alt="Booking Image" width={220} height={220} />
+          <div className="manage-review__card-content">
+            <div className="manage-review__card-title">
+              <h5 className="manage-review__card-title-name">{data.name}</h5>
+            </div>
+            <div className="manage-review__card-desc">
+              <div className="manage-review__card-desc-content">
+                <div className="manage-review__card-desc-description">
+                  <div className="manage-review__card-desc-location">
+                    <SVGIcon className="manage-review__card-desc-location--icon" src={Icons.MapPinOutline} width={24} height={24} />
+                    <p>{data.location}</p>
+                  </div>
+                  <div className="manage-review__card-desc-detail">
+                    <div className="manage-review__card-desc-item">
+                      <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                      <p>{data.desc.date}</p>
+                    </div>
+                    <div className="manage-review__card-desc-item">
+                      <SVGIcon src={Icons.User} width={20} height={20} />
+                      <p>{data.desc.people}</p>
+                    </div>
+                    <div className="manage-review__card-desc-item">
+                      <SVGIcon src={Icons.Sun} width={20} height={20} />
+                      <p>{data.desc.duration}</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="manage-review__buttons-wrapper">
+                  <div className="manage-review__buttons">
+                    {data?.hotel_review == null
+                      ? <button
+                        type="button"
+                        className="manage-review__buttons btn btn-lg btn-outline-success"
+                        data-bs-toggle="modal"
+                        data-bs-target="#reviewModal2"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          props.onReviewButtonClick(
+                            data.type,
+                            data.id_booking,
+                            data.id_customer,
+                            data.name,
+                            data.image
+                          );
+                        }}
+                      >Write Review</button>
+                      : <div style={{ display: 'flex' }}>
+                        {Array.from({ length: data?.hotel_review?.star }, (_, index) => (
+                          <SVGIcon key={index} src={Icons.Star} width={24} height={24} color="#EECA32" />
+                          // <SVGIcon key={index} src={Icons.StarOutline} width={24} height={24} />
+                        ))}
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       ))}
@@ -297,7 +367,6 @@ const ManageReview = (props: ManageReviewProps) => {
 
 const ReviewModal1 = () => {
   const router = useRouter()
-
   return (
     <>
       <div className="modal fade" id="reviewModal1" tabIndex={-1} aria-labelledby="reviewLabel" aria-hidden="true">
@@ -332,15 +401,17 @@ const ReviewModal1 = () => {
 }
 
 interface ReviewModal2Props {
-  idHotelBooking?: number;
+  typeBooking?: any;
+  idBooking?: number;
   idCustomer?: number;
-  nameHotel?: string;
-  imageHotel?: string;
+  nameBooking?: string;
+  imageBooking?: string;
   onActionForm?: any;
 }
 const ReviewModal2 = (props: ReviewModal2Props) => {
+  const { data: session, status } = useSession()
   const router = useRouter()
-  console.log(props.idHotelBooking, ' -- ', props.idCustomer, '--', props.nameHotel, ' -- ', props.imageHotel);
+  console.log('ReviewModal2 : ',props);
 
   //For Text Description
   const [reviewDescription, setReviewDescription] = useState<string | null>(null);
@@ -367,6 +438,9 @@ const ReviewModal2 = (props: ReviewModal2Props) => {
   const [hoverStarLocation, setHoverStarLocation] = useState<number | null>(null);
   const [activeStarLocation, setActiveStarLocation] = useState<number | null>(null);
 
+  const [hoverStarCondition, setHoverStarCondition] = useState<number | null>(null);
+  const [activeStarCondition, setActiveStarCondition] = useState<number | null>(null);
+
 
   const handleStarHover = (starNumber: number | null, category: string) => {
     if (starNumber !== null) {
@@ -391,6 +465,9 @@ const ReviewModal2 = (props: ReviewModal2Props) => {
           break;
         case 'ReviewStarLocation':
           setHoverStarLocation(starNumber);
+          break;
+        case 'ReviewStarCondition':
+          setHoverStarCondition(starNumber);
           break;
         default:
           break;
@@ -417,6 +494,9 @@ const ReviewModal2 = (props: ReviewModal2Props) => {
           break;
         case 'ReviewStarLocation':
           setHoverStarLocation(starNumber);
+          break;
+        case 'ReviewStarCondition':
+          setHoverStarCondition(starNumber);
           break;
         default:
           break;
@@ -447,6 +527,9 @@ const ReviewModal2 = (props: ReviewModal2Props) => {
       case 'ReviewStarLocation':
         setActiveStarLocation(starNumber);
         break;
+      case 'ReviewStarCondition':
+        setActiveStarCondition(starNumber);
+        break;
       default:
         break;
     }
@@ -457,7 +540,7 @@ const ReviewModal2 = (props: ReviewModal2Props) => {
   const [formData, setFormData] = useState({
     "id_hotel_review": null,
     "id_customer": props.idCustomer,
-    "id_hotel_booking": props.idHotelBooking,
+    "id_hotel_booking": props.idBooking,
     "star": activeStarOverall,
     "staff": activeStarStaff,
     "facilities": activeStarFacilities,
@@ -468,38 +551,121 @@ const ReviewModal2 = (props: ReviewModal2Props) => {
     "description": reviewDescription
   });
 
-  useEffect(() => {
+  //for Handle Submit to Submit to Apis Review
+  //Forms
+  const [formDataCar, setFormDataCar] = useState({
+    "id_car_review": null,
+    "id_customer": props.idCustomer,
+    "id_car_booking": props.idBooking,
+    "star": activeStarOverall,
+    "staff": activeStarStaff,
+    "facilities": activeStarFacilities,
+    "clean": activeStarClean,
+    "comfortable": activeStarComfort,
+    "money": activeStarMoney,
+    "condition": activeStarCondition,
+    "description": reviewDescription
+  });
 
-    setFormData({
-      "id_hotel_review": null,
-      "id_customer": props.idCustomer,
-      "id_hotel_booking": props.idHotelBooking,
-      "star": activeStarOverall,
-      "staff": activeStarStaff,
-      "facilities": activeStarFacilities,
-      "clean": activeStarClean,
-      "comfortable": activeStarComfort,
-      "money": activeStarMoney,
-      "location": activeStarLocation,
-      "description": reviewDescription
-    });
+  useEffect(() => {
+    if(props.typeBooking === "hotel"){
+      setFormData({
+        "id_hotel_review": null,
+        "id_customer": props.idCustomer,
+        "id_hotel_booking": props.idBooking,
+        "star": activeStarOverall,
+        "staff": activeStarStaff,
+        "facilities": activeStarFacilities,
+        "clean": activeStarClean,
+        "comfortable": activeStarComfort,
+        "money": activeStarMoney,
+        "location": activeStarLocation,
+        "description": reviewDescription
+      });
+    }
+    
+    if(props.typeBooking === "book-transfer"){
+      setFormDataCar({
+        "id_car_review": null,
+        "id_customer": props.idCustomer,
+        "id_car_booking": props.idBooking,
+        "star": activeStarOverall,
+        "staff": activeStarStaff,
+        "facilities": activeStarFacilities,
+        "clean": activeStarClean,
+        "comfortable": activeStarComfort,
+        "money": activeStarMoney,
+        "condition": activeStarCondition,
+        "description": reviewDescription
+      });
+    }
+
     console.log('Updated Form Data : ', formData);
-  }, [props.idCustomer, props.idHotelBooking, activeStarOverall, activeStarStaff, activeStarFacilities, activeStarClean, activeStarComfort, activeStarMoney, activeStarLocation, reviewDescription]);
+  }, [props.idCustomer, props.idBooking, activeStarOverall, activeStarStaff, activeStarFacilities, activeStarClean, activeStarComfort, activeStarMoney, activeStarLocation, activeStarCondition, reviewDescription]);
 
 
 
   const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-    console.log("formdata  : ", formData);
-    event.preventDefault();
-
-    const { status, data, ok, error } = await callAPI('/hotel-review/store', 'POST', formData, true)
-    if (ok) {
-      console.log("success api handle submit detail booking store   ", status, data, ok, error);
-      props.onActionForm()
-    } else {
-      console.log("fail to handle submit post api detail booking store   ", status, data, ok, error);
+    if(props.typeBooking === "hotel"){
+      console.log("formdata  : ", formData);
+      event.preventDefault();
+  
+      const { status, data, ok, error } = await callAPI('/hotel-review/store', 'POST', formData, true)
+      if (ok) {
+        console.log("success api handle submit review hotel store   ", status, data, ok, error);
+        props.onActionForm()
+      } else {
+        console.log("fail to handle submit post api review hotel store   ", status, data, ok, error);
+      }
+    }else if(props.typeBooking === "book-transfer"){
+      console.log("formdata  : ", formData);
+      event.preventDefault();
+  
+      const { status, data, ok, error } = await callAPI('/car-review/store', 'POST', formDataCar, true)
+      if (ok) {
+        console.log("success api handle submit review book-transfer store   ", status, data, ok, error);
+        props.onActionForm()
+      } else {
+        console.log("fail to handle submit post api review book-transfer store   ", status, data, ok, error);
+      }
+    }else{
+      return
     }
   };
+
+  // Reset activeStar and hoverStar states to null when the modal is closed and reopened
+  useEffect(() => {
+    const resetStars = () => {
+      setActiveStarOverall(null);
+      setHoverStarOverall(null);
+      setActiveStarStaff(null);
+      setHoverStarStaff(null);
+      setActiveStarFacilities(null);
+      setHoverStarFacilities(null);
+      setActiveStarClean(null);
+      setHoverStarClean(null);
+      setActiveStarComfort(null);
+      setHoverStarComfort(null);
+      setActiveStarMoney(null);
+      setHoverStarMoney(null);
+      setActiveStarLocation(null);
+      setHoverStarLocation(null);
+      setActiveStarCondition(null);
+      setHoverStarCondition(null);
+      setReviewDescription('');
+    };
+
+    const modalElement = document.getElementById('reviewModal2');
+    if (modalElement) {
+      modalElement.addEventListener('show.bs.modal', resetStars);
+    }
+  
+    return () => {
+      if (modalElement) {
+        modalElement.removeEventListener('show.bs.modal', resetStars);
+      }
+    };
+  }, []);
 
 
   return (
@@ -514,10 +680,10 @@ const ReviewModal2 = (props: ReviewModal2Props) => {
               <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close" />
             </div>
             <div className="manage-review__modal-desc-question">
-              <BlurPlaceholderImage className="manage-review__modal-desc-question-image" src={props.imageHotel ? props.imageHotel : Images.Placeholder} alt="Review Image" width={120} height={120} />
+              <BlurPlaceholderImage className="manage-review__modal-desc-question-image" src={props.imageBooking ? props.imageBooking : Images.Placeholder} alt="Review Image" width={120} height={120} />
               <div className="manage-review__modal-review-detail">
                 <div className="manage-review__modal-review-title">
-                  <h4>{props.nameHotel}</h4>
+                  <h4>{props.nameBooking}</h4>
                 </div>
                 <div className="manage-review__modal-review-star">
                   {[1, 2, 3, 4, 5].map((starNumber) => (
@@ -709,44 +875,83 @@ const ReviewModal2 = (props: ReviewModal2Props) => {
                   ))}
                 </div>
               </div>
-              <div className="manage-review__modal-review-question">
-                <span className="manage-review__modal-review-question-title">
-                  How was the location ?
-                </span>
-                <div className="manage-review__modal-review-star">
-                  {[1, 2, 3, 4, 5].map((starNumber) => (
-                    <div
-                      className={`modalContentReviewRatingItem
-                        ${hoverStarLocation !== null && starNumber <= hoverStarLocation && 'activeHovered'}
-                        ${activeStarLocation !== null && starNumber <= activeStarLocation && 'activeChecked'}`}
-                      key={starNumber}
-                    >
-                      <input
-                        type="checkbox"
-                        id={`ReviewStarLocation${starNumber}`}
-                        name="ReviewStarLocation"
-                        value={`ReviewStarLocation${starNumber}`}
-                        className="modalContentReviewRatingItemCheck"
-                      />
-                      <label
-                        htmlFor={`ReviewStarLocation${starNumber}`}
-                        className="modalContentReviewRatingItemCheckLabel"
-                        onMouseEnter={() => handleStarHover(starNumber, 'ReviewStarLocation')}
-                        onMouseLeave={() => handleStarHover(null, 'ReviewStarLocation')}
-                        onClick={() => handleStarClick(starNumber, 'ReviewStarLocation')}
-                      >
-                        <SVGIcon className="modalContentReviewRatingItemCheckLabelIcon" src={Icons.StarOutline} width={24} height={24} />
-                      </label>
+              {props.typeBooking === "hotel" ? (
+                <>
+                  <div className="manage-review__modal-review-question">
+                    <span className="manage-review__modal-review-question-title">
+                      How was the location ?
+                    </span>
+                    <div className="manage-review__modal-review-star">
+                      {[1, 2, 3, 4, 5].map((starNumber) => (
+                        <div
+                          className={`modalContentReviewRatingItem
+                            ${hoverStarLocation !== null && starNumber <= hoverStarLocation && 'activeHovered'}
+                            ${activeStarLocation !== null && starNumber <= activeStarLocation && 'activeChecked'}`}
+                          key={starNumber}
+                        >
+                          <input
+                            type="checkbox"
+                            id={`ReviewStarLocation${starNumber}`}
+                            name="ReviewStarLocation"
+                            value={`ReviewStarLocation${starNumber}`}
+                            className="modalContentReviewRatingItemCheck"
+                          />
+                          <label
+                            htmlFor={`ReviewStarLocation${starNumber}`}
+                            className="modalContentReviewRatingItemCheckLabel"
+                            onMouseEnter={() => handleStarHover(starNumber, 'ReviewStarLocation')}
+                            onMouseLeave={() => handleStarHover(null, 'ReviewStarLocation')}
+                            onClick={() => handleStarClick(starNumber, 'ReviewStarLocation')}
+                          >
+                            <SVGIcon className="modalContentReviewRatingItemCheckLabelIcon" src={Icons.StarOutline} width={24} height={24} />
+                          </label>
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
-              </div>
+                  </div>
+                </>
+              ): props.typeBooking === "book-transfer" ? (
+                <>
+                  <div className="manage-review__modal-review-question">
+                    <span className="manage-review__modal-review-question-title">
+                      How was the condition ?
+                    </span>
+                    <div className="manage-review__modal-review-star">
+                      {[1, 2, 3, 4, 5].map((starNumber) => (
+                        <div
+                          className={`modalContentReviewRatingItem
+                            ${hoverStarCondition !== null && starNumber <= hoverStarCondition && 'activeHovered'}
+                            ${activeStarCondition !== null && starNumber <= activeStarCondition && 'activeChecked'}`}
+                          key={starNumber}
+                        >
+                          <input
+                            type="checkbox"
+                            id={`ReviewStarCondition${starNumber}`}
+                            name="ReviewStarCondition"
+                            value={`ReviewStarCondition${starNumber}`}
+                            className="modalContentReviewRatingItemCheck"
+                          />
+                          <label
+                            htmlFor={`ReviewStarCondition${starNumber}`}
+                            className="modalContentReviewRatingItemCheckLabel"
+                            onMouseEnter={() => handleStarHover(starNumber, 'ReviewStarCondition')}
+                            onMouseLeave={() => handleStarHover(null, 'ReviewStarCondition')}
+                            onClick={() => handleStarClick(starNumber, 'ReviewStarCondition')}
+                          >
+                            <SVGIcon className="modalContentReviewRatingItemCheckLabelIcon" src={Icons.StarOutline} width={24} height={24} />
+                          </label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              ): null}
               <div className="manage-review__modal-review-question">
                 <span className="manage-review__modal-review-question-title">
                   Tell us a litte more
                 </span>
                 <div className="manage-review__modal-review-form">
-                  <textarea className="manage-review__modal-review-form-desc" name="ReviewDescription" placeholder="Type your taglines here.." rows={6} onChange={(e) => setReviewDescription(e.target.value)}></textarea>
+                  <textarea className="manage-review__modal-review-form-desc" name="ReviewDescription" placeholder="Type your taglines here.." rows={6} onChange={(e) => setReviewDescription(e.target.value)} value={reviewDescription}></textarea>
                 </div>
               </div>
             </div>
