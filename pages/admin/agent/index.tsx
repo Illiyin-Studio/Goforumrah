@@ -18,7 +18,7 @@ export default function Customer() {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [filterStatus, setFilterStatus] = useState<string>('thisYear'); // Current Year
   const [filterType, setFilterType] = useState<number>(4); // Current Year
-  const [agents, setAgents] = useState<any>(null)
+  const [agents, setAgents] = useState<any>([]);
 
   // Pagination Settings
   const itemsPerPage = 8;
@@ -90,7 +90,6 @@ export default function Customer() {
           const totalPageCount = Math.ceil(totalData / itemsPerPage);
           setTotalPages(totalPageCount);
 
-
           // Temporary (Waiting API Confirmation) 
           const agentDataWithLastActive = agentData?.map(agent => ({
             ...agent,
@@ -117,7 +116,7 @@ export default function Customer() {
     setCurrentPage(1);
   };
 
-  console.log(agents)
+  // console.log(agents)
 
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = Math.min(startIndex + itemsPerPage, agents?.length);
@@ -182,7 +181,7 @@ export default function Customer() {
                         </tr>
                       </thead>
                       <tbody>
-                        {visibleAgents.length > 0 ? (
+                        {visibleAgents?.length > 0 ? (
                           visibleAgents.map((agent, index) => (
                             <CustomerList {...agent} index={startIndex + index + 1} key={index} />
                           ))
