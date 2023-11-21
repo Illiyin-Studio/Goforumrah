@@ -201,6 +201,7 @@ const ManageReview = (props: ManageReviewProps) => {
 
   console.log("ManageReview : ", props.hotelData)
   console.log("managesHotel ManageReview : ", managesHotel)
+  console.log("managesCar ManageReview : ", managesCar)
 
   const [idHotelBooking, setIdHotelBooking] = useState<any | null>(null); // State to store selected booking
   const [idCustomer, setIdCustomer] = useState<any | null>(null); // State to store selected booking

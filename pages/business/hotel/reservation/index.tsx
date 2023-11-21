@@ -11,6 +11,7 @@ import Link from "next/link"
 import moment from 'moment';
 import { DateRange, Calendar, Range } from 'react-date-range';
 import { getSession, useSession } from "next-auth/react"
+import LoadingOverlay from "@/components/loadingOverlay"
 
 export default function Reservation({ propertyHotel }) {
 
@@ -157,7 +158,7 @@ export default function Reservation({ propertyHotel }) {
   }, []);
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <LoadingOverlay />
   }
 
   if (error) {
@@ -247,7 +248,7 @@ export default function Reservation({ propertyHotel }) {
                     </tr>
                   </thead>
                   <tbody>
-                    
+
                     {tabs[selectedTab].map((hotel, index) => (
                       <tr key={index} className="admin-booking__table-list">
                         <td>
