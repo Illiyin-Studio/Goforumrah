@@ -262,7 +262,7 @@ const BookingSummary = () => {
           <SVGIcon src={Icons.Money} width={20} height={20} className="admin-booking-hotel__summary-header-icon" />
         </div>
         <div className="admin-booking-hotel__summary-row">
-          <p className="admin-booking-hotel__summary-content-value">{loading ? '-' : `$ ${data?.total_revenue ? (parseFloat(data?.total_revenue) || 0).toFixed(2) : 0}`}</p>
+          <p className="admin-booking-hotel__summary-content-value">{loading ? '-' : `$ ${data?.total_revenue || 0}`}</p>
           {!loading && (
             <div className={`admin-booking-hotel__summary-content-recap ${data?.percentage_total_revenue > 0 ? 'admin-booking-hotel__summary-content-recap--success' : (data?.percentage_total_revenue < 0 ? 'admin-booking-hotel__summary-content-recap--unsuccessfull' : '')}`}>
               <p className="admin-booking-hotel__summary-content-recap--text">{data?.percentage_total_revenue ? (parseFloat(data?.percentage_total_revenue) || 0).toFixed(2) : 0}%</p>
