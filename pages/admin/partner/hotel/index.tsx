@@ -16,6 +16,8 @@ import { callAPI } from "@/lib/axiosHelper"
 import React, { useRef } from "react";
 import axios from 'axios';
 import { number } from "yup"
+import LoadingOverlay from "@/components/loadingOverlay"
+
 
 
 export default function PartnerHotel() {
@@ -180,7 +182,7 @@ export default function PartnerHotel() {
 
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <LoadingOverlay />;
   }
 
   if (error) {

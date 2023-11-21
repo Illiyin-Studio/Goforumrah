@@ -15,6 +15,7 @@ import alertInfo from '@/assets/images/alert_info.svg'
 import { useForm } from "react-hook-form"
 import { callAPI } from '@/lib/axiosHelper'
 import * as bootstrap from 'bootstrap';
+import LoadingOverlay from "@/components/loadingOverlay"
 
 
 export default function PartnerHotelDetail() {
@@ -155,7 +156,7 @@ export default function PartnerHotelDetail() {
   }, [id_hotel]);
 
   if (hotelLoading) {
-    return <div>Loading...</div>;
+    return <LoadingOverlay />;
   }
 
 
