@@ -1,146 +1,170 @@
-import React, { useCallback, useEffect, useState } from 'react'
-import Link from 'next/link'
-import { useSession } from 'next-auth/react'
-import { useRouter } from 'next/router'
-import { useDropzone } from 'react-dropzone'
-import styles from './index.module.scss'
-import Layout from '@/components/layout'
-import Navbar from '@/components/layout/navbar'
-import LayoutForm from '@/components/pages/business/hotel/registration/layout'
-import SVGIcon from '@/components/elements/icons'
-import { BlurPlaceholderImage } from '@/components/elements/images'
-import alertInfo from '@/assets/images/alert_info.svg'
-import { Icons } from '@/types/enums'
-import { callAPI } from '@/lib/axiosHelper'
-import CustomDropzone from '@/components/dropzone'
-import useFetch from '@/hooks/useFetch'
-import { set } from 'react-hook-form'
+import React, { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/router";
+import { useDropzone } from "react-dropzone";
+import styles from "./index.module.scss";
+import Layout from "@/components/layout";
+import Navbar from "@/components/layout/navbar";
+import LayoutForm from "@/components/pages/business/hotel/registration/layout";
+import SVGIcon from "@/components/elements/icons";
+import { BlurPlaceholderImage } from "@/components/elements/images";
+import alertInfo from "@/assets/images/alert_info.svg";
+import { Icons } from "@/types/enums";
+import { callAPI } from "@/lib/axiosHelper";
+import CustomDropzone from "@/components/dropzone";
+import useFetch from "@/hooks/useFetch";
+import { set } from "react-hook-form";
 
 const HeaderAllocation = () => {
   return (
     <header>
       <div className="car-dashboard__header">
         <div className="container car-dashboard__content-header">
-          <Link className="d-flex gap-2 align-items-center" href={"/business/hotel/room"}>
-            <SVGIcon src={Icons.ArrowLeft} width={24} height={24} color='#1CB78D' />
-            <h4 className='car-dashboard__content-title-heading'>Edit Room</h4>
+          <Link
+            className="d-flex gap-2 align-items-center"
+            href={"/business/hotel/room"}
+          >
+            <SVGIcon
+              src={Icons.ArrowLeft}
+              width={24}
+              height={24}
+              color="#1CB78D"
+            />
+            <h4 className="car-dashboard__content-title-heading">Edit Room</h4>
           </Link>
         </div>
       </div>
     </header>
-  )
-}
+  );
+};
 
 const Photos = () => {
-
   const [isRemoveShow, setIsRemoveShow] = useState(false);
   const [selectedAmenities, setSelectedAmenities] = useState([]);
-  const [images, setImages] = useState([])
-  const [removePhoto, setRemovePhoto] = useState([])
-  const [roomType, setRoomType] = useState('')
-  const [hotelBed, setHotelBed] = useState([])
-  const [guestCount, setGuestCount] = useState(1)
+  const [images, setImages] = useState([]);
+  const [removePhoto, setRemovePhoto] = useState([]);
+  const [roomType, setRoomType] = useState("");
+  const [hotelBed, setHotelBed] = useState([]);
+  const [guestCount, setGuestCount] = useState(1);
+  const [loading, setLoading] = useState(false);
 
   const amenityNames = [
-    'Air conditioning',
-    'Bathub',
-    'Spa tub',
-    'Flat-screen TV',
-    'Electric kattle',
-    'Balcony',
-    'View',
-    'Terrace'
-  ]
-  const router = useRouter()
-  const hotelId = router.query.hotelId
-  const id_hotel_layout = router.query.id_hotel_layout
+    "Air conditioning",
+    "Bathub",
+    "Spa tub",
+    "Flat-screen TV",
+    "Electric kattle",
+    "Balcony",
+    "View",
+    "Terrace",
+  ];
+  const router = useRouter();
+  const id_hotel_layout = router.query.id_hotel_layout;
 
   const handleRemoveShow = () => {
-    setIsRemoveShow(!isRemoveShow)
-  }
+    setIsRemoveShow(!isRemoveShow);
+  };
 
   const dropzoneOptions = {
     accept: {
-      'image/png': ['.png'],
-      'image/jpeg': ['.jpg', '.jpeg'],
+      "image/png": [".png"],
+      "image/jpeg": [".jpg", ".jpeg"],
     },
     maxFiles: 10,
     maxSize: 10000000,
     multiple: true,
     onDropAccepted: useCallback((acceptedFiles) => {
       acceptedFiles.forEach((file) => {
-        const reader = new FileReader()
+        const reader = new FileReader();
 
-        reader.onabort = () => console.log('file reading was aborted')
-        reader.onerror = () => console.log('file reading has failed')
+        reader.onabort = () => console.log("file reading was aborted");
+        reader.onerror = () => console.log("file reading has failed");
         reader.onloadend = () => {
-          setImages((prevState) => [...prevState, { name: file?.name || '', url: reader.result.toString() }])
-        }
-        reader.readAsDataURL(file)
-      })
-
+          setImages((prevState) => [
+            ...prevState,
+            { name: file?.name || "", url: reader.result.toString() },
+          ]);
+        };
+        reader.readAsDataURL(file);
+      });
     }, []),
-  }
-  const { getRootProps: getRootPropsImages2, getInputProps: getInputPropsImages2 } = useDropzone(dropzoneOptions)
+  };
+  const {
+    getRootProps: getRootPropsImages2,
+    getInputProps: getInputPropsImages2,
+  } = useDropzone(dropzoneOptions);
 
   useEffect(() => {
     if (!id_hotel_layout) {
-      return
+      return;
     }
 
     const getDataHotel = async () => {
-      const {ok, error, data} = await callAPI(`/hotel-layout/show-v3`, 'POST', {'id_hotel_layout': id_hotel_layout}, true)
+      const { ok, error, data } = await callAPI(
+        `/hotel-layout/show-v3`,
+        "POST",
+        { id_hotel_layout: id_hotel_layout },
+        true
+      );
       if (error) {
-        console.log('Error get data hotel: ', error);
+        console.log("Error get data hotel: ", error);
       }
       if (ok) {
-        setRoomType(data.room_type)
-        setHotelBed(data.hotel_bed)
-        setGuestCount(data.guest_count)
-        const initialSelectedAmenities = data.amenities.map(amenity => amenity.amenities_name);
+        setRoomType(data.room_type);
+        setHotelBed(data.hotel_bed);
+        setGuestCount(data.guest_count);
+        const initialSelectedAmenities = data.amenities.map(
+          (amenity) => amenity.amenities_name
+        );
         setSelectedAmenities(initialSelectedAmenities);
-        console.log('Hotel: ', data);
 
-
-      // Extracting photo URLs from data.hotel_layout_photo
-      const initialImages = data.hotel_layout_photo.map(photo => ({ id: photo.id_hotel_layout_photo, url: photo.photo }));
-      setImages(initialImages);
+        // Extracting photo URLs from data.hotel_layout_photo
+        const initialImages = data.hotel_layout_photo.map((photo) => ({
+          id: photo.id_hotel_layout_photo,
+          url: photo.photo,
+        }));
+        setImages(initialImages);
       }
-    }
+    };
 
-    getDataHotel()
-  }, [id_hotel_layout])
+    getDataHotel();
+  }, [id_hotel_layout]);
 
   const handleGuestCountChange = (e) => {
-    setGuestCount(e.target.value)
-  }
+    setGuestCount(e.target.value);
+  };
 
   const handleBedTypeChange = (index, value) => {
     const updatedBed = [...hotelBed];
     updatedBed[index].bed_type = value;
     setHotelBed(updatedBed);
-  }
+  };
 
   const handleBedAmountChange = (index, value) => {
     const updatedBed = [...hotelBed];
     updatedBed[index].amount = value;
     setHotelBed(updatedBed);
-  }
+  };
 
   const handleAmenityChange = (amenity) => {
-    setSelectedAmenities(prevAmenities => {
+    setSelectedAmenities((prevAmenities) => {
       if (prevAmenities.includes(amenity)) {
-        return prevAmenities.filter(item => item !== amenity);
+        return prevAmenities.filter((item) => item !== amenity);
       } else {
         return [...prevAmenities, amenity];
       }
     });
   };
 
+  if (loading) {
+    return <p>Loading...</p>;
+  }
   const onFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
+    setLoading(true);
+    e.preventDefault();
 
-    const photos = images.map(({ url }) => url)
+    const photos = images.map(({ url }) => url);
 
     const payload = {
       photos,
@@ -148,65 +172,94 @@ const Photos = () => {
       hotelBed,
       guestCount,
       selectedAmenities,
-      removePhoto
-    }    
+      removePhoto,
+    };
 
-    const {ok: photoRemoveOk, error: photoRemoveError} = await callAPI('/hotel-layout-photo/delete-v2', 'POST', {"id_hotel_layout_photo": payload.removePhoto}, true)
+    const { ok: photoRemoveOk, error: photoRemoveError } = await callAPI(
+      "/hotel-layout-photo/delete-v2",
+      "POST",
+      { id_hotel_layout_photo: payload.removePhoto },
+      true
+    );
 
-    const {ok: photoOk, error: photoError} = await callAPI('/hotel-layout-photo/store', 'POST',
+    const { ok: photoOk, error: photoError } = await callAPI(
+      "/hotel-layout-photo/store",
+      "POST",
       {
-        'id_hotel_layout': id_hotel_layout,
-        'photos': payload.photos
-      }, true)
+        id_hotel_layout: id_hotel_layout,
+        photos: payload.photos,
+      },
+      true
+    );
 
-    const {ok, error, data} = await callAPI(`/hotel-layout/store-v3`, 'POST', 
-    {
-      "id_hotel_layout": id_hotel_layout,
-      "id_hotel": 1,
-      "room_type": payload.roomType,
-      "guest_count": payload.guestCount,
-      "bed_layout": payload.hotelBed,
-      "amenities": payload.selectedAmenities,
-      "soft_delete": 0
-    }, true)
+    const { ok, error, data } = await callAPI(
+      `/hotel-layout/store-v3`,
+      "POST",
+      {
+        id_hotel_layout: id_hotel_layout,
+        id_hotel: 1,
+        room_type: payload.roomType,
+        guest_count: payload.guestCount,
+        bed_layout: payload.hotelBed,
+        amenities: payload.selectedAmenities,
+        soft_delete: 0,
+      },
+      true
+    );
     if (error) {
+      setLoading(false);
       console.log(error);
     }
     if (ok) {
-      alert('Success')
+      setLoading(false);
+      alert("Success");
     }
-  }
+  };
 
-  
-  console.log(removePhoto);
-  
   return (
     <Layout>
       <Navbar showHelp={false} hideAuthButtons={true} />
-      <div className='hotel-registration'>
+      <div className="hotel-registration">
         <HeaderAllocation />
-        <div className='container'>
-          <div className='row'>
-            <div className='col'>
-              <div className='hotel-registration__content-container'>
-
+        <div className="container">
+          <div className="row">
+            <div className="col">
+              <div className="hotel-registration__content-container">
                 <form onSubmit={onFormSubmit}>
-                  <div className='hotel-registration__content-form'>
+                  <div className="hotel-registration__content-form">
                     <div className="admin-property-business__form-header">
-                      <p className='admin-property-business__content-form-title admin-property-business__content-form-title--image'>Image</p>
+                      <p className="admin-property-business__content-form-title admin-property-business__content-form-title--image">
+                        Image
+                      </p>
                       <div className="admin-property-business__content-btn">
-                        {images.length > 0 ?
-                          (
-                            <button type='button' className="btn btn-outline-danger btn-sm" onClick={handleRemoveShow}>Remove</button>
-                          ) : (
-                            <button type='button' className="btn btn-outline-danger btn-sm disabled" style={{ opacity: "0.5 !important" }}>Remove</button>
-                          )
-                        }
+                        {images.length > 0 ? (
+                          <button
+                            type="button"
+                            className="btn btn-outline-danger btn-sm"
+                            onClick={handleRemoveShow}
+                          >
+                            {isRemoveShow ? "Cancel" : "Remove"}
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            className="btn btn-outline-danger btn-sm disabled"
+                            style={{ opacity: "0.5 !important" }}
+                          >
+                            Remove
+                          </button>
+                        )}
                         <div>
                           {images.length > 0 ? (
-                            <div {...getRootPropsImages2()} className="dropzone-edit-room">
+                            <div
+                              {...getRootPropsImages2()}
+                              className="dropzone-edit-room"
+                            >
                               <div>
-                                <button type="button" className="btn btn-outline-success btn-sm">
+                                <button
+                                  type="button"
+                                  className="btn btn-outline-success btn-sm"
+                                >
                                   <span>Add Photos</span>
                                 </button>
                               </div>
@@ -214,12 +267,16 @@ const Photos = () => {
                             </div>
                           ) : (
                             <>
-                              <label className="btn btn-outline-success btn-sm disabled" htmlFor="addPhotosLabel" style={{ opacity: "0.5 !important" }}>Add Photos</label>
+                              <label
+                                className="btn btn-outline-success btn-sm disabled"
+                                htmlFor="addPhotosLabel"
+                                style={{ opacity: "0.5 !important" }}
+                              >
+                                Add Photos
+                              </label>
                               <input type="file" id="addPhotosLabel" hidden />
                             </>
-                          )
-                          }
-
+                          )}
                         </div>
                       </div>
                     </div>
@@ -232,34 +289,39 @@ const Photos = () => {
                           />
                         </div>
                       ) : (
-                        <CustomDropzone
-                          images={images}
-                          setImages={setImages}
-                        />
-                      )
-                      }
+                        <CustomDropzone images={images} setImages={setImages} />
+                      )}
                       <div className="admin-property-business wrapper">
                         {!!images.length && (
                           <div className="uploadedImages">
                             {images.map(({ id, url }, index) => (
                               <div key={index} className="column">
-                                <div className="image" style={{ backgroundImage: `url('${url}')` }}>
-                                  Id: {id}
-                                  {isRemoveShow &&
-                                    (
-                                      <>
-                                        <div
-                                          onClick={() => {
-                                            setImages(images.filter((_, i) => i !== index))
-                                            setRemovePhoto(prevRemovedPhoto => [...prevRemovedPhoto, id])
-                                          }}
-                                          className="removeButton"
-                                        >
-                                          <SVGIcon src={Icons.CloseIcon} width={12} height={12} />
-                                        </div>
-                                      </>
-                                    )
-                                  }
+                                <div
+                                  className="image"
+                                  style={{ backgroundImage: `url('${url}')` }}
+                                >
+                                  {isRemoveShow && (
+                                    <>
+                                      <div
+                                        onClick={() => {
+                                          setImages(
+                                            images.filter((_, i) => i !== index)
+                                          );
+                                          setRemovePhoto((prevRemovedPhoto) => [
+                                            ...prevRemovedPhoto,
+                                            id,
+                                          ]);
+                                        }}
+                                        className="removeButton"
+                                      >
+                                        <SVGIcon
+                                          src={Icons.CloseIcon}
+                                          width={12}
+                                          height={12}
+                                        />
+                                      </div>
+                                    </>
+                                  )}
                                 </div>
                               </div>
                             ))}
@@ -269,10 +331,11 @@ const Photos = () => {
                     </div>
                   </div>
                 </form>
-                
 
                 <div className="hotel-registration__content-form">
-                  <p className='admin-property-business__content-form-title'>Room Type</p>
+                  <p className="admin-property-business__content-form-title">
+                    Room Type
+                  </p>
                   <div className="admin-property-business__form-wrapper">
                     {/* <div className="admin-property-business__form-content-wrapper">
                       <label htmlFor="streetAddress" className="form-label goform-label">Category Name</label>
@@ -283,14 +346,19 @@ const Photos = () => {
                       </select>
                     </div>  */}
                     <div className="admin-property-business__form-content-wrapper">
-                      <label htmlFor="streetAddress" className="form-label goform-label">Room Name</label>
-                      <input 
-                        type="text" 
-                        name='roomName' 
-                        className='form-control' 
+                      <label
+                        htmlFor="streetAddress"
+                        className="form-label goform-label"
+                      >
+                        Room Name
+                      </label>
+                      <input
+                        type="text"
+                        name="roomName"
+                        className="form-control"
                         value={roomType}
                         onChange={(e) => {
-                          setRoomType(e.target.value)
+                          setRoomType(e.target.value);
                         }}
                       />
                     </div>
@@ -298,15 +366,22 @@ const Photos = () => {
                     <div className="admin-property-business__form-wrapper row d-flex align-items-center">
                       <div className="admin-property-business__content-form-wrapper">
                         <div className="admin-property-business__form-content-wrapper w-100">
-                          <label htmlFor="bedType" className="form-label goform-label">Bed type</label>
+                          <label
+                            htmlFor="bedType"
+                            className="form-label goform-label"
+                          >
+                            Bed type
+                          </label>
                           {hotelBed.map((bed, index) => (
-                            <select 
-                              name="bedType" 
-                              id={`bedType-${index}`} 
-                              className='w-100 admin-property-business__content-form-select' 
+                            <select
+                              name="bedType"
+                              id={`bedType-${index}`}
+                              className="w-100 admin-property-business__content-form-select"
                               key={index}
                               value={bed.bed_type}
-                              onChange={(e) => handleBedTypeChange(index, e.target.value)}
+                              onChange={(e) =>
+                                handleBedTypeChange(index, e.target.value)
+                              }
                             >
                               <option value="Single bed">Single Bed</option>
                               <option value="Double bed">Double Bed</option>
@@ -315,70 +390,120 @@ const Photos = () => {
                           ))}
                         </div>
                         <div className="admin-property-business__form-content-wrapper w-100">
-                          <label htmlFor="bedType" className="form-label goform-label">Number of bed</label>
-                          {hotelBed.map((bed, index) => (
-                          <select 
-                            name="bedAmount" 
-                            id={`bedAmount-${index}`} 
-                            className='w-100 admin-property-business__content-form-select' 
-                            key={index}
-                            value={bed.amount}
-                            onChange={(e) => handleBedAmountChange(index, e.target.value)}
+                          <label
+                            htmlFor="bedType"
+                            className="form-label goform-label"
                           >
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                          </select>
+                            Number of bed
+                          </label>
+                          {hotelBed.map((bed, index) => (
+                            <select
+                              name="bedAmount"
+                              id={`bedAmount-${index}`}
+                              className="w-100 admin-property-business__content-form-select"
+                              key={index}
+                              value={bed.amount}
+                              onChange={(e) =>
+                                handleBedAmountChange(index, e.target.value)
+                              }
+                            >
+                              <option value="1">1</option>
+                              <option value="2">2</option>
+                              <option value="3">3</option>
+                            </select>
                           ))}
                         </div>
                       </div>
-                      <button type='button' className='admin-property-business__form-btn'>
-                        <SVGIcon src={Icons.Plus} width={16} height={16} color='#1CB78D' />
+                      <button
+                        type="button"
+                        className="admin-property-business__form-btn"
+                      >
+                        <SVGIcon
+                          src={Icons.Plus}
+                          width={16}
+                          height={16}
+                          color="#1CB78D"
+                        />
                         Add Bed
                       </button>
                     </div>
 
                     <div className="admin-property-business__content-separator"></div>
                     <div className="admin-property-business__form-content-wrapper">
-                      <label htmlFor="guestCount" className="form-label goform-label">Guest Number</label>
-                      <select value={guestCount} onChange={handleGuestCountChange} name="guestCount" id="guestCount" className='w-100 admin-property-business__content-form-select'>
+                      <label
+                        htmlFor="guestCount"
+                        className="form-label goform-label"
+                      >
+                        Guest Number
+                      </label>
+                      <select
+                        value={guestCount}
+                        onChange={handleGuestCountChange}
+                        name="guestCount"
+                        id="guestCount"
+                        className="w-100 admin-property-business__content-form-select"
+                      >
                         <option value="1">1</option>
                         <option value="2">2</option>
                         <option value="3">3</option>
                       </select>
                     </div>
-
                   </div>
-
                 </div>
 
-                <div className='hotel-registration__content-form'>
-                  <p className='hotel-registration__content-form-title'>Amenities</p>
-                  <div className='hotel-registration__content-inner'>
-                    <p className='hotel-registration__content-inner-title'>Most requested by Guest</p>
+                <div className="hotel-registration__content-form">
+                  <p className="hotel-registration__content-form-title">
+                    Amenities
+                  </p>
+                  <div className="hotel-registration__content-inner">
+                    <p className="hotel-registration__content-inner-title">
+                      Most requested by Guest
+                    </p>
                     {amenityNames.map((amenity, index) => (
-                      <div key={`amenity-${index}`} className='hotel-registration__content-inside'>
+                      <div
+                        key={`amenity-${index}`}
+                        className="hotel-registration__content-inside"
+                      >
                         <div className="form-check form-check-inline">
-                          <input 
-                            className="form-check-input" 
-                            type="checkbox" 
-                            name={`amenity-${index}`} 
-                            id={`amenity-${index}`} 
+                          <input
+                            className="form-check-input"
+                            type="checkbox"
+                            name={`amenity-${index}`}
+                            id={`amenity-${index}`}
                             checked={selectedAmenities.includes(amenity)}
                             onChange={() => handleAmenityChange(amenity)}
                           />
-                          <label className="form-check-label" htmlFor={`amenity-${index}`}>{amenity}</label>
+                          <label
+                            className="form-check-label"
+                            htmlFor={`amenity-${index}`}
+                          >
+                            {amenity}
+                          </label>
                         </div>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className='row'>
-                  <div className='col-12'>
-                    <div className='hotel-dashboard__button-list'>
-                      <button type='button' className='button goform-button goform-button--outline-green hotel-dashboard__button-list-item' data-bs-toggle="modal" data-bs-target="#AddValidation">Cancel</button>
-                      <button  type='button' className='button goform-button goform-button--fill-green hotel-dashboard__button-list-item' data-bs-toggle="modal" data-bs-target="#SaveValidation">Continue</button>
+                <div className="row">
+                  <div className="col-12">
+                    <div className="hotel-dashboard__button-list">
+                      <button
+                        type="button"
+                        className="button goform-button goform-button--outline-green hotel-dashboard__button-list-item"
+                        data-bs-toggle="modal"
+                        data-bs-target="#AddValidation"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        className="button goform-button goform-button--fill-green hotel-dashboard__button-list-item"
+                        data-bs-toggle="modal"
+                        data-bs-target="#SaveValidation"
+                      >
+                        Continue
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -387,16 +512,20 @@ const Photos = () => {
           </div>
         </div>
       </div>
-      <ModalSaveValidation 
-        onConfirm={onFormSubmit}
-      />
+      <ModalSaveValidation onConfirm={onFormSubmit} />
     </Layout>
-  )
-}
+  );
+};
 
 const ModalSaveValidation = ({ onConfirm }) => {
   return (
-    <div className="modal fade" id="SaveValidation" tabIndex={-1} aria-labelledby="SaveValidationLabel" aria-hidden="true">
+    <div
+      className="modal fade"
+      id="SaveValidation"
+      tabIndex={-1}
+      aria-labelledby="SaveValidationLabel"
+      aria-hidden="true"
+    >
       <div className="modal-dialog cancelation__modal admin-reservation__modal">
         <div className="modal-content admin-reservation__modal-content">
           <div className="admin-reservation__modal-wrapper">
@@ -404,23 +533,39 @@ const ModalSaveValidation = ({ onConfirm }) => {
               <SVGIcon src={Icons.CheckRoundedGreen} width={48} height={48} />
             </div>
             <div className="company-detail__popup-contents">
-              <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">Are you sure want to edit this room ?</h3>
-              <p className="company-detail__content-caption--popup">If you agree, the room will be update immediately</p>
+              <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">
+                Are you sure want to edit this room ?
+              </h3>
+              <p className="company-detail__content-caption--popup">
+                If you agree, the room will be update immediately
+              </p>
             </div>
           </div>
-          <div className='company-detail__button-list-group row'>
-            <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-              <button type='button' data-bs-dismiss="modal" className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Cancel</button>
+          <div className="company-detail__button-list-group row">
+            <div className="col-xl-6 col-lg-6 col-md-6 col-sm-6">
+              <button
+                type="button"
+                data-bs-dismiss="modal"
+                className="button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item"
+              >
+                Cancel
+              </button>
             </div>
-            <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-              <button onClick={onConfirm} type='button' data-bs-dismiss="modal" className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Yes</button>
+            <div className="col-xl-6 col-lg-6 col-md-6 col-sm-6">
+              <button
+                onClick={onConfirm}
+                type="button"
+                data-bs-dismiss="modal"
+                className="button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form"
+              >
+                Yes
+              </button>
             </div>
           </div>
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-
-export default Photos
+export default Photos;

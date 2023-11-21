@@ -1,14 +1,11 @@
 import Layout from "@/components/layout";
 import InnerLayout from "@/components/business/hotel/layout";
-import { useEffect, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import DropdownMenu from "@/components/elements/dropdownMenu";
 import SVGIcon from "@/components/elements/icons";
 import { BlurPlaceholderImage } from "@/components/elements/images";
 import { Icons, Images } from "@/types/enums";
 import Link from "next/link";
-import useFetch from "@/hooks/useFetch";
-import { callAPI } from "@/lib/axiosHelper";
-import { useSession } from "next-auth/react";
 import { getSession } from "next-auth/react";
 import { callAPI } from "@/lib/axiosHelper";
 
