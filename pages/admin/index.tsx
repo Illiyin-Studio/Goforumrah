@@ -428,7 +428,15 @@ const DashboardContent = () => {
                         }`}
                       >
                         <p>{bookingOverview?.earning_summary_percentage}%</p>
-                        <SVGIcon src={Icons.TrendUp} width={16} height={16} />
+                        <SVGIcon
+                          src={
+                            bookingOverview?.earning_summary_percentage >= 0
+                              ? Icons.TrendUp
+                              : Icons.TrendDown
+                          }
+                          width={16}
+                          height={16}
+                        />
                       </div>
                     </div>
                   </div>
@@ -456,7 +464,15 @@ const DashboardContent = () => {
                         }`}
                       >
                         <p>{bookingOverview?.total_booking_percentage}%</p>
-                        <SVGIcon src={Icons.TrendDown} width={16} height={16} />
+                        <SVGIcon
+                          src={
+                            bookingOverview?.total_booking_percentage >= 0
+                              ? Icons.TrendUp
+                              : Icons.TrendDown
+                          }
+                          width={16}
+                          height={16}
+                        />
                       </div>
                     </div>
                   </div>
@@ -484,7 +500,15 @@ const DashboardContent = () => {
                         }`}
                       >
                         <p>{bookingOverview?.active_user_percentage}%</p>
-                        <SVGIcon src={Icons.TrendDown} width={16} height={16} />
+                        <SVGIcon
+                          src={
+                            bookingOverview?.active_user_percentage >= 0
+                              ? Icons.TrendUp
+                              : Icons.TrendDown
+                          }
+                          width={16}
+                          height={16}
+                        />
                       </div>
                     </div>
                   </div>
@@ -510,10 +534,26 @@ const DashboardContent = () => {
                       />
                     </div>
                     <div className="dashboard__summary-box-content">
-                      <p className="dashboard__summary-box-data">$ 300</p>
-                      <div className="dashboard__summary-box-recap dashboard__summary-box-recap--up">
-                        <p>20%</p>
-                        <SVGIcon src={Icons.TrendUp} width={16} height={16} />
+                      <p className="dashboard__summary-box-data">
+                        $ {bookingOverview?.earning_summary}
+                      </p>
+                      <div
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
+                          bookingOverview?.earning_summary_percentage >= 0
+                            ? "--up"
+                            : "--down"
+                        }`}
+                      >
+                        <p>{bookingOverview?.earning_summary_percentage}%</p>
+                        <SVGIcon
+                          src={
+                            bookingOverview?.earning_summary_percentage >= 0
+                              ? Icons.TrendUp
+                              : Icons.TrendDown
+                          }
+                          width={16}
+                          height={16}
+                        />
                       </div>
                     </div>
                   </div>
@@ -530,10 +570,26 @@ const DashboardContent = () => {
                       />
                     </div>
                     <div className="dashboard__summary-box-content">
-                      <p className="dashboard__summary-box-data">30</p>
-                      <div className="dashboard__summary-box-recap dashboard__summary-box-recap--down">
-                        <p>20%</p>
-                        <SVGIcon src={Icons.TrendDown} width={16} height={16} />
+                      <p className="dashboard__summary-box-data">
+                        {bookingOverview?.total_booking}
+                      </p>
+                      <div
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
+                          bookingOverview?.total_booking_percentage >= 0
+                            ? "--up"
+                            : "--down"
+                        }`}
+                      >
+                        <p>{bookingOverview?.total_booking_percentage}%</p>
+                        <SVGIcon
+                          src={
+                            bookingOverview?.total_booking_percentage >= 0
+                              ? Icons.TrendUp
+                              : Icons.TrendDown
+                          }
+                          width={16}
+                          height={16}
+                        />
                       </div>
                     </div>
                   </div>
@@ -550,10 +606,26 @@ const DashboardContent = () => {
                       />
                     </div>
                     <div className="dashboard__summary-box-content">
-                      <p className="dashboard__summary-box-data">550</p>
-                      <div className="dashboard__summary-box-recap dashboard__summary-box-recap--down">
-                        <p>20%</p>
-                        <SVGIcon src={Icons.TrendDown} width={16} height={16} />
+                      <p className="dashboard__summary-box-data">
+                        {bookingOverview?.active_user}
+                      </p>
+                      <div
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
+                          bookingOverview?.active_user_percentage >= 0
+                            ? "--up"
+                            : "--down"
+                        }`}
+                      >
+                        <p>{bookingOverview?.active_user_percentage}%</p>
+                        <SVGIcon
+                          src={
+                            bookingOverview?.active_user_percentage >= 0
+                              ? Icons.TrendUp
+                              : Icons.TrendDown
+                          }
+                          width={16}
+                          height={16}
+                        />
                       </div>
                     </div>
                   </div>
@@ -582,9 +654,23 @@ const DashboardContent = () => {
                       <p className="dashboard__summary-box-data">
                         $ {bookingOverview?.earning_summary}
                       </p>
-                      <div className="dashboard__summary-box-recap dashboard__summary-box-recap--up">
-                        <p>20%</p>
-                        <SVGIcon src={Icons.TrendUp} width={16} height={16} />
+                      <div
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
+                          bookingOverview?.earning_summary_percentage >= 0
+                            ? "--up"
+                            : "--down"
+                        }`}
+                      >
+                        <p>{bookingOverview?.earning_summary_percentage}%</p>
+                        <SVGIcon
+                          src={
+                            bookingOverview?.earning_summary_percentage >= 0
+                              ? Icons.TrendUp
+                              : Icons.TrendDown
+                          }
+                          width={16}
+                          height={16}
+                        />
                       </div>
                     </div>
                   </div>
@@ -602,11 +688,25 @@ const DashboardContent = () => {
                     </div>
                     <div className="dashboard__summary-box-content">
                       <p className="dashboard__summary-box-data">
-                        {bookingOverview?.total_booking}
+                        {bookingOverview?.total_booking_percentage}
                       </p>
-                      <div className="dashboard__summary-box-recap dashboard__summary-box-recap--down">
-                        <p>20%</p>
-                        <SVGIcon src={Icons.TrendDown} width={16} height={16} />
+                      <div
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
+                          bookingOverview?.total_booking_percentage >= 0
+                            ? "--up"
+                            : "--down"
+                        }`}
+                      >
+                        <p>{bookingOverview?.total_booking_percentage}%</p>
+                        <SVGIcon
+                          src={
+                            bookingOverview?.total_booking_percentage >= 0
+                              ? Icons.TrendUp
+                              : Icons.TrendDown
+                          }
+                          width={16}
+                          height={16}
+                        />
                       </div>
                     </div>
                   </div>
@@ -626,9 +726,23 @@ const DashboardContent = () => {
                       <p className="dashboard__summary-box-data">
                         {bookingOverview?.active_user}
                       </p>
-                      <div className="dashboard__summary-box-recap dashboard__summary-box-recap--down">
-                        <p>20%</p>
-                        <SVGIcon src={Icons.TrendDown} width={16} height={16} />
+                      <div
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
+                          bookingOverview?.active_user_percentage >= 0
+                            ? "--up"
+                            : "--down"
+                        }`}
+                      >
+                        <p>{bookingOverview?.active_user_percentage}%</p>
+                        <SVGIcon
+                          src={
+                            bookingOverview?.active_user_percentage >= 0
+                              ? Icons.TrendUp
+                              : Icons.TrendDown
+                          }
+                          width={16}
+                          height={16}
+                        />
                       </div>
                     </div>
                   </div>
@@ -657,9 +771,23 @@ const DashboardContent = () => {
                       <p className="dashboard__summary-box-data">
                         $ {bookingOverview?.earning_summary}
                       </p>
-                      <div className="dashboard__summary-box-recap dashboard__summary-box-recap--up">
-                        <p>20%</p>
-                        <SVGIcon src={Icons.TrendUp} width={16} height={16} />
+                      <div
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
+                          bookingOverview?.earning_summary_percentage >= 0
+                            ? "--up"
+                            : "--down"
+                        }`}
+                      >
+                        <p>{bookingOverview?.earning_summary_percentage}%</p>
+                        <SVGIcon
+                          src={
+                            bookingOverview?.earning_summary_percentage >= 0
+                              ? Icons.TrendUp
+                              : Icons.TrendDown
+                          }
+                          width={16}
+                          height={16}
+                        />
                       </div>
                     </div>
                   </div>
@@ -679,9 +807,23 @@ const DashboardContent = () => {
                       <p className="dashboard__summary-box-data">
                         {bookingOverview?.total_booking}
                       </p>
-                      <div className="dashboard__summary-box-recap dashboard__summary-box-recap--down">
-                        <p>20%</p>
-                        <SVGIcon src={Icons.TrendDown} width={16} height={16} />
+                      <div
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
+                          bookingOverview?.total_booking_percentage >= 0
+                            ? "--up"
+                            : "--down"
+                        }`}
+                      >
+                        <p>{bookingOverview?.total_booking_percentage}%</p>
+                        <SVGIcon
+                          src={
+                            bookingOverview?.total_booking_percentage >= 0
+                              ? Icons.TrendUp
+                              : Icons.TrendDown
+                          }
+                          width={16}
+                          height={16}
+                        />
                       </div>
                     </div>
                   </div>
@@ -701,9 +843,23 @@ const DashboardContent = () => {
                       <p className="dashboard__summary-box-data">
                         {bookingOverview?.active_user}
                       </p>
-                      <div className="dashboard__summary-box-recap dashboard__summary-box-recap--down">
-                        <p>20%</p>
-                        <SVGIcon src={Icons.TrendDown} width={16} height={16} />
+                      <div
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
+                          bookingOverview?.active_user_percentage >= 0
+                            ? "--up"
+                            : "--down"
+                        }`}
+                      >
+                        <p>{bookingOverview?.active_user_percentage}%</p>
+                        <SVGIcon
+                          src={
+                            bookingOverview?.active_user_percentage >= 0
+                              ? Icons.TrendUp
+                              : Icons.TrendDown
+                          }
+                          width={16}
+                          height={16}
+                        />
                       </div>
                     </div>
                   </div>
