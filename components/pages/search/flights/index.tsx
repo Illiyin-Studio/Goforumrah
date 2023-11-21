@@ -148,7 +148,8 @@ const SearchFlights = () => {
             airline: {
               code: segment?.MarketingAirlineCode,
               flightNumber: segment?.FlightNumber,
-              name: airlines.find(({ code, name }) => code === segment?.MarketingAirlineCode)?.name || ''
+              name: airlines.find(({ code }) => code === segment?.MarketingAirlineCode)?.name || '',
+              image: airlines.find(({ code }) => code === segment?.MarketingAirlineCode)?.image || ''
             },
             mealCode: segment?.MealCode
           }
@@ -156,8 +157,8 @@ const SearchFlights = () => {
         const firstLegCarriers = []
         firstLegSegmentsData.map(segment => {
           firstLegCarriers.findIndex(carrier => carrier?.name === segment?.MarketingAirlineCode) === -1 && firstLegCarriers.push({
-            name: airlines.find(({ code, name }) => code === segment?.MarketingAirlineCode)?.name || segment?.MarketingAirlineCode || '',
-            imageUrl: '',
+            name: airlines.find(({ code }) => code === segment?.MarketingAirlineCode)?.name || segment?.MarketingAirlineCode || '',
+            imageUrl: airlines.find(({ code }) => code === segment?.MarketingAirlineCode)?.image || '',
           })
         })
         const firstLegDepartureDateTime = firstLegSegmentsData.length ? firstLegSegmentsData[0]?.DepartureDateTime : null
@@ -184,7 +185,8 @@ const SearchFlights = () => {
             airline: {
               code: segment?.MarketingAirlineCode,
               flightNumber: segment?.FlightNumber,
-              name: airlines.find(({ code, name }) => code === segment?.MarketingAirlineCode)?.name || ''
+              name: airlines.find(({ code }) => code === segment?.MarketingAirlineCode)?.name || '',
+              image: airlines.find(({ code }) => code === segment?.MarketingAirlineCode)?.image || ''
             },
             mealCode: segment?.MealCode
           }
@@ -192,8 +194,8 @@ const SearchFlights = () => {
         const secondLegCarriers = []
         secondLegSegmentsData.map(segment => {
           secondLegCarriers.findIndex(carrier => carrier?.name === segment?.MarketingAirlineCode) === -1 && secondLegCarriers.push({
-            name: segment?.MarketingAirlineCode,
-            imageUrl: '',
+            name: airlines.find(({ code }) => code === segment?.MarketingAirlineCode)?.name || segment?.MarketingAirlineCode || '',
+            imageUrl: airlines.find(({ code }) => code === segment?.MarketingAirlineCode)?.image || '',
           })
         })
         const secondLegDepartureDateTime = secondLegSegmentsData.length ? secondLegSegmentsData[0]?.DepartureDateTime : null
