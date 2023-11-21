@@ -83,20 +83,6 @@ export const earningOptions = {
 // Earnings
 const getChartData = (labels, dataEarnings) => {
   return {
-    // labels: [
-    //   "Jan",
-    //   "Feb",
-    //   "Mar",
-    //   "Apr",
-    //   "May",
-    //   "Jun",
-    //   "Jul",
-    //   "Aug",
-    //   "Sep",
-    //   "Oct",
-    //   "Nov",
-    //   "Dec",
-    // ],
     labels: labels,
     datasets: [
       {
@@ -127,13 +113,7 @@ const getChartData = (labels, dataEarnings) => {
   };
 };
 
-const labels = [
-  "Week 1",
-  "Week 2",
-  "Week 3",
-  "Week 4",
-  "Week 5",
-];
+const labels = ["Week 1", "Week 2", "Week 3", "Week 4", "Week 5"];
 
 export const dataPage = {
   labels,
@@ -147,19 +127,19 @@ export const dataPage = {
   ],
 };
 
-export const dataOverview = {
-  labels,
-  datasets: [
-    {
-      label: "Booking",
-      data: [180, 350, 340, 240, 100],
-      backgroundColor: "#1CB78D",
-      barThickness: 6,
-    }
-  ],
+const getDataOverview = (labels, data) => {
+  return {
+    labels: labels,
+    datasets: [
+      {
+        label: "Booking",
+        data: data,
+        backgroundColor: "#1CB78D",
+        barThickness: 6,
+      },
+    ],
+  };
 };
-
-
 
 export default function Dashboard() {
   return (
@@ -175,40 +155,57 @@ export default function Dashboard() {
 }
 
 const DashboardContent = () => {
-  const [chartData, setChartData] = useState(null)
-  
-  useEffect(()=> {
-    let earningOverviewData = {}
-    const fetchDataBookingOverview = async () => {
-      const {data, error, ok} = await callAPI('/admin-dashboard/booking-overview', 'POST', {type: 1}, true)
-      if (error) {
-        console.log(error);
-      }
-      if (ok && data) {
-        earningOverviewData = data.earning_overview
-        const labels = Object.keys(earningOverviewData);
-        const dataEarnings = Object.values(earningOverviewData)
-        const getChart = getChartData(labels, dataEarnings)
-        setChartData(getChart)
-      }
-    }
-
-    if (!chartData) {
-      fetchDataBookingOverview()
-    }
-    
-  }, [chartData])
-
+  const [earningBarOverview, setEarningBarOverview] = useState(null);
+  const [bookingBarOverview, setBookingBarOverview] = useState(null);
+  const [bookingOverview, setBookingOverview] = useState(null);
   const tabs = {
-    Hotel: "",
-    Flight: "",
-    Car: "",
-    Tour: "",
+    Hotel: 1,
+    Flight: 2,
+    Car: 3,
+    Tour: 4,
   };
   const [selectedTab, setSelectedTab] = useState<String>(Object.keys(tabs)[0]);
   const [selectedTabOverview, setSelectedTabOverview] = useState<String>(
     Object.keys(tabs)[0]
   );
+  const [selectedTabValue, setSelectedTabValue] = useState(1);
+  const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false);
+  const [filter, setFilter] = useState(4);
+  const [displayFilter, setDisplayFilter] = useState("This Year");
+
+  useEffect(() => {
+    let earningOverviewData = {};
+    let bookingBarChart = [];
+    const fetchDataBookingOverview = async () => {
+      const { data, error, ok } = await callAPI(
+        "/admin-dashboard/booking-overview",
+        "POST",
+        { filter: filter, type: selectedTabValue },
+        true
+      );
+      if (error) {
+        console.log(error);
+      }
+      if (ok && data) {
+        setBookingOverview(data);
+        earningOverviewData = data.earning_overview;
+        const labels = Object.keys(earningOverviewData);
+        const dataEarnings = Object.values(earningOverviewData);
+        const getChart = getChartData(labels, dataEarnings);
+        setEarningBarOverview(getChart);
+
+        bookingBarChart = data.booking_bar_chart;
+        const labelOverview = bookingBarChart.map((obj) => Object.keys(obj)[0]);
+        const dataBarChart = bookingBarChart.map(
+          (obj) => Object.values(obj)[0]
+        );
+        const barDataOverview = getDataOverview(labelOverview, dataBarChart);
+        setBookingBarOverview(barDataOverview);
+      }
+    };
+
+    fetchDataBookingOverview();
+  }, [filter, selectedTabValue]);
 
   const [dataSummary, setDataSummary] = useState(null);
   useEffect(() => {
@@ -231,6 +228,18 @@ const DashboardContent = () => {
     }
   }, [dataSummary]);
 
+  const handleFilter = (value) => {
+    if (value !== filter) {
+      setFilter(value);
+
+      if (value === 1) setDisplayFilter("Today");
+      if (value === 2) setDisplayFilter("This Week");
+      if (value === 3) setDisplayFilter("This Month");
+      if (value === 4) setDisplayFilter("This Year");
+    }
+
+    setShowFilterDropdown(false);
+  };
 
   return (
     <>
@@ -269,23 +278,21 @@ const DashboardContent = () => {
             <p className="dashboard__summary-box-data">
               {dataSummary?.total_customer}
             </p>
-            
+
             {dataSummary?.total_customer_percentage >= 0 ? (
               <div className="dashboard__summary-box-recap dashboard__summary-box-recap--up">
                 <p>{dataSummary?.total_customer_percentage}%</p>
-                  <SVGIcon src={Icons.TrendUp} width={16} height={16} />
+                <SVGIcon src={Icons.TrendUp} width={16} height={16} />
               </div>
             ) : (
               <div className="dashboard__summary-box-recap dashboard__summary-box-recap--down">
                 <p>{dataSummary?.total_customer_percentage}%</p>
-                  <SVGIcon src={Icons.TrendDown} width={16} height={16} />
+                <SVGIcon src={Icons.TrendDown} width={16} height={16} />
               </div>
-              
             )}
-
           </div>
         </div>
-        
+
         <div className="dashboard__summary-box">
           <div className="dashboard__summary-box-content">
             <p className="dashboard__summary-box-title">Total Partner</p>
@@ -297,25 +304,25 @@ const DashboardContent = () => {
             />
           </div>
           <div className="dashboard__summary-box-content">
-            <p className="dashboard__summary-box-data">{dataSummary?.total_partner}</p>
-            
+            <p className="dashboard__summary-box-data">
+              {dataSummary?.total_partner}
+            </p>
+
             {dataSummary?.total_partner_percentage >= 0 ? (
               <div className="dashboard__summary-box-recap dashboard__summary-box-recap--up">
                 <p>{dataSummary?.total_partner_percentage}%</p>
-                  <SVGIcon src={Icons.TrendUp} width={16} height={16} />
+                <SVGIcon src={Icons.TrendUp} width={16} height={16} />
               </div>
             ) : (
               <div className="dashboard__summary-box-recap dashboard__summary-box-recap--down">
                 <p>{dataSummary?.total_partner_percentage}%</p>
-                  <SVGIcon src={Icons.TrendDown} width={16} height={16} />
+                <SVGIcon src={Icons.TrendDown} width={16} height={16} />
               </div>
-              
             )}
-
           </div>
         </div>
       </div>
-      
+
       <div className="dashboard__content">
         <div className="dashboard__content-split">
           <div className="dashboard__overview">
@@ -323,6 +330,58 @@ const DashboardContent = () => {
               <h5 className="dashboard__overview-header-title">
                 Booking Overview
               </h5>
+              <div className="custom-dropdown">
+                <div
+                  onClick={() => setShowFilterDropdown(true)}
+                  className="custom-dropdown-toggle"
+                >
+                  <SVGIcon src={Icons.Filter} width={20} height={20} />
+                  <div style={{ whiteSpace: "nowrap" }}>{displayFilter}</div>
+                  <SVGIcon
+                    src={Icons.ArrowDown}
+                    width={16}
+                    height={16}
+                    className="dropdown-toggle-arrow"
+                  />
+                </div>
+                <DropdownMenu
+                  show={showFilterDropdown}
+                  setShow={setShowFilterDropdown}
+                  className="admin-booking-car__header-dropdown-menu"
+                  style={{ marginTop: 8, width: 180 }}
+                >
+                  <div className="custom-dropdown-menu__options">
+                    <Link
+                      href={"#"}
+                      onClick={() => handleFilter(1)}
+                      className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                    >
+                      Today
+                    </Link>
+                    <Link
+                      href={"#"}
+                      onClick={() => handleFilter(2)}
+                      className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                    >
+                      This Week
+                    </Link>
+                    <Link
+                      href={"#"}
+                      onClick={() => handleFilter(3)}
+                      className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                    >
+                      This Month
+                    </Link>
+                    <Link
+                      href={"#"}
+                      onClick={() => handleFilter(4)}
+                      className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                    >
+                      This Year
+                    </Link>
+                  </div>
+                </DropdownMenu>
+              </div>
             </div>
             <div className="dashboard__tab">
               <div className="dashboard__tabs-menu">
@@ -332,7 +391,10 @@ const DashboardContent = () => {
                     className={`btn ${
                       tab === selectedTabOverview ? "active" : ""
                     }`}
-                    onClick={() => setSelectedTabOverview(tab)}
+                    onClick={() => {
+                      setSelectedTabOverview(tab);
+                      setSelectedTabValue(tabs[tab]);
+                    }}
                   >
                     {tab}
                   </button>
@@ -355,9 +417,17 @@ const DashboardContent = () => {
                       />
                     </div>
                     <div className="dashboard__summary-box-content">
-                      <p className="dashboard__summary-box-data">$ 100</p>
-                      <div className="dashboard__summary-box-recap dashboard__summary-box-recap--up">
-                        <p>20%</p>
+                      <p className="dashboard__summary-box-data">
+                        $ {bookingOverview?.earning_summary}
+                      </p>
+                      <div
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
+                          bookingOverview?.earning_summary_percentage >= 0
+                            ? "--up"
+                            : "--down"
+                        }`}
+                      >
+                        <p>{bookingOverview?.earning_summary_percentage}%</p>
                         <SVGIcon src={Icons.TrendUp} width={16} height={16} />
                       </div>
                     </div>
@@ -375,9 +445,17 @@ const DashboardContent = () => {
                       />
                     </div>
                     <div className="dashboard__summary-box-content">
-                      <p className="dashboard__summary-box-data">200</p>
-                      <div className="dashboard__summary-box-recap dashboard__summary-box-recap--down">
-                        <p>20%</p>
+                      <p className="dashboard__summary-box-data">
+                        {bookingOverview?.total_booking}
+                      </p>
+                      <div
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
+                          bookingOverview?.total_booking_percentage >= 0
+                            ? "--up"
+                            : "--down"
+                        }`}
+                      >
+                        <p>{bookingOverview?.total_booking_percentage}%</p>
                         <SVGIcon src={Icons.TrendDown} width={16} height={16} />
                       </div>
                     </div>
@@ -395,15 +473,25 @@ const DashboardContent = () => {
                       />
                     </div>
                     <div className="dashboard__summary-box-content">
-                      <p className="dashboard__summary-box-data">1.2k</p>
-                      <div className="dashboard__summary-box-recap dashboard__summary-box-recap--down">
-                        <p>20%</p>
+                      <p className="dashboard__summary-box-data">
+                        {bookingOverview?.active_user}
+                      </p>
+                      <div
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
+                          bookingOverview?.active_user_percentage >= 0
+                            ? "--up"
+                            : "--down"
+                        }`}
+                      >
+                        <p>{bookingOverview?.active_user_percentage}%</p>
                         <SVGIcon src={Icons.TrendDown} width={16} height={16} />
                       </div>
                     </div>
                   </div>
                 </div>
-                <Bar options={options} data={dataOverview} />
+                {bookingBarOverview && (
+                  <Bar options={options} data={bookingBarOverview} />
+                )}
               </div>
             )}
             {selectedTabOverview === "Flight" && (
@@ -470,7 +558,9 @@ const DashboardContent = () => {
                     </div>
                   </div>
                 </div>
-                <Bar options={options} data={dataOverview} />
+                {bookingBarOverview && (
+                  <Bar options={options} data={bookingBarOverview} />
+                )}
               </div>
             )}
             {selectedTabOverview === "Car" && (
@@ -489,7 +579,9 @@ const DashboardContent = () => {
                       />
                     </div>
                     <div className="dashboard__summary-box-content">
-                      <p className="dashboard__summary-box-data">$ 30</p>
+                      <p className="dashboard__summary-box-data">
+                        $ {bookingOverview?.earning_summary}
+                      </p>
                       <div className="dashboard__summary-box-recap dashboard__summary-box-recap--up">
                         <p>20%</p>
                         <SVGIcon src={Icons.TrendUp} width={16} height={16} />
@@ -509,7 +601,9 @@ const DashboardContent = () => {
                       />
                     </div>
                     <div className="dashboard__summary-box-content">
-                      <p className="dashboard__summary-box-data">23</p>
+                      <p className="dashboard__summary-box-data">
+                        {bookingOverview?.total_booking}
+                      </p>
                       <div className="dashboard__summary-box-recap dashboard__summary-box-recap--down">
                         <p>20%</p>
                         <SVGIcon src={Icons.TrendDown} width={16} height={16} />
@@ -529,7 +623,9 @@ const DashboardContent = () => {
                       />
                     </div>
                     <div className="dashboard__summary-box-content">
-                      <p className="dashboard__summary-box-data">121</p>
+                      <p className="dashboard__summary-box-data">
+                        {bookingOverview?.active_user}
+                      </p>
                       <div className="dashboard__summary-box-recap dashboard__summary-box-recap--down">
                         <p>20%</p>
                         <SVGIcon src={Icons.TrendDown} width={16} height={16} />
@@ -537,7 +633,9 @@ const DashboardContent = () => {
                     </div>
                   </div>
                 </div>
-                <Bar options={options} data={dataOverview} />
+                {bookingBarOverview && (
+                  <Bar options={options} data={bookingBarOverview} />
+                )}
               </div>
             )}
             {selectedTabOverview === "Tour" && (
@@ -556,7 +654,9 @@ const DashboardContent = () => {
                       />
                     </div>
                     <div className="dashboard__summary-box-content">
-                      <p className="dashboard__summary-box-data">$ 655</p>
+                      <p className="dashboard__summary-box-data">
+                        $ {bookingOverview?.earning_summary}
+                      </p>
                       <div className="dashboard__summary-box-recap dashboard__summary-box-recap--up">
                         <p>20%</p>
                         <SVGIcon src={Icons.TrendUp} width={16} height={16} />
@@ -576,7 +676,9 @@ const DashboardContent = () => {
                       />
                     </div>
                     <div className="dashboard__summary-box-content">
-                      <p className="dashboard__summary-box-data">231</p>
+                      <p className="dashboard__summary-box-data">
+                        {bookingOverview?.total_booking}
+                      </p>
                       <div className="dashboard__summary-box-recap dashboard__summary-box-recap--down">
                         <p>20%</p>
                         <SVGIcon src={Icons.TrendDown} width={16} height={16} />
@@ -596,7 +698,9 @@ const DashboardContent = () => {
                       />
                     </div>
                     <div className="dashboard__summary-box-content">
-                      <p className="dashboard__summary-box-data">1k</p>
+                      <p className="dashboard__summary-box-data">
+                        {bookingOverview?.active_user}
+                      </p>
                       <div className="dashboard__summary-box-recap dashboard__summary-box-recap--down">
                         <p>20%</p>
                         <SVGIcon src={Icons.TrendDown} width={16} height={16} />
@@ -604,7 +708,9 @@ const DashboardContent = () => {
                     </div>
                   </div>
                 </div>
-                <Bar options={options} data={dataOverview} />
+                {bookingBarOverview && (
+                  <Bar options={options} data={bookingBarOverview} />
+                )}
               </div>
             )}
           </div>
@@ -614,15 +720,15 @@ const DashboardContent = () => {
                 Earning Overview
               </h5>
             </div>
-            {chartData &&
-            <div style={{ height: 278 }}>
-              <Line
-                options={earningOptions}
-                data={chartData}
-                height={200}
-              />
-            </div>
-            }
+            {earningBarOverview && (
+              <div style={{ height: 278 }}>
+                <Line
+                  options={earningOptions}
+                  data={earningBarOverview}
+                  height={200}
+                />
+              </div>
+            )}
           </div>
         </div>
         <div className="dashboard__content-split">
