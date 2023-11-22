@@ -21,6 +21,7 @@ import {
 } from "chart.js";
 import { Bar, Line } from "react-chartjs-2";
 import { callAPI } from "@/lib/axiosHelper";
+import moment from "moment";
 
 ChartJS.register(
   ArcElement,
@@ -1438,6 +1439,10 @@ const DashboardTable = () => {
     getDataLatestBooking();
   }, []);
 
+  const formatedDate = (date) => {
+    return moment(date, "YYYY-MM-DD HH:mm:ss").format("DD/MMM/YYYY");
+  };
+
   return (
     <div className="dashboard__data">
       <div className="table-responsive">
@@ -1464,7 +1469,7 @@ const DashboardTable = () => {
               latestBooking.map((d, index) => (
                 <tr key={index} className="dashboard__data-list">
                   <td>{d.order_id}</td>
-                  <td>{d.date}</td>
+                  <td>{formatedDate(d.date)}</td>
                   <td>{d.fullname}</td>
                   <td>{d.address}</td>
                   <td>
