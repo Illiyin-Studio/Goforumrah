@@ -168,7 +168,8 @@ const DashboardContent = () => {
   const [selectedTabOverview, setSelectedTabOverview] = useState<String>(
     Object.keys(tabs)[0]
   );
-  const [selectedTabValue, setSelectedTabValue] = useState(1);
+
+  const [selectedTabOverviewValue, setSelectedTabOverviewValue] = useState(1);
   const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false);
   const [filter, setFilter] = useState(4);
   const [displayFilter, setDisplayFilter] = useState("This Year");
@@ -180,7 +181,7 @@ const DashboardContent = () => {
       const { data, error, ok } = await callAPI(
         "/admin-dashboard/booking-overview",
         "POST",
-        { filter: filter, type: selectedTabValue },
+        { filter: filter, type: selectedTabOverviewValue },
         true
       );
       if (error) {
@@ -205,7 +206,7 @@ const DashboardContent = () => {
     };
 
     fetchDataBookingOverview();
-  }, [filter, selectedTabValue]);
+  }, [filter, selectedTabOverviewValue]);
 
   const [dataSummary, setDataSummary] = useState(null);
   useEffect(() => {
@@ -240,6 +241,106 @@ const DashboardContent = () => {
 
     setShowFilterDropdown(false);
   };
+
+  // Calculate Monthly Report
+  const [dataMonthly, setDataMonthly] = useState({
+    total_properties: 0,
+    new_booking: 0,
+    transaction: 0,
+    new_customer: 0,
+  });
+
+  const [selectedTabMonthly, setSelectedTabMonthly] = useState<String>(
+    Object.keys(tabs)[0]
+  );
+  const [selectedTabMonthlyValue, setSelectedTabMonthlyValue] = useState(1);
+  const [loadingMonthly, setLoadingMonthly] = useState(false);
+
+  useEffect(() => {
+    setLoadingMonthly(true);
+    const getDataMonthly = async () => {
+      try {
+        const { ok, error, data } = await callAPI(
+          "/admin-dashboard/monthly-report",
+          "POST",
+          { type: selectedTabMonthlyValue },
+          true
+        );
+        if (error) {
+          console.log(error);
+        }
+        if (ok && data) {
+          setDataMonthly(data);
+        }
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoadingMonthly(false);
+      }
+    };
+
+    getDataMonthly();
+  }, [selectedTabMonthlyValue]);
+
+  const { total_properties, new_booking, new_customer, transaction } =
+    dataMonthly;
+
+  const [dataMonthlyReport, setDataMonthlyReport] = useState({
+    performance_score: 0,
+    performance_score_percentage: 0,
+    excellent_customer: 0,
+    excellent_customer_percentage: 0,
+    very_good_customer: 0,
+    very_good_customer_percentage: 0,
+    good_customer: 0,
+    good_customer_percentage: 0,
+    poor_customer: 0,
+    poor_customer_percentage: 0,
+    very_poor_customer: 0,
+    very_poor_customer_percentage: 0,
+  });
+  const [loadingMonthlyReport, setLoadingMonthlyReport] = useState(false);
+
+  useEffect(() => {
+    setLoadingMonthlyReport(true);
+    const getDataMonthlyReport = async () => {
+      try {
+        const { ok, error, data } = await callAPI(
+          "/admin-dashboard/customer-satisfaction",
+          "GET",
+          {},
+          true
+        );
+        if (error) {
+          console.log(error);
+        }
+        if (ok && data) {
+          setDataMonthlyReport(data);
+        }
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoadingMonthlyReport(false);
+      }
+    };
+
+    getDataMonthlyReport();
+  }, []);
+
+  const {
+    performance_score,
+    performance_score_percentage,
+    excellent_customer,
+    excellent_customer_percentage,
+    very_good_customer,
+    very_good_customer_percentage,
+    good_customer,
+    good_customer_percentage,
+    poor_customer,
+    poor_customer_percentage,
+    very_poor_customer,
+    very_poor_customer_percentage,
+  } = dataMonthlyReport;
 
   return (
     <>
@@ -393,7 +494,7 @@ const DashboardContent = () => {
                     }`}
                     onClick={() => {
                       setSelectedTabOverview(tab);
-                      setSelectedTabValue(tabs[tab]);
+                      setSelectedTabOverviewValue(tabs[tab]);
                     }}
                   >
                     {tab}
@@ -887,6 +988,7 @@ const DashboardContent = () => {
             )}
           </div>
         </div>
+
         <div className="dashboard__content-split">
           <div className="dashboard__calculate">
             <div className="dashboard__calculate-header">
@@ -900,22 +1002,28 @@ const DashboardContent = () => {
                 {Object.keys(tabs).map((tab, index) => (
                   <button
                     key={index}
-                    className={`btn ${tab === selectedTab ? "active" : ""}`}
-                    onClick={() => setSelectedTab(tab)}
+                    className={`btn ${
+                      tab === selectedTabMonthly ? "active" : ""
+                    }`}
+                    onClick={() => {
+                      setSelectedTabMonthly(tab);
+                      setSelectedTabMonthlyValue(tabs[tab]);
+                    }}
                   >
                     {tab}
                   </button>
                 ))}
               </div>
               <div className="dashboard__calculate-content">
-                {selectedTab === "Hotel" && (
+                {loadingMonthly && <p>LoadingMonthly...</p>}
+                {!loadingMonthly && selectedTab === "Hotel" && (
                   <>
                     <div className="dashboard__calculate-box">
                       <p className="dashboard__calculate-title">
                         Total Properties
                       </p>
                       <div className="dashboard__calculate-box-content">
-                        <p>100 Hotel</p>
+                        <p>{total_properties} Hotel</p>
                         <SVGIcon
                           className="dashboard__calculate-box-icon"
                           src={Icons.Hotel}
@@ -927,7 +1035,7 @@ const DashboardContent = () => {
                     <div className="dashboard__calculate-box">
                       <p className="dashboard__calculate-title">New Booking</p>
                       <div className="dashboard__calculate-box-content">
-                        <p>5K</p>
+                        <p>{new_booking}</p>
                         <SVGIcon
                           className="dashboard__calculate-box-icon"
                           src={Icons.Book}
@@ -939,7 +1047,7 @@ const DashboardContent = () => {
                     <div className="dashboard__calculate-box">
                       <p className="dashboard__calculate-title">New customer</p>
                       <div className="dashboard__calculate-box-content">
-                        <p>2K</p>
+                        <p>{new_customer}</p>
                         <SVGIcon
                           className="dashboard__calculate-box-icon"
                           src={Icons.Group}
@@ -951,7 +1059,7 @@ const DashboardContent = () => {
                     <div className="dashboard__calculate-box">
                       <p className="dashboard__calculate-title">Transaction</p>
                       <div className="dashboard__calculate-box-content">
-                        <p>120 M</p>
+                        <p>{transaction}</p>
                         <SVGIcon
                           className="dashboard__calculate-box-icon"
                           src={Icons.ChartBar}
@@ -962,7 +1070,7 @@ const DashboardContent = () => {
                     </div>
                   </>
                 )}
-                {selectedTab === "Flight" && (
+                {!loadingMonthly && selectedTab === "Flight" && (
                   <>
                     <div className="dashboard__calculate-box">
                       <p className="dashboard__calculate-title">
@@ -1018,7 +1126,7 @@ const DashboardContent = () => {
                     </div>
                   </>
                 )}
-                {selectedTab === "Car" && (
+                {!loadingMonthly && selectedTab === "Car" && (
                   <>
                     <div className="dashboard__calculate-box">
                       <p className="dashboard__calculate-title">
@@ -1074,7 +1182,7 @@ const DashboardContent = () => {
                     </div>
                   </>
                 )}
-                {selectedTab === "Tour" && (
+                {!loadingMonthly && selectedTab === "Tour" && (
                   <>
                     <div className="dashboard__calculate-box">
                       <p className="dashboard__calculate-title">
@@ -1141,88 +1249,106 @@ const DashboardContent = () => {
               </button>
             </div>
             <div className="dashboard__customer-rating">
-              <div className="dashboard__customer-rating-summary">
-                <div className="dashboard__customer-rating-number">
-                  <h5>
-                    9.3
-                    <span className="dashboard__customer-rating-percentage">
-                      + 21 %
-                    </span>
-                  </h5>
-                </div>
-                <p className="dashboard__customer-rating-score">
-                  Performance score
-                </p>
-              </div>
-              <div className="dashboard__customer-rating-progress">
-                <div className="dashboard__customer-rating-legend dashboard__customer-rating-legend--carnelian"></div>
-                <div className="dashboard__customer-rating-legend dashboard__customer-rating-legend--siena"></div>
-                <div className="dashboard__customer-rating-legend dashboard__customer-rating-legend--yellow"></div>
-                <div className="dashboard__customer-rating-legend dashboard__customer-rating-legend--lime"></div>
-                <div className="dashboard__customer-rating-legend dashboard__customer-rating-legend--mantis"></div>
-              </div>
-              <div>
-                <div className="dashboard__customer-desc">
-                  <div className="dashboard__customer-desc-dot dashboard__customer-rating-legend--carnelian"></div>
-                  <p className="dashboard__customer-desc-text dashboard__customer-desc-text--name">
-                    Excellent
-                  </p>
-                  <p className="dashboard__customer-desc-text dashboard__customer-desc-text--total">
-                    100 User
-                  </p>
-                  <p className="dashboard__customer-desc-text dashboard__customer-desc-text--percentage">
-                    42%
-                  </p>
-                </div>
-                <div className="dashboard__customer-desc">
-                  <div className="dashboard__customer-desc-dot dashboard__customer-rating-legend--siena"></div>
-                  <p className="dashboard__customer-desc-text dashboard__customer-desc-text--name">
-                    Very Good
-                  </p>
-                  <p className="dashboard__customer-desc-text dashboard__customer-desc-text--total">
-                    100 User
-                  </p>
-                  <p className="dashboard__customer-desc-text dashboard__customer-desc-text--percentage">
-                    42%
-                  </p>
-                </div>
-                <div className="dashboard__customer-desc">
-                  <div className="dashboard__customer-desc-dot dashboard__customer-rating-legend--yellow"></div>
-                  <p className="dashboard__customer-desc-text dashboard__customer-desc-text--name">
-                    Good
-                  </p>
-                  <p className="dashboard__customer-desc-text dashboard__customer-desc-text--total">
-                    100 User
-                  </p>
-                  <p className="dashboard__customer-desc-text dashboard__customer-desc-text--percentage">
-                    42%
-                  </p>
-                </div>
-                <div className="dashboard__customer-desc">
-                  <div className="dashboard__customer-desc-dot dashboard__customer-rating-legend--lime"></div>
-                  <p className="dashboard__customer-desc-text dashboard__customer-desc-text--name">
-                    Poor
-                  </p>
-                  <p className="dashboard__customer-desc-text dashboard__customer-desc-text--total">
-                    100 User
-                  </p>
-                  <p className="dashboard__customer-desc-text dashboard__customer-desc-text--percentage">
-                    42%
-                  </p>
-                </div>
-                <div className="dashboard__customer-desc">
-                  <div className="dashboard__customer-desc-dot dashboard__customer-rating-legend--mantis"></div>
-                  <p className="dashboard__customer-desc-text dashboard__customer-desc-text--name">
-                    Very Poor
-                  </p>
-                  <p className="dashboard__customer-desc-text dashboard__customer-desc-text--total">
-                    100 User
-                  </p>
-                  <p className="dashboard__customer-desc-text dashboard__customer-desc-text--percentage">
-                    42%
-                  </p>
-                </div>
-              </div>
+              {loadingMonthlyReport && <p>Loading...</p>}
+              {!loadingMonthlyReport && (
+                <>
+                  <div className="dashboard__customer-rating-summary">
+                    <div className="dashboard__customer-rating-number">
+                      <h5>
+                        {performance_score}
+                        <span className="dashboard__customer-rating-percentage">
+                          <span
+                            style={{
+                              color:
+                                performance_score_percentage > 0
+                                  ? "green"
+                                  : "red",
+                            }}
+                          >
+                            {performance_score_percentage} %
+                          </span>
+                        </span>
+                      </h5>
+                    </div>
+                    <p className="dashboard__customer-rating-score">
+                      Performance score
+                    </p>
+                  </div>
+                  <div className="dashboard__customer-rating-progress">
+                    <div className="dashboard__customer-rating-legend dashboard__customer-rating-legend--carnelian"></div>
+                    <div className="dashboard__customer-rating-legend dashboard__customer-rating-legend--siena"></div>
+                    <div className="dashboard__customer-rating-legend dashboard__customer-rating-legend--yellow"></div>
+                    <div className="dashboard__customer-rating-legend dashboard__customer-rating-legend--lime"></div>
+                    <div className="dashboard__customer-rating-legend dashboard__customer-rating-legend--mantis"></div>
+                  </div>
+                  <div>
+                    <div className="dashboard__customer-desc">
+                      <div className="dashboard__customer-desc-dot dashboard__customer-rating-legend--mantis"></div>
+                      <p className="dashboard__customer-desc-text dashboard__customer-desc-text--name">
+                        Excellent
+                      </p>
+                      <p className="dashboard__customer-desc-text dashboard__customer-desc-text--total">
+                        {excellent_customer} User
+                      </p>
+                      <p className="dashboard__customer-desc-text dashboard__customer-desc-text--percentage">
+                        {excellent_customer_percentage}%
+                      </p>
+                    </div>
+
+                    <div className="dashboard__customer-desc">
+                      <div className="dashboard__customer-desc-dot dashboard__customer-rating-legend--lime"></div>
+                      <p className="dashboard__customer-desc-text dashboard__customer-desc-text--name">
+                        Very Good
+                      </p>
+                      <p className="dashboard__customer-desc-text dashboard__customer-desc-text--total">
+                        {very_good_customer} User
+                      </p>
+                      <p className="dashboard__customer-desc-text dashboard__customer-desc-text--percentage">
+                        {very_good_customer_percentage}%
+                      </p>
+                    </div>
+
+                    <div className="dashboard__customer-desc">
+                      <div className="dashboard__customer-desc-dot dashboard__customer-rating-legend--yellow"></div>
+                      <p className="dashboard__customer-desc-text dashboard__customer-desc-text--name">
+                        Good
+                      </p>
+                      <p className="dashboard__customer-desc-text dashboard__customer-desc-text--total">
+                        {good_customer} User
+                      </p>
+                      <p className="dashboard__customer-desc-text dashboard__customer-desc-text--percentage">
+                        {good_customer_percentage}%
+                      </p>
+                    </div>
+
+                    <div className="dashboard__customer-desc">
+                      <div className="dashboard__customer-desc-dot dashboard__customer-rating-legend--siena"></div>
+                      <p className="dashboard__customer-desc-text dashboard__customer-desc-text--name">
+                        Poor
+                      </p>
+                      <p className="dashboard__customer-desc-text dashboard__customer-desc-text--total">
+                        {poor_customer} User
+                      </p>
+                      <p className="dashboard__customer-desc-text dashboard__customer-desc-text--percentage">
+                        {poor_customer_percentage}%
+                      </p>
+                    </div>
+
+                    <div className="dashboard__customer-desc">
+                      <div className="dashboard__customer-desc-dot dashboard__customer-rating-legend--carnelian"></div>
+                      <p className="dashboard__customer-desc-text dashboard__customer-desc-text--name">
+                        Very Poor
+                      </p>
+                      <p className="dashboard__customer-desc-text dashboard__customer-desc-text--total">
+                        {very_poor_customer} User
+                      </p>
+                      <p className="dashboard__customer-desc-text dashboard__customer-desc-text--percentage">
+                        {very_good_customer_percentage}%
+                      </p>
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -1282,6 +1408,36 @@ const DashboardTable = () => {
       total: "$120.00",
     },
   ];
+  const [latestBooking, setLatestBooking] = useState(null);
+  const [loadingLatestBooking, setLoadingLatestBooking] = useState(false);
+
+  useEffect(() => {
+    setLoadingLatestBooking(true);
+
+    const getDataLatestBooking = async () => {
+      try {
+        const { ok, error, data } = await callAPI(
+          "/admin-dashboard/latest-booking",
+          "GEt",
+          {},
+          true
+        );
+        if (error) {
+          console.log(error);
+        }
+        if (ok && data) {
+          setLatestBooking(data);
+        }
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoadingLatestBooking(false);
+      }
+    };
+
+    getDataLatestBooking();
+  }, []);
+
   return (
     <div className="dashboard__data">
       <div className="table-responsive">
@@ -1298,27 +1454,37 @@ const DashboardTable = () => {
             </tr>
           </thead>
           <tbody>
-            {data.map((d, index) => (
-              <tr key={index} className="dashboard__data-list">
-                <td>{d.id}</td>
-                <td>{d.date}</td>
-                <td>{d.name}</td>
-                <td>{d.address}</td>
-                <td>
-                  {d.status === "paid" && (
-                    <div className="dashboard__data-status dashboard__data-status--paid">
-                      paid
-                    </div>
-                  )}
-                </td>
-                <td>{d.total}</td>
-                <td>
-                  <Link href="#" className="dashboard__data-link">
-                    See Details
-                  </Link>
-                </td>
+            {loadingLatestBooking && (
+              <tr>
+                <td>Loading...</td>
               </tr>
-            ))}
+            )}
+            {!loadingLatestBooking &&
+              latestBooking &&
+              latestBooking.map((d, index) => (
+                <tr key={index} className="dashboard__data-list">
+                  <td>{d.order_id}</td>
+                  <td>{d.date}</td>
+                  <td>{d.fullname}</td>
+                  <td>{d.address}</td>
+                  <td>
+                    {/* {d.status === "paid" && (
+                      <div className="dashboard__data-status dashboard__data-status--paid">
+                        paid
+                      </div>
+                    )} */}
+                    <div className="dashboard__data-status dashboard__data-status--paid">
+                      {d.status}
+                    </div>
+                  </td>
+                  <td>$ {d.total_price}</td>
+                  <td>
+                    <Link href="#" className="dashboard__data-link">
+                      See Details
+                    </Link>
+                  </td>
+                </tr>
+              ))}
           </tbody>
         </table>
       </div>
