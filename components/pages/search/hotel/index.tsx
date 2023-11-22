@@ -123,7 +123,7 @@ const SearchHotel = ({ }: IProps) => {
       check_in: checkInDate,
       check_out: checkOutDate,
       number_of_person: initialPassenger ? initialPassenger.adult : 1,
-      sort: selectedSortBy,
+      sort: selectedSortBy + 1,
       show_per_page: 10,
       page: currentPage,
       ...updatedFilters,
