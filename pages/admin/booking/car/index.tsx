@@ -7,6 +7,7 @@ import { Icons } from "@/types/enums";
 import Link from "next/link";
 import { callAPI } from "@/lib/axiosHelper";
 import moment from "moment";
+import LoadingOverlay from "@/components/loadingOverlay";
 
 export default function BookingHotel() {
   const tabs = {
@@ -54,14 +55,14 @@ export default function BookingHotel() {
     selectedTab === "All"
       ? dataCarBooking?.data
       : dataCarBooking?.data.filter((item) => {
-          if (selectedTab === "Ongoing") {
-            return tabs[selectedTab].includes(item.status);
-          } else if (selectedTab === "Canceled") {
-            return tabs[selectedTab].includes(item.status);
-          } else {
-            return item.status === tabs[selectedTab];
-          }
-        });
+        if (selectedTab === "Ongoing") {
+          return tabs[selectedTab].includes(item.status);
+        } else if (selectedTab === "Canceled") {
+          return tabs[selectedTab].includes(item.status);
+        } else {
+          return item.status === tabs[selectedTab];
+        }
+      });
 
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
@@ -182,11 +183,7 @@ export default function BookingHotel() {
                   </thead>
                   <tbody>
                     {isLoading && (
-                      <tr>
-                        <td colSpan={8} className="text-center">
-                          Loading...
-                        </td>
-                      </tr>
+                      <LoadingOverlay />
                     )}
                     {!isLoading &&
                       currentItems &&
@@ -221,9 +218,8 @@ export default function BookingHotel() {
                     (_, i) => (
                       <button
                         type="button"
-                        className={`pagination__button ${
-                          currentPage === i + 1 ? "active" : ""
-                        }`}
+                        className={`pagination__button ${currentPage === i + 1 ? "active" : ""
+                          }`}
                         key={i}
                         onClick={() => setCurrentPage(i + 1)}
                       >
@@ -292,11 +288,10 @@ const BookingSummary = () => {
             $ {dataSummary?.total_revenue}
           </p>
           <div
-            className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${
-              dataSummary?.percentage_total_revenue >= 0
-                ? "--success"
-                : "--unsuccessfull"
-            }`}
+            className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${dataSummary?.percentage_total_revenue >= 0
+              ? "--success"
+              : "--unsuccessfull"
+              }`}
           >
             <p className="admin-booking-car__summary-content-recap--text">
               {dataSummary?.percentage_total_revenue}%
@@ -309,11 +304,10 @@ const BookingSummary = () => {
               }
               width={20}
               height={20}
-              className={`${
-                dataSummary?.percentage_total_revenue >= 0
-                  ? "admin-booking-car__summary-header-icon"
-                  : "summary-header-icon--unsuccessfull"
-              }`}
+              className={`${dataSummary?.percentage_total_revenue >= 0
+                ? "admin-booking-car__summary-header-icon"
+                : "summary-header-icon--unsuccessfull"
+                }`}
             />
           </div>
         </div>
@@ -335,11 +329,10 @@ const BookingSummary = () => {
             {dataSummary?.total_booking}
           </p>
           <div
-            className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${
-              dataSummary?.percentage_total_booking >= 0
-                ? "--success"
-                : "--unsuccessfull"
-            }`}
+            className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${dataSummary?.percentage_total_booking >= 0
+              ? "--success"
+              : "--unsuccessfull"
+              }`}
           >
             <p className="admin-booking-car__summary-content-recap--text">
               {dataSummary?.percentage_total_booking}%
@@ -352,11 +345,10 @@ const BookingSummary = () => {
               }
               width={20}
               height={20}
-              className={`${
-                dataSummary?.percentage_total_booking >= 0
-                  ? "admin-booking-car__summary-header-icon"
-                  : "summary-header-icon--unsuccessfull"
-              }`}
+              className={`${dataSummary?.percentage_total_booking >= 0
+                ? "admin-booking-car__summary-header-icon"
+                : "summary-header-icon--unsuccessfull"
+                }`}
             />
           </div>
         </div>
@@ -378,11 +370,10 @@ const BookingSummary = () => {
             {dataSummary?.booking_canceled}
           </p>
           <div
-            className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${
-              dataSummary?.percentage_booking_canceled >= 0
-                ? "--success"
-                : "--unsuccessfull"
-            }`}
+            className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${dataSummary?.percentage_booking_canceled >= 0
+              ? "--success"
+              : "--unsuccessfull"
+              }`}
           >
             <p className="admin-booking-car__summary-content-recap--text">
               {dataSummary?.percentage_booking_canceled}%
@@ -395,11 +386,10 @@ const BookingSummary = () => {
               }
               width={20}
               height={20}
-              className={`${
-                dataSummary?.percentage_booking_canceled >= 0
-                  ? "admin-booking-car__summary-header-icon"
-                  : "summary-header-icon--unsuccessfull"
-              }`}
+              className={`${dataSummary?.percentage_booking_canceled >= 0
+                ? "admin-booking-car__summary-header-icon"
+                : "summary-header-icon--unsuccessfull"
+                }`}
             />
           </div>
         </div>
@@ -421,11 +411,10 @@ const BookingSummary = () => {
             {dataSummary?.booking_complete}
           </p>
           <div
-            className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${
-              dataSummary?.percentage_booking_complete >= 0
-                ? "--success"
-                : "--unsuccessfull"
-            }`}
+            className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${dataSummary?.percentage_booking_complete >= 0
+              ? "--success"
+              : "--unsuccessfull"
+              }`}
           >
             <p className="admin-booking-car__summary-content-recap--text">
               {dataSummary?.percentage_booking_complete}%
@@ -438,11 +427,10 @@ const BookingSummary = () => {
               }
               width={20}
               height={20}
-              className={`${
-                dataSummary?.percentage_booking_complete >= 0
-                  ? "admin-booking-car__summary-header-icon"
-                  : "summary-header-icon--unsuccessfull"
-              }`}
+              className={`${dataSummary?.percentage_booking_complete >= 0
+                ? "admin-booking-car__summary-header-icon"
+                : "summary-header-icon--unsuccessfull"
+                }`}
             />
           </div>
         </div>

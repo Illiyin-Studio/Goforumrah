@@ -15,6 +15,7 @@ import { callAPI } from "@/lib/axiosHelper";
 import CustomDropzone from "@/components/dropzone";
 import useFetch from "@/hooks/useFetch";
 import { set } from "react-hook-form";
+import LoadingOverlay from "@/components/loadingOverlay";
 
 const HeaderAllocation = () => {
   return (
@@ -158,7 +159,7 @@ const Photos = () => {
   };
 
   if (loading) {
-    return <p>Loading...</p>;
+    return <LoadingOverlay />
   }
   const onFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     setLoading(true);

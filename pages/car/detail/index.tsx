@@ -13,6 +13,7 @@ import Navbar from '@/components/layout/navbar'
 import Footer from '@/components/layout/footer'
 import carImagery1 from '@/assets/images/car_details_image_1.png'
 import carImagery2 from '@/assets/images/car_details_image_2.png'
+import LoadingOverlay from '@/components/loadingOverlay'
 
 
 interface DetailProps {
@@ -23,7 +24,7 @@ const CarDetails = (props: DetailProps) => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const { id : id_car_business_fleet, checkin, checkout} = router.query;
+  const { id: id_car_business_fleet, checkin, checkout } = router.query;
   console.log("id_car_business_fleet : ", id_car_business_fleet);
   console.log("checkin : ", checkin);
   console.log("checkout : ", checkout);
@@ -31,7 +32,7 @@ const CarDetails = (props: DetailProps) => {
   console.log("Car", car);
 
   const fetchData = async () => {
-      
+
     const payload = {
       id_car_business_fleet: id_car_business_fleet,
       pickup_date_time: checkin,
@@ -50,14 +51,14 @@ const CarDetails = (props: DetailProps) => {
   }
 
   useEffect(() => {
-    if(data) return
+    if (data) return
     fetchData();
   }, []); // Trigger the fetch when the currentPage changes
 
-  
+
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <LoadingOverlay />
   }
 
   if (error) {
@@ -74,11 +75,11 @@ const CarDetails = (props: DetailProps) => {
         <CarTopNav />
         <div className="container">
           <div className="hotel-details__header">
-            <CarBreadCrumb data={data} />            
+            <CarBreadCrumb data={data} />
             <div className="hotel-details__content">
               <CarDetailBrand data={data} />
               <CarDetailsImagery />
-              <CarDetailsSummary data={data} id_car_business_fleet={id_car_business_fleet} checkin={checkin} checkout={checkout}/>              
+              <CarDetailsSummary data={data} id_car_business_fleet={id_car_business_fleet} checkin={checkin} checkout={checkout} />
               <CarDetailsPassengerReview />
               {/* <CarDetailsMoreInformation /> */}
               <CarDetailSimilar data={data} />
@@ -91,18 +92,17 @@ const CarDetails = (props: DetailProps) => {
   )
 }
 
-const CarTopNav = () =>
-{
-  return(
+const CarTopNav = () => {
+  return (
     <div className="container hotel-details__nav">
-      <a href="#Details" className="hotel-details__nav-item active">Details</a>      
+      <a href="#Details" className="hotel-details__nav-item active">Details</a>
       <a href='#Reviews' className="hotel-details__nav-item">Reviews</a>
       {/* <a href='#ImportantInfo' className="hotel-details__nav-item">Important Info</a> */}
-    </div>    
+    </div>
   )
 }
 
-const CarBreadCrumb = (data : any) => {  
+const CarBreadCrumb = (data: any) => {
   return (
     <div className="hotel-details__header-breadcrumb">
       <Link className="hotel-details__header-breadcrumb--link" href="/">Home</Link>
@@ -114,8 +114,8 @@ const CarBreadCrumb = (data : any) => {
   )
 }
 
-const CarDetailBrand = (data : any) => {
-  return(
+const CarDetailBrand = (data: any) => {
+  return (
     <div id='#Details'>
       <div className="hotel-details__brand">
         <BlurPlaceholderImage src={data?.data?.car_company?.profile_icon ? data?.data?.car_company?.profile_icon : Images.Placeholder} className="hotel-details__brand-logo" alt="Trending City" width={60} height={60} />
@@ -131,8 +131,8 @@ const CarDetailBrand = (data : any) => {
   )
 }
 
-const CarDetailsImagery = () =>{
-  return(
+const CarDetailsImagery = () => {
+  return (
     <div className="hotel-details__imagery">
       <BlurPlaceholderImage src={carImagery1} alt="Trending City" width={644} height={468} />
       <div className="hotel-details__imagery-src">
@@ -145,44 +145,44 @@ const CarDetailsImagery = () =>{
   )
 }
 
-const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout }) =>{
-  
+const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout }) => {
+
   function formatDate(inputDate) {
     // Parse the input date string
     const parsedDate = new Date(inputDate);
-  
+
     // Create an array of month names
     const monthNames = [
       'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
       'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
     ];
-  
+
     // Create an array of day names
     const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  
+
     // Get the day, month, year, and day of the week
     const day = dayNames[parsedDate.getDay()];
     const date = parsedDate.getDate();
     const month = monthNames[parsedDate.getMonth()];
     const year = parsedDate.getFullYear() % 100; // Get the last two digits of the year
-  
+
     // Format the date in the desired format
     const formattedDate = `${day}, ${date} ${month} ${year}`;
-  
+
     return formattedDate;
   }
 
   function formatTime(inputDateTime) {
     // Parse the input date and time string
     const parsedDateTime = new Date(inputDateTime);
-  
+
     // Get hours and minutes
     const hours = parsedDateTime.getHours().toString().padStart(2, '0');
     const minutes = parsedDateTime.getMinutes().toString().padStart(2, '0');
-  
+
     // Format the time in the desired format
     const formattedTime = `${hours}:${minutes}`;
-  
+
     return formattedTime;
   }
   const [showAllFacilities, setShowAllFacilities] = useState(false);
@@ -233,17 +233,17 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout }) =
     }
   };
 
-  return(
+  return (
     <div className="hotel-details__summary">
       <div className="hotel-details__summary-main">
         <div className="hotel-details__summary-item">
           <h3>{data?.car_brand} {data?.edition}</h3>
           <div className="hotel-details__summary-left-stars">
-              <SVGIcon src={Icons.Star} width={32} height={32} color="#EECA32" />
-              <SVGIcon src={Icons.Star} width={32} height={32} color="#EECA32" />
-              <SVGIcon src={Icons.Star} width={32} height={32} color="#EECA32" />
-              <SVGIcon src={Icons.Star} width={32} height={32} color="#EECA32" />
-              <SVGIcon src={Icons.Star} width={32} height={32} color="#EECA32" />
+            <SVGIcon src={Icons.Star} width={32} height={32} color="#EECA32" />
+            <SVGIcon src={Icons.Star} width={32} height={32} color="#EECA32" />
+            <SVGIcon src={Icons.Star} width={32} height={32} color="#EECA32" />
+            <SVGIcon src={Icons.Star} width={32} height={32} color="#EECA32" />
+            <SVGIcon src={Icons.Star} width={32} height={32} color="#EECA32" />
           </div>
           <div className="hotel-details__summary-left-location">
             <div className="hotel-details__summary-left-details">
@@ -274,23 +274,23 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout }) =
               <p className="hotel-details__summary-benefit-subtitle">97% of recent passengers rated our drivers 5-star in communication.</p>
             </div>
           </div>
-          
+
         </div>
         <div className="hotel-details__summary-item">
           <p className="hotel-details__summary-item-title">Facilities</p>
           <div className="hotel-details__desc-facilities">
-          {showAllFacilities ?
-            data?.car_facilities.map(({ name_facility }) => renderFacilityItem(name_facility)) : ['Seat', 'Doors', 'Transmission', 'Air Condition'].map(nameFacility =>
-              renderFacilityItem(nameFacility)
+            {showAllFacilities ?
+              data?.car_facilities.map(({ name_facility }) => renderFacilityItem(name_facility)) : ['Seat', 'Doors', 'Transmission', 'Air Condition'].map(nameFacility =>
+                renderFacilityItem(nameFacility)
+              )}
+            {data?.car_facilities.length > 4 && (
+              <button
+                onClick={() => setShowAllFacilities(!showAllFacilities)}
+                className="hotel-details__desc-facilities-more btn btn-lg btn-outline-success text-neutral-primary"
+              >
+                {showAllFacilities ? 'See less facilities' : 'See more facilities'}
+              </button>
             )}
-          {data?.car_facilities.length > 4 && (
-            <button
-              onClick={() => setShowAllFacilities(!showAllFacilities)}
-              className="hotel-details__desc-facilities-more btn btn-lg btn-outline-success text-neutral-primary"
-            >
-              {showAllFacilities ? 'See less facilities' : 'See more facilities'}
-            </button>
-          )}
           </div>
           {/* <div className="hotel-details__desc-facilities">            
             {getFacilityObject("Seat")?.status === 1 && (
@@ -344,43 +344,43 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout }) =
             <button className="hotel-details__desc-facilities-more btn btn-lg btn-outline-success text-neutral-primary">See more fasilities</button>
           </div> */}
         </div>
-        
-        <div className="hotel-details__summary-item hotel-details__summary-item--row">          
+
+        <div className="hotel-details__summary-item hotel-details__summary-item--row">
           <div className="hotel-details__summary-item hotel-details__summary-item--borderless">
             <p className="hotel-details__summary-item-title">Included</p>
             <div className="hotel-details__summary-disclaimer">
               <SVGIcon className="hotel-details__summary-disclaimer-icon" src={Icons.Check} width={20} height={20} />
               <p>Free cancellation up to 48 hours before pick-up</p>
-            </div>          
+            </div>
             <div className="hotel-details__summary-disclaimer">
               <SVGIcon className="hotel-details__summary-disclaimer-icon" src={Icons.Check} width={20} height={20} />
               <p>Theft Protection with $1,336 excess</p>
-            </div>          
+            </div>
             <div className="hotel-details__summary-disclaimer">
               <SVGIcon className="hotel-details__summary-disclaimer-icon" src={Icons.Check} width={20} height={20} />
               <p>Collision Damage Waiver with $1,336 deductible</p>
-            </div>                              
+            </div>
           </div>
           <div className="hotel-details__summary-item hotel-details__summary-item--borderless">
             <p className="hotel-details__summary-item-title">Not Included</p>
             <div className="hotel-details__summary-disclaimer">
               <SVGIcon className="hotel-details__summary-disclaimer-icon" src={Icons.Check} width={20} height={20} />
               <p>Entrance ticket to tourist attraction</p>
-            </div>          
+            </div>
             <div className="hotel-details__summary-disclaimer">
               <SVGIcon className="hotel-details__summary-disclaimer-icon" src={Icons.Check} width={20} height={20} />
               <p>Overtime</p>
-            </div>          
+            </div>
             <div className="hotel-details__summary-disclaimer">
               <SVGIcon className="hotel-details__summary-disclaimer-icon" src={Icons.Check} width={20} height={20} />
               <p>Entrance ticket to tourist attraction</p>
-            </div>                              
+            </div>
             <div className="hotel-details__summary-disclaimer">
               <SVGIcon className="hotel-details__summary-disclaimer-icon" src={Icons.Check} width={20} height={20} />
               <p>Usage’s outside the main lease zone</p>
-            </div>                              
+            </div>
           </div>
-          
+
         </div>
 
       </div>
@@ -434,8 +434,8 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout }) =
   )
 }
 
-const CarDetailsPassengerReview = () =>{  
-  return(
+const CarDetailsPassengerReview = () => {
+  return (
     <div id="Reviews" className="hotel-details__guest">
       <h4>Passengers Reviews</h4>
       <div className="hotel-details__guest-header">
@@ -443,7 +443,7 @@ const CarDetailsPassengerReview = () =>{
           <div className="hotel-details__guest-header-chips">4.9</div>
           <p className="hotel-details__guest-header-overall">Good</p>
           <div className="hotel-details__guest-header-dots"></div>
-          <p>255 reviews</p>          
+          <p>255 reviews</p>
         </div>
         <select className="hotel-details__guest-header-filter" name="filterSort" id="filterSort">
           <option value="highestRating">Sort : Highest Rating</option>
@@ -451,58 +451,58 @@ const CarDetailsPassengerReview = () =>{
           <option value="popularRating">Sort : Popular Rating</option>
         </select>
       </div>
-      <div className="hotel-details__guest-wrapper"> 
-        <div className="hotel-details__guest-summary"> 
-          <div className="hotel-details__guest-summary-item"> 
+      <div className="hotel-details__guest-wrapper">
+        <div className="hotel-details__guest-summary">
+          <div className="hotel-details__guest-summary-item">
             <p>Value for money </p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{width: "92%"}}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "92%" }}></div>
               </div>
               <p>4,6</p>
             </div>
           </div>
-          <div className="hotel-details__guest-summary-item"> 
+          <div className="hotel-details__guest-summary-item">
             <p>Condition</p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{width: "96%"}}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "96%" }}></div>
               </div>
               <p>4,8</p>
             </div>
           </div>
-          <div className="hotel-details__guest-summary-item"> 
+          <div className="hotel-details__guest-summary-item">
             <p>Cleanliness</p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{width: "98%"}}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "98%" }}></div>
               </div>
               <p>4,9</p>
             </div>
           </div>
-          <div className="hotel-details__guest-summary-item"> 
+          <div className="hotel-details__guest-summary-item">
             <p>Facilities</p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{width: "90%"}}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "90%" }}></div>
               </div>
               <p>4,5</p>
             </div>
           </div>
-          <div className="hotel-details__guest-summary-item"> 
+          <div className="hotel-details__guest-summary-item">
             <p>Comfort </p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{width: "88%"}}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "88%" }}></div>
               </div>
               <p>4,6</p>
             </div>
           </div>
-          <div className="hotel-details__guest-summary-item"> 
+          <div className="hotel-details__guest-summary-item">
             <p>Staff </p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{width: "98%"}}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "98%" }}></div>
               </div>
               <p>4,9</p>
             </div>
@@ -511,7 +511,7 @@ const CarDetailsPassengerReview = () =>{
         <div className="hotel-details__guest-content">
           <div className="hotel-details__guest-review">
             <div className="hotel-details__guest-review-guest">
-              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />              
+              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
               <div className="hotel-details__guest-review-guest--bio">
                 <p className="hotel-details__guest-review-guest--name">Jerome Bell</p>
                 <div className="hotel-details__guest-review-guest--location">
@@ -531,7 +531,7 @@ const CarDetailsPassengerReview = () =>{
           </div>
           <div className="hotel-details__guest-review">
             <div className="hotel-details__guest-review-guest">
-              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />              
+              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
               <div className="hotel-details__guest-review-guest--bio">
                 <p className="hotel-details__guest-review-guest--name">Marvin McKinney</p>
                 <div className="hotel-details__guest-review-guest--location">
@@ -551,7 +551,7 @@ const CarDetailsPassengerReview = () =>{
           </div>
           <div className="hotel-details__guest-review">
             <div className="hotel-details__guest-review-guest">
-              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />              
+              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
               <div className="hotel-details__guest-review-guest--bio">
                 <p className="hotel-details__guest-review-guest--name">Darlene Robertson</p>
                 <div className="hotel-details__guest-review-guest--location">
@@ -571,7 +571,7 @@ const CarDetailsPassengerReview = () =>{
           </div>
           <div className="hotel-details__guest-review">
             <div className="hotel-details__guest-review-guest">
-              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />              
+              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
               <div className="hotel-details__guest-review-guest--bio">
                 <p className="hotel-details__guest-review-guest--name">Cameron Williamson</p>
                 <div className="hotel-details__guest-review-guest--location">
@@ -591,7 +591,7 @@ const CarDetailsPassengerReview = () =>{
           </div>
           <div className="hotel-details__guest-review">
             <div className="hotel-details__guest-review-guest">
-              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />              
+              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
               <div className="hotel-details__guest-review-guest--bio">
                 <p className="hotel-details__guest-review-guest--name">Arlene McCoy</p>
                 <div className="hotel-details__guest-review-guest--location">
@@ -624,7 +624,7 @@ const CarDetailsPassengerReview = () =>{
               </button>
             </div>
           </div>
-        </div>        
+        </div>
       </div>
     </div>
   )
@@ -708,7 +708,7 @@ const CarDetailsPassengerReview = () =>{
 //   )
 // }
 
-const CarDetailSimilar = (data: any) => {  
+const CarDetailSimilar = (data: any) => {
   console.log("CarDetailSimilar ", data);
   return (
     <div className="hotel-details__similar">
@@ -740,7 +740,7 @@ const CarDetailSimilar = (data: any) => {
 // Retrieve Data from APIs
 export async function getServerSideProps(context) {
   const { id: id_car_business_fleet, checkin: check_in, checkout: check_out } = context.query || {};
-  
+
   const isCheckinValid = moment(check_in, 'YYYY-MM-DD HH:mm', true).isValid();
   const isCheckoutValid = moment(check_out, 'YYYY-MM-DD HH:mm', true).isValid();
 
