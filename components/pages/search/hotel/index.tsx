@@ -149,7 +149,7 @@ const SearchHotel = ({ }: IProps) => {
 
   useEffect(() => {
     loadHotels()
-  }, [search, filters, currentPage])
+  }, [search, filters, selectedSortBy, currentPage])
 
 
   return (
