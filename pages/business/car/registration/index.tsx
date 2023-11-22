@@ -14,6 +14,7 @@ import useFetch from '@/hooks/useFetch'
 import { useRouter } from 'next/router'
 import { useSession } from 'next-auth/react'
 import { callAPI } from '@/lib/axiosHelper'
+import LoadingOverlay from '@/components/loadingOverlay'
 
 
 const carDashboard = () => {
@@ -81,7 +82,7 @@ const carDashboard = () => {
   }, [companyOk, locationOk, fleetOk, router])
 
   if (companyLoading || locationLoading || fleetLoading) {
-    return <div className="text-center">Loading...</div>
+    return <LoadingOverlay />
   }
 
   console.log('Company', companyData);

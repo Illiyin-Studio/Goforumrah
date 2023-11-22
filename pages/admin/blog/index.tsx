@@ -13,6 +13,7 @@ import { format } from 'date-fns';
 import { callAPI } from "@/lib/axiosHelper"
 import blogThumbnail1 from '@/assets/images/blog_thumbnail_1.png'
 import moment from "moment"
+import LoadingOverlay from "@/components/loadingOverlay"
 
 
 export default function PartnerHotel() {
@@ -128,7 +129,7 @@ export default function PartnerHotel() {
                       height: `calc(100vh - 100px)`
                     }}>
                     {blogLoading ? (
-                      <div className="text-center">Loading...</div>
+                      <LoadingOverlay />
                     ) : (!filteredBlogs.length ? (
                       <div className="text-center">Sorry, there aren't any blogs that match your filter.</div>
                     ) : currentFilteredBlogs.map(item => (

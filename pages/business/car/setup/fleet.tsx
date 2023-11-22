@@ -10,6 +10,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router'
 import { useSession } from 'next-auth/react'
 import { callAPI } from '@/lib/axiosHelper'
+import LoadingOverlay from '@/components/loadingOverlay'
 
 const allocateFleet = () => {
 
@@ -118,7 +119,7 @@ const allocateFleet = () => {
   }
 
   if (carLoading) {
-    return <div className="text-center">Loading...</div>
+    return <LoadingOverlay />
   }
 
   if (carOk) {

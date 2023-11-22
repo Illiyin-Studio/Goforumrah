@@ -12,6 +12,7 @@ import countryLabels from 'react-phone-number-input/locale/en.json'
 import { useSession } from 'next-auth/react';
 import { callAPI } from '@/lib/axiosHelper';
 import ISO6391 from 'iso-639-1'
+import LoadingOverlay from '@/components/loadingOverlay';
 
 export default function CarCompany() {
 
@@ -179,7 +180,7 @@ const CompanyForm = ({ onSubmit, id_car_business, formData, setFormData, errorMe
   }
 
   if (companyLoading) {
-    return <div className="text-center">Loading...</div>
+    return <LoadingOverlay />
   }
 
   if (companyOk) {

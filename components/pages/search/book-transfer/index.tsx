@@ -17,6 +17,7 @@ import { BookTransfer } from '@/types/types'
 import moment from 'moment'
 import { callAPI } from '@/lib/axiosHelper'
 import { Range } from 'react-date-range'
+import LoadingOverlay from '@/components/loadingOverlay'
 
 interface Filters {
   price_range?: [number, number]
@@ -194,7 +195,7 @@ const SearchBookTransfer = () => {
             <CarType />
             <div className="search-transfer__content-list">
               {loading ? (
-                <div className="text-center">Loading...</div>
+                <LoadingOverlay />
               ) : data && data.length ? (
                 data.map(({ id_car_business_fleet, car_brand, edition, address_line, price, quantity, transmission, fuel_type, checkInDate, checkOutDate, pickupTime, dropOffTime, car_photo_thumbnail, spec_name, spec_total }, index) => (
                   <CarTransferCard key={index} image={carListImage} name={`${car_brand} ${edition}`} location={address_line} price={`$${price}`} linkURL={`/car/detail?id=${id_car_business_fleet}&checkin=${checkInDate} ${pickupTime}&checkout=${checkOutDate} ${dropOffTime}`}
@@ -294,7 +295,7 @@ interface SidebarFilters {
   dropoff: { region: string }[]
   supplier: { id_car_business: number, trading_as: string, fleet_count: number }[]
   car_brand: { brand_name: string, brand_total: number }[]
-  specification: { spec_name: string, spec_total: number }[]  
+  specification: { spec_name: string, spec_total: number }[]
 }
 
 const Sidebar = ({ filters, price }: {
@@ -325,7 +326,7 @@ const Sidebar = ({ filters, price }: {
   const { data, loading }: { loading: boolean, data: SidebarFilters } = useFetch('/car-business-booking/filters', 'POST')
   console.log("allData : ", data);
   return loading ? (
-    <div>Loading...</div>
+    <LoadingOverlay />
   ) : (
     <div className="search-transfer__sidemenu">
       {/* TODO: Enable this feature once the design or request has been fixed */}

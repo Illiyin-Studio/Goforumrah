@@ -7,6 +7,7 @@ import { Icons } from "@/types/enums";
 import Link from "next/link";
 import axios from "axios";
 import { callAPI } from "@/lib/axiosHelper";
+import LoadingOverlay from "@/components/loadingOverlay";
 
 export default function PartnerCar() {
   const tabs = {
@@ -55,16 +56,16 @@ export default function PartnerCar() {
     selectedTab === "All"
       ? dataCarPartner?.data
       : dataCarPartner?.data.filter((item) => {
-          if (selectedTab === "Need Review") {
-            return item.status === 0;
-          } else if (selectedTab === "Verified") {
-            return item.status === 1;
-          } else if (selectedTab === "Active") {
-            return item.soft_delete === 0;
-          } else if (selectedTab === "Not Active") {
-            return item.soft_delete === 1;
-          }
-        });
+        if (selectedTab === "Need Review") {
+          return item.status === 0;
+        } else if (selectedTab === "Verified") {
+          return item.status === 1;
+        } else if (selectedTab === "Active") {
+          return item.soft_delete === 0;
+        } else if (selectedTab === "Not Active") {
+          return item.soft_delete === 1;
+        }
+      });
 
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
@@ -233,11 +234,7 @@ export default function PartnerCar() {
                     </thead>
                     <tbody>
                       {isLoading && (
-                        <tr>
-                          <td colSpan={8} className="text-center">
-                            Loading...
-                          </td>
-                        </tr>
+                        <LoadingOverlay />
                       )}
                       {!isLoading &&
                         currentItems &&
@@ -273,9 +270,8 @@ export default function PartnerCar() {
                       (_, i) => (
                         <button
                           type="button"
-                          className={`pagination__button ${
-                            currentPage === i + 1 ? "active" : ""
-                          }`}
+                          className={`pagination__button ${currentPage === i + 1 ? "active" : ""
+                            }`}
                           key={i}
                           onClick={() => setCurrentPage(i + 1)}
                         >
@@ -489,11 +485,10 @@ const PartnerSummary = () => {
             {dataSummary ? dataSummary.listed_partner : "0"}
           </p>
           <div
-            className={`admin-partner__summary-content-recap admin-partner__summary-content-recap${
-              dataSummary?.listed_partner_percentage >= 0
+            className={`admin-partner__summary-content-recap admin-partner__summary-content-recap${dataSummary?.listed_partner_percentage >= 0
                 ? "--success"
                 : "--unsuccessfull"
-            }`}
+              }`}
           >
             <p className="admin-partner__summary-content-recap--text">
               {dataSummary ? `${dataSummary.listed_partner_percentage}%` : "0%"}
@@ -506,11 +501,10 @@ const PartnerSummary = () => {
               }
               width={20}
               height={20}
-              className={`${
-                dataSummary?.listed_partner_percentage >= 0
+              className={`${dataSummary?.listed_partner_percentage >= 0
                   ? "admin-booking-car__summary-header-icon"
                   : "summary-header-icon--unsuccessfull"
-              }`}
+                }`}
             />
           </div>
         </div>
@@ -530,11 +524,10 @@ const PartnerSummary = () => {
             {dataSummary ? dataSummary.new_partner : "0"}
           </p>
           <div
-            className={`admin-partner__summary-content-recap admin-partner__summary-content-recap${
-              dataSummary?.new_partner_percentage >= 0
+            className={`admin-partner__summary-content-recap admin-partner__summary-content-recap${dataSummary?.new_partner_percentage >= 0
                 ? "--success"
                 : "--unsuccessfull"
-            }`}
+              }`}
           >
             <p className="admin-partner__summary-content-recap--text">
               {dataSummary ? `${dataSummary.new_partner_percentage}%` : "0%"}
@@ -547,11 +540,10 @@ const PartnerSummary = () => {
               }
               width={20}
               height={20}
-              className={`${
-                dataSummary?.new_partner_percentage >= 0
+              className={`${dataSummary?.new_partner_percentage >= 0
                   ? "admin-booking-car__summary-header-icon"
                   : "summary-header-icon--unsuccessfull"
-              }`}
+                }`}
             />
           </div>
         </div>
@@ -571,11 +563,10 @@ const PartnerSummary = () => {
             {dataSummary ? dataSummary.active_partner : "0"}
           </p>
           <div
-            className={`admin-partner__summary-content-recap admin-partner__summary-content-recap${
-              dataSummary?.active_partner_percentage >= 0
+            className={`admin-partner__summary-content-recap admin-partner__summary-content-recap${dataSummary?.active_partner_percentage >= 0
                 ? "--success"
                 : "--unsuccessfull"
-            }`}
+              }`}
           >
             <p className="admin-partner__summary-content-recap--text">
               {dataSummary ? `${dataSummary.active_partner_percentage}%` : "0%"}
@@ -588,11 +579,10 @@ const PartnerSummary = () => {
               }
               width={20}
               height={20}
-              className={`${
-                dataSummary?.active_partner_percentage >= 0
+              className={`${dataSummary?.active_partner_percentage >= 0
                   ? "admin-booking-car__summary-header-icon"
                   : "summary-header-icon--unsuccessfull"
-              }`}
+                }`}
             />
           </div>
         </div>

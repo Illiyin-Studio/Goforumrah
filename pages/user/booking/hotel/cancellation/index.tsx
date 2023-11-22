@@ -13,6 +13,7 @@ import SVGIcon from '@/components/elements/icons'
 import ManageCardList from '@/components/pages/manage/manageCard'
 import airlineEmiratesAirways from '@/assets/images/airline_partner_emirates.png'
 import sheratonHotel from '@/assets/images/hotel_details_imagery_1.png'
+import LoadingOverlay from "@/components/loadingOverlay"
 
 type WizardStep = 'reason' | 'confirm'
 interface IProps {
@@ -97,7 +98,7 @@ export default function Home() {
   }, [personalData, hotelData]);
 
   if (personalLoading || hotelLoading) {
-    return <div>Loading...</div>;
+    return <LoadingOverlay />;
   }
 
   if (personalError || hotelError) {

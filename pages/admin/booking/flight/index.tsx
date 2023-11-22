@@ -10,6 +10,7 @@ import { Images } from "@/types/enums"
 import { useSession } from "next-auth/react"
 import { callAPI, callMystiflyAPI, callSkyscannerAPI } from "@/lib/axiosHelper"
 import moment from "moment"
+import LoadingOverlay from "@/components/loadingOverlay"
 
 
 export default function BookingHotel() {
@@ -184,7 +185,7 @@ export default function BookingHotel() {
               </div>
               <div className="admin-booking-flight__content">
                 {loading ? (
-                  <div className="text-center">Loading...</div>
+                  <LoadingOverlay />
                 ) : (!filteredData.length ? (
                   <div className="text-center">Sorry, there aren't any flights data.</div>
                 ) : (

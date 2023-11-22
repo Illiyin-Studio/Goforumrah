@@ -7,6 +7,7 @@ import { Icons } from "@/types/enums"
 import Link from "next/link"
 import useFetch from "@/hooks/useFetch"
 import moment from "moment"
+import LoadingOverlay from "@/components/loadingOverlay"
 
 interface HotelBookingItem {
   id_hotel_booking: number,
@@ -204,7 +205,7 @@ export default function BookingHotel() {
                         </tr>
                       ) : (loading ? (
                         <tr className="admin-booking-hotel__table-list">
-                          <td colSpan={9} style={{ textAlign: 'center' }}>Loading...</td>
+                          <LoadingOverlay />
                         </tr>
                       ) : (filteredData.length ? filteredData
                         .map((item, index) => (index >= ((currentPage - 1) * itemsPerPage) && index < (currentPage * itemsPerPage)) && (
