@@ -88,7 +88,9 @@ const Login = () => {
 
 
       if (ok && status == 200) {
+        console.log('redirecting...');
         router.push('/business/hotel')
+        console.log('redirected');
       } else {
         setError(error || 'Unknown error')
       }
