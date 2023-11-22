@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Icons, Images } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
@@ -80,9 +80,37 @@ const BookingPayment = (props: IProps) => {
     console.log('Booking Payment Form Data Update : ', formData);
   };
 
+  // Create a state variable for the remaining time (in seconds)
+  const [remainingTime, setRemainingTime] = useState(24 * 60 * 60);
+
+  // Update the countdown every second
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setRemainingTime((prevTime) => prevTime - 1);
+    }, 1000);
+
+    // Clear the interval when the component unmounts
+    return () => {
+      clearInterval(timer);
+    };
+  }, []);
+
   return (
     <>
-      <TimerSection />
+      <div className="booking-hotel__timer">
+        <div className="container">
+          <div className="booking-hotel__timer-wrapper">
+            <p>Complete our payment in</p>
+            <div className="booking-hotel__timer-countdown">
+            <div className="booking-hotel__timer-number">{Math.floor(remainingTime / 3600).toString().padStart(2, '0')}</div>
+            <p>:</p>
+            <div className="booking-hotel__timer-number">{Math.floor((remainingTime % 3600) / 60).toString().padStart(2, '0')}</div>
+            <p>:</p>
+            <div className="booking-hotel__timer-number">{(remainingTime % 60).toString().padStart(2, '0')}</div>
+            </div>
+          </div>
+        </div>
+      </div>
       <div className="container">
         <div className="booking-hotel__wrapper">
           <form action="#" className="booking-hotel__inner">
@@ -94,25 +122,6 @@ const BookingPayment = (props: IProps) => {
         </div>
       </div>
     </>
-  )
-}
-
-const TimerSection = () => {
-  return (
-    <div className="booking-hotel__timer">
-      <div className="container">
-        <div className="booking-hotel__timer-wrapper">
-          <p>Complete our payment in</p>
-          <div className="booking-hotel__timer-countdown">
-            <div className="booking-hotel__timer-number">00</div>
-            <p>:</p>
-            <div className="booking-hotel__timer-number">30</div>
-            <p>:</p>
-            <div className="booking-hotel__timer-number">59</div>
-          </div>
-        </div>
-      </div>
-    </div>
   )
 }
 
