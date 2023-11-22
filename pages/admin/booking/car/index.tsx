@@ -554,7 +554,7 @@ const PartnerList = (props: PartnerListProps) => {
           >
             <div className="custom-dropdown-menu__options">
               <Link
-                href={`/admin/booking/car/detail/${id_car_booking}`}
+                href={`/admin/booking/car/${id_car_booking}`}
                 className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
               >
                 <div className="admin-booking-car__dropdown-menu-option-details">

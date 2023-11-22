@@ -1,10 +1,45 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { Icons, Images } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
 import airlineQatarAirways from '@/assets/images/airline_partner_qatar_airways.png'
+import { useReactToPrint } from 'react-to-print';
 
 const BookingConfirmation = () => {
+
+  const pageStyle = `
+    @page {
+        size: A3;
+    }
+
+    @media all {
+        .pagebreak {
+          display: none;
+        }
+      }
+
+    @media print {
+
+    .pagebreak {
+      page-break-before: always;
+    }
+
+    @supports (-webkit-print-color-adjust: exact) {
+      body {
+        -webkit-print-color-adjust: exact;
+      }
+    }
+  }
+  `;
+
+  // Handle print
+  const componentRef = useRef();
+  const handlePrint = useReactToPrint({
+    content: () => componentRef.current,
+    documentTitle: 'tes'
+  });
+
+
   return (
     <div className="container">
       <div className="booking-hotel__confirmation">

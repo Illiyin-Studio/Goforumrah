@@ -1141,7 +1141,7 @@
   &__invoice-container {
       display: flex;
       flex-direction: column;
-      gap: toRem(48);
+      gap: toRem(16);
       min-height: 100vh;
   }
 
@@ -1190,7 +1190,7 @@
         gap: toRem(4);
       }
 
-      @include media-breakpoint-down(lg) {
+      @include media-breakpoint-down(sm) {
         display: grid;
         grid-template-columns: repeat(1,1fr);
         gap: toRem(32);
