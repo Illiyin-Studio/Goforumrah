@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Layout from "@/components/layout";
 import { useRouter } from "next/router";
 import { callAPI } from "@/lib/axiosHelper";
@@ -12,9 +12,46 @@ import moment from "moment";
 import { DateRange, Calendar, Range } from "react-date-range";
 import { getSession, useSession } from "next-auth/react";
 import LoadingOverlay from "@/components/loadingOverlay";
+import { useReactToPrint } from 'react-to-print';
+
 
 export default function Reservation({ propertyHotel }) {
+
+
   const [propertyHotelData, setPropertyHotelData] = useState(null);
+
+  console.log(propertyHotelData?.property_name)
+
+  // Handle print
+  const componentRef = useRef();
+  const handlePrint = useReactToPrint({
+    content: () => componentRef.current,
+    documentTitle: `${propertyHotelData?.property_name}-[${propertyHotelData?.id_hotel}]-Reservation List`,
+    pageStyle: `
+    @page {
+        size: A3;
+    }
+
+    @media all {
+        .pagebreak {
+          display: none;
+        }
+      }
+
+    @media print {
+
+    .pagebreak {
+      page-break-before: always;
+    }
+
+    @supports (-webkit-print-color-adjust: exact) {
+      body {
+        -webkit-print-color-adjust: exact;
+      }
+    }
+  }`
+  });
+
 
   const router = useRouter();
   // Retrive Data from API
@@ -249,7 +286,7 @@ export default function Reservation({ propertyHotel }) {
               status: item?.status,
             })),
           };
-          // console.log(updatedTabs);
+          console.log(updatedTabs);
           setTabs(updatedTabs); // Set the updated tabs object
         }
         setLoading(false);
@@ -288,8 +325,10 @@ export default function Reservation({ propertyHotel }) {
     setDateOutPayload(dateOut);
   };
 
-  // console.log("propertyHotel : ", propertyHotel[0]?.id_hotel)
-  // console.log("propertyHotelData : ", propertyHotelData)
+  console.log("propertyHotel : ", propertyHotel[0]?.id_hotel)
+  console.log("propertyHotelData : ", propertyHotelData)
+
+
   return (
     <Layout>
       <InnerLayout propertyHotel={propertyHotelData}>
@@ -300,13 +339,15 @@ export default function Reservation({ propertyHotel }) {
                 Reservation
               </h4>
             </div>
-            <button type="button" className="btn btn-md btn-outline-success">
-              {" "}
-              Export <SVGIcon
+            <button type="button" className="btn btn-md btn-outline-success"
+              onClick={handlePrint}
+            >
+              Export
+              <SVGIcon
                 src={Icons.Download}
                 width={18}
                 height={18}
-              />{" "}
+              />
             </button>
           </div>
 
@@ -339,15 +380,13 @@ export default function Reservation({ propertyHotel }) {
                     Check-in
                   </label>
                   <div
-                    className={`search-bar__item admin-reservation__item ${
-                      showDateInDropdown ? "search-bar__item--active" : ""
-                    }`}
+                    className={`search-bar__item admin-reservation__item ${showDateInDropdown ? "search-bar__item--active" : ""
+                      }`}
                   >
                     <div
                       onClick={() => setShowDateInDropdown(true)}
-                      className={`search-bar__field admin-reservation__field ${
-                        dateIn ? "has-value" : ""
-                      }`}
+                      className={`search-bar__field admin-reservation__field ${dateIn ? "has-value" : ""
+                        }`}
                       style={{ cursor: "pointer" }}
                     >
                       <div>
@@ -381,15 +420,13 @@ export default function Reservation({ propertyHotel }) {
                     Check-out
                   </label>
                   <div
-                    className={`search-bar__item admin-reservation__item ${
-                      showDateOutDropdown ? "search-bar__item--active" : ""
-                    }`}
+                    className={`search-bar__item admin-reservation__item ${showDateOutDropdown ? "search-bar__item--active" : ""
+                      }`}
                   >
                     <div
                       onClick={() => setShowDateOutDropdown(true)}
-                      className={`search-bar__field admin-reservation__field ${
-                        dateOut ? "has-value" : ""
-                      }`}
+                      className={`search-bar__field admin-reservation__field ${dateOut ? "has-value" : ""
+                        }`}
                       style={{ cursor: "pointer" }}
                     >
                       <div>
@@ -440,7 +477,7 @@ export default function Reservation({ propertyHotel }) {
               </div>
               <div className="admin-booking__content">
                 <div className="table-responsive">
-                  <table className="admin-booking__table admin-booking__table--reservation">
+                  <table className="admin-booking__table admin-booking__table--reservation" ref={componentRef}>
                     <thead>
                       <tr className="admin-booking__table-list">
                         <th>Guest Name</th>
