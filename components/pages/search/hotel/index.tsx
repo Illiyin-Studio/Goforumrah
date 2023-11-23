@@ -604,12 +604,12 @@ const Sidebar = (props: {
     <div className="search-hotel__sidemenu">
       {/* TODO: Enable this feature once the design or request has been fixed */}
       <div className="search-hotel__sidemenu-map">
-        <BlurPlaceholderImage src={sidemenuMapImage} alt="Trending City" width={265} height={117} />
+        <BlurPlaceholderImage src={sidemenuMapImage} alt="Trending City" width={265} height={117} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }} />
         <div className="search-hotel__sidemenu-map-overlay"></div>
-        <button className="search-hotel__sidemenu-map-button btn btn-sm btn-success">
+        {/* <button className="search-hotel__sidemenu-map-button btn btn-sm btn-success">
           <SVGIcon src={Icons.Upload} width={20} height={20} />
           Upload
-        </button>
+        </button> */}
       </div>
       <div className="search-hotel__sidemenu-filter">
         <div className="search-hotel__sidemenu-filter-block search-hotel__sidemenu-filter-block--dropdown">
