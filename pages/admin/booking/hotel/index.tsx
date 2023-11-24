@@ -136,7 +136,7 @@ export default function BookingHotel() {
                   </div>
                   {/* <div className="admin-booking-hotel__header-separator"></div> */}
                 </div>
-                <div className="admin-header-wrapper">
+                <div className="admin-header-wrapper d-flex gap-4">
                   <div className="admin-header__search">
                     <input value={search} onChange={(e) => setSearch(e.target.value)} type="text" className="form-control" placeholder="Search" />
                     <SVGIcon src={Icons.Search} width={20} height={20} />
