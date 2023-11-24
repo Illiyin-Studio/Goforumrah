@@ -323,6 +323,10 @@ const NewMessageModal = ({ handleSent }) => {
     }
   };
 
+  const onSubmit = async () => {
+
+  }
+
   return (
     <>
       <div className="modal fade" id="newMessageModal" tabIndex={-1} aria-labelledby="newMessageModalLabel" aria-hidden="true">
@@ -332,8 +336,8 @@ const NewMessageModal = ({ handleSent }) => {
             <div className="admin-email__modal-form">
               <div className="row">
                 <div className='admin-agent__popup-edit-input admin-agent__popup-edit-addres col-xl-6 col-lg-6'>
-                  <label htmlFor="address" className="admin-partner__popup-edit-caption">Recipient</label>
-                  <input type="text" placeholder='Enter your recipient' className="form-control goform-input" id="address" aria-describedby="addressHelp" />
+                  <label htmlFor="email_address" className="admin-partner__popup-edit-caption">Recipient</label>
+                  <input type="text" placeholder='Enter your recipient' className="form-control goform-input" id="email_address" name="email_address" aria-describedby="addressHelp" />
                 </div>
                 <div className="admin-partner__popup-edit-label col-xl-6 col-lg-6">
                   <label className="admin-partner__popup-edit-caption">From</label>
@@ -370,7 +374,7 @@ const NewMessageModal = ({ handleSent }) => {
               </div>
               <div className="admin-email__reply-btn-wrapper">
                 <button data-bs-dismiss="modal" type="button" className="admin-email__reply-footer-button admin-email__reply-footer-button--outline-green">Cancel</button>
-                <button data-bs-dismiss="modal" type="button" onClick={handleSent} className="admin-email__reply-footer-button admin-email__reply-footer-button--fill-green">Send</button>
+                <button data-bs-dismiss="modal" type="submit" onClick={handleSent} className="admin-email__reply-footer-button admin-email__reply-footer-button--fill-green">Send</button>
               </div>
             </div>
           </div>
