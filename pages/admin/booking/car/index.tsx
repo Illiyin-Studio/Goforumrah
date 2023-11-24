@@ -442,6 +442,9 @@ const BookingSummary = () => {
 interface PartnerListProps {
   id_car_booking: number;
   fullname: string;
+  car_brand: string;
+  model: string;
+  edition: string;
   pickup: string;
   pickup_date_time: string;
   dropoff: string;
@@ -454,6 +457,9 @@ const PartnerList = (props: PartnerListProps) => {
   const {
     id_car_booking,
     fullname,
+    car_brand,
+    model,
+    edition,
     pickup,
     pickup_date_time,
     dropoff,
@@ -476,7 +482,7 @@ const PartnerList = (props: PartnerListProps) => {
     <tr className="admin-booking-car__table-list">
       <td>{no}</td>
       <td className="text-start">{fullname}</td>
-      <td>(Waiting response)</td>
+      <td>{car_brand} {model} {edition}</td>
       <td className="text-start">
         <div className="admin-booking-car__table-list--pickup">
           <p>{pickup}</p>

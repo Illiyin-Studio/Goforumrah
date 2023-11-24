@@ -38,6 +38,9 @@ const BookingCarDetails = (props) => {
       try {
         const { status, data, ok, error } = await callAPI('/admin-car-booking/booking-details', 'POST', { id_car_booking: id_car_booking }, true);
         setCarData(data);
+        data?.booking_details?.status === 2 && setIsComplete(true);
+        data?.booking_details?.status === 4 && setIsSuspended(true);
+        data?.booking_details?.status === 5 && setIsCanceled(true);
         setCarLoading(false);
       } catch (error) {
         setCarError(error);
@@ -372,6 +375,7 @@ const PopupSuspend = ({ carData, handleSuspended }: { carData: any, handleSuspen
 }
 
 const PopupNote = (props) => {
+  const { carData } = props;
   return (
     <div className="modal fade" id="popUpNote" tabIndex={-1} aria-labelledby="popUpNoteLabel" aria-hidden="true">
       <div className="modal-dialog cancelation__modal admin-customer__modal-block">
@@ -379,7 +383,7 @@ const PopupNote = (props) => {
           <div className="admin-booking-hotel__popup-form admin-booking-hotel__popup-form-note">
             <div className="admin-booking-hotel__popup-form-note-header">
               <h5>Note</h5>
-              <textarea name="#" id="#" cols={10} rows={4}>This order is having a little problem, just waiting for approval from superiors</textarea>
+              <textarea name="#" id="#" cols={10} rows={4} disabled={true}>{carData?.booking_details?.admin_note}</textarea>
             </div>
             <div className="admin-booking-hotel__popup-footer">
               <button className='btn btn-sm btn-success' data-bs-dismiss="modal">Cancel</button>
