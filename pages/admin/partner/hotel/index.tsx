@@ -306,7 +306,20 @@ export default function PartnerHotel() {
                 >
                   <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
                 </button>
-                {Array.from({ length: totalPages }, (_, i) => (
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((number) => {
+                  const isCloseToCurrent = number >= currentPage - 2 && number <= currentPage + 2
+                  const hasMoreOnLeft = number !== 1 && number === currentPage - 3
+                  const hasMoreOnRight = number !== totalPages && number === currentPage + 3
+                  const isFirst = number === 1
+                  const isLast = number === totalPages
+
+                  const isVisible = isCloseToCurrent || hasMoreOnLeft || hasMoreOnRight || isFirst || isLast
+
+                  return isVisible && (
+                    <button key={number} onClick={() => !(hasMoreOnLeft || hasMoreOnRight) && setCurrentPage(number)} type="button" className={`pagination__button ${number === currentPage ? 'active' : ''}`} style={{ cursor: hasMoreOnLeft || hasMoreOnRight ? 'default' : 'pointer' }}>{(hasMoreOnLeft || hasMoreOnRight) ? '...' : number}</button>
+                  )
+                })}
+                {/* {Array.from({ length: totalPages }, (_, i) => (
                   <button
                     key={i}
                     type="button"
@@ -315,7 +328,7 @@ export default function PartnerHotel() {
                   >
                     {i + 1}
                   </button>
-                ))}
+                ))} */}
                 <button
                   type="button"
                   className="pagination__button pagination__button--arrow"
