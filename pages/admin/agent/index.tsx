@@ -375,7 +375,7 @@ const CustomerSummary = ({ agentOverview }) => {
 }
 
 interface CustomerListProps {
-  id: number,
+  id_customer: number,
   agency_name: string,
   phone: string,
   email: string,
@@ -384,10 +384,10 @@ interface CustomerListProps {
   total: string,
 }
 const CustomerList = (props: CustomerListProps & { index: number }) => {
-  const { index, id, agency_name, phone, email, total, lastActive, status } = props
+  const { index, id_customer, agency_name, phone, email, total, lastActive, status } = props
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
-  // console.log(props)
+  console.log(props)
 
   return (
     <tr className="admin-agent__table-list">
@@ -433,7 +433,7 @@ const CustomerList = (props: CustomerListProps & { index: number }) => {
           </div>
           <DropdownMenu show={showActionDropdown} setShow={setShowActionDropdown} className="admin-booking-hotel__header-dropdown-menu" style={{ marginTop: 8, marginLeft: -110, width: 155 }}>
             <div className="custom-dropdown-menu__options">
-              <Link href="/admin/agent/details" className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+              <Link href={`/admin/agent/details/${id_customer}`} className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                 <div className="admin-booking-hotel__dropdown-menu-option-details">
                   <SVGIcon src={Icons.Eye} width={20} height={20} className="" />
                   <p>See Details</p>

@@ -15,13 +15,94 @@ import { getCountries, getCountryCallingCode } from 'react-phone-number-input/in
 import countryLabels from 'react-phone-number-input/locale/en.json'
 import { CountryCode } from 'libphonenumber-js/types'
 import PhoneInput from 'react-phone-number-input/input'
-
+import { callAPI } from "@/lib/axiosHelper"
 
 
 ChartJS.register(ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend);
 
+interface AdminCustomerDetailContentProps {
+  personal: any;
+  salesOverview: any;
+}
+
+interface MonthlyOverviewProps {
+  monthlyOverview: any;
+}
 
 export default function AdminCustomerDetail() {
+
+  const router = useRouter()
+  const { id } = router.query
+  console.log(id)
+
+  const [agentSpecificData, setAgentSpecificData] = useState<any>([]);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    const fetchDataAgentDetails = async () => {
+      try {
+        const { status, data, ok, error } = await callAPI('/admin-agent/agent-details', 'POST', { id_agent: id }, true)
+        setIsLoading(false)
+        setAgentSpecificData(data)
+      } catch (err) {
+        console.error(err.message)
+      }
+    }
+
+    // const fetchDataAgentOverview = async () => {
+    //   const { status, data, ok, error } = await callAPI('/admin-agent/statistic', 'GET', {}, true)
+
+    //   console.log('Data Agent Overview', data)
+
+    //   try {
+    //     if (data) {
+    //       setAgentOverview(data)
+    //       setIsLoading(false)
+    //     }
+    //   } catch (err) {
+    //     console.error(err.message)
+    //   }
+    // }
+    // const fetchDataAgentTable = async () => {
+
+    //   const payload = {
+    //     filter: filterType,
+    //     show_per_page: agentOverview?.listed_agent
+    //   }
+
+    //   const { status, data, ok, error } = await callAPI('/admin-agent/data', 'POST', payload, true)
+
+    //   const agentDataResult = data.data;
+
+    //   try {
+    //     if (data) {
+    //       // Temporary (Waiting API Confirmation) 
+    //       const agentDataWithLastActive = agentDataResult?.map(agent => ({
+    //         ...agent,
+    //         lastActive: formatLastActive(agent.updated_at),
+    //       }));
+
+    //       // console.log('last active : ', agentDataWithLastActive)
+    //       setAgentData(agentDataWithLastActive)
+    //       setIsLoading(false)
+    //     }
+    //   } catch (err) {
+    //     console.error(err.message)
+    //   }
+
+    // }
+
+    // fetchDataAgentOverview()
+    // fetchDataAgentTable()
+    fetchDataAgentDetails()
+
+  }, [id])
+
+
+  const personalAgent = agentSpecificData?.personal_info
+  const monthlyAgentOverview = agentSpecificData?.monthly_overview
+  const salesAgentOverview = agentSpecificData?.sales_overview
+
   return (
     <Layout>
       <AdminLayout pageTitle="Agent Details" enableBack={true}>
@@ -30,12 +111,12 @@ export default function AdminCustomerDetail() {
             <div className="admin-agent__details-wrapper row">
               <div className="admin-agent__detail col-xl-8">
                 <div className="admin-agent__detail-wrapper">
-                  <AdminCustomerDetailContent />
+                  <AdminCustomerDetailContent personal={personalAgent} salesOverview={salesAgentOverview} />
                   <DashboardTable />
                 </div>
               </div>
               <div className="admin-agent__content-wrapper col-xl-4">
-                <MonthlyOverview />
+                <MonthlyOverview monthlyOverview={monthlyAgentOverview} />
               </div>
             </div>
           </div>
@@ -88,18 +169,31 @@ export const earningOptions = {
   plugins: {
     legend: { display: false },
     title: { display: false },
-    tooltip: { enabled: false },
+    tooltip: { enabled: true },
   }
 };
 
-const getChartData = () => {
+const getChartData = (salesAgentOverview) => {
   return {
     labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     datasets: [
       {
         fill: true,
         label: "Sales",
-        data: [500, 1100, 500, 3500, 3000, 9000, 8000],
+        data: [
+          salesAgentOverview?.January,
+          salesAgentOverview?.Februaru,
+          salesAgentOverview?.March,
+          salesAgentOverview?.April,
+          salesAgentOverview?.May,
+          salesAgentOverview?.June,
+          salesAgentOverview?.July,
+          salesAgentOverview?.August,
+          salesAgentOverview?.September,
+          salesAgentOverview?.October,
+          salesAgentOverview?.November,
+          salesAgentOverview?.December
+        ],
         borderColor: 'rgba(28, 183, 141, 0.4)',
         borderWidth: 1,
         backgroundColor: (context: ScriptableContext<"line">) => {
@@ -124,7 +218,20 @@ const getChartData = () => {
 
 const labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-const AdminCustomerDetailContent = () => {
+const AdminCustomerDetailContent: React.FC<AdminCustomerDetailContentProps> = ({ personal, salesOverview }) => {
+
+  function formatJoinedDate(inputDate: string | undefined): string {
+    if (!inputDate) {
+      return '';
+    }
+
+    const date = new Date(inputDate);
+    const day = date.getDate();
+    const month = new Intl.DateTimeFormat('en', { month: 'short' }).format(date);
+    const year = date.getFullYear();
+
+    return `${day} ${month} ${year}`;
+  }
 
   return (
     <div className="admin-agent__detail-content">
@@ -134,9 +241,9 @@ const AdminCustomerDetailContent = () => {
           <div className="admin-agent__detail-content__info">
             <div className="admin-agent__detail-content__id-wrapper">
               <div className="admin-agent__detail-content-wrapper">
-                <p className="admin-agent__detail-content__info-id">#5167623623</p>
-                <h5>John Doe</h5>
-                <p className="admin-agent__detail-content__info-gmail">Johndoe@gmail.com</p>
+                <p className="admin-agent__detail-content__info-id">#{personal?.id_customer}</p>
+                <h5>{personal?.fullname}</h5>
+                <p className="admin-agent__detail-content__info-gmail">{personal?.email}</p>
               </div>
               <button type="button" className='button goform-button goform-button--outline-green goform-button--large-text hotel-registration__button-list-item admin-agent__action-button-edit' data-bs-toggle="modal" data-bs-target="#editModal">Edit</button>
             </div>
@@ -145,20 +252,33 @@ const AdminCustomerDetailContent = () => {
                 <div className="admin-agent__detail-content__info-profile-details">
                   <div className="admin-agent__detail-content__info-profile-wrapper--column">
                     <p className="">Status</p>
-                    <div className="admin-partner__table-status admin-partner__table-status--paid admin-agent__data-status-detail">Active</div>
+                    {(personal?.status === 0) && (
+                      <div className="admin-partner__table-status admin-partner__table-status--waiting mx-0">Need Review</div>
+                    )}
+                    {(personal?.status === 1) && (
+                      <div className="admin-partner__table-status admin-partner__table-status--paid mx-0">Active</div>
+                    )}
+                    {(personal?.status === 2) && (
+                      <div className="admin-partner__table-status admin-partner__table-status--ongoing mx-0">Not Active</div>
+                    )}
+                    {(personal?.status === 3) && (
+                      <div className="admin-partner__table-status admin-partner__table-status--canceled mx-0">Declined</div>
+                    )}
                   </div>
                   <div className="admin-agent__detail-content__info-profile-wrapper--column">
                     <p className="">Joined Since</p>
                     <div className="admin-agent__detail-content__info-profile-time">
                       <SVGIcon src={Icons.Calendar} className="admin-agent__detail-header-back--icon" width={16} height={16} color="#1B1B1B" />
-                      <p className="admin-agent__detail-content__info-profile-date">24 Aug 2023</p>
+                      <p className="admin-agent__detail-content__info-profile-date">
+                        {formatJoinedDate(personal?.joined)}
+                      </p>
                     </div>
                   </div>
                   <div className="admin-agent__detail-content__info-profile-wrapper--column">
-                    <p className="">Joined Since</p>
+                    <p className="">Last Active</p>
                     <div className="admin-agent__detail-content__info-profile-time">
                       <SVGIcon src={Icons.CircleTime} className="admin-agent__detail-header-back--icon" width={16} height={16} color="#1B1B1B" />
-                      <p className="admin-agent__detail-content__info-profile-date">24min ago</p>
+                      <p className="admin-agent__detail-content__info-profile-date">{personal?.last_active}</p>
                     </div>
                   </div>
                 </div>
@@ -175,7 +295,7 @@ const AdminCustomerDetailContent = () => {
           </button>
         </div>
         <div style={{ height: 278 }}>
-          <Line options={earningOptions} data={getChartData()} height={200} />
+          <Line options={earningOptions} data={getChartData(salesOverview)} height={200} />
         </div>
       </div>
     </div>
@@ -241,7 +361,10 @@ const DashboardTable = () => {
   )
 }
 
-const MonthlyOverview = () => {
+const MonthlyOverview: React.FC<MonthlyOverviewProps> = ({ monthlyOverview }) => {
+
+  console.log(monthlyOverview)
+
   return (
     <div className="admin-agent__monthly">
       <div className="admin-agent__monthly-action">
@@ -260,28 +383,28 @@ const MonthlyOverview = () => {
           <div className="dashboard__calculate-box">
             <p className="dashboard__calculate-title">Transaction</p>
             <div className="dashboard__calculate-box-content">
-              <p>120.00</p>
+              <p>{monthlyOverview?.transaction}</p>
               <SVGIcon className="dashboard__calculate-box-icon" src={Icons.Money} width={24} height={24} />
             </div>
           </div>
           <div className="dashboard__calculate-box">
             <p className="dashboard__calculate-title">Total Booking</p>
             <div className="dashboard__calculate-box-content">
-              <p>28</p>
+              <p>{monthlyOverview?.total_booking}</p>
               <SVGIcon className="dashboard__calculate-box-icon" src={Icons.Book} width={24} height={24} />
             </div>
           </div>
           <div className="dashboard__calculate-box">
             <p className="dashboard__calculate-title">Complete Booking</p>
             <div className="dashboard__calculate-box-content">
-              <p>200</p>
+              <p>{monthlyOverview?.complete_booking}</p>
               <SVGIcon className="dashboard__calculate-box-icon" src={Icons.BookingComplete} width={24} height={24} />
             </div>
           </div>
           <div className="dashboard__calculate-box">
             <p className="dashboard__calculate-title">Cancelled Booking</p>
             <div className="dashboard__calculate-box-content">
-              <p>50</p>
+              <p>{monthlyOverview?.canceled_booking}</p>
               <SVGIcon className="dashboard__calculate-box-icon" src={Icons.BookingCompleted} width={24} height={24} color="#CA3232" />
             </div>
           </div>
