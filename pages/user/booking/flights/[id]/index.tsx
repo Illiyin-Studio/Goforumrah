@@ -173,7 +173,6 @@ export default function Page({
 
 
     try {
-      // Allow some time for the styles to apply
       await new Promise(resolve => setTimeout(resolve, 100));
 
       const canvas = await html2canvas(componentRef);
@@ -182,7 +181,6 @@ export default function Page({
       componentRef.style.display = 'none';
       componentRef.style.opacity = '0';
       componentRef.style.opacity = 'none';
-
 
       const imgData = canvas.toDataURL('image/png');
 
@@ -209,7 +207,6 @@ export default function Page({
   console.log(tripDetails)
   console.log(destination)
   // console.log(fareBreakdowns)
-
 
   return (
     <Layout>
