@@ -19,11 +19,29 @@ export default function Customer() {
   const [filterStatus, setFilterStatus] = useState<string>('thisYear'); // Current Year
   const [filterType, setFilterType] = useState<number>(4); // Current Year
   const [agents, setAgents] = useState<any>([]);
-
+  const [filteredAgents, setFilteredAgents] = useState<any>([]);
+  const [search, setSearch] = useState<string>('');
   // Pagination Settings
   const itemsPerPage = 8;
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [totalPages, setTotalPages] = useState<number>(1);
+
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = Math.min(startIndex + itemsPerPage, agents?.length);
+
+  // let visibleAgents = agents?.slice(startIndex, endIndex);
+  // console.log(visibleAgents)
+  console.log(filteredAgents)
+  const visibleAgents = filteredAgents?.slice(startIndex, endIndex);
+
+  useEffect(() => {
+    const filteredAgent = async () => {
+      const filteredResults = searchFunction(agents, search);
+      setFilteredAgents(filteredResults);
+    }
+
+    filteredAgent()
+  }, [search, agents])
 
 
   useEffect(() => {
@@ -104,9 +122,36 @@ export default function Customer() {
       }
     }
 
+
     fetchDataAgentTable()
     fetchDataAgentOverview()
   }, [filterStatus, filterType, currentPage])
+
+  const searchFunction = (agents, search) => {
+    console.log('Search query:', search);
+
+    if (!search) {
+      return agents;
+    }
+
+    const normalizedSearch = search.toLowerCase().trim();
+
+    return agents.filter((agent) => {
+      const agentName = agent?.agency_name?.toLowerCase();
+      const agentEmail = agent?.email?.toLowerCase();
+      const agentPhone = agent?.phone?.toLowerCase();
+      const lastActive = agent?.lastActive?.toLowerCase(); // assuming lastActive is a string
+
+      // check if any of the fields contains the normalized search query
+      return (
+        agentName.includes(normalizedSearch) ||
+        agentEmail.includes(normalizedSearch) ||
+        agentPhone.includes(normalizedSearch) ||
+        lastActive.includes(normalizedSearch)
+      );
+    });
+  };
+
 
   // Handle Filter Change
   const handleFilterChange = (selectedType, selectedStatus) => {
@@ -116,12 +161,13 @@ export default function Customer() {
     setCurrentPage(1);
   };
 
+
+  const handleSearchChange = (event) => {
+    console.log(event.target.value)
+    setSearch(event.target.value);
+  };
   // console.log(agents)
 
-  const startIndex = (currentPage - 1) * itemsPerPage;
-  const endIndex = Math.min(startIndex + itemsPerPage, agents?.length);
-
-  const visibleAgents = agents?.slice(startIndex, endIndex);
 
   return (
     <Layout>
@@ -136,7 +182,13 @@ export default function Customer() {
                 <div className="admin-agent__wrapper">
                   <div className="admin-agent__header">
                     <div className="admin-partner__header-search admin-agent__header-search">
-                      <input type="text" className="form-control admin-agent__search-input" placeholder="Search" />
+                      <input
+                        type="text"
+                        className="form-control admin-agent__search-input"
+                        placeholder="Search"
+                        value={search}
+                        onChange={handleSearchChange}
+                      />
                       <SVGIcon src={Icons.Search} width={20} height={20} />
                     </div>
                     <div className="custom-dropdown">
@@ -181,16 +233,14 @@ export default function Customer() {
                         </tr>
                       </thead>
                       <tbody>
-                        {visibleAgents?.length > 0 ? (
-                          visibleAgents.map((agent, index) => (
+                        {visibleAgents?.length ? (
+                          visibleAgents?.map((agent, index) => (
                             <CustomerList {...agent} index={startIndex + index + 1} key={index} />
                           ))
                         ) : (
-                          <tr>
-                            <td colSpan={8} className="text-center">
-                              <div className="empty-data-message mt-5">
-                                Regrettably, there are no available data agents at this moment. Kindly consider checking the current time filter please!
-                              </div>
+                          <tr className="admin-agent__table-list">
+                            <td colSpan={9} className="text-center">
+                              Sorry, No agents found. Try a different search term or criteria for better results.
                             </td>
                           </tr>
                         )}
