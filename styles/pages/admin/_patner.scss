@@ -188,6 +188,20 @@
       transform: translateY(-50%);
     }
   }
+  &__table-option{
+    @include flex(row, center, flex-end);
+
+    &-details{
+      @include flex(row, center);
+      padding: toRem(8) toRem(12);
+      border: toRem(1) solid $neutral-subtle;
+      color: $neutral-primary;
+      font-weight: $font-weight-semibold;
+      gap: toRem(12);
+      border-radius: toRem(8);
+      cursor: pointer;
+    }
+  }
   &__dropdown-menu-option{
     padding: toRem(12) toRem(16);
     color: $green-01;
@@ -1267,6 +1281,13 @@
     padding: toRem(24);
     border-radius: toRem(16);
     background-color: $white;
+
+    &--header{
+      margin-bottom: toRem(24);
+    }
+    &--name{
+      
+    }
   }
   &__fleet-header{
     @include flex(row, center, space-between);

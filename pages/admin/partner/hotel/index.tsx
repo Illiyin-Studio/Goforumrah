@@ -204,7 +204,14 @@ export default function PartnerHotel() {
           <div className="admin-partner">
             <PartnerSummary />
             <div className="admin-partner__wrapper">
-              <div className="custom-dropdown">
+              <div className="admin-partner__table-option">
+                <label className="admin-partner__table-option-details" data-bs-toggle="modal" data-bs-target="#export-modal">
+                    <SVGIcon src={Icons.File} width={20} height={20} className="" />
+                    <p>Import</p>
+                  
+                </label>
+              </div>
+              {/* <div className="custom-dropdown">
                 <div onClick={handleExportShow} className="custom-dropdown-toggle admin-partner__table-dropdown--hotel">
                   <SVGIcon src={Icons.More} width={20} height={20} className="" />
                 </div>
@@ -218,7 +225,7 @@ export default function PartnerHotel() {
                     </label>
                   </div>
                 </DropdownMenu>
-              </div>
+              </div> */}
               <div className="admin-partner__header">
                 <div className="admin-partner__header-split">
                   <div className="admin-partner__header-tab-menu">
