@@ -134,53 +134,56 @@ export default function BookingHotel() {
                       </button>
                     ))}
                   </div>
-                  <div className="admin-booking-hotel__header-separator"></div>
+                  {/* <div className="admin-booking-hotel__header-separator"></div> */}
+                </div>
+                <div className="admin-header-wrapper d-flex gap-4">
                   <div className="admin-header__search">
                     <input value={search} onChange={(e) => setSearch(e.target.value)} type="text" className="form-control" placeholder="Search" />
                     <SVGIcon src={Icons.Search} width={20} height={20} />
                   </div>
-                </div>
-                <div className="custom-dropdown">
-                  <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
-                    <SVGIcon src={Icons.Filter} width={20} height={20} />
-                    <div style={{ whiteSpace: "nowrap" }}>This Month</div>
-                    <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
-                  </div>
-                  <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-booking-hotel__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
-                    <div className="custom-dropdown-menu__options">
-                      <a type="button" onClick={() => {
-                        setFilter(-1)
-                        setShowReviewDropdown(false)
-                      }} className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                        All
-                      </a >
-                      <a type="button" onClick={() => {
-                        setFilter(0)
-                        setShowReviewDropdown(false)
-                      }} className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                        Today
-                      </a >
-                      <a type="button" onClick={() => {
-                        setFilter(1)
-                        setShowReviewDropdown(false)
-                      }} className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                        This Week
-                      </a >
-                      <a type="button" onClick={() => {
-                        setFilter(2)
-                        setShowReviewDropdown(false)
-                      }} className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                        This Month
-                      </a >
-                      <a type="button" onClick={() => {
-                        setFilter(3)
-                        setShowReviewDropdown(false)
-                      }} className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                        This Year
-                      </a >
+                  <div className="custom-dropdown">
+                    <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
+                      <SVGIcon src={Icons.Filter} width={20} height={20} />
+                      <div style={{ whiteSpace: "nowrap" }}>This Month</div>
+                      <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                     </div>
-                  </DropdownMenu>
+                    <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-booking-hotel__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
+                      <div className="custom-dropdown-menu__options">
+                        <a type="button" onClick={() => {
+                          setFilter(-1)
+                          setShowReviewDropdown(false)
+                        }} className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                          All
+                        </a >
+                        <a type="button" onClick={() => {
+                          setFilter(0)
+                          setShowReviewDropdown(false)
+                        }} className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                          Today
+                        </a >
+                        <a type="button" onClick={() => {
+                          setFilter(1)
+                          setShowReviewDropdown(false)
+                        }} className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                          This Week
+                        </a >
+                        <a type="button" onClick={() => {
+                          setFilter(2)
+                          setShowReviewDropdown(false)
+                        }} className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                          This Month
+                        </a >
+                        <a type="button" onClick={() => {
+                          setFilter(3)
+                          setShowReviewDropdown(false)
+                        }} className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                          This Year
+                        </a >
+                      </div>
+                    </DropdownMenu>
+                  </div>
                 </div>
+
               </div>
               <div className="admin-booking-hotel__content">
                 <div className="table-responsive">

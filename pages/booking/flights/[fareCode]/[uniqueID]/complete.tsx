@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useRef } from 'react'
+import React, { Fragment, useState, useRef, useEffect } from 'react'
 import { Icons, Images, Services } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
@@ -8,12 +8,13 @@ import Layout from '@/components/layout'
 import Navbar from '@/components/layout/navbar'
 import BookingHeader from '@/components/pages/booking/header'
 import airlineQatarAirways from '@/assets/images/airline_partner_qatar_airways.png'
-import { callMystiflyAPI, callSkyscannerAPI } from '@/lib/axiosHelper'
+import { callAPI, callMystiflyAPI, callSkyscannerAPI } from '@/lib/axiosHelper'
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next'
 import { useSession } from 'next-auth/react'
 import moment from 'moment'
 import Link from 'next/link'
 import { useReactToPrint } from 'react-to-print';
+import { Data } from '@react-google-maps/api'
 
 
 export const getServerSideProps: GetServerSideProps<{
@@ -57,9 +58,36 @@ export default function Page({
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const { data: session, status } = useSession()
 
+  useEffect(() => {
+
+    const fetchPersonalUser = async () => {
+
+      const payload = {
+        id_customer: session?.user?.id
+      }
+
+      const { data, ok, error } = await callAPI('/customer/personal/show', 'POST', payload, true)
+
+      try {
+        if (data) {
+          setUserPersonal(data)
+        } else {
+          console.log('Data personal not found!')
+        }
+      } catch (err) {
+        console.log(err.message)
+      }
+
+    }
+
+    fetchPersonalUser()
+
+  }, [session?.user?.id])
+
   const itineraries = tripDetails?.TravelItinerary?.Itineraries.length ? tripDetails?.TravelItinerary?.Itineraries[0]?.ItineraryInfo?.ReservationItems : []
-  console.log(itineraries)
-  console.log(session?.user?.name)
+  // console.log(itineraries)
+  // console.log(session?.user)
+  // console.log(session)
 
   const ETicketRef = useRef();
   const handleETicketPrint = useReactToPrint({
@@ -67,6 +95,15 @@ export default function Page({
     documentTitle: `${session?.user?.email}-${uniqueID}`,
   });
   // console.log(airports)
+  // console.log(itineraries)
+
+  const [userPersonal, setUserPersonal] = useState<any>([]);
+  console.log(userPersonal)
+
+  const passengers = tripDetails?.TravelItinerary?.PassengerInfos?.length ? tripDetails?.TravelItinerary?.PassengerInfos : []
+  passengers.map((passenger, index) => (
+    console.log(passenger)
+  ))
 
   return (
     <Layout>
@@ -82,7 +119,7 @@ export default function Page({
                 </div>
                 <div className="booking-hotel__confirmation-top-title">
                   {(session?.user && status === 'authenticated') && (
-                    <p className="booking-hotel__confirmation-top-title--name">Thanks, {session?.user?.name}!</p>
+                    <p className="booking-hotel__confirmation-top-title--name">Thanks, {userPersonal?.title} {userPersonal?.fullname}!</p>
                   )}
                   <h4>Your booking is confirmed.</h4>
                 </div>
@@ -133,32 +170,47 @@ export default function Page({
                   </div>
                   <div className="booking-hotel__invoice-wrapper">
                     <div className="booking-hotel__invoice-header">
-                      <h4 className='booking-hotel__invoice-header-title'><i>Payment Details</i></h4>
+                      <h4 className='booking-hotel__invoice-header-title'><i>Passenger Details</i></h4>
                     </div>
-                    <div className="booking-hotel__invoice-wrapper">
-                      <table className='booking-hotel__invoice-booking'>
-                        <thead>
-                          <tr>
-                            <th>Card Name</th>
-                            <th>Card Number</th>
-                            <th>Card Type</th>
-                            <th>CVV</th>
-                            <th>Expired Date</th>
-                            <th>Total</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td className='booking-hotel__invoice-booking-important'></td>
-                            <td></td>
-                            <td className='booking-hotel__invoice-booking-important'></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
+                    {!!passengers.length && (
+                      <div>
+                        {passengers.map((passenger, index) => (
+                          <div className="booking-hotel__invoice-wrapper" key={index}>
+                            <table className='booking-hotel__invoice-booking'>
+                              <thead>
+                                <tr>
+                                  <th>Name</th>
+                                  <th>Email</th>
+                                  <th>Phone Number</th>
+                                  <th>Passport Number</th>
+                                  <th>Expired Date</th>
+                                  <th>Total</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr key={index}>
+                                  <td className='booking-hotel__invoice-booking-important'>
+                                    {passenger?.Passenger?.PaxName?.PassengerTitle} {passenger?.Passenger?.PaxName?.PassengerFirstName} {passenger?.Passenger?.PaxName?.PassengerLastName}
+                                  </td>
+                                  <td>
+                                    {passenger?.Passenger?.EmailAddress}
+                                  </td>
+                                  <td className='booking-hotel__invoice-booking-important'>
+                                    {passenger?.Passenger?.PhoneNumber}
+                                  </td>
+                                  <td>
+                                    {passenger?.Passenger?.PassportNumber}
+                                  </td>
+                                  <td></td>
+                                  <td></td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
                   </div>
                 </main>
                 <footer className="booking-hotel__invoice-footer">
@@ -185,13 +237,6 @@ export default function Page({
                         <SVGIcon src={Icons.BookingComplete} width={24} height={24} />
                       </div>
                     </div>
-                  </div>
-                  <div className="booking-hotel__invoice-footer-bottom">
-                    <p>
-                      Terms and Conditions apply. Please refer to &nbsp;
-                      <Link href={'https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us'}>
-                      </Link>
-                    </p>
                   </div>
                 </footer>
 

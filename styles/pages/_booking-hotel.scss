@@ -4,7 +4,7 @@
 .booking-hotel {
   background-color: $neutral-light;
 
-  &-agent{
+  &-agent {
     min-height: 100vh;
   }
 
@@ -85,7 +85,7 @@
         font-size: $font-size-base;
         font-weight: $font-weight-bold;
         color: $neutral-primary;
-        @extend .fs-base
+        @extend .fs-base;
       }
 
       @include media-breakpoint-down(xs-3) {
@@ -167,9 +167,9 @@
         }
 
         @include media-breakpoint-down(sm) {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
       }
 
@@ -242,7 +242,6 @@
       min-width: 0;
       width: 100%;
     }
-
   }
 
   &__inner {
@@ -304,7 +303,7 @@
       font-size: $font-size-xl;
       font-weight: $font-weight-bold;
       color: $neutral-primary;
-      @extend .fs-xl
+      @extend .fs-xl;
     }
 
     &-desc {
@@ -325,7 +324,8 @@
     flex-direction: column;
     gap: toRem(16);
 
-    input, textarea {
+    input,
+    textarea {
       padding: toRem(13) toRem(16);
     }
 
@@ -642,7 +642,7 @@
       display: flex;
       gap: toRem(24);
 
-      @include media-breakpoint-down(xs-3){
+      @include media-breakpoint-down(xs-3) {
         flex-direction: column;
       }
     }
@@ -658,15 +658,15 @@
         color: $green-01;
       }
     }
-    &-option{
-      @include flex(row,center);
+    &-option {
+      @include flex(row, center);
       padding: toRem(16) toRem(24);
       gap: toRem(16);
       background: $white;
       border: toRem(1) solid $neutral-input;
       border-radius: toRem(12);
 
-      .form-check-input{
+      .form-check-input {
         position: relative;
         margin: 0;
         width: 20px;
@@ -676,53 +676,53 @@
         padding: 10px;
         transform: unset;
       }
-      &-card{
+      &-card {
         font-size: $font-size-lg;
         font-weight: $font-weight-bold;
         color: $neutral-primary;
       }
-      &-owner{
+      &-owner {
         font-size: $font-size-sm;
         font-weight: $font-weight-base;
         color: $neutral-primary;
       }
     }
-    &-details{
-      @include flex(column,stretch);
+    &-details {
+      @include flex(column, stretch);
       padding: toRem(24);
       gap: toRem(16);
       border: toRem(1) solid $neutral-separator;
       border-radius: toRem(16);
 
-      &-header{
+      &-header {
         display: flex;
         justify-content: space-between;
         gap: toRem(16);
 
-        &-col{
+        &-col {
           display: flex;
           flex-direction: column;
           gap: toRem(4);
         }
-        &-location{
+        &-location {
           display: flex;
           gap: toRem(8);
           font-size: $font-size-base;
           font-weight: $font-weight-base;
           color: $neutral-secondary;
         }
-        &-name{
+        &-name {
           font-size: $font-size-xl;
           font-weight: $font-weight-semibold;
           color: $neutral-primary;
         }
-        &-price{
+        &-price {
           font-size: $font-size-xl;
           font-weight: $font-weight-semibold;
           color: $neutral-secondary;
         }
-      }      
-      &-facilities{
+      }
+      &-facilities {
         display: flex;
         align-items: center;
         gap: toRem(16);
@@ -730,29 +730,29 @@
         font-weight: $font-weight-base;
         color: $neutral-secondary;
 
-        &-box{
+        &-box {
           display: flex;
           align-items: center;
           gap: toRem(12);
         }
 
-        &-dots{
+        &-dots {
           width: toRem(5);
           height: toRem(5);
           border-radius: toRem(100);
           background: $neutral-input;
         }
       }
-      &-guest{
+      &-guest {
         display: flex;
         gap: toRem(12);
 
-        &-label{
+        &-label {
           font-size: $font-size-base;
           font-weight: $font-weight-base;
           color: $neutral-subtle;
         }
-        &-name{
+        &-name {
           font-size: $font-size-base;
           font-weight: $font-weight-semibold;
           color: $neutral-primary;
@@ -761,7 +761,7 @@
     }
   }
 
-  &__complete{
+  &__complete {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -821,7 +821,7 @@
         gap: toRem(12);
         width: 100%;
 
-        &>*{
+        & > * {
           width: 100%;
         }
       }
@@ -845,8 +845,8 @@
         img {
           width: 100% !important;
         }
+      }
     }
-  }
 
     &-top {
       display: flex;
@@ -947,7 +947,7 @@
           color: $warning-main;
         }
 
-        &-brand{
+        &-brand {
           display: flex;
           align-items: center;
           gap: toRem(8);
@@ -955,7 +955,7 @@
           color: $neutral-primary;
           @extend .fs-lg;
 
-          &-image{
+          &-image {
             border-radius: toRem(100);
           }
         }
@@ -1041,44 +1041,44 @@
       }
     }
 
-    &-preview{
+    &-preview {
       display: flex;
-      flex-direction: column;            
+      flex-direction: column;
       gap: 16px;
 
-      &__booking{
+      &__booking {
         display: flex;
         align-items: flex-start;
         gap: toRem(16);
-      
-        &-image{
+
+        &-image {
           object-fit: cover;
           min-width: toRem(71);
           border-radius: toRem(4);
         }
-      
-        &-desc{
+
+        &-desc {
           display: flex;
           flex-direction: column;
           align-items: flex-start;
-          gap: toRem(8);        
+          gap: toRem(8);
         }
-      
-        &-tag{
+
+        &-tag {
           font-size: $font-size-sm;
           font-weight: $font-size-base;
           color: $neutral-subtle;
           @extend .fs-sm;
         }
-      
-        &-name{
+
+        &-name {
           font-size: $font-size-base;
           font-weight: $font-weight-bold;
           color: $neutral-primary;
           @extend .fs-base;
         }
-      
-        &-date{
+
+        &-date {
           display: flex;
           align-items: center;
           gap: toRem(12);
@@ -1086,8 +1086,8 @@
           font-weight: $font-weight-base;
           color: $neutral-secondary;
           @extend .fs-base;
-      
-          &--dots{
+
+          &--dots {
             width: toRem(5);
             height: toRem(5);
             background: $neutral-input;
@@ -1139,10 +1139,10 @@
   }
 
   &__invoice-container {
-      display: flex;
-      flex-direction: column;
-      gap: toRem(16);
-      min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: toRem(16);
+    min-height: 100vh;
   }
 
   &__invoice-wrapper {
@@ -1163,14 +1163,14 @@
     }
 
     &--customer {
-      display:flex;
+      display: flex;
       justify-content: space-around;
-    
+
       span {
-          font-weight: $font-weight-semibold;
-          color: $neutral-primary;
-          font-size: $font-size-xl;
-        }
+        font-weight: $font-weight-semibold;
+        color: $neutral-primary;
+        font-size: $font-size-xl;
+      }
     }
 
     &--top {
@@ -1181,7 +1181,7 @@
 
     &--includes {
       display: grid;
-      grid-template-columns: repeat(2,1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: toRem(32);
 
       &-item {
@@ -1192,45 +1192,41 @@
 
       @include media-breakpoint-down(sm) {
         display: grid;
-        grid-template-columns: repeat(1,1fr);
+        grid-template-columns: repeat(1, 1fr);
         gap: toRem(32);
       }
     }
 
-      span {
-        font-weight: $font-weight-semibold;
-        color: $neutral-primary;
-        font-size: $font-size-xl;
-      }
-
+    span {
+      font-weight: $font-weight-semibold;
+      color: $neutral-primary;
+      font-size: $font-size-xl;
+    }
   }
 
+  &__invoice-booking {
+    thead {
+      border-bottom: toRem(1) solid $neutral-separator;
+    }
 
-    &__invoice-booking {
+    th {
+      font-size: toRem(14);
+      padding: toRem(16);
+    }
 
-      thead {
-        border-bottom: toRem(1) solid $neutral-separator;
-      }
-
-      th {
-        font-size: toRem(14);
-        padding: toRem(16);
-      }
-
-      td {
-        font-size: toRem(20);
-        color: $neutral-primary;
-        padding: toRem(16);
-        font-weight: $font-weight-base;
-      }
+    td {
+      font-size: toRem(20);
+      color: $neutral-primary;
+      padding: toRem(16);
+      font-weight: $font-weight-base;
+    }
   }
 
   &__invoice-booking-important {
+    font-size: $font-size-sm;
     font-weight: $font-weight-semibold;
     font-style: italic;
   }
-
-  
 
   &__invoice-top-header {
     display: flex;
@@ -1247,7 +1243,6 @@
       flex-direction: row !important;
       gap: toRem(8);
     }
-
   }
 
   &__invoice-top-header-label {
@@ -1272,7 +1267,7 @@
 
     .react-svg {
       svg {
-        color: $green-01 !important
+        color: $green-01 !important;
       }
     }
   }
@@ -1285,7 +1280,6 @@
     &--date {
       font-size: $h4-font-size !important;
     }
-
   }
 
   &__invoice-top-header-star {
@@ -1329,15 +1323,14 @@
     justify-content: space-between;
     margin-top: auto;
     border-top: toRem(1) solid $neutral-separator;
-
   }
 
   &__invoice-footer-top {
-      display: flex;
-      justify-content: space-between;
-      margin-top: auto;
-      border-top: toRem(1) solid $neutral-separator;
-      padding: toRem(24);
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+    border-top: toRem(1) solid $neutral-separator;
+    padding: toRem(24);
   }
 
   &__invoice-footer-item {
@@ -1377,18 +1370,16 @@
       font-weight: $font-weight-semibold !important;
     }
   }
-
 }
 
-
-@media screen { 
+@media screen {
   #bookingHotelInvoice,
   #bookingHotelPaymentInvoice {
-      opacity: 0;
-      position: absolute;
-      pointer-events: none;
-      overflow: hidden;
-      left: 0;
-      z-index: -1;
+    opacity: 0;
+    position: absolute;
+    pointer-events: none;
+    overflow: hidden;
+    left: 0;
+    z-index: -1;
   }
 }
