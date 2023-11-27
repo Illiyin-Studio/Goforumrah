@@ -27,18 +27,18 @@ export default function Dashboard({ propertyHotel }) {
   //For Tabs
   const [tabs, setTabs] = useState({
     'Departure': [
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: 'Payment Needed', statusNumber:'0'},
     ],
     'Arrival': [
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', buttonCheck: "Check-in", price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', buttonCheck: "Check-in", price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super', statusNumber : '0'},
     ],
     'StayOver': [
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', buttonCheck: "Check-out", date: '31 October', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super', price: '$100.00', status: '0' },
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', buttonCheck: "Check-out", date: '31 October', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super', price: '$100.00', status: 'Confirmed', statusNumber : '0'},
     ],
   });
   const [latestBooking, setLatestBooking] = useState({
     'data': [
-      { CustomerName: 'Guy Hawkins', night: '1 Nights', room: '5 Bedroom', checkin: '8 Dec 2021', checkout: '9 Dec 2021', status: 'Confirmed' },
+      { CustomerId: '#12029283', CustomerName: 'Guy Hawkins', night: '1 Nights', room: '5 Bedroom', checkin: '8 Dec 2021', checkout: '9 Dec 2021', status: 'Confirmed', statusNumber : '0'},
     ]
   });
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
@@ -78,11 +78,12 @@ export default function Dashboard({ propertyHotel }) {
   const [departureDataLength, setDepartureDataLength] = useState()
   const [arrivalDataLength, setArrivalDataLength] = useState()
   const [stayoverDataLength, setStayoverDataLength] = useState()
-  const [filteredData, setFilteredData] = useState('Today')
+  const [filteredData, setFilteredData] = useState('This Month')
 
-  console.log(propertyHotel)
+  // console.log(propertyHotel)
   const lastIndex = propertyHotel.length - 1;
-  const id_hotel = propertyHotel[lastIndex];
+  const dataHotel = propertyHotel[lastIndex];
+  const id_hotel = dataHotel?.id_hotel;
   // console.log('last index  : ', id_hotel)
   console.log('Id Hotel : ', id_hotel)
   const [currentPage, setCurrentPage] = useState(1)
@@ -105,112 +106,110 @@ export default function Dashboard({ propertyHotel }) {
       const payload = {
         id_hotel: id_hotel,
         reservation_type: null,
-        date_from: "2023-01-01",
-        date_to: "2023-12-31",
+        date_from: null,
+        date_to: null,
         search: null
       }
 
       try {
-        const { status, data, ok, error } = await callAPI('/hotel-business-reservation/show', 'POST', payload, true)
-        if (data) {
-          setDepartureDataLength(data.length)   // set departure data length
-          setArrivalDataLength(data.length)     // set arrival data length
-          setStayoverDataLength(data.length)    // set stayover data length
-          const fetchData = async () => {
+        const fetchData = async () => {
+          console.log("id_hotel ", id_hotel);
+          try {
+            let filterStartDate, filterEndDate;
 
-            try {
-              let filterStartDate, filterEndDate;
-
-              if (filteredData === "This Week") {
-                filterStartDate = moment().startOf('week').format('YYYY-MM-DD');
-                filterEndDate = moment().endOf('week').format('YYYY-MM-DD');
-              } else if (filteredData === "This Month") {
-                filterStartDate = moment().startOf('month').format('YYYY-MM-DD');
-                filterEndDate = moment().endOf('month').format('YYYY-MM-DD');
-              } else if (filteredData === "This Year") {
-                filterStartDate = moment().startOf('year').format('YYYY-MM-DD');
-                filterEndDate = moment().endOf('year').format('YYYY-MM-DD');
-              } else {
-                filterStartDate = moment().format('YYYY-MM-DD')
-                filterEndDate = moment().format('YYYY-MM-DD')
-              }
-
-              const { status: statusDeparture, data: dataDeparture, ok: okDeparture, error: errorDeparture } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': 1, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
-              const { status: statusArrival, data: dataArrival, ok: okArrival, error: errorArrival } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': 2, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
-              const { status: statusStayover, data: dataStayover, ok: okStayover, error: errorStayover } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': 3, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
-              const { status: statusLatest, data: dataLatest, ok: okLatest, error: errorLatest } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': null, 'date_from': null, 'date_to': null }, true)
-
-
-              if (dataDeparture && dataArrival && dataStayover) {
-                setDepartureDataLength(dataDeparture.length)   // set departure data length
-                setArrivalDataLength(dataArrival.length)   // set departure data length
-                setStayoverDataLength(dataStayover.length)   // set departure data length
-                // Update the tabs object with the fetched data
-
-                const updatedTabs = {
-                  'Departure': dataDeparture.map(item => ({
-                    CustomerId: `${item?.id_hotel_booking}`,
-                    night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
-                    CustomerName: item?.guest_fullname,
-                    room: item?.room_type,
-                    date: formatDateMonth(item?.reservation_book_date),
-                    arrivalDate: formatDateRange(item?.checkin, item?.checkout),
-                    arrivalDesc: `Arrival : ${formatArrivalTime(item?.arrival_checkin)} - ${formatArrivalTime(item?.arrival_checkout)}`,
-                    price: `$ ${item?.price_amount}`,
-                    status: bookingStatus[item?.status] || 'Unknown'
-                  })),
-                  'Arrival': dataArrival.map(item => ({
-                    CustomerId: `${item?.id_hotel_booking}`,
-                    night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
-                    CustomerName: item?.guest_fullname,
-                    room: item?.room_type,
-                    roomType: item?.room_type,
-                    date: formatDateMonth(item?.reservation_book_date),
-                    arrivalDate: formatDateRange(item?.checkin, item?.checkout),
-                    arrivalDesc: `Arrival : ${formatArrivalTime(item?.arrival_checkin)} - ${formatArrivalTime(item?.arrival_checkout)}`,
-                    price: `$ ${item?.price_amount}`,
-                    status: bookingStatus[item?.status] || 'Unknown',
-                    buttonCheck: "Check-in",
-                  })),
-                  'StayOver': dataStayover.map(item => ({
-                    CustomerId: `${item?.id_hotel_booking}`,
-                    night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
-                    CustomerName: item?.guest_fullname,
-                    room: item?.room_type,
-                    roomType: item?.room_type,
-                    date: formatDateMonth(item?.reservation_book_date),
-                    arrivalDate: formatDateRange(item?.checkin, item?.checkout),
-                    arrivalDesc: `Arrival : ${formatArrivalTime(item?.arrival_checkin)} - ${formatArrivalTime(item?.arrival_checkout)}`,
-                    price: `$ ${item?.price_amount}`,
-                    status: bookingStatus[item?.status] || 'Unknown',
-                    buttonCheck: "Check-out",
-                  })),
-                };
-
-                const updatedLatestBooking = {
-                  'data': dataLatest.map(item => ({
-                    CustomerName: item?.guest_fullname,
-                    night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
-                    room: item?.room_type,
-                    checkin: formatDateString(item?.checkin),
-                    checkout: formatDateString(item?.checkout),
-                    status: bookingStatus[item?.status] || 'Unknown'
-                  }))
-                    .slice(0, 5)
-                };
-
-                setTabs(updatedTabs); // Set the updated tabs object
-                setLatestBooking(updatedLatestBooking); // Set the updated latest booking object
-              };
-              setLoading(false);
-            } catch (error) {
-              setError(error);
-              setLoading(false);
-              console.log(error)
+            if (filteredData === "This Week") {
+              filterStartDate = moment().startOf('week').format('YYYY-MM-DD');
+              filterEndDate = moment().endOf('week').format('YYYY-MM-DD');
+            } else if (filteredData === "This Month") {
+              filterStartDate = moment().startOf('month').format('YYYY-MM-DD');
+              filterEndDate = moment().endOf('month').format('YYYY-MM-DD');
+            } else if (filteredData === "This Year") {
+              filterStartDate = moment().startOf('year').format('YYYY-MM-DD');
+              filterEndDate = moment().endOf('year').format('YYYY-MM-DD');
+            } else {
+              filterStartDate = moment().format('YYYY-MM-DD')
+              filterEndDate = moment().format('YYYY-MM-DD')
             }
-          };
-          fetchData();
+
+            const { status: statusDeparture, data: dataDeparture, ok: okDeparture, error: errorDeparture } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': 1, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
+            const { status: statusArrival, data: dataArrival, ok: okArrival, error: errorArrival } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': 2, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
+            const { status: statusStayover, data: dataStayover, ok: okStayover, error: errorStayover } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': 3, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
+            const { status: statusLatest, data: dataLatest, ok: okLatest, error: errorLatest } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': null, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
+
+            if (dataDeparture && dataArrival && dataStayover) {
+              setDepartureDataLength(dataDeparture.length)   // set departure data length
+              setArrivalDataLength(dataArrival.length)   // set departure data length
+              setStayoverDataLength(dataStayover.length)   // set departure data length
+              // Update the tabs object with the fetched data
+
+              const updatedTabs = {
+                'Departure': dataDeparture.map(item => ({
+                  CustomerId: `${item?.id_hotel_booking}`,
+                  night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
+                  CustomerName: item?.guest_fullname,
+                  room: item?.room_type,
+                  date: formatDateMonth(item?.reservation_book_date),
+                  arrivalDate: formatDateRange(item?.checkin, item?.checkout),
+                  arrivalDesc: `Arrival : ${formatArrivalTime(item?.arrival_checkin)} - ${formatArrivalTime(item?.arrival_checkout)}`,
+                  price: `$${item?.price_amount}`,
+                  status: bookingStatus[item?.status] || 'Unknown',
+                  statusNumber: item?.status
+                })),
+                'Arrival': dataArrival.map(item => ({
+                  CustomerId: `${item?.id_hotel_booking}`,
+                  night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
+                  CustomerName: item?.guest_fullname,
+                  room: item?.room_type,
+                  roomType: item?.room_type,
+                  date: formatDateMonth(item?.reservation_book_date),
+                  arrivalDate: formatDateRange(item?.checkin, item?.checkout),
+                  arrivalDesc: `Arrival : ${formatArrivalTime(item?.arrival_checkin)} - ${formatArrivalTime(item?.arrival_checkout)}`,
+                  price: `$${item?.price_amount}`,
+                  status: bookingStatus[item?.status] || 'Unknown',
+                  buttonCheck: "Check-in",
+                  statusNumber: item?.status
+                })),
+                'StayOver': dataStayover.map(item => ({
+                  CustomerId: `${item?.id_hotel_booking}`,
+                  night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
+                  CustomerName: item?.guest_fullname,
+                  room: item?.room_type,
+                  roomType: item?.room_type,
+                  date: formatDateMonth(item?.reservation_book_date),
+                  arrivalDate: formatDateRange(item?.checkin, item?.checkout),
+                  arrivalDesc: `Arrival : ${formatArrivalTime(item?.arrival_checkin)} - ${formatArrivalTime(item?.arrival_checkout)}`,
+                  price: `$${item?.price_amount}`,
+                  status: bookingStatus[item?.status] || 'Unknown',
+                  buttonCheck: "Check-out",
+                  statusNumber: item?.status
+                })),
+              };
+
+              const updatedLatestBooking = {
+                'data': dataLatest.map(item => ({
+                  CustomerId: item?.id_hotel_booking,
+                  CustomerName: item?.guest_fullname,
+                  night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
+                  room: item?.room_type,
+                  checkin: formatDateString(item?.checkin),
+                  checkout: formatDateString(item?.checkout),
+                  status: bookingStatus[item?.status] || 'Unknown',
+                  statusNumber: item?.status
+                }))
+                  .slice(0, 5)
+              };
+
+              setTabs(updatedTabs); // Set the updated tabs object
+              setLatestBooking(updatedLatestBooking); // Set the updated latest booking object
+            };
+            setLoading(false);
+          } catch (error) {
+            setError(error);
+            setLoading(false);
+            console.log(error)
+          }
         };
+        fetchData();
       } catch (error) {
         setError(error);
         setLoading(false);
@@ -226,7 +225,8 @@ export default function Dashboard({ propertyHotel }) {
 
   const currentFilteredBlogs = tabs[selectedTab].slice(indexOfFirstPost, indexOfLastPost)
 
-  console.log('Data : ', latestBooking);
+  console.log('Data Tabs : ', tabs);
+  console.log('Data Latest Booking : ', latestBooking);
 
   if (loading) {
     return <LoadingOverlay />
