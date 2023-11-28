@@ -68,6 +68,7 @@ export default function AdminCustomerDetail() {
   const personalAgent = agentSpecificData?.personal_info
   const monthlyAgentOverview = agentSpecificData?.monthly_overview
   const salesAgentOverview = agentSpecificData?.sales_overview
+  // console.log(agentSpecificData)
 
   return (
     <Layout>
@@ -305,7 +306,7 @@ const DashboardTable = (props: BookingAgentTableProps) => {
   };
 
   const handleShowLess = () => {
-    setDisplayedData(6); // Ubah sesuai jumlah awal yang ingin ditampilkan
+    setDisplayedData(6); 
     setShowAllData(false);
   };
 
@@ -324,54 +325,65 @@ const DashboardTable = (props: BookingAgentTableProps) => {
             </tr>
           </thead>
           <tbody>
-            {bookingData.slice(0, displayedData).map((booking, index) => {
-              const { fullname, booking_type, checkin, status } = booking;
-              return (
-                <tr key={index} className="admin-agent__data-list">
-                  <td>{index < 9 ? 0 + (index + 1) : index + 1}</td>
-                  <td>
-                    <div className="admin-customer__table-name">
-                      {fullname}
-                    </div>
-                  </td>
-                  <td>{booking_type}</td>
-                  <td>
-                    <div className="admin-agent__table-list--icon">
-                      <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />
-                      {formatCheckInDate(checkin)}
-                    </div>
-                  </td>
-                  <td>
-                    {(status === 0) && (
-                      <div className="admin-agent__data-status admin-agent__data-status--waiting">Waiting</div>
-                    )}
-                  </td>
-                  <td>
-                    <div className="admin-agent__data-list--center">
-                      <Link href="#" className="dashboard__data-link">Details</Link>
-                    </div>
-                  </td>
-                </tr>
-              );
-            })}
+            {bookingData?.length > 0 ? (
+              bookingData.slice(0, displayedData).map((booking, index) => {
+                const { fullname, booking_type, checkin, status } = booking;
+                return (
+                  <tr key={index} className="admin-agent__data-list">
+                    <td>{index < 9 ? 0 + (index + 1) : index + 1}</td>
+                    <td>
+                      <div className="admin-customer__table-name">
+                        {fullname}
+                      </div>
+                    </td>
+                    <td>{booking_type}</td>
+                    <td>
+                      <div className="admin-agent__table-list--icon">
+                        <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />
+                        {formatCheckInDate(checkin)}
+                      </div>
+                    </td>
+                    <td>
+                      {(status === 0) && (
+                        <div className="admin-agent__data-status admin-agent__data-status--waiting">Waiting</div>
+                      )}
+                    </td>
+                    <td>
+                      <div className="admin-agent__data-list--center">
+                        <Link href="#" className="dashboard__data-link">Details</Link>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })
+            ) : (
+              <tr className="admin-agent__table-list">
+                <td colSpan={6} className="text-center">
+                  Regrettably, there is no booking data available at this time                </td>
+              </tr>
+            )
+            }
             <tr>
-              <td colSpan={6} className="admin-agent__data-list--center">
-                {showAllData ? (
-                  <a type="button"
-                    className="hotel-details__desc-left-description--button mt-4"
-                    onClick={handleShowLess}>
-                    Show Less
-                  </a>
-                ) : (
-                  <a type="button"
-                    className="hotel-details__desc-left-description--button mt-4"
-                    onClick={handleLoadMore}
-                  >
-                    Show More
-                  </a>
-                )}
+              {bookingData.length > 0 && (
+                <td colSpan={6} className="admin-agent__data-list--center">
+                  {showAllData ? (
+                    <a type="button"
+                      className="hotel-details__desc-left-description--button mt-4"
+                      onClick={handleShowLess}>
+                      Show Less
+                    </a>
+                  ) : (
+                    <a type="button"
+                      className="hotel-details__desc-left-description--button mt-4"
+                      onClick={handleLoadMore}
+                    >
+                      Show More
+                    </a>
+                  )}
 
-              </td>
+                </td>
+              )}
+
             </tr>
           </tbody>
         </table>
