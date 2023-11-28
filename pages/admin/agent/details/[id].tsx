@@ -1,7 +1,7 @@
 import Layout from "@/components/layout"
 import Navbar from "@/components/layout/navbar"
 import AdminLayout from "@/components/admin/layout"
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect, useRef, Fragment } from "react"
 import { useRouter } from "next/router"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
@@ -16,24 +16,30 @@ import countryLabels from 'react-phone-number-input/locale/en.json'
 import { CountryCode } from 'libphonenumber-js/types'
 import PhoneInput from 'react-phone-number-input/input'
 import { callAPI } from "@/lib/axiosHelper"
+import LoadingOverlay from "@/components/loadingOverlay"
+
 
 
 ChartJS.register(ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend);
 
-interface AdminCustomerDetailContentProps {
+interface AdminAgentDetailContentProps {
   personal: any;
   salesOverview: any;
 }
 
-interface MonthlyOverviewProps {
+interface MonthlyAgentOverviewProps {
   monthlyOverview: any;
+}
+
+interface BookingAgentTableProps {
+  bookingData: any;
 }
 
 export default function AdminCustomerDetail() {
 
   const router = useRouter()
   const { id } = router.query
-  console.log(id)
+  // console.log(id)
 
   const [agentSpecificData, setAgentSpecificData] = useState<any>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -42,63 +48,23 @@ export default function AdminCustomerDetail() {
     const fetchDataAgentDetails = async () => {
       try {
         const { status, data, ok, error } = await callAPI('/admin-agent/agent-details', 'POST', { id_agent: id }, true)
-        setIsLoading(false)
-        setAgentSpecificData(data)
+        if (ok) {
+          // console.log(data)
+          setIsLoading(false);
+          setAgentSpecificData(data);
+        } else {
+          console.error('Failed to fetch agent details:', error);
+        }
       } catch (err) {
-        console.error(err.message)
+        console.error('Error:', err.message);
       }
     }
 
-    // const fetchDataAgentOverview = async () => {
-    //   const { status, data, ok, error } = await callAPI('/admin-agent/statistic', 'GET', {}, true)
-
-    //   console.log('Data Agent Overview', data)
-
-    //   try {
-    //     if (data) {
-    //       setAgentOverview(data)
-    //       setIsLoading(false)
-    //     }
-    //   } catch (err) {
-    //     console.error(err.message)
-    //   }
-    // }
-    // const fetchDataAgentTable = async () => {
-
-    //   const payload = {
-    //     filter: filterType,
-    //     show_per_page: agentOverview?.listed_agent
-    //   }
-
-    //   const { status, data, ok, error } = await callAPI('/admin-agent/data', 'POST', payload, true)
-
-    //   const agentDataResult = data.data;
-
-    //   try {
-    //     if (data) {
-    //       // Temporary (Waiting API Confirmation) 
-    //       const agentDataWithLastActive = agentDataResult?.map(agent => ({
-    //         ...agent,
-    //         lastActive: formatLastActive(agent.updated_at),
-    //       }));
-
-    //       // console.log('last active : ', agentDataWithLastActive)
-    //       setAgentData(agentDataWithLastActive)
-    //       setIsLoading(false)
-    //     }
-    //   } catch (err) {
-    //     console.error(err.message)
-    //   }
-
-    // }
-
-    // fetchDataAgentOverview()
-    // fetchDataAgentTable()
-    fetchDataAgentDetails()
-
-  }, [id])
+    fetchDataAgentDetails();
+  }, [id]);
 
 
+  const bookingAgent = agentSpecificData?.booking_data
   const personalAgent = agentSpecificData?.personal_info
   const monthlyAgentOverview = agentSpecificData?.monthly_overview
   const salesAgentOverview = agentSpecificData?.sales_overview
@@ -106,25 +72,30 @@ export default function AdminCustomerDetail() {
   return (
     <Layout>
       <AdminLayout pageTitle="Agent Details" enableBack={true}>
-        <div className="admin-agent">
-          <div className="container">
-            <div className="admin-agent__details-wrapper row">
-              <div className="admin-agent__detail col-xl-8">
-                <div className="admin-agent__detail-wrapper">
-                  <AdminCustomerDetailContent personal={personalAgent} salesOverview={salesAgentOverview} />
-                  <DashboardTable />
+        {isLoading ? (
+          <LoadingOverlay />
+        ) : (
+          <div className="admin-agent">
+            <div className="container">
+              <div className="admin-agent__details-wrapper row">
+                <div className="admin-agent__detail col-xl-8">
+                  <div className="admin-agent__detail-wrapper">
+                    <AdminCustomerDetailContent personal={personalAgent} salesOverview={salesAgentOverview} />
+                    <DashboardTable bookingData={bookingAgent} />
+                  </div>
+                </div>
+                <div className="admin-agent__content-wrapper col-xl-4">
+                  <MonthlyOverview monthlyOverview={monthlyAgentOverview} />
                 </div>
               </div>
-              <div className="admin-agent__content-wrapper col-xl-4">
-                <MonthlyOverview monthlyOverview={monthlyAgentOverview} />
-              </div>
             </div>
+            <EditModal />
+            <BlockModal />
           </div>
-          <EditModal />
-          <BlockModal />
-        </div>
+        )}
+
       </AdminLayout>
-    </Layout>
+    </Layout >
   )
 }
 
@@ -218,9 +189,15 @@ const getChartData = (salesAgentOverview) => {
 
 const labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-const AdminCustomerDetailContent: React.FC<AdminCustomerDetailContentProps> = ({ personal, salesOverview }) => {
+const AdminCustomerDetailContent = (props: AdminAgentDetailContentProps) => {
+
+  const { personal, salesOverview } = props
+  // console.log(props)
+  // console.log('Personal Data : ', personal)
+  // console.log('Sales Overview Data : ', salesOverview)
 
   function formatJoinedDate(inputDate: string | undefined): string {
+
     if (!inputDate) {
       return '';
     }
@@ -302,16 +279,36 @@ const AdminCustomerDetailContent: React.FC<AdminCustomerDetailContentProps> = ({
   )
 }
 
-const DashboardTable = () => {
-  const data = [
-    { id: '11045211312', type: 'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
-    { id: '11045211312', type: 'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
-    { id: '11045211312', type: 'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
-    { id: '11045211312', type: 'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
-    { id: '11045211312', type: 'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
-    { id: '11045211312', type: 'Hotel', name: 'Sheraton Hotel', date: '12 / 06 / 22', status: 'Waiting', total: '$120.00' },
+const DashboardTable = (props: BookingAgentTableProps) => {
 
-  ]
+  const { bookingData } = props
+  const [displayedData, setDisplayedData] = useState<number>(6);
+  const [showAllData, setShowAllData] = useState<boolean>(false);
+
+  function formatCheckInDate(inputDate: string | undefined): string {
+
+    if (!inputDate) {
+      return '';
+    }
+
+    const date = new Date(inputDate);
+    const day = date.getDate();
+    const month = new Intl.DateTimeFormat('en', { month: 'numeric' }).format(date);
+    const year = date.getFullYear();
+
+    return `${day} / ${month} / ${year}`;
+  }
+
+  const handleLoadMore = () => {
+    setDisplayedData(prevDisplayedData => prevDisplayedData + 6);
+    setShowAllData(true);
+  };
+
+  const handleShowLess = () => {
+    setDisplayedData(6); // Ubah sesuai jumlah awal yang ingin ditampilkan
+    setShowAllData(false);
+  };
+
   return (
     <div className="admin-agent__data">
       <div className="table-responsive">
@@ -327,33 +324,55 @@ const DashboardTable = () => {
             </tr>
           </thead>
           <tbody>
-            {data.map((d, index) => (
-              <tr key={index} className="admin-agent__data-list">
-                <td>0{index + 1}</td>
-                <td>
-                  <div className="admin-customer__table-name">
-                    {d.name}
-                  </div>
-                </td>
-                <td>{d.type}</td>
-                <td>
-                  <div className="admin-agent__table-list--icon">
-                    <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />
-                    {d.date}
-                  </div>
-                </td>
-                <td>
-                  {(d.status === "Waiting") && (
-                    <div className="admin-agent__data-status admin-agent__data-status--waiting">Waiting</div>
-                  )}
-                </td>
-                <td>
-                  <div className="admin-agent__data-list--center">
-                    <Link href="#" className="dashboard__data-link">Details</Link>
-                  </div>
-                </td>
-              </tr>
-            ))}
+            {bookingData.slice(0, displayedData).map((booking, index) => {
+              const { fullname, booking_type, checkin, status } = booking;
+              return (
+                <tr key={index} className="admin-agent__data-list">
+                  <td>{index < 9 ? 0 + (index + 1) : index + 1}</td>
+                  <td>
+                    <div className="admin-customer__table-name">
+                      {fullname}
+                    </div>
+                  </td>
+                  <td>{booking_type}</td>
+                  <td>
+                    <div className="admin-agent__table-list--icon">
+                      <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />
+                      {formatCheckInDate(checkin)}
+                    </div>
+                  </td>
+                  <td>
+                    {(status === 0) && (
+                      <div className="admin-agent__data-status admin-agent__data-status--waiting">Waiting</div>
+                    )}
+                  </td>
+                  <td>
+                    <div className="admin-agent__data-list--center">
+                      <Link href="#" className="dashboard__data-link">Details</Link>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+            <tr>
+              <td colSpan={6} className="admin-agent__data-list--center">
+                {showAllData ? (
+                  <a type="button"
+                    className="hotel-details__desc-left-description--button mt-4"
+                    onClick={handleShowLess}>
+                    Show Less
+                  </a>
+                ) : (
+                  <a type="button"
+                    className="hotel-details__desc-left-description--button mt-4"
+                    onClick={handleLoadMore}
+                  >
+                    Show More
+                  </a>
+                )}
+
+              </td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -361,9 +380,24 @@ const DashboardTable = () => {
   )
 }
 
-const MonthlyOverview: React.FC<MonthlyOverviewProps> = ({ monthlyOverview }) => {
+const MonthlyOverview = (props: MonthlyAgentOverviewProps) => {
 
-  console.log(monthlyOverview)
+  const { monthlyOverview } = props
+
+  const formatCurrency = (value) => {
+    if (value === undefined || value === null) {
+      return '';
+    }
+
+    // Format USD
+    const formattedValue = new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      minimumFractionDigits: 2,
+    }).format(value);
+
+    return formattedValue;
+  };
 
   return (
     <div className="admin-agent__monthly">
@@ -383,7 +417,7 @@ const MonthlyOverview: React.FC<MonthlyOverviewProps> = ({ monthlyOverview }) =>
           <div className="dashboard__calculate-box">
             <p className="dashboard__calculate-title">Transaction</p>
             <div className="dashboard__calculate-box-content">
-              <p>{monthlyOverview?.transaction}</p>
+              <p>{formatCurrency(monthlyOverview?.transaction)}</p>
               <SVGIcon className="dashboard__calculate-box-icon" src={Icons.Money} width={24} height={24} />
             </div>
           </div>
