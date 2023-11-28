@@ -10,7 +10,7 @@ export default function InsuranceDocumentUpload() {
   return (
     <Layout>
       <div className="business-profile">
-        <Navbar showHelp={false} hideAuthButtons={true} />
+        <Navbar showHelp={false} showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
         <ProfileHeader />
         <div className="container">
           <CompanyDocument />
@@ -22,11 +22,11 @@ export default function InsuranceDocumentUpload() {
 
 const ProfileHeader = () => {
   const router = useRouter();
-  return(
+  return (
     <section className='business-profile__header'>
       <div className='container'>
         <div className='business-profile__header-inner'>
-          <button onClick={()=> router.back()} className='business-profile__header-back'>
+          <button onClick={() => router.back()} className='business-profile__header-back'>
             <SVGIcon src={Icons.ArrowLeft} height={24} width={24} />
             <h4>Company Identification Details</h4>
           </button>

@@ -133,7 +133,7 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
             className="search-bar__input"
             placeholder="Where are you going?" />
         </div>
-        <DropdownMenu show={showSearchDropdown} setShow={setShowSearchDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
+        <DropdownMenu show={showSearchDropdown} setShow={setShowSearchDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, maxWidth: 396 }}>
           {search ? (
             <div className="custom-dropdown-menu__options">
               {!!locations.length && locations.map((location, index) => (
@@ -215,11 +215,12 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
           </div>
         )}
 
-        <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+        <DropdownMenu className="search-bar__date-range--homepage" show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
           <DateRange
             months={2}
             direction="horizontal"
             ranges={[dateRange]}
+            minDate={moment().toDate()}
             onChange={item => setDateRange(item.selection)}
           />
         </DropdownMenu>
@@ -577,11 +578,12 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
               <SVGIcon src={Icons.Calendar} width={20} height={20} />
               <div>{isDateRangeHasChanged ? moment(dateRange.startDate).format('ddd, MMM DD') : 'Departure'}</div>
             </div>
-            <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+            <DropdownMenu className="search-bar__date-range--homepage" show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
               <DateRange
                 months={2}
                 direction="horizontal"
                 ranges={[dateRange]}
+                minDate={moment().toDate()}
                 onChange={item => setDateRange(item.selection)}
               />
             </DropdownMenu>
@@ -604,11 +606,12 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
               <SVGIcon src={Icons.Calendar} width={20} height={20} />
               <div>{departureDate ? moment(departureDate).format('ddd, MMM DD') : 'Departure'}</div>
             </div>
-            <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+            <DropdownMenu className="search-bar__date-range--homepage" show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
               <Calendar
                 months={1}
                 direction="horizontal"
                 date={departureDate}
+                minDate={moment().toDate()}
                 onChange={date => setDepartureDate(date)}
               />
             </DropdownMenu>
@@ -1037,11 +1040,12 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
             </div>
           </div>
 
-          <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+          <DropdownMenu className='search-bar__date-range--homepage' show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
             <DateRange
               months={2}
               direction="horizontal"
               ranges={[dateRange]}
+              minDate={moment().toDate()}
               onChange={item => setDateRange(item.selection)}
             />
           </DropdownMenu>
@@ -1187,11 +1191,12 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
               <SVGIcon src={Icons.Calendar} width={20} height={20} />
               <div>{isDateRangeHasChanged ? moment(dateRange.startDate).format('ddd, MMM DD') : 'Pick-up Date'}</div>
             </div>
-            <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+            <DropdownMenu className='search-bar__date-range--homepage' show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
               <DateRange
                 months={2}
                 direction="horizontal"
                 ranges={[dateRange]}
+                minDate={moment().toDate()}
                 onChange={item => setDateRange(item.selection)}
               />
             </DropdownMenu>
@@ -1252,7 +1257,7 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
 
 interface TourPackageSearchBarProps {
   homepage?: boolean
-  useVariant?: boolean  
+  useVariant?: boolean
 }
 
 export const TourPackageSearchBar = (props: TourPackageSearchBarProps) => {
@@ -1324,11 +1329,12 @@ export const TourPackageSearchBar = (props: TourPackageSearchBarProps) => {
           <SVGIcon src={Icons.Calendar} width={20} height={20} />
           <div>{date ? moment(date).format('ddd, MMM DD') : 'Date'}</div>
         </div>
-        <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+        <DropdownMenu className='search-bar__date-range--homepage' show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
           <Calendar
             months={1}
             direction="horizontal"
             date={date}
+            minDate={moment().toDate()}
             onChange={date => setDate(date)}
           />
         </DropdownMenu>
@@ -1633,11 +1639,12 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
               <SVGIcon src={Icons.Calendar} width={20} height={20} />
               <div>{isDateRangeHasChanged ? moment(dateRange.startDate).format('ddd, MMM DD') : 'Departure'}</div>
             </div>
-            <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+            <DropdownMenu className='search-bar__date-range--homepage' show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
               <DateRange
                 months={2}
                 direction="horizontal"
                 ranges={[dateRange]}
+                minDate={moment().toDate()}
                 onChange={item => setDateRange(item.selection)}
               />
             </DropdownMenu>
@@ -1660,11 +1667,12 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
               <SVGIcon src={Icons.Calendar} width={20} height={20} />
               <div>{departureDate ? moment(departureDate).format('ddd, MMM DD') : 'Departure'}</div>
             </div>
-            <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+            <DropdownMenu className='search-bar__date-range--homepage' show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
               <Calendar
                 months={1}
                 direction="horizontal"
                 date={departureDate}
+                minDate={moment().toDate()}
                 onChange={date => setDepartureDate(date)}
               />
             </DropdownMenu>
@@ -1898,6 +1906,7 @@ export const CarSearchBar = () => {
             months={2}
             direction="horizontal"
             ranges={[dateRange]}
+            minDate={moment().toDate()}
             onChange={item => setDateRange(item.selection)}
           />
         </DropdownMenu>
@@ -1932,7 +1941,7 @@ export const BBlogPageSearchBar = () => {
   )
 }
 
-export const BlogPageSearchBar = ({search: initialSearch, filter: initialFilter}) => {
+export const BlogPageSearchBar = ({ search: initialSearch, filter: initialFilter }) => {
   const [filter, setFilter] = useState(null)
   const [search, setSearch] = useState(initialSearch || '')
   const [showSearchDropdown, setShowSearchDropdown] = useState<boolean>(false)
@@ -1957,17 +1966,17 @@ export const BlogPageSearchBar = ({search: initialSearch, filter: initialFilter}
       setFilter(data || [])
     }
   }
-  
-  
+
+
   useEffect(() => {
     getFilterData()
   }, [])
-  
+
   useEffect(() => {
     getAutocompleteOptions(search);
   }, [search]);
 
-    
+
   const handleClickPickupTimeOption = (selectedFilter) => {
     setSelectedFilter(selectedFilter)
     setShowFilterDropdown(false)
@@ -1981,10 +1990,10 @@ export const BlogPageSearchBar = ({search: initialSearch, filter: initialFilter}
     setShowSearchDropdown(true)
     setSearch(value)
     getAutocompleteOptions(value);
-  }  
+  }
 
   return (
-    <div className="search-bar">
+    <div className="search-bar search-bar--homepage">
       <div className={`search-bar__item search-bar__item--grow ${showSearchDropdown ? 'search-bar__item--active' : ''}`}>
         <div className={`search-bar__field ${search ? 'has-value' : ''} `}>
           <SVGIcon src={Icons.Search} width={20} height={20} />
@@ -1993,37 +2002,37 @@ export const BlogPageSearchBar = ({search: initialSearch, filter: initialFilter}
             value={search}
             onChange={(e) => handleChange(e.target.value)}
             className="search-bar__input"
-            placeholder="Search your articles" />          
+            placeholder="Search your articles" />
         </div>
-        <DropdownMenu show={showSearchDropdown} setShow={setShowSearchDropdown} className="search-bar__location-dropdown--blog" style={{ marginTop: 24, width: 396 }}>                      
+        <DropdownMenu show={showSearchDropdown} setShow={setShowSearchDropdown} className="search-bar__location-dropdown--blog" style={{ marginTop: 24, width: 396 }}>
           <div className="custom-dropdown-menu__header">
             <div className="custom-dropdown-menu__title">Popular Blog</div>
           </div>
           <div className="custom-dropdown-menu__options">
-          {autocompleteOptions.map((option, index) => (
-            <div key={index} onClick={() => handleClickLocationOption(option)} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Search} width={16} height={16} />
-              <div className="custom-dropdown-menu__option-title">{option}</div>
-            </div>
-          ))}
-          </div>            
+            {autocompleteOptions.map((option, index) => (
+              <div key={index} onClick={() => handleClickLocationOption(option)} className="custom-dropdown-menu__option">
+                <SVGIcon src={Icons.Search} width={16} height={16} />
+                <div className="custom-dropdown-menu__option-title">{option}</div>
+              </div>
+            ))}
+          </div>
         </DropdownMenu>
-      </div>      
-      <div className="search-bar__separator"></div>      
+      </div>
+      <div className="search-bar__separator"></div>
       <div className={`search-bar__item ${showFilterDropdown ? 'search-bar__item--active' : ''}`}>
-        
+
         <div onClick={() => setShowFilterDropdown(true)} className={`search-bar__field ${selectedFilter ? 'has-value' : ''} `} style={{ cursor: 'pointer', marginLeft: 8 }}>
           <SVGIcon src={Icons.Filter} width={20} height={20} />
           <div>{selectedFilter || 'Filter'}</div>
         </div>
         <DropdownMenu show={showFilterDropdown} setShow={setShowFilterDropdown} style={{ marginTop: 36 }}>
           <div className="custom-dropdown-menu__options">
-          {filter && filter.map((value, index) => (
-            <div key={index} onClick={() => { handleClickPickupTimeOption(value.name) }} className="custom-dropdown-menu__option">
-              <SVGIcon src={Icons.Filter} width={16} height={16} />
-              <div className="custom-dropdown-menu__option-title">{value.name}</div>
-            </div>
-          ))}
+            {filter && filter.map((value, index) => (
+              <div key={index} onClick={() => { handleClickPickupTimeOption(value.name) }} className="custom-dropdown-menu__option">
+                <SVGIcon src={Icons.Filter} width={16} height={16} />
+                <div className="custom-dropdown-menu__option-title">{value.name}</div>
+              </div>
+            ))}
           </div>
         </DropdownMenu>
       </div>
@@ -2049,7 +2058,7 @@ export const CareerPageSearchBar = () => {
     setShowSearchDropdown(false)
   }
   return (
-    <div className="search-bar">
+    <div className="search-bar search-bar--homepage">
       <div className={`search-bar__item search-bar__item--grow ${showSearchDropdown ? 'search-bar__item--active' : ''}`}>
         <div className={`search-bar__field ${search ? 'has-value' : ''} `}>
           <SVGIcon src={Icons.Search} width={20} height={20} />
@@ -2060,37 +2069,37 @@ export const CareerPageSearchBar = () => {
             onFocus={() => setShowSearchDropdown(true)}
             onClick={() => setShowSearchDropdown(true)}
             className="search-bar__input"
-            placeholder="Search for jobs by title or keyboard" />          
+            placeholder="Search for jobs by title or keyboard" />
         </div>
-        <DropdownMenu show={showSearchDropdown} setShow={setShowSearchDropdown} className="search-bar__location-dropdown" style={{ marginTop: 24, width: 396 }}>                      
+        <DropdownMenu show={showSearchDropdown} setShow={setShowSearchDropdown} className="search-bar__location-dropdown" style={{ marginTop: 24, width: 396 }}>
           <div className="custom-dropdown-menu__header">
             <div className="custom-dropdown-menu__title">Popular Jobs</div>
           </div>
           <div className="custom-dropdown-menu__options">
-            <div onClick={() => { handleClickLocationOption('Software Engineer') }} className="custom-dropdown-menu__option">              
+            <div onClick={() => { handleClickLocationOption('Software Engineer') }} className="custom-dropdown-menu__option">
               <div>
                 <div className="custom-dropdown-menu__option-title">Software Engineer</div>
                 <div className="custom-dropdown-menu__option-description">Microsoft - Technology</div>
               </div>
             </div>
-            <div onClick={() => { handleClickLocationOption('Customer Support') }} className="custom-dropdown-menu__option">              
+            <div onClick={() => { handleClickLocationOption('Customer Support') }} className="custom-dropdown-menu__option">
               <div>
                 <div className="custom-dropdown-menu__option-title">Customer Support</div>
                 <div className="custom-dropdown-menu__option-description">Netflix - Entertainment</div>
               </div>
             </div>
-            <div onClick={() => { handleClickLocationOption('Sales Associate') }} className="custom-dropdown-menu__option">              
+            <div onClick={() => { handleClickLocationOption('Sales Associate') }} className="custom-dropdown-menu__option">
               <div>
                 <div className="custom-dropdown-menu__option-title">Sales Associate</div>
                 <div className="custom-dropdown-menu__option-description">Coca-Cola - Beverage</div>
               </div>
             </div>
-          </div>            
+          </div>
         </DropdownMenu>
-      </div>      
-      <div className="search-bar__separator"></div>      
+      </div>
+      <div className="search-bar__separator"></div>
       <div className={`search-bar__item ${showJobLocationDropdown ? 'search-bar__item--active' : ''}`}>
-        <div onClick={() => setShowJobLocationDropdown(true)} className={`search-bar__field ${pickupTime ? 'has-value' : ''} `} style={{ cursor: 'pointer', marginLeft: 8 }}>
+        <div onClick={() => setShowJobLocationDropdown(true)} className={`search-bar__field ${pickupTime ? 'has-value' : ''} `} style={{ cursor: 'pointer' }}>
           <SVGIcon src={Icons.MapPinOutline} width={20} height={20} />
           <div>{pickupTime || 'Location'}</div>
         </div>

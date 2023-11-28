@@ -22,6 +22,20 @@
   gap: toRem(16);
   color: $neutral-subtle;
 
+  &__resp {
+    display: none !important;
+
+    @include media-breakpoint-down(md) {
+      display: block !important;
+    }
+  }
+
+  &__desk {
+    @include media-breakpoint-down(md) {
+      display: none !important;
+    }
+  }
+
   .active {
     color: $green-01;
     @extend .fw-normal;

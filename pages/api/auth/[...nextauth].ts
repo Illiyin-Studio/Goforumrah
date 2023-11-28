@@ -33,7 +33,10 @@ export const authOptions: NextAuthOptions = {
         phone: { label: 'Phone Number', type: 'text' },
         code: { label: 'Verification Code', type: 'text' },
         email: { label: 'Email Address', type: 'email' },
-        password: { label: 'Password', type: 'password' }
+        password: { label: 'Password', type: 'password' },
+        useragent_info: { label: 'User Agent', type: 'text' },
+        device_info: { label: 'Device Info', type: 'text' },
+        location_info: { label: 'Location Info', type: 'text' },
       },
       async authorize(credentials, req) {
         try {
@@ -45,7 +48,10 @@ export const authOptions: NextAuthOptions = {
               code: credentials.code
             } : {
               email: credentials.email,
-              password: credentials.password
+              password: credentials.password,
+              useragent_info: credentials?.useragent_info || '',
+              device_info: credentials?.device_info || '',
+              location_info: credentials?.location_info || '',
             }),
           })
 
@@ -64,22 +70,34 @@ export const authOptions: NextAuthOptions = {
       },
     }),
     GoogleProvider({
+      id: 'googleForCustomer',
+      clientId: process.env.GOOGLE_ID,
+      clientSecret: process.env.GOOGLE_SECRET,
+    }),
+    GoogleProvider({
+      id: 'googleForAgent',
       clientId: process.env.GOOGLE_ID,
       clientSecret: process.env.GOOGLE_SECRET,
     }),
     FacebookProvider({
+      id: 'facebookForCustomer',
+      clientId: process.env.FACEBOOK_ID,
+      clientSecret: process.env.FACEBOOK_SECRET,
+    }),
+    FacebookProvider({
+      id: 'facebookForAgent',
       clientId: process.env.FACEBOOK_ID,
       clientSecret: process.env.FACEBOOK_SECRET,
     }),
   ],
   callbacks: {
     async signIn({ user, account, profile, email, credentials }) {
-      if (account?.provider === 'google' || account?.provider === 'facebook') {
+      if (['googleForCustomer', 'googleForAgent', 'facebookForCustomer', 'facebookForAgent'].includes(account?.provider)) {
         try {
-          const res = await fetch(BASE_URL + '/customer/social-login', {
+          const res = await fetch(`${BASE_URL}/${['googleForCustomer', 'facebookForCustomer'].includes(account?.provider) ? 'customer' : 'agent'}/social-login`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email: user.email, social_ids: user.id }),
+            body: JSON.stringify({ email: user.email, [`${['googleForCustomer', 'googleForAgent'].includes(account.provider) ? 'gsocial_ids' : 'fsocial_ids'}`]: user.id }),
           })
 
           const { data, errors } = await res.json()
@@ -105,12 +123,12 @@ export const authOptions: NextAuthOptions = {
         token.role = user.role
       }
 
-      if (account?.provider === 'google' || account?.provider === 'facebook') {
+      if (['googleForCustomer', 'googleForAgent', 'facebookForCustomer', 'facebookForAgent'].includes(account?.provider)) {
         try {
-          const res = await fetch(BASE_URL + '/customer/social-login', {
+          const res = await fetch(`${BASE_URL}/${['googleForCustomer', 'facebookForCustomer'].includes(account?.provider) ? 'customer' : 'agent'}/social-login`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email: user.email, [account.provider === 'google' ? 'gsocial_ids' : 'fsocial_ids']: user.id }),
+            body: JSON.stringify({ email: user.email, [`${['googleForCustomer', 'googleForAgent'].includes(account.provider) ? 'gsocial_ids' : 'fsocial_ids'}`]: user.id }),
           })
 
           const { data, errors } = await res.json()
@@ -120,7 +138,7 @@ export const authOptions: NextAuthOptions = {
           if (res.ok && data) {
             token.id = data.id
             token.accessToken = data?.token
-            token.role = 'customer'
+            token.role = ['googleForCustomer', 'facebookForCustomer'].includes(account?.provider) ? 'customer' : 'agent'
           }
         } catch (error) {
           console.error(error)

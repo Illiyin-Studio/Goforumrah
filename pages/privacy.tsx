@@ -15,21 +15,21 @@ const Career = () => {
   return (
     <Layout>
       <Navbar showCurrency={true} />
-      
-      <main className="privacy-policy">        
-        <div className="container">      
+
+      <main className="privacy-policy">
+        <div className="container">
           <PrivacyPolicyBreadcrumb />
           <PrivacyPolicy />
         </div>
       </main>
 
-      <Footer />      
+      <Footer />
     </Layout>
   )
 }
 
 const PrivacyPolicy = () => {
-  return(
+  return (
     <div className='privacy'>
       <div className='privacy__header'>
         <div className='privacy__header-text'>
@@ -78,13 +78,13 @@ const PrivacyPolicy = () => {
 }
 
 const PrivacyPolicyBreadcrumb = () => {
-  return(
-    <section className='terms__breadcrumb'>
+  return (
+    <section className='privacy__breadcrumb'>
       <div className='container'>
-        <div className="terms__breadcrumb-inner">
-          <Link className="terms__breadcrumb--link" href="/">Home</Link>
+        <div className="privacy__breadcrumb-inner">
+          <Link className="privacy__breadcrumb--link" href="/">Home</Link>
           <p>/</p>
-          <p className="terms__breadcrumb--current">Privacy  & Cookies</p>      
+          <p className="privacy__breadcrumb--current">Privacy  & Cookies</p>
         </div>
       </div>
     </section>

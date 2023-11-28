@@ -15,18 +15,21 @@ import alertInfo from '@/assets/images/alert_info.svg'
 import { useForm } from "react-hook-form"
 import { callAPI } from '@/lib/axiosHelper'
 import * as bootstrap from 'bootstrap';
+import LoadingOverlay from "@/components/loadingOverlay"
 
 
-export default function PartnerHotelDetail()  {   
+export default function PartnerHotelDetail() {
   const router = useRouter()
-  const { id_hotel } = router.query; 
-  
+  const { id_hotel } = router.query;
+  // console.log(id_hotel)
+
   //Retrive Data from API
   const [hotelData, setHotelData] = useState(null);
   const [hotelLoading, setHotelLoading] = useState(true);
   const [hotelError, setHotelError] = useState(null);
 
-  
+  // console.log(hotelData)
+
   //for cancellation options
   const [toastOptions, setToastOptions] = useState({
     title: 'Hotel Policies',
@@ -43,7 +46,7 @@ export default function PartnerHotelDetail()  {
       import('bootstrap').then((bootstrap) => {
         const toastTrigger = document.getElementById('liveToastBtn');
         const toastLiveExample = document.getElementById('liveToast');
-  
+
         if (toastTrigger) {
           toastTrigger.addEventListener('click', function () {
             const toast = new bootstrap.Toast(toastLiveExample);
@@ -99,7 +102,7 @@ export default function PartnerHotelDetail()  {
     updateAndShowToast(customOptions);
   };
 
-  
+
   //Forms
   const [formData, setFormData] = useState({
     id_hotel_policies: null,
@@ -117,6 +120,7 @@ export default function PartnerHotelDetail()  {
   const fetchHotelData = async () => {
     try {
       const { status, data, ok, error } = await callAPI('/hotel-policies/show', 'POST', { id_hotel: id_hotel }, true);
+      console.log(data)
       if (Array.isArray(data) && data.length > 0) {
         const hotelPolicyData = data[0]; // Access the first element of the array
         setFormData({
@@ -144,21 +148,19 @@ export default function PartnerHotelDetail()  {
     }
   }
 
-  
+
   useEffect(() => {
-    if(!id_hotel) return;
+    if (!id_hotel) return;
     if (hotelData) return;
     fetchHotelData();
   }, [id_hotel]);
 
   if (hotelLoading) {
-    return <div>Loading...</div>;
+    return <LoadingOverlay />;
   }
 
-  if (hotelError) {
-    return <div>Error Fetching Data</div>;
-  } 
-      
+
+
   // console.log("hotelData", hotelData)
   // console.log("formData", formData)
 
@@ -186,7 +188,7 @@ export default function PartnerHotelDetail()  {
 
     console.log("formData update : ", formData)
   };
-  
+
   // Define a function to handle the toggle of the checkbox
   const handleProtectAgainstToggle = () => {
     // Toggle the value of formData.protect_against
@@ -215,13 +217,13 @@ export default function PartnerHotelDetail()  {
       pets: newPetsValue,
     }));
   };
-  
-  const onActionForm = async () => {  
+
+  const onActionForm = async () => {
     fetchHotelData();
     window.scrollTo({ top: 0, behavior: 'auto' })
   };
 
-  
+
   const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     event.preventDefault();
     const { status, data, ok, error } = await callAPI('/hotel-policies/store', 'POST', formData, true)
@@ -247,14 +249,22 @@ export default function PartnerHotelDetail()  {
                 <div className='admin-partner__policies-form'>
                   <p className='admin-partner__policies-form-title'>Cancellation</p>
                   <div className='goform-group'>
-                    <label htmlFor="propertyName" className="form-label goform-label">How many days in advance can guests cancel free of charge?</label>
-                    <RFHSelect id={"cancellation_day"} name={"cancellation_day"} defaultValue={formData.cancellation_day} onChange={(event) => handleSelectChange("cancellation_day", event)}>
-                      {cancellationOptions.map((option) => (
-                        <option key={option.value} value={option.value}>
-                          {option.text}
-                        </option>
-                      ))}
-                    </RFHSelect>
+                    {
+                      hotelError || hotelData === null ?
+                        (
+                          'Error Fetching Data / Hotel Policies Data is null'
+                        ) : (
+                          <>
+                            <label htmlFor="propertyName" className="form-label goform-label">How many days in advance can guests cancel free of charge?</label>
+                            <RFHSelect id={"cancellation_day"} name={"cancellation_day"} defaultValue={formData.cancellation_day} onChange={(event) => handleSelectChange("cancellation_day", event)}>
+                              {cancellationOptions.map((option) => (
+                                <option key={option.value} value={option.value}>
+                                  {option.text}
+                                </option>
+                              ))}
+                            </RFHSelect>
+                          </>
+                        )}
                   </div>
                 </div>
 
@@ -269,7 +279,7 @@ export default function PartnerHotelDetail()  {
                   </div>
                   <div className='admin-partner__policies-form-col'>
                     <div className='goform-switches admin-partner__policies-switch'>
-                      <input className='goform-switches__check' type="checkbox" id="protect-againts-checkbox" checked={formData.protect_against === 1} onChange={handleProtectAgainstToggle}/>
+                      <input className='goform-switches__check' type="checkbox" id="protect-againts-checkbox" checked={formData.protect_against === 1} onChange={handleProtectAgainstToggle} />
                       <label htmlFor="protect-againts-checkbox">
                         <span></span>
                         <span></span>
@@ -286,20 +296,34 @@ export default function PartnerHotelDetail()  {
                     <div className='admin-partner__policies-form'>
                       <p className='admin-partner__policies-form-title'>Check In</p>
                       <div className='goform-group'>
-                        <label className="form-label goform-label">From :</label>
-                        <RFHSelect id="checkin_from" name="checkin_from" defaultValue={formData.checkin_from} onChange={(event) => handleSelectChange("checkin_from", event)}>
-                          {times.map((time) => (
-                            <option key={time} value={time}>{time}</option>
-                          ))}
-                        </RFHSelect>
+                        {hotelError || hotelData === null ?
+                          (
+                            'Error Fetching Data / Hotel Policies Data is null'
+                          ) : (
+                            <>
+                              <label className="form-label goform-label">From :</label>
+                              <RFHSelect id="checkin_from" name="checkin_from" defaultValue={formData.checkin_from} onChange={(event) => handleSelectChange("checkin_from", event)}>
+                                {times.map((time) => (
+                                  <option key={time} value={time}>{time}</option>
+                                ))}
+                              </RFHSelect>
+                            </>
+                          )}
                       </div>
                       <div className='goform-group'>
-                        <label className="form-label goform-label">To :</label>
-                        <RFHSelect id="checkin_to" name="checkin_to" defaultValue={formData.checkin_to} onChange={(event) => handleSelectChange("checkin_to", event)}>
-                          {times.map((time) => (
-                            <option key={time} value={time}>{time}</option>
-                          ))}
-                        </RFHSelect>
+                        {hotelError || hotelData === null ?
+                          (
+                            'Error Fetching Data / Hotel Policies Data is null'
+                          ) : (
+                            <>
+                              <label className="form-label goform-label">To :</label>
+                              <RFHSelect id="checkin_to" name="checkin_to" defaultValue={formData.checkin_to} onChange={(event) => handleSelectChange("checkin_to", event)}>
+                                {times.map((time) => (
+                                  <option key={time} value={time}>{time}</option>
+                                ))}
+                              </RFHSelect>
+                            </>
+                          )}
                       </div>
                     </div>
                   </div>
@@ -335,11 +359,11 @@ export default function PartnerHotelDetail()  {
                       </label>
                       <div className="form-check form-check-inline">
                         {/* checked input if formData.childern != 0  */}
-                        <input className="form-check-input" type="radio" name="children-option" id="children-option-yes" defaultChecked={formData.children !== 0} value={1} onChange={handleChildrenOptionChange}/>
+                        <input className="form-check-input" type="radio" name="children-option" id="children-option-yes" defaultChecked={formData.children !== 0} value={1} onChange={handleChildrenOptionChange} />
                         <label className="form-check-label" htmlFor="children-option-yes">Yes</label>
                       </div>
                       <div className="form-check form-check-inline">
-                        <input className="form-check-input" type="radio" name="children-option" id="children-option-no" defaultChecked={formData.children === 0}  value={0} onChange={handleChildrenOptionChange}/>
+                        <input className="form-check-input" type="radio" name="children-option" id="children-option-no" defaultChecked={formData.children === 0} value={0} onChange={handleChildrenOptionChange} />
                         <label className="form-check-label" htmlFor="children-option-no">No</label>
                       </div>
                     </div>
@@ -354,11 +378,11 @@ export default function PartnerHotelDetail()  {
                         Do you allow pets?
                       </label>
                       <div className="form-check form-check-inline">
-                        <input className="form-check-input" type="radio" name="pets-option" id="pets-option-yes" defaultChecked={formData.pets !== 0} value={1} onChange={handlePetsOptionChange}/>
+                        <input className="form-check-input" type="radio" name="pets-option" id="pets-option-yes" defaultChecked={formData.pets !== 0} value={1} onChange={handlePetsOptionChange} />
                         <label className="form-check-label" htmlFor="pets-option-yes">Yes</label>
                       </div>
                       <div className="form-check form-check-inline">
-                        <input className="form-check-input" type="radio" name="pets-option" id="pets-option-no" defaultChecked={formData.pets === 0}  value={0} onChange={handlePetsOptionChange}/>
+                        <input className="form-check-input" type="radio" name="pets-option" id="pets-option-no" defaultChecked={formData.pets === 0} value={0} onChange={handlePetsOptionChange} />
                         <label className="form-check-label" htmlFor="pets-option-no">No</label>
                       </div>
                     </div>
@@ -377,20 +401,20 @@ export default function PartnerHotelDetail()  {
                   <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
                     <Link href={`/admin/partner/hotel/edit?id_hotel=${id_hotel}`} className="btn btn-lg btn-outline-success">Cancel</Link>
                     <button type="button" onClick={handleSubmit} className="btn btn-lg btn-success">Save</button>
-                  </div>     
+                  </div>
                 </div>
-              </form>             
+              </form>
             </section>
           </div>
         </div>
-        <Toast toastOptions={toastOptions}/>
+        <Toast toastOptions={toastOptions} />
       </AdminLayout>
     </Layout>
   )
 }
 
-const Toast = ({toastOptions}) => {
-  return (  
+const Toast = ({ toastOptions }) => {
+  return (
     <>
       <button type="button" className="btn btn-primary d-none" id="liveToastBtn">Show live toast</button>
       <div className={`toast-container position-fixed bottom-0 end-0 p-3 gfu-toast ${toastOptions.variant_class}`}>

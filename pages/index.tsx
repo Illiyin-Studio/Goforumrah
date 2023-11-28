@@ -195,6 +195,8 @@ const PlanTripSection = (props: { service: Services }) => {
 
   const { error, ok, data, loading } = useFetch('/homepage/perfect-trip', 'GET')
 
+  console.log('PlanTripSection : ', data);
+
   return hasPlanTripSection && (
     <>
       {(data && !loading) && (
@@ -205,9 +207,9 @@ const PlanTripSection = (props: { service: Services }) => {
               <div className="section-heading__description">Search Flights, Hotels & Car Hire to our most popular destinations.</div>
             </div>
             <div className="homepage__plan-trip row row-cols-2 row-cols-sm-3 row-cols-lg-6 justify-content-center gx-4 gy-4">
-              {data.map(({ icon, city, accomodation }, index) => (
+              {data.map(({ icon, city, accommodations }, index) => (
                 <div className="col" key={`plan-trip-${index}`}>
-                  <PlanTripCategory image={icon} title={city} description={`${accomodation || 0} accommodations`} />
+                  <PlanTripCategory image={icon} title={city} description={`${accommodations || 0} accommodations`} />
                 </div>
               ))}
             </div>

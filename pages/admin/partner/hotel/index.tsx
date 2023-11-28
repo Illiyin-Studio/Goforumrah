@@ -16,6 +16,8 @@ import { callAPI } from "@/lib/axiosHelper"
 import React, { useRef } from "react";
 import axios from 'axios';
 import { number } from "yup"
+import LoadingOverlay from "@/components/loadingOverlay"
+
 
 
 export default function PartnerHotel() {
@@ -78,6 +80,9 @@ export default function PartnerHotel() {
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
   const [dataHotel, setDataHotel] = useState(null);
+  const [filterPage, setfilterPage] = useState(1); // 1 = today, 2 = this week, 3 = this Month, 4 = this year
+  const filterString = ['Today', 'This Week', 'This Month', 'This Year'];
+  const [search, setSearch] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const itemsPerPage = 10; // Number of items per page
@@ -85,27 +90,37 @@ export default function PartnerHotel() {
 
   useEffect(() => {
     fetchData(currentPage);
-  }, [currentPage]); // Trigger the fetch when the currentPage changes
+  }, [currentPage, filterPage, search]); // Trigger the fetch when the currentPage changes
 
   const fetchData = async (page) => {
     const payloadAll = {
       status: null,
+      filter: filterPage,
+      search: search,
       show_per_page: itemsPerPage
     };
     const payloadNeedReview = {
-      status: "0",
+      status: 0,
+      filter: filterPage,
+      search: search,
       show_per_page: itemsPerPage
     };
     const payloadActive = {
       status: 1,
+      filter: filterPage,
+      search: search,
       show_per_page: itemsPerPage
     };
     const payloadNotActive = {
       status: 2,
+      filter: filterPage,
+      search: search,
       show_per_page: itemsPerPage
     };
     const payloadDeclined = {
       status: 3,
+      filter: filterPage,
+      search: search,
       show_per_page: itemsPerPage
     };
 
@@ -133,7 +148,7 @@ export default function PartnerHotel() {
       console.log('Need Review: ', dataNeedReview.data.data)
       console.log('Active: ', dataActive.data.data)
       console.log('Not Active: ', dataNotActive.data.data)
-      
+
 
       // Calculate the total number of pages based on the total count and items per page
       const totalCount = dataAll.data.total; // You can choose any of the data objects; they should have the same total count.
@@ -152,7 +167,7 @@ export default function PartnerHotel() {
 
   const formatHotelData = (hotelData) => {
     return hotelData.map((hotel, index) => ({
-      number: index + 1,
+      number: (currentPage - 1) * itemsPerPage + index + 1,
       id: hotel.id_hotel,
       businessName: hotel.property_name,
       ownerName: `${hotel?.hotel_business?.firstname} ${hotel?.hotel_business?.lastname}`,
@@ -160,13 +175,14 @@ export default function PartnerHotel() {
       type: 'Hotel',
       status: hotel.status,
       lastActive: hotel.last_active,
+      visible: true,
       linkURL: '/admin/partner/hotel'
     }));
   };
 
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <LoadingOverlay />;
   }
 
   if (error) {
@@ -178,7 +194,7 @@ export default function PartnerHotel() {
 
   console.log('hotel: ', tabs);
   console.log('selected tabs: ', selectedTab);
-  
+
 
   return (
 
@@ -188,7 +204,14 @@ export default function PartnerHotel() {
           <div className="admin-partner">
             <PartnerSummary />
             <div className="admin-partner__wrapper">
-              <div className="custom-dropdown">
+              <div className="admin-partner__table-option">
+                <label className="admin-partner__table-option-details" data-bs-toggle="modal" data-bs-target="#export-modal">
+                    <SVGIcon src={Icons.File} width={20} height={20} className="" />
+                    <p>Import</p>
+                  
+                </label>
+              </div>
+              {/* <div className="custom-dropdown">
                 <div onClick={handleExportShow} className="custom-dropdown-toggle admin-partner__table-dropdown--hotel">
                   <SVGIcon src={Icons.More} width={20} height={20} className="" />
                 </div>
@@ -202,7 +225,7 @@ export default function PartnerHotel() {
                     </label>
                   </div>
                 </DropdownMenu>
-              </div>
+              </div> */}
               <div className="admin-partner__header">
                 <div className="admin-partner__header-split">
                   <div className="admin-partner__header-tab-menu">
@@ -217,26 +240,29 @@ export default function PartnerHotel() {
                   </div>
                   <div className="admin-partner__header-separator"></div>
                   <div className="admin-partner__header-search">
-                    <input type="text" className="form-control" placeholder="Search" />
+                    <input type="text" className="form-control" placeholder="Search" onChange={(e) => setSearch(e.target.value)} />
                     <SVGIcon src={Icons.Search} width={20} height={20} />
                   </div>
                 </div>
                 <div className="custom-dropdown">
                   <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
                     <SVGIcon src={Icons.Filter} width={20} height={20} />
-                    <div style={{ whiteSpace: "nowrap" }}>This Month</div>
+                    <div style={{ whiteSpace: "nowrap" }}>{filterString[filterPage - 1]}</div>
                     <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                   </div>
                   <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-partner__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
                     <div className="custom-dropdown-menu__options">
-                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href="#" onClick={() => setfilterPage(1)} className="admin-partner__dropdown-menu-option custom-dropdown-menu__option">
                         Today
                       </Link>
-                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href="#" onClick={() => setfilterPage(2)} className="admin-partner__dropdown-menu-option custom-dropdown-menu__option">
                         This Week
                       </Link>
-                      <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href="#" onClick={() => setfilterPage(3)} className="admin-partner__dropdown-menu-option custom-dropdown-menu__option">
                         This Month
+                      </Link>
+                      <Link href="#" onClick={() => setfilterPage(4)} className="admin-partner__dropdown-menu-option custom-dropdown-menu__option">
+                        This Year
                       </Link>
                     </div>
                   </DropdownMenu>
@@ -270,7 +296,7 @@ export default function PartnerHotel() {
                         </tr>
                       )
                     }
-                    
+
                   </tbody>
                 </table>
               </div>
@@ -287,7 +313,20 @@ export default function PartnerHotel() {
                 >
                   <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
                 </button>
-                {Array.from({ length: totalPages }, (_, i) => (
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((number) => {
+                  const isCloseToCurrent = number >= currentPage - 2 && number <= currentPage + 2
+                  const hasMoreOnLeft = number !== 1 && number === currentPage - 3
+                  const hasMoreOnRight = number !== totalPages && number === currentPage + 3
+                  const isFirst = number === 1
+                  const isLast = number === totalPages
+
+                  const isVisible = isCloseToCurrent || hasMoreOnLeft || hasMoreOnRight || isFirst || isLast
+
+                  return isVisible && (
+                    <button key={number} onClick={() => !(hasMoreOnLeft || hasMoreOnRight) && setCurrentPage(number)} type="button" className={`pagination__button ${number === currentPage ? 'active' : ''}`} style={{ cursor: hasMoreOnLeft || hasMoreOnRight ? 'default' : 'pointer' }}>{(hasMoreOnLeft || hasMoreOnRight) ? '...' : number}</button>
+                  )
+                })}
+                {/* {Array.from({ length: totalPages }, (_, i) => (
                   <button
                     key={i}
                     type="button"
@@ -296,7 +335,7 @@ export default function PartnerHotel() {
                   >
                     {i + 1}
                   </button>
-                ))}
+                ))} */}
                 <button
                   type="button"
                   className="pagination__button pagination__button--arrow"
@@ -523,14 +562,15 @@ interface PartnerListProps {
   lastActive: string,
   type: string,
   status: number,
+  visible: boolean,
   linkURL: string,
 }
 const PartnerList = (props: PartnerListProps) => {
-  const { number, id, businessName, ownerName, location, type, status, lastActive, linkURL } = props
+  const { number, id, businessName, ownerName, location, type, status, visible, lastActive, linkURL } = props
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
   return (
-    <tr className="admin-partner__table-list">
+    <tr className="admin-partner__table-list" style={{ display: visible ? 'table-row' : 'none' }}>
       <td>{number}</td>
       <td>{businessName}</td>
       <td>{ownerName}</td>
@@ -558,7 +598,7 @@ const PartnerList = (props: PartnerListProps) => {
       <td>
         <div className="admin-partner__table-list--icon">
           <SVGIcon src={Icons.CircleTime} width={20} height={20} className="" />
-          {lastActive} ago
+          {lastActive}
         </div>
       </td>
       <td>

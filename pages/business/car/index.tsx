@@ -1,5 +1,5 @@
 import Layout from '@/components/layout'
-import React from 'react'
+import React, { useEffect } from 'react'
 import ReactDOM from 'react-dom';
 import Navbar from '@/components/layout/navbar'
 import { BlurPlaceholderImage } from '@/components/elements/images'
@@ -10,16 +10,60 @@ import SVGIcon from '@/components/elements/icons'
 import { Icons, Images, Services } from '@/types/enums'
 import { Chart as ChartJS, ScriptableContext, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Filler, Legend } from "chart.js";
 import { Chart, Line } from "react-chartjs-2"
+import { useSession } from 'next-auth/react';
+import { callAPI } from '@/lib/axiosHelper';
+import moment from 'moment';
 
 export default function DashboardUser() {
+
+  const {data: session, status} = useSession()
+  const id_car_business = (status === 'authenticated' || session ? Number(session.user.id) : null)
+
+
+  const [dataOverview, setDataOverview] = useState({
+    "new_reservation": false,
+    "overview": [],
+    "total_car": 0,
+    "total_rented": 0,
+    "available_car": 0,
+    "reservation_today": 0,
+    "reservation_tomorrow": 0,
+    "customer_feedback": null
+  })
+
+  useEffect(() => {
+    if(!id_car_business) return
+
+    const getDataOverview = async () => {
+      const {data, error, ok} = await callAPI('/car-business-dashboard/overview', 'POST', {id_car_business: id_car_business}, true)
+      if (error) {
+        console.log(error);
+      }
+      if (ok && data) {
+        setDataOverview(data)
+      }
+    }
+
+    getDataOverview()
+
+  }, [id_car_business])
+
+
   return (
     <Layout>
       <div className="car-dashboard">
-        <Navbar showHelp={false} hideAuthButtons={true} />
+        <Navbar showCurrency={true} showHelp={false} lightMode={true} showNotification={true} loggedIn={true} />
         <div className="container">
           <div className='car-dashboard__content-container'>
-            <NotificationDashboard />
-            <CarDashboardUser />
+            <NotificationDashboard new_reservation={dataOverview.new_reservation}/>
+            <CarDashboardUser 
+              total_car={dataOverview.total_car}
+              available_car={dataOverview.available_car}
+              reservation_today={dataOverview.reservation_today}
+              reservation_tomorrow={dataOverview.reservation_tomorrow}
+              overview={getChartData(dataOverview.overview)}
+
+            />
             <DashboardTable />
           </div>
         </div>
@@ -28,9 +72,12 @@ export default function DashboardUser() {
   )
 };
 
-const NotificationDashboard: React.FC = () => {
+interface NotificationDashboardProps {
+  new_reservation: boolean
+}
+const NotificationDashboard: React.FC<NotificationDashboardProps> = (props: NotificationDashboardProps) => {
 
-  const [showNotification, setShowNotification] = useState(true);
+  const [showNotification, setShowNotification] = useState(props.new_reservation);
 
   const handleClose = () => {
     setShowNotification(false);
@@ -66,7 +113,17 @@ const NotificationDashboard: React.FC = () => {
   )
 }
 
-const CarDashboardUser = () => {
+interface CarDashboardUserProps {
+    total_car: number;
+    available_car: number;
+    reservation_today: number;
+    reservation_tomorrow: number;
+    overview: any
+  
+}
+
+const CarDashboardUser = (props: CarDashboardUserProps) => {
+  
   return (
     <Layout>
       <form >
@@ -90,49 +147,27 @@ const CarDashboardUser = () => {
             <div className="col-xl-8 col-lg-8 col-md-12 col-sm-12">
               <div className="car-dashboard__content-statistic">
                 <div className="car-dashboard__statistic-wrapper">
+                  
                   <div className="car-dashboard__content-progress">
                     <div className="car-dashboard__progress-title">
                       <p className="car-dashboard__content-caption-title">Available Car</p>
                     </div>
                     <div className="car-dashboard__progress-wrapper">
                       <div className="car-dashboard__progress-card">
-                        <div className="car-dashboard__progress-content">
-                          <p className="car-dashboard__caption-content">Office</p>
-                          <div className="progress-circular" data-percentage="75">
-                            <span className="progress-left">
-                              <span className="progress-bar"></span>
-                            </span>
-                            <span className="progress-right">
-                              <span className="progress-bar"></span>
-                            </span>
-                            <div className="progress-value">
-                              <div>
-                                <h5>3</h5><span>/4</span>
-                              </div>
-                            </div>
-                          </div>
+                        <div className="car-dashboard__reservation-content">
+                          <p className="car-dashboard__caption-reservation">Available Car</p>
+                          <h5 className="car-dashboard__reservation-status">{props.available_car}</h5>
                         </div>
                       </div>
                       <div className="car-dashboard__progress-card">
-                        <div className="car-dashboard__progress-content">
-                          <p className="car-dashboard__caption-content">Group</p>
-                          <div className="progress-circular" data-percentage="75">
-                            <span className="progress-left">
-                              <span className="progress-bar"></span>
-                            </span>
-                            <span className="progress-right">
-                              <span className="progress-bar"></span>
-                            </span>
-                            <div className="progress-value">
-                              <div>
-                                <h5>3</h5><span>/4</span>
-                              </div>
-                            </div>
-                          </div>
+                        <div className="car-dashboard__reservation-content">
+                          <p className="car-dashboard__caption-reservation">Total Car</p>
+                          <h5 className="car-dashboard__reservation-status">{props.total_car}</h5>
                         </div>
                       </div>
                     </div>
                   </div>
+                  
                   <div className="car-dashboard__content-progress">
                     <div className="car-dashboard__progress-title">
                       <p className="car-dashboard__content-caption-title">Reservation Status</p>
@@ -145,22 +180,23 @@ const CarDashboardUser = () => {
                       <div className="car-dashboard__progress-card">
                         <div className="car-dashboard__reservation-content">
                           <p className="car-dashboard__caption-reservation">Today</p>
-                          <h5 className="car-dashboard__reservation-status">5</h5>
+                          <h5 className="car-dashboard__reservation-status">{props.reservation_today}</h5>
                         </div>
                       </div>
                       <div className="car-dashboard__progress-card">
                         <div className="car-dashboard__reservation-content">
                           <p className="car-dashboard__caption-reservation">Tomorow</p>
-                          <h5 className="car-dashboard__reservation-status">5</h5>
+                          <h5 className="car-dashboard__reservation-status">{props.reservation_tomorrow}</h5>
                         </div>
                       </div>
                     </div>
                   </div>
+
                 </div>
                 <div className="car-dashboard__chart-wrapper">
                   <h5>Order Overview</h5>
                   <div style={{ height: 278 }}>
-                    <Line options={options} data={getChartData()} height={278} />
+                    <Line options={options} data={props.overview} height={278} />
                   </div>
                 </div>
               </div>
@@ -193,10 +229,10 @@ const CarDashboardUser = () => {
                       <SVGIcon src={Icons.Car} width={20} height={20} color="#1CB78D" />
                       <p className="car-dashboard__card-menu-title">My Fleet</p>
                     </div>
-                    <button className="goform-live goform-live--borderless">
+                    <Link href='/business/car/my-fleet' className="goform-live goform-live--borderless">
                       <p className="car-dashboard__content-button car-dashboard__content-button--green">See all</p>
                       <SVGIcon src={Icons.ArrowCircleRight} width={20} height={20} color="#1CB78D" className='car-dashboard__svg-button' />
-                    </button>
+                    </Link>
                   </div>
                 </div>
                 <div className="car-dashboard__card-menu">
@@ -205,7 +241,7 @@ const CarDashboardUser = () => {
                       <SVGIcon src={Icons.MapPin} width={20} height={20} color="#1CB78D" />
                       <p className="car-dashboard__card-menu-title">Location Management</p>
                     </div>
-                    <Link href={"/business/book-transfer/locationmanagement"} className="goform-live goform-live--borderless">
+                    <Link href={"/business/car/location"} className="goform-live goform-live--borderless">
                       <p className="car-dashboard__content-button car-dashboard__content-button--green">See all</p>
                       <SVGIcon src={Icons.ArrowCircleRight} width={20} height={20} color="#1CB78D" className='car-dashboard__svg-button' />
                     </Link>
@@ -217,7 +253,7 @@ const CarDashboardUser = () => {
                       <SVGIcon src={Icons.UserThree} width={20} height={20} color="#1CB78D" />
                       <p className="car-dashboard__card-menu-title">User Management</p>
                     </div>
-                    <Link href={"#"} className="goform-live goform-live--borderless">
+                    <Link href={"/business/car/profile/account"} className="goform-live goform-live--borderless">
                       <p className="car-dashboard__content-button car-dashboard__content-button--green">See all</p>
                       <SVGIcon src={Icons.ArrowCircleRight} width={20} height={20} color="#1CB78D" className='car-dashboard__svg-button' />
                     </Link>
@@ -229,7 +265,7 @@ const CarDashboardUser = () => {
                       <SVGIcon src={Icons.ChartPie} width={20} height={20} color="#1CB78D" />
                       <p className="car-dashboard__card-menu-title">Allocation</p>
                     </div>
-                    <Link href={"/business/book-transfer/all-allocation"} className="goform-live goform-live--borderless">
+                    <Link href={"/business/car/allocation"} className="goform-live goform-live--borderless">
                       <p className="car-dashboard__content-button car-dashboard__content-button--green">See all</p>
                       <SVGIcon src={Icons.ArrowCircleRight} width={20} height={20} color="#1CB78D" className='car-dashboard__svg-button' />
                     </Link>
@@ -262,15 +298,18 @@ export const options = {
     tooltip: { enabled: false },
   }
 };
-const getChartData = () => {
+
+
+const getChartData = (overviewData: any[]) => {
+  
   return {
-    labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    labels: overviewData.map(item => item.month),
     datasets: [
       {
         fill: true,
         label: "Sales",
         // data: [350, 150, 320, 240, 100, 250, 50, 290, 310, 190, 110, 290],
-        data: [0, 150, 80, 300],
+        data: overviewData.map(item => item.reservation),
         borderColor: '#1CB78D',
         borderWidth: 1,
         backgroundColor: (context: ScriptableContext<"line">) => {
@@ -290,54 +329,130 @@ const getChartData = () => {
   }
 }
 
+
+
 const DashboardTable = () => {
-  const data = [
-    { id: '11045211312', date: '7/Sept/2022', customer: 'John Doe', car: 'Lexus RX 350', rentDate: 'Mon, Jan 4, 2022', rentTime: '10:05 AM ', returnDate: 'Mon, Jan 5, 2022', returnTime: '10:05 AM ', status: 'paid', total: '$120.00' },
-    { id: '11045211312', date: '7/Sept/2022', customer: 'John Doe', car: 'Lexus RX 350', rentDate: 'Mon, Jan 4, 2022', rentTime: '10:05 AM ', returnDate: 'Mon, Jan 5, 2022', returnTime: '10:05 AM ', status: 'paid', total: '$120.00' },
-    { id: '11045211312', date: '7/Sept/2022', customer: 'John Doe', car: 'Lexus RX 350', rentDate: 'Mon, Jan 4, 2022', rentTime: '10:05 AM ', returnDate: 'Mon, Jan 5, 2022', returnTime: '10:05 AM ', status: 'paid', total: '$120.00' },
-    { id: '11045211312', date: '7/Sept/2022', customer: 'John Doe', car: 'Lexus RX 350', rentDate: 'Mon, Jan 4, 2022', rentTime: '10:05 AM ', returnDate: 'Mon, Jan 5, 2022', returnTime: '10:05 AM ', status: 'paid', total: '$120.00' },
-    { id: '11045211312', date: '7/Sept/2022', customer: 'John Doe', car: 'Lexus RX 350', rentDate: 'Mon, Jan 4, 2022', rentTime: '10:05 AM ', returnDate: 'Mon, Jan 5, 2022', returnTime: '10:05 AM ', status: 'paid', total: '$120.00' },
-    { id: '11045211312', date: '7/Sept/2022', customer: 'John Doe', car: 'Lexus RX 350', rentDate: 'Mon, Jan 4, 2022', rentTime: '10:05 AM ', returnDate: 'Mon, Jan 5, 2022', returnTime: '10:05 AM ', status: 'paid', total: '$120.00' },
-  ]
+  const {data: session, status} = useSession()
+  const id_car_business = (status === 'authenticated' || session ? Number(session.user.id) : null)
+
+  const [dataRecentOrder, setDataRecentOrder] = useState([])
+
+  // Sort
+  const [sort, setSort] = useState('ASC')
+
+  // Filter
+  const [filter, setFilter] = useState<string>(null)
+  const [displayFilter, setDisplayFilter] = useState<string>('Filter')
+
+  // Search
+  const [search, setSearch] = useState<string>('')
+  const [searchResult, setSearchResult] = useState([])
+
+  useEffect(() => {
+    if(!id_car_business) return
+
+    const payload = {
+      id_car_business: id_car_business,
+      sort: sort,
+      date_range: filter
+    }
+
+
+    const getRecentOrder = async () => {
+      const {data, error, ok} = await callAPI('/car-business-dashboard/recent-order', 'POST', payload, true)
+      if (error) {
+        console.log(error);
+      }
+      if (ok && data) {
+        setDataRecentOrder(data)
+        setSearchResult(data)
+      }
+    }
+
+    getRecentOrder()
+
+  }, [id_car_business, sort, filter])
 
   const [showFilterDropdown, setShowFilterDropdown] = useState(false);
   const [showSortDropdown, setShowSortDropdown] = useState(false);
 
   const handleFilterToggle = () => {
     setShowFilterDropdown(!showFilterDropdown);
-    setShowSortDropdown(false); // Menutup dropdown sort saat dropdown filter diklik
+    setShowSortDropdown(false);
   };
 
   const handleSortToggle = () => {
     setShowSortDropdown(!showSortDropdown);
-    setShowFilterDropdown(false); // Menutup dropdown filter saat dropdown sort diklik
+    setShowFilterDropdown(false);
   };
+
+  const handleSort = (sort) => {
+    setSort(sort)
+    setShowSortDropdown(false)
+  }
+
+  const handleFilter = (filter) => {
+    setFilter(filter)
+    setShowFilterDropdown(false)
+  }
+
+  const handleSearch = (e) => {
+    const search = e.target.value
+    setSearch(search)
+
+    const searchResult = dataRecentOrder.filter(item =>
+      item.fullname.toLowerCase().includes(search.toLowerCase())
+    )
+
+    setSearchResult(searchResult)
+  }
 
   return (
     <div className="dashboard__data">
       <h5 className="car-dashboard__content-title">Recent Order</h5>
       <div className="car-dashboard__content-wrappers">
         <div className="admin-customer__header-search">
-          <input type="text" className="form-control car-dashboard__input-search" placeholder="Search" />
+          <input type="text" value={search} onChange={handleSearch} className="form-control car-dashboard__input-search" placeholder="Search" />
           <SVGIcon src={Icons.Search} width={20} height={20} />
         </div>
         <div className="car-dashboard__content-filter">
           <div className="custom-dropdown">
             <div onClick={handleFilterToggle} className="custom-dropdown-toggle">
               <SVGIcon src={Icons.Filter} width={20} height={20} />
-              <div style={{ whiteSpace: "nowrap" }}>Filter</div>
+              <div style={{ whiteSpace: "nowrap" }}>{displayFilter}</div>
               <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
             </div>
             {showFilterDropdown && (
               <div className="admin-customer__header-dropdown-menu" style={{ marginTop: 8, position: 'absolute', top: '100%', left: '0', zIndex: '1', backgroundColor: '#ffffff', padding: '0.5rem', border: '1px solid #C2C8ED', borderRadius: '12px' }}>
                 <div className="custom-dropdown-menu__options">
-                  <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                  <Link
+                    href={'#'} 
+                    onClick={() => {
+                      handleFilter('today')
+                      setDisplayFilter('Today')
+                    }} 
+                    className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                  >
                     Today
                   </Link>
-                  <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                  <Link
+                    href={'#'} 
+                    onClick={() => {
+                      handleFilter('weekly')
+                      setDisplayFilter('This Week')
+                    }} 
+                    className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                  >
                     This Week
                   </Link>
-                  <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                  <Link
+                    href={'#'} 
+                    onClick={() => {
+                      handleFilter('monthly')
+                      setDisplayFilter('This Month')
+                    }} 
+                    className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                  >
                     This Month
                   </Link>
                 </div>
@@ -347,20 +462,17 @@ const DashboardTable = () => {
           <div className="custom-dropdown">
             <div onClick={handleSortToggle} className="custom-dropdown-toggle">
               <SVGIcon src={Icons.Filter} width={20} height={20} />
-              <div style={{ whiteSpace: "nowrap" }}>Sort by</div>
+              <div style={{ whiteSpace: "nowrap" }}>{(sort === 'ASC') ? ('Newest'):('Oldest')}</div>
               <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
             </div>
             {showSortDropdown && (
               <div className="admin-customer__header-dropdown-menu" style={{ marginTop: 8, position: 'absolute', top: '100%', left: '0', zIndex: '1', backgroundColor: '#ffffff', padding: '0.5rem', border: '1px solid #C2C8ED', borderRadius: '12px' }}>
                 <div className="custom-dropdown-menu__options">
-                  <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                    Id
+                  <Link href="#" onClick={() => handleSort('ASC')} className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                    Newest
                   </Link>
-                  <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                    Date
-                  </Link>
-                  <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                    Customer
+                  <Link href="#" onClick={() => handleSort('DESC')} className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                    Oldest
                   </Link>
                 </div>
               </div>
@@ -382,25 +494,28 @@ const DashboardTable = () => {
             </tr>
           </thead>
           <tbody>
-            {data.map((d, index) => (
+            {searchResult.map((item, index) => (
               <tr key={index} className="dashboard__data-list">
-                <td>{d.id}</td>
-                <td>{d.date}</td>
-                <td>{d.customer}</td>
-                <td>{d.car}</td>
+                <td>{item.id_car_booking}</td>
+                <td>{item.created_at}</td>
+                <td>{item.fullname}</td>
+                <td>{item.car_brand}</td>
                 <td>
-                  {d.rentDate}
-                  <br />{d.rentTime}
+                  {item.pickup_date_time}
                 </td>
                 <td>
-                  {d.returnDate}
-                  <br />{d.returnTime}
+                  {item.dropoff_date_time}
                 </td>
                 <td><Link href="#" className="dashboard__data-link">See Details</Link></td>
               </tr>
             ))}
+
           </tbody>
         </table>
+        
+        {searchResult.length === 0 &&
+        <p className='text-center w-100'>Data not found</p>
+        }
       </div>
     </div>
   )

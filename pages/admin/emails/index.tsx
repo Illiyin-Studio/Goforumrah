@@ -7,21 +7,21 @@ import { Icons } from "@/types/enums"
 import Link from "next/link"
 import { BlurPlaceholderImage } from "@/components/elements/images"
 import { Images } from "@/types/enums"
-import { Chart as ChartJS, ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend, ScriptableContext} from "chart.js";
+import { Chart as ChartJS, ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend, ScriptableContext } from "chart.js";
 import { Bar, Line } from "react-chartjs-2";
 
-ChartJS.register( ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend);
+ChartJS.register(ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend);
 
 
-export default function AdminCustomerDetail() {    
+export default function AdminCustomerDetail() {
   const [showSuccessToast, setShowSuccessToast] = useState(false);
-  const handleSendEmailClick = () => {    
+  const handleSendEmailClick = () => {
     setTimeout(() => {
       setShowSuccessToast(true);
-    }, 500); 
+    }, 500);
     setTimeout(() => {
       setShowSuccessToast(false);
-    }, 10000); 
+    }, 10000);
 
   };
 
@@ -31,7 +31,7 @@ export default function AdminCustomerDetail() {
         <div className="admin-email">
           <div className="container">
             <div className="admin-email__content-wrapper">
-              <AdminEmailContent />                            
+              <AdminEmailContent />
             </div>
           </div>
         </div>
@@ -42,20 +42,20 @@ export default function AdminCustomerDetail() {
   )
 }
 
-const SuccessToast = ({show}) => {
-  return(
-      <div className="position-fixed bottom-0 end-0 p-3" style={{ zIndex: 11}}>
-        <div id="liveToast" className={`toast admin-email__toast fade ${show ? 'show' : 'hide'}`} role="alert" aria-live="assertive" aria-atomic="true">
-            <div className="toast-body">
-              Message sent.
-            </div>
-            <div className="admin-email__toast-action">
-              <button type="button" className="admin-email__toast-undo">UNDO</button>
-              <div className="admin-email__toast-separator" data-bs-dismiss="toast" aria-label="Close"></div>
-              <button type="button" className="btn-close btn-close-white me-2 m-auto admin-email__toast-close" data-bs-dismiss="toast" aria-label="Close"></button>          
-            </div>
+const SuccessToast = ({ show }) => {
+  return (
+    <div className="position-fixed bottom-0 end-0 p-3" style={{ zIndex: 11 }}>
+      <div id="liveToast" className={`toast admin-email__toast fade ${show ? 'show' : 'hide'}`} role="alert" aria-live="assertive" aria-atomic="true">
+        <div className="toast-body">
+          Message sent.
+        </div>
+        <div className="admin-email__toast-action">
+          <button type="button" className="admin-email__toast-undo">UNDO</button>
+          <div className="admin-email__toast-separator" data-bs-dismiss="toast" aria-label="Close"></div>
+          <button type="button" className="btn-close btn-close-white me-2 m-auto admin-email__toast-close" data-bs-dismiss="toast" aria-label="Close"></button>
         </div>
       </div>
+    </div>
   )
 }
 
@@ -70,42 +70,42 @@ const AdminEmailContent = () => {
   const toggleForward = () => {
     setShowForward(!showForward);
   }
-  
-  return(
+
+  return (
     <div className="admin-email__email-content">
       <div className="admin-email__menu">
         <button type="button" className="admin-email__action-button" data-bs-toggle="modal" data-bs-target="#newMessageModal">
-          <SVGIcon src={Icons.Plus} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#FFFFFF"/>
+          <SVGIcon src={Icons.Plus} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#FFFFFF" />
           <p className="admin-email__menu-btn-caption">Compose</p>
         </button>
         <div className="admin-email__menu-list">
           <Link href={''} className="admin-email__menu-list-wrapper">
             <div className="admin-email__menu-list-content">
-              <SVGIcon src={Icons.Box} className="admin-email__menu-icon" width={20} height={20} color="#616161"/>
+              <SVGIcon src={Icons.Box} className="admin-email__menu-icon" width={20} height={20} color="#616161" />
               <p className="admin-email__menu-caption">Inbox</p>
             </div>
-            <SVGIcon src={Icons.ArrowRight} className="admin-email__menu-btn-arrow" width={20} height={20} color="#8295A3"/>
+            <SVGIcon src={Icons.ArrowRight} className="admin-email__menu-btn-arrow" width={20} height={20} color="#8295A3" />
           </Link>
           <Link href={''} className="admin-email__menu-list-wrapper">
             <div className="admin-email__menu-list-content">
-              <SVGIcon src={Icons.File} className="admin-email__menu-icon" width={20} height={20} color="#616161"/>
+              <SVGIcon src={Icons.File} className="admin-email__menu-icon" width={20} height={20} color="#616161" />
               <p className="admin-email__menu-caption">Draft</p>
             </div>
-            <SVGIcon src={Icons.ArrowRight} className="admin-email__menu-btn-arrow" width={20} height={20} color="#8295A3"/>
+            <SVGIcon src={Icons.ArrowRight} className="admin-email__menu-btn-arrow" width={20} height={20} color="#8295A3" />
           </Link>
           <Link href={''} className="admin-email__menu-list-wrapper">
             <div className="admin-email__menu-list-content">
-              <SVGIcon src={Icons.Send} className="admin-email__menu-icon" width={20} height={20} color="#616161"/>
+              <SVGIcon src={Icons.Send} className="admin-email__menu-icon" width={20} height={20} color="#616161" />
               <p className="admin-email__menu-caption">Sent</p>
             </div>
-            <SVGIcon src={Icons.ArrowRight} className="admin-email__menu-btn-arrow" width={20} height={20} color="#8295A3"/>
+            <SVGIcon src={Icons.ArrowRight} className="admin-email__menu-btn-arrow" width={20} height={20} color="#8295A3" />
           </Link>
           <Link href={''} className="admin-email__menu-list-wrapper">
             <div className="admin-email__menu-list-content">
-              <SVGIcon src={Icons.Mail} className="admin-email__menu-icon" width={20} height={20} color="#616161"/>
+              <SVGIcon src={Icons.Mail} className="admin-email__menu-icon" width={20} height={20} color="#616161" />
               <p className="admin-email__menu-caption">Delivered</p>
             </div>
-            <SVGIcon src={Icons.ArrowRight} className="admin-email__menu-btn-arrow" width={20} height={20} color="#8295A3"/>
+            <SVGIcon src={Icons.ArrowRight} className="admin-email__menu-btn-arrow" width={20} height={20} color="#8295A3" />
           </Link>
         </div>
       </div>
@@ -209,22 +209,22 @@ const AdminEmailContent = () => {
             </div>
             <div className="admin-email__content-action-header">
               <button type="button" className="admin-email__content-header-icon">
-                <SVGIcon src={Icons.StarOutline} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161"/>
+                <SVGIcon src={Icons.StarOutline} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161" />
               </button>
               <button type="button" className="admin-email__content-header-icon">
-                <SVGIcon src={Icons.Printer} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161"/>
+                <SVGIcon src={Icons.Printer} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161" />
               </button>
               <button type="button" className="admin-email__content-header-icon">
-                <SVGIcon src={Icons.Trash} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161"/>
+                <SVGIcon src={Icons.Trash} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161" />
               </button>
               <button type="button" className="admin-email__content-header-icon">
-                <SVGIcon src={Icons.More} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161"/>
+                <SVGIcon src={Icons.More} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161" />
               </button>
             </div>
           </div>
           <div className="admin-email__separator-column"></div>
           <div className={`admin-email__content-chat ${showReply ? 'showReply' : ''} ${showForward ? 'showForward' : ''}`}>
-            <h5>John Doe</h5> 
+            <h5>John Doe</h5>
             <p className="admin-email__content-chat-text">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged</p>
             <p className="admin-email__content-chat-text">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged</p>
             <p className="admin-email__content-chat-text">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged</p>
@@ -234,10 +234,10 @@ const AdminEmailContent = () => {
           <div className={`admin-email__content-reply ${showReply ? 'showReply' : ''}`}>
             <div className="admin-email__reply-header">
               <button className="admin-email__reply-header-button">
-                <SVGIcon src={Icons.BendUpRight} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#1B1B1BF5"/>
+                <SVGIcon src={Icons.BendUpRight} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#1B1B1BF5" />
               </button>
               <button className="admin-email__reply-header-button">
-                <SVGIcon src={Icons.ArrowDown} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#1B1B1BF5"/>
+                <SVGIcon src={Icons.ArrowDown} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#1B1B1BF5" />
               </button>
               <p>No-reply@goforumrah.com</p>
             </div>
@@ -245,16 +245,16 @@ const AdminEmailContent = () => {
             <div className="admin-email__reply-footer">
               <div className="admin-email__content-action admin-email__content-action--reply">
                 <button type="button" className="admin-email__content-header-icon">
-                  <SVGIcon src={Icons.Attach} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161"/>
+                  <SVGIcon src={Icons.Attach} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161" />
                 </button>
                 <button type="button" className="admin-email__content-header-icon">
-                  <SVGIcon src={Icons.Link} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161"/>
+                  <SVGIcon src={Icons.Link} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161" />
                 </button>
                 <button type="button" className="admin-email__content-header-icon">
-                  <SVGIcon src={Icons.Image} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161"/>
+                  <SVGIcon src={Icons.Image} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161" />
                 </button>
                 <button type="button" className="admin-email__content-header-icon">
-                  <SVGIcon src={Icons.Trash} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161"/>
+                  <SVGIcon src={Icons.Trash} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161" />
                 </button>
               </div>
               <div className="admin-email__reply-btn-wrapper">
@@ -266,16 +266,16 @@ const AdminEmailContent = () => {
           <div className={`admin-email__content-forward ${showForward ? 'showForward' : ''}`}>
             <div className="admin-email__forward-header">
               <button className="admin-email__reply-header-button">
-                <SVGIcon src={Icons.BendUpLeft} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#1B1B1BF5"/>
+                <SVGIcon src={Icons.BendUpLeft} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#1B1B1BF5" />
               </button>
               <button className="admin-email__reply-header-button">
-                <SVGIcon src={Icons.ArrowDown} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#1B1B1BF5"/>
+                <SVGIcon src={Icons.ArrowDown} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#1B1B1BF5" />
               </button>
               <div className="admin-email__forward-header-wrapper">
                 <p>No-reply@goforumrah.com</p>
                 <div className="admin-email__forward-input">
                   <label htmlFor="forward">To:</label>
-                  <input type="text" placeholder="" className="admin-email__forward-input-form"/>
+                  <input type="text" placeholder="" className="admin-email__forward-input-form" />
                 </div>
               </div>
             </div>
@@ -283,16 +283,16 @@ const AdminEmailContent = () => {
             <div className="admin-email__reply-footer">
               <div className="admin-email__content-action admin-email__content-action--reply">
                 <button type="button" className="admin-email__content-header-icon">
-                  <SVGIcon src={Icons.Attach} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161"/>
+                  <SVGIcon src={Icons.Attach} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161" />
                 </button>
                 <button type="button" className="admin-email__content-header-icon">
-                  <SVGIcon src={Icons.Link} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161"/>
+                  <SVGIcon src={Icons.Link} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161" />
                 </button>
                 <button type="button" className="admin-email__content-header-icon">
-                  <SVGIcon src={Icons.Image} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161"/>
+                  <SVGIcon src={Icons.Image} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161" />
                 </button>
                 <button type="button" className="admin-email__content-header-icon">
-                  <SVGIcon src={Icons.Trash} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161"/>
+                  <SVGIcon src={Icons.Trash} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161" />
                 </button>
               </div>
               <div className="admin-email__reply-btn-wrapper">
@@ -303,12 +303,12 @@ const AdminEmailContent = () => {
           </div>
           <div className={`admin-email__content-action ${showReply ? 'showReply' : ''} ${showForward ? 'showForward' : ''}`}>
             <button type="button" onClick={toggleForward} className="admin-email__content-action-btn">
-              <SVGIcon src={Icons.BendUpLeft} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#1CB78D"/>
+              <SVGIcon src={Icons.BendUpLeft} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#1CB78D" />
               <p className="admin-email__content-caption-btn">Forward</p>
             </button>
             <button type="button" onClick={toggleReply} className="admin-email__content-action-btn">
               <p className="admin-email__content-caption-btn">Reply</p>
-              <SVGIcon src={Icons.BendUpRight} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#1CB78D"/>
+              <SVGIcon src={Icons.BendUpRight} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#1CB78D" />
             </button>
           </div>
         </div>
@@ -317,7 +317,7 @@ const AdminEmailContent = () => {
   )
 }
 
-const NewMessageModal = ({handleSent}) => {
+const NewMessageModal = ({ handleSent }) => {
   const [textValue, setTextValue] = useState('');
   const alphabetCount = textValue.length;
   const characterLimit = 50;
@@ -331,9 +331,9 @@ const NewMessageModal = ({handleSent}) => {
   };
 
 
-  return(
+  return (
     <>
-      <div  className="modal fade" id="newMessageModal" tabIndex={-1} aria-labelledby="newMessageModalLabel" aria-hidden="true">
+      <div className="modal fade" id="newMessageModal" tabIndex={-1} aria-labelledby="newMessageModalLabel" aria-hidden="true">
         <div className="modal-dialog admin-email__modal">
           <div className="modal-content admin-email__modal-content">
             <h5>New Message</h5>
@@ -345,7 +345,7 @@ const NewMessageModal = ({handleSent}) => {
                 </div>
                 <div className="admin-partner__popup-edit-label col-xl-6 col-lg-6">
                   <label className="admin-partner__popup-edit-caption">From</label>
-                  <input type="text" placeholder='Admin@goforumrah.com' className="form-control goform-input admin-partner__popup-edit-input" id="category" aria-describedby="categoryHelp"/>
+                  <input type="text" placeholder='Admin@goforumrah.com' className="form-control goform-input admin-partner__popup-edit-input" id="category" aria-describedby="categoryHelp" />
                 </div>
               </div>
               <div className='admin-agent__popup-edit-input admin-agent__popup-edit-addres'>
@@ -362,18 +362,18 @@ const NewMessageModal = ({handleSent}) => {
               </div>
             </div>
             <div className="admin-email__modal-footer">
-              <div className="admin-email__content-action admin-email__content-action--forward">
+              <div className="admin-email__content-action admin-email__content-action--horizontal">
                 <button type="button" className="admin-email__content-header-icon">
-                  <SVGIcon src={Icons.Attach} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161"/>
+                  <SVGIcon src={Icons.Attach} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161" />
                 </button>
                 <button type="button" className="admin-email__content-header-icon">
-                  <SVGIcon src={Icons.Link} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161"/>
+                  <SVGIcon src={Icons.Link} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161" />
                 </button>
                 <button type="button" className="admin-email__content-header-icon">
-                  <SVGIcon src={Icons.Image} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161"/>
+                  <SVGIcon src={Icons.Image} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161" />
                 </button>
                 <button type="button" className="admin-email__content-header-icon">
-                  <SVGIcon src={Icons.Trash} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161"/>
+                  <SVGIcon src={Icons.Trash} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161" />
                 </button>
               </div>
               <div className="admin-email__reply-btn-wrapper">

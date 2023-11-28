@@ -13,6 +13,7 @@ interface ManageCardProps {
     name?: string,
   },
   tenant?: string,
+  tenantImage?: string,
   location?: string,
   desc: {
     date?: string,
@@ -28,8 +29,8 @@ interface ManageCardProps {
 }
 
 const ManageCard = (props: ManageCardProps) => {
-  const { type, image, tenant, name, linkURL, location, desc, orderId, status, id_booking } = props
-
+  const { type, image, tenantImage, tenant, name, linkURL, location, desc, orderId, status, id_booking } = props
+  console.log(props)
   return (
     <div className="manage__card">
       <BlurPlaceholderImage className="manage__card-image" src={image} alt="Booking Image" width={220} height={240} />
@@ -97,8 +98,14 @@ const ManageCard = (props: ManageCardProps) => {
           {status === 'completed' && (
             <div className="manage__card-status manage__card-status--checkin">Completed</div>
           )}
-          {!['check-in', 'confirm', 'completed'].includes(status) && (
-            <div className="manage__card-status manage__card-status--confirm">{status}</div>
+          {status === 'Cancelled' && (
+            <div className="manage__card-status manage__card-status--cancelled">Cancelled</div>
+          )}
+          {status === 'Payment Needed' && (
+            <div className="manage__card-status manage__card-status--confirm">Payment Needed</div>
+          )}
+          {!['check-in', 'confirm', 'completed', 'Cancelled', 'Payment Needed'].includes(status) && (
+            <div className="manage__card-status manage__card-status--warning">{status}</div>
           )}
         </div>
         <div className="manage__card-desc">
@@ -150,7 +157,7 @@ const ManageCard = (props: ManageCardProps) => {
             {type === Services.BookTransfer && (
               <>
                 <div className="manage__card-desc-tenant">
-                  <BlurPlaceholderImage alt="Tenant Logo" className="manage__card-desc-tenant--icon" src={Images.Placeholder} width={24} height={24} />
+                  <BlurPlaceholderImage alt="Tenant Logo" className="manage__card-desc-tenant--icon" src={tenantImage || Images.Placeholder} width={24} height={24} />
                   <p>{tenant}</p>
                 </div>
                 <div className="manage__card-desc-detail">

@@ -31,6 +31,7 @@ interface IProps {
 const Navbar = (props: IProps) => {
   const router = useRouter()
   const { data, status } = useSession()
+  const { asPath } = useRouter();
 
   const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'customer'
   const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'customer')
@@ -53,7 +54,15 @@ const Navbar = (props: IProps) => {
   return (
     <nav className={`navbar navbar-expand-lg ${lightMode ? 'navbar--light' : ''}`}>
       <div className="container container--navbar">
-        <Link className="navbar-brand" href="/">
+        <Link className="navbar-brand" href={
+          asPath.startsWith('/business/car')
+            ? (
+              '/business/car'
+            ) : asPath.startsWith('/business/hotel') ? (
+              '/business/hotel'
+            ) : (
+              '/' 
+            )}>
           {lightMode && (
             <Image src={logoTextDark} alt="GoForUmrah" height={26} />
           )}

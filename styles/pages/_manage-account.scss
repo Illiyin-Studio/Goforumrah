@@ -90,17 +90,52 @@
       flex-direction: column;
       align-items: stretch;
       gap: toRem(8);
+      cursor: pointer;
+
+      div.form-control-wrapper {
+        select {
+          cursor: pointer;
+
+          @include media-breakpoint-down(sm) {
+            width: 100%;
+          }
+        }
+      }
     }
 
     &-row {
       display: flex;
       gap: toRem(24);
 
-      @include media-breakpoint-down(xs-2){
+      @include media-breakpoint-down(sm){
         flex-direction: column;
       }
-    }
 
+      &--profile{
+        align-items: center;
+      }
+    }
+    &-profile{
+      width: toRem(100);
+      height: toRem(100);
+      overflow: hidden;
+      border-radius: 100%;
+
+      img{
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+      }
+
+      &--button{
+        font-size: $font-size-lg;
+        font-weight: $font-weight-semibold;
+        color: $green-01;
+        cursor: pointer;
+        display: flex;
+        gap: toRem(8);
+      }
+    }
     &-combobox {
       display: flex;
       align-items: center;
@@ -138,6 +173,10 @@
       display: flex;
       justify-content: flex-end;
       gap: toRem(24);
+
+      @include media-breakpoint-down(sm) {
+        flex-direction: column;
+      }
     }
     &-icon {
       display: flex;
@@ -155,6 +194,11 @@
     justify-content: space-between;
     padding: toRem(24) 0;
     gap: toRem(40);
+
+    @include media-breakpoint-down(lg) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
 
     @include media-breakpoint-down(xs-3) {
       flex-direction: column;
@@ -250,15 +294,29 @@
     padding: toRem(12) 0;
     display: flex;
     align-items: center;
+    cursor: pointer;
     &--reservation {
       padding: toRem(24) 0;
+      cursor: pointer;
       border-bottom: toRem(1) solid $neutral-separator;
+    }
+
+    @include media-breakpoint-down(xs-3) {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: toRem(12);
+
+        input {
+          margin-left: unset !important;
+        }
     }
   }
   &__email-label {
     font-size: $font-size-lg !important;
     font-weight: $font-weight-bold !important;
     color: $neutral-primary;
+    cursor: pointer;
   }
   &__email-checkbox {
     position: relative;
@@ -266,11 +324,13 @@
     transform: none;
     margin: 0 !important;
     margin-left: auto !important;
+    cursor: pointer;
   }
   &__email-reservation {
     display: flex;
     flex-direction: column;
     gap: toRem(8);
+    cursor: pointer;
   }
 
   //Modal

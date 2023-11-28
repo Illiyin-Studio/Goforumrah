@@ -15,7 +15,7 @@ export default function CarAccountProfile() {
   return (
     <Layout>
       <div className="business-profile">
-        <Navbar showHelp={false} hideAuthButtons={true} />
+        <Navbar showHelp={false} showCurrency={true} lightMode={true} showNotification={true} />
         <ProfileHeader />
         <div className="container">
           <ProfileForm />
@@ -27,11 +27,11 @@ export default function CarAccountProfile() {
 
 const ProfileHeader = () => {
   const router = useRouter();
-  return(
+  return (
     <section className='business-profile__header'>
       <div className='container'>
         <div className='business-profile__header-inner'>
-          <button onClick={()=> router.back()} className='business-profile__header-back'>
+          <button onClick={() => router.back()} className='business-profile__header-back'>
             <SVGIcon src={Icons.ArrowLeft} height={24} width={24} />
             <h4>Back</h4>
           </button>
@@ -48,33 +48,33 @@ const ProfileForm = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handlePhotoChange = (event) => {
-    const selectedFile = event.target.files[0];    
+    const selectedFile = event.target.files[0];
 
-    if (selectedFile) {      
+    if (selectedFile) {
       setProfilePhoto(URL.createObjectURL(selectedFile));
     }
   };
 
-  const handleButtonClick = () => {    
+  const handleButtonClick = () => {
     if (fileInputRef.current) {
       fileInputRef.current.click();
     }
-  };  
-  
-  const defaultPhoneCountry = 'US'  
+  };
+
+  const defaultPhoneCountry = 'US'
   const [phoneCountry, setPhoneCountry] = useState<string>()
   const [phone, setPhone] = useState<string>()
 
-  return(
+  return (
     <div className='account'>
       <div className='account__block'>
         <label htmlFor="">Profile Image</label>
         <div className='account__profile'>
-          {profilePhoto?(
-            <img src={profilePhoto} alt="Profile Photo" className="account__profile-preview"/>            
-            ):(            
-            <BlurPlaceholderImage src={placeholder} alt="Profile Photo" className="account__profile-preview" />          
-            )}
+          {profilePhoto ? (
+            <img src={profilePhoto} alt="Profile Photo" className="account__profile-preview" />
+          ) : (
+            <BlurPlaceholderImage src={placeholder} alt="Profile Photo" className="account__profile-preview" />
+          )}
           <button onClick={handleButtonClick} className='btn btn-sm btn-outline-success'>Change</button>
           <input type="file" ref={fileInputRef} style={{ display: 'none' }} onChange={handlePhotoChange} />
         </div>
@@ -112,14 +112,14 @@ const ProfileForm = () => {
                 <div className={`PhoneInputSelectedValue ${phoneCountry ? 'HasValue' : ''}`}>+{getCountryCallingCode((phoneCountry || defaultPhoneCountry) as CountryCode)}</div>
               </div>
               <PhoneInput international={true} country={(phoneCountry || defaultPhoneCountry) as CountryCode} value={phone} onChange={setPhone} placeholder="(888) 888-8888" />
-            </div>            
+            </div>
           </div>
         </div>
       </div>
       <div className="account__block">
-          <label htmlFor="businessCarEmail">Email Address</label>
-          <input type="email" name="businessCarEmail" id="businessCarEmail" placeholder='Your Email' />
-        </div>
+        <label htmlFor="businessCarEmail">Email Address</label>
+        <input type="email" name="businessCarEmail" id="businessCarEmail" placeholder='Your Email' />
+      </div>
     </div>
   )
 }

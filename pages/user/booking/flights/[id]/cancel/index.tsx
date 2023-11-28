@@ -123,7 +123,7 @@ export default function Page({
       <UserLayout
         activeMenu='booking'
         breadcrumb={[
-          { text: 'My Booking', url: '/user' },
+          { text: 'My Booking', url: '/user', category: 'flight' },
           { text: `${originName} to ${destinationName}`, url: '/user/booking/flights/' + uniqueID },
           { text: 'Cancel booking', ...(confirmStep ? { url: 'javascript:void(0)' } : {}) },
           ...(confirmStep ? [{ text: 'Confirm cancellation' }] : [])

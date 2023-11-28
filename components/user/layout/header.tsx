@@ -14,8 +14,8 @@ const Header = ({ title, url }: IProps) => {
   return (
     <div className="user-layout-header">
       <div className="container">
-        <div className="user-layout-header__content">
-          <div onClick={() => url ? router.push(url) : router.back()} style={{ cursor: 'pointer' }}>
+        <div className="user-layout-header__content" onClick={() => url ? router.push(url) : router.back()} style={{ cursor: 'pointer' }}>
+          <div onClick={() => url ? router.push(url) : router.back()} style={{ cursor: 'pointer' }} >
             <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
           </div>
           <h4>{title || 'Back'}</h4>

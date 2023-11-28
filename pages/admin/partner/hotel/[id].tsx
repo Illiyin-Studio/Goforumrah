@@ -18,43 +18,44 @@ import BannerInfo from '@/components/pages/home/bannerInfo'
 import placeholder from '@/public/images/placeholder.svg'
 import { useSession } from 'next-auth/react'
 import DropdownMenu from "@/components/elements/dropdownMenu"
+import LoadingOverlay from "@/components/loadingOverlay"
 
 import Slider from 'react-slick'
 import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
 
-import { Chart as ChartJS, ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend, ScriptableContext} from "chart.js";
+import { Chart as ChartJS, ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend, ScriptableContext } from "chart.js";
 import { Bar, Line } from "react-chartjs-2";
 
-ChartJS.register( ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend);
+ChartJS.register(ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend);
 
-interface HotelDataProps{
-  hotelData ?: any;
-  hotel ?: any;
-  monthly_overview ?: any;
+interface HotelDataProps {
+  hotelData?: any;
+  hotel?: any;
+  monthly_overview?: any;
 }
 
-const PartnerHotelDetail = (props) => {  
+const PartnerHotelDetail = (props) => {
   const [isStatusApprove, setisStatusApprove] = useState(true)
   const router = useRouter()
   const { id } = router.query;
-  const id_hotel  = props.id ?? id;
-  
+  const id_hotel = props.id ?? id;
+
   //Retrive Data from API
   const [hotelData, setHotelData] = useState(null);
   const [hotelLoading, setHotelLoading] = useState(true);
   const [hotelError, setHotelError] = useState(null);
 
-  
+
   useEffect(() => {
-    if(!id_hotel) return
-  
+    if (!id_hotel) return
+
     // Check if personalData or hotelData is already available
     if (hotelData) return;
 
     const fetchHotelData = async () => {
       try {
-        const { status, data, ok, error } = await callAPI('/admin-hotel-business/hotel-details','POST',{ id_hotel: id_hotel },true);
+        const { status, data, ok, error } = await callAPI('/admin-hotel-business/hotel-details', 'POST', { id_hotel: id_hotel }, true);
         setHotelData(data);
         setHotelLoading(false);
       } catch (error) {
@@ -65,22 +66,22 @@ const PartnerHotelDetail = (props) => {
 
     fetchHotelData();
   }, [id_hotel]);
-  
+
 
   if (hotelLoading) {
-    return <div>Loading...</div>;
+    return <LoadingOverlay />;
   }
 
   if (hotelError) {
     return <div>Error Fetching Data</div>;
   }
-  
+
   console.log("data : ", hotelData)
 
   return (
-    <Layout>      
+    <Layout>
       <AdminLayout pageTitle="Hotel Details" enableBack={true}>
-        <div className="admin-partner__detail">      
+        <div className="admin-partner__detail">
           <div className="container">
             <PartnerHotelDetailContent hotelData={hotelData} />
           </div>
@@ -106,18 +107,18 @@ const PartnerHotelDetailContent = (props: HotelDataProps) => {
   const allData = props;
   const monthly_overview = props.hotelData.monthly_overview;
 
-  return(
+  return (
     <div className="admin-partner__detail-content">
       <div className="admin-partner__detail-split">
         <div className="admin-partner__detail-hotel">
           <BlurPlaceholderImage src={hotel.hotel_photo[0]?.photo || placeholder} className="admin-partner__detail-hotel__image" alt="Trending City" width={200} height={193} />
           <div className="admin-partner__detail-hotel__content">
             <div className="admin-partner__detail-hotel__row admin-partner__detail-hotel__content-code">
-              <p className="admin-partner__detail-hotel__content-code--text">#{hotel?.id_hotel}</p> 
+              <p className="admin-partner__detail-hotel__content-code--text">#{hotel?.id_hotel}</p>
               <div className="admin-partner__detail-hotel__content-code--divider"></div>
               <p className="admin-partner__detail-hotel__content-code--text">
                 Since {hotel.created_at && new Date(hotel.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }).replace(/(\d+)(st|nd|rd|th)/, '$1')}
-              </p> 
+              </p>
             </div>
             <h5 className="admin-partner__detail-hotel__name">{hotel?.property_name}</h5>
             <div className="admin-partner__detail-hotel__row">
@@ -126,38 +127,38 @@ const PartnerHotelDetailContent = (props: HotelDataProps) => {
                 <div className={`admin-partner__detail-content__header-chips admin-partner__detail-content__header-chips--review`}>{hotelStatus[hotel?.status]}</div>
               </div>
               <div className="admin-partner__detail-hotel__col">
-                <p className="admin-partner__detail-hotel__content-label">Star Rating</p>     
+                <p className="admin-partner__detail-hotel__content-label">Star Rating</p>
                 <div className="admin-partner__detail-hotel__content-inner">
-                  <SVGIcon src={Icons.Star} width={16} height={16} className="" color="#EECA32"/>   
+                  <SVGIcon src={Icons.Star} width={16} height={16} className="" color="#EECA32" />
                   <p className="admin-partner__detail-hotel__content-text">{hotel?.star_rating}</p>
-                </div>           
+                </div>
               </div>
               <div className="admin-partner__detail-hotel__col">
-                <p className="admin-partner__detail-hotel__content-label">Last active</p>     
+                <p className="admin-partner__detail-hotel__content-label">Last active</p>
                 <div className="admin-partner__detail-hotel__content-inner">
-                  <SVGIcon src={Icons.CircleTime} width={16} height={16} className="admin-partner__detail-hotel__content-text" />   
+                  <SVGIcon src={Icons.CircleTime} width={16} height={16} className="admin-partner__detail-hotel__content-text" />
                   <p className="admin-partner__detail-hotel__content-text">{hotel?.last_active}</p>
-                </div>           
+                </div>
               </div>
             </div>
             <div className="admin-partner__detail-hotel__row">
               <Link href={`/admin/partner/hotel/edit?id_hotel=${hotel.id_hotel}`} className="btn btn-sm btn-success admin-partner__detail-hotel__content-buttons">Edit</Link>
               <Link href="/hotel-details" className="btn btn-sm btn-outline-success admin-partner__detail-hotel__content-buttons">Preview</Link>
             </div>
-          </div>          
-        </div>      
+          </div>
+        </div>
         <div className="admin-partner__header-tab-menu admin-partner__detail-content__tab">
           {Object.keys(tabs).map((tab, index) => (
             <button
               key={index}
-              className={`btn ${ tab === selectedTab ? 'active' : ''}`}
+              className={`btn ${tab === selectedTab ? 'active' : ''}`}
               onClick={() => setSelectedTab(tab)}>
               {tab}
             </button>
           ))}
-        </div>        
+        </div>
         {(selectedTab === 'Overview') && (
-          <div className="admin-partner__detail-content__tab-content">          
+          <div className="admin-partner__detail-content__tab-content">
             <HotelDetailsDescription hotelData={hotel} />
           </div>
         )}
@@ -168,7 +169,7 @@ const PartnerHotelDetailContent = (props: HotelDataProps) => {
         )}
         {(selectedTab === 'Room') && (
           <div className="admin-partner__detail-content__tab-content">
-            <HotelDetailsRoom hotelData={hotel} />          
+            <HotelDetailsRoom hotelData={hotel} />
           </div>
         )}
         {(selectedTab === 'Facilities') && (
@@ -180,86 +181,86 @@ const PartnerHotelDetailContent = (props: HotelDataProps) => {
           <div className="admin-partner__detail-content__tab-content">
             <HotelDetailsGuestReview hotelData={hotel} />
           </div>
-        )}    
+        )}
         {(selectedTab === 'More Information') && (
           <div className="admin-partner__detail-content__tab-content">
           </div>
-        )}  
+        )}
       </div>
       <div className="admin-partner__detail-split admin-partner__detail-split--right">
-          <div className="admin-partner__detail-hotel__action">            
-            <Link href="#" className="admin-partner__detail-hotel__action-button btn btn-md btn-warning admin-partner__detail-hotel__content-buttons">
-              <SVGIcon src={Icons.Disabled} width={20} height={20} />
-              Suspend
-            </Link>
-            <Link href="#" className="admin-partner__detail-hotel__action-button btn btn-md btn-danger admin-partner__detail-hotel__content-buttons">
-              <SVGIcon src={Icons.Trash} width={20} height={20} />
-              Delete
-            </Link>
-          </div>
-          <div className="admin-partner__detail-hotel__monthly">
-            <h5 className="admin-partner__detail-hotel__monthly-title">Monthly Overview</h5>
-            <div className="admin-partner__detail-hotel__monthly-grid">
-              <div className="admin-partner__detail-hotel__monthly-box">
-                <p className="admin-partner__detail-hotel__monthly-box-label">Transaction</p>
-                <div className="admin-partner__detail-hotel__monthly-box-content">
-                  <p>{monthly_overview?.transaction}</p>
-                  <SVGIcon src={Icons.Money} className="admin-partner__detail-hotel__monthly-box-icon" width={20} height={20} />
-                </div>
+        <div className="admin-partner__detail-hotel__action">
+          <Link href="#" className="admin-partner__detail-hotel__action-button btn btn-md btn-warning admin-partner__detail-hotel__content-buttons">
+            <SVGIcon src={Icons.Disabled} width={20} height={20} />
+            Suspend
+          </Link>
+          <Link href="#" className="admin-partner__detail-hotel__action-button btn btn-md btn-danger admin-partner__detail-hotel__content-buttons">
+            <SVGIcon src={Icons.Trash} width={20} height={20} />
+            Delete
+          </Link>
+        </div>
+        <div className="admin-partner__detail-hotel__monthly">
+          <h5 className="admin-partner__detail-hotel__monthly-title">Monthly Overview</h5>
+          <div className="admin-partner__detail-hotel__monthly-grid">
+            <div className="admin-partner__detail-hotel__monthly-box">
+              <p className="admin-partner__detail-hotel__monthly-box-label">Transaction</p>
+              <div className="admin-partner__detail-hotel__monthly-box-content">
+                <p>{monthly_overview?.transaction}</p>
+                <SVGIcon src={Icons.Money} className="admin-partner__detail-hotel__monthly-box-icon" width={20} height={20} />
               </div>
-              <div className="admin-partner__detail-hotel__monthly-box">
-                <p className="admin-partner__detail-hotel__monthly-box-label">New Booking</p>
-                <div className="admin-partner__detail-hotel__monthly-box-content">
-                  <p>{monthly_overview?.new_booking}</p>
-                  <SVGIcon src={Icons.Plus} className="admin-partner__detail-hotel__monthly-box-icon" width={20} height={20} />
-                </div>
+            </div>
+            <div className="admin-partner__detail-hotel__monthly-box">
+              <p className="admin-partner__detail-hotel__monthly-box-label">New Booking</p>
+              <div className="admin-partner__detail-hotel__monthly-box-content">
+                <p>{monthly_overview?.new_booking}</p>
+                <SVGIcon src={Icons.Plus} className="admin-partner__detail-hotel__monthly-box-icon" width={20} height={20} />
               </div>
-              <div className="admin-partner__detail-hotel__monthly-box">
-                <p className="admin-partner__detail-hotel__monthly-box-label">Complete Booking</p>
-                <div className="admin-partner__detail-hotel__monthly-box-content">
-                  <p>{monthly_overview?.completed_booking}</p>
-                  <SVGIcon src={Icons.BookingComplete} className="admin-partner__detail-hotel__monthly-box-icon" width={20} height={20} />
-                </div>
+            </div>
+            <div className="admin-partner__detail-hotel__monthly-box">
+              <p className="admin-partner__detail-hotel__monthly-box-label">Complete Booking</p>
+              <div className="admin-partner__detail-hotel__monthly-box-content">
+                <p>{monthly_overview?.completed_booking}</p>
+                <SVGIcon src={Icons.BookingComplete} className="admin-partner__detail-hotel__monthly-box-icon" width={20} height={20} />
               </div>
-              <div className="admin-partner__detail-hotel__monthly-box">
-                <p className="admin-partner__detail-hotel__monthly-box-label">Cancelled Booking</p>
-                <div className="admin-partner__detail-hotel__monthly-box-content">
-                  <p>{monthly_overview?.cancelled_booking}</p>
-                  <SVGIcon src={Icons.BookingCancel} className="admin-partner__detail-hotel__monthly-box-icon admin-partner__detail-hotel__monthly-box-icon--cancel " width={20} height={20} />
-                </div>
+            </div>
+            <div className="admin-partner__detail-hotel__monthly-box">
+              <p className="admin-partner__detail-hotel__monthly-box-label">Cancelled Booking</p>
+              <div className="admin-partner__detail-hotel__monthly-box-content">
+                <p>{monthly_overview?.cancelled_booking}</p>
+                <SVGIcon src={Icons.BookingCancel} className="admin-partner__detail-hotel__monthly-box-icon admin-partner__detail-hotel__monthly-box-icon--cancel " width={20} height={20} />
               </div>
             </div>
           </div>
-          <div className="admin-partner__detail-hotel__owner">
-            <div className="admin-partner__detail-hotel__owner-header">
-              <h5 className="admin-partner__detail-hotel__owner-header-title">Owner</h5>
-              <Link href="#" className="admin-partner__detail-hotel__owner-header-link">See Details</Link>
-            </div>        
-            <div className="admin-partner__detail-hotel__owner-content">
-              <BlurPlaceholderImage src={profilePlaceholder} className="admin-partner__detail-hotel__owner-photo" alt="Profile Picture" width={64} height={64} />
-              <div className="admin-partner__detail-hotel__owner-detail">
-                <p className="admin-partner__detail-hotel__owner-detail--name">{hotel?.hotel_business?.firstname} {hotel?.hotel_business?.lastname}</p>
-                <p className="admin-partner__detail-hotel__owner-detail--other">{hotel?.hotel_business?.email}</p>
-                <p className="admin-partner__detail-hotel__owner-detail--other">{hotel?.hotel_business?.phone}</p>
-              </div>
-            </div>    
+        </div>
+        <div className="admin-partner__detail-hotel__owner">
+          <div className="admin-partner__detail-hotel__owner-header">
+            <h5 className="admin-partner__detail-hotel__owner-header-title">Owner</h5>
+            <Link href="#" className="admin-partner__detail-hotel__owner-header-link">See Details</Link>
           </div>
+          <div className="admin-partner__detail-hotel__owner-content">
+            <BlurPlaceholderImage src={profilePlaceholder} className="admin-partner__detail-hotel__owner-photo" alt="Profile Picture" width={64} height={64} />
+            <div className="admin-partner__detail-hotel__owner-detail">
+              <p className="admin-partner__detail-hotel__owner-detail--name">{hotel?.hotel_business?.firstname} {hotel?.hotel_business?.lastname}</p>
+              <p className="admin-partner__detail-hotel__owner-detail--other">{hotel?.hotel_business?.email}</p>
+              <p className="admin-partner__detail-hotel__owner-detail--other">{hotel?.hotel_business?.phone}</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   )
 }
 
-const HotelDetailsDescription = (props : HotelDataProps) => {
+const HotelDetailsDescription = (props: HotelDataProps) => {
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
   const [selectedFilter, setSelectedFilter] = useState(2); // Default filter: this month
   const hotel = props?.hotelData;
   const id_hotel = hotel?.id_hotel;
-  
+
   //Retrive Data from API
   const [overviewRevenue, setOverviewRevenue] = useState(null);
   const [overviewRevenueLoading, setOverviewRevenueLoading] = useState(true);
   const [overviewRevenueError, setOverviewRevenueError] = useState(null);
-  
+
   const options = {
     elements: {
       bar: {
@@ -275,7 +276,7 @@ const HotelDetailsDescription = (props : HotelDataProps) => {
           display: false
         }
       },
-      y:{
+      y: {
         ticks: {
           stepSize: 100
         }
@@ -284,7 +285,7 @@ const HotelDetailsDescription = (props : HotelDataProps) => {
     plugins: {
       legend: { display: false },
       title: { display: false },
-      tooltip: { enabled: false },    
+      tooltip: { enabled: false },
     }
   };
 
@@ -310,18 +311,18 @@ const HotelDetailsDescription = (props : HotelDataProps) => {
   const payload = {
     id_hotel: id_hotel,
     filter: 2 //filter (1 = this week, 2 = this month, 3 = this year) default = 2.
-  }; 
+  };
 
-  
+
   useEffect(() => {
-    if(!id_hotel) return
+    if (!id_hotel) return
     // Check if personalData or OverviewRevenue is already available
     if (overviewRevenue) return;
 
     const fetchOverviewRevenue = async () => {
       try {
-        const { status, data, ok, error } = await callAPI('/admin-hotel-business/overview-revenue','POST', payload,true);
-        
+        const { status, data, ok, error } = await callAPI('/admin-hotel-business/overview-revenue', 'POST', payload, true);
+
         // Update chart data based on fetched data
         const updatedChartData = {
           labels: data.map((item) => item.label), // Update labels based on fetched data
@@ -352,17 +353,17 @@ const HotelDetailsDescription = (props : HotelDataProps) => {
 
     fetchOverviewRevenue();
   }, [id_hotel]);
-  
+
 
   if (overviewRevenueLoading) {
-    return <div>Loading...</div>;
+    return <LoadingOverlay />;
   }
 
   if (overviewRevenueError) {
     return <div>Error Fetching Data</div>;
   }
 
-  
+
   const handleFilterChange = (filterValue) => {
     setSelectedFilter(filterValue);
 
@@ -408,41 +409,41 @@ const HotelDetailsDescription = (props : HotelDataProps) => {
   };
   return (
     <div className="hotel-details__information admin-partner__detail-content__inner">
-    <div className="hotel-details__information-header">
-      <h4>Total Revenue</h4>
-      <div className="custom-dropdown">
-        <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
-          <SVGIcon src={Icons.Filter} width={20} height={20} />
-          <div style={{ whiteSpace: "nowrap" }}>
-            {selectedFilter === 1
-              ? 'This Week'
-              : selectedFilter === 2
-              ? 'This Month'
-              : 'This Year'}
+      <div className="hotel-details__information-header">
+        <h4>Total Revenue</h4>
+        <div className="custom-dropdown">
+          <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
+            <SVGIcon src={Icons.Filter} width={20} height={20} />
+            <div style={{ whiteSpace: "nowrap" }}>
+              {selectedFilter === 1
+                ? 'This Week'
+                : selectedFilter === 2
+                  ? 'This Month'
+                  : 'This Year'}
+            </div>
+            <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
           </div>
-          <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
+          <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-partner__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
+            <div className="custom-dropdown-menu__options">
+              <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly" onClick={() => handleFilterChange(1)}>
+                This Week
+              </Link>
+              <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly" onClick={() => handleFilterChange(2)}>
+                This Month
+              </Link>
+              <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly" onClick={() => handleFilterChange(3)}>
+                This Year
+              </Link>
+            </div>
+          </DropdownMenu>
         </div>
-        <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-partner__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
-          <div className="custom-dropdown-menu__options">
-            <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly" onClick={() => handleFilterChange(1)}>
-              This Week
-            </Link>
-            <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly" onClick={() => handleFilterChange(2)}>
-              This Month
-            </Link>
-            <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly" onClick={() => handleFilterChange(3)}>
-              This Year
-            </Link>
-          </div>
-        </DropdownMenu>
       </div>
-    </div>
-    <Bar options={options} data={chartData} />        
+      <Bar options={options} data={chartData} />
     </div>
   )
 }
 
-const HotelDetailsRoom = (props : HotelDataProps) => {
+const HotelDetailsRoom = (props: HotelDataProps) => {
   const hotel = props?.hotelData;
   const hotel_amenities = props.hotelData?.hotel_amenities;
 
@@ -457,16 +458,16 @@ const HotelDetailsRoom = (props : HotelDataProps) => {
   return (
     <div className="hotel-details__room">
       <h4>Room</h4>
-      <div className="hotel-details__room-wrapper">  
+      <div className="hotel-details__room-wrapper">
         {hotel?.hotel_layout?.map((hotel_layout, index) => (
           <div key={index} className="hotel-details__room-item">
             <div className="hotel-details__room-item-preview">
               <Slider {...settings} className='hotel-details__slider-wrapper'>
-                  <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
-                  <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
-                  <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
-                  <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
-                  <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
+                <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
+                <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
+                <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
+                <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
+                <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
               </Slider>
               <div className="hotel-details__room-item-preview-title">
                 <h5>Standard Room</h5>
@@ -483,25 +484,25 @@ const HotelDetailsRoom = (props : HotelDataProps) => {
                           <SVGIcon src={Icons.FacilitiesDimension} width={20} height={20} />
                           <p>{hotel_layout.room_size}</p>
                         </div>
-                          {hotel_amenities.map((hotel_amenities, index) => (
-                            <>
-                              <div className="hotel-details__room-detail-facilities__dots"></div>
-                              <div key={index} className="hotel-details__room-detail-facilities__item">
-                                <SVGIcon src={Icons.FacilitiesRestauran} width={20} height={20} />
-                                <p>{hotel_amenities.amenities_name}</p>
-                              </div>
-                            </>
-                          ))}
+                        {hotel_amenities.map((hotel_amenities, index) => (
+                          <>
+                            <div className="hotel-details__room-detail-facilities__dots"></div>
+                            <div key={index} className="hotel-details__room-detail-facilities__item">
+                              <SVGIcon src={Icons.FacilitiesRestauran} width={20} height={20} />
+                              <p>{hotel_amenities.amenities_name}</p>
+                            </div>
+                          </>
+                        ))}
                       </div>
                     </div>
                     <div className="hotel-details__room-detail-content--separator"></div>
                     <div className="hotel-details__room-detail-specification">
                       {hotel_layout?.bed_layout?.map((bed_layout, index) => (
                         <>
-                        <div key={index} className="hotel-details__room-detail-facilities__item">
-                          <SVGIcon src={Icons.Bed} width={20} height={20} />
-                          <p>{bed_layout.amount} {bed_layout.bed_type}</p>
-                        </div>
+                          <div key={index} className="hotel-details__room-detail-facilities__item">
+                            <SVGIcon src={Icons.Bed} width={20} height={20} />
+                            <p>{bed_layout.amount} {bed_layout.bed_type}</p>
+                          </div>
                         </>
                       ))}
                       <div className="hotel-details__room-detail-facilities__item">
@@ -527,7 +528,7 @@ const HotelDetailsRoom = (props : HotelDataProps) => {
   )
 }
 
-const HotelDetailsLocation = (props : HotelDataProps) => {
+const HotelDetailsLocation = (props: HotelDataProps) => {
   const hotel = props?.hotelData;
   console.log("hotel detail location : ", hotel);
   return (
@@ -548,7 +549,7 @@ const HotelDetailsLocation = (props : HotelDataProps) => {
   )
 }
 
-const HotelDetailsFacility = (props : HotelDataProps) => {
+const HotelDetailsFacility = (props: HotelDataProps) => {
   const hotel = props?.hotelData;
   console.log("hotel detail facility : ", hotel);
   return (
@@ -559,10 +560,10 @@ const HotelDetailsFacility = (props : HotelDataProps) => {
           <p className="hotel-details__facility-content-title">Amenities</p>
           <div className="hotel-details__facility-content-list hotel-details__facility-content-list--row hotel-details__facility-content-list--border">
             {hotel.hotel_amenities.map((hotel_amenities, index) => (
-            <div key={index} className="hotel-details__facility-content-item">
-              <SVGIcon src={Icons.Bed} width={20} height={20} />
-              <p>{hotel_amenities.amenities_name}</p>
-            </div>
+              <div key={index} className="hotel-details__facility-content-item">
+                <SVGIcon src={Icons.Bed} width={20} height={20} />
+                <p>{hotel_amenities.amenities_name}</p>
+              </div>
             ))}
           </div>
         </div>
@@ -593,7 +594,7 @@ const HotelDetailsFacility = (props : HotelDataProps) => {
   )
 }
 
-const HotelDetailsGuestReview = (props : HotelDataProps) => {
+const HotelDetailsGuestReview = (props: HotelDataProps) => {
   const hotel = props?.hotelData;
   function calculateFillWidth(fillValue) {
     return `${(fillValue / 5) * 100}%`;
@@ -720,7 +721,7 @@ const HotelDetailsGuestReview = (props : HotelDataProps) => {
 const ConfirmModal = () => {
   const router = useRouter()
 
-  return(
+  return (
     <>
       <div className="modal fade" id="confirmationModal" tabIndex={-1} aria-labelledby="confirmationModalLabel" aria-hidden="true">
         <div className="modal-dialog admin-partner__modal">
@@ -737,7 +738,7 @@ const ConfirmModal = () => {
             <div className="admin-partner__modal-footer">
               <button data-bs-dismiss="modal" className="btn btn-lg btn-outline-primary admin-partner__modal-button">Cancel</button>
               <a type='button' onClick={() => router.push('/admin-partner/hotel/done/')} className="btn btn-lg btn-success admin-partner__modal-button" data-bs-dismiss="modal">Request a refund</a>
-            </div>            
+            </div>
           </div>
         </div>
       </div>
@@ -745,19 +746,19 @@ const ConfirmModal = () => {
   )
 }
 
-export async function getStaticPaths() {
-  return {
-    paths: [{ params: { id: 'details' } }],
-    fallback: false
-  }
-}
+export async function getServerSideProps(context) {
+  const { params } = context;
+  const id = params.id;
 
-export async function getStaticProps(context) {
+  // Fetch data based on the id here
+  // For example, you can fetch data from a database
+
   return {
     props: {
-      id: context.params.id
+      id,
+      // Add other data fetched based on the id
     },
-  }
+  };
 }
 
 export default PartnerHotelDetail

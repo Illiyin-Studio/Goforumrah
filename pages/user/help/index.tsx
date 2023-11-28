@@ -7,6 +7,7 @@ import SVGIcon from '@/components/elements/icons'
 import { Icons, Images, Services } from '@/types/enums'
 import { useSession } from 'next-auth/react'
 import { callAPI } from '@/lib/axiosHelper'
+import LoadingOverlay from '@/components/loadingOverlay'
 
 const MyReview = () => {
   const { data: session, status } = useSession()
@@ -53,7 +54,7 @@ const MyReview = () => {
       <Navbar showCurrency={true} />
       <UserLayout activeMenu='help' header={{ title: 'Back', url: '/' }}>
         {loading ? (
-          <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">Loading...</div>
+          <LoadingOverlay />
         ) : (!data.length ? (
           <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">404 Not Found {'<'}Waiting Design{'>'}</div>
         ) : (

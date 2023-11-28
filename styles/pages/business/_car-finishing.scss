@@ -144,6 +144,7 @@ background-color: $neutral-light;
         align-items: center;
 
         @include media-breakpoint-down(sm){
+            padding: toRem(28) 0;
             gap: toRem(16);
         }
     }
@@ -239,9 +240,25 @@ background-color: $neutral-light;
         }
     }
 
+    &__pricing-form {
+        &:focus {
+            box-shadow: unset !important;
+        }
+
+        &.form-control {
+            &.has-value {
+                color: $neutral-primary !important;
+            }
+        }
+    }
+
     &__pricing-text{
         font-weight: 400;
         color: $neutral-subtle;
+
+        &.has-value {
+            color: $neutral-primary !important;
+        }
     }
 
     &__pricing-wrapper{

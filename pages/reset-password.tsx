@@ -13,6 +13,7 @@ import { callAPI } from '@/lib/axiosHelper';
 import Link from 'next/link';
 
 interface IProps {
+  type: 'agent' | 'customer' | 'business-hotel' | 'business-car'
   email: string,
   code: string
 }
@@ -29,7 +30,7 @@ const schema = yup.object().shape(fieldShapes)
 
 const ResetPassword = (props: IProps) => {
   const [isSuccess, setIsSuccess] = useState<boolean>(false)
-  const [isTravelAgent, setIsTravelAgent] = useState<boolean>(false)
+  const [isTravelAgent, setIsTravelAgent] = useState<boolean>(props.type === 'agent')
   const [error, setError] = useState<string>()
 
   const { register, handleSubmit, reset, formState: { errors, isValid }, getValues, setValue, clearErrors, setError: setFieldError } = useForm({ resolver: yupResolver(schema) })
@@ -47,7 +48,7 @@ const ResetPassword = (props: IProps) => {
         new_password: password
       }
 
-      const { ok, status, error } = await callAPI(`/${isTravelAgent ? 'agent' : 'customer'}/forgot-password/submit`, 'POST', payload)
+      const { ok, status, error } = await callAPI(`/${props.type === 'agent' ? 'agent' : (props.type === 'business-hotel' ? 'hotel-business' : props.type === 'business-car' ? 'car-business' : 'customer')}/forgot-password/submit`, 'POST', payload)
 
       if (ok) {
         setIsSuccess(true)
@@ -125,7 +126,7 @@ const ResetPassword = (props: IProps) => {
 }
 
 export const getServerSideProps = async ({ query }) => {
-  const { email, c: code } = query
+  const { email, code, type } = query
 
   if (!email || !code) {
     return {
@@ -138,7 +139,7 @@ export const getServerSideProps = async ({ query }) => {
 
   return {
     props: {
-      email, code
+      email, code, type: ['agent', 'business-hotel', 'business-car'].includes(type) ? type : 'customer'
     }
   }
 }

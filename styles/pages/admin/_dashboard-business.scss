@@ -494,6 +494,7 @@
     gap: toRem(16);
     padding: toRem(24);
     border-bottom: toRem(1) solid $neutral-separator;
+    width: 100%;
 
     @include media-breakpoint-up(xxl){
       justify-content: space-between;
@@ -593,6 +594,7 @@
     gap: toRem(40);
     padding: toRem(24);
     border-bottom: toRem(1) solid $neutral-separator;
+    width: 100%;
 
     @include media-breakpoint-up(xxl){
       justify-content: space-between;
