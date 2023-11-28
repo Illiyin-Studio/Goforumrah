@@ -12,6 +12,7 @@ import iconCancel from "assets/images/icon_cancel_soft.svg";
 import { callAPI } from "@/lib/axiosHelper";
 import { useRouter } from "next/router";
 import moment from "moment";
+import { string } from "yup";
 
 export default function BookingHotelDetails() {
   const [isComplete, setIsComplete] = useState<boolean>(false);
@@ -20,27 +21,9 @@ export default function BookingHotelDetails() {
   const [isSetActive, setIsActive] = useState<boolean>(false);
 
   const [bookingDetail, setBookingDetail] = useState<any>({
-    id_hotel_booking: 0,
-    id_customer: 0,
-    id_hotel: 0,
-    id_hotel_layout: 0,
-    checkin: "",
-    checkout: "",
-    title: "",
-    fullname: "",
-    country: "",
-    phone: "",
-    email: "",
-    guest_title: "",
-    guest_fullname: "",
-    price_amount: 0,
-    room_number: null,
-    status: 0,
-    reservation_status: 0,
-    note: "",
-    soft_delete: 0,
-    created_at: "",
-    updated_at: "",
+    booking_details: {},
+    booking_customer: {},
+    hotel_business: {},
   });
 
   const router = useRouter();
@@ -74,29 +57,7 @@ export default function BookingHotelDetails() {
     }
   }, [id_booking]);
 
-  const {
-    id_hotel_booking,
-    id_customer,
-    id_hotel,
-    id_hotel_layout,
-    checkin,
-    checkout,
-    title,
-    fullname,
-    country,
-    phone,
-    email,
-    guest_title,
-    guest_fullname,
-    price_amount,
-    room_number,
-    status,
-    reservation_status,
-    note,
-    soft_delete,
-    created_at,
-    updated_at,
-  } = bookingDetail;
+  const { booking_details, booking_customer, hotel_business } = bookingDetail;
 
   return (
     <Layout>
@@ -107,19 +68,20 @@ export default function BookingHotelDetails() {
           {isCanceled && <BannerCanceled />}
           <div className="admin-booking-hotel-details">
             <HotelBookingDetails
-              idHotelBooking={id_hotel_booking}
-              checkin={checkin}
-              checkout={checkout}
-              country={country}
-              priceAmount={price_amount}
+              bookingDetails={booking_details}
+              // idHotelBooking={id_hotel_booking}
+              // checkin={checkin}
+              // checkout={checkout}
+              // country={country}
+              // priceAmount={price_amount}
             />
             <BookingHotelDetailsSummary
               isComplete={isComplete}
               isSuspended={isSuspended}
               isCanceled={isCanceled}
-              fullname={fullname}
-              email={email}
-              phone={phone}
+              // fullname={fullname}
+              // email={email}
+              // phone={phone}
             />
           </div>
         </div>
@@ -145,18 +107,44 @@ export default function BookingHotelDetails() {
           setIsComplete(false);
         }}
       />
-      <PopupNote note={note} />
+      <PopupNote
+      // note={note}
+      />
     </Layout>
   );
 }
 
 const HotelBookingDetails = ({
-  idHotelBooking,
-  checkin,
-  checkout,
-  country,
-  priceAmount,
+  bookingDetails,
+}: {
+  bookingDetails: {
+    id_hotel_booking: number;
+    id_customer: number;
+    id_hotel_business: number;
+    hotel_name: string;
+    checkin: string;
+    checkout: string;
+    street_address: string;
+    note: string;
+    price_amount: number;
+    total_room: string;
+  };
 }) => {
+  console.log("Booking details: ", bookingDetails);
+
+  const {
+    id_hotel_booking,
+    id_customer,
+    id_hotel_business,
+    hotel_name,
+    checkin,
+    checkout,
+    street_address,
+    note,
+    price_amount,
+    total_room,
+  } = bookingDetails;
+
   const originalCheckin = checkin;
   const dateCheckinObj = moment(originalCheckin);
   const dateCheckin = dateCheckinObj.format("MMM D, YYYY");
@@ -184,10 +172,10 @@ const HotelBookingDetails = ({
             <div className="admin-booking-hotel-details__content-top-header">
               <div className="admin-booking-hotel-details__content-top-header-value">
                 <p className="admin-booking-hotel-details__content-top-header-value--number">
-                  #{idHotelBooking}
+                  #{id_hotel_booking}
                 </p>
                 <h5 className="admin-booking-hotel-details__content-top-header-value--name">
-                  <span style={{ color: "red" }}>Hotel Name</span>
+                  {hotel_name}
                 </h5>
                 <p className="admin-booking-hotel-details__content-top-header-value--type">
                   <span style={{ color: "red" }}>Room Type</span>
@@ -221,7 +209,7 @@ const HotelBookingDetails = ({
                 <div className="admin-booking-hotel-details__content-top-desc-info">
                   <SVGIcon src={Icons.Calendar} width={20} height={20} />
                   <p className="admin-booking-hotel-details__content-top-desc-info">
-                    <span style={{ color: "red" }}>1 Room</span>
+                    {total_room} Room
                   </p>
                 </div>
               </div>
@@ -282,7 +270,7 @@ const HotelBookingDetails = ({
           <div className="admin-booking-hotel-details__content-location-wrap">
             <div className="admin-booking-hotel-details__content-location-item">
               <p className="admin-booking-hotel-details__content-date-value-detail--date">
-                {country}
+                {street_address}
               </p>
               <div className="admin-booking-hotel-details__content-location-desc">
                 <SVGIcon src={Icons.MapPinOutline} width={20} height={20} />
@@ -317,7 +305,7 @@ const HotelBookingDetails = ({
           <p className="admin-booking-hotel-details__content-bottom-total-desc">
             Total Payment
           </p>
-          <h5>$ {priceAmount}</h5>
+          <h5>$ {price_amount}</h5>
         </div>
         <a className="admin-booking-hotel-details__content-bottom-link">
           Show More
@@ -331,16 +319,10 @@ const BookingHotelDetailsSummary = ({
   isComplete,
   isSuspended,
   isCanceled,
-  fullname,
-  email,
-  phone,
 }: {
   isComplete: boolean;
   isSuspended: boolean;
   isCanceled: boolean;
-  fullname: string;
-  email: string;
-  phone: string;
 }) => {
   return (
     <div className="admin-booking-hotel-details__summary">
@@ -386,13 +368,13 @@ const BookingHotelDetailsSummary = ({
           <div className="admin-booking-hotel-details__summary-content-rounded"></div>
           <div className="admin-booking-hotel-details__summary-content-wrapper">
             <p className="admin-booking-hotel-details__summary-content-desc admin-booking-hotel-details__summary-content-desc--value">
-              {fullname}
+              {/* {fullname} */}
             </p>
             <p className="admin-booking-hotel-details__summary-content-desc">
-              {email}
+              {/* {email} */}
             </p>
             <p className="admin-booking-hotel-details__summary-content-desc">
-              {phone}
+              {/* {phone} */}
             </p>
           </div>
         </div>
@@ -539,7 +521,7 @@ const PopupSuspend = ({ handleSuspended }: { handleSuspended: () => void }) => {
   );
 };
 
-const PopupNote = ({ note }) => {
+const PopupNote = ({}) => {
   return (
     <div
       className="modal fade"
@@ -554,7 +536,7 @@ const PopupNote = ({ note }) => {
             <div className="admin-booking-hotel__popup-form-note-header">
               <h5>Note</h5>
               <textarea name="#" id="#" cols={10} rows={4}>
-                {note}
+                {/* {note} */}
               </textarea>
             </div>
             <div className="admin-booking-hotel__popup-footer">
