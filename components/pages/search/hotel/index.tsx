@@ -123,7 +123,7 @@ const SearchHotel = ({ }: IProps) => {
       check_in: checkInDate,
       check_out: checkOutDate,
       number_of_person: initialPassenger ? initialPassenger.adult : 1,
-      sort: selectedSortBy,
+      sort: selectedSortBy + 1,
       show_per_page: 10,
       page: currentPage,
       ...updatedFilters,
@@ -149,7 +149,7 @@ const SearchHotel = ({ }: IProps) => {
 
   useEffect(() => {
     loadHotels()
-  }, [search, filters, currentPage])
+  }, [search, filters, selectedSortBy, currentPage])
 
 
   return (
@@ -602,15 +602,6 @@ const Sidebar = (props: {
 
   return (
     <div className="search-hotel__sidemenu">
-      {/* TODO: Enable this feature once the design or request has been fixed */}
-      <div className="search-hotel__sidemenu-map">
-        <BlurPlaceholderImage src={sidemenuMapImage} alt="Trending City" width={265} height={117} />
-        <div className="search-hotel__sidemenu-map-overlay"></div>
-        <button className="search-hotel__sidemenu-map-button btn btn-sm btn-success">
-          <SVGIcon src={Icons.Upload} width={20} height={20} />
-          Upload
-        </button>
-      </div>
       <div className="search-hotel__sidemenu-filter">
         <div className="search-hotel__sidemenu-filter-block search-hotel__sidemenu-filter-block--dropdown">
           <a className="search-hotel__sidemenu-filter-head" data-bs-toggle="collapse" href="#popularFilterCollapse" role="button" aria-expanded="true" aria-controls="popularFilterCollapse">

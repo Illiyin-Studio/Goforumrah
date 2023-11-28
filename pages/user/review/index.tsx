@@ -38,7 +38,7 @@ const Pages = () => {
     await Promise.all([
       new Promise(async (resolve, reject) => {
         try {
-          const { ok, data, error } = await callAPI('/hotel-booking/show', 'POST', { id_customer: session.user.id, status: 2, sort: 1 }, true)
+          const { ok, data, error } = await callAPI('/hotel-booking/show', 'POST', { id_customer: session.user.id, status: 2, sort: 1, checkout: 1 }, true)
 
           if (ok && data) {
             // const updatedData = await Promise.all(data.hotel.map(async (item) => {
@@ -54,7 +54,7 @@ const Pages = () => {
       }),
       new Promise(async (resolve, reject) => {
         try {
-          const { ok, data, error } = await callAPI('/car-business-booking/show-booking', 'POST', { id_customer: session.user.id, status: 2, sort: 1 }, true)
+          const { ok, data, error } = await callAPI('/car-business-booking/show-booking', 'POST', { id_customer: session.user.id, status: 2, sort: 1, completed: 1 }, true)
 
           if (ok && data) {
             setCarBookings(data)

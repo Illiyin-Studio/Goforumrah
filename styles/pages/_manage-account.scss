@@ -110,8 +110,32 @@
       @include media-breakpoint-down(sm){
         flex-direction: column;
       }
-    }
 
+      &--profile{
+        align-items: center;
+      }
+    }
+    &-profile{
+      width: toRem(100);
+      height: toRem(100);
+      overflow: hidden;
+      border-radius: 100%;
+
+      img{
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+      }
+
+      &--button{
+        font-size: $font-size-lg;
+        font-weight: $font-weight-semibold;
+        color: $green-01;
+        cursor: pointer;
+        display: flex;
+        gap: toRem(8);
+      }
+    }
     &-combobox {
       display: flex;
       align-items: center;
