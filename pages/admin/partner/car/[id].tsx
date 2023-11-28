@@ -135,7 +135,7 @@ interface CarProps {
 const PartnerCarDetailContent = (props: CarProps) => {
   const tabs = {
     'Overview': '',
-    'Details': '',
+    // 'Details': '',
     'Reviews': '',
   }
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
