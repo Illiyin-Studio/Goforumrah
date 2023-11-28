@@ -32,7 +32,7 @@ export default function AdminCustomerDetail() {
         <div className="admin-email">
           <div className="container">
             <div className="admin-email__content-wrapper">
-              <AdminEmailContent />
+              <AdminEmailContent handleSent={() => handleSendEmailClick()} />
             </div>
           </div>
         </div>
@@ -60,7 +60,7 @@ const SuccessToast = ({ show }) => {
   )
 }
 
-const AdminEmailContent = () => {
+const AdminEmailContent = ({ handleSent }) => {
   const [showReply, setShowReply] = useState(false);
   const [showForward, setShowForward] = useState(false);
 
@@ -88,6 +88,7 @@ const AdminEmailContent = () => {
 
   useEffect(() => {
     if (emailData) return
+
     const fetchEmailData = async () => {
       setEmailLoading(true)
       const { status, data, ok, error } = await callAPI('/admin-email/show-all', 'POST', payloadEmailData, true);
@@ -152,9 +153,23 @@ const AdminEmailContent = () => {
     } else {
       console.log(error);
     }
+
+    // Callback for toast
+    handleSent()
   }
 
-  console.log('ID Mail', idMail);
+  const handleChangeStatusDraft = async (e) => {
+    e.preventDefault()
+
+    const { ok, error } = await callAPI('/admin-email/update-status', 'POST', { "id_email": idMail, "status": 3 }, true);
+    if (ok) {
+      console.log('success');
+    } else {
+      console.log(error);
+    }
+  }
+
+  console.log('ID Admin', id_admin);
   console.log('Payload', payloadReply);
 
 
@@ -240,8 +255,19 @@ const AdminEmailContent = () => {
                       <SVGIcon src={Icons.Trash} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161" />
                     </button>
                     <button type="button" className="admin-email__content-header-icon">
-                      <SVGIcon src={Icons.More} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161" />
+
                     </button>
+
+                    <div className="dropdown">
+                      <button className="admin-email__content-header-icon" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                        <SVGIcon src={Icons.More} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#616161" />
+                      </button>
+                      <ul className="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                        <li>
+                          <a className="dropdown-item" href="#" onClick={handleChangeStatusDraft}>Save as draft</a>
+                        </li>
+                      </ul>
+                    </div>
                   </div>
                 </div>
                 <div className="admin-email__separator-column"></div>
@@ -297,7 +323,10 @@ const AdminEmailContent = () => {
                       </div>
                       <div className="admin-email__reply-btn-wrapper">
                         <button onClick={toggleReply} type="button" className="admin-email__reply-footer-button admin-email__reply-footer-button--outline-green">Cancel</button>
-                        <button type="submit" id="liveToastBtn" className="admin-email__reply-footer-button admin-email__reply-footer-button--fill-green">Send</button>
+                        <button onClick={() => {
+                          toggleReply()
+                          handleSent
+                        }} type="submit" id="liveToastBtn" className="admin-email__reply-footer-button admin-email__reply-footer-button--fill-green">Send</button>
                       </div>
                     </div>
                   </form>
