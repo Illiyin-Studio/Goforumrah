@@ -45,62 +45,61 @@ const PartnerCarFleetHead = () => {
 
 const PartnerCarFleetBody = () => {
   return(
-    <div className="admin-partner__fleet-card admin-partner__fleet-body">
-      <div className="admin-partner__fleet-body-block">
-        <label htmlFor="fleet-fuel-type">Fuel type :</label>
-        <select name="fuel-type" id="fleet-fuel-type">
-          <option value="hydrogen">Hydrogen</option>
-          <option value="petrol">Petrol</option>
-          <option value="diesel">Diesel</option>
-        </select>
+    <>
+      <div className="admin-partner__fleet-card">
+        <div className="admin-partner__fleet-card--header">
+          <h5 className="admin-partner__fleet-car--name">BMW 2002</h5>
+        </div>
+        <div className="admin-partner__fleet-body">
+          <div className="admin-partner__fleet-body-block">
+            <label htmlFor="fleet-fuel-type">Fuel type :</label>
+            <select name="fuel-type" id="fleet-fuel-type">
+              <option value="hydrogen">Hydrogen</option>
+              <option value="petrol">Petrol</option>
+              <option value="diesel">Diesel</option>
+            </select>
+          </div>
+          <div className="admin-partner__fleet-body-block">
+            <label htmlFor="fleet-car-brand">Car Brand</label>
+            <select name="car-brand" id="fleet-car-brand">
+              <option value="bmw">BMW</option>
+              <option value="mercedez">Mercedez</option>
+              <option value="toyota">Toyota</option>
+            </select>
+          </div>
+          <div className="admin-partner__fleet-body-block">
+            <label htmlFor="fleet-car-model">Moidel</label>
+            <select name="car-model" id="fleet-car-model">
+              <option value="series1">Series 1</option>
+              <option value="series2">Series 2</option>
+              <option value="series3">Series 3</option>
+            </select>
+          </div>
+          <div className="admin-partner__fleet-body-block">
+            <label htmlFor="fleet-car-edition">Edition</label>
+            <select name="car-edition" id="fleet-car-edition">
+              <option value="first">1 1 6i 5dr</option>
+              <option value="second">2022</option>
+              <option value="third">All New</option>
+            </select>
+          </div>
+          <div className="admin-partner__fleet-body-block">
+            <label htmlFor="fleet-car-transmition">Transmition</label>
+            <select name="car-transmition" id="fleet-car-transmition">
+              <option value="auto">Automatic</option>
+              <option value="manual">Manual</option>          
+            </select>
+          </div>
+          <div className="admin-partner__fleet-body-block">
+            <label htmlFor="fleet-car-aircon">Aircon</label>
+            <select name="car-aircon" id="fleet-car-aircon">
+              <option value="enable">Yes</option>
+              <option value="disable">No</option>          
+            </select>
+          </div>
+        </div>
       </div>
-      <div className="admin-partner__fleet-body-block">
-        <label htmlFor="fleet-car-brand">Car Brand</label>
-        <select name="car-brand" id="fleet-car-brand">
-          <option value="bmw">BMW</option>
-          <option value="mercedez">Mercedez</option>
-          <option value="toyota">Toyota</option>
-        </select>
-      </div>
-      <div className="admin-partner__fleet-body-block">
-        <label htmlFor="fleet-car-model">Moidel</label>
-        <select name="car-model" id="fleet-car-model">
-          <option value="series1">Series 1</option>
-          <option value="series2">Series 2</option>
-          <option value="series3">Series 3</option>
-        </select>
-      </div>
-      <div className="admin-partner__fleet-body-block">
-        <label htmlFor="fleet-car-edition">Edition</label>
-        <select name="car-edition" id="fleet-car-edition">
-          <option value="first">1 1 6i 5dr</option>
-          <option value="second">2022</option>
-          <option value="third">All New</option>
-        </select>
-      </div>
-      <div className="admin-partner__fleet-body-block">
-        <label htmlFor="fleet-car-transmition">Transmition</label>
-        <select name="car-transmition" id="fleet-car-transmition">
-          <option value="auto">Automatic</option>
-          <option value="manual">Manual</option>          
-        </select>
-      </div>
-      <div className="admin-partner__fleet-body-block">
-        <label htmlFor="fleet-car-aircon">Aircon</label>
-        <select name="car-aircon" id="fleet-car-aircon">
-          <option value="enable">Yes</option>
-          <option value="disable">No</option>          
-        </select>
-      </div>
-      <div className="admin-partner__fleet-body-block">
-        <label htmlFor="fleet-car-photos">Photos</label>
-        <input type="number" name="car-photos" id="fleet-car-photos" placeholder="e.g 12" />
-      </div>
-      <div className="admin-partner__fleet-body-block">
-        <label htmlFor="fleet-car-quantity">Quantity</label>
-        <input type="number" name="car-quantity" id="fleet-car-quantity" placeholder="e.g 12" />
-      </div>
-    </div>
+    </>
   )
 }
 
