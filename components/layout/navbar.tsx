@@ -136,7 +136,11 @@ const Navbar = (props: IProps) => {
                 </Link>
                 <div className="custom-dropdown">
                   <div onClick={() => setShowRatingDropdown(true)} className="navbar__user">
-                    <SVGIcon src={Icons.User} className="navbar__user-icon" height={20} width={20} />
+                    {profile?.profile_photo ? (
+                      <img src={profile?.profile_photo} alt="Profile" className="navbar__user-avatar" />
+                    ) : (
+                      <SVGIcon src={Icons.User} className="navbar__user-icon" height={20} width={20} />
+                    )}
                   </div>
                   <DropdownMenu show={showRatingDropdown} setShow={setShowRatingDropdown} className="navbar__dropdown" style={{ marginTop: 28, width: 396 }}>
                     <div className="navbar__dropdown-profile">
