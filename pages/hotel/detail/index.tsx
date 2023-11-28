@@ -292,7 +292,7 @@ const HotelDetailsDescription = (props: HotelDetailsDescriptionProps) => {
   const { description } = props
 
   const renderFacilities = () => {
-    return facilitiesArray.slice(0, 3).map((facility, index) => (
+    return facilitiesArray?.slice(0, 3).map((facility, index) => (
       <div key={index} className="hotel-details__desc-facilities-item">
 
         {/* !!! Waiting All Facility Icon Ready !!!*/}
