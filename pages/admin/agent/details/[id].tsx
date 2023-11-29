@@ -154,7 +154,7 @@ const getChartData = (salesAgentOverview) => {
         label: "Sales",
         data: [
           salesAgentOverview?.January,
-          salesAgentOverview?.Februaru,
+          salesAgentOverview?.February,
           salesAgentOverview?.March,
           salesAgentOverview?.April,
           salesAgentOverview?.May,
@@ -211,6 +211,7 @@ const AdminCustomerDetailContent = (props: AdminAgentDetailContentProps) => {
     return `${day} ${month} ${year}`;
   }
 
+  // Format Last Active
   const formatLastActive = (lastActive: string) => {
     const lastActiveDate = new Date(lastActive);
     const now = new Date();
@@ -219,23 +220,26 @@ const AdminCustomerDetailContent = (props: AdminAgentDetailContentProps) => {
       return 'Invalid date';
     }
 
+    const differenceInYears: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60 * 24 * 365));
+
+    if (differenceInYears > 0) {
+      return `${differenceInYears} ${differenceInYears === 1 ? 'Year' : 'Years'} ago`;
+    }
+
     const differenceInDays: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60 * 24));
 
-    if (differenceInDays < 1) {
-      const differenceInHours: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60));
-
-      if (differenceInHours < 1) {
-        // Handle Minutes
-        const differenceInMinutes: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60));
-        return `${differenceInMinutes} Mins ago`;
-      } else {
-        // Handle Hours
-        return `${differenceInHours} Hours ago`;
-      }
-    } else {
-      // If more than 1 day
-      return `${differenceInDays} Days ago`;
+    if (differenceInDays > 0) {
+      return `${differenceInDays} ${differenceInDays === 1 ? 'Day' : 'Days'} ago`;
     }
+
+    const differenceInHours: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60));
+
+    if (differenceInHours > 0) {
+      return `${differenceInHours} ${differenceInHours === 1 ? 'Hour' : 'Hours'} ago`;
+    }
+
+    const differenceInMinutes: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60));
+    return `${differenceInMinutes} ${differenceInMinutes === 1 ? 'Minute' : 'Minutes'} ago`;
   };
 
   return (
