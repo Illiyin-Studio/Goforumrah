@@ -111,17 +111,21 @@ export default function Customer() {
     const normalizedSearch = search.toLowerCase().trim();
 
     return agents.filter((agent) => {
-      const agentName = agent?.agency_name?.toLowerCase();
+      console.log(agent)
+      const agentName = agent?.fullname?.toLowerCase();
       const agentEmail = agent?.email?.toLowerCase();
       const agentPhone = agent?.phone?.toLowerCase();
-      const lastActive = agent?.lastActive?.toLowerCase(); // assuming lastActive is a string
+      const agentLastActive = agent?.last_active;
+      const agentTotalBooking = String(agent?.total_booking);
 
       // check if any of the fields contains the normalized search query
       return (
-        agentName.includes(normalizedSearch) ||
-        agentEmail.includes(normalizedSearch) ||
-        agentPhone.includes(normalizedSearch) ||
-        lastActive.includes(normalizedSearch)
+        agentName?.includes(normalizedSearch) ||
+        agentEmail?.includes(normalizedSearch) ||
+        agentPhone?.includes(normalizedSearch) ||
+        agentLastActive?.includes(normalizedSearch) ||
+        agentTotalBooking?.includes(normalizedSearch)
+
       );
     });
   };
