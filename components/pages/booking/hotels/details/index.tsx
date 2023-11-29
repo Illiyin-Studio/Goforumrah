@@ -615,6 +615,7 @@ const AggreementSection = (props: AggreementSectionProps) => {
 
 const FooterSection = (props: IProps & AggreementCheckedProps & handleSubmitProps) => {
   const { data, status } = useSession()
+  console.log(data, status)
 
   const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'customer'
   const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'customer')

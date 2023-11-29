@@ -23,6 +23,18 @@ const nextConfig = {
       },
       {
         protocol: 'https',
+        hostname: 'logowik.com',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'upload.wikimedia.org',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
         hostname: 'flightaware.com',
         port: '',
         pathname: '/**',
