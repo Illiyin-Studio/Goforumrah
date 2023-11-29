@@ -129,10 +129,11 @@ const MyBooking = () => {
     } else if (selectedFilter === 'Car Business') {
       return carBookings.length;
     } else {
-      // If no filters apply, it will take the most data!
-      return Math.max(mystiflyBookings.length, hotelBookings.length, carBookings.length);
+      // If no filters apply, it will take the sum of all data lengths
+      return mystiflyBookings.length + hotelBookings.length + carBookings.length;
     }
   };
+  
 
   // Pagination Settings
 
@@ -144,6 +145,10 @@ const MyBooking = () => {
   const endIndex = Math.min(startIndex + itemsPerPage, numToShow);
   // console.log(startIndex)
   // console.log(endIndex)
+
+  console.log("mystiflyBookings : ",mystiflyBookings)
+  console.log("hotelBookings : ",hotelBookings)
+  console.log("carBookings : ",carBookings)
 
   const renderManageCards = () => {
     const allManageCard = [];
