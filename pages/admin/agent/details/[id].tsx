@@ -211,6 +211,33 @@ const AdminCustomerDetailContent = (props: AdminAgentDetailContentProps) => {
     return `${day} ${month} ${year}`;
   }
 
+  const formatLastActive = (lastActive: string) => {
+    const lastActiveDate = new Date(lastActive);
+    const now = new Date();
+
+    if (isNaN(lastActiveDate.getTime()) || isNaN(now.getTime())) {
+      return 'Invalid date';
+    }
+
+    const differenceInDays: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60 * 24));
+
+    if (differenceInDays < 1) {
+      const differenceInHours: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60));
+
+      if (differenceInHours < 1) {
+        // Handle Minutes
+        const differenceInMinutes: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60));
+        return `${differenceInMinutes} Mins ago`;
+      } else {
+        // Handle Hours
+        return `${differenceInHours} Hours ago`;
+      }
+    } else {
+      // If more than 1 day
+      return `${differenceInDays} Days ago`;
+    }
+  };
+
   return (
     <div className="admin-agent__detail-content">
       <div className="admin-agent__detail-content__header">
@@ -256,7 +283,9 @@ const AdminCustomerDetailContent = (props: AdminAgentDetailContentProps) => {
                     <p className="">Last Active</p>
                     <div className="admin-agent__detail-content__info-profile-time">
                       <SVGIcon src={Icons.CircleTime} className="admin-agent__detail-header-back--icon" width={16} height={16} color="#1B1B1B" />
-                      <p className="admin-agent__detail-content__info-profile-date">{personal?.last_active}</p>
+                      <p className="admin-agent__detail-content__info-profile-date">
+                        {formatLastActive(personal?.last_active)}
+                      </p>
                     </div>
                   </div>
                 </div>
