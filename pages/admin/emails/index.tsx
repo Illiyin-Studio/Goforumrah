@@ -10,7 +10,6 @@ import { Images } from "@/types/enums"
 import { Chart as ChartJS, ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend, ScriptableContext } from "chart.js";
 import { Bar, Line } from "react-chartjs-2";
 import { callAPI } from "@/lib/axiosHelper"
-import LoadingOverlay from "@/components/loadingOverlay"
 import { useSession } from "next-auth/react"
 
 ChartJS.register(ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend);
@@ -70,28 +69,34 @@ const AdminEmailContent = ({ handleSent }) => {
   const [emailOk, setEmailOk] = useState(null)
   const [emailError, setEmailError] = useState(null)
 
-
   const [emailSelected, setEmailSelected] = useState(null)
   const [emailSelectedLoading, setEmailSelectedLoading] = useState(null)
   const [emailSelectedOk, setEmailSelectedOk] = useState(null)
   const [emailSelectedError, setEmailSelectedError] = useState(null)
+
+  const email_category = {
+    inbox: 1,
+    draft: 3,
+    sent: 4,
+    delivered: 2
+  }
+
+  const [selectedType, setSelectedType] = useState(email_category.inbox);
+
+  const handleTypeChange = (type) => {
+    setEmailSelected(null)
+    setSelectedType(type);
+  };
 
   const [idMail, setIdMail] = useState(null)
 
   const { data, status } = useSession()
   const id_admin = (status === 'authenticated' || data) ? Number(data.user.id) : null;
 
-  const payloadEmailData = {
-    email_type: 1,
-    status: 1
-  }
-
   useEffect(() => {
-    if (emailData) return
-
     const fetchEmailData = async () => {
       setEmailLoading(true)
-      const { status, data, ok, error } = await callAPI('/admin-email/show-all', 'POST', payloadEmailData, true);
+      const { status, data, ok, error } = await callAPI('/admin-email/show-all', 'POST', { "email_type": 1, "status": selectedType }, true);
       if (error) {
         setEmailError(true)
       } else {
@@ -103,7 +108,7 @@ const AdminEmailContent = ({ handleSent }) => {
       setEmailLoading(false)
     }
     fetchEmailData()
-  }, [])
+  }, [selectedType])
 
   useEffect(() => {
     const fetchEmailSelected = async () => {
@@ -169,9 +174,6 @@ const AdminEmailContent = ({ handleSent }) => {
     }
   }
 
-  console.log('ID Admin', id_admin);
-  console.log('Payload', payloadReply);
-
 
   if (emailOk) {
     return (
@@ -182,53 +184,55 @@ const AdminEmailContent = ({ handleSent }) => {
             <p className="admin-email__menu-btn-caption">Compose</p>
           </button>
           <div className="admin-email__menu-list">
-            <Link href={''} className="admin-email__menu-list-wrapper">
+            <button onClick={() => handleTypeChange(email_category.inbox)} className={`admin-email__menu-list-wrapper ${selectedType == 1 ? 'active' : ''}`}>
               <div className="admin-email__menu-list-content">
-                <SVGIcon src={Icons.Box} className="admin-email__menu-icon" width={20} height={20} color="#616161" />
-                <p className="admin-email__menu-caption">Inbox</p>
+                <SVGIcon src={Icons.Box} className={`admin-email__menu-icon`} width={20} height={20} color="#616161" />
+                <p className={`admin-email__menu-caption`}>Inbox</p>
               </div>
               <SVGIcon src={Icons.ArrowRight} className="admin-email__menu-btn-arrow" width={20} height={20} color="#8295A3" />
-            </Link>
-            <Link href={''} className="admin-email__menu-list-wrapper">
+            </button>
+            <button onClick={() => handleTypeChange(email_category.draft)} className={`admin-email__menu-list-wrapper ${selectedType == 3 ? 'active' : ''}`}>
               <div className="admin-email__menu-list-content">
                 <SVGIcon src={Icons.File} className="admin-email__menu-icon" width={20} height={20} color="#616161" />
                 <p className="admin-email__menu-caption">Draft</p>
               </div>
               <SVGIcon src={Icons.ArrowRight} className="admin-email__menu-btn-arrow" width={20} height={20} color="#8295A3" />
-            </Link>
-            <Link href={''} className="admin-email__menu-list-wrapper">
+            </button>
+            <button onClick={() => handleTypeChange(email_category.sent)} className={`admin-email__menu-list-wrapper ${selectedType == 4 ? 'active' : ''}`}>
               <div className="admin-email__menu-list-content">
                 <SVGIcon src={Icons.Send} className="admin-email__menu-icon" width={20} height={20} color="#616161" />
                 <p className="admin-email__menu-caption">Sent</p>
               </div>
               <SVGIcon src={Icons.ArrowRight} className="admin-email__menu-btn-arrow" width={20} height={20} color="#8295A3" />
-            </Link>
-            <Link href={''} className="admin-email__menu-list-wrapper">
+            </button>
+            <button onClick={() => handleTypeChange(email_category.delivered)} className={`admin-email__menu-list-wrapper ${selectedType == 2 ? 'active' : ''}`}>
               <div className="admin-email__menu-list-content">
                 <SVGIcon src={Icons.Mail} className="admin-email__menu-icon" width={20} height={20} color="#616161" />
                 <p className="admin-email__menu-caption">Delivered</p>
               </div>
               <SVGIcon src={Icons.ArrowRight} className="admin-email__menu-btn-arrow" width={20} height={20} color="#8295A3" />
-            </Link>
+            </button>
           </div>
         </div>
         <div className="admin-email__content-wrapper--mail w-75">
           <div className="admin-email__sender">
             <ul className="admin-email__sender-wrapper">
-              {emailData.map((item, index) => (
-                <li key={index}>
-                  <button type="button" className="admin-email__sender-list" onClick={() => setIdMail(item.id_email)}>
-                    <div className="admin-email__sender-header">
-                      {/* <BlurPlaceholderImage className="admin-email__sender-image" src={Images.Placeholder} alt="Review Image" width={40} height={40} /> */}
-                      <div className="admin-email__sender-profile">
-                        <p className="admin-email__sender-name">{item.firstname}</p>
-                        <p className="admin-email__sender-mail">{item.email_address}</p>
+              {emailData.length == 0
+                ? <p>Sorry, there aren't any mail</p>
+                : emailData.map((item, index) => (
+                  <li key={index}>
+                    <button type="button" className="admin-email__sender-list" onClick={() => setIdMail(item.id_email)}>
+                      <div className="admin-email__sender-header">
+                        {/* <BlurPlaceholderImage className="admin-email__sender-image" src={Images.Placeholder} alt="Review Image" width={40} height={40} /> */}
+                        <div className="admin-email__sender-profile">
+                          <p className="admin-email__sender-name">{item.firstname}</p>
+                          <p className="admin-email__sender-mail">{item.email_address}</p>
+                        </div>
                       </div>
-                    </div>
-                    <p className="admin-email__sender-description">{item.email_body}</p>
-                  </button>
-                </li>
-              ))}
+                      <p className="admin-email__sender-description">{item.email_body}</p>
+                    </button>
+                  </li>
+                ))}
             </ul>
           </div>
 
