@@ -342,10 +342,18 @@
       border-right: none;
     }
   }
+  
   &__detail-content__info-profile-time{
     display: flex;
+    align-items: center;
     gap: toRem(12);
   }
+
+  &__detail-content__info-profile-date {
+    font-weight: $font-weight-semibold;
+    color: $neutral-primary;
+  }
+
   &__detail-content__info-id,
   &__detail-content__info-gmail{
     font-weight: 400;

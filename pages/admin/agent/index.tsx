@@ -21,6 +21,7 @@ export default function Customer() {
   const [agents, setAgents] = useState<any>([]);
   const [filteredAgents, setFilteredAgents] = useState<any>([]);
   const [search, setSearch] = useState<string>('');
+
   // Pagination Settings
   const itemsPerPage = 8;
   const [currentPage, setCurrentPage] = useState<number>(1);
@@ -31,7 +32,7 @@ export default function Customer() {
 
   // let visibleAgents = agents?.slice(startIndex, endIndex);
   // console.log(visibleAgents)
-  console.log(filteredAgents)
+  // console.log(filteredAgents)
   const visibleAgents = filteredAgents?.slice(startIndex, endIndex);
 
   useEffect(() => {
@@ -93,7 +94,7 @@ export default function Customer() {
 
       const payload = {
         filter: filterType,
-        show_per_page: agentOverview?.listed_agent,
+        show_per_page: agents?.length,
         start: (currentPage - 1) * itemsPerPage,
         end: currentPage * itemsPerPage,
       }
@@ -123,8 +124,8 @@ export default function Customer() {
     }
 
 
-    fetchDataAgentTable()
     fetchDataAgentOverview()
+    fetchDataAgentTable()
   }, [filterStatus, filterType, currentPage])
 
   const searchFunction = (agents, search) => {
