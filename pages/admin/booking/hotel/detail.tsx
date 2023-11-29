@@ -55,6 +55,22 @@ export default function BookingHotelDetails() {
   }, [id_booking]);
 
   const { booking_details, booking_customer, hotel_business } = bookingDetail;
+  const { id_hotel_booking } = booking_details;
+
+  const handleChangeStatus = async (status, note) => {
+    const { ok, error, data } = await callAPI(
+      `/admin-hotel-booking/update-status`,
+      "POST",
+      { id_hotel_booking: id_hotel_booking, status: status, note: note },
+      true
+    );
+    if (error) {
+      console.log(error);
+    }
+    if (ok) {
+      console.log(data);
+    }
+  };
 
   return (
     <Layout>
@@ -77,13 +93,15 @@ export default function BookingHotelDetails() {
       </AdminLayout>
       <PopupComplete
         handleComplete={() => {
+          handleChangeStatus(6, null);
           setIsComplete(true);
           setIsSuspended(false);
           setIsCanceled(false);
         }}
       />
       <PopupSuspend
-        handleSuspended={() => {
+        handleSuspended={(note) => {
+          handleChangeStatus(5, note);
           setIsSuspended(true);
           setIsComplete(false);
           setIsCanceled(false);
@@ -91,6 +109,7 @@ export default function BookingHotelDetails() {
       />
       <PopupCancel
         handleCanceled={() => {
+          handleChangeStatus(4, null);
           setIsCanceled(true);
           setIsSuspended(false);
           setIsComplete(false);
@@ -162,9 +181,9 @@ const HotelBookingDetails = ({
                 <h5 className="admin-booking-hotel-details__content-top-header-value--name">
                   {hotel_name}
                 </h5>
-                <p className="admin-booking-hotel-details__content-top-header-value--type">
+                {/* <p className="admin-booking-hotel-details__content-top-header-value--type">
                   <span style={{ color: "red" }}>Room Type</span>
-                </p>
+                </p> */}
               </div>
               <button
                 type="button"
@@ -198,7 +217,7 @@ const HotelBookingDetails = ({
                   </p>
                 </div>
               </div>
-              <div className="admin-booking-hotel-details__content-top-desc-item">
+              {/* <div className="admin-booking-hotel-details__content-top-desc-item">
                 <p className="admin-booking-hotel-details__content-top-desc-item">
                   Guest
                 </p>
@@ -208,7 +227,7 @@ const HotelBookingDetails = ({
                     <span style={{ color: "red" }}>2 Guest</span>
                   </p>
                 </div>
-              </div>
+              </div> */}
             </div>
           </div>
         </div>
@@ -257,19 +276,19 @@ const HotelBookingDetails = ({
               <p className="admin-booking-hotel-details__content-date-value-detail--date">
                 {street_address}
               </p>
-              <div className="admin-booking-hotel-details__content-location-desc">
+              {/* <div className="admin-booking-hotel-details__content-location-desc">
                 <SVGIcon src={Icons.MapPinOutline} width={20} height={20} />
                 <span style={{ color: "red" }}>
                   <p>318, Federal circle, JFK Airport, USA 11432</p>
                 </span>
-              </div>
+              </div> */}
             </div>
             <button className="admin-booking-hotel-details__content-location-btn btn btn-sm btn-success">
               Open in Google Map
             </button>
           </div>
         </div>
-        <div className="admin-booking-hotel-details__content-information">
+        {/* <div className="admin-booking-hotel-details__content-information">
           <span style={{ color: "red" }}>
             <p className="admin-booking-hotel-details__content-information-value">
               Additional Information
@@ -281,7 +300,7 @@ const HotelBookingDetails = ({
               type and scrambled it to make a type specimen book.
             </p>
           </span>
-        </div>
+        </div> */}
       </div>
       <div className="admin-booking-hotel-details__content-bottom">
         <h5>Detail Payment</h5>
@@ -292,9 +311,9 @@ const HotelBookingDetails = ({
           </p>
           <h5>$ {price_amount}</h5>
         </div>
-        <a className="admin-booking-hotel-details__content-bottom-link">
+        {/* <a className="admin-booking-hotel-details__content-bottom-link">
           Show More
-        </a>
+        </a> */}
       </div>
     </div>
   );
@@ -466,7 +485,18 @@ const PopupComplete = ({ handleComplete }: { handleComplete: () => void }) => {
   );
 };
 
-const PopupSuspend = ({ handleSuspended }: { handleSuspended: () => void }) => {
+const PopupSuspend = ({
+  handleSuspended,
+}: {
+  handleSuspended: (note: string) => void;
+}) => {
+  const [note, setNote] = useState("");
+
+  const handleNoteChange = (e) => {
+    const noteValue = e.target.value;
+    setNote(noteValue);
+  };
+
   return (
     <div
       className="modal fade"
@@ -495,10 +525,12 @@ const PopupSuspend = ({ handleSuspended }: { handleSuspended: () => void }) => {
                 </p>
               </div>
               <textarea
-                name="#"
-                id="#"
+                name="note"
+                id="note"
                 cols={10}
                 rows={4}
+                // value={note}
+                onChange={(e) => handleNoteChange(e)}
                 placeholder="Give me a reason"
               ></textarea>
             </div>
@@ -512,7 +544,7 @@ const PopupSuspend = ({ handleSuspended }: { handleSuspended: () => void }) => {
               </button>
               <button
                 type="button"
-                onClick={handleSuspended}
+                onClick={() => handleSuspended(note)}
                 className="btn btn-md btn-success"
                 data-bs-dismiss="modal"
               >
