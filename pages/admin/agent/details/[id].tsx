@@ -306,7 +306,7 @@ const DashboardTable = (props: BookingAgentTableProps) => {
   };
 
   const handleShowLess = () => {
-    setDisplayedData(6); 
+    setDisplayedData(6);
     setShowAllData(false);
   };
 
@@ -380,10 +380,8 @@ const DashboardTable = (props: BookingAgentTableProps) => {
                       Show More
                     </a>
                   )}
-
                 </td>
               )}
-
             </tr>
           </tbody>
         </table>
