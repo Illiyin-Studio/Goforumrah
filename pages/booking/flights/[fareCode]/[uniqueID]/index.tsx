@@ -125,6 +125,7 @@ export default function Page({
     setLoading(false)
   }
 
+
   return (
     <Layout>
       <Navbar showCurrency={true} />
