@@ -60,35 +60,6 @@ export default function Customer() {
       }
     }
 
-    // Format Last Active
-    const formatLastActive = (lastActive: string) => {
-      const lastActiveDate = new Date(lastActive);
-      const now = new Date();
-
-      if (isNaN(lastActiveDate.getTime()) || isNaN(now.getTime())) {
-        return 'Invalid date';
-      }
-
-      const differenceInDays: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60 * 24));
-
-      if (differenceInDays < 1) {
-        const differenceInHours: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60));
-
-        if (differenceInHours < 1) {
-          // Handle Minutes
-          const differenceInMinutes: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60));
-          return `${differenceInMinutes} Mins ago`;
-        } else {
-          // Handle Hours
-          return `${differenceInHours} Hours ago`;
-        }
-      } else {
-        // If more than 1 day
-        return `${differenceInDays} Days ago`;
-      }
-    };
-
-
     // Agent Table Data
     const fetchDataAgentTable = async () => {
 
@@ -101,6 +72,8 @@ export default function Customer() {
 
       const { status, data, ok, error } = await callAPI('/admin-agent/data', 'POST', payload, true)
 
+      console.log(data)
+
       try {
         if (data) {
           const agentData = data?.data;
@@ -110,12 +83,12 @@ export default function Customer() {
           setTotalPages(totalPageCount);
 
           // Temporary (Waiting API Confirmation) 
-          const agentDataWithLastActive = agentData?.map(agent => ({
-            ...agent,
-            lastActive: formatLastActive(agent.updated_at),
-          }));
+          // const agentDataWithLastActive = agentData?.map(agent => ({
+          //   ...agent,
+          //   lastActive: formatLastActive(agent.updated_at),
+          // }));
 
-          setAgents(agentDataWithLastActive)
+          setAgents(agentData)
           setIsLoading(false)
         }
       } catch (err) {
@@ -167,8 +140,8 @@ export default function Customer() {
     console.log(event.target.value)
     setSearch(event.target.value);
   };
-  // console.log(agents)
 
+  console.log(agents)
 
   return (
     <Layout>
@@ -241,7 +214,7 @@ export default function Customer() {
                         ) : (
                           <tr className="admin-agent__table-list">
                             <td colSpan={9} className="text-center">
-                              Sorry, No agents found. Try a different search term or criteria for better results.
+                              Sorry, No agents found. Try a different search term or check your filter better results.
                             </td>
                           </tr>
                         )}
@@ -377,16 +350,48 @@ const CustomerSummary = ({ agentOverview }) => {
 
 interface CustomerListProps {
   id_customer: number,
-  agency_name: string,
+  fullname: string,
+  total_booking: number,
   phone: string,
   email: string,
-  lastActive: string,
-  status: number,
+  last_active: string,
+  soft_delete: number,
   total: string,
 }
 const CustomerList = (props: CustomerListProps & { index: number }) => {
-  const { index, id_customer, agency_name, phone, email, total, lastActive, status } = props
+  const { index, id_customer, fullname, phone, email, total_booking, last_active, soft_delete } = props
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
+
+  // Format Last Active
+  const formatLastActive = (lastActive: string) => {
+    const lastActiveDate = new Date(lastActive);
+    const now = new Date();
+
+    if (isNaN(lastActiveDate.getTime()) || isNaN(now.getTime())) {
+      return 'Invalid date';
+    }
+
+    const differenceInYears: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60 * 24 * 365));
+
+    if (differenceInYears > 0) {
+      return `${differenceInYears} ${differenceInYears === 1 ? 'Year' : 'Years'} ago`;
+    }
+
+    const differenceInDays: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60 * 24));
+
+    if (differenceInDays > 0) {
+      return `${differenceInDays} ${differenceInDays === 1 ? 'Day' : 'Days'} ago`;
+    }
+
+    const differenceInHours: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60));
+
+    if (differenceInHours > 0) {
+      return `${differenceInHours} ${differenceInHours === 1 ? 'Hour' : 'Hours'} ago`;
+    }
+
+    const differenceInMinutes: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60));
+    return `${differenceInMinutes} ${differenceInMinutes === 1 ? 'Minute' : 'Minutes'} ago`;
+  };
 
   console.log(props)
 
@@ -397,34 +402,34 @@ const CustomerList = (props: CustomerListProps & { index: number }) => {
       </td>
       <td>
         <div className="admin-agent__table-name">
-          {agency_name}
+          {fullname}
         </div>
       </td>
       <td>{email}</td>
       <td>{phone}</td>
       <td>
         <div className="admin-agent__table-header-center">
-          120
+          {total_booking}
         </div>
       </td>
       <td>
-        {(status === 0) && (
+        {(soft_delete === 0) && (
           <div className="admin-partner__table-status admin-partner__table-status--waiting">Need Review</div>
         )}
-        {(status === 1) && (
+        {(soft_delete === 1) && (
           <div className="admin-partner__table-status admin-partner__table-status--paid">Active</div>
         )}
-        {(status === 2) && (
+        {(soft_delete === 2) && (
           <div className="admin-partner__table-status admin-partner__table-status--ongoing">Not Active</div>
         )}
-        {(status === 3) && (
+        {(soft_delete === 3) && (
           <div className="admin-partner__table-status admin-partner__table-status--canceled">Declined</div>
         )}
       </td>
       <td>
         <div className="admin-agent__table-list--icon">
           <SVGIcon src={Icons.CircleTime} width={20} height={20} className="" />
-          {lastActive}
+          {formatLastActive(last_active)}
         </div>
       </td>
       <td>

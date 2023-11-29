@@ -68,7 +68,7 @@ export default function AdminCustomerDetail() {
   const personalAgent = agentSpecificData?.personal_info
   const monthlyAgentOverview = agentSpecificData?.monthly_overview
   const salesAgentOverview = agentSpecificData?.sales_overview
-  // console.log(agentSpecificData)
+  console.log(agentSpecificData)
 
   return (
     <Layout>
@@ -330,8 +330,9 @@ const DashboardTable = (props: BookingAgentTableProps) => {
   }
 
   const handleLoadMore = () => {
-    setDisplayedData(prevDisplayedData => prevDisplayedData + 6);
-    setShowAllData(true);
+    const newDisplayedData = displayedData + 6;
+    setDisplayedData(Math.min(newDisplayedData, bookingData.length));
+    setShowAllData(newDisplayedData >= bookingData.length);
   };
 
   const handleShowLess = () => {
@@ -373,8 +374,27 @@ const DashboardTable = (props: BookingAgentTableProps) => {
                       </div>
                     </td>
                     <td>
+                      {/* Status From API*/}
                       {(status === 0) && (
                         <div className="admin-agent__data-status admin-agent__data-status--waiting">Waiting</div>
+                      )}
+                      {(status === 1) && (
+                        <div className="admin-agent__data-status admin-agent__data-status--ongoing">Ongoing</div>
+                      )}
+                      {(status === 2) && (
+                        <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--paid">Confirmed</div>
+                      )}
+                      {(status === 3) && (
+                        <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--canceled">Rejected</div>
+                      )}
+                      {(status === 4) && (
+                        <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--canceled">Cancelled</div>
+                      )}
+                      {(status === 5) && (
+                        <div className="admin-agent__data-status admin-agent__data-status--waiting">Suspended</div>
+                      )}
+                      {(status === 6) && (
+                        <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--paid">Completed</div>
                       )}
                     </td>
                     <td>
@@ -393,7 +413,7 @@ const DashboardTable = (props: BookingAgentTableProps) => {
             )
             }
             <tr>
-              {bookingData.length > 0 && (
+              {bookingData.length >= displayedData && (
                 <td colSpan={6} className="admin-agent__data-list--center">
                   {showAllData ? (
                     <a type="button"
