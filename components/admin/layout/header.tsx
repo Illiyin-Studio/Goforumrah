@@ -23,6 +23,7 @@ const Header = (props: HeaderProps) => {
   const router = useRouter();
 
   const [dataNotifications, setDataNotifications] = useState<any>([]);
+  const [newNotifications, setNewNotifications] = useState<boolean>(false);
 
   const getDataNotifications = async () => {
     try {
@@ -47,10 +48,28 @@ const Header = (props: HeaderProps) => {
     if (dataNotifications.length === 0) {
       getDataNotifications();
     }
-  }, [dataNotifications.length]);
+    if (dataNotifications.length > 0) {
+      setNewNotifications(dataNotifications.some((item) => item.status === 1));
+    }
+  }, [dataNotifications, dataNotifications.length]);
 
   const formatTime = (date) => {
     return moment(date).fromNow();
+  };
+
+  const handleReadNotification = async (id_admin_notifications) => {
+    const { error, ok, data } = await callAPI(
+      "/admin-notifications/mark-as-read",
+      "POST",
+      { id_admin_notifications: id_admin_notifications },
+      true
+    );
+    if (error) {
+      console.log(error);
+    }
+    if (ok && data) {
+      console.log(data);
+    }
   };
 
   return (
@@ -96,7 +115,9 @@ const Header = (props: HeaderProps) => {
               src={Icons.Bell}
               width={24}
               height={24}
-              className="admin-header__notification-toggle admin-header__notification-toggle--has-dot"
+              className={`admin-header__notification-toggle admin-header__notification-toggle${
+                newNotifications ? "--has-dot" : ""
+              }`}
             />
           </div>
           <DropdownMenu
@@ -116,6 +137,9 @@ const Header = (props: HeaderProps) => {
                     key={index}
                     href="#"
                     className="admin-header__notification-dropdown__list-item"
+                    onClick={() =>
+                      handleReadNotification(data?.id_admin_notifications)
+                    }
                   >
                     <div className="admin-header__notification-dropdown__list-content">
                       <p className="admin-header__notification-dropdown__list-content-title">
@@ -133,7 +157,11 @@ const Header = (props: HeaderProps) => {
                         height={48}
                         className=""
                       />
-                      <div className="admin-header__notification-dropdown__list-profile--dot"></div>
+                      <div
+                        className={`admin-header__notification-dropdown__list-profile${
+                          data?.status === 1 ? "--dot" : ""
+                        }`}
+                      ></div>
                     </div>
                   </Link>
                 ))}
