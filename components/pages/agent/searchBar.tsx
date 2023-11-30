@@ -82,11 +82,11 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
             <div className="custom-dropdown-menu__title">Popular Destination</div>
           </div>
           <div className="custom-dropdown-menu__options">
-            <div onClick={() => { handleClickLocationOption('Jeddah, Saudi Arabia') }} className="custom-dropdown-menu__option">
+            <div onClick={() => { handleClickLocationOption('Makkah, Saudi Arabia') }} className="custom-dropdown-menu__option">
               <SVGIcon src={Icons.Hotel} width={20} height={20} className="custom-dropdown-menu__option-icon" />
               <div>
-                <div className="custom-dropdown-menu__option-title">Jeddah, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Jeddah</div>
+                <div className="custom-dropdown-menu__option-title">Makkah, Saudi Arabia</div>
+                <div className="custom-dropdown-menu__option-description">Makkah</div>
               </div>
             </div>
             <div onClick={() => { handleClickLocationOption('Madinah, Saudi Arabia') }} className="custom-dropdown-menu__option">
@@ -96,13 +96,13 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
                 <div className="custom-dropdown-menu__option-description">Madinah</div>
               </div>
             </div>
-            <div onClick={() => { handleClickLocationOption('Riyadh, Saudi Arabia') }} className="custom-dropdown-menu__option">
+            {/* <div onClick={() => { handleClickLocationOption('Riyadh, Saudi Arabia') }} className="custom-dropdown-menu__option">
               <SVGIcon src={Icons.Hotel} width={20} height={20} className="custom-dropdown-menu__option-icon" />
               <div>
                 <div className="custom-dropdown-menu__option-title">Riyadh, Saudi Arabia</div>
                 <div className="custom-dropdown-menu__option-description">Riyadh</div>
               </div>
-            </div>
+            </div> */}
           </div>
         </DropdownMenu>
       </div>
