@@ -152,10 +152,10 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
                 <div className="custom-dropdown-menu__title">Popular Destination</div>
               </div>
               <div className="custom-dropdown-menu__options">
-                <div onClick={() => { handleClickLocationOption('Jeddah') }} className="custom-dropdown-menu__option">
+                <div onClick={() => { handleClickLocationOption('Makkah') }} className="custom-dropdown-menu__option">
                   <SVGIcon src={Icons.Hotel} width={20} height={20} className="custom-dropdown-menu__option-icon" />
                   <div>
-                    <div className="custom-dropdown-menu__option-title">Jeddah</div>
+                    <div className="custom-dropdown-menu__option-title">Makkah</div>
                     <div className="custom-dropdown-menu__option-description">Saudi Arabia</div>
                   </div>
                 </div>
@@ -163,13 +163,6 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
                   <SVGIcon src={Icons.Hotel} width={20} height={20} className="custom-dropdown-menu__option-icon" />
                   <div>
                     <div className="custom-dropdown-menu__option-title">Madinah</div>
-                    <div className="custom-dropdown-menu__option-description">Saudi Arabia</div>
-                  </div>
-                </div>
-                <div onClick={() => { handleClickLocationOption('Riyadh') }} className="custom-dropdown-menu__option">
-                  <SVGIcon src={Icons.Hotel} width={20} height={20} className="custom-dropdown-menu__option-icon" />
-                  <div>
-                    <div className="custom-dropdown-menu__option-title">Riyadh</div>
                     <div className="custom-dropdown-menu__option-description">Saudi Arabia</div>
                   </div>
                 </div>
@@ -1299,11 +1292,11 @@ export const TourPackageSearchBar = (props: TourPackageSearchBarProps) => {
             <div className="custom-dropdown-menu__title">Popular Destination</div>
           </div>
           <div className="custom-dropdown-menu__options">
-            <div onClick={() => { handleClickLocationOption('Jeddah, Saudi Arabia') }} className="custom-dropdown-menu__option">
+            <div onClick={() => { handleClickLocationOption('Makkah, Saudi Arabia') }} className="custom-dropdown-menu__option">
               <SVGIcon src={Icons.Hotel} width={20} height={20} className="custom-dropdown-menu__option-icon" />
               <div>
-                <div className="custom-dropdown-menu__option-title">Jeddah, Saudi Arabia</div>
-                <div className="custom-dropdown-menu__option-description">Jeddah</div>
+                <div className="custom-dropdown-menu__option-title">Makkah, Saudi Arabia</div>
+                <div className="custom-dropdown-menu__option-description">Makkah</div>
               </div>
             </div>
             <div onClick={() => { handleClickLocationOption('Madinah, Saudi Arabia') }} className="custom-dropdown-menu__option">
