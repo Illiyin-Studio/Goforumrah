@@ -1215,7 +1215,7 @@
     }
 
     td {
-      font-size: toRem(20);
+      font-size: toRem(14);
       color: $neutral-primary;
       padding: toRem(16);
       font-weight: $font-weight-base;
@@ -1223,8 +1223,8 @@
   }
 
   &__invoice-booking-important {
-    font-size: $font-size-sm;
-    font-weight: $font-weight-semibold;
+    font-size: $font-size-base;
+    font-weight: $font-weight-bold !important;
     font-style: italic;
   }
 

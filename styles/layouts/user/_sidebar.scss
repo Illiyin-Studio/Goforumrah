@@ -12,7 +12,13 @@
       background-color: $blue-whale-02;
       @include flex(row, center, center);
       margin-bottom: toRem(16);
+      overflow: hidden;
 
+      .profile-card__icon{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
       .react-svg {
         width: 20px;
         height: 20px;

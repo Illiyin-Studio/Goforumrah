@@ -19,11 +19,30 @@ export default function Customer() {
   const [filterStatus, setFilterStatus] = useState<string>('thisYear'); // Current Year
   const [filterType, setFilterType] = useState<number>(4); // Current Year
   const [agents, setAgents] = useState<any>([]);
+  const [filteredAgents, setFilteredAgents] = useState<any>([]);
+  const [search, setSearch] = useState<string>('');
 
   // Pagination Settings
   const itemsPerPage = 8;
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [totalPages, setTotalPages] = useState<number>(1);
+
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = Math.min(startIndex + itemsPerPage, agents?.length);
+
+  // let visibleAgents = agents?.slice(startIndex, endIndex);
+  // console.log(visibleAgents)
+  // console.log(filteredAgents)
+  const visibleAgents = filteredAgents?.slice(startIndex, endIndex);
+
+  useEffect(() => {
+    const filteredAgent = async () => {
+      const filteredResults = searchFunction(agents, search);
+      setFilteredAgents(filteredResults);
+    }
+
+    filteredAgent()
+  }, [search, agents])
 
 
   useEffect(() => {
@@ -41,46 +60,19 @@ export default function Customer() {
       }
     }
 
-    // Format Last Active
-    const formatLastActive = (lastActive: string) => {
-      const lastActiveDate = new Date(lastActive);
-      const now = new Date();
-
-      if (isNaN(lastActiveDate.getTime()) || isNaN(now.getTime())) {
-        return 'Invalid date';
-      }
-
-      const differenceInDays: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60 * 24));
-
-      if (differenceInDays < 1) {
-        const differenceInHours: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60));
-
-        if (differenceInHours < 1) {
-          // Handle Minutes
-          const differenceInMinutes: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60));
-          return `${differenceInMinutes} Mins ago`;
-        } else {
-          // Handle Hours
-          return `${differenceInHours} Hours ago`;
-        }
-      } else {
-        // If more than 1 day
-        return `${differenceInDays} Days ago`;
-      }
-    };
-
-
     // Agent Table Data
     const fetchDataAgentTable = async () => {
 
       const payload = {
         filter: filterType,
-        show_per_page: agentOverview?.listed_agent,
+        show_per_page: agents?.length,
         start: (currentPage - 1) * itemsPerPage,
         end: currentPage * itemsPerPage,
       }
 
       const { status, data, ok, error } = await callAPI('/admin-agent/data', 'POST', payload, true)
+
+      console.log(data)
 
       try {
         if (data) {
@@ -91,12 +83,12 @@ export default function Customer() {
           setTotalPages(totalPageCount);
 
           // Temporary (Waiting API Confirmation) 
-          const agentDataWithLastActive = agentData?.map(agent => ({
-            ...agent,
-            lastActive: formatLastActive(agent.updated_at),
-          }));
+          // const agentDataWithLastActive = agentData?.map(agent => ({
+          //   ...agent,
+          //   lastActive: formatLastActive(agent.updated_at),
+          // }));
 
-          setAgents(agentDataWithLastActive)
+          setAgents(agentData)
           setIsLoading(false)
         }
       } catch (err) {
@@ -104,9 +96,40 @@ export default function Customer() {
       }
     }
 
-    fetchDataAgentTable()
+
     fetchDataAgentOverview()
+    fetchDataAgentTable()
   }, [filterStatus, filterType, currentPage])
+
+  const searchFunction = (agents, search) => {
+    console.log('Search query:', search);
+
+    if (!search) {
+      return agents;
+    }
+
+    const normalizedSearch = search.toLowerCase().trim();
+
+    return agents.filter((agent) => {
+      console.log(agent)
+      const agentName = agent?.fullname?.toLowerCase();
+      const agentEmail = agent?.email?.toLowerCase();
+      const agentPhone = agent?.phone?.toLowerCase();
+      const agentLastActive = agent?.last_active;
+      const agentTotalBooking = String(agent?.total_booking);
+
+      // check if any of the fields contains the normalized search query
+      return (
+        agentName?.includes(normalizedSearch) ||
+        agentEmail?.includes(normalizedSearch) ||
+        agentPhone?.includes(normalizedSearch) ||
+        agentLastActive?.includes(normalizedSearch) ||
+        agentTotalBooking?.includes(normalizedSearch)
+
+      );
+    });
+  };
+
 
   // Handle Filter Change
   const handleFilterChange = (selectedType, selectedStatus) => {
@@ -116,12 +139,13 @@ export default function Customer() {
     setCurrentPage(1);
   };
 
-  // console.log(agents)
 
-  const startIndex = (currentPage - 1) * itemsPerPage;
-  const endIndex = Math.min(startIndex + itemsPerPage, agents?.length);
+  const handleSearchChange = (event) => {
+    console.log(event.target.value)
+    setSearch(event.target.value);
+  };
 
-  const visibleAgents = agents?.slice(startIndex, endIndex);
+  console.log(agents)
 
   return (
     <Layout>
@@ -136,7 +160,13 @@ export default function Customer() {
                 <div className="admin-agent__wrapper">
                   <div className="admin-agent__header">
                     <div className="admin-partner__header-search admin-agent__header-search">
-                      <input type="text" className="form-control admin-agent__search-input" placeholder="Search" />
+                      <input
+                        type="text"
+                        className="form-control admin-agent__search-input"
+                        placeholder="Search"
+                        value={search}
+                        onChange={handleSearchChange}
+                      />
                       <SVGIcon src={Icons.Search} width={20} height={20} />
                     </div>
                     <div className="custom-dropdown">
@@ -181,16 +211,14 @@ export default function Customer() {
                         </tr>
                       </thead>
                       <tbody>
-                        {visibleAgents?.length > 0 ? (
-                          visibleAgents.map((agent, index) => (
+                        {visibleAgents?.length ? (
+                          visibleAgents?.map((agent, index) => (
                             <CustomerList {...agent} index={startIndex + index + 1} key={index} />
                           ))
                         ) : (
-                          <tr>
-                            <td colSpan={8} className="text-center">
-                              <div className="empty-data-message mt-5">
-                                Regrettably, there are no available data agents at this moment. Kindly consider checking the current time filter please!
-                              </div>
+                          <tr className="admin-agent__table-list">
+                            <td colSpan={9} className="text-center">
+                              Sorry, No agents found. Try a different search term or check your filter better results.
                             </td>
                           </tr>
                         )}
@@ -325,19 +353,51 @@ const CustomerSummary = ({ agentOverview }) => {
 }
 
 interface CustomerListProps {
-  id: number,
-  agency_name: string,
+  id_customer: number,
+  fullname: string,
+  total_booking: number,
   phone: string,
   email: string,
-  lastActive: string,
-  status: number,
+  last_active: string,
+  soft_delete: number,
   total: string,
 }
 const CustomerList = (props: CustomerListProps & { index: number }) => {
-  const { index, id, agency_name, phone, email, total, lastActive, status } = props
+  const { index, id_customer, fullname, phone, email, total_booking, last_active, soft_delete } = props
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
-  // console.log(props)
+  // Format Last Active
+  const formatLastActive = (lastActive: string) => {
+    const lastActiveDate = new Date(lastActive);
+    const now = new Date();
+
+    if (isNaN(lastActiveDate.getTime()) || isNaN(now.getTime())) {
+      return 'Invalid date';
+    }
+
+    const differenceInYears: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60 * 24 * 365));
+
+    if (differenceInYears > 0) {
+      return `${differenceInYears} ${differenceInYears === 1 ? 'Year' : 'Years'} ago`;
+    }
+
+    const differenceInDays: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60 * 24));
+
+    if (differenceInDays > 0) {
+      return `${differenceInDays} ${differenceInDays === 1 ? 'Day' : 'Days'} ago`;
+    }
+
+    const differenceInHours: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60));
+
+    if (differenceInHours > 0) {
+      return `${differenceInHours} ${differenceInHours === 1 ? 'Hour' : 'Hours'} ago`;
+    }
+
+    const differenceInMinutes: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60));
+    return `${differenceInMinutes} ${differenceInMinutes === 1 ? 'Minute' : 'Minutes'} ago`;
+  };
+
+  console.log(props)
 
   return (
     <tr className="admin-agent__table-list">
@@ -346,34 +406,34 @@ const CustomerList = (props: CustomerListProps & { index: number }) => {
       </td>
       <td>
         <div className="admin-agent__table-name">
-          {agency_name}
+          {fullname}
         </div>
       </td>
       <td>{email}</td>
       <td>{phone}</td>
       <td>
         <div className="admin-agent__table-header-center">
-          120
+          {total_booking}
         </div>
       </td>
       <td>
-        {(status === 0) && (
+        {(soft_delete === 0) && (
           <div className="admin-partner__table-status admin-partner__table-status--waiting">Need Review</div>
         )}
-        {(status === 1) && (
+        {(soft_delete === 1) && (
           <div className="admin-partner__table-status admin-partner__table-status--paid">Active</div>
         )}
-        {(status === 2) && (
+        {(soft_delete === 2) && (
           <div className="admin-partner__table-status admin-partner__table-status--ongoing">Not Active</div>
         )}
-        {(status === 3) && (
+        {(soft_delete === 3) && (
           <div className="admin-partner__table-status admin-partner__table-status--canceled">Declined</div>
         )}
       </td>
       <td>
         <div className="admin-agent__table-list--icon">
           <SVGIcon src={Icons.CircleTime} width={20} height={20} className="" />
-          {lastActive}
+          {formatLastActive(last_active)}
         </div>
       </td>
       <td>
@@ -383,7 +443,7 @@ const CustomerList = (props: CustomerListProps & { index: number }) => {
           </div>
           <DropdownMenu show={showActionDropdown} setShow={setShowActionDropdown} className="admin-booking-hotel__header-dropdown-menu" style={{ marginTop: 8, marginLeft: -110, width: 155 }}>
             <div className="custom-dropdown-menu__options">
-              <Link href="/admin/agent/details" className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+              <Link href={`/admin/agent/details/${id_customer}`} className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                 <div className="admin-booking-hotel__dropdown-menu-option-details">
                   <SVGIcon src={Icons.Eye} width={20} height={20} className="" />
                   <p>See Details</p>

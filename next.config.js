@@ -2,6 +2,7 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
+    domains: ['cf.bstatic.com'],
     remotePatterns: [
       {
         protocol: 'https',
@@ -18,6 +19,18 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'logos.skyscnr.com',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'logowik.com',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'upload.wikimedia.org',
         port: '',
         pathname: '/**',
       },
