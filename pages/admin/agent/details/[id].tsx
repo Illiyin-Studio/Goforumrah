@@ -68,7 +68,7 @@ export default function AdminCustomerDetail() {
   const personalAgent = agentSpecificData?.personal_info
   const monthlyAgentOverview = agentSpecificData?.monthly_overview
   const salesAgentOverview = agentSpecificData?.sales_overview
-  // console.log(agentSpecificData)
+  console.log(agentSpecificData)
 
   return (
     <Layout>
@@ -154,7 +154,7 @@ const getChartData = (salesAgentOverview) => {
         label: "Sales",
         data: [
           salesAgentOverview?.January,
-          salesAgentOverview?.Februaru,
+          salesAgentOverview?.February,
           salesAgentOverview?.March,
           salesAgentOverview?.April,
           salesAgentOverview?.May,
@@ -211,6 +211,7 @@ const AdminCustomerDetailContent = (props: AdminAgentDetailContentProps) => {
     return `${day} ${month} ${year}`;
   }
 
+  // Format Last Active
   const formatLastActive = (lastActive: string) => {
     const lastActiveDate = new Date(lastActive);
     const now = new Date();
@@ -219,23 +220,26 @@ const AdminCustomerDetailContent = (props: AdminAgentDetailContentProps) => {
       return 'Invalid date';
     }
 
+    const differenceInYears: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60 * 24 * 365));
+
+    if (differenceInYears > 0) {
+      return `${differenceInYears} ${differenceInYears === 1 ? 'Year' : 'Years'} ago`;
+    }
+
     const differenceInDays: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60 * 24));
 
-    if (differenceInDays < 1) {
-      const differenceInHours: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60));
-
-      if (differenceInHours < 1) {
-        // Handle Minutes
-        const differenceInMinutes: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60));
-        return `${differenceInMinutes} Mins ago`;
-      } else {
-        // Handle Hours
-        return `${differenceInHours} Hours ago`;
-      }
-    } else {
-      // If more than 1 day
-      return `${differenceInDays} Days ago`;
+    if (differenceInDays > 0) {
+      return `${differenceInDays} ${differenceInDays === 1 ? 'Day' : 'Days'} ago`;
     }
+
+    const differenceInHours: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60));
+
+    if (differenceInHours > 0) {
+      return `${differenceInHours} ${differenceInHours === 1 ? 'Hour' : 'Hours'} ago`;
+    }
+
+    const differenceInMinutes: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60));
+    return `${differenceInMinutes} ${differenceInMinutes === 1 ? 'Minute' : 'Minutes'} ago`;
   };
 
   return (
@@ -330,8 +334,9 @@ const DashboardTable = (props: BookingAgentTableProps) => {
   }
 
   const handleLoadMore = () => {
-    setDisplayedData(prevDisplayedData => prevDisplayedData + 6);
-    setShowAllData(true);
+    const newDisplayedData = displayedData + 6;
+    setDisplayedData(Math.min(newDisplayedData, bookingData.length));
+    setShowAllData(newDisplayedData >= bookingData.length);
   };
 
   const handleShowLess = () => {
@@ -373,8 +378,27 @@ const DashboardTable = (props: BookingAgentTableProps) => {
                       </div>
                     </td>
                     <td>
+                      {/* Status From API*/}
                       {(status === 0) && (
                         <div className="admin-agent__data-status admin-agent__data-status--waiting">Waiting</div>
+                      )}
+                      {(status === 1) && (
+                        <div className="admin-agent__data-status admin-agent__data-status--ongoing">Ongoing</div>
+                      )}
+                      {(status === 2) && (
+                        <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--paid">Confirmed</div>
+                      )}
+                      {(status === 3) && (
+                        <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--canceled">Rejected</div>
+                      )}
+                      {(status === 4) && (
+                        <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--canceled">Cancelled</div>
+                      )}
+                      {(status === 5) && (
+                        <div className="admin-agent__data-status admin-agent__data-status--waiting">Suspended</div>
+                      )}
+                      {(status === 6) && (
+                        <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--paid">Completed</div>
                       )}
                     </td>
                     <td>
@@ -393,7 +417,7 @@ const DashboardTable = (props: BookingAgentTableProps) => {
             )
             }
             <tr>
-              {bookingData.length > 0 && (
+              {bookingData.length >= displayedData && (
                 <td colSpan={6} className="admin-agent__data-list--center">
                   {showAllData ? (
                     <a type="button"

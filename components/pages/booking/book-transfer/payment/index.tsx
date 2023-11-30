@@ -8,6 +8,8 @@ import { callAPI } from '@/lib/axiosHelper'
 import { RFHDate, RFHInput, RFHSelect } from '@/components/forms/fields'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/router'
+import LoadingOverlay from '@/components/loadingOverlay/index'
+
 interface IProps {
   handleNextStep: () => void
   data?: any
@@ -35,8 +37,12 @@ interface handleSubmitProps{
 }
 
 const BookingPayment = (props: IProps) => {
+  const { data: session, status } = useSession();
   const router = useRouter();
   const { data, bookingDetailData } = props
+  const [dataPaymentUser, setDataPaymentUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   console.log('Booking Detail Data :', bookingDetailData);
 
   const { id : id_car_business_fleet, checkin, checkout} = router.query;
@@ -187,6 +193,32 @@ const BookingPayment = (props: IProps) => {
   }, []);
 
 
+
+  const fetchData = async () => {
+    if(status !== 'authenticated') return
+    try {
+      const { status, data, ok, error } = await callAPI('/customer/payment/show', 'POST', { id_customer: session.user.id }, true);
+      setDataPaymentUser(data)
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        card_name: data.card_name,
+        card_number: data.card_number,
+        card_type: data.card_type,
+        expired_date: data.expired_date,
+        cvv: data.cvv,
+      }));
+      setLoading(false)
+    } catch (error) {
+      return {
+        notFound: true,
+      };
+    }
+  }
+
+  useEffect(() => {
+    if (dataPaymentUser) return
+    fetchData();
+  }, []); // Trigger the fetch when the currentPage changes
   console.log('Booking Payment Form Data Update : ', formData);
   return (
     <>
@@ -235,15 +267,15 @@ const PaymentSection = (props) => {
       <div className="booking-hotel__payment">
         <div className="booking-hotel__payment-block w-100">
           <label htmlFor="card_name_Payment">Cardholder's Name</label>
-          <input type="text" name="card_name" id="card_name_Payment" placeholder="Enter Cardholder name" onChange={props.handleInputChange}/>
+          <input type="text" name="card_name" id="card_name_Payment" placeholder="Enter Cardholder name" onChange={props.handleInputChange} value={props?.formData?.card_name}/>
         </div>
         <div className="booking-hotel__payment-block w-100">
           <label htmlFor="payment-cardNumber">Card number</label>
-          <input type="text" name="payment-cardNumber" id="payment-cardNumber" placeholder="0000 0000 0000 0000" onInput={props.handleInputCardNumberChange} value={props.formData.card_number}/>
+          <input type="text" name="payment-cardNumber" id="payment-cardNumber" placeholder="0000 0000 0000 0000" onInput={props.handleInputCardNumberChange} value={props?.formData?.card_number}/>
         </div>
         <div className="booking-hotel__payment-block w-100">
           <label htmlFor="card_type_Payment">Card Type</label>
-          <select name="card_type" id="card_type_Payment" placeholder="Select your card type" onChange={props.handleSelectChange}>
+          <select name="card_type" id="card_type_Payment" placeholder="Select your card type" onChange={props.handleSelectChange} value={props?.formData?.card_type}>
             <option value="" disabled selected>Select your card type</option>
             <option value="Credit Card">Credit Card</option>
             <option value="Debit Card">Debit Card</option>
@@ -256,13 +288,13 @@ const PaymentSection = (props) => {
           <div className="booking-hotel__payment-block w-100">
             <label htmlFor="expired_date_Payment">Expiry Date</label>
             <div className="booking-hotel__payment-input">
-              <input type="text" name="expired_date" id="expired_date_Payment" placeholder="MM / YY" onChange={props.handleInputExpiredDate} value={props.formData.expired_date}/>
+              <input type="text" name="expired_date" id="expired_date_Payment" placeholder="MM / YY" onChange={props.handleInputExpiredDate} value={props?.formData?.expired_date}/>
               <SVGIcon className="booking-hotel__payment-input--icon" src={Icons.Calendar} width={20} height={20} />
             </div>
           </div>
           <div className="booking-hotel__payment-block w-100">
             <label htmlFor="cvv_Payment">CVV/CVC</label>
-            <input type="number" name="cvv" id="cvv_Payment" min={0} placeholder="000" onChange={props.handleInputChange} inputMode="none"/>
+            <input type="number" name="cvv" id="cvv_Payment" min={0} placeholder="000" onChange={props.handleInputChange} inputMode="none" value={props?.formData?.cvv}/>
           </div>
         </div>
       </div>

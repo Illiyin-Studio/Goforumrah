@@ -85,6 +85,51 @@ const AccountPayment = () => {
     paymentData.expired_date && setValue('expiredDate', paymentData.expired_date)
     paymentData.cvv && setValue('cvv', paymentData.cvv)
   }
+  
+
+  const handleInputCardNumberChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { value } = event.target;
+
+    // Remove non-numeric characters
+    const numericValue = value.replace(/\D/g, '');
+
+    // Format the card number with spaces every 4 characters
+    let formattedValue = numericValue.replace(/(\d{4})/g, '$1 ');
+  
+
+    if (numericValue.length >= 16) {
+      // If 16 or more characters are entered, prevent further input but allow deletion
+      formattedValue = formattedValue.slice(0, 19); // Truncate to 16 characters
+    }
+
+    setValue('cardNumber', formattedValue)
+
+    console.log('Payment Card Number Update : ', formattedValue);
+  };
+  
+  const handleInputExpiredDate = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { value } = event.target;
+
+    // Remove non-numeric characters
+    const numericValue = value.replace(/\D/g, '');
+    let formattedValue;
+
+    if (numericValue.length >= 5) {
+      event.target.value = numericValue.slice(0, 5);
+    } else {
+      // Format the input as "MM / YY"
+      let formattedValue = numericValue;
+
+      if (numericValue.length > 2) {
+        // Add a space after the first 2 characters
+        formattedValue = numericValue.slice(0, 2) + ' / ' + numericValue.slice(2);
+      }
+
+      setValue('expiredDate', formattedValue)
+    }
+
+    console.log('Payment Expired Date Update : ', formattedValue);
+  };
 
   useEffect(() => {
     setFormData()
@@ -158,7 +203,7 @@ const AccountPayment = () => {
                   </div>
                   <div className="booking-hotel__payment-block w-100">
                     <label htmlFor="personal-payment-cardNumber">Card number</label>
-                    <RFHInput customClasses='' register={register('cardNumber')} type="text" placeholder="0000 0000 0000 0000" error={errors.cardNumber?.message.toString()} />
+                    <RFHInput customClasses='' register={register('cardNumber')} type="text" placeholder="0000 0000 0000 0000" error={errors.cardNumber?.message.toString()} onInput={handleInputCardNumberChange}/>
                   </div>
                   <div className="booking-hotel__payment-block w-100">
                     <label htmlFor="personal-payment-cardType">Card Type</label>
@@ -175,11 +220,11 @@ const AccountPayment = () => {
                   <div className="booking-hotel__payment-row w-100">
                     <div className="booking-hotel__payment-block w-100">
                       <label htmlFor="personal-payment-expiryDate">Expiry Date</label>
-                      <RFHInput customClasses='' register={register('expiredDate')} type="text" placeholder="MM/YY" error={errors.expiredDate?.message.toString()} />
+                      <RFHInput customClasses='' register={register('expiredDate')} type="text" placeholder="MM/YY" error={errors.expiredDate?.message.toString()} onInput={handleInputExpiredDate} maxLength={7}/>
                     </div>
                     <div className="booking-hotel__payment-block w-100">
                       <label htmlFor="personal-payment-cvv">CVV/CVC</label>
-                      <RFHInput customClasses='' register={register('cvv')} type="text" placeholder="000" error={errors.cvv?.message.toString()} />
+                      <RFHInput customClasses='' register={register('cvv')} type="text" placeholder="000" error={errors.cvv?.message.toString()} maxLength={3} />
                     </div>
                   </div>
                 </div>
