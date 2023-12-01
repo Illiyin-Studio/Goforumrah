@@ -38,9 +38,9 @@ const BookingCarDetails = (props) => {
       try {
         const { status, data, ok, error } = await callAPI('/admin-car-booking/booking-details', 'POST', { id_car_booking: id_car_booking }, true);
         setCarData(data);
-        data?.booking_details?.status === 2 && setIsComplete(true);
-        data?.booking_details?.status === 4 && setIsSuspended(true);
-        data?.booking_details?.status === 5 && setIsCanceled(true);
+        data?.booking_details?.status === 6 && setIsComplete(true);
+        data?.booking_details?.status === 5 && setIsSuspended(true);
+        data?.booking_details?.status === 4 && setIsCanceled(true);
         setCarLoading(false);
       } catch (error) {
         setCarError(error);
@@ -282,7 +282,7 @@ const PopupComplete = ({ carData, handleComplete }: { carData: any, handleComple
 
   const [formData, setFormData] = useState({
     "id_car_booking": carData?.booking_details?.id_car_booking,
-    "status": 2,
+    "status": 6,
     "note": "",
     "soft_deleted": 0
   });
