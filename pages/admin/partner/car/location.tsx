@@ -5,33 +5,13 @@ import SVGIcon from "@/components/elements/icons"
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import { Icons } from "@/types/enums"
 import Link from "next/link"
-
+import { useRouter } from "next/router"
+import LoadingOverlay from "@/components/loadingOverlay"
 
 export default function PartnerCarEdit()  {    
-  return (
-    <Layout>      
-      <AdminLayout pageTitle="Location" enableBack={true}>
-        <div className="admin-partner__detail">      
-          <div className="container">
-            <PartnerCarEditLocation />
-          </div>
-        </div>
-      </AdminLayout>
-    </Layout>
-  )
-}
+  const router = useRouter()
+  const {id : id_car_business } = router.query;
 
-const PartnerCarEditLocation = () => {
-  return (
-    <form action="#" className="admin-partner__car-edit">      
-      <PartnerCarEditLocationTable />      
-      <PartnerCarEditButtons />      
-    </form>
-  )
-}
-
-
-const PartnerCarEditLocationTable = () => {
   const locations = [
     { id: '01', name: 'Jeddah', location:'Corniche Street, Al Shatie District', city:'Jeddah', pascode: '23415', linkURL: '#' },
     { id: '02', name: 'Jeddah', location:'Corniche Street, Al Shatie District', city:'Jeddah', pascode: '23415', linkURL: '#' },
@@ -43,36 +23,39 @@ const PartnerCarEditLocationTable = () => {
     { id: '08', name: 'Jeddah', location:'Corniche Street, Al Shatie District', city:'Jeddah', pascode: '23415', linkURL: '#' },    
   ]
   return (
-    <>
-      <div className="admin-partner__location">
-        <table className="admin-partner__table">
-            <thead>
-              <tr className="admin-partner__table-list">
-                <th>Number</th>
-                <th>Name</th>
-                <th>Address</th>
-                <th>City</th>
-                <th className="admin-partner__table-list--center">Pascode</th>                                    
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-            {locations.map((location, index) => (
-              <CarLocationList {...location} key={index} />
-            ))}
-            </tbody>
-          </table>
-      </div>
-    </>
-  )
-}
-
-const PartnerCarEditButtons = () => {
-  return(
-    <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
-        <Link href="/admin/partner/car/edit" className="btn btn-lg btn-outline-success">Cancel</Link>
-        <Link href="/admin/partner/car/edit" className="btn btn-lg btn-success">Save</Link>
-    </div>
+    <Layout>      
+      <AdminLayout pageTitle="Location" enableBack={true}>
+        <div className="admin-partner__detail">      
+          <div className="container">
+            <form action="#" className="admin-partner__car-edit">
+              <div className="admin-partner__location">
+                <table className="admin-partner__table">
+                    <thead>
+                      <tr className="admin-partner__table-list">
+                        <th>Number</th>
+                        <th>Name</th>
+                        <th>Address</th>
+                        <th>City</th>
+                        <th className="admin-partner__table-list--center">Pascode</th>                                    
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                    {locations.map((location, index) => (
+                      <CarLocationList {...location} key={index} />
+                    ))}
+                    </tbody>
+                  </table>
+              </div>
+              <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
+                  <Link href="/admin/partner/car/edit" className="btn btn-lg btn-outline-success">Cancel</Link>
+                  <Link href="/admin/partner/car/edit" className="btn btn-lg btn-success">Save</Link>
+              </div>   
+            </form>
+          </div>
+        </div>
+      </AdminLayout>
+    </Layout>
   )
 }
 

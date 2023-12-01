@@ -1284,6 +1284,7 @@
 
     &--header{
       margin-bottom: toRem(24);
+      @include flex(row, center, space-between);
     }
     &--name{
       
