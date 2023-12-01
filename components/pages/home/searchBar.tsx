@@ -66,7 +66,13 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
     let initialDateRange: Range = JSON.parse(savedDateRange)
 
     if (initialDateRange) {
-      initialDateRange.startDate = new Date(initialDateRange.startDate)
+      const startDateInLocal = new Date(initialDateRange.startDate)
+      const today = new Date()
+      if (startDateInLocal.getDay() < today.getDay()) {
+        initialDateRange.startDate = today
+      } else {
+        initialDateRange.startDate = new Date(initialDateRange.startDate)
+      }
       initialDateRange.endDate = new Date(initialDateRange.endDate)
       setDateRange(initialDateRange)
     }
