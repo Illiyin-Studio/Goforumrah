@@ -493,7 +493,7 @@ export default function Dashboard({ propertyHotel }) {
                   </div>
                 </div>
                 <div className="admin-latest-business__content-link">
-                  <Link href="#" className="admin-latest-business__content-link">See Reservation</Link>
+                  <Link href={`/business/hotel/reservation/details?idBooking=${data.CustomerId}`}  className="admin-latest-business__content-link">See Reservation</Link>
                 </div>
               </div>
             ))}
