@@ -65,28 +65,25 @@ export default function Customer() {
 
       const payload = {
         filter: filterType,
-        show_per_page: agents?.length,
+        show_per_page: agentOverview?.listed_agent,
         start: (currentPage - 1) * itemsPerPage,
         end: currentPage * itemsPerPage,
       }
 
       const { status, data, ok, error } = await callAPI('/admin-agent/data', 'POST', payload, true)
-
-      console.log(data)
+      console.log('API Payload:', payload);
+      console.log('API Response:', data);
+      // console.log(data)
+      // console.log(currentPage - 1)
+      // console.log(itemsPerPage)
 
       try {
-        if (data) {
+        if (ok) {
           const agentData = data?.data;
           const totalData = data?.total;
-          // console.log(totalData)
+          console.log(totalData)
           const totalPageCount = Math.ceil(totalData / itemsPerPage);
           setTotalPages(totalPageCount);
-
-          // Temporary (Waiting API Confirmation) 
-          // const agentDataWithLastActive = agentData?.map(agent => ({
-          //   ...agent,
-          //   lastActive: formatLastActive(agent.updated_at),
-          // }));
 
           setAgents(agentData)
           setIsLoading(false)
@@ -99,7 +96,7 @@ export default function Customer() {
 
     fetchDataAgentOverview()
     fetchDataAgentTable()
-  }, [filterStatus, filterType, currentPage])
+  }, [filterStatus, filterType, currentPage, agentOverview])
 
   const searchFunction = (agents, search) => {
     console.log('Search query:', search);
@@ -145,7 +142,7 @@ export default function Customer() {
     setSearch(event.target.value);
   };
 
-  console.log(agents)
+  console.log(agents?.length)
 
   return (
     <Layout>
@@ -307,6 +304,8 @@ const CustomerSummary = ({ agentOverview }) => {
     }
   };
 
+  // console.log(agentOverview)
+
   return (
     <div className="admin-agent__summary">
       <div className="admin-agent__summary-box">
@@ -331,7 +330,7 @@ const CustomerSummary = ({ agentOverview }) => {
           <p className="admin-agent__summary-content-value">{agentOverview?.listed_agent}</p>
           <div className={`admin-agent__summary-content-recap ${getSummaryClass(agentOverview?.listed_agent_percentage)}`}>
             <p className="admin-agent__summary-content-recap--text">{agentOverview?.listed_agent_percentage}%</p>
-            {renderPercentageIcon(agentOverview?.new_agent_percentage)}
+            {renderPercentageIcon(agentOverview?.listed_agent_percentage)}
           </div>
         </div>
       </div>

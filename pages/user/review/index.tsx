@@ -38,7 +38,7 @@ const Pages = () => {
     await Promise.all([
       new Promise(async (resolve, reject) => {
         try {
-          const { ok, data, error } = await callAPI('/hotel-booking/show', 'POST', { id_customer: session.user.id, status: 2, sort: 1, checkout: 1 }, true)
+          const { ok, data, error } = await callAPI('/hotel-booking/show', 'POST', { id_customer: session.user.id, sort: 1, checkout: 1 }, true)
 
           if (ok && data) {
             // const updatedData = await Promise.all(data.hotel.map(async (item) => {
@@ -54,7 +54,7 @@ const Pages = () => {
       }),
       new Promise(async (resolve, reject) => {
         try {
-          const { ok, data, error } = await callAPI('/car-business-booking/show-booking', 'POST', { id_customer: session.user.id, status: 2, sort: 1, completed: 1 }, true)
+          const { ok, data, error } = await callAPI('/car-business-booking/show-booking', 'POST', { id_customer: session.user.id, sort: 1, completed: 1 }, true)
 
           if (ok && data) {
             setCarBookings(data)
@@ -240,7 +240,7 @@ const ManageReview = (props: ManageReviewProps) => {
     <div className="manage-review__content-list">
       {managesHotel.map((data, index) => (
         <div key={index} className="manage-review__card">
-          <BlurPlaceholderImage className="manage-review__card-image" src={data.image} alt="Booking Image" width={220} height={220} />
+          <img className="manage-review__card-image" src={data.image} alt="Booking Image" width={220} height={220} />
           <div className="manage-review__card-content">
             <div className="manage-review__card-title">
               <h5 className="manage-review__card-title-name">{data.name}</h5>
@@ -302,7 +302,7 @@ const ManageReview = (props: ManageReviewProps) => {
       ))}
       {managesCar.map((data, index) => (
         <div key={index} className="manage-review__card">
-          <BlurPlaceholderImage className="manage-review__card-image" src={data.image} alt="Booking Image" width={220} height={220} />
+          <img className="manage-review__card-image" src={data.image} alt="Booking Image" width={220} height={220} />
           <div className="manage-review__card-content">
             <div className="manage-review__card-title">
               <h5 className="manage-review__card-title-name">{data.name}</h5>

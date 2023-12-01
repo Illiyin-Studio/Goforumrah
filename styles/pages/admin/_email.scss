@@ -77,6 +77,10 @@
             color: $green-01;
         }
 
+        &.active{
+            background-color: $neutral-light;
+        }
+
         &:hover,
         &:active{
             background-color: $neutral-light;
@@ -84,15 +88,20 @@
     }
 
     &__menu-list-wrapper:hover &__menu-icon path,
-    &__menu-list-wrapper:active &__menu-icon path{
+    &__menu-list-wrapper:active &__menu-icon path,
+    &__menu-list-wrapper.active &__menu-icon path {
         color: $green-01;
     }
+
     &__menu-list-wrapper:hover &__menu-btn-arrow path,
-    &__menu-list-wrapper:active &__menu-btn-arrow path{
+    &__menu-list-wrapper:active &__menu-btn-arrow path,
+    &__menu-list-wrapper.active &__menu-btn-arrow path{
         color: $blue-whale-03;
     }
+
     &__menu-list-wrapper:hover &__menu-caption,
-    &__menu-list-wrapper:active &__menu-caption{
+    &__menu-list-wrapper:active &__menu-caption,
+    &__menu-list-wrapper.active &__menu-caption{
         color: $neutral-primary;
         font-weight: 600;
     }

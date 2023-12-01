@@ -193,9 +193,6 @@ const labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const AdminCustomerDetailContent = (props: AdminAgentDetailContentProps) => {
 
   const { personal, salesOverview } = props
-  // console.log(props)
-  // console.log('Personal Data : ', personal)
-  // console.log('Sales Overview Data : ', salesOverview)
 
   function formatJoinedDate(inputDate: string | undefined): string {
 
@@ -261,16 +258,16 @@ const AdminCustomerDetailContent = (props: AdminAgentDetailContentProps) => {
                 <div className="admin-agent__detail-content__info-profile-details">
                   <div className="admin-agent__detail-content__info-profile-wrapper--column">
                     <p className="">Status</p>
-                    {(personal?.status === 0) && (
+                    {(personal?.soft_delete === 0) && (
                       <div className="admin-partner__table-status admin-partner__table-status--waiting mx-0">Need Review</div>
                     )}
-                    {(personal?.status === 1) && (
+                    {(personal?.soft_delete === 1) && (
                       <div className="admin-partner__table-status admin-partner__table-status--paid mx-0">Active</div>
                     )}
-                    {(personal?.status === 2) && (
+                    {(personal?.soft_delete === 2) && (
                       <div className="admin-partner__table-status admin-partner__table-status--ongoing mx-0">Not Active</div>
                     )}
-                    {(personal?.status === 3) && (
+                    {(personal?.soft_delete === 3) && (
                       <div className="admin-partner__table-status admin-partner__table-status--canceled mx-0">Declined</div>
                     )}
                   </div>
@@ -316,7 +313,7 @@ const AdminCustomerDetailContent = (props: AdminAgentDetailContentProps) => {
 const DashboardTable = (props: BookingAgentTableProps) => {
 
   const { bookingData } = props
-  const [displayedData, setDisplayedData] = useState<number>(6);
+  const [displayedData, setDisplayedData] = useState<number>(10);
   const [showAllData, setShowAllData] = useState<boolean>(false);
 
   function formatCheckInDate(inputDate: string | undefined): string {
@@ -334,13 +331,13 @@ const DashboardTable = (props: BookingAgentTableProps) => {
   }
 
   const handleLoadMore = () => {
-    const newDisplayedData = displayedData + 6;
+    const newDisplayedData = displayedData + 10;
     setDisplayedData(Math.min(newDisplayedData, bookingData.length));
     setShowAllData(newDisplayedData >= bookingData.length);
   };
 
   const handleShowLess = () => {
-    setDisplayedData(6);
+    setDisplayedData(10);
     setShowAllData(false);
   };
 
