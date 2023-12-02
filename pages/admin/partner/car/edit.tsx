@@ -22,6 +22,8 @@ export default function PartnerCarDetail()  {
 }
 
 const PartnerCarEdit = () => {
+  const router = useRouter()
+  const {id : id_car_business } = router.query;
   return (
     <div className="admin-partner__edit">      
       <div className="admin-partner__edit-detail__content">
@@ -33,7 +35,7 @@ const PartnerCarEdit = () => {
             <h5 className="admin-partner__edit-detail__item-content__title">Fleet</h5>
             <p className="admin-partner__edit-detail__item-content__desc">General details about your property like facilities available, internet, parking</p>
           </div>
-          <Link href={'/admin/partner/car/fleet'} className="btn btn-sm btn-outline-success admin-partner__edit-detail__item-button">Edit</Link>
+          <Link href={`/admin/partner/car/fleet?id=${id_car_business}`} className="btn btn-sm btn-outline-success admin-partner__edit-detail__item-button">Edit</Link>
         </div>
         <div className="admin-partner__edit-detail__item">
           <div className="admin-partner__edit-detail__item-icon">
@@ -53,7 +55,7 @@ const PartnerCarEdit = () => {
             <h5 className="admin-partner__edit-detail__item-content__title">Location</h5>
             <p className="admin-partner__edit-detail__item-content__desc">Choose you room type to fill the details</p>
           </div>
-          <Link href="/admin/partner/car/location" className="btn btn-sm btn-outline-success admin-partner__edit-detail__item-button">Edit</Link>
+          <Link href={`/admin/partner/car/location?id=${id_car_business}`} className="btn btn-sm btn-outline-success admin-partner__edit-detail__item-button">Edit</Link>
         </div>
         <div className="admin-partner__edit-detail__item">
           <div className="admin-partner__edit-detail__item-icon">
