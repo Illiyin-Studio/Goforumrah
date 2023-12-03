@@ -61,11 +61,11 @@ export default function Customer() {
     }
 
     // Agent Table Data
-    const fetchDataAgentTable = async (agentOverview) => {
+    const fetchDataAgentTable = async () => {
 
       const payload = {
         filter: filterType,
-        show_per_page: agentOverview?.listed_agent,
+        show_per_page: agents?.length,
         start: (currentPage - 1) * itemsPerPage,
         end: currentPage * itemsPerPage,
       }
@@ -90,7 +90,7 @@ export default function Customer() {
 
 
     fetchDataAgentOverview()
-    fetchDataAgentTable(agentOverview)
+    fetchDataAgentTable()
   }, [filterStatus, filterType])
 
   const searchFunction = (agents, search) => {
