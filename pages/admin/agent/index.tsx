@@ -51,7 +51,7 @@ export default function Customer() {
     const fetchDataAgentOverview = async () => {
       const { status, data, ok, error } = await callAPI('/admin-agent/statistic', 'GET', {}, true)
       try {
-        if (data) {
+        if (ok) {
           setAgentOverview(data)
           setIsLoading(false)
         }
@@ -61,7 +61,7 @@ export default function Customer() {
     }
 
     // Agent Table Data
-    const fetchDataAgentTable = async () => {
+    const fetchDataAgentTable = async (agentOverview) => {
 
       const payload = {
         filter: filterType,
@@ -71,17 +71,12 @@ export default function Customer() {
       }
 
       const { status, data, ok, error } = await callAPI('/admin-agent/data', 'POST', payload, true)
-      console.log('API Payload:', payload);
-      console.log('API Response:', data);
-      // console.log(data)
-      // console.log(currentPage - 1)
-      // console.log(itemsPerPage)
 
       try {
         if (ok) {
           const agentData = data?.data;
           const totalData = data?.total;
-          console.log(totalData)
+          // console.log(totalData)
           const totalPageCount = Math.ceil(totalData / itemsPerPage);
           setTotalPages(totalPageCount);
 
@@ -95,11 +90,11 @@ export default function Customer() {
 
 
     fetchDataAgentOverview()
-    fetchDataAgentTable()
-  }, [filterStatus, filterType, currentPage, agentOverview])
+    fetchDataAgentTable(agentOverview)
+  }, [filterStatus, filterType])
 
   const searchFunction = (agents, search) => {
-    console.log('Search query:', search);
+    // console.log('Search query:', search);
 
     if (!search) {
       return agents;
@@ -162,7 +157,7 @@ export default function Customer() {
                         className="form-control admin-agent__search-input"
                         placeholder="Search"
                         value={search}
-                        onChange={handleSearchChange}
+                        onChange={() => handleSearchChange(event)}
                       />
                       <SVGIcon src={Icons.Search} width={20} height={20} />
                     </div>
