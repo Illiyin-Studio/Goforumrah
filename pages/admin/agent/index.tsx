@@ -142,7 +142,7 @@ export default function Customer() {
     setSearch(event.target.value);
   };
 
-  console.log(agents?.length)
+  // console.log(agents?.length)
 
   return (
     <Layout>
@@ -353,6 +353,7 @@ const CustomerSummary = ({ agentOverview }) => {
 
 interface CustomerListProps {
   id_customer: number,
+  status: number,
   fullname: string,
   total_booking: number,
   phone: string,
@@ -362,7 +363,7 @@ interface CustomerListProps {
   total: string,
 }
 const CustomerList = (props: CustomerListProps & { index: number }) => {
-  const { index, id_customer, fullname, phone, email, total_booking, last_active, soft_delete } = props
+  const { index, id_customer, fullname, phone, email, total_booking, last_active, soft_delete, status } = props
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
   // Format Last Active
@@ -396,7 +397,7 @@ const CustomerList = (props: CustomerListProps & { index: number }) => {
     return `${differenceInMinutes} ${differenceInMinutes === 1 ? 'Minute' : 'Minutes'} ago`;
   };
 
-  console.log(props)
+  // console.log(props)
 
   return (
     <tr className="admin-agent__table-list">
@@ -416,17 +417,25 @@ const CustomerList = (props: CustomerListProps & { index: number }) => {
         </div>
       </td>
       <td>
-        {(soft_delete === 0) && (
-          <div className="admin-partner__table-status admin-partner__table-status--waiting">Need Review</div>
+        {(status === 0) && (
+          <div className="admin-partner__table-status admin-partner__table-status--waiting mx-0">
+            Need Review
+          </div>
+        )}
+        {(status === 1) && (
+          <div className="admin-partner__table-status admin-partner__table-status--paid mx-0">
+            Active
+          </div>
+        )}
+        {(status === 2) && (
+          <div className="admin-partner__table-status admin-partner__table-status--ongoing mx-0">
+            Suspended
+          </div>
         )}
         {(soft_delete === 1) && (
-          <div className="admin-partner__table-status admin-partner__table-status--paid">Active</div>
-        )}
-        {(soft_delete === 2) && (
-          <div className="admin-partner__table-status admin-partner__table-status--ongoing">Not Active</div>
-        )}
-        {(soft_delete === 3) && (
-          <div className="admin-partner__table-status admin-partner__table-status--canceled">Declined</div>
+          <div className="admin-partner__table-status admin-partner__table-status--danger mx-0">
+            Declined
+          </div>
         )}
       </td>
       <td>
