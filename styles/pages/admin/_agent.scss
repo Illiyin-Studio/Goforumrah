@@ -406,6 +406,22 @@
         background-color: $danger-hover;
       }
     }
+    &--success {
+      background-color: $success-main;
+      color: $white;
+
+      svg {
+        g#CheckCircle {
+          path#Vector-47 {
+            fill: $success-main !important;
+          }
+        }
+      }
+
+      &:hover {
+        background-color: $success-hover;
+      }
+    }
   }
 
   &__data{
