@@ -510,7 +510,13 @@ const MonthlyOverview = (props: MonthlyAgentOverviewProps) => {
       <div className="admin-agent__monthly-action">
         {status === 1 ? (
           <Fragment>
-            <button type="button" className="admin-agent__action-button admin-agent__action-button--suspend" data-bs-toggle="modal" data-bs-target="#blockModal">
+            <button type="button"
+              className={`admin-agent__action-button admin-agent__action-button--suspend`}
+              data-bs-toggle="modal"
+              data-bs-target="#blockModal"
+            // className={`admin-agent__action-button admin-agent__action-button--suspend ${status === 0 && 'disabled' }`}
+            // disabled={status === 0}
+            >
               <SVGIcon src={Icons.Disabled} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#FFFFFF" />
               <p>Suspend</p>
             </button>

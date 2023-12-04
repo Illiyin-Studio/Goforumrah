@@ -395,6 +395,12 @@
     &--suspend{
       background-color: $warning-main;
       color: $white;
+    
+      &.disabled {
+        pointer-events: none;
+        opacity: 0.5;
+      }
+
       &:hover{
         background-color: $warning-hover;
       }
@@ -402,6 +408,12 @@
     &--danger{
       background-color: $danger-main;
       color: $white;
+
+      &.disabled {
+          pointer-events: none;
+          opacity: 0.5;
+        }
+
       &:hover{
         background-color: $danger-hover;
       }
@@ -412,10 +424,15 @@
 
       svg {
         g#CheckCircle {
-          path#Vector-47 {
+          path:first-child {
             fill: $success-main !important;
           }
         }
+      }
+
+      &.disabled {
+        pointer-events: none;
+        opacity: 0.5;
       }
 
       &:hover {
