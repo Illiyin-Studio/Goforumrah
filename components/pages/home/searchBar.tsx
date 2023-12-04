@@ -68,7 +68,7 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
     if (initialDateRange) {
       const startDateInLocal = new Date(initialDateRange.startDate)
       const today = new Date()
-      if (startDateInLocal.getDay() < today.getDay()) {
+      if (startDateInLocal.getTime() < today.getTime()) {
         initialDateRange.startDate = today
       } else {
         initialDateRange.startDate = new Date(initialDateRange.startDate)
@@ -430,7 +430,7 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
     if (initialDateRange) {
       const startDateInLocal = new Date(initialDateRange.startDate)
       const today = new Date()
-      if (startDateInLocal.getDay() < today.getDay()) {
+      if (startDateInLocal.getTime() < today.getTime()) {
         initialDateRange.startDate = today
       } else {
         initialDateRange.startDate = new Date(initialDateRange.startDate)
@@ -793,7 +793,15 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
     let initialDateRange: Range = JSON.parse(savedDateRange)
 
     if (initialDateRange) {
-      initialDateRange.startDate = new Date(initialDateRange.startDate)
+      const startDateInLocal = new Date(initialDateRange.startDate)
+      const today = new Date()
+      
+      if (startDateInLocal.getTime() < today.getTime()) {
+        initialDateRange.startDate = today
+      } else {
+        initialDateRange.startDate = new Date(initialDateRange.startDate)
+      }
+
       initialDateRange.endDate = new Date(initialDateRange.endDate)
       setDateRange(initialDateRange)
     }
@@ -1495,7 +1503,14 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
     let initialDateRange: Range = JSON.parse(savedDateRange)
 
     if (initialDateRange) {
-      initialDateRange.startDate = new Date(initialDateRange.startDate)
+      const startDateInLocal = new Date(initialDateRange.startDate)
+      const today = new Date()
+
+      if (startDateInLocal.getTime() < today.getTime()) {
+        initialDateRange.startDate = today
+      } else {
+        initialDateRange.startDate = new Date(initialDateRange.startDate)
+      }
       initialDateRange.endDate = new Date(initialDateRange.endDate)
       setDateRange(initialDateRange)
     }
@@ -1504,7 +1519,13 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
     let initialDepartureDate = savedDepartureDate
 
     if (initialDepartureDate) {
-      setDepartureDate(new Date(initialDepartureDate))
+      const departureDateInLocal = new Date(initialDepartureDate)
+      const today = new Date()
+      if (departureDateInLocal.getTime() < today.getTime()) {
+        setDepartureDate(new Date())
+      } else {
+        setDepartureDate(new Date(initialDepartureDate))
+      }
     }
 
     const savedIsOneWay = localStorage.getItem('search-skyscanner-isoneway')
