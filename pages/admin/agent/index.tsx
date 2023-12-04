@@ -45,53 +45,105 @@ export default function Customer() {
   }, [search, agents])
 
 
-  useEffect(() => {
+  // useEffect(() => {
 
+  //   // Agent Summary
+  //   const fetchDataAgentOverview = async () => {
+  //     const { status, data, ok, error } = await callAPI('/admin-agent/statistic', 'GET', {}, true)
+  //     try {
+  //       if (ok) {
+  //         setAgentOverview(data)
+  //         setIsLoading(false)
+  //       }
+  //     } catch (err) {
+  //       console.error(err.message)
+  //     }
+  //   }
+
+  //   // Agent Table Data
+  //   const fetchDataAgentTable = async (agentOverview) => {
+
+  //     console.log(agentOverview)
+  //     // const { listed_agent } = agentOverview
+
+  //     const payload = {
+  //       filter: filterType,
+  //       show_per_page: agents.length < 8 ? 20 : agents.length,
+  //       start: (currentPage - 1) * itemsPerPage,
+  //       end: currentPage * itemsPerPage,
+  //     }
+
+  //     try {
+  //       const { status, data, ok, error } = await callAPI('/admin-agent/data', 'POST', payload, true);
+
+  //       if (ok) {
+  //         const agentData = data?.data;
+  //         const totalData = data?.total;
+  //         const totalPageCount = Math.ceil(totalData / itemsPerPage);
+
+  //         setTotalPages(totalPageCount);
+  //         setAgents(agentData);
+  //         setIsLoading(false);
+  //       }
+  //     } catch (err) {
+  //       console.error(err.message);
+  //     }
+  //   }
+
+
+  //   fetchDataAgentOverview()
+  //   fetchDataAgentTable(agentOverview)
+  // }, [filterStatus, filterType])
+
+  useEffect(() => {
     // Agent Summary
     const fetchDataAgentOverview = async () => {
-      const { status, data, ok, error } = await callAPI('/admin-agent/statistic', 'GET', {}, true)
       try {
+        const { status, data, ok, error } = await callAPI('/admin-agent/statistic', 'GET', {}, true);
+
         if (ok) {
-          setAgentOverview(data)
-          setIsLoading(false)
+          setAgentOverview(data);
+          setIsLoading(false);
+
+          fetchDataAgentTable(data);
         }
       } catch (err) {
-        console.error(err.message)
+        console.error(err.message);
       }
     }
 
     // Agent Table Data
-    const fetchDataAgentTable = async () => {
+    const fetchDataAgentTable = async (agentOverview) => {
+
+      const { listed_agent } = agentOverview
 
       const payload = {
         filter: filterType,
-        show_per_page: agents?.length,
+        show_per_page: agents.length < 8 ? listed_agent : agents.length,
         start: (currentPage - 1) * itemsPerPage,
         end: currentPage * itemsPerPage,
       }
 
-      const { status, data, ok, error } = await callAPI('/admin-agent/data', 'POST', payload, true)
-
       try {
+        const { status, data, ok, error } = await callAPI('/admin-agent/data', 'POST', payload, true);
+
         if (ok) {
           const agentData = data?.data;
           const totalData = data?.total;
-          // console.log(totalData)
           const totalPageCount = Math.ceil(totalData / itemsPerPage);
-          setTotalPages(totalPageCount);
 
-          setAgents(agentData)
-          setIsLoading(false)
+          setTotalPages(totalPageCount);
+          setAgents(agentData);
+          setIsLoading(false);
         }
       } catch (err) {
-        console.error(err.message)
+        console.error(err.message);
       }
     }
 
+    fetchDataAgentOverview();
+  }, [filterStatus, filterType]);
 
-    fetchDataAgentOverview()
-    fetchDataAgentTable()
-  }, [filterStatus, filterType])
 
   const searchFunction = (agents, search) => {
     // console.log('Search query:', search);
