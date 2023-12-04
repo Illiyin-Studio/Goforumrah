@@ -131,10 +131,10 @@ export default function Dashboard({ propertyHotel }) {
               filterEndDate = moment().format('YYYY-MM-DD')
             }
 
-            const { status: statusDeparture, data: dataDeparture, ok: okDeparture, error: errorDeparture } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': 1, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
-            const { status: statusArrival, data: dataArrival, ok: okArrival, error: errorArrival } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': 2, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
-            const { status: statusStayover, data: dataStayover, ok: okStayover, error: errorStayover } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': 3, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
-            const { status: statusLatest, data: dataLatest, ok: okLatest, error: errorLatest } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': null, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
+            const { status: statusDeparture, data: dataDeparture, ok: okDeparture, error: errorDeparture } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': 1, 'date_from': filterStartDate, 'date_to': filterEndDate, limit: 9999999, sort: "desc" }, true)
+            const { status: statusArrival, data: dataArrival, ok: okArrival, error: errorArrival } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': 2, 'date_from': filterStartDate, 'date_to': filterEndDate, limit: 9999999, sort: "desc" }, true)
+            const { status: statusStayover, data: dataStayover, ok: okStayover, error: errorStayover } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': 3, 'date_from': filterStartDate, 'date_to': filterEndDate, limit: 9999999, sort: "desc" }, true)
+            const { status: statusLatest, data: dataLatest, ok: okLatest, error: errorLatest } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': null, 'date_from': filterStartDate, 'date_to': filterEndDate, limit: 5, sort: "desc" }, true)
 
             if (dataDeparture && dataArrival && dataStayover) {
               setDepartureDataLength(dataDeparture.length)   // set departure data length
@@ -145,7 +145,7 @@ export default function Dashboard({ propertyHotel }) {
               const updatedTabs = {
                 'Departure': dataDeparture.map(item => ({
                   CustomerId: `${item?.id_hotel_booking}`,
-                  night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
+                  night: `${Math.round((Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24))} Nights`,
                   CustomerName: item?.guest_fullname ? item?.guest_fullname : item?.fullname,
                   room: item?.room_type,
                   date: formatDateMonth(item?.reservation_book_date),
@@ -158,7 +158,7 @@ export default function Dashboard({ propertyHotel }) {
                 })),
                 'Arrival': dataArrival.map(item => ({
                   CustomerId: `${item?.id_hotel_booking}`,
-                  night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
+                  night: `${Math.round((Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24))} Nights`,
                   CustomerName: item?.guest_fullname ? item?.guest_fullname : item?.fullname,
                   room: item?.room_type,
                   roomType: item?.room_type,
@@ -173,7 +173,7 @@ export default function Dashboard({ propertyHotel }) {
                 })),
                 'StayOver': dataStayover.map(item => ({
                   CustomerId: `${item?.id_hotel_booking}`,
-                  night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
+                  night: `${Math.round((Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24))} Nights`,
                   CustomerName: item?.guest_fullname ? item?.guest_fullname : item?.fullname,
                   room: item?.room_type,
                   roomType: item?.room_type,
@@ -192,7 +192,7 @@ export default function Dashboard({ propertyHotel }) {
                 'data': dataLatest.map(item => ({
                   CustomerId: item?.id_hotel_booking,
                   CustomerName: item?.guest_fullname ? item?.guest_fullname : item?.fullname,
-                  night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
+                  night: `${Math.round((Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24))} Nights`,
                   room: item?.room_type,
                   checkin: formatDateString(item?.checkin),
                   checkout: formatDateString(item?.checkout),
@@ -493,7 +493,7 @@ export default function Dashboard({ propertyHotel }) {
                   </div>
                 </div>
                 <div className="admin-latest-business__content-link">
-                  <Link href="#" className="admin-latest-business__content-link">See Reservation</Link>
+                  <Link href={`/business/hotel/reservation/details?idBooking=${data.CustomerId}`}  className="admin-latest-business__content-link">See Reservation</Link>
                 </div>
               </div>
             ))}
