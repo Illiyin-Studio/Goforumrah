@@ -12,7 +12,7 @@ import { callAPI } from "@/lib/axiosHelper"
 export default function PartnerCarEdit() {
   const router = useRouter()
   const { id: id_car_business } = router.query;
-  const [carLocation, setCarLocation] = useState<any>([])
+  const [carLocation, setCarLocation] = useState<any>({})
   const [isLoading, setIsLoading] = useState<boolean>(true)
   const [isEditMode, setIsEditMode] = useState<boolean>(false);
 
@@ -24,9 +24,11 @@ export default function PartnerCarEdit() {
           console.log(data)
           setIsLoading(false)
           setCarLocation(data)
+        } else {
+          console.error('Error fetching data', error)
         }
       } catch (err) {
-        console.error(err.message)
+        console.error('An unexpected error occurred', err.message)
       }
     }
 
@@ -34,16 +36,45 @@ export default function PartnerCarEdit() {
   }, [id_car_business])
 
 
-  console.log(carLocation)
+  const handleSave = async () => {
+    setIsLoading(true)
+    const payload = {
+      id_car_business: id_car_business,
+      location_name: carLocation?.location_name,
+      address_line: carLocation?.address_line,
+      city: carLocation?.city,
+      region: carLocation?.region,
+      postcode: carLocation?.postcode,
+      lat: carLocation?.lat,
+      long: carLocation?.long,
+    }
+
+    console.log(payload)
+
+    const { ok, status, error, data } = await callAPI('/car-business/location/store', 'POST', payload, true)
+    try {
+      if (ok) {
+        console.log(data)
+        console.log('Success API handle submit admin partner location store ', status, data, ok, error)
+        setIsLoading(false)
+        setCarLocation(data)
+        setIsEditMode(false)
+      } else {
+        console.error('Error fetching data', error)
+      }
+    } catch (err) {
+      console.error(err.message)
+    }
+  }
 
   const carLocationArray = [
-    { label: 'Location Name', value: carLocation?.location_name, key: 0 },
-    { label: 'Address Line', value: carLocation?.address_line, key: 1 },
-    { label: 'City', value: carLocation?.city, key: 2 },
-    { label: 'Region', value: carLocation?.region, key: 3 },
-    { label: 'Post Code', value: carLocation?.postcode, key: 4 },
-    { label: 'Lat', value: carLocation?.lat, key: 5 },
-    { label: 'Long', value: carLocation?.long, key: 6 },
+    { label: 'Location Name', value: carLocation?.location_name, key: 'location_name' },
+    { label: 'Address Line', value: carLocation?.address_line, key: 'address_line' },
+    { label: 'City', value: carLocation?.city, key: 'city' },
+    { label: 'Region', value: carLocation?.region, key: 'region' },
+    { label: 'Post Code', value: carLocation?.postcode, key: 'postcode' },
+    { label: 'Lat', value: carLocation?.lat, key: 'lat' },
+    { label: 'Long', value: carLocation?.long, key: 'long' },
   ];
 
   const handleEditModeToggle = () => {
@@ -51,10 +82,11 @@ export default function PartnerCarEdit() {
   };
 
   const handleInputChange = (e, key) => {
-    console.log('Input change event:', e.target.value);
-    console.log('Key:', key);
+    // console.log('Input change event:', e.target.value);
+    // console.log('Key:', key);
     setCarLocation((prev) => ({ ...prev, [key]: e.target.value }));
   };
+
 
   return (
     <Layout>
@@ -64,7 +96,7 @@ export default function PartnerCarEdit() {
         <AdminLayout pageTitle="Location" enableBack={true}>
           <div className="admin-partner__detail">
             <div className="container">
-              <form action="#" className="admin-partner__car-edit">
+              <form className="admin-partner__car-edit" onSubmit={(e) => e.preventDefault()}>
                 <div className="admin-partner__fleet-card">
                   <div className="admin-partner__fleet-card--header">
                     <h5 className="admin-partner__fleet-car--name">{carLocation.company_name} #{carLocation.id_car_business}</h5>
@@ -84,17 +116,23 @@ export default function PartnerCarEdit() {
                           id={`company-${index}`}
                           type="text"
                           readOnly={!isEditMode}
-                          value={isEditMode ? carLocation[item.key] : item?.value}
+                          value={isEditMode ? (carLocation[item.key]) : (item?.value || 'N/A')}
                           onChange={(e) => handleInputChange(e, item.key)}
+                          className={`${isEditMode ? '' : 'admin-partner__fleet-body-block--edited'}`}
                         />
                       </div>
                     ))}
                   </div>
                 </div>
-
                 <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
                   <Link href="/admin/partner/car/edit" className="btn btn-lg btn-outline-success">Cancel</Link>
-                  <Link href="/admin/partner/car/edit" className="btn btn-lg btn-success">Save</Link>
+                  <button type='button'
+                    className='btn btn-lg btn-success'
+                    disabled={isLoading}
+                    onClick={handleSave}
+                  >
+                    {isLoading ? 'Please wait...' : 'Save'}
+                  </button>
                 </div>
               </form>
             </div>
