@@ -1,6 +1,6 @@
 import Layout from "@/components/layout";
 import AdminLayout from "@/components/admin/layout";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import DropdownMenu from "@/components/elements/dropdownMenu";
 import SVGIcon from "@/components/elements/icons";
 import { Icons } from "@/types/enums";
@@ -72,13 +72,38 @@ export default function PartnerCar() {
   const currentItems = filteredData?.slice(indexOfFirstItem, indexOfLastItem);
 
   // Progress Bar
-  const [showExportDropdown, setShowExportDropdown] = useState<boolean>(false);
+  const [showExportDropdown, setShowExportDropdown] = useState<boolean>(false)
+  const [isPopupOpen, setPopupOpen] = useState<boolean>(false);
+  const [proggresBar, setProggresBar] = useState<number>(0);
+  const [file, setFile] = useState(null);
+  const [fileUrl, setFileUrl] = useState(null);
+
+  const handleFile = (event) => {
+    const selectedFile = event.target.files[0];
+    setFile(selectedFile);
+
+    const formdata = new FormData();
+    formdata.append('file', selectedFile);
+
+    axios.post('/admin/partner/hotel', formdata, {
+      headers: {
+        "Content-Type": "multipart/form-data"
+      },
+      onUploadProgress: event => {
+        // console.log(event.loaded)
+        // console.log(event.total)
+        const progress = (event.loaded / event.total) * 100;
+        setProggresBar(Math.floor(progress))
+      }
+    }).then(res => console.log("SUCCESS!", res))
+      .catch(err => console.log("ERROR!", err))
+  }
 
   const handleExportShow = () => {
     setShowExportDropdown((prevCondition) => {
       return !prevCondition;
     });
-  };
+  }
   // Progress Bar
 
   const handleFilter = (value) => {
@@ -303,40 +328,84 @@ export default function PartnerCar() {
 }
 
 const ExportModal = () => {
+  const modalRef = useRef<HTMLDivElement>(null)
+  const formRef = useRef<HTMLFormElement>(null)
+  
   const [proggresBar, setProggresBar] = useState<number>(0);
   const [file, setFile] = useState<File | null>(null);
   const [fileUrl, setFileUrl] = useState<string | null>(null);
 
-  const handleFile = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const [loading, setLoading] = useState<boolean>(false)
+  const [error, setError] = useState<string>('')
+
+  const handleFile = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = event.target.files?.[0];
     if (selectedFile) {
+      setError('')
+      setLoading(false)
+      setProggresBar(0)
       setFile(selectedFile);
-
-      const formdata = new FormData();
-      formdata.append("file", selectedFile);
-
-      axios
-        .post("/admin/partner/hotel", formdata, {
-          headers: {
-            "Content-Type": "multipart/form-data",
-          },
-          onUploadProgress: (event) => {
-            const progress = (event.loaded / event.total) * 100;
-            setProggresBar(Math.floor(progress));
-          },
-        })
-        .then((res) => {
-          console.log("SUCCESS!", res);
-          setFileUrl(URL.createObjectURL(selectedFile)); // Set URL file preview
-        })
-        .catch((err) => {
-          console.log("ERROR!", err);
-        });
     }
   };
 
+  // Modal event listener
+  useEffect(()=> {
+    const modal = modalRef.current
+
+    const onModalShow = () => {
+      setError('')
+      setLoading(false)
+      setProggresBar(0)
+      setFile(null)
+      formRef.current && formRef.current.reset()
+    }
+
+    const onModalHidden = () => {
+      setError('')
+      setLoading(false)
+      setProggresBar(0)
+      setFile(null)
+      formRef.current && formRef.current.reset()
+    }
+
+    modal.addEventListener('show.bs.modal', onModalShow)
+    modal.addEventListener('hidden.bs.modal', onModalHidden)
+
+    return () => {
+      modal.removeEventListener('show.bs.modal', onModalShow)
+      modal.removeEventListener('hidden.bs.modal', onModalHidden);
+    }
+  }, [modalRef])
+
+  const onCancel = () => {
+    setError('')
+    setLoading(false)
+    setProggresBar(0)
+    setFile(null)
+    formRef.current && formRef.current.reset()
+  }
+
+  const onSubmit = async () => {
+    if (file) {
+      setError('')
+      setLoading(true)
+      setProggresBar(0)
+
+      const formdata = new FormData();
+      formdata.append('file', file);
+
+      const { status, data, ok, error } = await callAPI('/admin-car-business/import', 'POST', formdata, true, '', 'multipart/form-data', { onUploadProgress: (e) => setProggresBar(Math.floor((e.loaded / e.total) * 100)) })
+
+      setError(error)
+      setLoading(false)
+      setFile(null)
+      formRef.current && formRef.current.reset()
+    }
+  }
+
   return (
     <div
+      ref={modalRef}
       className="modal fade admin-partner__modal--export"
       id="export-modal"
       tabIndex={-1}
@@ -348,30 +417,21 @@ const ExportModal = () => {
           <div className="admin-partner__modal-block-wrapper">
             <div className="admin-partner__modal-block-content">
               <div className="admin-partner__modal-block-image">
-                {fileUrl ? (
-                  fileUrl.startsWith("blob:") ? (
-                    <a href={fileUrl} target="_blank" rel="noopener noreferrer">
-                      {fileUrl}
-                    </a>
-                  ) : (
-                    <h5>Failed, Try Again</h5>
-                  )
+              {error ? (
+                  <p>{error || 'Failed, Try Again'}</p>
                 ) : (
                   <div>
-                    <SVGIcon
-                      src={Icons.File}
-                      width={48}
-                      height={48}
-                      color="#1cb78d"
-                    />
+                    {!!file ? (
+                      <p>{file.name}</p>
+                    ) : (
+                      <SVGIcon src={Icons.File} width={48} height={48} color="#1cb78d" />
+                    )}
                   </div>
                 )}
               </div>
               <div className="admin-partner__modal-block-caption text-center">
                 <h3>
-                  {proggresBar > 99
-                    ? "Upload Successfully"
-                    : "Upload your file here"}
+                {(loading) ? "Uploading your file..." : (proggresBar > 99 ? (!error ? "Upload Successfully" : "Upload Error") : "Upload your file here")}
                 </h3>
               </div>
               <div className="admin-partner__modal-progress">
@@ -401,6 +461,7 @@ const ExportModal = () => {
               <label
                 htmlFor="ImportData"
                 className="admin-partner__upload-area"
+                style={{ display: loading ? 'none' : 'flex' }}
               >
                 <div className="admin-booking-hotel__dropdown-menu-option-details">
                   <SVGIcon
@@ -429,11 +490,13 @@ const ExportModal = () => {
                   Cancel
                 </button>
                 <button
-                  data-bs-dismiss="modal"
+                  disabled={loading}
+                  onClick={onSubmit}
+                  // data-bs-dismiss="modal"
                   type="button"
                   className="admin-partner__room-btn--popup btn btn-md goform-button--fill-green"
                 >
-                  Confirm
+                  {loading ? 'Please wait...' : 'Upload'}
                 </button>
               </div>
             </div>
