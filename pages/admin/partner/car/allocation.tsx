@@ -51,13 +51,11 @@ export default function PartnerCarAllocation()  {
   };
 
   const currentDate = new Date();
-  const year = currentDate.getFullYear();
-  const month = currentDate.getMonth();
-  const day = currentDate.getDay();
-  const month2 = String(currentDate.getMonth() + 1).padStart(2, '0'); // Months are zero-based
-  const date = currentDate.getDate();
-  const formatedDay = days[day] + ', ' + shortenedMoths[month] + ' ' + date;
-  const formattedDate = `${year}-${month2}-01`;
+  const [month, setMonth] = useState(currentDate.getMonth());
+  const [daysAndDates, setDaysAndDates] = useState(generateDaysAndDates(month));
+  const [year, setYear] = useState(currentDate.getFullYear());
+  const [formatedDay, setFormatedDay] = useState(days[currentDate.getDay()] + ', ' + shortenedMoths[currentDate.getMonth()] + ' ' + currentDate.getDate());
+  const [formattedDate, setFormattedDate] = useState(`${year}-${String(month + 1).padStart(2, '0')}-01`);
 
   const daysInMonth = getDaysInMonth(year, month);
 
@@ -72,14 +70,48 @@ export default function PartnerCarAllocation()  {
   }
 
   const handleNextMonth = () => {
-    {/* For handling next month */ }
-    console.log('Next month')
-
-  }
+    // Increment the month
+    const newMonth = month + 1;
+  
+    // Check if we need to increment the year
+    const newYear = newMonth > 11 ? year + 1 : year;
+  
+    // Calculate the new month index (0-11)
+    const newMonthIndex = newMonth % 12;
+  
+    // Update the state variables
+    setDaysAndDates(generateDaysAndDates(newMonthIndex));
+    setMonth(newMonthIndex);
+    setYear(newYear);
+  
+    // Update the formatedDay and formattedDate
+    const newFormatedDay = days[new Date(newYear, newMonthIndex, 1).getDay()] + ', ' + shortenedMoths[newMonthIndex] + ' ' + newYear;
+    const newFormattedDate = `${newYear}-${String(newMonthIndex + 1).padStart(2, '0')}-01`;
+    setFormatedDay(newFormatedDay);
+    setFormattedDate(newFormattedDate);
+  };
+  
   const handlePreviousMonth = () => {
-    {/* For handling previous month */ }
-    console.log('Previous month')
-  };  
+    // Decrement the month
+    const newMonth = month - 1;
+  
+    // Check if we need to decrement the year
+    const newYear = newMonth < 0 ? year - 1 : year;
+  
+    // Calculate the new month index (0-11)
+    const newMonthIndex = newMonth < 0 ? 11 : newMonth;
+  
+    // Update the state variables
+    setDaysAndDates(generateDaysAndDates(newMonthIndex));
+    setMonth(newMonthIndex);
+    setYear(newYear);
+  
+    // Update the formatedDay and formattedDate
+    const newFormatedDay = days[new Date(newYear, newMonthIndex, 1).getDay()] + ', ' + shortenedMoths[newMonthIndex] + ' ' + newYear;
+    const newFormattedDate = `${newYear}-${String(newMonthIndex + 1).padStart(2, '0')}-01`;
+    setFormatedDay(newFormatedDay);
+    setFormattedDate(newFormattedDate);
+  };
   
   function generateDaysAndDates(month) {
     const daysInMonth = new Date(new Date().getFullYear(), month + 1, 0).getDate();
@@ -89,7 +121,6 @@ export default function PartnerCarAllocation()  {
       return { day: day + 1, date };
     });
   }
-  const daysAndDates = generateDaysAndDates(month);
   const [showDateDropdown, setShowDateDropdown] = useState<boolean>(false)
   const [showEndDateDropdown, setShowEndDateDropdown] = useState<boolean>(false)
 
@@ -216,7 +247,7 @@ export default function PartnerCarAllocation()  {
     if (!id_car_business) return
     // Check if carAllocationData already available
     fetchCarAllocation();
-  }, [id_car_business]);
+  }, [id_car_business, formattedDate]);
 
   useEffect(() => {
     if (!carAllocationFleetID) return
@@ -239,7 +270,7 @@ export default function PartnerCarAllocation()  {
       <AdminLayout pageTitle="Allocation" enableBack={true}>
         <div className="admin-partner__detail">      
           <div className="container">
-            <form action="#" className="admin-partner__car-edit">   
+            <div className="admin-partner__car-edit">   
               <div className="admin-partner__allocation admin-partner__allocation-option">
                 <div className="admin-partner__allocation-option__left">
                   <div className="admin-partner__allocation-option__left-select">
@@ -257,12 +288,12 @@ export default function PartnerCarAllocation()  {
                 </div>
                 <div className="admin-partner__allocation-option__calendar">
                   <div className="admin-partner__allocation-option__calendar-navigation">
-                    <button className="admin-partner__allocation-option__calendar-button">
+                    <button className="admin-partner__allocation-option__calendar-button" onClick={handlePreviousMonth}>
                       <SVGIcon src={Icons.ArrowLeft} className="admin-partner__detail-header-back--icon" width={20} height={20}/>
                       {months[newMonthBefore]}
                     </button>
                     <p className="admin-partner__allocation-option__calendar-title">{months[month]} {year}</p>
-                    <button className="admin-partner__allocation-option__calendar-button">
+                    <button className="admin-partner__allocation-option__calendar-button" onClick={handleNextMonth}>
                       {months[newMonthAfter]}
                       <SVGIcon src={Icons.ArrowRight} className="admin-partner__detail-header-back--icon" width={20} height={20}/>
                     </button>
@@ -296,7 +327,7 @@ export default function PartnerCarAllocation()  {
                   <div className="admin-partner__allocation-list__car-scroll">
                     <div className="admin-partner__allocation-list__car-operating">
                       {item?.allocation.map((item, index) => (
-                        <p className="admin-partner__allocation-list__car-amount">{item?.total_car ? item?.total_car : 0}</p>
+                        <p key={index} className="admin-partner__allocation-list__car-amount">{item?.total_car ? item?.total_car : 0}</p>
                       ))}
                     </div>
                   </div>
@@ -307,7 +338,7 @@ export default function PartnerCarAllocation()  {
                   <Link href="/admin/partner/car/edit" className="btn btn-lg btn-outline-success">Cancel</Link>
                   <Link href="/admin/partner/car/edit" className="btn btn-lg btn-success">Save</Link>
               </div>
-            </form>
+            </div>
           </div>
         </div>
         
