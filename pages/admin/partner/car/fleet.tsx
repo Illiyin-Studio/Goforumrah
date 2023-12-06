@@ -257,6 +257,10 @@ export default function PartnerCarFleet()  {
                           <option value="0">No</option>          
                         </select>
                       </div>
+                      <div className="admin-partner__fleet-body-block">
+                        <label htmlFor="fleet-aircon">Quantity</label>
+                        <input type="number" min={0} placeholder='0' className="form-control goform-input" defaultValue={data?.quantity || ''} disabled={!editMode?.[index]} onChange={(e) => handleInputChange('quantity', e.target.value)}/>
+                      </div>
                     </div>
                   </div>
                   </>
