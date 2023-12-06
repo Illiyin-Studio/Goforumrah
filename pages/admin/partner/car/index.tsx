@@ -52,6 +52,7 @@ export default function PartnerCar() {
     setCurrentPage(1);
   }, [filter, search]);
 
+  
   const filteredData =
     selectedTab === "All"
       ? dataCarPartner?.data
@@ -259,7 +260,11 @@ export default function PartnerCar() {
                     </thead>
                     <tbody>
                       {isLoading && (
-                        <LoadingOverlay />
+                        <tr>
+                          <td>
+                            <LoadingOverlay />
+                          </td>
+                        </tr>
                       )}
                       {!isLoading &&
                         currentItems &&
