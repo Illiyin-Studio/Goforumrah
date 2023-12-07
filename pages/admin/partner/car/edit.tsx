@@ -45,7 +45,7 @@ const PartnerCarEdit = () => {
             <h5 className="admin-partner__edit-detail__item-content__title">Allocation</h5>
             <p className="admin-partner__edit-detail__item-content__desc">Edit property's name, contact details, and address.</p>
           </div>
-          <Link href="/admin/partner/car/allocation" className="btn btn-sm btn-outline-success admin-partner__edit-detail__item-button">Edit</Link>
+          <Link href={`/admin/partner/car/allocation?id=${id_car_business}`} className="btn btn-sm btn-outline-success admin-partner__edit-detail__item-button">Edit</Link>
         </div>
         <div className="admin-partner__edit-detail__item">
           <div className="admin-partner__edit-detail__item-icon">
