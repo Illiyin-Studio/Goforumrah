@@ -65,7 +65,7 @@ const PartnerCarEdit = () => {
             <h5 className="admin-partner__edit-detail__item-content__title">Facilities</h5>
             <p className="admin-partner__edit-detail__item-content__desc">General details about your property like facilities available, internet, parking</p>
           </div>
-          <Link href="/admin/partner/car/facilities" className="btn btn-sm btn-outline-success admin-partner__edit-detail__item-button">Edit</Link>
+          <Link href={`/admin/partner/car/facilities?id=${id_car_business}`} className="btn btn-sm btn-outline-success admin-partner__edit-detail__item-button">Edit</Link>
         </div>
         <div className="admin-partner__edit-detail__item">
           <div className="admin-partner__edit-detail__item-icon">
@@ -75,7 +75,7 @@ const PartnerCarEdit = () => {
             <h5 className="admin-partner__edit-detail__item-content__title">Photos</h5>
             <p className="admin-partner__edit-detail__item-content__desc">Great photos invite guests to get the full experience of your property</p>
           </div>
-          <Link href="/admin/partner/car/photos" className="btn btn-sm btn-outline-success admin-partner__edit-detail__item-button">Edit</Link>
+          <Link  href={`/admin/partner/car/photos?id=${id_car_business}`} className="btn btn-sm btn-outline-success admin-partner__edit-detail__item-button">Edit</Link>
         </div>
       </div>
     </div>

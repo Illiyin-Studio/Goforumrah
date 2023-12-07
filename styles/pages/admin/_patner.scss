@@ -1060,6 +1060,15 @@
     border: toRem(1) solid $neutral-input;
     border-radius: toRem(12);
     cursor: pointer;
+
+    &.admin-partner__amenities-modal__content-item--text{
+      padding: toRem(16) toRem(24);
+    }
+
+    .form-text-input{
+      width: 100%;
+      border: none;
+    }
     
     p{
       font-size: $font-size-lg;
