@@ -143,6 +143,7 @@ const PartnerCarPhotosContent = () => {
           />
           {carFleetData?.map((carFleet) => (
             <PartnerPhotosForm
+              key={carFleet.id_car_business_fleet}
               carFleetData={carFleet}
               inputFileRef={inputFileRef}
               handleFileInputChange={(event) => handleFileInputChange(event, carFleet.id_car_business_fleet)}
