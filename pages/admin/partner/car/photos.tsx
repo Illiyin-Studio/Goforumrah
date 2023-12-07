@@ -77,17 +77,21 @@ const PartnerCarPhotosContent = () => {
     }
   };
 
-  const handleFileInputChange = async (event) => {
+  const handleFileInputChange = async (event, idCarFleet) => {
     const files = event.target.files;
-    const promises = [];
 
     const formData = {
-      id_car_business_fleet: carFleetData[0]?.id_car_business_fleet, // Assuming you want to use the ID from the first item
+      id_car_business_fleet: idCarFleet,
       photos: [],
     };
 
+    const promises = [];
+
+    // Iterate over each file
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
+      console.log(file);
+
       const reader = new FileReader();
 
       promises.push(
@@ -102,7 +106,7 @@ const PartnerCarPhotosContent = () => {
             reject(error);
           };
 
-          reader.readAsDataURL(file);
+          reader.readAsDataURL(file); // Read the current file as a data URL
         })
       );
     }
@@ -110,20 +114,20 @@ const PartnerCarPhotosContent = () => {
     try {
       await Promise.all(promises);
 
-      // Call your API to upload images
+      // Call your API to upload images for the current car
       const { status, data, ok, error } = await callAPI('/admin-car-business/fleet-photo/store', 'POST', formData, true);
 
       if (ok) {
-        console.log("Success API call /admin-car-business/fleet-photo/store", status, data, ok, error);
-        console.log(data)
+        console.log(`Success API call for car ${idCarFleet}`, status, data, ok, error);
       } else {
-        console.log("Failed API call /admin-car-business/fleet-photo/store", status, data, ok, error);
+        console.log(`Failed API call for car ${idCarFleet}`, status, data, ok, error);
         // Handle failure case here
       }
     } catch (error) {
       console.error('Error reading files:', error);
     }
   };
+
 
   return (
     <form action="#" className="admin-partner__basic">
@@ -137,12 +141,14 @@ const PartnerCarPhotosContent = () => {
             handleAddPhotosClick={handleAddPhotosClick}
             isRemoveButton={showRemoveButton}
           />
-          <PartnerPhotosForm
-            carFleetData={carFleetData}
-            inputFileRef={inputFileRef}
-            handleFileInputChange={handleFileInputChange}
-            handleAddPhotosClick={handleAddPhotosClick}
-          />
+          {carFleetData?.map((carFleet) => (
+            <PartnerPhotosForm
+              carFleetData={carFleet}
+              inputFileRef={inputFileRef}
+              handleFileInputChange={(event) => handleFileInputChange(event, carFleet.id_car_business_fleet)}
+              handleAddPhotosClick={handleAddPhotosClick}
+            />
+          ))}
           <PartnerCarEditButtons />
         </>
       )}
@@ -172,7 +178,7 @@ const PartnerCarPhotosName = (
               <Fragment>
                 <div className="admin-partner__photos-header">
                   <p className="admin-partner__photos-header-title">
-                    {carFleetData?.car_brand} {carFleetData?.model} {carFleetData?.edition}
+                    {carFleetData?.car_brand} {carFleetData?.model} {carFleetData?.edition} {carFleetData?.id_car_business_fleet}
                   </p>
                   <div className="admin-partner__photos-header-buttons">
                     <button type="button" className="btn btn-outline-danger" onClick={handleRemoveButton}>Remove</button>
@@ -222,19 +228,25 @@ const PartnerCarEditButtons = () => {
 };
 
 const PartnerPhotosForm = ({ carFleetData, inputFileRef, handleFileInputChange, handleAddPhotosClick }) => {
-  const totalPhoto = carFleetData.reduce((total, car) => total + car.car_fleet_photo.length, 0);
-  const carFleetIds = carFleetData.map((car) => car.id_car_business_fleet);
-
   return (
     <form action="#" className="d-none">
-      <div className="form-group">
-        <label htmlFor="photos">Photos</label>
-        <input type="file" className="form-control" id="photos" multiple accept="image/*" onChange={handleFileInputChange} ref={inputFileRef} />
+      <div key={carFleetData.id_car_business_fleet} className="form-group">
+        <label htmlFor={`photos-${carFleetData.id_car_business_fleet}`}>Photos</label>
+        <input
+          type="file"
+          className="form-control"
+          id={`photos-${carFleetData.id_car_business_fleet}`}
+          multiple
+          accept="image/*"
+          onChange={(event) => handleFileInputChange(event, carFleetData.id_car_business_fleet)}
+          ref={inputFileRef}
+        />
         <button type="button" className="btn btn-outline-success" onClick={handleAddPhotosClick}>Add Photos</button>
       </div>
     </form>
   );
 };
+
 
 interface HotelAmenitiesItemProps {
   photos: string;
