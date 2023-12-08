@@ -1329,6 +1329,11 @@
     }
   }
 
+  &__fleet-body-block--edited {
+    opacity: 0.6;
+    background-color: $neutral-separator !important;
+  }
+
   // Allocation
   &__allocation{
     display: flex;
