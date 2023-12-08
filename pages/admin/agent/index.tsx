@@ -45,64 +45,108 @@ export default function Customer() {
   }, [search, agents])
 
 
-  useEffect(() => {
+  // useEffect(() => {
 
+  //   // Agent Summary
+  //   const fetchDataAgentOverview = async () => {
+  //     const { status, data, ok, error } = await callAPI('/admin-agent/statistic', 'GET', {}, true)
+  //     try {
+  //       if (ok) {
+  //         setAgentOverview(data)
+  //         setIsLoading(false)
+  //       }
+  //     } catch (err) {
+  //       console.error(err.message)
+  //     }
+  //   }
+
+  //   // Agent Table Data
+  //   const fetchDataAgentTable = async (agentOverview) => {
+
+  //     console.log(agentOverview)
+  //     // const { listed_agent } = agentOverview
+
+  //     const payload = {
+  //       filter: filterType,
+  //       show_per_page: agents.length < 8 ? 20 : agents.length,
+  //       start: (currentPage - 1) * itemsPerPage,
+  //       end: currentPage * itemsPerPage,
+  //     }
+
+  //     try {
+  //       const { status, data, ok, error } = await callAPI('/admin-agent/data', 'POST', payload, true);
+
+  //       if (ok) {
+  //         const agentData = data?.data;
+  //         const totalData = data?.total;
+  //         const totalPageCount = Math.ceil(totalData / itemsPerPage);
+
+  //         setTotalPages(totalPageCount);
+  //         setAgents(agentData);
+  //         setIsLoading(false);
+  //       }
+  //     } catch (err) {
+  //       console.error(err.message);
+  //     }
+  //   }
+
+
+  //   fetchDataAgentOverview()
+  //   fetchDataAgentTable(agentOverview)
+  // }, [filterStatus, filterType])
+
+  useEffect(() => {
     // Agent Summary
     const fetchDataAgentOverview = async () => {
-      const { status, data, ok, error } = await callAPI('/admin-agent/statistic', 'GET', {}, true)
       try {
-        if (data) {
-          setAgentOverview(data)
-          setIsLoading(false)
+        const { status, data, ok, error } = await callAPI('/admin-agent/statistic', 'GET', {}, true);
+
+        if (ok) {
+          setAgentOverview(data);
+          setIsLoading(false);
+
+          fetchDataAgentTable(data);
         }
       } catch (err) {
-        console.error(err.message)
+        console.error(err.message);
       }
     }
 
     // Agent Table Data
-    const fetchDataAgentTable = async () => {
+    const fetchDataAgentTable = async (agentOverview) => {
+
+      const { listed_agent } = agentOverview
 
       const payload = {
         filter: filterType,
-        show_per_page: agents?.length,
+        show_per_page: agents.length < 8 ? listed_agent : agents.length,
         start: (currentPage - 1) * itemsPerPage,
         end: currentPage * itemsPerPage,
       }
 
-      const { status, data, ok, error } = await callAPI('/admin-agent/data', 'POST', payload, true)
-
-      console.log(data)
-
       try {
-        if (data) {
+        const { status, data, ok, error } = await callAPI('/admin-agent/data', 'POST', payload, true);
+
+        if (ok) {
           const agentData = data?.data;
           const totalData = data?.total;
-          // console.log(totalData)
           const totalPageCount = Math.ceil(totalData / itemsPerPage);
+
           setTotalPages(totalPageCount);
-
-          // Temporary (Waiting API Confirmation) 
-          // const agentDataWithLastActive = agentData?.map(agent => ({
-          //   ...agent,
-          //   lastActive: formatLastActive(agent.updated_at),
-          // }));
-
-          setAgents(agentData)
-          setIsLoading(false)
+          setAgents(agentData);
+          setIsLoading(false);
         }
       } catch (err) {
-        console.error(err.message)
+        console.error(err.message);
       }
     }
 
+    fetchDataAgentOverview();
+  }, [filterStatus, filterType]);
 
-    fetchDataAgentOverview()
-    fetchDataAgentTable()
-  }, [filterStatus, filterType, currentPage])
 
   const searchFunction = (agents, search) => {
-    console.log('Search query:', search);
+    // console.log('Search query:', search);
 
     if (!search) {
       return agents;
@@ -145,7 +189,7 @@ export default function Customer() {
     setSearch(event.target.value);
   };
 
-  console.log(agents)
+  // console.log(agents?.length)
 
   return (
     <Layout>
@@ -165,7 +209,7 @@ export default function Customer() {
                         className="form-control admin-agent__search-input"
                         placeholder="Search"
                         value={search}
-                        onChange={handleSearchChange}
+                        onChange={() => handleSearchChange(event)}
                       />
                       <SVGIcon src={Icons.Search} width={20} height={20} />
                     </div>
@@ -307,6 +351,8 @@ const CustomerSummary = ({ agentOverview }) => {
     }
   };
 
+  // console.log(agentOverview)
+
   return (
     <div className="admin-agent__summary">
       <div className="admin-agent__summary-box">
@@ -331,7 +377,7 @@ const CustomerSummary = ({ agentOverview }) => {
           <p className="admin-agent__summary-content-value">{agentOverview?.listed_agent}</p>
           <div className={`admin-agent__summary-content-recap ${getSummaryClass(agentOverview?.listed_agent_percentage)}`}>
             <p className="admin-agent__summary-content-recap--text">{agentOverview?.listed_agent_percentage}%</p>
-            {renderPercentageIcon(agentOverview?.new_agent_percentage)}
+            {renderPercentageIcon(agentOverview?.listed_agent_percentage)}
           </div>
         </div>
       </div>
@@ -354,6 +400,7 @@ const CustomerSummary = ({ agentOverview }) => {
 
 interface CustomerListProps {
   id_customer: number,
+  status: number,
   fullname: string,
   total_booking: number,
   phone: string,
@@ -363,7 +410,7 @@ interface CustomerListProps {
   total: string,
 }
 const CustomerList = (props: CustomerListProps & { index: number }) => {
-  const { index, id_customer, fullname, phone, email, total_booking, last_active, soft_delete } = props
+  const { index, id_customer, fullname, phone, email, total_booking, last_active, soft_delete, status } = props
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
   // Format Last Active
@@ -397,7 +444,7 @@ const CustomerList = (props: CustomerListProps & { index: number }) => {
     return `${differenceInMinutes} ${differenceInMinutes === 1 ? 'Minute' : 'Minutes'} ago`;
   };
 
-  console.log(props)
+  // console.log(props)
 
   return (
     <tr className="admin-agent__table-list">
@@ -417,17 +464,25 @@ const CustomerList = (props: CustomerListProps & { index: number }) => {
         </div>
       </td>
       <td>
-        {(soft_delete === 0) && (
-          <div className="admin-partner__table-status admin-partner__table-status--waiting">Need Review</div>
+        {(status === 0) && (
+          <div className="admin-partner__table-status admin-partner__table-status--waiting mx-0">
+            Need Review
+          </div>
+        )}
+        {(status === 1) && (
+          <div className="admin-partner__table-status admin-partner__table-status--paid mx-0">
+            Active
+          </div>
+        )}
+        {(status === 2) && (
+          <div className="admin-partner__table-status admin-partner__table-status--ongoing mx-0">
+            Suspended
+          </div>
         )}
         {(soft_delete === 1) && (
-          <div className="admin-partner__table-status admin-partner__table-status--paid">Active</div>
-        )}
-        {(soft_delete === 2) && (
-          <div className="admin-partner__table-status admin-partner__table-status--ongoing">Not Active</div>
-        )}
-        {(soft_delete === 3) && (
-          <div className="admin-partner__table-status admin-partner__table-status--canceled">Declined</div>
+          <div className="admin-partner__table-status admin-partner__table-status--danger mx-0">
+            Declined
+          </div>
         )}
       </td>
       <td>

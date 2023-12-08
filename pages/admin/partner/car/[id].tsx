@@ -4,10 +4,9 @@ import { useState, useEffect } from "react"
 import { useRouter } from "next/router"
 import { callAPI } from '@/lib/axiosHelper'
 import SVGIcon from "@/components/elements/icons"
-import { Icons } from "@/types/enums"
+import { Icons, Images } from "@/types/enums"
 import Link from "next/link"
 import { BlurPlaceholderImage } from "@/components/elements/images"
-import { Images } from "@/types/enums"
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import profilePlaceholder from '@/assets/images/default_profile_64x64.png'
 import hotelImagery1 from '@/assets/images/hotel_details_imagery_1.png'
@@ -185,7 +184,7 @@ const PartnerCarDetailContent = (props: CarProps) => {
               </div>
             </div>
             <div className="admin-partner__detail-hotel__row">
-              <Link href="/admin/partner/car/edit" className="btn btn-sm btn-success admin-partner__detail-hotel__content-buttons">Edit</Link>
+              <Link href={`/admin/partner/car/edit?id=${data?.car?.id_car_business}`} className="btn btn-sm btn-success admin-partner__detail-hotel__content-buttons">Edit</Link>
               <Link href="/car-details" className="btn btn-sm btn-outline-success admin-partner__detail-hotel__content-buttons">Preview</Link>
             </div>
           </div>

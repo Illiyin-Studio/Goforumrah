@@ -1284,6 +1284,7 @@
 
     &--header{
       margin-bottom: toRem(24);
+      @include flex(row, center, space-between);
     }
     &--name{
       
@@ -1326,6 +1327,11 @@
         margin: 0;
       }
     }
+  }
+
+  &__fleet-body-block--edited {
+    opacity: 0.6;
+    background-color: $neutral-separator !important;
   }
 
   // Allocation

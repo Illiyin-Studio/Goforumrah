@@ -17,6 +17,8 @@ import { CountryCode } from 'libphonenumber-js/types'
 import PhoneInput from 'react-phone-number-input/input'
 import { callAPI } from "@/lib/axiosHelper"
 import LoadingOverlay from "@/components/loadingOverlay"
+import iconCancel from "assets/images/icon_cancel_soft.svg";
+import iconCheck from 'assets/images/icon_check_soft.svg'
 
 
 
@@ -28,6 +30,7 @@ interface AdminAgentDetailContentProps {
 }
 
 interface MonthlyAgentOverviewProps {
+  personal: any;
   monthlyOverview: any;
 }
 
@@ -63,6 +66,25 @@ export default function AdminCustomerDetail() {
     fetchDataAgentDetails();
   }, [id]);
 
+  const handleChangeStatus = async (status, note) => {
+    const { ok, error, data } = await callAPI('/admin-agent/update-status', 'POST', { id_agent: id, status: status, note: note }, true)
+    if (ok) {
+      console.log(data)
+    } else if (error) {
+      console.log(error)
+    }
+    window.location.reload()
+  }
+
+  const handleSoftDelete = async (soft_delete) => {
+    const { ok, error, data } = await callAPI('/admin-agent/update-status', 'POST', { id_agent: id, soft_delete: soft_delete }, true)
+    if (ok) {
+      console.log(data)
+    } else if (error) {
+      console.log(error)
+    }
+    router.push('/admin/agent');
+  }
 
   const bookingAgent = agentSpecificData?.booking_data
   const personalAgent = agentSpecificData?.personal_info
@@ -86,12 +108,26 @@ export default function AdminCustomerDetail() {
                   </div>
                 </div>
                 <div className="admin-agent__content-wrapper col-xl-4">
-                  <MonthlyOverview monthlyOverview={monthlyAgentOverview} />
+                  <MonthlyOverview monthlyOverview={monthlyAgentOverview} personal={personalAgent} />
                 </div>
               </div>
             </div>
             <EditModal />
-            <BlockModal />
+            <BlockModal
+              handleSuspended={() => {
+                handleChangeStatus(2, null);
+              }}
+            />
+            <DeleteModal
+              handleDeleted={() => {
+                handleSoftDelete(1);
+              }}
+            />
+            <ActiveModal
+              handleActivated={() => {
+                handleChangeStatus(1, null)
+              }}
+            />
           </div>
         )}
 
@@ -193,9 +229,7 @@ const labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const AdminCustomerDetailContent = (props: AdminAgentDetailContentProps) => {
 
   const { personal, salesOverview } = props
-  // console.log(props)
-  // console.log('Personal Data : ', personal)
-  // console.log('Sales Overview Data : ', salesOverview)
+  console.log(props)
 
   function formatJoinedDate(inputDate: string | undefined): string {
 
@@ -262,16 +296,24 @@ const AdminCustomerDetailContent = (props: AdminAgentDetailContentProps) => {
                   <div className="admin-agent__detail-content__info-profile-wrapper--column">
                     <p className="">Status</p>
                     {(personal?.status === 0) && (
-                      <div className="admin-partner__table-status admin-partner__table-status--waiting mx-0">Need Review</div>
+                      <div className="admin-partner__table-status admin-partner__table-status--waiting mx-0">
+                        Need Review
+                      </div>
                     )}
                     {(personal?.status === 1) && (
-                      <div className="admin-partner__table-status admin-partner__table-status--paid mx-0">Active</div>
+                      <div className="admin-partner__table-status admin-partner__table-status--paid mx-0">
+                        Active
+                      </div>
                     )}
                     {(personal?.status === 2) && (
-                      <div className="admin-partner__table-status admin-partner__table-status--ongoing mx-0">Not Active</div>
+                      <div className="admin-partner__table-status admin-partner__table-status--ongoing mx-0">
+                        Suspended
+                      </div>
                     )}
-                    {(personal?.status === 3) && (
-                      <div className="admin-partner__table-status admin-partner__table-status--canceled mx-0">Declined</div>
+                    {(personal?.soft_delete === 1) && (
+                      <div className="admin-partner__table-status admin-partner__table-status--danger mx-0">
+                        Declined
+                      </div>
                     )}
                   </div>
                   <div className="admin-agent__detail-content__info-profile-wrapper--column">
@@ -316,7 +358,7 @@ const AdminCustomerDetailContent = (props: AdminAgentDetailContentProps) => {
 const DashboardTable = (props: BookingAgentTableProps) => {
 
   const { bookingData } = props
-  const [displayedData, setDisplayedData] = useState<number>(6);
+  const [displayedData, setDisplayedData] = useState<number>(10);
   const [showAllData, setShowAllData] = useState<boolean>(false);
 
   function formatCheckInDate(inputDate: string | undefined): string {
@@ -334,13 +376,13 @@ const DashboardTable = (props: BookingAgentTableProps) => {
   }
 
   const handleLoadMore = () => {
-    const newDisplayedData = displayedData + 6;
+    const newDisplayedData = displayedData + 10;
     setDisplayedData(Math.min(newDisplayedData, bookingData.length));
     setShowAllData(newDisplayedData >= bookingData.length);
   };
 
   const handleShowLess = () => {
-    setDisplayedData(6);
+    setDisplayedData(10);
     setShowAllData(false);
   };
 
@@ -445,7 +487,8 @@ const DashboardTable = (props: BookingAgentTableProps) => {
 
 const MonthlyOverview = (props: MonthlyAgentOverviewProps) => {
 
-  const { monthlyOverview } = props
+  const { monthlyOverview, personal } = props
+  const { status } = personal
 
   const formatCurrency = (value) => {
     if (value === undefined || value === null) {
@@ -465,14 +508,35 @@ const MonthlyOverview = (props: MonthlyAgentOverviewProps) => {
   return (
     <div className="admin-agent__monthly">
       <div className="admin-agent__monthly-action">
-        <button type="button" className="admin-agent__action-button admin-agent__action-button--suspend" data-bs-toggle="modal" data-bs-target="#blockModal">
-          <SVGIcon src={Icons.Disabled} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#FFFFFF" />
-          <p>Suspend</p>
-        </button>
-        <button type="button" className="admin-agent__action-button admin-agent__action-button--danger">
-          <SVGIcon src={Icons.Trash} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#FFFFFF" />
-          <p>Delete</p>
-        </button>
+        {status === 1 ? (
+          <Fragment>
+            <button type="button"
+              className={`admin-agent__action-button admin-agent__action-button--suspend`}
+              data-bs-toggle="modal"
+              data-bs-target="#blockModal"
+            // className={`admin-agent__action-button admin-agent__action-button--suspend ${status === 0 && 'disabled' }`}
+            // disabled={status === 0}
+            >
+              <SVGIcon src={Icons.Disabled} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#FFFFFF" />
+              <p>Suspend</p>
+            </button>
+            <button type="button" className="admin-agent__action-button admin-agent__action-button--danger" data-bs-toggle="modal" data-bs-target="#deleteModal">
+              <SVGIcon src={Icons.Trash} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#FFFFFF" />
+              <p>Delete</p>
+            </button>
+          </Fragment>
+        ) : (
+          <Fragment>
+            <button type="button" data-bs-toggle="modal" data-bs-target="#popUpComplete" className="admin-agent__action-button admin-agent__action-button--success">
+              <SVGIcon src={Icons.CheckRoundedWhite} width={20} height={20} />
+              Set Active
+            </button>
+            <button type="button" className="admin-agent__action-button admin-agent__action-button--danger" data-bs-toggle="modal" data-bs-target="#deleteModal">
+              <SVGIcon src={Icons.Trash} className="admin-agent__detail-header-back--icon" width={20} height={20} color="#FFFFFF" />
+              <p>Delete</p>
+            </button>
+          </Fragment>
+        )}
       </div>
       <div className="admin-agent__calculate">
         <h5>Monthly Overview</h5>
@@ -610,7 +674,17 @@ const EditModal = () => {
   )
 }
 
-const BlockModal = () => {
+const BlockModal = ({ handleSuspended }: { handleSuspended: (status: number, note: string) => void }) => {
+  const [note, setNote] = useState("");
+  const handleNoteChange = (e) => {
+    const noteValue = e.target.value;
+    setNote(noteValue);
+  };
+
+  const handleButtonClick = (status: number) => {
+    handleSuspended(status, note);
+  };
+
   return (
     <>
       <div className="modal fade" id="blockModal" tabIndex={-1} aria-labelledby="blockModalLabel" aria-hidden="true">
@@ -623,10 +697,16 @@ const BlockModal = () => {
                 </div>
                 <div className="admin-agent__modal-block-caption">
                   <h3>Block this Customer ?</h3>
-                  <p className="admin-agent__modal-block-paragraph">Please give a reason before to continue suspend this booking</p>
+                  <p className="admin-agent__modal-block-paragraph">Please give a reason before to continue suspend this customer</p>
                 </div>
                 <div className='admin-agent__modal-block-input w-100'>
-                  <input type="text" placeholder='Give a reason' className="form-control goform-input goform-input--modal-block" id="directionLocation" aria-describedby="directionLocationHelp" />
+                  <input type="text"
+                    placeholder='Give a reason'
+                    className="form-control goform-input goform-input--modal-block"
+                    id="directionLocation"
+                    aria-describedby="directionLocationHelp"
+                    onChange={(e) => handleNoteChange(e)}
+                  />
                 </div>
               </div>
               <div className="admin-agent__modal-edit-action">
@@ -634,10 +714,102 @@ const BlockModal = () => {
                   <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--outline-green">
                     Cancel
                   </button>
-                  <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--fill-green">
+                  <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--fill-green"
+                    onClick={() => handleButtonClick(2)}
+                  >
                     Yes, Suspend
                   </button>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  )
+}
+
+const DeleteModal = ({ handleDeleted }: { handleDeleted: (soft_delete: number) => void }) => {
+
+  const handleButtonClick = (soft_delete: number) => {
+    handleDeleted(soft_delete);
+  };
+
+  return (
+    <div
+      className="modal fade"
+      id="deleteModal"
+      tabIndex={-1}
+      aria-labelledby="deleteModalLabel"
+      aria-hidden="true"
+    >
+      <div className="modal-dialog cancelation__modal admin-customer__modal-block">
+        <div className="modal-content admin-customer__add-modal-content">
+          <div className="admin-booking-hotel__popup-form">
+            <div className="admin-booking-hotel__popup-form-content">
+              <BlurPlaceholderImage
+                className=""
+                alt="image"
+                src={iconCancel}
+                width={72}
+                height={72}
+              />
+              <div className="admin-booking-hotel__popup-contents">
+                <h3 className="admin-booking-hotel__content-title-heading admin-booking-hotel__content-title-heading--popup">
+                  Delete this Customer ?
+                </h3>
+                <p className="admin-booking-hotel__content-caption--popup">
+                  Are you sure you want to delete this customer? This action cannot be undone.
+                </p>
+              </div>
+            </div>
+            <div className="admin-booking-hotel__popup-footer">
+              <button
+                type="button"
+                className="button goform-button goform-button--outline-grey goform-button--large-text admin-booking-hotel__button-list-item"
+                data-bs-dismiss="modal"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="btn btn-md btn-success"
+                data-bs-dismiss="modal"
+                onClick={() => handleButtonClick(1)}
+              >
+                Yes, Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+const ActiveModal = ({ handleActivated }: { handleActivated: (status: number) => void }) => {
+  return (
+    <>
+      <div className="modal fade" id="popUpComplete" tabIndex={-1} aria-labelledby="popUpCompleteLabel" aria-hidden="true">
+        <div className="modal-dialog cancelation__modal admin-customer__modal-block">
+          <div className="modal-content admin-customer__add-modal-content">
+            <div className="admin-booking-hotel__popup-form">
+              <div className="admin-booking-hotel__popup-form-content">
+                <BlurPlaceholderImage className='' alt='image' src={iconCheck} width={72} height={72} />
+                <div className="admin-booking-hotel__popup-contents">
+                  <h3 className="admin-booking-hotel__content-title-heading admin-booking-hotel__content-title-heading--popup">Reactive this agent ?</h3>
+                  <p className="admin-booking-hotel__content-caption--popup">Mark this activity to indicate the user agent is reactivated.</p>
+                </div>
+              </div>
+              <div className="admin-booking-hotel__popup-footer">
+                <button type='button' className='button goform-button goform-button--outline-grey goform-button--large-text admin-booking-hotel__button-list-item' data-bs-dismiss="modal">Cancel</button>
+                <button type='button'
+                  className='btn btn-md btn-success'
+                  data-bs-dismiss="modal"
+                  onClick={() => handleActivated(1)}
+                >
+                  Yes, Reactive</button>
               </div>
             </div>
           </div>

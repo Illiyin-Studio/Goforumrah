@@ -707,11 +707,6 @@
       color: $green-01;
     }
 
-    @include media-breakpoint-down(sm) {
-      display: none;
-
-    }
-
     &-button{
       padding: toRem(16) toRem(32);
       border-radius: 10px;
@@ -720,6 +715,7 @@
       gap: toRem(12);
       transition: all .2s ease;
       white-space: nowrap;
+      height: max-content;
 
       &:hover{
         opacity: (0.75);
@@ -733,6 +729,11 @@
 
       &--checkin{background-color: $green-01;}
       &--checkout{background-color: $danger-main;}
+    }
+
+    @include media-breakpoint-down(sm) {
+      display: none;
+
     }
 
   }
