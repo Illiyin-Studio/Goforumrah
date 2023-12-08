@@ -67,11 +67,11 @@ const PartnerCarPhotosContent = () => {
     fetchCarFleetData();
   }, [id_car_business]);
 
-  const handleRemoveButton = () => {
+  const handleRemoveButton = () => { // For showing delete button
     setShowRemoveButton((prev) => !prev);
   };
 
-  const handleAddPhotosClick = (idCarFleet) => {
+  const handleAddPhotosClick = (idCarFleet) => { // For add photos
     setIdCarCleet(idCarFleet) // Set idCarFleet
 
     // Trigger input file click to open file dialog
@@ -79,9 +79,11 @@ const PartnerCarPhotosContent = () => {
       inputFileRef.current.click();
     }
 
-
-
   };
+
+  const handleDeletePhotos = () => { // For delete images
+    console.log('deleted')
+  }
 
   const handleFileInputChange = async (event, idCarFleet) => {
     const files = event.target.files;
@@ -145,6 +147,7 @@ const PartnerCarPhotosContent = () => {
         <>
           <PartnerCarPhotosName
             carFleetDatas={carFleetData}
+            handleDeletePhotos={handleDeletePhotos}
             handleRemoveButton={handleRemoveButton}
             handleAddPhotosClick={handleAddPhotosClick}
             isRemoveButton={showRemoveButton}
@@ -167,11 +170,11 @@ const PartnerCarPhotosName = (
   props: {
     carFleetDatas: CarFleetDataProps[];
     handleRemoveButton: () => void;
+    handleDeletePhotos: () => void;
     handleAddPhotosClick: (idCarFleet: number) => void;
     isRemoveButton: boolean;
   }) => {
-
-  const { carFleetDatas, handleRemoveButton, handleAddPhotosClick, isRemoveButton } = props;
+  const { carFleetDatas, handleRemoveButton, handleDeletePhotos, handleAddPhotosClick, isRemoveButton } = props;
 
   // Calculate total photo
   const totalPhoto = carFleetDatas.reduce((total, car) => total + car.car_fleet_photo.length, 0);
@@ -187,10 +190,17 @@ const PartnerCarPhotosName = (
                   <p className="admin-partner__photos-header-title">
                     {carFleetData?.car_brand} {carFleetData?.model} {carFleetData?.edition} {carFleetData?.id_car_business_fleet}
                   </p>
-                  <div className="admin-partner__photos-header-buttons">
-                    <button type="button" className="btn btn-outline-danger" onClick={handleRemoveButton}>Remove</button>
-                    <button type="button" className="btn btn-outline-success" onClick={() => handleAddPhotosClick(carFleetData?.id_car_business_fleet)}>Add Photos</button>
-                  </div>
+                  {isRemoveButton ? (
+                    <div className="admin-partner__photos-header-buttons">
+                      <button type="button" className="btn btn-outline-danger" onClick={handleRemoveButton}>Cancel</button>
+                      <button type="button" className="btn btn-outline-success">Save</button>
+                    </div>
+                  ) : (
+                    <div className="admin-partner__photos-header-buttons">
+                      <button type="button" className="btn btn-outline-danger" onClick={handleRemoveButton}>Remove</button>
+                      <button type="button" className="btn btn-outline-success" onClick={() => handleAddPhotosClick(carFleetData?.id_car_business_fleet)}>Add Photos</button>
+                    </div>
+                  )}
                 </div>
                 <div className="admin-partner__photos-list">
                   {carFleetData?.car_fleet_photo.length > 0 ? (
@@ -198,7 +208,11 @@ const PartnerCarPhotosName = (
                       <Fragment key={index}>
                         <div className="position-relative">
                           <BlurPlaceholderImage src={car.photo} className="admin-partner__detail-hotel__image-src" alt="" width={123} height={123} />
-                          <button className={`admin-partner__detail-hotel__image-button ${isRemoveButton ? 'show' : ''}`} type="button">
+                          <button
+                            className={`admin-partner__detail-hotel__image-button ${isRemoveButton ? 'show' : ''}`}
+                            type="button"
+                            onClick={handleDeletePhotos}
+                          >
                             <SVGIcon src={Icons.Cancel} height={24} width={24} />
                           </button>
                         </div>

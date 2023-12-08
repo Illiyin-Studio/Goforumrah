@@ -1100,6 +1100,7 @@
   }
   &__photos-list{
     @include flex(row);
+    flex-wrap: wrap !important;
     gap: toRem(16);
   }
 
@@ -1285,9 +1286,6 @@
     &--header{
       margin-bottom: toRem(24);
       @include flex(row, center, space-between);
-    }
-    &--name{
-      
     }
   }
   &__fleet-header{

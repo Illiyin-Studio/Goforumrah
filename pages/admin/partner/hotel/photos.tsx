@@ -243,6 +243,7 @@ const PartnerPhotosForm = ({ idHotelLayout, totalPhotos, inputFileRef, onActionF
         console.log("formData submitted ", base64Array);
         // Call onActionForm to refetch hotel data and scroll to the top
         onActionForm();
+        window.location.reload()
       } else {
         console.log("fail to handle submit post api admin partner layout photo store", status, data, ok, error);
       }
