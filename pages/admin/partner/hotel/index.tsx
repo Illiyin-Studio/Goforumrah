@@ -80,7 +80,7 @@ export default function PartnerHotel() {
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
   const [dataHotel, setDataHotel] = useState(null);
-  const [filterPage, setfilterPage] = useState(1); // 1 = today, 2 = this week, 3 = this Month, 4 = this year
+  const [filterPage, setfilterPage] = useState(4); // 1 = today, 2 = this week, 3 = this Month, 4 = this year
   const filterString = ['Today', 'This Week', 'This Month', 'This Year'];
   const [search, setSearch] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -206,9 +206,9 @@ export default function PartnerHotel() {
             <div className="admin-partner__wrapper">
               <div className="admin-partner__table-option">
                 <label className="admin-partner__table-option-details" data-bs-toggle="modal" data-bs-target="#export-modal">
-                    <SVGIcon src={Icons.File} width={20} height={20} className="" />
-                    <p>Import</p>
-                  
+                  <SVGIcon src={Icons.File} width={20} height={20} className="" />
+                  <p>Import</p>
+
                 </label>
               </div>
               {/* <div className="custom-dropdown">
