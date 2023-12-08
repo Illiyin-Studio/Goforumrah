@@ -335,8 +335,8 @@ export default function PartnerCarAllocation()  {
                 ))}
               </div>
               <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
-                  <Link href="/admin/partner/car/edit" className="btn btn-lg btn-outline-success">Cancel</Link>
-                  <Link href="/admin/partner/car/edit" className="btn btn-lg btn-success">Save</Link>
+                  <Link href={`/admin/partner/car/${id_car_business}`} className="btn btn-lg btn-outline-success">Cancel</Link>
+                  <Link href={`/admin/partner/car/${id_car_business}`} className="btn btn-lg btn-success">Save</Link>
               </div>
             </div>
           </div>
