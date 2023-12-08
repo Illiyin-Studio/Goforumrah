@@ -10,67 +10,124 @@ import { callAPI } from "@/lib/axiosHelper";
 import LoadingOverlay from "@/components/loadingOverlay";
 
 export default function PartnerCar() {
-  const tabs = {
-    All: null,
-    "Need Review": 0,
-    Verified: 1,
-    Active: 2,
-    "Not Active": 3,
-  };
+  // const tabs = {
+  //   "All": null,
+  //   "Need Review": 0,
+  //   "Verified": 1,
+  //   "Active": 2,
+  //   "Not Active": 3,
+  // };
 
-  const [dataCarPartner, setDataCarPartner] = useState(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [tabs, setTabs] = useState({
+    'All': [],
+    "Need Review": [],
+    "Verified": [],
+    "Active": [],
+    "Not Active": []
+  })
+
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0]);
   const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState(4);
   const [displayFilter, setDisplayFilter] = useState("This Year");
-  const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 10;
 
-  useEffect(() => {
-    setIsLoading(true);
-    const getDataCarPartner = async () => {
-      const { data, ok, error } = await callAPI(
-        `/admin-car-business/car-partner`,
-        "POST",
-        { search: search, filter: filter, status: null },
-        true
-      );
-      if (error) {
-        setIsLoading(false);
-        console.log(error);
-      }
-      if (data && ok) {
-        setDataCarPartner(data);
-        setIsLoading(false);
-      }
+  const [loading, setLoading] = useState(true);
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState({});
+  const itemsPerPage = 10
+
+  useEffect(()=> {
+    fetchData(currentPage)
+  }, [currentPage, filter, search])
+
+  const fetchData = async (page) => {
+    const payloadAll = {
+      status: null,
+      filter: filter,
+      search: search,
+      soft_delete: null,
+      show_per_page: itemsPerPage
     };
 
-    getDataCarPartner();
+    const payloadNeedReview = {
+      status: 0,
+      filter: filter,
+      search: search,
+      soft_delete: null,
+      show_per_page: itemsPerPage
+    }
 
-    setCurrentPage(1);
-  }, [filter, search]);
+    const payloadVerified = {
+      status: 1,
+      filter: filter,
+      search: search,
+      soft_delete: null,
+      show_per_page: itemsPerPage
+    }
 
-  
-  const filteredData =
-    selectedTab === "All"
-      ? dataCarPartner?.data
-      : dataCarPartner?.data.filter((item) => {
-        if (selectedTab === "Need Review") {
-          return item.status === 0;
-        } else if (selectedTab === "Verified") {
-          return item.status === 1;
-        } else if (selectedTab === "Active") {
-          return item.soft_delete === 0;
-        } else if (selectedTab === "Not Active") {
-          return item.soft_delete === 1;
-        }
+    const payloadActive = {
+      status: null,
+      filter: filter,
+      search: search,
+      soft_delete: 0,
+      show_per_page: itemsPerPage
+    }
+
+    const payloadNotActive = {
+      status: null,
+      filter: filter,
+      search: search,
+      soft_delete: 1,
+      show_per_page: itemsPerPage
+    }
+
+    try {
+      // Fetch data for all tabs using Promise.all
+      const [dataAll, dataNeedReview, dataVerified, dataActive, dataNotActive] = await Promise.all([
+        callAPI(`/admin-car-business/car-partner?page=${page}`, 'POST', payloadAll, true),
+        callAPI(`/admin-car-business/car-partner?page=${page}`, 'POST', payloadNeedReview, true),
+        callAPI(`/admin-car-business/car-partner?page=${page}`, 'POST', payloadVerified, true),
+        callAPI(`/admin-car-business/car-partner?page=${page}`, 'POST', payloadActive, true),
+        callAPI(`/admin-car-business/car-partner?page=${page}`, 'POST', payloadNotActive, true)
+      ]);
+
+      const updatedTabs = {
+        'All': dataAll.data.data,
+        "Need Review": dataNeedReview.data.data,
+        "Verified": dataVerified.data.data,
+        "Active": dataActive.data.data,
+        "Not Active": dataNotActive.data.data
+      }
+
+      // Calculate total pages for each tab and set them in state
+      const totalCount = dataAll.data.total;
+      const totalPagesAll = Math.ceil(totalCount / itemsPerPage);
+      const totalPagesNeedReview = Math.ceil(dataNeedReview.data.total / itemsPerPage);
+      const totalPagesVerified = Math.ceil(dataVerified.data.total / itemsPerPage);
+      const totalPagesActive = Math.ceil(dataActive.data.total / itemsPerPage);
+      const totalPagesNotActive = Math.ceil(dataNotActive.data.total / itemsPerPage);
+
+      // Set total pages in the state for each tab
+      setTotalPages({
+        'All': totalPagesAll,
+        "Need Review": totalPagesNeedReview,
+        "Verified": totalPagesVerified,
+        "Active": totalPagesActive,
+        "Not Active": totalPagesNotActive
       });
 
-  const indexOfLastItem = currentPage * itemsPerPage;
-  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-  const currentItems = filteredData?.slice(indexOfFirstItem, indexOfLastItem);
+      setTabs(updatedTabs);
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+      console.log(error);
+    }
+
+  };
+  
+
 
   // Progress Bar
   const [showExportDropdown, setShowExportDropdown] = useState<boolean>(false)
@@ -91,8 +148,6 @@ export default function PartnerCar() {
         "Content-Type": "multipart/form-data"
       },
       onUploadProgress: event => {
-        // console.log(event.loaded)
-        // console.log(event.total)
         const progress = (event.loaded / event.total) * 100;
         setProggresBar(Math.floor(progress))
       }
@@ -171,7 +226,7 @@ export default function PartnerCar() {
                       <button
                         key={index}
                         className={`btn ${tab === selectedTab ? "active" : ""}`}
-                        onClick={() => setSelectedTab(tab)}
+                        onClick={() => {setSelectedTab(tab), setCurrentPage(1)}}
                       >
                         {tab}
                       </button>
@@ -259,68 +314,65 @@ export default function PartnerCar() {
                       </tr>
                     </thead>
                     <tbody>
-                      {isLoading && (
+                      {loading && (
                         <tr>
                           <td>
                             <LoadingOverlay />
                           </td>
                         </tr>
                       )}
-                      {!isLoading &&
-                        currentItems &&
-                        currentItems.length === 0 && (
+                      {!loading &&
+                        tabs[selectedTab].length === 0 && (
                           <tr>
                             <td colSpan={8} className="text-center">
                               Data not found
                             </td>
                           </tr>
                         )}
-                      {!isLoading &&
-                        currentItems &&
-                        currentItems.map((car, index) => (
+                      {!loading &&
+                        tabs[selectedTab].length > 0 &&
+                        tabs[selectedTab].map((car, index) => (
                           <PartnerList {...car} no={index + 1} key={index} />
                         ))}
                     </tbody>
                   </table>
                 </div>
                 <div className="admin-booking-car__pagination">
+                {!loading && 
+                  tabs[selectedTab].length > 0 &&
                   <div className="pagination">
-                    <button
-                      type="button"
-                      className="pagination__button pagination__button--arrow"
-                      onClick={() => setCurrentPage(currentPage - 1)}
-                      disabled={currentPage === 1}
-                    >
-                      <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
-                    </button>
-                    {Array.from(
-                      {
-                        length: Math.ceil(filteredData?.length / itemsPerPage),
-                      },
-                      (_, i) => (
-                        <button
-                          type="button"
-                          className={`pagination__button ${currentPage === i + 1 ? "active" : ""
-                            }`}
-                          key={i}
-                          onClick={() => setCurrentPage(i + 1)}
-                        >
-                          {i + 1}
-                        </button>
-                      )
-                    )}
-                    <button
-                      type="button"
-                      className="pagination__button pagination__button--arrow"
-                      onClick={() => setCurrentPage(currentPage + 1)}
-                      disabled={
-                        currentPage ===
-                        Math.ceil(filteredData?.length / itemsPerPage)
-                      }
-                    >
-                      <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    className="pagination__button pagination__button--arrow"
+                    onClick={() => {setCurrentPage(currentPage - 1), setLoading(true)}}
+                    disabled={currentPage === 1}
+                  >
+                    <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
+                  </button>
+                  {Array.from({ length: totalPages[selectedTab] || 1 }, (_, i) => i + 1).map((number) => {
+                    const isCloseToCurrent = number >= currentPage - 2 && number <= currentPage + 2
+                    const hasMoreOnLeft = number !== 1 && number === currentPage - 3
+                    const hasMoreOnRight = number !== totalPages && number === currentPage + 3
+                    const isFirst = number === 1
+                    const isLast = number === totalPages
+
+                    const isVisible = isCloseToCurrent || hasMoreOnLeft || hasMoreOnRight || isFirst || isLast
+
+                    return isVisible && (
+                      <button key={number} onClick={() => !(hasMoreOnLeft || hasMoreOnRight) && (setLoading(true), setCurrentPage(number))} type="button" className={`pagination__button ${number === currentPage ? 'active' : ''}`} style={{ cursor: hasMoreOnLeft || hasMoreOnRight ? 'default' : 'pointer' }}>{(hasMoreOnLeft || hasMoreOnRight) ? '...' : number}</button>
+                    )
+                  })}
+                  <button
+                    type="button"
+                    className="pagination__button pagination__button--arrow"
+                    onClick={() => {setCurrentPage(currentPage + 1), setLoading(true)}}
+                    disabled={currentPage === totalPages[selectedTab]}
+                  >
+                    <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
+                  </button>
+                </div>
+                }
+                
                 </div>
               </div>
             </div>
