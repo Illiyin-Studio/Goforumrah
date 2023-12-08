@@ -48,6 +48,7 @@ const PartnerCarPhotosContent = () => {
   const [carFleetData, setCarFleetData] = useState<any>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [showRemoveButton, setShowRemoveButton] = useState<boolean>(false);
+  const [idCarFleet, setIdCarCleet] = useState<number>(null)
   const inputFileRef = useRef(null);
 
   useEffect(() => {
@@ -70,11 +71,16 @@ const PartnerCarPhotosContent = () => {
     setShowRemoveButton((prev) => !prev);
   };
 
-  const handleAddPhotosClick = () => {
+  const handleAddPhotosClick = (idCarFleet) => {
+    setIdCarCleet(idCarFleet) // Set idCarFleet
+
     // Trigger input file click to open file dialog
     if (inputFileRef && inputFileRef.current) {
       inputFileRef.current.click();
     }
+
+
+
   };
 
   const handleFileInputChange = async (event, idCarFleet) => {
@@ -119,9 +125,11 @@ const PartnerCarPhotosContent = () => {
 
       if (ok) {
         console.log(`Success API call for car ${idCarFleet}`, status, data, ok, error);
+
+        window.location.reload()
       } else {
-        console.log(`Failed API call for car ${idCarFleet}`, status, data, ok, error);
         // Handle failure case here
+        console.log(`Failed API call for car ${idCarFleet}`, status, data, ok, error);
       }
     } catch (error) {
       console.error('Error reading files:', error);
@@ -141,15 +149,13 @@ const PartnerCarPhotosContent = () => {
             handleAddPhotosClick={handleAddPhotosClick}
             isRemoveButton={showRemoveButton}
           />
-          {carFleetData?.map((carFleet) => (
-            <PartnerPhotosForm
-              key={carFleet.id_car_business_fleet}
-              carFleetData={carFleet}
-              inputFileRef={inputFileRef}
-              handleFileInputChange={(event) => handleFileInputChange(event, carFleet.id_car_business_fleet)}
-              handleAddPhotosClick={handleAddPhotosClick}
-            />
-          ))}
+          <PartnerPhotosForm
+            carFleetData={carFleetData}
+            idCarFleet={idCarFleet}
+            inputFileRef={inputFileRef}
+            handleFileInputChange={(event) => handleFileInputChange(event, idCarFleet)}
+            handleAddPhotosClick={handleAddPhotosClick}
+          />
           <PartnerCarEditButtons />
         </>
       )}
@@ -161,7 +167,7 @@ const PartnerCarPhotosName = (
   props: {
     carFleetDatas: CarFleetDataProps[];
     handleRemoveButton: () => void;
-    handleAddPhotosClick: () => void;
+    handleAddPhotosClick: (idCarFleet: number) => void;
     isRemoveButton: boolean;
   }) => {
 
@@ -183,7 +189,7 @@ const PartnerCarPhotosName = (
                   </p>
                   <div className="admin-partner__photos-header-buttons">
                     <button type="button" className="btn btn-outline-danger" onClick={handleRemoveButton}>Remove</button>
-                    <button type="button" className="btn btn-outline-success" onClick={handleAddPhotosClick}>Add Photos</button>
+                    <button type="button" className="btn btn-outline-success" onClick={() => handleAddPhotosClick(carFleetData?.id_car_business_fleet)}>Add Photos</button>
                   </div>
                 </div>
                 <div className="admin-partner__photos-list">
@@ -228,7 +234,10 @@ const PartnerCarEditButtons = () => {
   );
 };
 
-const PartnerPhotosForm = ({ carFleetData, inputFileRef, handleFileInputChange, handleAddPhotosClick }) => {
+const PartnerPhotosForm = ({ carFleetData, inputFileRef, handleFileInputChange, handleAddPhotosClick, idCarFleet }) => {
+
+  console.log('ID CAR FLEET : ', idCarFleet)
+
   return (
     <form action="#" className="d-none">
       <div key={carFleetData.id_car_business_fleet} className="form-group">
@@ -239,7 +248,7 @@ const PartnerPhotosForm = ({ carFleetData, inputFileRef, handleFileInputChange, 
           id={`photos-${carFleetData.id_car_business_fleet}`}
           multiple
           accept="image/*"
-          onChange={(event) => handleFileInputChange(event, carFleetData.id_car_business_fleet)}
+          onChange={(event) => handleFileInputChange(event, idCarFleet)}
           ref={inputFileRef}
         />
         <button type="button" className="btn btn-outline-success" onClick={handleAddPhotosClick}>Add Photos</button>
