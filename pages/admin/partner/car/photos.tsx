@@ -72,15 +72,6 @@ const PartnerCarPhotosContent = () => {
     fetchCarFleetData();
   }, [id_car_business]);
 
-
-  const updateCarFleetData = (idCarFleet, updatedData) => {
-    setCarFleetData((prevCarFleetData) =>
-      prevCarFleetData.map((car) =>
-        car.id_car_business_fleet === idCarFleet ? { ...car, ...updatedData } : car
-      )
-    );
-  };
-
   const handleAddPhotosClick = (idCarFleet) => { // For add photos
     setIdCarCleet(idCarFleet) // Set idCarFleet
 
@@ -91,53 +82,52 @@ const PartnerCarPhotosContent = () => {
 
   };
 
-  const handleRemoveButton = (idCarFleet) => {
+  const handleCancelButton = () => {
     setShowRemoveButton((prev) => !prev);
+    window.location.reload()
+  }
 
+  const handleDeletePhotos = (idFleetPhoto) => {
     // Find the fleet photo data by the idCarFleet
     const clickedCarFleetData = carFleetData.find((car) => car.id_car_business_fleet === idCarFleet);
     const photoIds = clickedCarFleetData?.car_fleet_photo.map((photo) => photo.id_fleet_photo) || [];
 
-    // Update photosToDelete state
-    setPhotosToDelete((prevPhotos) => [...prevPhotos, ...photoIds]);
+    if (!photosToDelete.includes(idFleetPhoto)) {
+      // Set the photo IDs to the photosToDelete array
+      setPhotosToDelete((prevPhotos) => [...prevPhotos, ...photoIds]);
+      // Add the ID to the photosToDelete array
+      setPhotosToDelete((prevPhotos) => [...prevPhotos, idFleetPhoto]);
+    }
+
+    // Update Data Locally
+    setCarFleetData((prevData) => {
+      const newCarData = [...prevData];
+      newCarData.forEach((car) => {
+        car.car_fleet_photo = car.car_fleet_photo.filter((photo) => photo.id_fleet_photo !== idFleetPhoto);
+      });
+      return newCarData;
+    });
   };
 
-  const handleDeletePhotos = async (idFleetPhoto) => {
-
-    try {
-      const response = await callAPI('/admin-car-business/fleet-photo/delete', 'POST', { id_fleet_photo: idFleetPhoto }, true);
-
-      if (response.ok) {
-        console.log(`Successfully deleted photo with ID: ${idFleetPhoto}`);
-
-        // Update carFleetData after successful deletion
-        setCarFleetData((prevData) => {
-          const newData = [...prevData];
-          newData.forEach((car) => {
-            car.car_fleet_photo = car.car_fleet_photo.filter((photo) => photo.id_fleet_photo !== idFleetPhoto);
-          });
-          return newData;
-        });
-      } else {
-        console.error(`Failed to delete photo with ID: ${idFleetPhoto}`);
-      }
-    } catch (error) {
-      console.error(`Error deleting photo with ID: ${idFleetPhoto}`, error);
-    }
+  const handleRemoveButton = (idCarFleet) => {
+    setShowRemoveButton((prev) => !prev);
   };
 
   const handleSave = async (idCarFleet) => {
+    console.log('saved');
     try {
-      // Conditionally delete photos based on the photosToDelete array
-      const photosToDeleteForCar = photosToDelete.filter((photoId) =>
-        carFleetData.some((car) => car.id_car_business_fleet === idCarFleet && car.car_fleet_photo.some((photo) => photo.id_fleet_photo === photoId))
-      );
+      // Construct the list of photo IDs to delete
+      const clickedCarFleetData = carFleetData.find((car) => car.id_car_business_fleet === idCarFleet);
+      const photoIdsToDelete = photosToDelete.map((id) => (id));
 
-      const deleteRequests = photosToDeleteForCar.map(async (photoId) => {
+      // Delete photos
+      const deleteRequests = photoIdsToDelete.map(async (photoId) => {
+        console.log(`Deleting photo with ID: ${photoId}`);
         const response = await callAPI('/admin-car-business/fleet-photo/delete', 'POST', { id_fleet_photo: photoId }, true);
 
         if (response.ok) {
           console.log(`Successfully deleted photo with ID: ${photoId}`);
+          window.location.reload()
         } else {
           console.error(`Failed to delete photo with ID: ${photoId}`);
         }
@@ -146,11 +136,28 @@ const PartnerCarPhotosContent = () => {
       // Wait for all delete requests to complete
       await Promise.all(deleteRequests);
 
+      // Update carFleetData after successful deletion
+      setCarFleetData((prevData) => {
+        const newCarData = [...prevData];
+        const carIndex = newCarData.findIndex((car) => car.id_car_business_fleet === idCarFleet);
+
+        if (carIndex !== -1) {
+          // Remove deleted photos from the local data
+          newCarData[carIndex].car_fleet_photo = newCarData[carIndex].car_fleet_photo.filter(
+            (photo) => !photoIdsToDelete.includes(photo.id_fleet_photo)
+          );
+        }
+
+        return newCarData;
+      });
+
+      // Clear the photosToDelete array after successful deletion
       setPhotosToDelete([]);
     } catch (error) {
       console.error('Error deleting photos:', error);
     }
   };
+
 
 
   const handleFileInputChange = async (event, idCarFleet) => {
@@ -195,7 +202,6 @@ const PartnerCarPhotosContent = () => {
 
       if (ok) {
         console.log(`Success API call for car ${idCarFleet}`, status, data, ok, error);
-
         window.location.reload()
       } else {
         // Handle failure case here
@@ -215,6 +221,7 @@ const PartnerCarPhotosContent = () => {
         <>
           <PartnerCarPhotosName
             carFleetDatas={carFleetData}
+            handleCancelButton={handleCancelButton}
             handleDeletePhotos={(idFleetPhoto) => handleDeletePhotos(idFleetPhoto)}
             handleRemoveButton={(photoId) => handleRemoveButton(photoId)}
             handleAddPhotosClick={handleAddPhotosClick}
@@ -242,9 +249,10 @@ const PartnerCarPhotosName = (
     handleDeletePhotos: (idFleetPhoto: number) => void;
     handleAddPhotosClick: (idCarFleet: number) => void;
     handleSave: (idCarFleet: number) => void;
+    handleCancelButton: () => void;
     isRemoveButton: boolean;
   }) => {
-  const { carFleetDatas, handleRemoveButton, handleDeletePhotos, handleAddPhotosClick, handleSave, isRemoveButton } = props;
+  const { carFleetDatas, handleRemoveButton, handleDeletePhotos, handleAddPhotosClick, handleSave, handleCancelButton, isRemoveButton } = props;
 
   return (
     <Fragment>
@@ -259,7 +267,7 @@ const PartnerCarPhotosName = (
                   </p>
                   {isRemoveButton ? (
                     <div className="admin-partner__photos-header-buttons">
-                      <button type="button" className="btn btn-outline-danger" onClick={() => handleRemoveButton(carFleetData?.id_car_business_fleet)}>Cancel</button>
+                      <button type="button" className="btn btn-outline-danger" onClick={handleCancelButton}>Cancel</button>
                       <button type="button" className="btn btn-outline-success" onClick={() => handleSave(carFleetData?.id_car_business_fleet)}>Save</button>
                     </div>
                   ) : (
