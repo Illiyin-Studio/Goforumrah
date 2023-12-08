@@ -9,6 +9,7 @@ import { useRouter } from "next/router";
 import LoadingOverlay from "@/components/loadingOverlay";
 import { BlurPlaceholderImage } from "@/components/elements/images";
 import placeholder from '@/public/images/placeholder.svg';
+import { C } from "@fullcalendar/core/internal-common";
 
 export default function PartnerCarPhotos() {
   return (
@@ -26,6 +27,7 @@ export default function PartnerCarPhotos() {
 
 interface CarFleetDataProps {
   id_car_business_fleet: number;
+  id_fleet_photo: number;
   car_brand: string;
   edition: string;
   model: string;
@@ -49,7 +51,10 @@ const PartnerCarPhotosContent = () => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [showRemoveButton, setShowRemoveButton] = useState<boolean>(false);
   const [idCarFleet, setIdCarCleet] = useState<number>(null)
+  const [photosToDelete, setPhotosToDelete] = useState<number[]>([]); // New state
   const inputFileRef = useRef(null);
+
+  console.log(photosToDelete)
 
   useEffect(() => {
     const fetchCarFleetData = async () => {
@@ -67,8 +72,13 @@ const PartnerCarPhotosContent = () => {
     fetchCarFleetData();
   }, [id_car_business]);
 
-  const handleRemoveButton = () => { // For showing delete button
-    setShowRemoveButton((prev) => !prev);
+
+  const updateCarFleetData = (idCarFleet, updatedData) => {
+    setCarFleetData((prevCarFleetData) =>
+      prevCarFleetData.map((car) =>
+        car.id_car_business_fleet === idCarFleet ? { ...car, ...updatedData } : car
+      )
+    );
   };
 
   const handleAddPhotosClick = (idCarFleet) => { // For add photos
@@ -81,9 +91,67 @@ const PartnerCarPhotosContent = () => {
 
   };
 
-  const handleDeletePhotos = () => { // For delete images
-    console.log('deleted')
-  }
+  const handleRemoveButton = (idCarFleet) => {
+    setShowRemoveButton((prev) => !prev);
+
+    // Find the fleet photo data by the idCarFleet
+    const clickedCarFleetData = carFleetData.find((car) => car.id_car_business_fleet === idCarFleet);
+    const photoIds = clickedCarFleetData?.car_fleet_photo.map((photo) => photo.id_fleet_photo) || [];
+
+    // Update photosToDelete state
+    setPhotosToDelete((prevPhotos) => [...prevPhotos, ...photoIds]);
+  };
+
+  const handleDeletePhotos = async (idFleetPhoto) => {
+
+    try {
+      const response = await callAPI('/admin-car-business/fleet-photo/delete', 'POST', { id_fleet_photo: idFleetPhoto }, true);
+
+      if (response.ok) {
+        console.log(`Successfully deleted photo with ID: ${idFleetPhoto}`);
+
+        // Update carFleetData after successful deletion
+        setCarFleetData((prevData) => {
+          const newData = [...prevData];
+          newData.forEach((car) => {
+            car.car_fleet_photo = car.car_fleet_photo.filter((photo) => photo.id_fleet_photo !== idFleetPhoto);
+          });
+          return newData;
+        });
+      } else {
+        console.error(`Failed to delete photo with ID: ${idFleetPhoto}`);
+      }
+    } catch (error) {
+      console.error(`Error deleting photo with ID: ${idFleetPhoto}`, error);
+    }
+  };
+
+  const handleSave = async (idCarFleet) => {
+    try {
+      // Conditionally delete photos based on the photosToDelete array
+      const photosToDeleteForCar = photosToDelete.filter((photoId) =>
+        carFleetData.some((car) => car.id_car_business_fleet === idCarFleet && car.car_fleet_photo.some((photo) => photo.id_fleet_photo === photoId))
+      );
+
+      const deleteRequests = photosToDeleteForCar.map(async (photoId) => {
+        const response = await callAPI('/admin-car-business/fleet-photo/delete', 'POST', { id_fleet_photo: photoId }, true);
+
+        if (response.ok) {
+          console.log(`Successfully deleted photo with ID: ${photoId}`);
+        } else {
+          console.error(`Failed to delete photo with ID: ${photoId}`);
+        }
+      });
+
+      // Wait for all delete requests to complete
+      await Promise.all(deleteRequests);
+
+      setPhotosToDelete([]);
+    } catch (error) {
+      console.error('Error deleting photos:', error);
+    }
+  };
+
 
   const handleFileInputChange = async (event, idCarFleet) => {
     const files = event.target.files;
@@ -147,9 +215,10 @@ const PartnerCarPhotosContent = () => {
         <>
           <PartnerCarPhotosName
             carFleetDatas={carFleetData}
-            handleDeletePhotos={handleDeletePhotos}
-            handleRemoveButton={handleRemoveButton}
+            handleDeletePhotos={(idFleetPhoto) => handleDeletePhotos(idFleetPhoto)}
+            handleRemoveButton={(photoId) => handleRemoveButton(photoId)}
             handleAddPhotosClick={handleAddPhotosClick}
+            handleSave={(idCarFleet) => handleSave(idCarFleet)} // Tambahkan prop handleSave
             isRemoveButton={showRemoveButton}
           />
           <PartnerPhotosForm
@@ -169,15 +238,13 @@ const PartnerCarPhotosContent = () => {
 const PartnerCarPhotosName = (
   props: {
     carFleetDatas: CarFleetDataProps[];
-    handleRemoveButton: () => void;
-    handleDeletePhotos: () => void;
+    handleRemoveButton: (photoId: number) => void;
+    handleDeletePhotos: (idFleetPhoto: number) => void;
     handleAddPhotosClick: (idCarFleet: number) => void;
+    handleSave: (idCarFleet: number) => void;
     isRemoveButton: boolean;
   }) => {
-  const { carFleetDatas, handleRemoveButton, handleDeletePhotos, handleAddPhotosClick, isRemoveButton } = props;
-
-  // Calculate total photo
-  const totalPhoto = carFleetDatas.reduce((total, car) => total + car.car_fleet_photo.length, 0);
+  const { carFleetDatas, handleRemoveButton, handleDeletePhotos, handleAddPhotosClick, handleSave, isRemoveButton } = props;
 
   return (
     <Fragment>
@@ -188,16 +255,16 @@ const PartnerCarPhotosName = (
               <Fragment>
                 <div className="admin-partner__photos-header">
                   <p className="admin-partner__photos-header-title">
-                    {carFleetData?.car_brand} {carFleetData?.model} {carFleetData?.edition} {carFleetData?.id_car_business_fleet}
+                    {carFleetData?.car_brand} {carFleetData?.model} {carFleetData?.edition}
                   </p>
                   {isRemoveButton ? (
                     <div className="admin-partner__photos-header-buttons">
-                      <button type="button" className="btn btn-outline-danger" onClick={handleRemoveButton}>Cancel</button>
-                      <button type="button" className="btn btn-outline-success">Save</button>
+                      <button type="button" className="btn btn-outline-danger" onClick={() => handleRemoveButton(carFleetData?.id_car_business_fleet)}>Cancel</button>
+                      <button type="button" className="btn btn-outline-success" onClick={() => handleSave(carFleetData?.id_car_business_fleet)}>Save</button>
                     </div>
                   ) : (
                     <div className="admin-partner__photos-header-buttons">
-                      <button type="button" className="btn btn-outline-danger" onClick={handleRemoveButton}>Remove</button>
+                      <button type="button" className="btn btn-outline-danger" onClick={() => handleRemoveButton(carFleetData?.id_car_business_fleet)}>Remove</button>
                       <button type="button" className="btn btn-outline-success" onClick={() => handleAddPhotosClick(carFleetData?.id_car_business_fleet)}>Add Photos</button>
                     </div>
                   )}
@@ -207,11 +274,12 @@ const PartnerCarPhotosName = (
                     carFleetData?.car_fleet_photo.map((car, index) => (
                       <Fragment key={index}>
                         <div className="position-relative">
+                          <p>{car.id_fleet_photo}</p>
                           <BlurPlaceholderImage src={car.photo} className="admin-partner__detail-hotel__image-src" alt="" width={123} height={123} />
                           <button
                             className={`admin-partner__detail-hotel__image-button ${isRemoveButton ? 'show' : ''}`}
                             type="button"
-                            onClick={handleDeletePhotos}
+                            onClick={() => handleDeletePhotos(car?.id_fleet_photo)}
                           >
                             <SVGIcon src={Icons.Cancel} height={24} width={24} />
                           </button>
@@ -268,18 +336,5 @@ const PartnerPhotosForm = ({ carFleetData, inputFileRef, handleFileInputChange, 
         <button type="button" className="btn btn-outline-success" onClick={handleAddPhotosClick}>Add Photos</button>
       </div>
     </form>
-  );
-};
-
-
-interface HotelAmenitiesItemProps {
-  photos: string;
-  remove: boolean;
-}
-
-const HotelAmenitiesItem = (props: HotelAmenitiesItemProps) => {
-  const { photos, remove } = props;
-  return (
-    <p>{photos}</p>
   );
 };
