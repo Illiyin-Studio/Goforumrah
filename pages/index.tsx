@@ -386,37 +386,70 @@ const PopularDestinationsSection = (props: { service: Services }) => {
 
 const PopularTourPackage = (props: { service: Services }) => {
   const hasPopularTourPackage = [Services.TourPackage].includes(props.service)
-  const tours = [
-    { image: popularTour1, location: 'Riyadh, Saudi Arabia', title: 'Luxry Saudi Arabia Explore Riyahd, Al Ula and Jeddah', duration: '8 Days', price: '$ 1230', linkURL: '/tour-details' },
-    { image: popularTour2, location: 'Riyadh, Saudi Arabia', title: 'December Umrah Package', duration: '14 Days', price: '$ 1230', linkURL: '/tour-details' },
-    { image: popularTour3, location: 'Riyadh, Saudi Arabia', title: '4 Days Riyadh Heritage Tour Package', duration: '4 Days', price: '$ 1230', linkURL: '/tour-details' },
-    { image: popularTour4, location: 'Riyadh, Saudi Arabia', title: 'Riyadh Historical Tour', duration: '6-7 Days', price: '$ 1230', linkURL: '/tour-details' },
-    { image: popularTour1, location: 'Riyadh, Saudi Arabia', title: 'Luxry Saudi Arabia Explore Riyahd, Al Ula and Jeddah', duration: '8 Days', price: '$ 1230', linkURL: '/tour-details' },
-    { image: popularTour2, location: 'Riyadh, Saudi Arabia', title: 'December Umrah Package', duration: '14 Days', price: '$ 1230', linkURL: '/tour-details' },
-    { image: popularTour3, location: 'Riyadh, Saudi Arabia', title: '4 Days Riyadh Heritage Tour Package', duration: '4 Days', price: '$ 1230', linkURL: '/tour-details' },
-    { image: popularTour4, location: 'Riyadh, Saudi Arabia', title: 'Riyadh Historical Tour', duration: '6-7 Days', price: '$ 1230', linkURL: '/tour-details' },
-    { image: popularTour1, location: 'Riyadh, Saudi Arabia', title: 'Luxry Saudi Arabia Explore Riyahd, Al Ula and Jeddah', duration: '8 Days', price: '$ 1230', linkURL: '/tour-details' },
-    { image: popularTour2, location: 'Riyadh, Saudi Arabia', title: 'December Umrah Package', duration: '14 Days', price: '$ 1230', linkURL: '/tour-details' },
-    { image: popularTour3, location: 'Riyadh, Saudi Arabia', title: '4 Days Riyadh Heritage Tour Package', duration: '4 Days', price: '$ 1230', linkURL: '/tour-details' },
-    { image: popularTour4, location: 'Riyadh, Saudi Arabia', title: 'Riyadh Historical Tour', duration: '6-7 Days', price: '$ 1230', linkURL: '/tour-details' },
-  ]
+
+  const [items, setItems] = useState<{
+    id_tour_package: number
+    package_name: string
+    address: string
+    description: string
+    total_day: string
+    price: string
+    rating: number
+    tour_photos: string
+  }[]>([])
+  const { error, ok, data, loading } = useFetch('/tour-package/show-all', 'POST', { recomended: 1 })
+
+  useEffect(() => {
+    if (!loading && data && ok) {
+      setItems(data)
+    }
+  }, [loading, data, ok])
 
   return hasPopularTourPackage && (
-    <section>
-      <div className="container">
-        <div className="section-heading">
-          <h3 className="section-heading__title">Popular Tour Package</h3>
-          <div className="section-heading__description">With various partner airlines, we are ready to fly you anywhere.</div>
-        </div>
-        <div className="homepage__tours row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4 ">
-          {tours.map((tour, index) => (
-            <div key={index} className="col">
-              <TourCard {...tour} />
+    <>
+      {(items?.length && !loading) && (
+        <section>
+          <div className="container">
+            <div className="section-heading">
+              <h3 className="section-heading__title">Popular Tour Package</h3>
+              <div className="section-heading__description">With various partner airlines, we are ready to fly you anywhere.</div>
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
+            <div className="homepage__tours row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4 ">
+              {items.map((item, index) => (
+                <div key={index} className="col">
+                  <div className="tour-card">
+                    <div className="tour-card__image">
+                      <BlurPlaceholderImage src={item.tour_photos} alt={item.package_name} width={512} height={512} />
+                    </div>
+                    <div className="tour-card__details">
+                      <div>
+                        <div className="tour-card__location fs-lg">
+                          <SVGIcon className="tour-card__location-icon" src={Icons.MapPin} width={24} height={24} />
+                          <div className="tour-card__location-name">{item.address}</div>
+                        </div>
+                        <Link href={`/tour/${item.id_tour_package}`} className="stretched-link">
+                          <h5 className="tour-card__title">{item.package_name}</h5>
+                        </Link>
+                      </div>
+                      <div className="tour-card__bottom-content">
+                        <div className="tour-card__duration">
+                          <SVGIcon src={Icons.CircleTime} width={20} height={20} />
+                          <div>{item.total_day} {parseFloat(item.total_day || '0') > 1 ? 'days' : 'day'}</div>
+                        </div>
+                        <div className="tour-card__price">
+                          <div>Start from </div>
+                          <div className="fs-xl fw-bold">${item.price}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+    </>
   )
 }
 
@@ -446,7 +479,7 @@ const HotelRecommendationSection = (props: { service: Services }) => {
     "https://api.goforumrah.com/storage/hotel_photos/1678507013-NagK7SrYEB.png",
     "https://api.goforumrah.com/storage/hotel_photos/1686108251-8lkI5LiZuG.png",
   ];
-  
+
 
   return hasHotelRecommendationSection && (
     <>
