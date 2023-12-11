@@ -17,10 +17,7 @@ const MyBooking = () => {
 
   const [loading, setLoading] = useState<boolean>(true);
   const [mystiflyBookings, setMystiflyBookings] = useState<any[]>([]);
-  // TODO: Get the mystifly MFRef IDs from our database
-  const [mystiflyBookingIDs, setMystiflyBookingIDs] = useState<string[]>([
-    "MF24151823",
-  ]);
+  const [mystiflyBookingIDs, setMystiflyBookingIDs] = useState<string[]>([]);
   const [hotelBookings, setHotelBookings] = useState<any[]>([]);
   const [carBookings, setCarBookings] = useState<any[]>([]);
   const bookingStatus = [
@@ -64,6 +61,27 @@ const MyBooking = () => {
 
     (async () => {
       await Promise.all([
+        new Promise(async (resolve, reject) => {
+          try {
+            const { ok, data, error } = await callAPI(
+              "/flight-booking/show",
+              "POST",
+              { id_customer: session.user.id, sort: selectedSort },
+              true
+            );
+
+            if (ok && data) {
+              if (data?.length) setMystiflyBookingIDs(data.map((item) => item?.mfref).filter((value) => value));
+            }
+
+            // TODO: Add an error exception when the data isn't retrieved or error occurred
+            // console.error(error)
+
+            resolve(true);
+          } catch (error) {
+            reject(error);
+          }
+        }),
         new Promise(async (resolve, reject) => {
           try {
             const { ok, data, error } = await callAPI(
@@ -155,10 +173,9 @@ const MyBooking = () => {
             <div className="search-hotel__content-header">
               <div className="search-hotel__content-header-title">
                 {selectedFilter === "Filter" &&
-                  `Showing ${
-                    mystiflyBookings.length +
-                    hotelBookings.length +
-                    carBookings.length
+                  `Showing ${mystiflyBookings.length +
+                  hotelBookings.length +
+                  carBookings.length
                   } data from bookings`}
 
                 {selectedFilter === "Flight" &&
@@ -294,33 +311,33 @@ const MyBooking = () => {
                           tenant={
                             itineraries.length
                               ? itineraries
-                                  .map(
-                                    (itinerary) =>
-                                      itinerary?.MarketingAirlineCode ||
-                                      itinerary?.OperatingAirlineCode ||
-                                      null
-                                  )
-                                  .filter(
-                                    (value, index, array) =>
-                                      value && array.indexOf(value) === index
-                                  )
-                                  .join(", ")
+                                .map(
+                                  (itinerary) =>
+                                    itinerary?.MarketingAirlineCode ||
+                                    itinerary?.OperatingAirlineCode ||
+                                    null
+                                )
+                                .filter(
+                                  (value, index, array) =>
+                                    value && array.indexOf(value) === index
+                                )
+                                .join(", ")
                               : ""
                           }
                           desc={{
                             date:
                               itineraries.length &&
-                              itineraries[0]?.DepartureDateTime
+                                itineraries[0]?.DepartureDateTime
                                 ? moment(
-                                    itineraries[0].DepartureDateTime
-                                  ).format("ddd, DD MMM YYYY")
+                                  itineraries[0].DepartureDateTime
+                                ).format("ddd, DD MMM YYYY")
                                 : "",
                             time:
                               itineraries.length &&
-                              itineraries[0]?.DepartureDateTime
+                                itineraries[0]?.DepartureDateTime
                                 ? moment(
-                                    itineraries[0].DepartureDateTime
-                                  ).format("HH:mm")
+                                  itineraries[0].DepartureDateTime
+                                ).format("HH:mm")
                                 : "",
                             people: data?.TripDetailsResult?.TravelItinerary
                               ?.PassengerInfos?.length
@@ -414,33 +431,33 @@ const MyBooking = () => {
                           tenant={
                             itineraries.length
                               ? itineraries
-                                  .map(
-                                    (itinerary) =>
-                                      itinerary?.MarketingAirlineCode ||
-                                      itinerary?.OperatingAirlineCode ||
-                                      null
-                                  )
-                                  .filter(
-                                    (value, index, array) =>
-                                      value && array.indexOf(value) === index
-                                  )
-                                  .join(", ")
+                                .map(
+                                  (itinerary) =>
+                                    itinerary?.MarketingAirlineCode ||
+                                    itinerary?.OperatingAirlineCode ||
+                                    null
+                                )
+                                .filter(
+                                  (value, index, array) =>
+                                    value && array.indexOf(value) === index
+                                )
+                                .join(", ")
                               : ""
                           }
                           desc={{
                             date:
                               itineraries.length &&
-                              itineraries[0]?.DepartureDateTime
+                                itineraries[0]?.DepartureDateTime
                                 ? moment(
-                                    itineraries[0].DepartureDateTime
-                                  ).format("ddd, DD MMM YYYY")
+                                  itineraries[0].DepartureDateTime
+                                ).format("ddd, DD MMM YYYY")
                                 : "",
                             time:
                               itineraries.length &&
-                              itineraries[0]?.DepartureDateTime
+                                itineraries[0]?.DepartureDateTime
                                 ? moment(
-                                    itineraries[0].DepartureDateTime
-                                  ).format("HH:mm")
+                                  itineraries[0].DepartureDateTime
+                                ).format("HH:mm")
                                 : "",
                             people: data?.TripDetailsResult?.TravelItinerary
                               ?.PassengerInfos?.length
