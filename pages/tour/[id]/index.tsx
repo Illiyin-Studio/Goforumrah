@@ -77,6 +77,7 @@ export const getServerSideProps: GetServerSideProps<{
 
   if (!session?.user) return { notFound: true }
 
+  // TODO: Remove auth options when API has removed the JWT middleware
   const { ok, data, status, error } = await callAPI('/tour-package/tour-details', 'POST', { id_tour_package: id }, true, session.user.accessToken)
 
   if (ok && data) {
