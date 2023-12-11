@@ -12,6 +12,7 @@ import { BlurPlaceholderImage } from "@/components/elements/images"
 import SVGIcon from '@/components/elements/icons'
 import sheratonHotel from '@/assets/images/hotel_details_imagery_1.png'
 import carMarcedesBenz from '@/assets/images/search_transfer_car_image.png'
+import LoadingOverlay from '@/components/loadingOverlay'
 
 interface personalAndCarDataProps {
   personalAndCarData: any;
@@ -20,7 +21,7 @@ interface personalAndCarDataProps {
 const Home = (props) => {
   const router = useRouter()
   const { data: session, status } = useSession()
-  
+
   const idCarBooking = props.id;
   const idCustomer = session?.user.id;
   console.log("idCarBooking : ", idCarBooking)
@@ -41,7 +42,7 @@ const Home = (props) => {
   // Define a state to hold the merged data
   const [personalAndCarData, setPersonalAndCarData] = useState(null);
 
-  
+
   useEffect(() => {
     if (!idCustomer || !idCarBooking) return
 
@@ -90,13 +91,13 @@ const Home = (props) => {
   }, [personalData, carData]);
 
   if (personalLoading || carLoading) {
-    return <div>Loading...</div>;
+    return <LoadingOverlay />
   }
 
   if (personalError || carError) {
     return <div>Error Fetching Data</div>;
   }
-  
+
   console.log("data : ", personalAndCarData)
   return (
     <>
@@ -106,7 +107,7 @@ const Home = (props) => {
           <BookingHeader />
           <div className="container">
             <div className="search-hotel__wrapper">
-              <div className="cancelation__list">                
+              <div className="cancelation__list">
                 <Done personalAndCarData={personalAndCarData} />
               </div>
             </div>
@@ -135,8 +136,8 @@ const BookingHeader = () => {
   )
 }
 
-const Done = ( props : personalAndCarDataProps ) => {
-  return(
+const Done = (props: personalAndCarDataProps) => {
+  return (
     <>
       <div className="cancelation__confirmation">
         <div className="cancelation__confirmation-top">
@@ -151,7 +152,7 @@ const Done = ( props : personalAndCarDataProps ) => {
             </div>
           </div>
           <div className="cancelation__confirmation-top-buttons">
-            <Link href="/search/book-transfer/" className="btn btn-lg btn-outline-success">              
+            <Link href="/search/book-transfer/" className="btn btn-lg btn-outline-success">
               <span>Find another car</span>
             </Link>
             <button className="btn btn-lg btn-success">
@@ -159,17 +160,17 @@ const Done = ( props : personalAndCarDataProps ) => {
             </button>
           </div>
         </div>
-        <div className="cancelation__confirmation-separator"></div>        
+        <div className="cancelation__confirmation-separator"></div>
         <div className="cancelation__confirmation-wrapper">
           <div className="cancelation__confirmation-preview-image cancelation__confirmation-preview-image--hotel">
-            <BlurPlaceholderImage  src={carMarcedesBenz} alt="Car Image Preview" width={128} height={100} />
+            <BlurPlaceholderImage src={carMarcedesBenz} alt="Car Image Preview" width={128} height={100} />
           </div>
           <div className="cancelation__confirmation-preview-text">
             <p className="cancelation__confirmation-preview-name">{props?.personalAndCarData?.carData[0]?.car_brand} {props?.personalAndCarData?.carData[0]?.edition}</p>
             <div className="cancelation__confirmation-preview-brand">
-                <BlurPlaceholderImage className="cancelation__confirmation-preview-logo" src={Images.Placeholder} alt="Car Brand" width={24} height={24} />
-                <p className="cancelation__confirmation-preview-detail">Green Motion Rental</p>
-              </div>            
+              <BlurPlaceholderImage className="cancelation__confirmation-preview-logo" src={Images.Placeholder} alt="Car Brand" width={24} height={24} />
+              <p className="cancelation__confirmation-preview-detail">Green Motion Rental</p>
+            </div>
             <div className="cancelation__confirmation-preview-information">
               <div className="cancelation__confirmation-preview-information">
                 <SVGIcon src={Icons.Sun} width={20} height={20} />

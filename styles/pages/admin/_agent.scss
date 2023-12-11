@@ -342,10 +342,18 @@
       border-right: none;
     }
   }
+  
   &__detail-content__info-profile-time{
     display: flex;
+    align-items: center;
     gap: toRem(12);
   }
+
+  &__detail-content__info-profile-date {
+    font-weight: $font-weight-semibold;
+    color: $neutral-primary;
+  }
+
   &__detail-content__info-id,
   &__detail-content__info-gmail{
     font-weight: 400;
@@ -387,6 +395,12 @@
     &--suspend{
       background-color: $warning-main;
       color: $white;
+    
+      &.disabled {
+        pointer-events: none;
+        opacity: 0.5;
+      }
+
       &:hover{
         background-color: $warning-hover;
       }
@@ -394,8 +408,35 @@
     &--danger{
       background-color: $danger-main;
       color: $white;
+
+      &.disabled {
+          pointer-events: none;
+          opacity: 0.5;
+        }
+
       &:hover{
         background-color: $danger-hover;
+      }
+    }
+    &--success {
+      background-color: $success-main;
+      color: $white;
+
+      svg {
+        g#CheckCircle {
+          path:first-child {
+            fill: $success-main !important;
+          }
+        }
+      }
+
+      &.disabled {
+        pointer-events: none;
+        opacity: 0.5;
+      }
+
+      &:hover {
+        background-color: $success-hover;
       }
     }
   }

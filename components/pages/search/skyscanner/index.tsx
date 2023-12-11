@@ -9,6 +9,7 @@ import { useRouter } from 'next/router'
 import { callSkyscannerAPI } from '@/lib/axiosHelper'
 import moment from 'moment'
 import DropdownMenu from '@/components/elements/dropdownMenu'
+import LoadingOverlay from '@/components/loadingOverlay'
 
 interface IProps {
 
@@ -249,7 +250,7 @@ const SearchFlights = (props: IProps) => {
             )}
             <div className="flight-list">
               {loading ? (
-                <div className="text-center">Loading...</div>
+                <LoadingOverlay />
               ) : (!filteredData.length ? (
                 <div className="text-center">Sorry, there aren't any flights that match your filters.</div>
               ) : filteredData

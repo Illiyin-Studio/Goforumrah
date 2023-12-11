@@ -8,22 +8,23 @@ import { Icons } from "@/types/enums"
 import Link from "next/link"
 import { callAPI } from '@/lib/axiosHelper'
 import { useSession } from 'next-auth/react'
+import LoadingOverlay from "@/components/loadingOverlay"
 
-export default function PartnerHotelDetail()  {   
+export default function PartnerHotelDetail() {
   const router = useRouter()
   const { id_hotel } = router.query;
-  
+
   //Retrive Data from API
   const [hotelData, setHotelData] = useState(null);
   const [hotelLoading, setHotelLoading] = useState(true);
-  const [hotelError, setHotelError] = useState(null);   
+  const [hotelError, setHotelError] = useState(null);
 
   // hotel amneties data for edit modal
-  const [hotelAmnetiesToEdit, setHotelAmnetiesToEdit] = useState(null);  
+  const [hotelAmnetiesToEdit, setHotelAmnetiesToEdit] = useState(null);
 
   const fetchHotelData = async () => {
     try {
-      const { status, data, ok, error } = await callAPI('/hotel-amenities/show-v2','POST',{ id_hotel: id_hotel },true);
+      const { status, data, ok, error } = await callAPI('/hotel-amenities/show-v2', 'POST', { id_hotel: id_hotel }, true);
       setHotelData(data);
       setHotelLoading(false);
     } catch (error) {
@@ -31,20 +32,20 @@ export default function PartnerHotelDetail()  {
       setHotelLoading(false);
     }
   };
-  
+
   useEffect(() => {
-    if(!id_hotel) return;
+    if (!id_hotel) return;
     if (hotelData) return;
     fetchHotelData();
   }, [id_hotel]);
-  
-  const onActionForm = async () => {  
+
+  const onActionForm = async () => {
     fetchHotelData();
     window.scrollTo({ top: 0, behavior: 'auto' })
   };
 
   if (hotelLoading) {
-    return <div>Loading...</div>;
+    return <LoadingOverlay />;
   }
 
   if (hotelError) {
@@ -66,52 +67,52 @@ export default function PartnerHotelDetail()  {
     'Spa Tub',
     'View',
   ];
-  
+
   console.log("data : ", hotelData)
   return (
     <Layout>
       <AdminLayout pageTitle="Amenities" enableBack={true}>
-        <div className="admin-partner__detail">      
-          <div className="container">    
+        <div className="admin-partner__detail">
+          <div className="container">
             <form action="#" className="admin-partner__basic">
               {Object.keys(hotelData).map((roomName) => {
                 const rooms = hotelData[roomName];
                 return (
                   <>
-                  <div key={roomName} className="admin-partner__basic-card">      
-                    <p className="admin-partner__basic-card__title">{roomName}</p>
-                    {rooms.map((room, index) => (
-                      <div key={index} className="admin-partner__amenities">
-                        <div className="admin-partner__amenities-header">
-                          <p className="admin-partner__amenities-header-title">{room.room_type}</p>
-                          <button type="button" className="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#facilitesEditModal" onClick={() => openEditModal(room)}>Edit</button>
+                    <div key={roomName} className="admin-partner__basic-card">
+                      <p className="admin-partner__basic-card__title">{roomName}</p>
+                      {rooms.map((room, index) => (
+                        <div key={index} className="admin-partner__amenities">
+                          <div className="admin-partner__amenities-header">
+                            <p className="admin-partner__amenities-header-title">{room.room_type}</p>
+                            <button type="button" className="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#facilitesEditModal" onClick={() => openEditModal(room)}>Edit</button>
+                          </div>
+                          <div className="admin-partner__amenities-list">
+                            {hotelAmenitiesArray.map((name) => {
+                              // Check if the name exists in the amenities of the current room
+                              const available = room.amenities && room.amenities.some(
+                                (amenity) => amenity.amenities_name === name
+                              );
+                              return (
+                                <HotelAmenitiesItem key={name} name={name} available={available}
+                                />
+                              );
+                            })}
+                          </div>
                         </div>
-                        <div className="admin-partner__amenities-list">
-                          {hotelAmenitiesArray.map((name) => {
-                            // Check if the name exists in the amenities of the current room
-                            const available = room.amenities && room.amenities.some(
-                              (amenity) => amenity.amenities_name === name
-                            );
-                            return (
-                              <HotelAmenitiesItem key={name} name={name} available={available}
-                              />
-                            );
-                          })}              
-                        </div>
-                      </div>     
-                    ))}         
-                  </div>     
+                      ))}
+                    </div>
                   </>
                 )
-              })}    
+              })}
               <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
                 <Link href={`/admin/partner/hotel/edit?id_hotel=${id_hotel}`} className="btn btn-lg btn-outline-success">Cancel</Link>
                 <Link href={`/admin/partner/hotel/edit?id_hotel=${id_hotel}`} className="btn btn-lg btn-success">Save</Link>
               </div>
-              <AmnetiesEditModal hotelAmneties={hotelAmnetiesToEdit} onActionForm={onActionForm}/>
+              <AmnetiesEditModal hotelAmneties={hotelAmnetiesToEdit} onActionForm={onActionForm} />
             </form>
           </div>
-        </div>      
+        </div>
       </AdminLayout>
     </Layout>
   )
@@ -123,16 +124,16 @@ interface HotelAmenitiesItemProps {
 }
 
 const HotelAmenitiesItem = (props: HotelAmenitiesItemProps) => {
-  const {name, available} = props
-  return(
+  const { name, available } = props
+  return (
     <label htmlFor={""} className="admin-partner__amenities-item">
       {props.available &&
-        <SVGIcon src={Icons.Check} width={20} height={20} className="admin-partner__amenities-item--available" />      
+        <SVGIcon src={Icons.Check} width={20} height={20} className="admin-partner__amenities-item--available" />
       }
       {!props.available &&
-        <SVGIcon src={Icons.Cancel} width={20} height={20} className="admin-partner__amenities-item--unavailable" />      
+        <SVGIcon src={Icons.Cancel} width={20} height={20} className="admin-partner__amenities-item--unavailable" />
       }
-      <p>{name}</p>      
+      <p>{name}</p>
     </label>
   )
 }
@@ -175,7 +176,7 @@ const AmnetiesEditModal = ({ hotelAmneties, onActionForm }) => {
         ...prevFormData,
         amenities: amenitiesArrayFromData,
       }));
-      
+
       console.log("formData : ", formData)
     }
   }, [hotelAmneties?.amenities]);
@@ -226,13 +227,13 @@ const AmnetiesEditModal = ({ hotelAmneties, onActionForm }) => {
     }
   };
 
-  return(
-    <div className="modal fade" id="facilitesEditModal" tabIndex={-1} aria-labelledby="facilityLabel" aria-hidden="true">      
+  return (
+    <div className="modal fade" id="facilitesEditModal" tabIndex={-1} aria-labelledby="facilityLabel" aria-hidden="true">
       <div className="modal-dialog ">
         <div className="modal-content admin-partner__amenities-modal">
           <div className="admin-partner__amenities-modal__body">
             <h5 className="admin-partner__amenities-modal__header">Edit</h5>
-            <div  className="admin-partner__amenities-modal__content">
+            <div className="admin-partner__amenities-modal__content">
               {hotelAmenitiesArray.map((name) => {
                 // Check if the name exists in the formData amenities
                 const isChecked = formData.amenities.some(
@@ -240,10 +241,10 @@ const AmnetiesEditModal = ({ hotelAmneties, onActionForm }) => {
                 );
 
                 return (
-                  <HotelAmenitiesItemEdit key={name} name={name} inputId={name} inputValue={name} checked={isChecked} onChange={() => handleCheckboxChange(name)}/>
+                  <HotelAmenitiesItemEdit key={name} name={name} inputId={name} inputValue={name} checked={isChecked} onChange={() => handleCheckboxChange(name)} />
                 );
-              })}                       
-            </div>          
+              })}
+            </div>
 
           </div>
           <div className="admin-partner__amenities-modal__footer">
@@ -258,18 +259,18 @@ const AmnetiesEditModal = ({ hotelAmneties, onActionForm }) => {
 
 interface HotelAmenitiesItemEditProps {
   name: string
-  inputId: string  
+  inputId: string
   inputValue: string
   checked: boolean
   onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void
 }
 
 const HotelAmenitiesItemEdit = (props: HotelAmenitiesItemEditProps) => {
-  const {name, inputId, inputValue, checked, onChange } = props
-  return(
-    <label htmlFor={inputId} className="admin-partner__amenities-modal__content-item">      
+  const { name, inputId, inputValue, checked, onChange } = props
+  return (
+    <label htmlFor={inputId} className="admin-partner__amenities-modal__content-item">
       <p>{name}</p>
-      <input type="checkbox" name="hotel-facilities" id={inputId} value={inputValue} checked={checked} onChange={onChange}  className="form-check-input"/>
+      <input type="checkbox" name="hotel-facilities" id={inputId} value={inputValue} checked={checked} onChange={onChange} className="form-check-input" />
     </label>
   )
 }

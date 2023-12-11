@@ -14,6 +14,7 @@ import blogThumbnail1 from '@/assets/images/blog_thumbnail_1.png'
 import { useRouter } from "next/router";
 import useFetch from "@/hooks/useFetch";
 import { callAPI } from "@/lib/axiosHelper";
+import LoadingOverlay from "@/components/loadingOverlay";
 
 export default function PartnerHotel() {
   const times = ['00:00', '00:30', '01:00', '01:30', '02:00', '02:30', '03:00', '03:30', '04:00', '04:30', '05:00', '05:30', '06:00', '06:30', '07:00', '07:30', '08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '12:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30', '22:00', '22:30', '23:00', '23:30']
@@ -117,7 +118,7 @@ export default function PartnerHotel() {
     const parsedDeparture = moment(departure);
     const date = parsedDeparture.format('YYYY-MM-DD');
     const formattedDatetime = `${date} ${time}:00`;
-  
+
     return formattedDatetime
   }
   const onSubmit = async (e) => {
@@ -129,7 +130,7 @@ export default function PartnerHotel() {
       datetime: (departureOnly || pickupTime) ? getDatetime(departureOnly, pickupTime) : moment().format('YYYY-MM-DD HH:mm:ss')
     }
 
-    let newError = {...errorMessage}
+    let newError = { ...errorMessage }
 
     if (image == null || image === '') {
       newError.imageValidation = 'Image Required'
@@ -165,7 +166,7 @@ export default function PartnerHotel() {
 
     if (!hasErrors) {
       const { ok: okStore, error: errorStore } = await callAPI('/blog/store', 'POST', formDataCopy, true)
-      const {ok: okStatus, error: errorStatus} = await callAPI('/blog/update-status', 'POST', {id_blog: formDataCopy.id_blog , status: blogStatus}, true)
+      const { ok: okStatus, error: errorStatus } = await callAPI('/blog/update-status', 'POST', { id_blog: formDataCopy.id_blog, status: blogStatus }, true)
       if (okStore && okStatus) {
         router.push(`/admin/blog`)
         console.log('Blog edited successfully')
@@ -257,7 +258,7 @@ export default function PartnerHotel() {
   }
 
   if (blogLoading && categoryLoading) {
-    return <div className="text-center">Loading...</div>
+    return <LoadingOverlay />
   }
 
   if (blogOk && categoryOk) {
@@ -359,9 +360,9 @@ export default function PartnerHotel() {
                     </div>
                     <div className="admin-blog__edit-footer__buttons">
                       <Link href="#">Preview Post</Link>
-                      <button type="button" onClick={() => {setBlogStatus(0), setDepartureOnly(null), setPickupTime(null)}} className="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#draftModal">Save as Draft</button>
+                      <button type="button" onClick={() => { setBlogStatus(0), setDepartureOnly(null), setPickupTime(null) }} className="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#draftModal">Save as Draft</button>
                       <button type="button" onClick={() => setBlogStatus(1)} className="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#scheduleModal">Schedule</button>
-                      <button type="button" onClick={() => {setBlogStatus(2), setDepartureOnly(null), setPickupTime(null)}} className="btn btn-success" data-bs-toggle="modal" data-bs-target="#postModal">Post</button>
+                      <button type="button" onClick={() => { setBlogStatus(2), setDepartureOnly(null), setPickupTime(null) }} className="btn btn-success" data-bs-toggle="modal" data-bs-target="#postModal">Post</button>
                     </div>
                   </div>
                 </div>

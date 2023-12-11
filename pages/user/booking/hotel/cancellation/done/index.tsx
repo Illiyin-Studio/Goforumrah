@@ -10,21 +10,22 @@ import Footer from '@/components/layout/footer'
 import { BlurPlaceholderImage } from "@/components/elements/images"
 import SVGIcon from '@/components/elements/icons'
 import sheratonHotel from '@/assets/images/hotel_details_imagery_1.png'
+import LoadingOverlay from '@/components/loadingOverlay'
 interface personalAndHotelDataProps {
   personalAndHotelData: any;
 }
 
 export default function Home() {
-  
+
   const { data: session, status } = useSession()
   const router = useRouter()
-  const id_hotel_booking  = router.query.id_booking ?? null;
+  const id_hotel_booking = router.query.id_booking ?? null;
   const idHotelBooking = id_hotel_booking;
   const id_customer = session?.user.id;
   const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled']
   console.log("id_hotel_booking : ", id_hotel_booking)
   console.log("id_customer : ", id_customer)
-  
+
   //Retrive Data from API
   const [personalData, setPersonalData] = useState(null);
   const [personalLoading, setPersonalLoading] = useState(true);
@@ -32,19 +33,19 @@ export default function Home() {
   const [hotelData, setHotelData] = useState(null);
   const [hotelLoading, setHotelLoading] = useState(true);
   const [hotelError, setHotelError] = useState(null);
-  
+
   // Define a state to hold the merged data
   const [personalAndHotelData, setPersonalAndHotelData] = useState(null);
-  
+
   useEffect(() => {
-    if(!id_customer || !id_hotel_booking) return
-  
+    if (!id_customer || !id_hotel_booking) return
+
     // Check if personalData or hotelData is already available
     if (personalData || hotelData) return;
 
     const fetchPersonalData = async () => {
       try {
-        const { status, data, ok, error } = await callAPI('/customer/personal/show','POST',{ id_customer: id_customer },true);
+        const { status, data, ok, error } = await callAPI('/customer/personal/show', 'POST', { id_customer: id_customer }, true);
         setPersonalData(data);
         setPersonalLoading(false);
       } catch (error) {
@@ -55,7 +56,7 @@ export default function Home() {
 
     const fetchHotelData = async () => {
       try {
-        const { status, data, ok, error } = await callAPI('/hotel-booking/detail','POST',{ id_hotel_booking: id_hotel_booking },true);
+        const { status, data, ok, error } = await callAPI('/hotel-booking/detail', 'POST', { id_hotel_booking: id_hotel_booking }, true);
         setHotelData(data);
         setHotelLoading(false);
       } catch (error) {
@@ -84,13 +85,13 @@ export default function Home() {
   }, [personalData, hotelData]);
 
   if (personalLoading || hotelLoading) {
-    return <div>Loading...</div>;
+    return <LoadingOverlay />;
   }
 
   if (personalError || hotelError) {
     return <div>Error Fetching Data</div>;
   }
-  
+
   console.log("data : ", personalAndHotelData)
   return (
     <>
@@ -100,7 +101,7 @@ export default function Home() {
           <BookingHeader />
           <div className="container">
             <div className="search-hotel__wrapper">
-              <div className="cancelation__list">                
+              <div className="cancelation__list">
                 <Done personalAndHotelData={personalAndHotelData} />
               </div>
             </div>
@@ -129,12 +130,12 @@ const BookingHeader = () => {
   )
 }
 
-const Done = ( props : personalAndHotelDataProps ) => {
+const Done = (props: personalAndHotelDataProps) => {
   const personalData = props.personalAndHotelData?.personalData;
   const hotelData = props.personalAndHotelData?.hotelData;
   console.log("personalData : ", personalData)
   console.log("hotelData : ", hotelData)
-  return(
+  return (
     <>
       <div className="cancelation__confirmation">
         <div className="cancelation__confirmation-top">
@@ -149,7 +150,7 @@ const Done = ( props : personalAndHotelDataProps ) => {
             </div>
           </div>
           <div className="cancelation__confirmation-top-buttons">
-            <Link href="/search/hotel/" className="btn btn-lg btn-outline-success">              
+            <Link href="/search/hotel/" className="btn btn-lg btn-outline-success">
               <span>Find another hotel</span>
             </Link>
             <Link href={"/"} className="btn btn-lg btn-success">
@@ -157,7 +158,7 @@ const Done = ( props : personalAndHotelDataProps ) => {
             </Link>
           </div>
         </div>
-        <div className="cancelation__confirmation-separator"></div>        
+        <div className="cancelation__confirmation-separator"></div>
         <div className="cancelation__confirmation-wrapper">
           <div className="cancelation__confirmation-preview-image cancelation__confirmation-preview-image--hotel">
             <BlurPlaceholderImage src={hotelData?.hotel?.hotel_photo[0]?.photo || sheratonHotel} alt="Flight Logo" width={92} height={92} />

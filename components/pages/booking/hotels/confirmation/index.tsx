@@ -15,39 +15,63 @@ interface IProps {
 }
 const BookingConfirmation = (props: IProps) => {
 
+  const pageStyle = `
+    @page {
+        size: A3;
+    }
+
+    @media all {
+        .pagebreak {
+          display: none;
+        }
+      }
+
+    @media print {
+
+    .pagebreak {
+      page-break-before: always;
+    }
+
+    @supports (-webkit-print-color-adjust: exact) {
+      body {
+        -webkit-print-color-adjust: exact;
+      }
+    }
+  }
+  `;
+
   // Handle print
   const componentRef = useRef();
   const handlePrint = useReactToPrint({
     content: () => componentRef.current,
     documentTitle: `${props?.bookingDetailData?.fullname}-${props?.bookingDetailData?.id_hotel_booking}-${props?.data?.property_name} [${props?.data?.id_hotel}]`,
+    pageStyle
   });
 
   const paymentRef = useRef();
   const handlePaymentPrint = useReactToPrint({
     content: () => paymentRef.current,
     documentTitle: `${props?.bookingDetailData?.fullname}-${props?.bookingDetailData?.id_hotel_booking}-${props?.data?.property_name} [${props?.data?.id_hotel}]`,
+    pageStyle
   });
 
-  console.log('Booking Confrimation Page - Data :   ', props.data);
-  console.log('Booking Confrimation Page - Detail :   ', props.bookingDetailData);
-  console.log('Booking Confrimation Page - Payment :   ', props.bookingPaymentData);
+  // console.log('Booking Confrimation Page - Data :   ', props?.data);
+  // console.log('Booking Confrimation Page - Detail :   ', props?.bookingDetailData);
+  // console.log('Booking Confrimation Page - Payment :   ', props?.bookingPaymentData);
 
-  console.log(props)
+  // console.log(props)
 
-  const facilitiesObj = props.data?.hotel_facilities;
-  console.log(facilitiesObj)
-
+  // console.log(facilitiesObj)
+  
   // console.log(Object.keys(props.data.hotel_policies))
   // console.log(Object.keys(props.data.hotel_policies).forEach((key) => {
   //   console.log(key + ": " + props.data.hotel_policies[key]);
   // }))
-
-  console.log(props.data.hotel_policies.cancellation_day);
-
-
+  // console.log(props.data.hotel_policies.cancellation_day);
+  
+  const facilitiesObj = props?.data?.hotel_facilities;
 
   const starRating = props.data.star_rating;
-
   const stars = [];
   for (let i = 1; i <= 5; i++) {
     const starColor = starRating >= i ? "#EECA32" : "#D9E0E4";
@@ -258,14 +282,14 @@ const BookingConfirmation = (props: IProps) => {
                     </div>
                   </div>
                 </div>
-                <div className="booking-hotel__invoice-footer-bottom">
+                {/* <div className="booking-hotel__invoice-footer-bottom">
                   <p>
                     Terms and Conditions apply. Please refer to &nbsp;
                     <Link href={'https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us'}>
                       https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us
                     </Link>
                   </p>
-                </div>
+                </div> */}
               </footer>
 
             </div>
@@ -368,14 +392,14 @@ const BookingConfirmation = (props: IProps) => {
                     </div>
                   </div>
                 </div>
-                <div className="booking-hotel__invoice-footer-bottom">
+                {/* <div className="booking-hotel__invoice-footer-bottom">
                   <p>
                     Terms and Conditions apply. Please refer to &nbsp;
                     <Link href={'https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us'}>
                       https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us
                     </Link>
                   </p>
-                </div>
+                </div> */}
               </footer>
 
             </div>

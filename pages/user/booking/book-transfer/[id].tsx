@@ -12,6 +12,7 @@ import Link from 'next/link'
 import sheratonHotel from '@/assets/images/hotel_details_imagery_1.png'
 import locationMapImage from '@/assets/images/sidemenu_maps.png'
 import { useSession } from 'next-auth/react'
+import LoadingOverlay from '@/components/loadingOverlay'
 
 const BookingCarDetails = (props) => {
   const [isStatusCompleted, setIsStatusCompleted] = useState(true)
@@ -86,7 +87,7 @@ const BookingCarDetails = (props) => {
   }, [personalData, carData]);
 
   if (personalLoading || carLoading) {
-    return <div>Loading...</div>;
+    return <LoadingOverlay />
   }
 
   if (personalError || carError) {

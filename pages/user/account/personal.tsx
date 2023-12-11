@@ -3,6 +3,7 @@ import Navbar from '@/components/layout/navbar'
 import Footer from '@/components/layout/footer'
 import UserLayout from '@/components/user/layout'
 import React, { useEffect, useState } from 'react'
+import Image from 'next/image'
 import Sidebar from '@/components/user/account/sidebar'
 import { callAPI } from '@/lib/axiosHelper'
 import { useSession } from 'next-auth/react'
@@ -15,6 +16,9 @@ import { CountryCode } from 'libphonenumber-js/types'
 import countryLabels from 'react-phone-number-input/locale/en.json'
 import moment from 'moment'
 import LoadingOverlay from '@/components/loadingOverlay/index'
+import SVGIcon from '@/components/elements/icons'
+import { Icons, Images, Services } from '@/types/enums'
+import emptyProfile from '@/assets/images/default_profile_64x64.png'
 
 
 interface PersonalData {
@@ -32,6 +36,7 @@ interface PersonalData {
   address: string
   city: string
   postcode: string
+  profile_photo: string
   soft_delete: number
   created_at: string
   updated_at: string
@@ -63,6 +68,8 @@ const AccountPersonal = () => {
   const [phoneCountry, setPhoneCountry] = useState<string>()
   const [phone, setPhone] = useState<string>()
   const [birth, setBirth] = useState<Date>()
+  const [profileImage, setProfileImage] = useState<any>(null)
+  const [profileImageBase64, setProfileImageBase64] = useState<any>(null)
   const [error, setError] = useState<string>()
   const { register, handleSubmit, reset, formState: { errors, isValid }, getValues, setValue, clearErrors, setError: setFieldError } = useForm({ resolver: yupResolver(schema) })
 
@@ -117,16 +124,32 @@ const AccountPersonal = () => {
     personalData.address && setValue('address', personalData.address)
     personalData.city && setValue('city', personalData.city)
     personalData.postcode && setValue('postcode', personalData.postcode)
+    personalData.profile_photo && setProfileImage(personalData.profile_photo)
   }
 
   useEffect(() => {
     setFormData()
   }, [personalData])
 
+  const handleProfileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+    if (file) {
+        const reader = new FileReader()
+        reader.onloadend = () => {
+          setProfileImage(reader.result as string)
+
+          // Convert the image to base64
+          const base64Image = `data:${file.type};base64,${reader.result?.toString().split(',')[1]}`;
+          setProfileImageBase64(base64Image);
+        }
+        reader.readAsDataURL(file)
+    }
+  }
 
   // Submit and validate whether is valid or invalid
   // We will need more logic because of step method & grouped form
   const onSubmit = async (values) => {
+    console.log(profileImageBase64);
     setError('')
 
     clearErrors(['phone', 'birth'])
@@ -146,7 +169,8 @@ const AccountPersonal = () => {
       gender,
       address,
       city,
-      postcode
+      postcode,
+      profile_photo: profileImageBase64
     }
 
     setLoading(true)
@@ -180,6 +204,20 @@ const AccountPersonal = () => {
                   <p className="manage-account__card-header-desc">You can set your account details</p>
                 </div>
                 <div className="manage-account__form">
+                  <div className="manage-account__form-row manage-account__form-row--profile">
+                    <div className='manage-account__form-profile'>
+                      <img src={profileImage ? profileImage : emptyProfile.src} alt={profileImage} />
+                    </div>
+                    <label htmlFor='change-profile' className="btn btn-sm btn-outline-success">
+                      <SVGIcon src={Icons.Image} className="manage-account__form-profile--icon" width={24} height={24} />
+                      <p>
+                          Change Image
+                      </p>
+                    </label>
+                    <input type="file" id='change-profile' hidden={true}
+                        onChange={handleProfileChange}
+                    />
+                  </div>
                   <div className="manage-account__form-row">
                     <div className="manage-account__form-block">
                       <label htmlFor="personal-title">Title</label>

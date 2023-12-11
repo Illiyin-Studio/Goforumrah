@@ -10,6 +10,7 @@ import { getEnumAsArray } from '@/lib/enumsHelper'
 import useFetch from '@/hooks/useFetch'
 import { HotelCategory } from '@/types/types'
 import { useSession } from 'next-auth/react'
+import LoadingOverlay from "@/components/loadingOverlay"
 
 interface IProps {
 }
@@ -30,11 +31,11 @@ const HotelRegistration = (props: IProps) => {
     <Layout>
       <Navbar showHelp={false} hideAuthButtons={true} />
       {!(status === 'authenticated') ? (
-        <div className='d-flex flex-column align-items-center justify-content-center text-center' style={{ minHeight: 'calc(100vh - 80px)' }}>Loading...</div>
+        <LoadingOverlay />
       ) : (
         <>
           {isCategoriesLoading ? (
-            <div className='d-flex flex-column align-items-center justify-content-center text-center' style={{ minHeight: 'calc(100vh - 80px)' }}>Loading...</div>
+            <LoadingOverlay />
           ) : (
             <div className='hotel-dashboard hotel-dashboard--grey-background hotel-dashboard--remove-height hotel-dashboard__select-category'>
               <div className='hotel-dashboard__select-category-title'>

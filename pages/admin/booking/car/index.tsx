@@ -7,12 +7,14 @@ import { Icons } from "@/types/enums";
 import Link from "next/link";
 import { callAPI } from "@/lib/axiosHelper";
 import moment from "moment";
+import LoadingOverlay from "@/components/loadingOverlay";
 
 export default function BookingHotel() {
   const tabs = {
     All: null,
-    Ongoing: [0, 1],
-    Complete: 2,
+    Ongoing: [0, 1, 2],
+    Suspended: 5,
+    Complete: 6,
     Canceled: [3, 4],
   };
 
@@ -54,14 +56,14 @@ export default function BookingHotel() {
     selectedTab === "All"
       ? dataCarBooking?.data
       : dataCarBooking?.data.filter((item) => {
-          if (selectedTab === "Ongoing") {
-            return tabs[selectedTab].includes(item.status);
-          } else if (selectedTab === "Canceled") {
-            return tabs[selectedTab].includes(item.status);
-          } else {
-            return item.status === tabs[selectedTab];
-          }
-        });
+        if (selectedTab === "Ongoing") {
+          return tabs[selectedTab].includes(item.status);
+        } else if (selectedTab === "Canceled") {
+          return tabs[selectedTab].includes(item.status);
+        } else {
+          return item.status === tabs[selectedTab];
+        }
+      });
 
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
@@ -182,11 +184,7 @@ export default function BookingHotel() {
                   </thead>
                   <tbody>
                     {isLoading && (
-                      <tr>
-                        <td colSpan={8} className="text-center">
-                          Loading...
-                        </td>
-                      </tr>
+                      <LoadingOverlay />
                     )}
                     {!isLoading &&
                       currentItems &&
@@ -221,9 +219,8 @@ export default function BookingHotel() {
                     (_, i) => (
                       <button
                         type="button"
-                        className={`pagination__button ${
-                          currentPage === i + 1 ? "active" : ""
-                        }`}
+                        className={`pagination__button ${currentPage === i + 1 ? "active" : ""
+                          }`}
                         key={i}
                         onClick={() => setCurrentPage(i + 1)}
                       >
@@ -292,11 +289,10 @@ const BookingSummary = () => {
             $ {dataSummary?.total_revenue}
           </p>
           <div
-            className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${
-              dataSummary?.percentage_total_revenue >= 0
-                ? "--success"
-                : "--unsuccessfull"
-            }`}
+            className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${dataSummary?.percentage_total_revenue >= 0
+              ? "--success"
+              : "--unsuccessfull"
+              }`}
           >
             <p className="admin-booking-car__summary-content-recap--text">
               {dataSummary?.percentage_total_revenue}%
@@ -309,11 +305,10 @@ const BookingSummary = () => {
               }
               width={20}
               height={20}
-              className={`${
-                dataSummary?.percentage_total_revenue >= 0
-                  ? "admin-booking-car__summary-header-icon"
-                  : "summary-header-icon--unsuccessfull"
-              }`}
+              className={`${dataSummary?.percentage_total_revenue >= 0
+                ? "admin-booking-car__summary-header-icon"
+                : "summary-header-icon--unsuccessfull"
+                }`}
             />
           </div>
         </div>
@@ -335,11 +330,10 @@ const BookingSummary = () => {
             {dataSummary?.total_booking}
           </p>
           <div
-            className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${
-              dataSummary?.percentage_total_booking >= 0
-                ? "--success"
-                : "--unsuccessfull"
-            }`}
+            className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${dataSummary?.percentage_total_booking >= 0
+              ? "--success"
+              : "--unsuccessfull"
+              }`}
           >
             <p className="admin-booking-car__summary-content-recap--text">
               {dataSummary?.percentage_total_booking}%
@@ -352,11 +346,10 @@ const BookingSummary = () => {
               }
               width={20}
               height={20}
-              className={`${
-                dataSummary?.percentage_total_booking >= 0
-                  ? "admin-booking-car__summary-header-icon"
-                  : "summary-header-icon--unsuccessfull"
-              }`}
+              className={`${dataSummary?.percentage_total_booking >= 0
+                ? "admin-booking-car__summary-header-icon"
+                : "summary-header-icon--unsuccessfull"
+                }`}
             />
           </div>
         </div>
@@ -378,11 +371,10 @@ const BookingSummary = () => {
             {dataSummary?.booking_canceled}
           </p>
           <div
-            className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${
-              dataSummary?.percentage_booking_canceled >= 0
-                ? "--success"
-                : "--unsuccessfull"
-            }`}
+            className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${dataSummary?.percentage_booking_canceled >= 0
+              ? "--success"
+              : "--unsuccessfull"
+              }`}
           >
             <p className="admin-booking-car__summary-content-recap--text">
               {dataSummary?.percentage_booking_canceled}%
@@ -395,11 +387,10 @@ const BookingSummary = () => {
               }
               width={20}
               height={20}
-              className={`${
-                dataSummary?.percentage_booking_canceled >= 0
-                  ? "admin-booking-car__summary-header-icon"
-                  : "summary-header-icon--unsuccessfull"
-              }`}
+              className={`${dataSummary?.percentage_booking_canceled >= 0
+                ? "admin-booking-car__summary-header-icon"
+                : "summary-header-icon--unsuccessfull"
+                }`}
             />
           </div>
         </div>
@@ -421,11 +412,10 @@ const BookingSummary = () => {
             {dataSummary?.booking_complete}
           </p>
           <div
-            className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${
-              dataSummary?.percentage_booking_complete >= 0
-                ? "--success"
-                : "--unsuccessfull"
-            }`}
+            className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${dataSummary?.percentage_booking_complete >= 0
+              ? "--success"
+              : "--unsuccessfull"
+              }`}
           >
             <p className="admin-booking-car__summary-content-recap--text">
               {dataSummary?.percentage_booking_complete}%
@@ -438,11 +428,10 @@ const BookingSummary = () => {
               }
               width={20}
               height={20}
-              className={`${
-                dataSummary?.percentage_booking_complete >= 0
-                  ? "admin-booking-car__summary-header-icon"
-                  : "summary-header-icon--unsuccessfull"
-              }`}
+              className={`${dataSummary?.percentage_booking_complete >= 0
+                ? "admin-booking-car__summary-header-icon"
+                : "summary-header-icon--unsuccessfull"
+                }`}
             />
           </div>
         </div>
@@ -454,6 +443,9 @@ const BookingSummary = () => {
 interface PartnerListProps {
   id_car_booking: number;
   fullname: string;
+  car_brand: string;
+  model: string;
+  edition: string;
   pickup: string;
   pickup_date_time: string;
   dropoff: string;
@@ -466,6 +458,9 @@ const PartnerList = (props: PartnerListProps) => {
   const {
     id_car_booking,
     fullname,
+    car_brand,
+    model,
+    edition,
     pickup,
     pickup_date_time,
     dropoff,
@@ -488,7 +483,7 @@ const PartnerList = (props: PartnerListProps) => {
     <tr className="admin-booking-car__table-list">
       <td>{no}</td>
       <td className="text-start">{fullname}</td>
-      <td>(Waiting response)</td>
+      <td>{car_brand} {model} {edition}</td>
       <td className="text-start">
         <div className="admin-booking-car__table-list--pickup">
           <p>{pickup}</p>
@@ -512,19 +507,9 @@ const PartnerList = (props: PartnerListProps) => {
         </div>
       </td>
       <td>
-        {status === 0 && (
+        {status >= 0 && status <= 2 && (
           <div className="admin-booking-car__table-status admin-booking-car__table-status--waiting">
             Ongoing
-          </div>
-        )}
-        {status === 1 && (
-          <div className="admin-booking-car__table-status admin-booking-car__table-status--waiting">
-            Ongoing
-          </div>
-        )}
-        {status === 2 && (
-          <div className="admin-booking-car__table-status admin-booking-car__table-status--paid">
-            Complete
           </div>
         )}
         {status === 3 && (
@@ -535,6 +520,16 @@ const PartnerList = (props: PartnerListProps) => {
         {status === 4 && (
           <div className="admin-booking-car__table-status admin-booking-car__table-status--canceled">
             Canceled
+          </div>
+        )}
+        {status === 5 && (
+          <div className="admin-booking-car__table-status admin-booking-car__table-status--waiting">
+            Suspended
+          </div>
+        )}
+        {status === 6 && (
+          <div className="admin-booking-car__table-status admin-booking-car__table-status--paid">
+            Complete
           </div>
         )}
       </td>
@@ -554,7 +549,7 @@ const PartnerList = (props: PartnerListProps) => {
           >
             <div className="custom-dropdown-menu__options">
               <Link
-                href={`/admin/booking/car/detail/${id_car_booking}`}
+                href={`/admin/booking/car/${id_car_booking}`}
                 className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
               >
                 <div className="admin-booking-car__dropdown-menu-option-details">

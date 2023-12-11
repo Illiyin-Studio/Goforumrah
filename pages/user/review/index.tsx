@@ -15,6 +15,7 @@ import { BlurPlaceholderImage } from "@/components/elements/images"
 import ReviewStar from '@/assets/images/review-star.svg'
 import CheckCircle from '@/assets/images/icon_check_circle.svg'
 import { fetchData } from 'next-auth/client/_utils'
+import LoadingOverlay from '@/components/loadingOverlay'
 
 
 
@@ -37,7 +38,7 @@ const Pages = () => {
     await Promise.all([
       new Promise(async (resolve, reject) => {
         try {
-          const { ok, data, error } = await callAPI('/hotel-booking/show', 'POST', { id_customer: session.user.id, status: 2,sort: 1 }, true)
+          const { ok, data, error } = await callAPI('/hotel-booking/show', 'POST', { id_customer: session.user.id, sort: 1, checkout: 1 }, true)
 
           if (ok && data) {
             // const updatedData = await Promise.all(data.hotel.map(async (item) => {
@@ -53,7 +54,7 @@ const Pages = () => {
       }),
       new Promise(async (resolve, reject) => {
         try {
-          const { ok, data, error } = await callAPI('/car-business-booking/show-booking', 'POST', { id_customer: session.user.id, status: 2,sort: 1 }, true)
+          const { ok, data, error } = await callAPI('/car-business-booking/show-booking', 'POST', { id_customer: session.user.id, sort: 1, completed: 1 }, true)
 
           if (ok && data) {
             setCarBookings(data)
@@ -82,7 +83,7 @@ const Pages = () => {
   const [nameBooking, setNameBooking] = useState<any | null>(null); // State to store selected booking
   const [imageBooking, setImageBooking] = useState<any | null>(null); // State to store selected booking
 
-  const handleReviewButtonClick = (typeBooking:any, bookingId: any, customerId: any, nameBooking: any, imageBooking: any) => {
+  const handleReviewButtonClick = (typeBooking: any, bookingId: any, customerId: any, nameBooking: any, imageBooking: any) => {
     setTypeBooking(typeBooking)
     setIdBooking(bookingId);
     setIdCustomer(customerId);
@@ -98,7 +99,7 @@ const Pages = () => {
       <Navbar showCurrency={true} />
       <UserLayout activeMenu='review' header={{ title: 'Back', url: '/' }}>
         {loading ? (
-          <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">Loading...</div>
+          <LoadingOverlay />
         ) : (!hotelBookings.length ? (
           <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">You don't have any active booking.</div>
         ) : (
@@ -122,7 +123,7 @@ const Pages = () => {
 interface ManageReviewProps {
   hotelData?: any;
   carData?: any;
-  onReviewButtonClick: (typeBooking:any, idBooking: any, idCustomer: any, nameBooking: any, imageBooking: any) => void; // Callback function
+  onReviewButtonClick: (typeBooking: any, idBooking: any, idCustomer: any, nameBooking: any, imageBooking: any) => void; // Callback function
 }
 const ManageReview = (props: ManageReviewProps) => {
   const { data: session } = useSession()
@@ -239,7 +240,7 @@ const ManageReview = (props: ManageReviewProps) => {
     <div className="manage-review__content-list">
       {managesHotel.map((data, index) => (
         <div key={index} className="manage-review__card">
-          <BlurPlaceholderImage className="manage-review__card-image" src={data.image} alt="Booking Image" width={220} height={220} />
+          <img className="manage-review__card-image" src={data.image} alt="Booking Image" width={220} height={220} />
           <div className="manage-review__card-content">
             <div className="manage-review__card-title">
               <h5 className="manage-review__card-title-name">{data.name}</h5>
@@ -301,7 +302,7 @@ const ManageReview = (props: ManageReviewProps) => {
       ))}
       {managesCar.map((data, index) => (
         <div key={index} className="manage-review__card">
-          <BlurPlaceholderImage className="manage-review__card-image" src={data.image} alt="Booking Image" width={220} height={220} />
+          <img className="manage-review__card-image" src={data.image} alt="Booking Image" width={220} height={220} />
           <div className="manage-review__card-content">
             <div className="manage-review__card-title">
               <h5 className="manage-review__card-title-name">{data.name}</h5>
@@ -411,7 +412,7 @@ interface ReviewModal2Props {
 const ReviewModal2 = (props: ReviewModal2Props) => {
   const { data: session, status } = useSession()
   const router = useRouter()
-  console.log('ReviewModal2 : ',props);
+  console.log('ReviewModal2 : ', props);
 
   //For Text Description
   const [reviewDescription, setReviewDescription] = useState<string | null>(null);
@@ -568,7 +569,7 @@ const ReviewModal2 = (props: ReviewModal2Props) => {
   });
 
   useEffect(() => {
-    if(props.typeBooking === "hotel"){
+    if (props.typeBooking === "hotel") {
       setFormData({
         "id_hotel_review": null,
         "id_customer": props.idCustomer,
@@ -583,8 +584,8 @@ const ReviewModal2 = (props: ReviewModal2Props) => {
         "description": reviewDescription
       });
     }
-    
-    if(props.typeBooking === "book-transfer"){
+
+    if (props.typeBooking === "book-transfer") {
       setFormDataCar({
         "id_car_review": null,
         "id_customer": props.idCustomer,
@@ -606,10 +607,10 @@ const ReviewModal2 = (props: ReviewModal2Props) => {
 
 
   const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-    if(props.typeBooking === "hotel"){
+    if (props.typeBooking === "hotel") {
       console.log("formdata  : ", formData);
       event.preventDefault();
-  
+
       const { status, data, ok, error } = await callAPI('/hotel-review/store', 'POST', formData, true)
       if (ok) {
         console.log("success api handle submit review hotel store   ", status, data, ok, error);
@@ -617,10 +618,10 @@ const ReviewModal2 = (props: ReviewModal2Props) => {
       } else {
         console.log("fail to handle submit post api review hotel store   ", status, data, ok, error);
       }
-    }else if(props.typeBooking === "book-transfer"){
+    } else if (props.typeBooking === "book-transfer") {
       console.log("formdata  : ", formData);
       event.preventDefault();
-  
+
       const { status, data, ok, error } = await callAPI('/car-review/store', 'POST', formDataCar, true)
       if (ok) {
         console.log("success api handle submit review book-transfer store   ", status, data, ok, error);
@@ -628,7 +629,7 @@ const ReviewModal2 = (props: ReviewModal2Props) => {
       } else {
         console.log("fail to handle submit post api review book-transfer store   ", status, data, ok, error);
       }
-    }else{
+    } else {
       return
     }
   };
@@ -659,7 +660,7 @@ const ReviewModal2 = (props: ReviewModal2Props) => {
     if (modalElement) {
       modalElement.addEventListener('show.bs.modal', resetStars);
     }
-  
+
     return () => {
       if (modalElement) {
         modalElement.removeEventListener('show.bs.modal', resetStars);
@@ -910,7 +911,7 @@ const ReviewModal2 = (props: ReviewModal2Props) => {
                     </div>
                   </div>
                 </>
-              ): props.typeBooking === "book-transfer" ? (
+              ) : props.typeBooking === "book-transfer" ? (
                 <>
                   <div className="manage-review__modal-review-question">
                     <span className="manage-review__modal-review-question-title">
@@ -945,7 +946,7 @@ const ReviewModal2 = (props: ReviewModal2Props) => {
                     </div>
                   </div>
                 </>
-              ): null}
+              ) : null}
               <div className="manage-review__modal-review-question">
                 <span className="manage-review__modal-review-question-title">
                   Tell us a litte more

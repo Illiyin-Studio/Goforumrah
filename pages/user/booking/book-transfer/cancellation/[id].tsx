@@ -14,6 +14,7 @@ import ManageCardList from '@/components/pages/manage/manageCard'
 import airlineEmiratesAirways from '@/assets/images/airline_partner_emirates.png'
 import sheratonHotel from '@/assets/images/hotel_details_imagery_1.png'
 import carMarcedesBenz from '@/assets/images/search_transfer_car_image.png'
+import LoadingOverlay from '@/components/loadingOverlay'
 
 type WizardStep = 'reason' | 'confirm'
 interface IProps {
@@ -51,7 +52,7 @@ const Home = (props) => {
   // Define a state to hold the merged data
   const [personalAndCarData, setPersonalAndCarData] = useState(null);
 
-  
+
   useEffect(() => {
     if (!idCustomer || !idCarBooking) return
 
@@ -100,7 +101,7 @@ const Home = (props) => {
   }, [personalData, carData]);
 
   if (personalLoading || carLoading) {
-    return <div>Loading...</div>;
+    return <LoadingOverlay />
   }
 
   if (personalError || carError) {
@@ -162,12 +163,12 @@ const Home = (props) => {
           <div className="search-hotel__wrapper">
             <div className="cancelation__list">
               {activeStep === 'reason' && <Reason personalAndCarData={personalAndCarData} handleNextStep={handleNextStep} onReasonCancellationChange={handleReasonCancellationChange} idCarBooking={idCarBooking} />}
-              {activeStep === 'confirm' && <Confirm personalAndCarData={personalAndCarData} handleNextStep={handleNextStep} idCarBooking={idCarBooking}/>}
+              {activeStep === 'confirm' && <Confirm personalAndCarData={personalAndCarData} handleNextStep={handleNextStep} idCarBooking={idCarBooking} />}
             </div>
           </div>
         </UserLayout>
         <Footer />
-        {activeStep === 'confirm' && <ConfirmModal personalAndCarData={personalAndCarData} reasonCancellation={reasonCancellation} idCarBooking={idCarBooking}/>}
+        {activeStep === 'confirm' && <ConfirmModal personalAndCarData={personalAndCarData} reasonCancellation={reasonCancellation} idCarBooking={idCarBooking} />}
       </Layout>
     </>
   )
@@ -184,7 +185,7 @@ const Reason = (props) => {
     props.onReasonCancellationChange(selectedReason); // Call the callback function
   };
 
-  return(
+  return (
     <>
       <div className="cancelation__card cancelation__reason">
         <div className="cancelation__card-header">
@@ -194,33 +195,33 @@ const Reason = (props) => {
         <div>
           <label className="cancelation__reason-option form-check" htmlFor="cancelReasonFlight">
             <p className="form-check-label">Changing the rental schedule</p>
-            <input type="radio" name="cancelReason" id="cancelReasonFlight" className="form-check-input cancelation__reason-input" defaultChecked  value={"Changing the rental schedule"}
+            <input type="radio" name="cancelReason" id="cancelReasonFlight" className="form-check-input cancelation__reason-input" defaultChecked value={"Changing the rental schedule"}
               checked={selectedReason === "Changing the rental schedule"}
-              onChange={handleReasonChange}/>
+              onChange={handleReasonChange} />
           </label>
           <label className="cancelation__reason-option form-check" htmlFor="cancelReasonVirus">
             <p className="form-check-label">Want to change to a bigger car</p>
             <input type="radio" name="cancelReason" id="cancelReasonVirus" className="form-check-input cancelation__reason-input" value={"Want to change to a bigger car"}
               checked={selectedReason === "Want to change to a bigger car"}
-              onChange={handleReasonChange}/>
+              onChange={handleReasonChange} />
           </label>
           <label className="cancelation__reason-option form-check" htmlFor="cancelReasonAccidental">
             <p className="form-check-label">Accidentally placed an order</p>
             <input type="radio" name="cancelReason" id="cancelReasonAccidental" className="form-check-input cancelation__reason-input" value={"Accidentally placed an order"}
               checked={selectedReason === "Accidentally placed an order"}
-              onChange={handleReasonChange}/>
+              onChange={handleReasonChange} />
           </label>
           <label className="cancelation__reason-option form-check" htmlFor="cancelReasonDate">
             <p className="form-check-label">Wrong date</p>
             <input type="radio" name="cancelReason" id="cancelReasonDate" className="form-check-input cancelation__reason-input" value={"Wrong date"}
               checked={selectedReason === "Wrong date"}
-              onChange={handleReasonChange}/>
+              onChange={handleReasonChange} />
           </label>
           <label className="cancelation__reason-option form-check" htmlFor="cancelReasonPersonal">
             <p className="form-check-label">Personal reasons</p>
             <input type="radio" name="cancelReason" id="cancelReasonPersonal" className="form-check-input cancelation__reason-input" value={"Personal reasons"}
               checked={selectedReason === "Personal reasons"}
-              onChange={handleReasonChange}/>
+              onChange={handleReasonChange} />
           </label>
         </div>
         <div className="cancelation__card-footer">
@@ -237,7 +238,7 @@ const Reason = (props) => {
 const Confirm = (props) => {
   const personalData = props.personalAndCarData?.personalData;
   const carData = props.personalAndCarData?.carData;
-  return(
+  return (
     <>
       <div className="cancelation__card cancelation__reason">
         <div className="cancelation__card-header">
@@ -248,7 +249,7 @@ const Confirm = (props) => {
           <p className="cancelation__confirm-title">Car preview</p>
           <div className="cancelation__confirm-wrapper">
             <div className="cancelation__confirm-preview-image cancelation__confirm-preview-image--hotel">
-              <BlurPlaceholderImage  src={carMarcedesBenz} alt="Flight Logo" width={128} height={100} />
+              <BlurPlaceholderImage src={carMarcedesBenz} alt="Flight Logo" width={128} height={100} />
             </div>
             <div className="cancelation__confirm-preview-text">
               <p className="cancelation__confirm-preview-name">{props.personalAndCarData?.carData[0]?.car_brand} {props.personalAndCarData?.carData[0]?.edition}</p>
@@ -268,7 +269,7 @@ const Confirm = (props) => {
                 </div>
               </div>
             </div>
-            <button className="cancelation__confirm-preview-button">Free cancellation</button>            
+            <button className="cancelation__confirm-preview-button">Free cancellation</button>
           </div>
         </div>
         <div className="cancelation__confirm-bill cancelation__confirm-bill--text">
@@ -319,7 +320,7 @@ const ConfirmModal = (props) => {
       console.log("fail to handle submit post api cancel booking store   ", status, data, ok, error);
     }
   };
-  return(
+  return (
     <>
       <div className="modal fade" id="confirmationModal" tabIndex={-1} aria-labelledby="confirmationModalLabel" aria-hidden="true">
         <div className="modal-dialog cancelation__modal">
@@ -336,7 +337,7 @@ const ConfirmModal = (props) => {
             <div className="cancelation__modal-footer">
               <button data-bs-dismiss="modal" className="btn btn-lg btn-outline-secondary cancelation__modal-button">Cancel</button>
               <button className="btn btn-lg btn-success cancelation__modal-button" data-bs-dismiss="modal" onClick={handleSubmit}>Request to cancel</button>
-            </div>      
+            </div>
           </div>
         </div>
       </div>

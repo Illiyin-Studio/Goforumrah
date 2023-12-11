@@ -18,7 +18,11 @@ const Sidebar = ({ activeMenu, data }: IProps) => {
     <div className="user-layout-sidebar">
       <div className="profile-card">
         <div className="profile-card__icon-wrapper">
-          <SVGIcon src={Icons.User} width={20} height={20} />
+          {profile?.profile_photo ? (
+            <img className="profile-card__icon" src={profile?.profile_photo} width={20} height={20} />
+          ) : (
+            <SVGIcon src={Icons.User} width={20} height={20} />
+          )}
         </div>
         <div className="profile-card__name">{profile?.fullname || ''}</div>
         <div className="profile-card__email">{profile?.email || data?.user.email || ''}</div>

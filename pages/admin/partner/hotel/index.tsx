@@ -16,6 +16,8 @@ import { callAPI } from "@/lib/axiosHelper"
 import React, { useRef } from "react";
 import axios from 'axios';
 import { number } from "yup"
+import LoadingOverlay from "@/components/loadingOverlay"
+
 
 
 export default function PartnerHotel() {
@@ -78,7 +80,7 @@ export default function PartnerHotel() {
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
   const [dataHotel, setDataHotel] = useState(null);
-  const [filterPage, setfilterPage] = useState(1); // 1 = today, 2 = this week, 3 = this Month, 4 = this year
+  const [filterPage, setfilterPage] = useState(4); // 1 = today, 2 = this week, 3 = this Month, 4 = this year
   const filterString = ['Today', 'This Week', 'This Month', 'This Year'];
   const [search, setSearch] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -180,7 +182,7 @@ export default function PartnerHotel() {
 
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <LoadingOverlay />;
   }
 
   if (error) {
@@ -202,7 +204,14 @@ export default function PartnerHotel() {
           <div className="admin-partner">
             <PartnerSummary />
             <div className="admin-partner__wrapper">
-              <div className="custom-dropdown">
+              <div className="admin-partner__table-option">
+                <label className="admin-partner__table-option-details" data-bs-toggle="modal" data-bs-target="#export-modal">
+                  <SVGIcon src={Icons.File} width={20} height={20} className="" />
+                  <p>Import</p>
+
+                </label>
+              </div>
+              {/* <div className="custom-dropdown">
                 <div onClick={handleExportShow} className="custom-dropdown-toggle admin-partner__table-dropdown--hotel">
                   <SVGIcon src={Icons.More} width={20} height={20} className="" />
                 </div>
@@ -216,7 +225,7 @@ export default function PartnerHotel() {
                     </label>
                   </div>
                 </DropdownMenu>
-              </div>
+              </div> */}
               <div className="admin-partner__header">
                 <div className="admin-partner__header-split">
                   <div className="admin-partner__header-tab-menu">
@@ -304,7 +313,20 @@ export default function PartnerHotel() {
                 >
                   <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
                 </button>
-                {Array.from({ length: totalPages }, (_, i) => (
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((number) => {
+                  const isCloseToCurrent = number >= currentPage - 2 && number <= currentPage + 2
+                  const hasMoreOnLeft = number !== 1 && number === currentPage - 3
+                  const hasMoreOnRight = number !== totalPages && number === currentPage + 3
+                  const isFirst = number === 1
+                  const isLast = number === totalPages
+
+                  const isVisible = isCloseToCurrent || hasMoreOnLeft || hasMoreOnRight || isFirst || isLast
+
+                  return isVisible && (
+                    <button key={number} onClick={() => !(hasMoreOnLeft || hasMoreOnRight) && setCurrentPage(number)} type="button" className={`pagination__button ${number === currentPage ? 'active' : ''}`} style={{ cursor: hasMoreOnLeft || hasMoreOnRight ? 'default' : 'pointer' }}>{(hasMoreOnLeft || hasMoreOnRight) ? '...' : number}</button>
+                  )
+                })}
+                {/* {Array.from({ length: totalPages }, (_, i) => (
                   <button
                     key={i}
                     type="button"
@@ -313,7 +335,7 @@ export default function PartnerHotel() {
                   >
                     {i + 1}
                   </button>
-                ))}
+                ))} */}
                 <button
                   type="button"
                   className="pagination__button pagination__button--arrow"

@@ -125,6 +125,46 @@ export default function Page({
     setLoading(false)
   }
 
+  const [paymentData, setPaymentData] = useState(
+    {
+      "card_name": "",
+      "card_number": "",
+      "card_type": "",
+      "expired_date": "",
+      "cvv": ""
+    }
+  )
+  const id_customer = session?.user?.id
+
+  useEffect(() => {
+    const getDataPayment = async () => {
+      try {
+        const {data, error, ok} = await callAPI('/customer/payment/show', 'POST', {id_customer: id_customer}, true)
+        if (error) {
+          console.log(error);
+        }
+        if (ok && data) {
+          setPaymentData(data)
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    }
+    if (id_customer) {
+      getDataPayment()
+    }
+  }, [id_customer])
+
+  const {card_name, card_number, card_type, expired_date, cvv} = paymentData
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setPaymentData({
+      ...paymentData,
+      [name]: value
+    });
+  };
+
   return (
     <Layout>
       <Navbar showCurrency={true} />
@@ -154,31 +194,31 @@ export default function Page({
                   <div className="booking-hotel__payment">
                     <div className="booking-hotel__payment-block w-100">
                       <label htmlFor="payment-cardHolder">Cardholder's Name</label>
-                      <input type="text" name="payment-cardHolder" id="payment-cardHolder" placeholder="Enter Cardholder name" />
+                      <input type="text" value={card_name} onChange={handleInputChange} name="card_name" id="payment-cardHolder" placeholder="Enter Cardholder name"/>
                     </div>
                     <div className="booking-hotel__payment-block w-100">
                       <label htmlFor="payment-cardNumber">Card number</label>
-                      <input type="number" name="payment-cardNumber" id="payment-cardNumber" placeholder="0000 0000 0000 0000" />
+                      <input type="text" value={card_number} onChange={handleInputChange} name="card_number" id="payment-cardNumber" placeholder="0000 0000 0000 0000" />
                     </div>
                     <div className="booking-hotel__payment-block w-100">
                       <label htmlFor="payment-cardType">Payment Type</label>
-                      <select name="payment-cardType" id="payment-cardType" placeholder="Select your card type">
-                        <option value="asia">Credit Card</option>
-                        <option value="europe">Debit Card</option>
-                        <option value="rusia">Regular Bank</option>
+                      <select name="card_type" onChange={handleInputChange} id="payment-cardType" placeholder="Select your card type">
+                        <option value="asia" selected={card_type === 'Credit Card'}>Credit Card</option>
+                        <option value="europe" selected={card_type === 'Debit Card'}>Debit Card</option>
+                        <option value="rusia" selected={card_type === 'Regular Bank'}>Regular Bank</option>
                       </select>
                     </div>
                     <div className="booking-hotel__payment-row w-100">
                       <div className="booking-hotel__payment-block w-100">
                         <label htmlFor="payment-expiryDate">Expiry Date</label>
                         <div className="booking-hotel__payment-input">
-                          <input type="text" name="payment-expiryDate" id="payment-expiryDate" placeholder="MM / YY" />
+                          <input type="text" value={expired_date} onChange={handleInputChange} name="expired_date" id="payment-expiryDate" placeholder="MM / YY" />
                           <SVGIcon className="booking-hotel__payment-input--icon" src={Icons.Calendar} width={20} height={20} />
                         </div>
                       </div>
                       <div className="booking-hotel__payment-block w-100">
                         <label htmlFor="payment-cvv">CVV/CVC</label>
-                        <input type="number" name="payment-cvv" id="payment-cvv" placeholder="000" />
+                        <input type="number" value={cvv} onChange={handleInputChange} name="cvv" id="payment-cvv" placeholder="000" />
                       </div>
                     </div>
 
