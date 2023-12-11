@@ -130,6 +130,7 @@ export default function Page({
 
   const pageCounts = Math.ceil(filteredReviews.length / reviewsPerPage)
 
+  const calculateHalfIndex = (array) => Math.ceil(array.length / 2);
 
   return (
     <Layout>
@@ -173,6 +174,7 @@ export default function Page({
                 <h3>{data.package_name}</h3>
 
                 {/* // TODO: Implement this section when the data is available */}
+                <p className="text-danger fw-bold">Rating</p>
                 {/* <div className="tour-details__summary-left-stars">
                   <SVGIcon src={Icons.Star} width={32} height={32} color="#EECA32" />
                   <SVGIcon src={Icons.Star} width={32} height={32} color="#EECA32" />
@@ -210,10 +212,11 @@ export default function Page({
                     <div className="tour-details__reviews-header">
                       <p className="">Reviews</p>
                       {/* // TODO: Implement this section when the data is available */}
-                      {/* <div className="tour-details__reviews-header-overall">
+                      <p className="text-danger fw-bold">Rating & info</p>
+                      <div className="tour-details__reviews-header-overall">
                         <div className="tour-details__reviews-header-chips">4.9</div>
                         <p className="">Good</p>
-                      </div> */}
+                      </div>
                     </div>
                     <div className="tour-details__reviews-row">
                       {data.tour_review.slice(0, 2).map(({ star, description, profile_photo, fullname, address }, index) => (
@@ -232,6 +235,7 @@ export default function Page({
                               <p>{fullname || 'Anonymous'}</p>
                               <div className="tour-details__reviews-review-customer--location">
                                 {/* // TODO: Implement this section when the data is available */}
+                                <p className="text-danger fw-bold">Flag Region</p>
                                 {/* <SVGIcon src={Icons.countryFlagIndonesia} width={16} height={16} /> */}
 
                                 {!!address && (
@@ -313,26 +317,26 @@ export default function Page({
                                   <p className="tour-details__special-location-desc">{city}</p>
                                 </div>
 
-                                {/* // TODO: Implement this section when the data is available */}
-                                {/* <div className="tour-details__special-location-row">
+                                <div className="tour-details__special-location-row">
                                   <div className="tour-details__special-location-block">
                                     <div className="tour-details__special-location-block-left">
-                                      <ul className="tour-details__special-location-block-item">
-                                        <li className="tour-details__special-location-block-item">Sharaza Riyadh</li>
+                                      {plan_location.slice(0, calculateHalfIndex(plan_location)).map(({location}, planLocationIndex) => (
+                                      <ul className="tour-details__special-location-block-item" key={planLocationIndex}>
+                                        <li className="tour-details__special-location-block-item">{location}</li>
                                       </ul>
-                                      <ul className="tour-details__special-location-block-item">
-                                        <li className="tour-details__special-location-block-item">Rosh Rayhan by Rotana</li>
-                                      </ul>
+                                      ))}
                                     </div>
                                   </div>
                                   <div className="tour-details__special-location-block">
                                     <div className="tour-details__special-location-block-right">
-                                      <ul className="tour-details__special-location-block-item">
-                                        <li className="tour-details__special-location-block-item">Four Point by Sheraton Riyadh Khaldia</li>
+                                    {plan_location.slice(calculateHalfIndex(plan_location)).map(({location}, planLocationIndex) => (
+                                      <ul className="tour-details__special-location-block-item" key={planLocationIndex}>
+                                        <li className="tour-details__special-location-block-item">{location}</li>
                                       </ul>
+                                      ))}
                                     </div>
                                   </div>
-                                </div> */}
+                                </div>
                               </div>
                             ))}
 
@@ -351,7 +355,6 @@ export default function Page({
                 )}
 
                 {!!data.tour_facilities.length && (
-                  //? Assuming that include_status 1 is "included" and 2 is "not included" cause it's not explained in the API docs
                   <>
                     <div className="tour-details__facility">
                       <h4>Facilities</h4>
@@ -377,7 +380,7 @@ export default function Page({
                             <div className="tour-details__facility-content">
                               <p className="tour-details__facility-content-title">Not Included</p>
                               <div className="tour-details__facility-content-item-wrapper">
-                                {data.tour_facilities.filter(({ include_status }) => include_status === 1).map(({ facility_name }, index) => (
+                                {data.tour_facilities.filter(({ include_status }) => include_status === 2).map(({ facility_name }, index) => (
                                   <div key={`not-included-facility-${index}`} className="tour-details__facility-content-item">
                                     <SVGIcon className="tour-details__facility-content-item-icon" src={Icons.Check} width={20} height={20} />
                                     <p className="tour-details__facility-content-item-desc">{facility_name}</p>
@@ -400,6 +403,7 @@ export default function Page({
                     <div className="tour-details__guest-header">
                       <div className="tour-details__guest-header-rating">
                         {/* // TODO: Implement this section when the data is available */}
+                        <p className="text-danger fw-bold">Rating & Info</p>
                         {/* <div className="tour-details__guest-header-chips">4.9</div>
                         <p className="tour-details__guest-header-overall">Good</p>
                         <div className="tour-details__guest-header-dots"></div> */}
