@@ -263,10 +263,12 @@ export default function Page({
                   <>
                     <div className="tour-details__detail-plan">
                       <h4>Detail Plan</h4>
-                      <div className="tour-details__detail-plan-wrapper">
-                        {data.tour_plans.map(({ plan_location }, index) => (index < 2 || (index >= 2 && isShowMorePlanDetails)) && (
-                          <Fragment key={`tour-plan-details-${index}`}>
-                            {!!plan_location.length && plan_location.map(({ order_day, location, location_activity }, index) => (
+                      {!isShowMorePlanDetails ? <>
+
+                        <div className="tour-details__detail-plan-wrapper">
+                          <Fragment>
+                            <h6 className='mt-5'>Plan {data.tour_plans[0].type_plan}</h6>
+                            {data.tour_plans[0].plan_location.map(({ order_day, location, location_activity }, index) => (
                               <div key={`plan-details-${index}`} className="tour-details__detail-plan-content-wrapper">
                                 <div className="tour-details__detail-plan-content">
                                   <div className="tour-details__detail-plan-content-line-left"></div>
@@ -283,11 +285,39 @@ export default function Page({
                               </div>
                             ))}
                           </Fragment>
-                        ))}
-                        {data.tour_plans.length > 2 && (
-                          <Link onClick={() => setIsShowMorePlanDetails(!isShowMorePlanDetails)} href="#" className="tour-details__detail-plan-link">{isShowMorePlanDetails ? 'Show less plan' : 'Show more plan'}</Link>
-                        )}
-                      </div>
+
+                          {data.tour_plans.length >= 2 && (
+                            <Link onClick={() => setIsShowMorePlanDetails(!isShowMorePlanDetails)} href="#" className="tour-details__detail-plan-link">{isShowMorePlanDetails ? 'Show less plan' : 'Show more plan'}</Link>
+                          )}
+                        </div>
+                      </> : <>
+                        <div className="tour-details__detail-plan-wrapper">
+                          {data.tour_plans.map(({ plan_location, type_plan }, index) => (index < 2 || (index >= 2 && isShowMorePlanDetails)) && (
+                            <Fragment key={`tour-plan-details-${index}`}>
+                              <h6 className='mt-5'>Plan {type_plan}</h6>
+                              {!!plan_location.length && plan_location.map(({ order_day, location, location_activity }, index) => (
+                                <div key={`plan-details-${index}`} className="tour-details__detail-plan-content-wrapper">
+                                  <div className="tour-details__detail-plan-content">
+                                    <div className="tour-details__detail-plan-content-line-left"></div>
+                                    <div className="tour-details__detail-plan-content-title-wrapper">
+                                      <p className="tour-details__detail-plan-content-title">Day {order_day}</p>
+                                      <div className="tour-details__detail-plan-content-desc">{location}</div>
+                                    </div>
+                                    <div className="tour-details__detail-plan-content-item-wrapper">
+                                      <div className="tour-details__detail-plan-content-item">
+                                        <p className="tour-details__detail-plan-content-item-desc">{location_activity}</p>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                            </Fragment>
+                          ))}
+                          {data.tour_plans.length >= 2 && (
+                            <Link onClick={() => setIsShowMorePlanDetails(!isShowMorePlanDetails)} href="#" className="tour-details__detail-plan-link">{isShowMorePlanDetails ? 'Show less plan' : 'Show more plan'}</Link>
+                          )}
+                        </div>
+                      </>}
                     </div>
                     <div className="search-tour-package__sidemenu-separator"></div>
                   </>
@@ -297,10 +327,10 @@ export default function Page({
                 {!!data.tour_plans.length && (
                   <>
                     <div className="tour-details__tours-plan">
+                      <h4>Tour Plan</h4>
                       {data.tour_plans.map(({ type_plan, plan_name, price, plan_location }, index) => (
                         <div key={`tour-plan-${index}`} className="tour-details__card-wrapper">
                           <div className="tour-details__card-heading-wrapper">
-                            <h4>Tour Plan</h4>
                             <a className="tour-details__card collapsed" data-bs-toggle="collapse" href={`#tour-plan-accord-${index}`} role="button" aria-expanded="false" aria-controls={`tour-plan-accord-${index}`}>
                               <div className="tour-details__card-header-wrapper">
                                 <div>Plan {type_plan}</div>&nbsp;
@@ -320,19 +350,19 @@ export default function Page({
                                 <div className="tour-details__special-location-row">
                                   <div className="tour-details__special-location-block">
                                     <div className="tour-details__special-location-block-left">
-                                      {plan_location.slice(0, calculateHalfIndex(plan_location)).map(({location}, planLocationIndex) => (
-                                      <ul className="tour-details__special-location-block-item" key={planLocationIndex}>
-                                        <li className="tour-details__special-location-block-item">{location}</li>
-                                      </ul>
+                                      {plan_location.slice(0, calculateHalfIndex(plan_location)).map(({ location }, planLocationIndex) => (
+                                        <ul className="tour-details__special-location-block-item" key={planLocationIndex}>
+                                          <li className="tour-details__special-location-block-item">{location}</li>
+                                        </ul>
                                       ))}
                                     </div>
                                   </div>
                                   <div className="tour-details__special-location-block">
                                     <div className="tour-details__special-location-block-right">
-                                    {plan_location.slice(calculateHalfIndex(plan_location)).map(({location}, planLocationIndex) => (
-                                      <ul className="tour-details__special-location-block-item" key={planLocationIndex}>
-                                        <li className="tour-details__special-location-block-item">{location}</li>
-                                      </ul>
+                                      {plan_location.slice(calculateHalfIndex(plan_location)).map(({ location }, planLocationIndex) => (
+                                        <ul className="tour-details__special-location-block-item" key={planLocationIndex}>
+                                          <li className="tour-details__special-location-block-item">{location}</li>
+                                        </ul>
                                       ))}
                                     </div>
                                   </div>
@@ -481,7 +511,7 @@ export default function Page({
               </div>
 
               {/* // TODO: Continue this section for booking flow */}
-              <TourDetailBookingSummary />
+              <TourDetailBookingSummary data={data} />
             </div>
           </div>
         </div>
@@ -504,48 +534,75 @@ const TourTopNav = () => {
   )
 }
 
-const TourDetailBookingSummary = () => {
+const TourDetailBookingSummary = ({ data }) => {
+  console.log(data);
+  const [idTourPlan, setIdTourPlan] = useState<number>(1)
+  const [expiryDate, setExpiryDate] = useState<string>('')
+  const [ticket, setTicket] = useState<number>(1)
+
+  const onSubmit = async (e) => {
+    e.preventDefault()
+    const formData = {
+      id_tour_package: data.id_tour_package,
+      id_tour_plane: idTourPlan,
+      fullname: "Solikin Keren",
+      firstname: "Solikin",
+      lastname: "Keren",
+      phone_number: 12345678,
+      email_address: "solikinkeren@gmail.com",
+      region: "Arab",
+      special_requirement: "Don't stop on the road",
+      start_data: expiryDate,
+      number_of_tickets: ticket
+    }
+
+    console.log(formData);
+
+  }
+
   return (
-    <div className="tour-booking-details__summary">
-      <div className="tour-booking-details__summary-title">Booking Details</div>
-      <div className="tour-booking-details__ticket-block">
-        <label className="tour-booking-details__ticket-block" htmlFor="tour-package">Choose Package</label>
-        <select name="tour-plan" id="tour-plan" placeholder="Select your plan">
-          <option value="asia">Plan A</option>
-          <option value="europe">Plan B</option>
-          <option value="rusia">Plan C</option>
-        </select>
-      </div>
-      <div className="tour-booking-details__ticket-block">
-        <label htmlFor="payment-expiryDate">Expiry Date</label>
-        <div className="tour-booking-details__payment-input">
-          <input type="text" name="payment-expiryDate" id="payment-expiryDate" placeholder="MM / DD / YYYY" />
-          <SVGIcon className="tour-booking-details__payment-input--icon" src={Icons.Calendar} width={20} height={20} />
+    <form onSubmit={onSubmit}>
+      <div className="tour-booking-details__summary">
+        <div className="tour-booking-details__summary-title">Booking Details</div>
+        <div className="tour-booking-details__ticket-block">
+          <label className="tour-booking-details__ticket-block" htmlFor="tour-package">Choose Package</label>
+          <select value={idTourPlan} onChange={(e) => setIdTourPlan(Number(e.target.value))} name="tour-plan" id="tour-plan" placeholder="Select your plan">
+            {data.tour_plans.map(({ type_plan, id_tour_plan }, index) => (
+              <option value={id_tour_plan} key={index}>Plan {type_plan}</option>
+            ))}
+          </select>
         </div>
-      </div>
-      <div className="tour-booking-details__ticket-block">
-        <label htmlFor="contact-ticket">How many ticket ?</label>
-        <div className="tour-booking-details__ticket-wrapper">
-          <div className="tour-booking-details__ticket-adult">Adult (Age 1-80)</div>
-          <div className="tour-booking-details__ticket-amount">
-            <Link href="#" className="tour-booking-details__ticket-amount-btn-gray">
-              <SVGIcon src={Icons.Minus} width={16} height={16} />
-            </Link>
-            <div className="tour-booking-details__ticket-amount">1</div>
-            <Link href="#" className="tour-booking-details__ticket-amount-btn-green">
-              <SVGIcon src={Icons.Plus} width={16} height={16} />
-            </Link>
+        <div className="tour-booking-details__ticket-block">
+          <label htmlFor="payment-expiryDate">Expiry Date</label>
+          <div className="tour-booking-details__payment-input">
+            <input type="date" value={expiryDate} onChange={(e) => setExpiryDate(e.target.value)} name="payment-expiryDate" id="payment-expiryDate" placeholder="MM / DD / YYYY" />
+            <SVGIcon className="tour-booking-details__payment-input--icon" src={Icons.Calendar} width={20} height={20} />
           </div>
         </div>
-      </div>
-      <div className="tour-booking-details__summary-separator"></div>
-      <div className="tour-booking-details__summary-total">
-        <div className="tour-booking-details__summary-total-title">Total</div>
-        <div className="tour-booking-details__summary-total-price">
-          <div className="tour-booking-details__summary-total-price--text">$ 305.00</div>
+        <div className="tour-booking-details__ticket-block">
+          <label htmlFor="contact-ticket">How many ticket ?</label>
+          <div className="tour-booking-details__ticket-wrapper">
+            <div className="tour-booking-details__ticket-adult">Adult (Age 1-80)</div>
+            <div className="tour-booking-details__ticket-amount">
+              <button onClick={() => setTicket(ticket - 1)} disabled={ticket <= 1} className={`tour-booking-details__ticket-amount-btn-${ticket <= 1 ? 'gray' : 'green'}`}>
+                <SVGIcon src={Icons.Minus} width={16} height={16} />
+              </button>
+              <div className="tour-booking-details__ticket-amount">{ticket}</div>
+              <button onClick={() => setTicket(ticket + 1)} className="tour-booking-details__ticket-amount-btn-green">
+                <SVGIcon src={Icons.Plus} width={16} height={16} />
+              </button>
+            </div>
+          </div>
         </div>
+        <div className="tour-booking-details__summary-separator"></div>
+        <div className="tour-booking-details__summary-total">
+          <div className="tour-booking-details__summary-total-title">Total</div>
+          <div className="tour-booking-details__summary-total-price">
+            <div className="tour-booking-details__summary-total-price--text">$ 305.00</div>
+          </div>
+        </div>
+        <button type='submit' className="btn btn-success tour-booking-details__summary-button">Book</button>
       </div>
-      <Link href="/booking/tour-package" className="btn btn-success tour-booking-details__summary-button">Book</Link>
-    </div>
+    </form>
   )
 }
