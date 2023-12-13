@@ -167,11 +167,27 @@ export default function PartnerHotelDetail() {
                                 </div>
                               </div>
                               <div className="admin-partner__photos-list">
-                                {room.hotel_layout_photo?.slice(0, 5).map((photo, photoIndex) => {
-                                  return (
-                                    <HotelLayoutPhotos photos={photo?.photo || ''} remove={room.remove} key={photoIndex} onRemoveClick={() => addToFormDataPhotosDelete(photo.id_hotel_layout_photo)} />
-                                  )
-                                }
+                                {room.hotel_layout_photo && room.hotel_layout_photo.length > 0 ? (
+                                  room.hotel_layout_photo.slice(0, 5).map((photo, photoIndex) => (
+                                    <HotelLayoutPhotos
+                                      photos={photo?.photo || ''}
+                                      remove={room.remove}
+                                      key={photoIndex}
+                                      onRemoveClick={() => addToFormDataPhotosDelete(photo.id_hotel_layout_photo)}
+                                    />
+                                  ))
+                                ) : (
+                                  <div>
+                                    <div className="position-relative">
+                                      <BlurPlaceholderImage
+                                        src={placeholder}
+                                        className="admin-partner__detail-hotel__image-src"
+                                        alt=""
+                                        width={123}
+                                        height={123}
+                                      />
+                                    </div>
+                                  </div>
                                 )}
                               </div>
                             </>
