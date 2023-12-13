@@ -9,12 +9,117 @@ import Navbar from '@/components/layout/navbar'
 import Footer from '@/components/layout/footer'
 import BookingHeader from '@/components/pages/booking/header'
 import TourBookingSummary from '../summary'
+import { useRouter } from 'next/router'
+import { getCountries } from 'react-phone-number-input'
+import countryLabels from 'react-phone-number-input/locale/en.json'
 
 interface IProps {
   handleNextStep: () => void
+  data: any
+}
+
+interface formProps {
+  formData: {
+    id_tour_package: number;
+    id_tour_plan: number;
+    fullname: string;
+    firstname: string;
+    lastname: string;
+    phone_number: string;
+    email_address: string;
+    region: string
+    special_requirement: string
+    start_date: string
+    number_of_tickets: number
+  };
+}
+
+interface handleInputChangeProps {
+  handleInputChange: (event: React.ChangeEvent<HTMLInputElement>) => void
+}
+
+interface handleTextareaChangeProps {
+  handleTextareaChange: (event: React.ChangeEvent<HTMLTextAreaElement>) => void;
+}
+interface handleCheckboxChangeProps {
+  handleCheckboxChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+}
+interface handleSpecialRequestChangeProps {
+  handleSpecialRequestChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+}
+interface handleSelectChangeProps {
+  handleSelectChange: (event: React.ChangeEvent<HTMLSelectElement>) => void;
+}
+interface handlePhoneCodeChangeProps {
+  handlePhoneCodeChange: (event: React.ChangeEvent<HTMLSelectElement>) => void;
+}
+interface handlePhoneSelectAndInputProps {
+  handlePhoneSelectAndInput: (event: React.ChangeEvent<HTMLInputElement>) => void;
+}
+interface handleCheckboxGuestIdentityChangeProps {
+  handleCheckboxGuestIdentityChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+}
+interface AggreementSectionProps {
+  agreementChecked: boolean;
+  handleAgreementChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+}
+interface AggreementCheckedProps {
+  agreementChecked: boolean;
+}
+interface handleSubmitProps {
+  handleSubmit: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
+}
+
+interface selectedPhoneCodeProps {
+  selectedPhoneCode: string
 }
 
 const BookingDetails = (props: IProps) => {
+  const router = useRouter()
+  const data = props
+
+  const { id, id_plan, start_date, tickets } = router.query
+
+  const [formData, setFormData] = useState({
+    id_tour_package: Number(id),
+    id_tour_plan: Number(id_plan),
+    fullname: '',
+    firstname: '',
+    lastname: '',
+    phone_number: '+1',
+    email_address: '',
+    contact_title: 'Owner',
+    region: 'asia',
+    special_requirement: '',
+    start_date: start_date.toString(),
+    number_of_tickets: Number(tickets)
+  });
+
+  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = event.target;
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      [name]: value,
+    }));
+
+    console.log('Detail Booking', formData);
+  };
+
+  const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    const { name, value } = event.target;
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      [name]: value,
+    }));
+
+    console.log('Detail Booking', formData);
+  };
+
+  const handleSubmit = () => {
+    console.log('Form Data: ', formData);
+  }
+
+
   return (
     <>
       <Layout>
@@ -23,16 +128,20 @@ const BookingDetails = (props: IProps) => {
             <div className="booking-tour__wrapper">
               <form action="#" className="booking-tour__inner">
                 <BannerSection />
-                <ContactSection />
+                <ContactSection
+                  handleInputChange={handleInputChange}
+                  handleSelectChange={handleSelectChange}
+                  formData={formData}
+                />
                 <AdditionalSection />
                 <GuestSection />
                 <CancellationPolicySection />
                 <DigitalTicketSection />
                 <PaySection />
                 <AggreementSection />
-                <FooterSection {...props} />
+                <FooterSection handleSubmit={handleSubmit} {...props} />
               </form>
-              <TourBookingSummary />
+              <TourBookingSummary data={data.data} />
             </div>
           </div>
         </main>
@@ -59,33 +168,36 @@ const BannerSection = () => {
   )
 }
 
-const ContactSection = () => {
+const ContactSection = (props: formProps & handleInputChangeProps & handleSelectChangeProps) => {
   return (
     <div className="booking-tour__card">
       <p className="booking-tour__card-title">Contact Details</p>
       <div className="booking-tour__contact ">
         <div className="booking-tour__contact-row">
           <div className="booking-tour__contact-block">
-            <label htmlFor="contact-title">Title</label>
-            <select name="contact-title" id="contact-title" placeholder="Your title">
+            <label htmlFor="contact_title">Title</label>
+            <select name="contact_title" id="contact_title" placeholder="Your title" onChange={props.handleSelectChange}>
               <option value="owner">Owner</option>
               <option value="manager">Manager</option>
               <option value="member">Member</option>
             </select>
           </div>
           <div className="booking-tour__contact-block w-100">
-            <label htmlFor="contact-name">Full name</label>
-            <input type="text" name="contact-name" id="contact-name" placeholder="Enter your full name" />
+            <label htmlFor="fullname">Full name</label>
+            <input type="text" name="fullname" id="fullname" placeholder="Enter your full name" onChange={props.handleInputChange} />
           </div>
         </div>
         <div className="booking-tour__contact-block">
-          <label htmlFor="contact-country">Country/Region</label>
-          <select name="contact-title" id="contact-title" placeholder="Select your country">
-            <option value="asia">Asia</option>
-            <option value="europe">Europe</option>
-            <option value="rusia">Rusia</option>
+          <label htmlFor="region">Country/Region</label>
+          <select name="region" id="region" placeholder="Select your country" onChange={props.handleSelectChange}>
+            {getCountries().map((country) => (
+              <option key={country} value={country}>
+                {countryLabels[country]}
+              </option>
+            ))}
           </select>
         </div>
+
         <div className="booking-tour__contact-block">
           <label htmlFor="contact-phone">Phone Number</label>
           <div className="booking-tour__contact-combobox">
@@ -358,7 +470,7 @@ const AggreementSection = () => {
   )
 }
 
-const FooterSection = (props: IProps) => {
+const FooterSection = (props: IProps & handleSubmitProps) => {
   return (
     <div className="booking-tour__card">
       <div className="booking-tour__footer">
@@ -369,7 +481,8 @@ const FooterSection = (props: IProps) => {
             <a href="#" className="booking-tour__footer-details">See pricing details</a>
           </div>
         </div>
-        <button onClick={props.handleNextStep} type="button" className="btn btn-lg btn-success">Continue to Payment</button>
+        <button onClick={(e) => props.handleSubmit(e)} type="button" className="btn btn-lg btn-success">Continue to Payment</button>
+        {/* <button onClick={props.handleNextStep} type="button" className="btn btn-lg btn-success">Continue to Payment</button> */}
       </div>
     </div>
   )

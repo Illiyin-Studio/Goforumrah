@@ -75,12 +75,13 @@ export const getServerSideProps: GetServerSideProps<{
 }> = async (context) => {
   const id = parseInt(context.params?.id as string)
 
-  const session = await getServerSession(context.req, context.res, authOptions)
+  // const session = await getServerSession(context.req, context.res, authOptions)
 
-  if (!session?.user) return { notFound: true }
+  // if (!session?.user) return { notFound: true }
 
   // TODO: Remove auth options when API has removed the JWT middleware
-  const { ok, data, status, error } = await callAPI('/tour-package/tour-details', 'POST', { id_tour_package: id }, true, session.user.accessToken)
+  // const { ok, data, status, error } = await callAPI('/tour-package/tour-details', 'POST', { id_tour_package: id }, true, session.user.accessToken)
+  const { ok, data, status, error } = await callAPI('/tour-package/tour-details', 'POST', { id_tour_package: id })
 
   if (ok && data) {
     return {
@@ -502,7 +503,7 @@ const TourTopNav = () => {
 const TourDetailBookingSummary = ({ data, onPlanChange }) => {
   // console.log(data);
   const [idTourPlan, setIdTourPlan] = useState<number>(1)
-  const [expiryDate, setExpiryDate] = useState<string>('')
+  const [date, setDate] = useState<string>('')
   const [ticket, setTicket] = useState<number>(1)
   const [totalPrice, setTotalPrice] = useState(data.tour_plans[0].price)
 
@@ -514,26 +515,6 @@ const TourDetailBookingSummary = ({ data, onPlanChange }) => {
     }
   }, [ticket, idTourPlan, data.tour_plans]);
 
-
-  const onSubmit = async (e) => {
-    e.preventDefault()
-    const formData = {
-      id_tour_package: data.id_tour_package,
-      id_tour_plane: idTourPlan,
-      fullname: "Solikin Keren",
-      firstname: "Solikin",
-      lastname: "Keren",
-      phone_number: 12345678,
-      email_address: "solikinkeren@gmail.com",
-      region: "Arab",
-      special_requirement: "Don't stop on the road",
-      start_data: expiryDate,
-      number_of_tickets: ticket
-    }
-
-    console.log(formData);
-
-  }
 
   return (
 
@@ -548,9 +529,9 @@ const TourDetailBookingSummary = ({ data, onPlanChange }) => {
         </select>
       </div>
       <div className="tour-booking-details__ticket-block">
-        <label htmlFor="payment-expiryDate">Expiry Date</label>
+        <label htmlFor="payment-date">Date</label>
         <div className="tour-booking-details__payment-input">
-          <input type="date" value={expiryDate} onChange={(e) => setExpiryDate(e.target.value)} name="payment-expiryDate" id="payment-expiryDate" placeholder="MM / DD / YYYY" />
+          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} name="payment-date" id="payment-date" placeholder="MM / DD / YYYY" />
           <SVGIcon className="tour-booking-details__payment-input--icon" src={Icons.Calendar} width={20} height={20} />
         </div>
       </div>
@@ -576,7 +557,9 @@ const TourDetailBookingSummary = ({ data, onPlanChange }) => {
           <div className="tour-booking-details__summary-total-price--text">$ {totalPrice}</div>
         </div>
       </div>
-      <button onClick={onSubmit} className="btn btn-success tour-booking-details__summary-button">Book</button>
+      <Link
+        href={`/booking/tour?id=${data.id_tour_package}&id_plan=${idTourPlan}&start_date=${date}&tickets=${ticket}`}
+        className="btn btn-success tour-booking-details__summary-button">Book</Link>
     </div>
 
   )

@@ -10,8 +10,16 @@ import BookingPayment from '@/components/pages/booking/tour/payment'
 
 type WizardStep = 'details' | 'payment' | 'confirmation'
 
-const BookingTourPackage = () => {
+interface TourProps {
+  data: any;
+}
+const BookingTourPackage = (props: TourProps) => {
   const [activeStep, setActiveStep] = useState<WizardStep>('details')
+
+  const { data } = props
+
+  console.log('Data on Component: ', data);
+
 
   const handleNextStep = () => {
     const nextSteps = {
@@ -44,7 +52,7 @@ const BookingTourPackage = () => {
   return (
     <main className="booking-hotel booking-flight">
       <BookingHeader current={activeStep} handlePreviousStep={handlePreviousStep} />
-      {activeStep === 'details' && <BookingDetails handleNextStep={handleNextStep} />}
+      {activeStep === 'details' && <BookingDetails handleNextStep={handleNextStep} data={data} />}
       {activeStep === 'payment' && <BookingPayment handleNextStep={handleNextStep} />}
       {activeStep === 'confirmation' && <BookingConfirmation />}
     </main>
