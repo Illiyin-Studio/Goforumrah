@@ -12,6 +12,7 @@ import DropdownMenu from '@/components/elements/dropdownMenu'
 import mystiflyResponseExample from '@/mystifly-response-example.json'
 import airlines from '@/lib/db/airlines.json'
 import LoadingOverlay from '@/components/loadingOverlay/index'
+import SearchFlightsSkyscanner from '../skyscanner'
 
 const SearchFlights = () => {
   const MYSTIFLY_PASSENGERS = {
@@ -24,6 +25,12 @@ const SearchFlights = () => {
     'S': 'Premium Economy',
     'C': 'Business',
     'F': 'First'
+  }
+  const SKYSCANNER_CABIN_CLASSES = {
+    'Y': 'CABIN_CLASS_ECONOMY',
+    'S': 'CABIN_CLASS_PREMIUM_ECONOMY',
+    'C': 'CABIN_CLASS_BUSINESS',
+    'F': 'CABIN_CLASS_FIRST'
   }
 
   const itemsPerPage = 10
@@ -41,6 +48,8 @@ const SearchFlights = () => {
 
   const router = useRouter()
   const { origin, destination, dyear, dmonth, dday, ryear, rmonth, rday, adt, chd, inf, cabin } = router.query || {}
+
+  const [isMovedToSkyscanner, setIsMovedToSkyscanner] = useState(false)
 
   const [loading, setLoading] = useState<boolean>(true)
   const [data, setData] = useState<any[]>([])
@@ -148,8 +157,8 @@ const SearchFlights = () => {
             airline: {
               code: segment?.MarketingAirlineCode,
               flightNumber: segment?.FlightNumber,
-              name: airlines.find(({ code }) => code === segment?.MarketingAirlineCode)?.name || '',
-              image: airlines.find(({ code }) => code === segment?.MarketingAirlineCode)?.image || ''
+              name: (airlines as any[]).find(({ code }) => code === segment?.MarketingAirlineCode)?.name || '',
+              image: (airlines as any[]).find(({ code }) => code === segment?.MarketingAirlineCode)?.image || ''
             },
             mealCode: segment?.MealCode
           }
@@ -157,8 +166,8 @@ const SearchFlights = () => {
         const firstLegCarriers = []
         firstLegSegmentsData.map(segment => {
           firstLegCarriers.findIndex(carrier => carrier?.name === segment?.MarketingAirlineCode) === -1 && firstLegCarriers.push({
-            name: airlines.find(({ code }) => code === segment?.MarketingAirlineCode)?.name || segment?.MarketingAirlineCode || '',
-            imageUrl: airlines.find(({ code }) => code === segment?.MarketingAirlineCode)?.image || '',
+            name: (airlines as any[]).find(({ code }) => code === segment?.MarketingAirlineCode)?.name || segment?.MarketingAirlineCode || '',
+            imageUrl: (airlines as any[]).find(({ code }) => code === segment?.MarketingAirlineCode)?.image || '',
           })
         })
         const firstLegDepartureDateTime = firstLegSegmentsData.length ? firstLegSegmentsData[0]?.DepartureDateTime : null
@@ -185,8 +194,8 @@ const SearchFlights = () => {
             airline: {
               code: segment?.MarketingAirlineCode,
               flightNumber: segment?.FlightNumber,
-              name: airlines.find(({ code }) => code === segment?.MarketingAirlineCode)?.name || '',
-              image: airlines.find(({ code }) => code === segment?.MarketingAirlineCode)?.image || ''
+              name: (airlines as any[]).find(({ code }) => code === segment?.MarketingAirlineCode)?.name || '',
+              image: (airlines as any[]).find(({ code }) => code === segment?.MarketingAirlineCode)?.image || ''
             },
             mealCode: segment?.MealCode
           }
@@ -194,8 +203,8 @@ const SearchFlights = () => {
         const secondLegCarriers = []
         secondLegSegmentsData.map(segment => {
           secondLegCarriers.findIndex(carrier => carrier?.name === segment?.MarketingAirlineCode) === -1 && secondLegCarriers.push({
-            name: airlines.find(({ code }) => code === segment?.MarketingAirlineCode)?.name || segment?.MarketingAirlineCode || '',
-            imageUrl: airlines.find(({ code }) => code === segment?.MarketingAirlineCode)?.image || '',
+            name: (airlines as any[]).find(({ code }) => code === segment?.MarketingAirlineCode)?.name || segment?.MarketingAirlineCode || '',
+            imageUrl: (airlines as any[]).find(({ code }) => code === segment?.MarketingAirlineCode)?.image || '',
           })
         })
         const secondLegDepartureDateTime = secondLegSegmentsData.length ? secondLegSegmentsData[0]?.DepartureDateTime : null
@@ -255,6 +264,10 @@ const SearchFlights = () => {
       setFiltersData(prevState => ({ ...prevState, duration: [Math.min(...durations), Math.max(...durations)], carriers }))
 
       setData(newFormattedData)
+
+      if (!newFormattedData?.length) setIsMovedToSkyscanner(true)
+    } else {
+      setIsMovedToSkyscanner(true)
     }
 
     setLoading(false)
@@ -307,7 +320,7 @@ const SearchFlights = () => {
   const pageCounts = Math.ceil(filteredData.length / itemsPerPage)
 
 
-  return (
+  return !isMovedToSkyscanner ? (
     <main className="search-hotel search-flight">
       <SearchForm
         isOneWay={!(ryear && rmonth && rday)}
@@ -432,6 +445,20 @@ const SearchFlights = () => {
         </div>
       </div>
     </main>
+  ) : (
+    <SearchFlightsSkyscanner
+      origin={origin}
+      destination={destination}
+      dyear={dyear}
+      dmonth={dmonth}
+      dday={dday}
+      ryear={ryear}
+      rmonth={rmonth}
+      rday={rday}
+      adults={adt}
+      childrens={parseInt(chd as string || '0') + parseInt(inf as string || '0')}
+      cabinClass={SKYSCANNER_CABIN_CLASSES?.[cabin as string]}
+    />
   )
 }
 
