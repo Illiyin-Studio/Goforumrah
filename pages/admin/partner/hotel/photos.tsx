@@ -116,11 +116,14 @@ export default function PartnerHotelDetail() {
     console.log(status, data, ok, error);
     if (ok) {
       fetchHotelData();
+      window.location.reload()
       console.log("success api handle submit admin partner layout photo delete", status, data, ok, error);
     } else {
       console.log("fail to handle submit post api admin partner layout photo delete", status, data, ok, error);
     }
   };
+
+
 
   console.log("hotelData", hotelData)
 
@@ -147,7 +150,14 @@ export default function PartnerHotelDetail() {
                                 <div className="admin-partner__photos-header-buttons">
                                   {/* Show "Remove" and "Add Photos" buttons if 'remove' state is not active */}
                                   {room.remove ? (
-                                    <button type="button" className="btn btn-outline-success" onClick={() => { toggleRemoveState(roomName); handleSubmitDelete(event); }}>Save</button>
+                                    <>
+                                      <button type="button" className="btn btn-outline-danger"
+                                        onClick={() => {
+                                          toggleRemoveState(roomName)
+                                          window.location.reload();
+                                        }}>Cancel</button>
+                                      <button type="button" className="btn btn-outline-success" onClick={() => { toggleRemoveState(roomName); handleSubmitDelete(event); }}>Save</button>
+                                    </>
                                   ) : (
                                     <>
                                       <button type="button" className="btn btn-outline-danger" onClick={() => toggleRemoveState(roomName)}>Remove</button>
