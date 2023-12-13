@@ -61,7 +61,7 @@ const Navbar = (props: IProps) => {
             ) : asPath.startsWith('/business/hotel') ? (
               '/business/hotel'
             ) : (
-              '/' 
+              '/'
             )}>
           {lightMode && (
             <Image src={logoTextDark} alt="GoForUmrah" height={26} />
@@ -77,7 +77,7 @@ const Navbar = (props: IProps) => {
           </div>
         )}
         {selectedServiceTab && (
-          <div className="navbar-services navbar-services-tab">
+          <div className="navbar-services navbar-services-tab" style={{ margin: 'auto' }}>
             <ServiceTabs selected={selectedServiceTab} onChange={(selected) => router.push('/search/' + selected)} />
           </div>
         )}
@@ -86,7 +86,7 @@ const Navbar = (props: IProps) => {
           <SVGIcon src={Icons.Sort} height={24} width={24} />
         </button>
 
-        <div className="collapse navbar-collapse" id="navbarSupportedContent">
+        <div className="collapse navbar-collapse" id="navbarSupportedContent" style={{ flex: 'none' }}>
           <div className="ms-auto d-flex gap-5 align-items-center">
             {(showCurrency && isAuthenticated) && (
               <>
