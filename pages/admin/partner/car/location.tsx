@@ -99,7 +99,7 @@ export default function PartnerCarEdit() {
               <form className="admin-partner__car-edit" onSubmit={(e) => e.preventDefault()}>
                 <div className="admin-partner__fleet-card">
                   <div className="admin-partner__fleet-card--header">
-                    <h5 className="admin-partner__fleet-car--name">{carLocation.company_name} #{carLocation.id_car_business}</h5>
+                    <h5 className="admin-partner__fleet-car--name"> {carLocation?.address_line}</h5>
                     <button type="button"
                       className="btn btn-md btn-outline-success"
                       onClick={handleEditModeToggle}

@@ -1287,6 +1287,11 @@
     max-width: toRem(772);
     margin: 0 auto;
   }
+  &__fleet-car--name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   &__fleet-card{
     padding: toRem(24);
     border-radius: toRem(16);
@@ -1295,6 +1300,7 @@
     &--header{
       margin-bottom: toRem(24);
       @include flex(row, center, space-between);
+      gap: toRem(24)
     }
   }
   &__fleet-header{
