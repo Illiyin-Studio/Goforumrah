@@ -137,6 +137,7 @@ export default function NewPackageForm() {
                     multiple
                     accept="image/*"
                   />
+                  <br />
                 </div>
 
                 {/* Display uploaded photos with delete button */}
