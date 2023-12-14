@@ -10,68 +10,101 @@ import moment from "moment";
 import LoadingOverlay from "@/components/loadingOverlay";
 
 export default function BookingHotel() {
-  const tabs = {
-    All: null,
-    Ongoing: [0, 1, 2],
-    Suspended: 5,
-    Complete: 6,
-    Canceled: [3, 4],
-  };
+  const [tabs, setTabs] = useState({
+    'All': [],
+    "Ongoing": [],
+    "Complete": [],
+    "Cancelled": []
+  })
 
-  const [dataCarBooking, setDataCarBooking] = useState(null);
-  const [isLoading, setIsLoading] = useState(false);
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0]);
   const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false);
-  const [search, setsearch] = useState("");
+  const [search, setSearch] = useState("");
   const [filter, setFilter] = useState(4);
   const [displayFilter, setDisplayFilter] = useState("This Year");
 
+  const [loading, setLoading] = useState(true);
+
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 10;
+  const [totalPages, setTotalPages] = useState({});
+  const itemsPerPage = 10
 
   useEffect(() => {
-    setIsLoading(true);
-    const getDataCarBooking = async () => {
-      const { data, ok, error } = await callAPI(
-        `/admin-car-booking/data`,
-        "POST",
-        { filter: filter, search: search },
-        true
-      );
-      if (error) {
-        console.log(error);
-        setIsLoading(false);
-      }
-      if (data && ok) {
-        setDataCarBooking(data);
-        setIsLoading(false);
-      }
+    fetchData(currentPage)
+  }, [currentPage, filter, search])
+
+  const fetchData = async (page) => {
+    const payloadAll = {
+      search: search,
+      status: null,
+      filter: filter,
+      show_per_page: itemsPerPage
     };
 
-    getDataCarBooking();
-    setCurrentPage(1);
-  }, [filter, search]);
+    const payloadOngoing = {
+      search: search,
+      status: 1,
+      filter: filter,
+      show_per_page: itemsPerPage
+    }
 
-  const filteredData =
-    selectedTab === "All"
-      ? dataCarBooking?.data
-      : dataCarBooking?.data.filter((item) => {
-        if (selectedTab === "Ongoing") {
-          return tabs[selectedTab].includes(item.status);
-        } else if (selectedTab === "Canceled") {
-          return tabs[selectedTab].includes(item.status);
-        } else {
-          return item.status === tabs[selectedTab];
-        }
+    const payloadComplete = {
+      search: search,
+      status: 2,
+      filter: filter,
+      show_per_page: itemsPerPage
+    }
+
+    const payloadCancelled = {
+      search: search,
+      status: 4,
+      filter: filter,
+      show_per_page: itemsPerPage
+    }
+
+    try {
+      // Fetch data for all tabs using Promise.all
+      const [dataAll, dataOngoing, dataComplete, dataCancelled] = await Promise.all([
+        callAPI(`/admin-car-booking/data?page=${page}`, 'POST', payloadAll, true),
+        callAPI(`/admin-car-booking/data?page=${page}`, 'POST', payloadOngoing, true),
+        callAPI(`/admin-car-booking/data?page=${page}`, 'POST', payloadComplete, true),
+        callAPI(`/admin-car-booking/data?page=${page}`, 'POST', payloadCancelled, true)
+      ]);
+
+      const updatedTabs = {
+        'All': dataAll.data.data,
+        "Ongoing": dataOngoing.data.data,
+        "Complete": dataComplete.data.data,
+        "Cancelled": dataCancelled.data.data
+      }
+
+      // Calculate total pages for each tab and set them in state
+      const totalCount = dataAll.data.total;
+      const totalPagesAll = Math.ceil(totalCount / itemsPerPage);
+      const totalPagesOngoing = Math.ceil(dataOngoing.data.total / itemsPerPage);
+      const totalPagesComplete = Math.ceil(dataComplete.data.total / itemsPerPage);
+      const totalPagesCancelled = Math.ceil(dataCancelled.data.total / itemsPerPage);
+
+      // Set total pages in the state for each tab
+      setTotalPages({
+        'All': totalPagesAll,
+        "Ongoing": totalPagesOngoing,
+        "Complete": totalPagesComplete,
+        "Cancelled": totalPagesCancelled
       });
 
-  const indexOfLastItem = currentPage * itemsPerPage;
-  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-  const currentItems = filteredData?.slice(indexOfFirstItem, indexOfLastItem);
+      setTabs(updatedTabs);
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+      console.log(error);
+    }
+
+  };
 
   const handleFilter = (value) => {
     if (value !== filter) {
-      setFilter(value);
+      setFilter(Number(value));
 
       if (value === 1) setDisplayFilter("Today");
       if (value === 2) setDisplayFilter("This Week");
@@ -96,7 +129,7 @@ export default function BookingHotel() {
                       <button
                         key={index}
                         className={`btn ${tab === selectedTab ? "active" : ""}`}
-                        onClick={() => setSelectedTab(tab)}
+                        onClick={() => { setSelectedTab(tab), setCurrentPage(1) }}
                       >
                         {tab}
                       </button>
@@ -108,7 +141,7 @@ export default function BookingHotel() {
                       type="text"
                       className="form-control"
                       placeholder="Search"
-                      onChange={(e) => setsearch(e.target.value)}
+                      onChange={(e) => setSearch(e.target.value)}
                     />
                     <SVGIcon src={Icons.Search} width={20} height={20} />
                   </div>
@@ -183,63 +216,65 @@ export default function BookingHotel() {
                     </tr>
                   </thead>
                   <tbody>
-                    {isLoading && (
-                      <LoadingOverlay />
+                    {loading && (
+                      <tr>
+                        <td>
+                          <LoadingOverlay />
+                        </td>
+                      </tr>
                     )}
-                    {!isLoading &&
-                      currentItems &&
-                      currentItems.map((item, index) => (
-                        <PartnerList {...item} no={index + 1} key={index} />
-                      ))}
-
-                    {!isLoading &&
-                      currentItems &&
-                      currentItems.length === 0 && (
+                    {!loading &&
+                      tabs[selectedTab].length === 0 && (
                         <tr>
-                          <td colSpan={8} className="text-center">
+                          <td colSpan={9} className="text-center">
                             Data not found
                           </td>
                         </tr>
                       )}
+                    {!loading &&
+                      tabs[selectedTab].length > 0 &&
+                      tabs[selectedTab].map((car, index) => (
+                        <PartnerList {...car} index={index}
+                          key={`table-row-index-${index}`} />
+                      ))}
                   </tbody>
                 </table>
               </div>
               <div className="admin-booking-car__pagination">
-                <div className="pagination">
-                  <button
-                    type="button"
-                    className="pagination__button pagination__button--arrow"
-                    onClick={() => setCurrentPage(currentPage - 1)}
-                    disabled={currentPage === 1}
-                  >
-                    <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
-                  </button>
-                  {Array.from(
-                    { length: Math.ceil(filteredData?.length / itemsPerPage) },
-                    (_, i) => (
-                      <button
-                        type="button"
-                        className={`pagination__button ${currentPage === i + 1 ? "active" : ""
-                          }`}
-                        key={i}
-                        onClick={() => setCurrentPage(i + 1)}
-                      >
-                        {i + 1}
-                      </button>
-                    )
-                  )}
-                  <button
-                    type="button"
-                    className="pagination__button pagination__button--arrow"
-                    onClick={() => setCurrentPage(currentPage + 1)}
-                    disabled={
-                      currentPage ===
-                      Math.ceil(filteredData?.length / itemsPerPage)
-                    }
-                  >
-                    <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
-                  </button>
-                </div>
+                {!loading &&
+                  tabs[selectedTab].length > 0 &&
+                  <div className="pagination">
+                    <button
+                      type="button"
+                      className="pagination__button pagination__button--arrow"
+                      onClick={() => { setCurrentPage(currentPage - 1), setLoading(true) }}
+                      disabled={currentPage === 1}
+                    >
+                      <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
+                    </button>
+                    {Array.from({ length: totalPages[selectedTab] || 1 }, (_, i) => i + 1).map((number) => {
+                      const isCloseToCurrent = number >= currentPage - 2 && number <= currentPage + 2
+                      const hasMoreOnLeft = number !== 1 && number === currentPage - 3
+                      const hasMoreOnRight = number !== totalPages && number === currentPage + 3
+                      const isFirst = number === 1
+                      const isLast = number === totalPages
+
+                      const isVisible = isCloseToCurrent || hasMoreOnLeft || hasMoreOnRight || isFirst || isLast
+
+                      return isVisible && (
+                        <button key={number} onClick={() => !(hasMoreOnLeft || hasMoreOnRight) && (setLoading(true), setCurrentPage(number))} type="button" className={`pagination__button ${number === currentPage ? 'active' : ''}`} style={{ cursor: hasMoreOnLeft || hasMoreOnRight ? 'default' : 'pointer' }}>{(hasMoreOnLeft || hasMoreOnRight) ? '...' : number}</button>
+                      )
+                    })}
+                    <button
+                      type="button"
+                      className="pagination__button pagination__button--arrow"
+                      onClick={() => { setCurrentPage(currentPage + 1), setLoading(true) }}
+                      disabled={currentPage === totalPages[selectedTab]}
+                    >
+                      <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
+                    </button>
+                  </div>
+                }
               </div>
             </div>
           </div>
@@ -452,9 +487,8 @@ interface PartnerListProps {
   dropoff_date_time: string;
   created_at: string;
   status: number;
-  no: number;
 }
-const PartnerList = (props: PartnerListProps) => {
+const PartnerList = (props: PartnerListProps & { index: number }) => {
   const {
     id_car_booking,
     fullname,
@@ -467,7 +501,7 @@ const PartnerList = (props: PartnerListProps) => {
     dropoff_date_time,
     created_at,
     status,
-    no,
+    index,
   } = props;
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false);
 
@@ -481,7 +515,7 @@ const PartnerList = (props: PartnerListProps) => {
 
   return (
     <tr className="admin-booking-car__table-list">
-      <td>{no}</td>
+      <td>{index + 1}</td>
       <td className="text-start">{fullname}</td>
       <td>{car_brand} {model} {edition}</td>
       <td className="text-start">
@@ -507,29 +541,19 @@ const PartnerList = (props: PartnerListProps) => {
         </div>
       </td>
       <td>
-        {status >= 0 && status <= 2 && (
+        {status === 1 && (
           <div className="admin-booking-car__table-status admin-booking-car__table-status--waiting">
             Ongoing
           </div>
         )}
-        {status === 3 && (
+        {status === 2 && (
           <div className="admin-booking-car__table-status admin-booking-car__table-status--canceled">
-            Canceled
+            Complete
           </div>
         )}
         {status === 4 && (
           <div className="admin-booking-car__table-status admin-booking-car__table-status--canceled">
             Canceled
-          </div>
-        )}
-        {status === 5 && (
-          <div className="admin-booking-car__table-status admin-booking-car__table-status--waiting">
-            Suspended
-          </div>
-        )}
-        {status === 6 && (
-          <div className="admin-booking-car__table-status admin-booking-car__table-status--paid">
-            Complete
           </div>
         )}
       </td>
