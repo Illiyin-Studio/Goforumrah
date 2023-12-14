@@ -75,13 +75,13 @@ export default function NewPackageForm() {
   };
   /** End Tour package facilities state & Func */
 
-  const handlePhotoChange = (e) => {
-    const files = e.target.files;
-    const uploadedPhotos = Array.from(files).map((file) =>
-      URL.createObjectURL(file)
-    );
-    setTourPackagePhotos([...tourPackagePhotos, ...uploadedPhotos]);
-  };
+  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const files = e.target.files;
+  const uploadedPhotos = Array.from(files).map((file) =>
+    URL.createObjectURL(file as Blob) // Explicitly type 'file' as Blob
+  );
+  setTourPackagePhotos([...tourPackagePhotos, ...uploadedPhotos]);
+};
 
   const handleDeletePhoto = (index) => {
     const updatedPhotos = [...tourPackagePhotos];
