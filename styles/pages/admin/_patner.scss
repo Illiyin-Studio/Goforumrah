@@ -1770,10 +1770,11 @@
       @extend .fs-lg;
       font-weight: 400;
     }
-  }
 
-.flex-container {
-    display: flex;
-    flex-direction: column; /* This will make the items stack vertically */
-    gap: 10px; /* Adjust the gap between the items as needed */
-}
+    // tour package addition
+    &__flex-container {
+      display: flex;
+      flex-direction: column;
+      gap: toRem(10);
+    }
+  }

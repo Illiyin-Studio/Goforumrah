@@ -2,8 +2,15 @@ import { useEffect, useState } from "react";
 import Layout from "@/components/layout";
 import AdminLayout from "@/components/admin/layout";
 import Link from "next/link";
+import { Icons } from "@/types/enums";
+import { cl } from "@fullcalendar/core/internal-common";
+import React from "react";
+import placeholder from "@/public/images/placeholder.svg";
+import SVGIcon from "@/components/elements/icons";
 
 export default function NewPackageForm() {
+  const [tourPackagePhotos, setTourPackagePhotos] = useState([]);
+
   /** Tour package state */
   const [tourPackageInfoFields, setTourPackageInfoFields] = useState([
     { title: "", description: "" },
@@ -28,8 +35,8 @@ export default function NewPackageForm() {
     {
       typePlan: "",
       planName: "",
-      price: "",
-      totalDay: "",
+      price: 0,
+      totalDay: 0,
       city: "",
       orderDay: "",
       location: "",
@@ -43,8 +50,8 @@ export default function NewPackageForm() {
       {
         typePlan: "",
         planName: "",
-        price: "",
-        totalDay: "",
+        price: 0,
+        totalDay: 0,
         city: "",
         orderDay: "",
         location: "",
@@ -55,12 +62,10 @@ export default function NewPackageForm() {
   /** End Tour package plan & Location state & Func */
 
   /** Tour package facilities state */
-  const [facilities, setFacilities] = useState([
-    { name: "", photo: "", included: false },
-  ]);
+  const [facilities, setFacilities] = useState([{ name: "", included: true }]);
 
   const handleAddMoreFacility = () => {
-    setFacilities([...facilities, { name: "", photo: "", included: false }]);
+    setFacilities([...facilities, { name: "", included: true }]);
   };
 
   const handleFacilityChange = (index, field, value) => {
@@ -69,6 +74,24 @@ export default function NewPackageForm() {
     setFacilities(updatedFacilities);
   };
   /** End Tour package facilities state & Func */
+
+  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const files = e.target.files;
+  const uploadedPhotos = Array.from(files).map((file) =>
+    URL.createObjectURL(file as Blob) // Explicitly type 'file' as Blob
+  );
+  setTourPackagePhotos([...tourPackagePhotos, ...uploadedPhotos]);
+};
+
+  const handleDeletePhoto = (index) => {
+    const updatedPhotos = [...tourPackagePhotos];
+    updatedPhotos.splice(index, 1);
+    setTourPackagePhotos(updatedPhotos);
+  };
+
+  useEffect(() => {
+    console.log(tourPackagePhotos)
+  },[tourPackagePhotos])
 
   return (
     <Layout>
@@ -90,25 +113,49 @@ export default function NewPackageForm() {
                       className=""
                     />
                   </div>
-                  <div className="admin-partner__fleet-body-block">
-                    <label htmlFor="address">Address</label>
-                    <textarea name="address" id="address" />
-                  </div>
-                  <div className="admin-partner__fleet-body-block">
+                  <div className="admin-partner__fleet-body-block ">
                     <label htmlFor="city">City</label>
                     <input name="city" id="city" type="text" className="" />
                   </div>
-                  <div className="admin-partner__fleet-body-block">
-                    <label htmlFor="description">Description</label>
-                    <textarea name="description" id="description" />
-                  </div>
-                  <div className="admin-partner__fleet-body-block">
-                    <label htmlFor="tour-upload-photo">Upload Photo</label>
-                    <input
-                      type="file"
-                      id="tour-upload-photo"
-                      name="tour-upload-photo"
-                    />
+                </div>
+                <br />
+                <div className="admin-partner__fleet-body-block admin-partner__flex-container">
+                  <label htmlFor="address">Address</label>
+                  <input type="text" name="address" id="address" />
+                  <label htmlFor="description">Description</label>
+                  <textarea name="description" id="description" rows={5} />
+                </div>
+                <br />
+                <div className="admin-partner__fleet-body-block">
+                  <label htmlFor="tour-upload-photo">Upload Photo</label>
+                  <input
+                    type="file"
+                    id="tour-upload-photo"
+                    name="tour-upload-photo"
+                    className="form-control"
+                    onChange={handlePhotoChange}
+                    multiple
+                    accept="image/*"
+                  />
+                  <br />
+                </div>
+
+                {/* Display uploaded photos with delete button */}
+                <div className="admin-partner__photos">
+                  <label>Imported Photos</label>
+                  <div className="admin-partner__photos-list ">
+                    {tourPackagePhotos.map((photo, index) => (
+                      <div key={index} className="admin-partner__photos-list position-relative">
+                        <img src={photo} alt={`Preview ${index}`} className="admin-partner__detail-hotel__image-src " width={123} height={123}/>
+                        <button
+                          type="button"
+                          className="admin-partner__detail-hotel__image-button show position-absolute"
+                          onClick={() => handleDeletePhoto(index)}
+                        >
+                          <SVGIcon src={Icons.Cancel} height={24} width={24} />
+                        </button>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -117,7 +164,7 @@ export default function NewPackageForm() {
                 <div className="admin-partner__fleet-card--header">
                   <h5>Tour Package Information</h5>
                 </div>
-                <div className="admin-partner__fleet-body--tour-package flex-container">
+                <div className="admin-partner__fleet-body--tour-package admin-partner__flex-container">
                   {tourPackageInfoFields.map((field, index) => (
                     <div
                       key={index}
@@ -155,10 +202,10 @@ export default function NewPackageForm() {
                           )
                         }
                       />
-                     <br />
+                      <br />
                     </div>
                   ))}
-                  
+
                   <button
                     type="button"
                     className="btn btn-sm btn-success"
@@ -173,7 +220,7 @@ export default function NewPackageForm() {
                 <div className="admin-partner__fleet-card--header">
                   <h5 className="">Tour Package Facilities</h5>
                 </div>
-                <div className="admin-partner__fleet-body--tour-package">
+                <div className="admin-partner__fleet-body--tour-package admin-partner__flex-container">
                   {facilities.map((facility, index) => (
                     <div key={index}>
                       <div className="admin-partner__fleet-body-block">
@@ -191,52 +238,8 @@ export default function NewPackageForm() {
                         />
                       </div>
                       <br />
-                      <div className="admin-partner__fleet-body-block">
-                        <label htmlFor={`upload-photo-${index}`}>
-                          Upload Photo
-                        </label>
-                        <input
-                          name={`upload-photo-${index}`}
-                          id={`upload-photo-${index}`}
-                          type="file"
-                          value={facility.photo}
-                          onChange={(e) =>
-                            handleFacilityChange(index, "photo", e.target.value)
-                          }
-                        />
-                      </div>
-                      <br />
-                      <div className="admin-partner__fleet-body-block">
-                        <label htmlFor={`include-status-${index}`}>
-                          Include Status
-                        </label>
-                        <div className="booking-hotel__special-question-row">
-                          <div className="form-check">
-                            <input
-                              type="checkbox"
-                              id={`included-${index}`}
-                              className="form-check-input"
-                              checked={facility.included}
-                              onChange={(e) =>
-                                handleFacilityChange(
-                                  index,
-                                  "included",
-                                  e.target.checked
-                                )
-                              }
-                            />
-                            <label htmlFor={`included-${index}`}>
-                              Included{" "}
-                              <span>
-                                <b>(Uncheck if not included)</b>
-                              </span>
-                            </label>
-                          </div>
-                        </div>
-                      </div>
                     </div>
                   ))}
-                  <br />
                   <button
                     type="button"
                     className="btn btn-sm btn-success"
@@ -251,137 +254,144 @@ export default function NewPackageForm() {
                 <div className="admin-partner__fleet-card--header">
                   <h5 className="">Tour Package Plan & Location</h5>
                 </div>
-                {tourPackagePlans.map((plan, index) => (
-                  <div
-                    key={index}
-                    className="admin-partner__fleet-body--tour-package"
+                <div className="admin-partner__fleet-body--tour-package admin-partner__flex-container">
+                  {tourPackagePlans.map((plan, index) => (
+                    <React.Fragment key={index}>
+                      <div className="admin-partner__fleet-body--tour-package">
+                        <div className="admin-partner__fleet-body-block">
+                          <label htmlFor={`type-plan-${index}`}>
+                            Type Plan
+                          </label>
+                          <input
+                            type="text"
+                            id={`type-plan-${index}`}
+                            name={`type-plan-${index}`}
+                            placeholder="Type 'A' etc..."
+                            value={plan.typePlan}
+                            onChange={(e) => {
+                              const newPlans = [...tourPackagePlans];
+                              newPlans[index].typePlan = e.target.value;
+                              setTourPackagePlans(newPlans);
+                            }}
+                          />
+                        </div>
+                        <div className="admin-partner__fleet-body-block">
+                          <label htmlFor={`plan-name-${index}`}>
+                            Plan Name
+                          </label>
+                          <input
+                            type="text"
+                            id={`plan-name-${index}`}
+                            name={`plan-name-${index}`}
+                            value={plan.planName}
+                            onChange={(e) => {
+                              const newPlans = [...tourPackagePlans];
+                              newPlans[index].planName = e.target.value;
+                              setTourPackagePlans(newPlans);
+                            }}
+                          />
+                        </div>
+                        <div className="admin-partner__fleet-body-block">
+                          <label htmlFor={`price-${index}`}>Price</label>
+                          <input
+                            type="number"
+                            id={`price-${index}`}
+                            name={`price-${index}`}
+                            value={plan.price}
+                            onChange={(e) => {
+                              const newPlans = [...tourPackagePlans];
+                              newPlans[index].price = parseInt(e.target.value);
+                              setTourPackagePlans(newPlans);
+                            }}
+                          />
+                        </div>
+                        <div className="admin-partner__fleet-body-block">
+                          <label htmlFor={`total-day-${index}`}>
+                            Total Day
+                          </label>
+                          <input
+                            type="number"
+                            id={`total-day-${index}`}
+                            name={`total-day-${index}`}
+                            value={plan.totalDay}
+                            onChange={(e) => {
+                              const newPlans = [...tourPackagePlans];
+                              newPlans[index].totalDay = parseInt(e.target.value) ;
+                              setTourPackagePlans(newPlans);
+                            }}
+                          />
+                        </div>
+                        <div className="admin-partner__fleet-body-block">
+                          <label htmlFor={`order-day-${index}`}>
+                            Order Day
+                          </label>
+                          <input
+                            type="text"
+                            id={`order-day-${index}`}
+                            name={`order-day-${index}`}
+                            value={plan.orderDay}
+                            onChange={(e) => {
+                              const newPlans = [...tourPackagePlans];
+                              newPlans[index].orderDay = e.target.value;
+                              setTourPackagePlans(newPlans);
+                            }}
+                          />
+                        </div>
+                        <div className="admin-partner__fleet-body-block">
+                          <label htmlFor={`city-${index}`}>City</label>
+                          <input
+                            type="text"
+                            id={`city-${index}`}
+                            name={`city-${index}`}
+                            value={plan.city}
+                            onChange={(e) => {
+                              const newPlans = [...tourPackagePlans];
+                              newPlans[index].city = e.target.value;
+                              setTourPackagePlans(newPlans);
+                            }}
+                          />
+                        </div>
+                      </div>
+                      <div className="admin-partner__fleet-body-block">
+                        <label htmlFor={`location-${index}`}>Location</label>
+                        <input
+                          type="text"
+                          id={`location-${index}`}
+                          name={`location-${index}`}
+                          value={plan.location}
+                          onChange={(e) => {
+                            const newPlans = [...tourPackagePlans];
+                            newPlans[index].location = e.target.value;
+                            setTourPackagePlans(newPlans);
+                          }}
+                        />
+
+                        <label htmlFor={`location-${index}`}>
+                          Location Activity
+                        </label>
+                        <textarea
+                          id={`location-activity-${index}`}
+                          name={`location-activity-${index}`}
+                          value={plan.locationActivity}
+                          rows={5}
+                          onChange={(e) => {
+                            const newPlans = [...tourPackagePlans];
+                            newPlans[index].locationActivity = e.target.value;
+                            setTourPackagePlans(newPlans);
+                          }}
+                        />
+                        <hr />
+                      </div>
+                    </React.Fragment>
+                  ))}
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-success"
+                    onClick={handleAddMore}
                   >
-                    <div className="admin-partner__fleet-body-block">
-                      <label htmlFor={`type-plan-${index}`}>Type Plan</label>
-                      <input
-                        type="text"
-                        id={`type-plan-${index}`}
-                        name={`type-plan-${index}`}
-                        placeholder="Type 'A' etc..."
-                        value={plan.typePlan}
-                        onChange={(e) => {
-                          const newPlans = [...tourPackagePlans];
-                          newPlans[index].typePlan = e.target.value;
-                          setTourPackagePlans(newPlans);
-                        }}
-                      />
-                    </div>
-                    <div className="admin-partner__fleet-body-block">
-                      <label htmlFor={`plan-name-${index}`}>Plan Name</label>
-                      <input
-                        type="text"
-                        id={`plan-name-${index}`}
-                        name={`plan-name-${index}`}
-                        value={plan.planName}
-                        onChange={(e) => {
-                          const newPlans = [...tourPackagePlans];
-                          newPlans[index].planName = e.target.value;
-                          setTourPackagePlans(newPlans);
-                        }}
-                      />
-                    </div>
-                    <div className="admin-partner__fleet-body-block">
-                      <label htmlFor={`price-${index}`}>Price</label>
-                      <input
-                        type="number"
-                        id={`price-${index}`}
-                        name={`price-${index}`}
-                        value={plan.price}
-                        onChange={(e) => {
-                          const newPlans = [...tourPackagePlans];
-                          newPlans[index].price = e.target.value;
-                          setTourPackagePlans(newPlans);
-                        }}
-                      />
-                    </div>
-                    <div className="admin-partner__fleet-body-block">
-                      <label htmlFor={`total-day-${index}`}>Total Day</label>
-                      <input
-                        type="number"
-                        id={`total-day-${index}`}
-                        name={`total-day-${index}`}
-                        value={plan.totalDay}
-                        onChange={(e) => {
-                          const newPlans = [...tourPackagePlans];
-                          newPlans[index].totalDay = e.target.value;
-                          setTourPackagePlans(newPlans);
-                        }}
-                      />
-                    </div>
-                    <div className="admin-partner__fleet-body-block">
-                      <label htmlFor={`city-${index}`}>City</label>
-                      <input
-                        type="text"
-                        id={`city-${index}`}
-                        name={`city-${index}`}
-                        value={plan.city}
-                        onChange={(e) => {
-                          const newPlans = [...tourPackagePlans];
-                          newPlans[index].city = e.target.value;
-                          setTourPackagePlans(newPlans);
-                        }}
-                      />
-                    </div>
-                    <div className="admin-partner__fleet-body-block">
-                      <label htmlFor={`order-day-${index}`}>Order Day</label>
-                      <input
-                        type="text"
-                        id={`order-day-${index}`}
-                        name={`order-day-${index}`}
-                        value={plan.orderDay}
-                        onChange={(e) => {
-                          const newPlans = [...tourPackagePlans];
-                          newPlans[index].orderDay = e.target.value;
-                          setTourPackagePlans(newPlans);
-                        }}
-                      />
-                    </div>
-                    <div className="admin-partner__fleet-body-block">
-                      <label htmlFor={`location-${index}`}>Location</label>
-                      <input
-                        type="text"
-                        id={`location-${index}`}
-                        name={`location-${index}`}
-                        value={plan.location}
-                        onChange={(e) => {
-                          const newPlans = [...tourPackagePlans];
-                          newPlans[index].location = e.target.value;
-                          setTourPackagePlans(newPlans);
-                        }}
-                      />
-                      <hr />
-                      <br />
-                    </div>
-                    <div className="admin-partner__fleet-body-block">
-                      <label htmlFor={`location-activity-${index}`}>
-                        Location Activity
-                      </label>
-                      <textarea
-                        id={`location-activity-${index}`}
-                        name={`location-activity-${index}`}
-                        value={plan.locationActivity}
-                        onChange={(e) => {
-                          const newPlans = [...tourPackagePlans];
-                          newPlans[index].locationActivity = e.target.value;
-                          setTourPackagePlans(newPlans);
-                        }}
-                      />
-                      <hr />
-                    </div>
-                  </div>
-                ))}
-                <button
-                  type="button"
-                  className="btn btn-sm btn-success"
-                  onClick={handleAddMore}
-                >
-                  Add More
-                </button>
+                    Add More
+                  </button>
+                </div>
               </div>
 
               <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
