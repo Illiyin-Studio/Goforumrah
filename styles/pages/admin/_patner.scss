@@ -1316,6 +1316,11 @@
     grid-template-columns: repeat(3, 1fr);
     gap: toRem(24) toRem(16);
   }
+  &__fleet-body--tour-package{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: toRem(24) toRem(16);
+  }
   &__fleet-body-block{
     @include flex(column, stretch);
     gap: toRem(8);
