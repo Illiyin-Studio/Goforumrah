@@ -210,9 +210,10 @@ const ContactSection = (props: formProps & handleInputChangeProps & handleSelect
             <input type="number" name="contact-phone" id="contact-phone" placeholder="(888) 888-8888" />
           </div>
         </div>
+
         <div className="booking-tour__contact-block">
-          <label htmlFor="contact-email">Email Address</label>
-          <input type="email" name="contact-email" id="contact-email" placeholder="Enter your email address" />
+          <label htmlFor="email_address">Email Address</label>
+          <input type="email" name="email_address" id="email_address" placeholder="Enter your email address" onChange={props.handleInputChange} />
         </div>
         <div className="booking-tour__contact-banner">
           <div className="booking-tour__contact-banner-icon">
