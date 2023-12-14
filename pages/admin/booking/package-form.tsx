@@ -117,7 +117,7 @@ export default function NewPackageForm() {
                 <div className="admin-partner__fleet-card--header">
                   <h5>Tour Package Information</h5>
                 </div>
-                <div className="admin-partner__fleet-body--tour-package">
+                <div className="admin-partner__fleet-body--tour-package flex-container">
                   {tourPackageInfoFields.map((field, index) => (
                     <div
                       key={index}
@@ -144,6 +144,8 @@ export default function NewPackageForm() {
                       <textarea
                         name={`description-${index}`}
                         id={`description-${index}`}
+                        cols={30}
+                        rows={5}
                         value={field.description}
                         onChange={(e) =>
                           handleTourPackageInfoChange(
@@ -153,9 +155,10 @@ export default function NewPackageForm() {
                           )
                         }
                       />
+                     <br />
                     </div>
                   ))}
-                  <br />
+                  
                   <button
                     type="button"
                     className="btn btn-sm btn-success"
