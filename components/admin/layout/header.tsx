@@ -115,9 +115,8 @@ const Header = (props: HeaderProps) => {
               src={Icons.Bell}
               width={24}
               height={24}
-              className={`admin-header__notification-toggle admin-header__notification-toggle${
-                newNotifications ? "--has-dot" : ""
-              }`}
+              className={`admin-header__notification-toggle admin-header__notification-toggle${newNotifications ? "--has-dot" : ""
+                }`}
             />
           </div>
           <DropdownMenu
@@ -158,9 +157,8 @@ const Header = (props: HeaderProps) => {
                         className=""
                       />
                       <div
-                        className={`admin-header__notification-dropdown__list-profile${
-                          data?.status === 1 ? "--dot" : ""
-                        }`}
+                        className={`admin-header__notification-dropdown__list-profile${data?.status === 1 ? "--dot" : ""
+                          }`}
                       ></div>
                     </div>
                   </Link>
@@ -260,18 +258,16 @@ const AdminOffCanvas = () => {
         <div className="admin-sidebar-menu-wrapper">
           <Link
             href={"/admin"}
-            className={`admin-sidebar-menu ${
-              pathname === "/admin" ? "active" : ""
-            }`}
+            className={`admin-sidebar-menu ${pathname === "/admin" ? "active" : ""
+              }`}
           >
             <SVGIcon src={Icons.SquaresFor} width={20} height={20} />
             <span>Dashboard</span>
           </Link>
           <div>
             <a
-              className={`admin-sidebar-menu ${
-                pathname.includes("/admin/booking/") ? "active" : "collapsed"
-              }`}
+              className={`admin-sidebar-menu ${pathname.includes("/admin/booking/") ? "active" : "collapsed"
+                }`}
               data-bs-toggle="collapse"
               href="#sidebar-booking-menu"
               role="button"
@@ -289,33 +285,29 @@ const AdminOffCanvas = () => {
             </a>
             <div
               id="sidebar-booking-menu"
-              className={`admin-sidebar-menu-children collapse ${
-                pathname.includes("/admin/booking/") ? "show" : ""
-              }`}
+              className={`admin-sidebar-menu-children collapse ${pathname.includes("/admin/booking/") ? "show" : ""
+                }`}
             >
               <Link
                 href={"/admin/booking/hotel"}
-                className={`admin-sidebar-menu ${
-                  pathname === "/admin/booking/hotel" ? "active" : ""
-                }`}
+                className={`admin-sidebar-menu ${pathname === "/admin/booking/hotel" ? "active" : ""
+                  }`}
               >
                 <SVGIcon src={Icons.DownRight} width={20} height={20} />
                 <span>Hotel</span>
               </Link>
               <Link
                 href={"/admin/booking/flight"}
-                className={`admin-sidebar-menu ${
-                  pathname === "/admin/booking/flight" ? "active" : ""
-                }`}
+                className={`admin-sidebar-menu ${pathname === "/admin/booking/flight" ? "active" : ""
+                  }`}
               >
                 <SVGIcon src={Icons.DownRight} width={20} height={20} />
                 <span>Flight</span>
               </Link>
               <Link
                 href={"/admin/booking/car"}
-                className={`admin-sidebar-menu ${
-                  pathname === "/admin/booking/car" ? "active" : ""
-                }`}
+                className={`admin-sidebar-menu ${pathname === "/admin/booking/car" ? "active" : ""
+                  }`}
               >
                 <SVGIcon src={Icons.DownRight} width={20} height={20} />
                 <span>Car</span>
@@ -324,9 +316,8 @@ const AdminOffCanvas = () => {
           </div>
           <div>
             <a
-              className={`admin-sidebar-menu ${
-                pathname.includes("/admin/partner/") ? "active" : "collapsed"
-              }`}
+              className={`admin-sidebar-menu ${pathname.includes("/admin/partner/") ? "active" : "collapsed"
+                }`}
               data-bs-toggle="collapse"
               href="#sidebar-partner-menu"
               role="button"
@@ -344,33 +335,29 @@ const AdminOffCanvas = () => {
             </a>
             <div
               id="sidebar-partner-menu"
-              className={`admin-sidebar-menu-children collapse ${
-                pathname.includes("/admin/partner/") ? "show" : ""
-              }`}
+              className={`admin-sidebar-menu-children collapse ${pathname.includes("/admin/partner/") ? "show" : ""
+                }`}
             >
               <Link
                 href={"/admin/partner/hotel"}
-                className={`admin-sidebar-menu ${
-                  pathname === "/admin/partner/hotel" ? "active" : ""
-                }`}
+                className={`admin-sidebar-menu ${pathname === "/admin/partner/hotel" ? "active" : ""
+                  }`}
               >
                 <SVGIcon src={Icons.DownRight} width={20} height={20} />
                 <span>Hotel</span>
               </Link>
               <Link
                 href={"/admin/partner/flight"}
-                className={`admin-sidebar-menu ${
-                  pathname === "/admin/partner/flight" ? "active" : ""
-                }`}
+                className={`admin-sidebar-menu ${pathname === "/admin/partner/flight" ? "active" : ""
+                  }`}
               >
                 <SVGIcon src={Icons.DownRight} width={20} height={20} />
                 <span>Flight</span>
               </Link>
               <Link
                 href={"/admin/partner/car"}
-                className={`admin-sidebar-menu ${
-                  pathname === "/admin/partner/car" ? "active" : ""
-                }`}
+                className={`admin-sidebar-menu ${pathname === "/admin/partner/car" ? "active" : ""
+                  }`}
               >
                 <SVGIcon src={Icons.DownRight} width={20} height={20} />
                 <span>Car</span>
@@ -379,45 +366,40 @@ const AdminOffCanvas = () => {
           </div>
           <Link
             href={"/admin/customer"}
-            className={`admin-sidebar-menu ${
-              pathname === "/admin/customer" ? "active" : ""
-            }`}
+            className={`admin-sidebar-menu ${pathname === "/admin/customer" ? "active" : ""
+              }`}
           >
             <SVGIcon src={Icons.User} width={20} height={20} />
             <span>Customer</span>
           </Link>
           <Link
             href={"/admin/agent"}
-            className={`admin-sidebar-menu ${
-              pathname.startsWith("/admin/agent") ? "active" : ""
-            }`}
+            className={`admin-sidebar-menu ${pathname.startsWith("/admin/agent") ? "active" : ""
+              }`}
           >
             <SVGIcon src={Icons.User} width={20} height={20} />
             <span>Agent</span>
           </Link>
           <Link
             href={"/admin/emails"}
-            className={`admin-sidebar-menu ${
-              pathname === "/admin/emails" ? "active" : ""
-            }`}
+            className={`admin-sidebar-menu ${pathname === "/admin/emails" ? "active" : ""
+              }`}
           >
             <SVGIcon src={Icons.Mail} width={20} height={20} />
             <span>Emails</span>
           </Link>
           <Link
             href={"/admin/blog"}
-            className={`admin-sidebar-menu ${
-              pathname.startsWith("/admin/blog") ? "active" : ""
-            }`}
+            className={`admin-sidebar-menu ${pathname.startsWith("/admin/blog") ? "active" : ""
+              }`}
           >
             <SVGIcon src={Icons.Articles} width={20} height={20} />
             <span>Blog</span>
           </Link>
           <Link
             href={"/admin/setting"}
-            className={`admin-sidebar-menu ${
-              pathname.startsWith("/admin/setting") ? "active" : ""
-            }`}
+            className={`admin-sidebar-menu ${pathname.startsWith("/admin/setting") ? "active" : ""
+              }`}
           >
             <SVGIcon src={Icons.Setting} width={20} height={20} />
             <span>Setting</span>
