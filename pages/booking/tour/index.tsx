@@ -29,9 +29,9 @@ const Booking = (props: IProps) => {
   const [error, setError] = useState(null);
   const { id, id_plan, start_date, tickets } = router.query;
 
-  if (session.status === "unauthenticated") {
-    router.push(`/booking/tour?id=${id}&id_plan=${id_plan}&start_date=${start_date}&tickets=${tickets}&status=unauthenticated`);
-  }
+  // if (session.status === "unauthenticated") {
+  //   router.push(`/booking/tour?id=${id}&id_plan=${id_plan}&start_date=${start_date}&tickets=${tickets}&status=unauthenticated`);
+  // }
 
   useEffect(() => {
     const fetchDataTour = async () => {
