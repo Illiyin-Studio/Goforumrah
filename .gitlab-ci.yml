@@ -1,7 +1,8 @@
 stages:
   - packndeploy
 
-image: faisaladiprayugo/ubuntu:v5
+# image: faisaladiprayugo/ubuntu:v5
+image: faisaladiprayugo/node:v18
 
 cache:
   paths:
