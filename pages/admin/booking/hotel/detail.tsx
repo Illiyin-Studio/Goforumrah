@@ -285,7 +285,7 @@ const HotelBookingDetails = ({
                 </span>
               </div> */}
             </div>
-            <a href={`https://maps.google.com/?q=${hotel_name} ${street_address}`} className="admin-booking-hotel-details__content-location-btn btn btn-sm btn-success" target="_blank">
+            <a href={`https://maps.google.com/?q=${hotel_name} ${street_address}`} className="admin-booking-hotel-details__content-location-btn btn btn-sm btn-success" target="_blank" rel="noreferrer">
               Open in Google Map
             </a>
           </div>
