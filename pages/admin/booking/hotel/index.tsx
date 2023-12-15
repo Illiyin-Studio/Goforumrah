@@ -50,24 +50,28 @@ export default function BookingHotel() {
   const fetchData = async (page) => {
     const payloadAll = {
       status: null,
+      search: search,
       filter: filter,
       show_per_page: itemsPerPage
     };
 
     const payloadOngoing = {
       status: 1,
+      search: search,
       filter: filter,
       show_per_page: itemsPerPage
     }
 
     const payloadComplete = {
       status: 2,
+      search: search,
       filter: filter,
       show_per_page: itemsPerPage
     }
 
     const payloadCancelled = {
       status: 4,
+      search: search,
       filter: filter,
       show_per_page: itemsPerPage
     }
@@ -125,10 +129,6 @@ export default function BookingHotel() {
     setShowFilterDropdown(false);
   };
 
-  console.log(tabs);
-
-
-
   return (
     <Layout>
       <AdminLayout pageTitle="Hotel Booking">
@@ -154,8 +154,8 @@ export default function BookingHotel() {
                 <div className="admin-header-wrapper d-flex gap-4">
                   <div className="admin-header__search">
                     <input
-                      // value={search}
-                      // onChange={(e) => setSearch(e.target.value)}
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
                       type="text"
                       className="form-control"
                       placeholder="Search"

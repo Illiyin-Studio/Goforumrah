@@ -196,10 +196,6 @@ export default function PartnerHotel() {
   }
 
 
-  console.log('hotel: ', tabs);
-  console.log('selected tabs: ', selectedTab);
-
-
   return (
 
     <Layout>
@@ -489,7 +485,6 @@ const PartnerSummary = () => {
 
     fetchStatistic();
   }, []);
-  console.log('partnerData : ', partnerData);
 
   return (
     <div className="admin-partner__summary">
