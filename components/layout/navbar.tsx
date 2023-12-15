@@ -145,7 +145,11 @@ const Navbar = (props: IProps) => {
                   <DropdownMenu show={showRatingDropdown} setShow={setShowRatingDropdown} className="navbar__dropdown" style={{ marginTop: 28, width: 396 }}>
                     <div className="navbar__dropdown-profile">
                       <div className="navbar__dropdown-avatar">
-                        <SVGIcon src={Icons.User} width={20} height={20} />
+                        {profile?.profile_photo ? (
+                          <img src={profile?.profile_photo} alt="Profile" className="navbar__dropdown-avatar__img" height={20} width={20} />
+                        ) : (
+                          <SVGIcon src={Icons.User} height={20} width={20} />
+                        )}
                       </div>
                       <div className="navbar__dropdown-text">
                         <p className="navbar__dropdown-text-name">{profile?.fullname || ''}</p>
@@ -178,6 +182,10 @@ const Navbar = (props: IProps) => {
                   </DropdownMenu>
                 </div>
               </>
+            )}
+
+            {(status !== 'loading' && status === 'authenticated' && data.user.role === 'admin-hotel') && (
+              <button onClick={() => signOut({ redirect: true, callbackUrl: '/business/hotel/login' })} type="button" className="btn btn-sm btn-outline-success text-white">Logout</button>
             )}
 
             <AuthModal />

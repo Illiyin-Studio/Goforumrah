@@ -178,7 +178,9 @@ const AccountPersonal = () => {
     const { ok, status, error } = await callAPI('/customer/personal/update', 'POST', payload, true)
 
     if (ok) {
-      await loadPersonalData()
+      // await loadPersonalData()
+      // Reload the page upon successful submission
+      window.location.reload();
     } else {
       setError(error || 'Unknown error')
     }
