@@ -1322,6 +1322,11 @@
     grid-template-columns: repeat(3, 1fr);
     gap: toRem(24) toRem(16);
   }
+  &__fleet-body--tour-package{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: toRem(24) toRem(16);
+  }
   &__fleet-body-block{
     @include flex(column, stretch);
     gap: toRem(8);
@@ -1764,5 +1769,12 @@
     &__modal-block-paragraph {
       @extend .fs-lg;
       font-weight: 400;
+    }
+
+    // tour package addition
+    &__flex-container {
+      display: flex;
+      flex-direction: column;
+      gap: toRem(10);
     }
   }
