@@ -22,9 +22,6 @@ packndeploy_nextjs:
     - eval $(ssh-agent -s)
     - ssh-add <(echo "$UMARAH_INSTANCE_KEY")
   script:
-    # - echo "Build..."
-    # - NODE_OPTIONS=--max-old-space-size=200; $(which npm) install
-    # - NODE_OPTIONS=--max-old-space-size=200; $(which npm) run "$UMARAH_BUILD_COMMAND"
     - echo "Creating ZIP file for $ZIP_FILE..."
     - zip -r $ZIP_FILE *
     - ls -lah
