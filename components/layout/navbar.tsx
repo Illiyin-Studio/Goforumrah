@@ -180,6 +180,10 @@ const Navbar = (props: IProps) => {
               </>
             )}
 
+            {(status !== 'loading' && status === 'authenticated' && data.user.role === 'admin-hotel') && (
+              <button onClick={() => signOut({ redirect: true, callbackUrl: '/business/hotel/login' })} type="button" className="btn btn-sm btn-outline-success text-white">Logout</button>
+            )}
+
             <AuthModal />
           </div>
         </div>
