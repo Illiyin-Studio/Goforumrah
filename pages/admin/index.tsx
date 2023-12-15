@@ -490,9 +490,8 @@ const DashboardContent = () => {
                 {Object.keys(tabs).map((tab, index) => (
                   <button
                     key={index}
-                    className={`btn ${
-                      tab === selectedTabOverview ? "active" : ""
-                    }`}
+                    className={`btn ${tab === selectedTabOverview ? "active" : ""
+                      }`}
                     onClick={() => {
                       setSelectedTabOverview(tab);
                       setSelectedTabOverviewValue(tabs[tab]);
@@ -523,11 +522,10 @@ const DashboardContent = () => {
                         $ {bookingOverview?.earning_summary}
                       </p>
                       <div
-                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
-                          bookingOverview?.earning_summary_percentage >= 0
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.earning_summary_percentage >= 0
                             ? "--up"
                             : "--down"
-                        }`}
+                          }`}
                       >
                         <p>{bookingOverview?.earning_summary_percentage}%</p>
                         <SVGIcon
@@ -559,11 +557,10 @@ const DashboardContent = () => {
                         {bookingOverview?.total_booking}
                       </p>
                       <div
-                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
-                          bookingOverview?.total_booking_percentage >= 0
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.total_booking_percentage >= 0
                             ? "--up"
                             : "--down"
-                        }`}
+                          }`}
                       >
                         <p>{bookingOverview?.total_booking_percentage}%</p>
                         <SVGIcon
@@ -595,11 +592,10 @@ const DashboardContent = () => {
                         {bookingOverview?.active_user}
                       </p>
                       <div
-                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
-                          bookingOverview?.active_user_percentage >= 0
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.active_user_percentage >= 0
                             ? "--up"
                             : "--down"
-                        }`}
+                          }`}
                       >
                         <p>{bookingOverview?.active_user_percentage}%</p>
                         <SVGIcon
@@ -640,11 +636,10 @@ const DashboardContent = () => {
                         $ {bookingOverview?.earning_summary}
                       </p>
                       <div
-                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
-                          bookingOverview?.earning_summary_percentage >= 0
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.earning_summary_percentage >= 0
                             ? "--up"
                             : "--down"
-                        }`}
+                          }`}
                       >
                         <p>{bookingOverview?.earning_summary_percentage}%</p>
                         <SVGIcon
@@ -676,11 +671,10 @@ const DashboardContent = () => {
                         {bookingOverview?.total_booking}
                       </p>
                       <div
-                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
-                          bookingOverview?.total_booking_percentage >= 0
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.total_booking_percentage >= 0
                             ? "--up"
                             : "--down"
-                        }`}
+                          }`}
                       >
                         <p>{bookingOverview?.total_booking_percentage}%</p>
                         <SVGIcon
@@ -712,11 +706,10 @@ const DashboardContent = () => {
                         {bookingOverview?.active_user}
                       </p>
                       <div
-                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
-                          bookingOverview?.active_user_percentage >= 0
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.active_user_percentage >= 0
                             ? "--up"
                             : "--down"
-                        }`}
+                          }`}
                       >
                         <p>{bookingOverview?.active_user_percentage}%</p>
                         <SVGIcon
@@ -757,11 +750,10 @@ const DashboardContent = () => {
                         $ {bookingOverview?.earning_summary}
                       </p>
                       <div
-                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
-                          bookingOverview?.earning_summary_percentage >= 0
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.earning_summary_percentage >= 0
                             ? "--up"
                             : "--down"
-                        }`}
+                          }`}
                       >
                         <p>{bookingOverview?.earning_summary_percentage}%</p>
                         <SVGIcon
@@ -793,11 +785,10 @@ const DashboardContent = () => {
                         {bookingOverview?.total_booking_percentage}
                       </p>
                       <div
-                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
-                          bookingOverview?.total_booking_percentage >= 0
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.total_booking_percentage >= 0
                             ? "--up"
                             : "--down"
-                        }`}
+                          }`}
                       >
                         <p>{bookingOverview?.total_booking_percentage}%</p>
                         <SVGIcon
@@ -829,11 +820,10 @@ const DashboardContent = () => {
                         {bookingOverview?.active_user}
                       </p>
                       <div
-                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
-                          bookingOverview?.active_user_percentage >= 0
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.active_user_percentage >= 0
                             ? "--up"
                             : "--down"
-                        }`}
+                          }`}
                       >
                         <p>{bookingOverview?.active_user_percentage}%</p>
                         <SVGIcon
@@ -874,11 +864,10 @@ const DashboardContent = () => {
                         $ {bookingOverview?.earning_summary}
                       </p>
                       <div
-                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
-                          bookingOverview?.earning_summary_percentage >= 0
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.earning_summary_percentage >= 0
                             ? "--up"
                             : "--down"
-                        }`}
+                          }`}
                       >
                         <p>{bookingOverview?.earning_summary_percentage}%</p>
                         <SVGIcon
@@ -910,11 +899,10 @@ const DashboardContent = () => {
                         {bookingOverview?.total_booking}
                       </p>
                       <div
-                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
-                          bookingOverview?.total_booking_percentage >= 0
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.total_booking_percentage >= 0
                             ? "--up"
                             : "--down"
-                        }`}
+                          }`}
                       >
                         <p>{bookingOverview?.total_booking_percentage}%</p>
                         <SVGIcon
@@ -946,11 +934,10 @@ const DashboardContent = () => {
                         {bookingOverview?.active_user}
                       </p>
                       <div
-                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${
-                          bookingOverview?.active_user_percentage >= 0
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.active_user_percentage >= 0
                             ? "--up"
                             : "--down"
-                        }`}
+                          }`}
                       >
                         <p>{bookingOverview?.active_user_percentage}%</p>
                         <SVGIcon
@@ -1003,9 +990,8 @@ const DashboardContent = () => {
                 {Object.keys(tabs).map((tab, index) => (
                   <button
                     key={index}
-                    className={`btn ${
-                      tab === selectedTabMonthly ? "active" : ""
-                    }`}
+                    className={`btn ${tab === selectedTabMonthly ? "active" : ""
+                      }`}
                     onClick={() => {
                       setSelectedTabMonthly(tab);
                       setSelectedTabMonthlyValue(tabs[tab]);
@@ -1473,13 +1459,8 @@ const DashboardTable = () => {
                   <td>{d.fullname}</td>
                   <td>{d.address}</td>
                   <td>
-                    {/* {d.status === "paid" && (
-                      <div className="dashboard__data-status dashboard__data-status--paid">
-                        paid
-                      </div>
-                    )} */}
-                    <div className="dashboard__data-status dashboard__data-status--paid">
-                      {d.status}
+                    <div className={`dashboard__data-status dashboard__data-status--${d.status === 1 ? 'paid' : 'unpaid'}`}>
+                      {d.status === 1 ? 'Paid' : 'Unpaid'}
                     </div>
                   </td>
                   <td>$ {d.total_price}</td>
