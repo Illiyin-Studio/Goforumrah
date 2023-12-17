@@ -184,7 +184,7 @@ const Navbar = (props: IProps) => {
               </>
             )}
 
-            {(status !== 'loading' && status === 'authenticated' && data.user.role === 'admin-hotel') && (
+            {(status !== 'loading' && status === 'authenticated' && data.user.role === 'admin-hotel' && asPath.startsWith('/business/hotel') && !['/business/hotel/login', '/business/hotel/signup', '/business/hotel/forgot-password'].filter((excluded) => asPath.startsWith(excluded)).length) && (
               <button onClick={() => signOut({ redirect: true, callbackUrl: '/business/hotel/login' })} type="button" className="btn btn-sm btn-outline-success text-white">Logout</button>
             )}
 
