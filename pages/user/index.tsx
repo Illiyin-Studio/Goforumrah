@@ -20,13 +20,7 @@ const MyBooking = () => {
   const [mystiflyBookingIDs, setMystiflyBookingIDs] = useState<string[]>([]);
   const [hotelBookings, setHotelBookings] = useState<any[]>([]);
   const [carBookings, setCarBookings] = useState<any[]>([]);
-  const bookingStatus = [
-    "Payment Needed",
-    "Credit Card Not Verified",
-    "Confirmed",
-    "Rejected",
-    "Cancelled",
-  ];
+  const bookingStatus = ["Payment Needed", "Credit Card Not Verified", "Confirmed", "Rejected", "Cancelled", "Check In", "Check Out"];
 
   const [selectedFilter, setSelectedFilter] = useState("Filter");
   const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false);
@@ -164,7 +158,9 @@ const MyBooking = () => {
           <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">
             Loading...
           </div>
-        ) : !hotelBookings.length ? (
+        ) : !mystiflyBookings.length &&
+        !hotelBookings.length &&
+        !carBookings.length ? (
           <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">
             You don't have any active booking.
           </div>
@@ -309,7 +305,7 @@ const MyBooking = () => {
                               ?.BookingStatus || ""
                           }
                           tenant={
-                            itineraries.length
+                            itineraries?.length
                               ? itineraries
                                 .map(
                                   (itinerary) =>
@@ -326,14 +322,14 @@ const MyBooking = () => {
                           }
                           desc={{
                             date:
-                              itineraries.length &&
+                              itineraries?.length &&
                                 itineraries[0]?.DepartureDateTime
                                 ? moment(
                                   itineraries[0].DepartureDateTime
                                 ).format("ddd, DD MMM YYYY")
                                 : "",
                             time:
-                              itineraries.length &&
+                              itineraries?.length &&
                                 itineraries[0]?.DepartureDateTime
                                 ? moment(
                                   itineraries[0].DepartureDateTime
@@ -362,7 +358,7 @@ const MyBooking = () => {
                       name={{
                         name: item?.hotel_booking_details?.hotel?.property_name,
                       }}
-                      status={bookingStatus[item?.status]}
+                      status={ item.reservation_status == 1 ? bookingStatus[5] : item?.reservation_status == 2 ? bookingStatus[6] : bookingStatus[item?.status] }
                       location={`Hotel in ${item?.hotel_booking_details?.hotel?.city}, ${item?.hotel_booking_details?.hotel?.country}`}
                       id_booking={item?.id_hotel_booking}
                       desc={{
@@ -484,7 +480,7 @@ const MyBooking = () => {
                           name: item?.hotel_booking_details?.hotel
                             ?.property_name,
                         }}
-                        status={bookingStatus[item?.status]}
+                        status={ item.reservation_status == 1 ? bookingStatus[5] : item?.reservation_status == 2 ? bookingStatus[6] : bookingStatus[item?.status] }
                         location={`Hotel in ${item?.hotel_booking_details?.hotel?.city}, ${item?.hotel_booking_details?.hotel?.country}`}
                         id_booking={item?.id_hotel_booking}
                         desc={{
