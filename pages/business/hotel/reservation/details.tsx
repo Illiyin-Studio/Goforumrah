@@ -1,4 +1,4 @@
-import React, { use, useState, useEffect } from 'react'
+import React, { use, useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/router'
 import { callAPI } from '@/lib/axiosHelper'
 import Layout from "@/components/layout"
@@ -11,6 +11,7 @@ import Link from "next/link"
 import iconCheck from 'assets/images/icon_check_soft.svg'
 import { getSession, useSession } from 'next-auth/react'
 import LoadingOverlay from '@/components/loadingOverlay'
+import { useReactToPrint } from 'react-to-print'
 
 const ReservationDetails = ({ propertyHotel }) => {
   const router = useRouter();
@@ -110,6 +111,38 @@ const ReservationDetails = ({ propertyHotel }) => {
     }
   }, [data]);
 
+
+
+  // Handle Export
+  const componentRef = useRef()
+  const handlePrint = useReactToPrint({
+    content: () => componentRef.current,
+    documentTitle: `${propertyHotelData?.property_name}-[${propertyHotelData?.id_hotel}]-Reservation List`,
+    pageStyle: `
+    @page {
+        size: A3;
+    }
+
+    @media all {
+        .pagebreak {
+          display: none;
+        }
+      }
+
+    @media print {
+
+    .pagebreak {
+      page-break-before: always;
+    }
+
+    @supports (-webkit-print-color-adjust: exact) {
+      body {
+        -webkit-print-color-adjust: exact;
+      }
+    }
+  }`
+  });
+
   if (loading) {
     return <LoadingOverlay />
   }
@@ -122,6 +155,9 @@ const ReservationDetails = ({ propertyHotel }) => {
 
   console.log("statusReservation : ", statusReservation);
 
+
+
+
   return (
     <Layout>
       <InnerLayout propertyHotel={propertyHotelData}>
@@ -131,7 +167,7 @@ const ReservationDetails = ({ propertyHotel }) => {
               <div className="admin-latest-business__top-header-wrapper">
                 <h4 className="admin-latest-business__top-header-title">Reservation</h4>
               </div>
-              <button type="button" className="btn btn-md btn-outline-success"> Export <SVGIcon src={Icons.Download} width={18} height={18} /> </button>
+              <button type="button" onClick={handlePrint} className="btn btn-md btn-outline-success"> Export <SVGIcon src={Icons.Download} width={18} height={18} /> </button>
             </div>
             {statusReservation === 'Check-In' || statusReservation === 'Check-Out' || statusReservation === 'No-Show' ? (
               <div className={`admin-reservation__notification ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'admin-reservation__notification--success' : 'admin-reservation__notification--danger'}`}>
@@ -165,7 +201,7 @@ const ReservationDetails = ({ propertyHotel }) => {
             ) : null}
             <div className='admin-reservation__content-container'>
               <div className="admin-reservation__form row">
-                <div className="company-detail__content-form admin-reservation__content-form">
+                <div className="company-detail__content-form admin-reservation__content-form" ref={componentRef}>
                   <div className="admin-reservation__guest">
                     <div className="admin-reservation__profile">
                       <p className="admin-reservation__title-content">Guest name</p>
@@ -264,7 +300,7 @@ const ReservationDetails = ({ propertyHotel }) => {
                         <div className="admin-reservation__title-content">Channel</div>
                         <div className="admin-reservation__info-content">
                           <SVGIcon src={Icons.Mail} width={20} height={20} />
-                          <p className="admin-reservation__title-semibold">Booking.com</p>
+                          <p className="admin-reservation__title-semibold">goforumrah.com</p>
                         </div>
                       </div>
                       <div className="admin-reservation__content-card">
@@ -299,7 +335,7 @@ const ReservationDetails = ({ propertyHotel }) => {
                       <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'} data-bs-toggle="modal" data-bs-target="#NoShowModal">Mark as no-show</button>
                       <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Change reservation date & price</button>
                       <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Report guest misconduct</button>
-                      <button type="button" className=" btn btn-md btn-outline-success admin-reservation__button-reservation">Print this page</button>
+                      <button onClick={handlePrint} type="button" className=" btn btn-md btn-outline-success admin-reservation__button-reservation">Print this page</button>
                     </div>
                     {statusReservation === 'Check-In' ? null : <div className="separator"></div>}
                     <div className={`admin-reservation__form-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null}`}>
