@@ -684,7 +684,10 @@ const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
                     {...settings}
                     className="hotel-details__slider-wrapper"
                   >
-                    {hotel_layout.hotel_layout_photo.map(
+                    {hotel_layout.hotel_layout_photo
+                      .sort(() => Math.random() - 0.5)
+                      .slice(0, 5)
+                      .map(
                       (layout_photo, index) => (
                         <img
                           key={index}

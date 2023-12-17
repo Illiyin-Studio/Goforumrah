@@ -1,7 +1,8 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Icons, Images } from '@/types/enums'
 import SVGIcon from '@/components/elements/icons'
 import { BlurPlaceholderImage } from '@/components/elements/images'
+import { HotelPassenger } from '@/types/types';
 
 interface HotelBookingSummaryProps {
   data: any;
@@ -10,6 +11,16 @@ interface HotelBookingSummaryProps {
 const HotelBookingSummary = (props: HotelBookingSummaryProps) => {
   const { data } = props;
   console.log(data);
+  const [passenger, setPassenger] = useState(null)
+  useEffect(() => {
+    if(passenger) return
+    // Load saved passenger
+    const savedPassenger = localStorage.getItem('search-hotel-passenger')
+    let initialPassenger: HotelPassenger = JSON.parse(savedPassenger)
+    setPassenger(initialPassenger)
+  }, [])
+
+  console.log("passenger : ", passenger);
 
   return (
     <div className="booking-hotel__summary">
@@ -27,14 +38,22 @@ const HotelBookingSummary = (props: HotelBookingSummaryProps) => {
           <div className="booking-hotel__summary-preview-content-box">
             <div className="booking-hotel__summary-preview-content-box">
               <SVGIcon src={Icons.Moon} width={16} height={16} />
-              <div>2 nights</div>
+              <div>{Math.ceil(Number(new Date(data.checkout)) - Number(new Date(data.checkin))) / (1000 * 60 * 60 * 24)} nights</div>
             </div>
             <div className="booking-hotel__summary-preview-content-dot"></div>
             <div className="booking-hotel__summary-preview-content-box">
               <SVGIcon src={Icons.Users} width={16} height={16} />
-              <div>{data.hotel_layout[0].guest_count} guest</div>
+              <div>{passenger?.adult} guest</div>
             </div>
           </div>
+          {passenger?.children > 0 && (
+          <div className="booking-hotel__summary-preview-content-box">
+            <div className="booking-hotel__summary-preview-content-box">
+              <SVGIcon src={Icons.Users} width={16} height={16} />
+              <div>{passenger?.children} child</div>
+            </div>
+          </div>            
+          )}
         </div>
       </div>
       <div className="booking-hotel__summary-separator"></div>

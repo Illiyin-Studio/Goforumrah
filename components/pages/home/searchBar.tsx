@@ -84,11 +84,16 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
     // Load saved passenger
     const savedPassenger = localStorage.getItem('search-hotel-passenger')
     let initialPassenger: HotelPassenger = JSON.parse(savedPassenger)
-
-    if (initialPassenger) {
-      setPassenger(initialPassenger)
-      setPassengerHasChanged(true)
+    
+    if (!initialPassenger) {
+      // If no saved passenger data, set default values and save to local storage
+      initialPassenger = { adult: 1, children: 0, room: 1 };
+      localStorage.setItem('search-hotel-passenger', JSON.stringify(initialPassenger));
     }
+
+    setPassenger(initialPassenger)
+    setPassengerHasChanged(true)
+
   }, [])
 
   useEffect(() => {

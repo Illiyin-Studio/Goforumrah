@@ -89,11 +89,14 @@ const ManageCard = (props: ManageCardProps) => {
             </>
           )}
 
-          {status === 'check-in' && (
+          {status === 'check-in' || status === 'Check In' && (
             <div className="manage__card-status manage__card-status--checkin">Check-in</div>
           )}
-          {status === 'confirm' && (
-            <div className="manage__card-status manage__card-status--confirm">Confirm</div>
+          {status === 'check-out' || status === 'Check Out' && (
+            <div className="manage__card-status manage__card-status--checkin">Check-out</div>
+          )}
+          {status === 'confirm' || status === 'Confirmed' && (
+            <div className="manage__card-status manage__card-status--confirm">Confirmed</div>
           )}
           {status === 'completed' && (
             <div className="manage__card-status manage__card-status--checkin">Completed</div>
@@ -104,7 +107,7 @@ const ManageCard = (props: ManageCardProps) => {
           {status === 'Payment Needed' && (
             <div className="manage__card-status manage__card-status--confirm">Payment Needed</div>
           )}
-          {!['check-in', 'confirm', 'completed', 'Cancelled', 'Payment Needed'].includes(status) && (
+          {!['check-in', 'Check In', 'check-out', 'Check Out', 'confirm', 'Confirmed', 'completed', 'Cancelled', 'Payment Needed'].includes(status) && (
             <div className="manage__card-status manage__card-status--warning">{status}</div>
           )}
         </div>
