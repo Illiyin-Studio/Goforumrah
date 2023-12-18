@@ -1439,6 +1439,20 @@ const DashboardTable = () => {
                         See Details
                       </Link>
                     }
+                    {d.booking_type === 'flight' &&
+                      <Link
+                        href={`/admin/booking/flight/${d.order_id}`}
+                        className="dashboard__data-link">
+                        See Details
+                      </Link>
+                    }
+                    {d.booking_type === 'tour' &&
+                      <Link
+                        href={`/admin/booking/tour-booking/${d.order_id}`}
+                        className="dashboard__data-link">
+                        See Details
+                      </Link>
+                    }
                   </td>
                 </tr>
               ))}
