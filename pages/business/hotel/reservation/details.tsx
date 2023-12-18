@@ -156,8 +156,6 @@ const ReservationDetails = ({ propertyHotel }) => {
   console.log("statusReservation : ", statusReservation);
 
 
-
-
   return (
     <Layout>
       <InnerLayout propertyHotel={propertyHotelData}>
@@ -323,7 +321,15 @@ const ReservationDetails = ({ propertyHotel }) => {
                     <div className="admin-reservation__info-title">
                       <p className="admin-reservation__title-semibold">Additional information</p>
                     </div>
-                    <div className="admin-reservation__info-content">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</div>
+                    <div className="admin-reservation__info-content">
+                      {data?.special_request?.length === 0 ? (
+                        <span>There are no special requests from customer</span>
+                      ) : (
+                        <>
+                          {data?.special_request.map((item, index) => (<span key={index}>{item}, </span>))}
+                        </>
+                      )}
+                    </div>
                   </div>
                 </div>
                 <div className="company-detail__content-form admin-reservation__form-right">
@@ -351,9 +357,6 @@ const ReservationDetails = ({ propertyHotel }) => {
                   <div className="admin-reservation__info-title admin-reservation__info-title--summary">
                     <h5 className="">{data?.room_type}</h5>
                     <h5 className="">$ {data?.price_amount}</h5>
-                  </div>
-                  <div className="admin-reservation__button-center">
-                    <button type="button" className="admin-reservation__button-info">Show More</button>
                   </div>
                 </div>
                 {statusReservation === 'Check-In' || statusReservation === 'No-Show' || statusReservation === 'Check-Out' ? null : (
