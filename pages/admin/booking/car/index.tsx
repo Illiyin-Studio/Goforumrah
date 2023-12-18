@@ -12,8 +12,9 @@ import LoadingOverlay from "@/components/loadingOverlay";
 export default function BookingHotel() {
   const tabs = {
     All: null,
-    Ongoing: [0, 1],
-    Complete: 2,
+    Ongoing: [0, 1, 2],
+    Suspended: 5,
+    Complete: 6,
     Canceled: [3, 4],
   };
 
@@ -506,19 +507,9 @@ const PartnerList = (props: PartnerListProps) => {
         </div>
       </td>
       <td>
-        {status === 0 && (
+        {status >= 0 && status <= 2 && (
           <div className="admin-booking-car__table-status admin-booking-car__table-status--waiting">
             Ongoing
-          </div>
-        )}
-        {status === 1 && (
-          <div className="admin-booking-car__table-status admin-booking-car__table-status--waiting">
-            Ongoing
-          </div>
-        )}
-        {status === 2 && (
-          <div className="admin-booking-car__table-status admin-booking-car__table-status--paid">
-            Complete
           </div>
         )}
         {status === 3 && (
@@ -529,6 +520,16 @@ const PartnerList = (props: PartnerListProps) => {
         {status === 4 && (
           <div className="admin-booking-car__table-status admin-booking-car__table-status--canceled">
             Canceled
+          </div>
+        )}
+        {status === 5 && (
+          <div className="admin-booking-car__table-status admin-booking-car__table-status--waiting">
+            Suspended
+          </div>
+        )}
+        {status === 6 && (
+          <div className="admin-booking-car__table-status admin-booking-car__table-status--paid">
+            Complete
           </div>
         )}
       </td>

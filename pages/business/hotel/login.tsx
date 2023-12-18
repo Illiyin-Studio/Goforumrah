@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
-import { signIn } from 'next-auth/react'
+import { getSession, signIn } from 'next-auth/react'
 import { RFHInput } from "@/components/forms/fields"
 import { useRouter } from "next/router"
 import Link from 'next/link'
@@ -84,13 +84,10 @@ const Login = () => {
         redirect: false
       })
 
-      console.log({ error, ok, status });
-
-
       if (ok && status == 200) {
-        console.log('redirecting...');
-        router.push('/business/hotel')
-        console.log('redirected');
+        //! I don't know whats wrong with the middleware on production mode 
+        //! it can't use the router to redirect to a protected page
+        document.location.href = '/business/hotel'
       } else {
         setError(error || 'Unknown error')
       }

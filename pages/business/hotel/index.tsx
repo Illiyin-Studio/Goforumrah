@@ -27,18 +27,18 @@ export default function Dashboard({ propertyHotel }) {
   //For Tabs
   const [tabs, setTabs] = useState({
     'Departure': [
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: 'Payment Needed', statusNumber:'0'},
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: 'Payment Needed', statusNumber:'0', customerPhoto: Images.Placeholder},
     ],
     'Arrival': [
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', buttonCheck: "Check-in", price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super', statusNumber : '0'},
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', buttonCheck: "Check-in", price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super', statusNumber : '0', customerPhoto: Images.Placeholder},
     ],
     'StayOver': [
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', buttonCheck: "Check-out", date: '31 October', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super', price: '$100.00', status: 'Confirmed', statusNumber : '0'},
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', buttonCheck: "Check-out", date: '31 October', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super', price: '$100.00', status: 'Confirmed', statusNumber : '0', customerPhoto: Images.Placeholder},
     ],
   });
   const [latestBooking, setLatestBooking] = useState({
     'data': [
-      { CustomerId: '#12029283', CustomerName: 'Guy Hawkins', night: '1 Nights', room: '5 Bedroom', checkin: '8 Dec 2021', checkout: '9 Dec 2021', status: 'Confirmed', statusNumber : '0'},
+      { CustomerId: '#12029283', CustomerName: 'Guy Hawkins', night: '1 Nights', room: '5 Bedroom', checkin: '8 Dec 2021', checkout: '9 Dec 2021', status: 'Confirmed', statusNumber : '0', customerPhoto: Images.Placeholder},
     ]
   });
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
@@ -131,10 +131,10 @@ export default function Dashboard({ propertyHotel }) {
               filterEndDate = moment().format('YYYY-MM-DD')
             }
 
-            const { status: statusDeparture, data: dataDeparture, ok: okDeparture, error: errorDeparture } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': 1, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
-            const { status: statusArrival, data: dataArrival, ok: okArrival, error: errorArrival } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': 2, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
-            const { status: statusStayover, data: dataStayover, ok: okStayover, error: errorStayover } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': 3, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
-            const { status: statusLatest, data: dataLatest, ok: okLatest, error: errorLatest } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': null, 'date_from': filterStartDate, 'date_to': filterEndDate }, true)
+            const { status: statusDeparture, data: dataDeparture, ok: okDeparture, error: errorDeparture } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': 1, 'date_from': filterStartDate, 'date_to': filterEndDate, limit: 9999999, sort: "desc" }, true)
+            const { status: statusArrival, data: dataArrival, ok: okArrival, error: errorArrival } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': 2, 'date_from': filterStartDate, 'date_to': filterEndDate, limit: 9999999, sort: "desc" }, true)
+            const { status: statusStayover, data: dataStayover, ok: okStayover, error: errorStayover } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': 3, 'date_from': filterStartDate, 'date_to': filterEndDate, limit: 9999999, sort: "desc" }, true)
+            const { status: statusLatest, data: dataLatest, ok: okLatest, error: errorLatest } = await callAPI('/hotel-business-reservation/show', 'POST', { 'id_hotel': id_hotel, 'reservation_type': null, 'date_from': filterStartDate, 'date_to': filterEndDate, limit: 5, sort: "desc" }, true)
 
             if (dataDeparture && dataArrival && dataStayover) {
               setDepartureDataLength(dataDeparture.length)   // set departure data length
@@ -145,20 +145,21 @@ export default function Dashboard({ propertyHotel }) {
               const updatedTabs = {
                 'Departure': dataDeparture.map(item => ({
                   CustomerId: `${item?.id_hotel_booking}`,
-                  night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
-                  CustomerName: item?.guest_fullname,
+                  night: `${Math.round((Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24))} Nights`,
+                  CustomerName: item?.guest_fullname ? item?.guest_fullname : item?.fullname,
                   room: item?.room_type,
                   date: formatDateMonth(item?.reservation_book_date),
                   arrivalDate: formatDateRange(item?.checkin, item?.checkout),
                   arrivalDesc: `Arrival : ${formatArrivalTime(item?.arrival_checkin)} - ${formatArrivalTime(item?.arrival_checkout)}`,
                   price: `$${item?.price_amount}`,
                   status: bookingStatus[item?.status] || 'Unknown',
-                  statusNumber: item?.status
+                  statusNumber: item?.status,
+                  customerPhoto: item?.profile_photo
                 })),
                 'Arrival': dataArrival.map(item => ({
                   CustomerId: `${item?.id_hotel_booking}`,
-                  night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
-                  CustomerName: item?.guest_fullname,
+                  night: `${Math.round((Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24))} Nights`,
+                  CustomerName: item?.guest_fullname ? item?.guest_fullname : item?.fullname,
                   room: item?.room_type,
                   roomType: item?.room_type,
                   date: formatDateMonth(item?.reservation_book_date),
@@ -167,12 +168,13 @@ export default function Dashboard({ propertyHotel }) {
                   price: `$${item?.price_amount}`,
                   status: bookingStatus[item?.status] || 'Unknown',
                   buttonCheck: "Check-in",
-                  statusNumber: item?.status
+                  statusNumber: item?.status,
+                  customerPhoto: item?.profile_photo
                 })),
                 'StayOver': dataStayover.map(item => ({
                   CustomerId: `${item?.id_hotel_booking}`,
-                  night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
-                  CustomerName: item?.guest_fullname,
+                  night: `${Math.round((Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24))} Nights`,
+                  CustomerName: item?.guest_fullname ? item?.guest_fullname : item?.fullname,
                   room: item?.room_type,
                   roomType: item?.room_type,
                   date: formatDateMonth(item?.reservation_book_date),
@@ -181,20 +183,22 @@ export default function Dashboard({ propertyHotel }) {
                   price: `$${item?.price_amount}`,
                   status: bookingStatus[item?.status] || 'Unknown',
                   buttonCheck: "Check-out",
-                  statusNumber: item?.status
+                  statusNumber: item?.status,
+                  customerPhoto: item?.profile_photo
                 })),
               };
 
               const updatedLatestBooking = {
                 'data': dataLatest.map(item => ({
                   CustomerId: item?.id_hotel_booking,
-                  CustomerName: item?.guest_fullname,
-                  night: `${Math.ceil(Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24)} Nights`,
+                  CustomerName: item?.guest_fullname ? item?.guest_fullname : item?.fullname,
+                  night: `${Math.round((Number(new Date(item?.checkout)) - Number(new Date(item?.checkin))) / (1000 * 60 * 60 * 24))} Nights`,
                   room: item?.room_type,
                   checkin: formatDateString(item?.checkin),
                   checkout: formatDateString(item?.checkout),
                   status: bookingStatus[item?.status] || 'Unknown',
-                  statusNumber: item?.status
+                  statusNumber: item?.status,
+                  customerPhoto: item?.profile_photo
                 }))
                   .slice(0, 5)
               };
@@ -303,7 +307,7 @@ export default function Dashboard({ propertyHotel }) {
               currentFilteredBlogs.map((departure, index) => (
                 <div key={index} className="admin-business__departure">
                   <div className="admin-business__departure-img">
-                    <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
+                    <img className="manage-review__modal-desc-image" src={departure.customerPhoto ? departure.customerPhoto : Images.Placeholder} alt="" width={48} height={48} />
                   </div>
                   <div className="admin-business__departure-customer--wrapper">
                     <h5 className="admin-business__departure-customer--name">{departure.CustomerName}</h5>
@@ -344,7 +348,7 @@ export default function Dashboard({ propertyHotel }) {
                 <div key={index} className="admin-business__arrival">
                   <div className="admin-business__arrival-header--wrapper">
                     <div className="admin-business__arrival-img">
-                      <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
+                      <img className="manage-review__modal-desc-image" src={arrival.customerPhoto ? arrival.customerPhoto : Images.Placeholder} alt="" width={48} height={48} />
                     </div>
                     <div className="admin-business__arrival-customer--wrapper">
                       <h5 className="admin-business__arrival-customer--name">{arrival.CustomerName}</h5>
@@ -374,33 +378,33 @@ export default function Dashboard({ propertyHotel }) {
                 </div>
               ))
             ) : selectedTab === 'StayOver' && currentFilteredBlogs.length > 0 ? (
-              currentFilteredBlogs.map((departure, index) => (
+              currentFilteredBlogs.map((stayover, index) => (
                 <div key={index} className="admin-business__departure">
                   <div className="admin-business__departure-img">
-                    <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
+                    <img className="manage-review__modal-desc-image" src={stayover.customerPhoto ? stayover.customerPhoto : Images.Placeholder} alt="" width={48} height={48} />
                   </div>
                   <div className="admin-business__departure-customer--wrapper">
-                    <h5 className="admin-business__departure-customer--name">{departure.CustomerName}</h5>
+                    <h5 className="admin-business__departure-customer--name">{stayover.CustomerName}</h5>
                     <div className="admin-business__departure-desc--wrapper">
-                      <p className="admin-business__departure-desc--id">#{departure.CustomerId}</p>
+                      <p className="admin-business__departure-desc--id">#{stayover.CustomerId}</p>
                       <div className="admin-business__departure-desc--night">
                         <SVGIcon src={Icons.Moon} width={20} height={20} />
-                        <p className="admin-business__departure-desc--night">{departure.night}</p>
+                        <p className="admin-business__departure-desc--night">{stayover.night}</p>
                       </div>
                       <div className="admin-business__departure-desc--room">
                         <SVGIcon src={Icons.Door} width={20} height={20} />
-                        <p className="admin-business__departure-desc--room">{departure.room}</p>
+                        <p className="admin-business__departure-desc--room">{stayover.room}</p>
                       </div>
                     </div>
                   </div>
                   <div className="admin-business__arrival-room">
-                    <p className="admin-business__arrival-room--name">{departure.roomType}</p>
+                    <p className="admin-business__arrival-room--name">{stayover.roomType}</p>
                   </div>
                   <div className="admin-business__departure-price">
-                    <p className="admin-business__departure-price">{departure.price}</p>
+                    <p className="admin-business__departure-price">{stayover.price}</p>
                   </div>
-                  <Link href={`/business/hotel/reservation/details?idBooking=${departure.CustomerId}`} className="admin-business__arrival-button admin-business__arrival-button--checkout">
-                    <p className="admin-business__arrival-button-caption">{departure.buttonCheck}</p>
+                  <Link href={`/business/hotel/reservation/details?idBooking=${stayover.CustomerId}`} className="admin-business__arrival-button admin-business__arrival-button--checkout">
+                    <p className="admin-business__arrival-button-caption">{stayover.buttonCheck}</p>
                     <SVGIcon src={Icons.Check} width={28} height={28} color="#FFFFFF" />
                   </Link>
                 </div>
@@ -431,7 +435,7 @@ export default function Dashboard({ propertyHotel }) {
             {latestBooking['data'].map((data, index) => (
               <div className="admin-latest-business__content" key={index}>
                 <div className="admin-latest-business__content-img">
-                  <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={48} height={48} />
+                  <img className="manage-review__modal-desc-image" src={data.customerPhoto ? data.customerPhoto : Images.Placeholder} alt="" width={48} height={48} />
                 </div>
                 <div className="admin-latest-business__content-customer-wrapper">
                   <h5 className="admin-latest-business__content-customer-name">{data.CustomerName}</h5>
@@ -489,7 +493,7 @@ export default function Dashboard({ propertyHotel }) {
                   </div>
                 </div>
                 <div className="admin-latest-business__content-link">
-                  <Link href="#" className="admin-latest-business__content-link">See Reservation</Link>
+                  <Link href={`/business/hotel/reservation/details?idBooking=${data.CustomerId}`}  className="admin-latest-business__content-link">See Reservation</Link>
                 </div>
               </div>
             ))}

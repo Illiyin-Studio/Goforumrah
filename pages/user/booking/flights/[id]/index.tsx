@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment } from 'react'
+import React, { useState, useEffect, Fragment, useRef } from 'react'
 import { useRouter } from 'next/router'
 import { Icons, Images } from '@/types/enums'
 import Layout from '@/components/layout'
@@ -10,9 +10,13 @@ import SVGIcon from '@/components/elements/icons'
 import airlineEmiratesAirways from '@/assets/images/airline_partner_emirates.png'
 import Link from 'next/link'
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next'
-import { callMystiflyAPI, callSkyscannerAPI } from '@/lib/axiosHelper'
+import { callAPI, callMystiflyAPI, callSkyscannerAPI } from '@/lib/axiosHelper'
 import { useSession } from 'next-auth/react'
 import moment from 'moment'
+import { useReactToPrint } from 'react-to-print';
+import { jsPDF } from "jspdf";
+import html2canvas from 'html2canvas';
+
 
 export const getServerSideProps: GetServerSideProps<{
   tripDetails: any
@@ -92,6 +96,118 @@ export default function Page({
   const isBeforeDeparture = moment(origin?.DepartureDateTime).isBefore()
   const cancelAllowed = (fareBreakdowns?.AirRefundCharges?.[isBeforeDeparture ? 'IsRefundableBeforeDeparture' : 'IsRefundableAfterDeparture'] || '').toLowerCase() === 'yes'
 
+  useEffect(() => {
+
+    const fetchPersonalUser = async () => {
+
+      const payload = {
+        id_customer: session?.user?.id
+      }
+
+      const { data, ok, error } = await callAPI('/customer/personal/show', 'POST', payload, true)
+
+      try {
+        if (data) {
+          setUserPersonal(data)
+        } else {
+          console.log('Data personal not found!')
+        }
+      } catch (err) {
+        console.log(err.message)
+      }
+
+    }
+
+    fetchPersonalUser()
+
+  }, [session?.user?.id])
+
+
+  const [userPersonal, setUserPersonal] = useState<any>([])
+  // console.log(userPersonal)
+
+  const pageStyle = `
+  @page {
+      size: A3;
+  }
+
+  @media all {
+      .pagebreak {
+        display: none;
+      }
+    }
+
+  @media print {
+
+  .pagebreak {
+    page-break-before: always;
+  }
+
+  @supports (-webkit-print-color-adjust: exact) {
+    body {
+      -webkit-print-color-adjust: exact;
+    }
+  }
+}
+`;
+
+  const ETicketRef = useRef<HTMLDivElement | null>(null);
+  const handleETicketPrint = useReactToPrint({
+    content: () => ETicketRef.current,
+    documentTitle: `${userPersonal?.title}. ${userPersonal?.fullname}-${uniqueID}-${destination?.AirlinePNR}`,
+    pageStyle
+  });
+
+  const handleETicketSave = async () => {
+    const componentRef = ETicketRef.current;
+
+    if (!componentRef) {
+      console.error('ETicketRef is not defined');
+      return;
+    }
+
+    // Set the ETicket to visible 
+    componentRef.style.display = 'block';
+    componentRef.style.opacity = '1';
+    componentRef.style.pointerEvents = 'visible';
+
+
+    try {
+      await new Promise(resolve => setTimeout(resolve, 100));
+
+      const canvas = await html2canvas(componentRef);
+
+      // Set the ETicket to unvisible  
+      componentRef.style.display = 'none';
+      componentRef.style.opacity = '0';
+      componentRef.style.opacity = 'none';
+
+      const imgData = canvas.toDataURL('image/png');
+
+      const pdf = new jsPDF({
+        unit: 'mm',
+        format: 'a3',
+      });
+
+      const contentHeight = (canvas.height * 297) / canvas.width;
+      console.log('canvas height : ', canvas.height)
+      console.log('canvas width : ', canvas.width)
+      console.log('content height : ', contentHeight)
+
+      pdf.addImage(imgData, 'PNG', 0, 0, 297, contentHeight);
+
+      // save file
+      pdf.save(`${userPersonal?.title}. ${userPersonal?.fullname}-${uniqueID}-${destination?.AirlinePNR}.pdf`);
+    } catch (error) {
+      console.error('Error generating PDF:', error.message);
+    }
+  };
+
+
+  console.log(tripDetails)
+  console.log(destination)
+  // console.log(fareBreakdowns)
+
   return (
     <Layout>
       <Navbar showCurrency={true} />
@@ -112,22 +228,152 @@ export default function Page({
                 </div>
                 <div className="cancelation__utterance-subtitile">
                   {(session?.user && status === 'authenticated') && (
-                    <p className="cancelation__utterance-subtitile">Thanks {session?.user.name}</p>
+                    <p className="cancelation__utterance-subtitile">Thanks, {userPersonal?.title}. {userPersonal?.fullname}!</p>
                   )}
                   <h4>Your booking in {originName} to {destinationName} is {tripDetails?.TravelItinerary?.BookingStatus ? tripDetails?.TravelItinerary?.BookingStatus.toLowerCase() : 'confirmed'}</h4>
                 </div>
               </div>
               {isStatusCompleted && (
-                <div className="cancelation__utterance-action">
-                  <button className="btn btn-lg btn-success">
-                    <SVGIcon src={Icons.Printer} width={20} height={20} />
-                    Print Confirmation
-                  </button>
-                  <button className="btn btn-lg btn-outline-success">
-                    <SVGIcon src={Icons.Download} width={20} height={20} />
-                    Save File
-                  </button>
-                </div>
+                <>
+                  <div className="cancelation__utterance-action">
+                    <button className="btn btn-lg btn-success" onClick={handleETicketPrint}>
+                      <SVGIcon src={Icons.Printer} width={20} height={20} />
+                      Print Confirmation
+                    </button>
+                    <button className="btn btn-lg btn-outline-success" onClick={handleETicketSave}>
+                      <SVGIcon src={Icons.Download} width={20} height={20} />
+                      Save File
+                    </button>
+                  </div>
+                  {/* E TICKET */}
+                  <div className='booking-hotel__invoice-container' id='bookingHotelPaymentInvoice' ref={ETicketRef}>
+                    <main className='booking-hotel__invoice'>
+                      {/* <Image className='d-flex justify-content-center w-100 booking-hotel__invoice-image--keep-visible' src={logoTextDark} alt="Logo" width={300} /> */}
+                      <div className="booking-hotel__invoice-wrapper--top">
+                        <div className='booking-hotel__invoice-top-header'>
+                          <div className='booking-hotel__invoice-top-header booking-hotel__invoice-top-header--booking'>
+                            <span className='booking-hotel__invoice-top-header-label'>Order ID</span>
+                            <div className='booking-hotel__invoice-top-header-value'>
+                              {uniqueID}
+                            </div>
+                          </div>
+                          <div className="booking-hotel__confirmation-separator"></div>
+                          <div className='booking-hotel__invoice-top-header booking-hotel__invoice-top-header--hotel'>
+                            <span className='booking-hotel__invoice-top-header-label'>Booking Code (PNR)</span>
+                            <div className='booking-hotel__invoice-top-header-value'>
+                              {destination?.AirlinePNR}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="cancelation__flight-summary--eTicket">
+                          <div className="cancelation__flight-summary-logo--eTicket">
+                            <BlurPlaceholderImage className="" src={Images.Placeholder} alt="Flight Logo" width={69} height={48} />
+                          </div>
+                          <div className="cancelation__flight-summary-content--eTicket">
+                            <div className="cancelation__flight-summary-schedule--eTicket">
+                              <p className="cancelation__flight-summaryschedule-sub">{moment(origin?.DepartureDateTime).format('D MMM YY')}</p>
+                              <h4>{moment(origin?.DepartureDateTime).format('HH:mm')}</h4>
+                              <p className="cancelation__flight-summaryschedule-sub">{origin?.DepartureAirportLocationCode}</p>
+                            </div>
+                            <div className="cancelation__flight-summary-duration--eTicket">
+                              <p className='cancelation__flight-summary-duration--eTicket-text'>{Math.floor(itinerariesNoReturnDuration / 60)}h {moment.duration(itinerariesNoReturnDuration, 'minutes').minutes()}m</p>
+                              <div className='cancelation__flight-summary-duration--eTicket-icon'>
+                                <SVGIcon src={Icons.AirplaneLineLong} width={347} height={8} />
+                                <SVGIcon src={Icons.Airplane} width={16} height={16} />
+                              </div>
+                              <p className='cancelation__flight-summary-duration--eTicket-text'>{itinerariesNoReturn?.length > 1 ? `${itinerariesNoReturn?.length - 1} Transit` : 'Direct'}</p>
+                            </div>
+                            <div className="cancelation__flight-summary-schedule--eTicket">
+                              <p className="cancelation__flight-summaryschedule-sub">{moment(origin?.ArrivalDateTime).format('D MMM YY')}</p>
+                              <h4>{moment(destination?.ArrivalDateTime).format('HH:mm')}</h4>
+                              <p className="cancelation__flight-summaryschedule-sub">{destination?.ArrivalAirportLocationCode}</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="booking-hotel__invoice-wrapper">
+                        <div className="booking-hotel__invoice-header">
+                          <h4 className='booking-hotel__invoice-header-title'><i>Passenger Details</i></h4>
+                        </div>
+                        {!!passengers.length && (
+                          <Fragment>
+                            <div>
+                              {passengers.map((passenger, index) => (
+                                <div className="booking-hotel__invoice-wrapper" key={index}>
+                                  <table className='booking-hotel__invoice-booking'>
+                                    <thead>
+                                      <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone Number</th>
+                                        <th>Passport Number</th>
+                                        <th>Cabin</th>
+                                        <th>Baggage</th>
+                                        {/* <th>Total</th> */}
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      <tr key={index}>
+                                        <td className='booking-hotel__invoice-booking-important'>
+                                          {passenger?.Passenger?.PaxName?.PassengerTitle} {passenger?.Passenger?.PaxName?.PassengerFirstName} {passenger?.Passenger?.PaxName?.PassengerLastName}
+                                        </td>
+                                        <td>
+                                          {passenger?.Passenger?.EmailAddress}
+                                        </td>
+                                        <td className='booking-hotel__invoice-booking-important'>
+                                          {passenger?.Passenger?.PhoneNumber}
+                                        </td>
+                                        <td>
+                                          {passenger?.Passenger?.PassportNumber}
+                                        </td>
+                                        <td>{destination?.CabinClassType}</td>
+                                        <td>
+                                          <p>{fareBreakdowns?.CabinBaggageInfo[index]}</p>
+                                        </td>
+                                        {/* <td>{tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.Amount} {tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.CurrencyCode}</td> */}
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </div>
+                              ))}
+                            </div>
+                            <div className="booking-hotel__confirmation-separator"></div>
+                            <p className='d-flex justify-content-end booking-hotel__invoice-booking-important fs-6'>Total : {tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.Amount} {tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.CurrencyCode}</p>
+                          </Fragment>
+                        )}
+
+                      </div>
+                    </main>
+                    <footer className="booking-hotel__invoice-footer">
+                      <div className="booking-hotel__invoice-footer-top">
+                        <div className="booking-hotel__invoice-footer-item">
+                          <span className='booking-hotel__invoice-footer-title'> FOR ANY QUESTIONS, VISIT GOFORUMARAH HELP CENTER :</span>
+                          <div className="booking-hotel__invoice-footer-link">
+                            <SVGIcon src={Icons.Help} width={24} height={24} />
+                            <Link href={'https://goforumrah.com/contact-us'}>
+                              https://goforumrah.com/contact-us                            </Link>
+                          </div>
+                        </div>
+                        <div className="booking-hotel__invoice-footer-item">
+                          <span className='booking-hotel__invoice-footer-title'>  CUSTOMER SERVICE (ID)</span>
+                          <div className="booking-hotel__invoice-footer-link">
+                            <SVGIcon src={Icons.Phone} width={24} height={24} />
+                            <span>+91 1234567890</span>
+                          </div>
+                        </div>
+                        <div className="booking-hotel__invoice-footer-item">
+                          <span className='booking-hotel__invoice-footer-title'>  ORDER ID </span>
+                          <div className="booking-hotel__invoice-footer-link">
+                            <SVGIcon src={Icons.BookingComplete} width={24} height={24} />
+                            {uniqueID}
+                          </div>
+                        </div>
+                      </div>
+                    </footer>
+                    {/* E TICKET */}
+                  </div>
+                  {/* E TICKET */}
+                </>
               )}
             </div>
 

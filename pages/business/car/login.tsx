@@ -86,7 +86,9 @@ const Login = () => {
       })
 
       if (ok && status == 200) {
-        router.replace('/business/car')
+        //! I don't know whats wrong with the middleware on production mode 
+        //! it can't use the router to redirect to a protected page
+        document.location.href = '/business/car'
       } else {
         setError(error || 'Unknown error')
       }

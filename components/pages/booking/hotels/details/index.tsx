@@ -100,12 +100,12 @@ const BookingDetails = (props: IProps) => {
     id_hotel_layout: props.data?.hotel_layout[0].id_hotel_layout,
     checkin: props.data.checkin,
     checkout: props.data.checkout,
-    title: '',
+    title: 'Mr',
     fullname: '',
     country: 'asia',
     phone: '+1 ',
     email: '',
-    guest_title: '',
+    guest_title: 'Mr',
     guest_fullname: '',
     special_request: [],
     note: '',
@@ -615,6 +615,7 @@ const AggreementSection = (props: AggreementSectionProps) => {
 
 const FooterSection = (props: IProps & AggreementCheckedProps & handleSubmitProps) => {
   const { data, status } = useSession()
+  console.log(data, status)
 
   const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'customer'
   const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'customer')

@@ -83,6 +83,7 @@ export default function Page({
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const router = useRouter()
   const { data: session, status } = useSession()
+  // console.log(session)
 
   const MYSTIFLY_PASSENGERS = {
     'ADT': 'Adult',
@@ -250,6 +251,9 @@ export default function Page({
     }
   }
 
+  const isAuthenticated = status !== 'loading' && status === 'authenticated' && session.user.role === 'customer'
+  const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && session.user.role === 'customer')
+
   return (
     <Layout>
       <Navbar showCurrency={true} />
@@ -373,7 +377,12 @@ export default function Page({
                       <h5>{data?.flights?.AirItineraryPricingInfo?.ItinTotalFare?.TotalFare?.Amount} {data?.flights?.AirItineraryPricingInfo?.ItinTotalFare?.TotalFare?.CurrencyCode}</h5>
                     </div>
                   </div>
-                  <button disabled={loading} type="submit" className="btn btn-lg btn-success">{loading ? 'Please wait...' : 'Continue to Payment'}</button>
+                  {isAuthenticated && (
+                    <button disabled={loading} type="submit" className="btn btn-lg btn-success">{loading ? 'Please wait...' : 'Continue to Payment'}</button>
+                  )}
+                  {isNotAuthenticated && (
+                    <button disabled={loading} type="submit" className="btn btn-lg btn-success" data-bs-toggle="modal" data-bs-target="#auth-modal">{loading ? 'Please wait...' : 'Continue to Payment'}</button>
+                  )}
                 </div>
               </div>
             </form>

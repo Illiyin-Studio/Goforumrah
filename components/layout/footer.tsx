@@ -23,10 +23,11 @@ const Footer = (props: IProps) => {
               <h5 className="footer-menu__title">Explore</h5>
               <div className="footer-menu__links">
                 <Link href="/search/hotel">Hotels</Link>
-                <Link href="#">Airports</Link>
-                <Link href="#">Airlines</Link>
                 <Link href="/search/flights">Flights</Link>
-                <Link href="/search/book-transfer">Car Hire</Link>
+                <Link href="/search/book-transfer">Transfers</Link>
+                <Link href="#">Packages</Link>
+                <Link href="#">Shopping</Link>
+                <Link href="#">Loyalty</Link>
               </div>
             </div>
           </div>
@@ -35,8 +36,8 @@ const Footer = (props: IProps) => {
               <h5 className="footer-menu__title">About Us</h5>
               <div className="footer-menu__links">
                 <Link href="#">About Us</Link>
-                <Link href="#">Contact us</Link>
-                <Link href="/partnership">Partnership</Link>
+                <Link href="#">B2B Travel Platform</Link>
+                <Link href="https://goforumrah.com/business/hotel/login">Register Hotel</Link>
                 <Link href="#">Travel Agent</Link>
                 <Link href="/blog">Blogs</Link>
               </div>
@@ -71,7 +72,7 @@ const Footer = (props: IProps) => {
             <div className="footer-brand">
               <Image src={logoText} alt="GoForUmrah" height={40} />
             </div>
-            <div>© 2022 Umarah LLC All rights reserved.</div>
+            <div>© 2024 Powered by alfursaangroup.com - All rights reserved.</div>
           </div>
           <div className="socials">
             <Link href="#">
