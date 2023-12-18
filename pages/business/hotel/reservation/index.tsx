@@ -83,9 +83,6 @@ export default function Reservation({ propertyHotel }) {
     return `${month}/${day}/${year}`;
   }
 
-  const { data: session, status } = useSession();
-  const id_user =
-    status === "authenticated" || session ? Number(session.user.id) : null;
 
   const lastIndex = propertyHotel.length - 1;
   const id_hotel = propertyHotel[lastIndex];
@@ -105,7 +102,7 @@ export default function Reservation({ propertyHotel }) {
   useEffect(() => {
     const fetchDataDeparture = async () => {
       const payload = {
-        id_hotel: id_user,
+        id_hotel: id_hotel,
         reservation_type: type,
         date_from: dateInPayload,
         date_to: dateOutPayload,
@@ -147,7 +144,7 @@ export default function Reservation({ propertyHotel }) {
       }
     };
     fetchDataDeparture();
-  }, [dateInPayload, dateOutPayload, id_hotel, id_user, search, type]);
+  }, [dateInPayload, dateOutPayload, id_hotel, search, type]);
 
   if (loading) {
     return <LoadingOverlay />;
@@ -175,7 +172,6 @@ export default function Reservation({ propertyHotel }) {
     setDateOutPayload(dateOut);
   };
 
-  console.log(dataReservation);
 
   return (
     <Layout>
@@ -447,10 +443,11 @@ export default function Reservation({ propertyHotel }) {
 export const getServerSideProps = async (ctx) => {
   const session = await getSession(ctx);
 
+  const id_hotel_business = session?.user?.id
   const { ok, data } = await callAPI(
     "/hotel/list-property",
     "POST",
-    { id_hotel_business: session?.user?.id },
+    { id_hotel_business },
     true
   );
 
