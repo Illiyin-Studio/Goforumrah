@@ -16,6 +16,7 @@ import CustomDropzone from "@/components/dropzone";
 import useFetch from "@/hooks/useFetch";
 import { set } from "react-hook-form";
 import LoadingOverlay from "@/components/loadingOverlay";
+import { cA } from "@fullcalendar/core/internal-common";
 
 const HeaderAllocation = () => {
   return (
@@ -49,6 +50,9 @@ const Photos = () => {
   const [hotelBed, setHotelBed] = useState([]);
   const [guestCount, setGuestCount] = useState(1);
   const [loading, setLoading] = useState(false);
+
+  // For Add Bed
+  const [showAddBed, setShowAddBed] = useState(false)
 
   const amenityNames = [
     "Air conditioning",
@@ -112,6 +116,8 @@ const Photos = () => {
         console.log("Error get data hotel: ", error);
       }
       if (ok) {
+        console.log('DATA: ', data);
+
         setRoomType(data.room_type);
         setHotelBed(data.hotel_bed);
         setGuestCount(data.guest_count);
@@ -156,6 +162,33 @@ const Photos = () => {
         return [...prevAmenities, amenity];
       }
     });
+  };
+
+
+
+
+  const handleAddBedTypeChange = (index, event) => {
+    const updatedHotelBed = [...hotelBed];
+    updatedHotelBed[index].bed_type = event.target.value;
+    setHotelBed(updatedHotelBed);
+  };
+
+  const handleAddAmountChange = (index, event) => {
+    const updatedHotelBed = [...hotelBed];
+    updatedHotelBed[index].amount = event.target.value;
+    setHotelBed(updatedHotelBed);
+  };
+
+  const addNewBed = () => {
+    setShowAddBed(true)
+    setHotelBed([
+      ...hotelBed,
+      {
+        "id_hotel_layout": id_hotel_layout,
+        "bed_type": "Single bed",
+        "amount": "1"
+      }
+    ]);
   };
 
   if (loading) {
@@ -207,13 +240,15 @@ const Photos = () => {
       },
       true
     );
+
     if (error) {
       setLoading(false);
       console.log(error);
     }
     if (ok) {
       setLoading(false);
-      alert("Success");
+      router.push('/business/hotel/room')
+      alert(`Success updated for ${payload.roomType}`);
     }
   };
 
@@ -377,7 +412,7 @@ const Photos = () => {
                             <select
                               name="bedType"
                               id={`bedType-${index}`}
-                              className="w-100 admin-property-business__content-form-select"
+                              className="w-100 admin-property-business__content-form-select mb-2"
                               key={index}
                               value={bed.bed_type}
                               onChange={(e) =>
@@ -389,6 +424,7 @@ const Photos = () => {
                               <option value="Triple bed">Triple Bed</option>
                             </select>
                           ))}
+
                         </div>
                         <div className="admin-property-business__form-content-wrapper w-100">
                           <label
@@ -401,7 +437,7 @@ const Photos = () => {
                             <select
                               name="bedAmount"
                               id={`bedAmount-${index}`}
-                              className="w-100 admin-property-business__content-form-select"
+                              className="w-100 admin-property-business__content-form-select mb-2"
                               key={index}
                               value={bed.amount}
                               onChange={(e) =>
@@ -413,11 +449,19 @@ const Photos = () => {
                               <option value="3">3</option>
                             </select>
                           ))}
+
                         </div>
                       </div>
+                      {!hotelBed.length && !showAddBed &&
+                        <p className="text-center">
+                          Bed Not Found
+                        </p>
+                      }
+
                       <button
                         type="button"
                         className="admin-property-business__form-btn"
+                        onClick={addNewBed}
                       >
                         <SVGIcon
                           src={Icons.Plus}
