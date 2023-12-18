@@ -6,13 +6,11 @@ import SVGIcon from "@/components/elements/icons";
 import { BlurPlaceholderImage } from "@/components/elements/images";
 import { Icons, Images } from "@/types/enums";
 import Link from "next/link";
-import { getSession } from "next-auth/react";
+import { getSession, useSession } from "next-auth/react";
 import { callAPI } from "@/lib/axiosHelper";
 
-export default function Property({ propertyHotel }) {
+export default function Property({ propertyHotel, id_hotel }) {
   const [hotelData, setHotelData] = useState({});
-
-  const id_hotel = 1;
 
   useEffect(() => {
     if (!id_hotel) {
@@ -23,7 +21,7 @@ export default function Property({ propertyHotel }) {
       const { ok, error, data } = await callAPI(
         `/hotel-layout/show-v2`,
         "POST",
-        { id_hotel: id_hotel },
+        { id_hotel },
         true
       );
       if (ok) {
@@ -34,7 +32,6 @@ export default function Property({ propertyHotel }) {
     getDataHotel();
   }, [id_hotel]);
 
-  console.log(hotelData);
 
   const [propertyHotelData, setPropertyHotelData] = useState(null);
 
@@ -49,6 +46,9 @@ export default function Property({ propertyHotel }) {
       }
     }
   }, [propertyHotel]);
+
+  console.log(hotelData);
+
 
   return (
     <Layout>
@@ -92,7 +92,7 @@ export default function Property({ propertyHotel }) {
                         {room.room_type}
                       </p>
                       <p className="admin-property-business__card-item__content-status">
-                        2 Ongoing Reservation
+                        Number of room: {room?.number_of_room || ''}
                       </p>
                     </div>
                     <div className="admin-property-business__card-item__action">
@@ -124,9 +124,11 @@ export const getServerSideProps = async (ctx) => {
   );
 
   if (ok && data?.length) {
+    const id_hotel = data[0]?.id_hotel
     return {
       props: {
         propertyHotel: data,
+        id_hotel
       },
     };
   } else {
