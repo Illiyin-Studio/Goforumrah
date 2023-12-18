@@ -39,7 +39,6 @@ export default function Property({ propertyHotel, id_hotel }) {
     if (propertyHotel) {
       // Assuming propertyHotel is an array
       const lastIndex = propertyHotel.length - 1;
-      console.log(lastIndex);
       if (lastIndex >= 0) {
         setPropertyHotelData(propertyHotel[lastIndex]);
         // sethotelBusinessID(propertyHotel[lastIndex]?.id_hotel)
@@ -47,7 +46,6 @@ export default function Property({ propertyHotel, id_hotel }) {
     }
   }, [propertyHotel]);
 
-  console.log(hotelData);
 
 
   return (

@@ -116,8 +116,6 @@ const Photos = () => {
         console.log("Error get data hotel: ", error);
       }
       if (ok) {
-        console.log('DATA: ', data);
-
         setRoomType(data.room_type);
         setHotelBed(data.hotel_bed);
         setGuestCount(data.guest_count);
