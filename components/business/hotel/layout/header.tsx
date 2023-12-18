@@ -81,10 +81,10 @@ const Header = (props: HeaderProps) => {
         </div>
       </div>
       <div className="admin-header__right-content">
-        <div className="admin-header__search">
-          <input type="text" className="form-control" placeholder="Search" />
+        {/* <div className="admin-header__search">
+          <input type="text" className="form-control" placeholder="Search" /> // TEMPORARILY HIDDEN SEARCH BAR
           <SVGIcon src={Icons.Search} width={20} height={20} />
-        </div>
+        </div> */}
         <div className="admin-header__notification">
           <SVGIcon src={Icons.Bell} width={24} height={24} className="admin-header__notification-toggle admin-business-header__notification-toggle--has-dot" />
         </div>
@@ -99,10 +99,10 @@ const Header = (props: HeaderProps) => {
             <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-business__header-dropdown-menu admin-business-header__dropdown-menu" style={{ marginTop: 16, width: 273 }}>
               <div className="admin-business-header__shape-triangle"></div>
               <div className="custom-dropdown-menu__options">
-                <Link href={"/business/hotel/account/change-password"} className="admin-business-header__list-menu">
+                <Link href={"/business/hotel/account"} className="admin-business-header__list-menu">
                   <div className="admin-business-header__list-menu-wrapper">
-                    <SVGIcon src={Icons.Lock} width={20} height={20} className="admin-header__user-arrow" color='#616161' />
-                    <p className='admin-business-header__list-menu-caption'>Change Password</p>
+                    <SVGIcon src={Icons.Setting} width={20} height={20} className="admin-header__user-arrow" color='#616161' />
+                    <p className='admin-business-header__list-menu-caption'>Account setting</p>
                   </div>
                   <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="admin-header__user-arrow" color='#D9E0E4' />
                 </Link>
