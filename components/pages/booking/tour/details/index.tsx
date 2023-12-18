@@ -9,12 +9,142 @@ import Navbar from '@/components/layout/navbar'
 import Footer from '@/components/layout/footer'
 import BookingHeader from '@/components/pages/booking/header'
 import TourBookingSummary from '../summary'
+import { useRouter } from 'next/router'
+import { getCountries } from 'react-phone-number-input'
+import countryLabels from 'react-phone-number-input/locale/en.json'
+import { useSession } from 'next-auth/react'
+import { callAPI } from '@/lib/axiosHelper'
 
 interface IProps {
   handleNextStep: () => void
+  data: any
+  onDataSubmit: (formData: any) => void; // Add this prop for the callback function
+}
+
+interface formProps {
+  formData: {
+    id_tour_package: number;
+    id_tour_plan: number;
+    fullname: string;
+    firstname: string;
+    lastname: string;
+    phone_number: string;
+    email_address: string;
+    region: string
+    special_requirement: string
+    start_date: string
+    number_of_tickets: number
+  };
+}
+
+interface handleInputChangeProps {
+  handleInputChange: (event: React.ChangeEvent<HTMLInputElement>) => void
+}
+
+interface handleTextareaChangeProps {
+  handleTextareaChange: (event: React.ChangeEvent<HTMLTextAreaElement>) => void;
+}
+interface handleCheckboxChangeProps {
+  handleCheckboxChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+}
+interface handleSpecialRequestChangeProps {
+  handleSpecialRequestChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+}
+interface handleSelectChangeProps {
+  handleSelectChange: (event: React.ChangeEvent<HTMLSelectElement>) => void;
+}
+interface handlePhoneCodeChangeProps {
+  handlePhoneCodeChange: (event: React.ChangeEvent<HTMLSelectElement>) => void;
+}
+interface handlePhoneSelectAndInputProps {
+  handlePhoneSelectAndInput: (event: React.ChangeEvent<HTMLInputElement>) => void;
+}
+interface handleCheckboxGuestIdentityChangeProps {
+  handleCheckboxGuestIdentityChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+}
+interface AggreementSectionProps {
+  agreementChecked: boolean;
+  handleAgreementChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+}
+interface AggreementCheckedProps {
+  agreementChecked: boolean;
+}
+interface handleSubmitProps {
+  handleSubmit: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
+}
+
+interface selectedPhoneCodeProps {
+  selectedPhoneCode: string
 }
 
 const BookingDetails = (props: IProps) => {
+  const router = useRouter()
+  const data = props
+
+  const { id, id_plan, start_date, tickets } = router.query
+
+
+  const [formData, setFormData] = useState({
+    id_tour_package: Number(id),
+    id_tour_plan: Number(id_plan),
+    fullname: '',
+    firstname: '',
+    lastname: '',
+    phone_number: '+1',
+    email_address: '',
+    // contact_title: 'Owner',
+    region: 'asia',
+    special_requirement: '',
+    start_date: start_date.toString(),
+    number_of_tickets: Number(tickets)
+  });
+
+  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = event.target;
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      [name]: value,
+    }));
+
+  };
+
+  const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    const { name, value } = event.target;
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      [name]: value,
+    }));
+
+    console.log('Detail Booking', formData);
+  };
+
+  const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+    event.preventDefault();
+
+    const { status, data, ok, error } = await callAPI('/tour-package/booking', 'POST', formData, true)
+    console.log(status, data, ok, error);
+    if (ok) {
+      console.log("success api handle submit detail booking store   ", status, data, ok, error);
+      // Call the callback function with the formData when the API call is successful
+      props.onDataSubmit(data);
+    } else {
+      console.log("fail to handle submit post api detail booking store   ", status, data, ok, error);
+      if (status === 400) {
+        // Redirect back to the booking details page with the query parameters
+        router.push(`/tour/${id}`);
+      }
+    }
+  };
+
+  // Add a state for the checkbox
+  const [agreementChecked, setAgreementChecked] = useState(false);
+
+  // Handle the checkbox change event
+  const handleAgreementChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setAgreementChecked(event.target.checked);
+  };
+
+
   return (
     <>
       <Layout>
@@ -23,16 +153,20 @@ const BookingDetails = (props: IProps) => {
             <div className="booking-tour__wrapper">
               <form action="#" className="booking-tour__inner">
                 <BannerSection />
-                <ContactSection />
-                <AdditionalSection />
-                <GuestSection />
+                <ContactSection
+                  formData={formData}
+                  handleInputChange={handleInputChange}
+                  handleSelectChange={handleSelectChange}
+                />
+                <AdditionalSection formData={formData} handleInputChange={handleInputChange} />
+                <GuestSection formData={formData} handleInputChange={handleInputChange} />
                 <CancellationPolicySection />
                 <DigitalTicketSection />
                 <PaySection />
-                <AggreementSection />
-                <FooterSection {...props} />
+                <AggreementSection agreementChecked={agreementChecked} handleAgreementChange={handleAgreementChange} />
+                <FooterSection agreementChecked={agreementChecked} handleSubmit={handleSubmit} {...props} />
               </form>
-              <TourBookingSummary />
+              <TourBookingSummary data={data.data} />
             </div>
           </div>
         </main>
@@ -59,33 +193,38 @@ const BannerSection = () => {
   )
 }
 
-const ContactSection = () => {
+const ContactSection = (props: formProps & handleInputChangeProps & handleSelectChangeProps) => {
   return (
     <div className="booking-tour__card">
       <p className="booking-tour__card-title">Contact Details</p>
       <div className="booking-tour__contact ">
         <div className="booking-tour__contact-row">
           <div className="booking-tour__contact-block">
-            <label htmlFor="contact-title">Title</label>
-            <select name="contact-title" id="contact-title" placeholder="Your title">
+            <label htmlFor="contact_title">Title</label>
+            <select name="contact_title" id="contact_title" placeholder="Your title"
+            // onChange={props.handleSelectChange}
+            >
               <option value="owner">Owner</option>
               <option value="manager">Manager</option>
               <option value="member">Member</option>
             </select>
           </div>
           <div className="booking-tour__contact-block w-100">
-            <label htmlFor="contact-name">Full name</label>
-            <input type="text" name="contact-name" id="contact-name" placeholder="Enter your full name" />
+            <label htmlFor="fullname">Full name</label>
+            <input type="text" name="fullname" id="fullname" placeholder="Enter your full name" onChange={props.handleInputChange} />
           </div>
         </div>
         <div className="booking-tour__contact-block">
-          <label htmlFor="contact-country">Country/Region</label>
-          <select name="contact-title" id="contact-title" placeholder="Select your country">
-            <option value="asia">Asia</option>
-            <option value="europe">Europe</option>
-            <option value="rusia">Rusia</option>
+          <label htmlFor="region">Country/Region</label>
+          <select name="region" id="region" placeholder="Select your country" onChange={props.handleSelectChange}>
+            {getCountries().map((country) => (
+              <option key={country} value={country}>
+                {countryLabels[country]}
+              </option>
+            ))}
           </select>
         </div>
+
         <div className="booking-tour__contact-block">
           <label htmlFor="contact-phone">Phone Number</label>
           <div className="booking-tour__contact-combobox">
@@ -98,9 +237,10 @@ const ContactSection = () => {
             <input type="number" name="contact-phone" id="contact-phone" placeholder="(888) 888-8888" />
           </div>
         </div>
+
         <div className="booking-tour__contact-block">
-          <label htmlFor="contact-email">Email Address</label>
-          <input type="email" name="contact-email" id="contact-email" placeholder="Enter your email address" />
+          <label htmlFor="email_address">Email Address</label>
+          <input type="email" name="email_address" id="email_address" placeholder="Enter your email address" onChange={props.handleInputChange} />
         </div>
         <div className="booking-tour__contact-banner">
           <div className="booking-tour__contact-banner-icon">
@@ -113,15 +253,15 @@ const ContactSection = () => {
   )
 }
 
-const AdditionalSection = () => {
+const AdditionalSection = (props: formProps & handleInputChangeProps) => {
   return (
     <div className="booking-tour__card">
       <p className="booking-tour__card-title">Additional Details</p>
       <div className="booking-tour__guest">
         <div className="booking-tour__guest-row">
           <div className="booking-tour__guest-block w-100">
-            <label htmlFor="guest-name">Special Requirement</label>
-            <input type="text" name="guest-name" id="guest-name" placeholder="Enter your special requirement" />
+            <label htmlFor="special_requirement">Special Requirement</label>
+            <input type="text" name="special_requirement" id="special_requirement" placeholder="Enter your special requirement" onChange={props.handleInputChange} />
           </div>
         </div>
       </div>
@@ -129,19 +269,19 @@ const AdditionalSection = () => {
   )
 }
 
-const GuestSection = () => {
+const GuestSection = (props: formProps & handleInputChangeProps) => {
   return (
     <div className="booking-tour__card">
       <p className="booking-tour__card-title">Guest Details</p>
       <div className="booking-tour__guest">
         <div className="booking-tour__guest-row">
           <div className="booking-tour__guest-block w-50">
-            <label htmlFor="guest-name">First name</label>
-            <input type="text" name="guest-name" id="guest-name" placeholder="Enter your full name" />
+            <label htmlFor="firstname">First name</label>
+            <input type="text" name="firstname" id="firstname" placeholder="Enter your full name" onChange={props.handleInputChange} />
           </div>
           <div className="booking-tour__guest-block w-50">
-            <label htmlFor="guest-name">Last name</label>
-            <input type="text" name="guest-name" id="guest-name" placeholder="Enter your full name" />
+            <label htmlFor="lastname">Last name</label>
+            <input type="text" name="lastname" id="lastname" placeholder="Enter your full name" onChange={props.handleInputChange} />
           </div>
         </div>
       </div>
@@ -349,27 +489,56 @@ const PaySection = () => {
   )
 }
 
-const AggreementSection = () => {
+const AggreementSection = (props: AggreementSectionProps) => {
   return (
     <div className="booking-tour__aggreement form-check">
-      <input type="checkbox" className="form-check-input" />
+      <input type="checkbox" className="form-check-input" checked={props.agreementChecked} onChange={props.handleAgreementChange} />
       <p>By clicking the button below, you have agreed to our <a href="#" className="booking-tour__aggreement-link">Privacy Policy</a> and <a href="#" className="booking-tour__aggreement-link">Terms & Conditions.</a></p>
     </div>
   )
 }
 
-const FooterSection = (props: IProps) => {
+const FooterSection = (props: IProps & AggreementCheckedProps & handleSubmitProps) => {
+  const router = useRouter()
+  const { id_plan, tickets } = router.query
+
+  const foundPlan = props.data?.tour_plans?.find(plan => plan.id_tour_plan === Number(id_plan));
+  const totalPrice = parseFloat(foundPlan?.price) * Number(tickets);
+
+  const { data, status } = useSession()
+  console.log(data, status)
+
+  const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'customer'
+  const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'customer')
+
   return (
     <div className="booking-tour__card">
       <div className="booking-tour__footer">
         <div className="booking-tour__footer-total">
           <p>Total :</p>
           <div className="booking-tour__footer-price">
-            <h5>$ 2,350.00</h5>
+            <h5>$ {totalPrice}</h5>
             <a href="#" className="booking-tour__footer-details">See pricing details</a>
           </div>
         </div>
-        <button onClick={props.handleNextStep} type="button" className="btn btn-lg btn-success">Continue to Payment</button>
+        {isAuthenticated && (
+          <button
+            onClick={(event) => {
+              // Call the handleSubmit function from props
+              props.handleSubmit(event);
+
+              // Check if the agreement checkbox is checked before proceeding to the next step
+              // if (props.agreementChecked) {
+              //   // Call the handleNextStep function to proceed to the next step
+              //   props.handleNextStep();
+              // }
+            }} type="button" className={`btn btn-lg btn-success ${!props.agreementChecked ? 'disabled' : ''}`}
+            disabled={!props.agreementChecked}>Continue to Payment</button>
+        )}
+        {isNotAuthenticated && (
+          <button type="button" className={`btn btn-lg btn-success ${!props.agreementChecked ? 'disabled' : ''}`}
+            disabled={!props.agreementChecked} data-bs-toggle="modal" data-bs-target="#auth-modal">Continue to Payment</button>
+        )}
       </div>
     </div>
   )

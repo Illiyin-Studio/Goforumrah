@@ -61,7 +61,7 @@ const Navbar = (props: IProps) => {
             ) : asPath.startsWith('/business/hotel') ? (
               '/business/hotel'
             ) : (
-              '/' 
+              '/'
             )}>
           {lightMode && (
             <Image src={logoTextDark} alt="GoForUmrah" height={26} />
@@ -77,7 +77,7 @@ const Navbar = (props: IProps) => {
           </div>
         )}
         {selectedServiceTab && (
-          <div className="navbar-services navbar-services-tab">
+          <div className="navbar-services navbar-services-tab" style={{ margin: 'auto' }}>
             <ServiceTabs selected={selectedServiceTab} onChange={(selected) => router.push('/search/' + selected)} />
           </div>
         )}
@@ -86,7 +86,7 @@ const Navbar = (props: IProps) => {
           <SVGIcon src={Icons.Sort} height={24} width={24} />
         </button>
 
-        <div className="collapse navbar-collapse" id="navbarSupportedContent">
+        <div className="collapse navbar-collapse" id="navbarSupportedContent" style={{ flex: 'none' }}>
           <div className="ms-auto d-flex gap-5 align-items-center">
             {(showCurrency && isAuthenticated) && (
               <>
@@ -145,7 +145,11 @@ const Navbar = (props: IProps) => {
                   <DropdownMenu show={showRatingDropdown} setShow={setShowRatingDropdown} className="navbar__dropdown" style={{ marginTop: 28, width: 396 }}>
                     <div className="navbar__dropdown-profile">
                       <div className="navbar__dropdown-avatar">
-                        <SVGIcon src={Icons.User} width={20} height={20} />
+                        {profile?.profile_photo ? (
+                          <img src={profile?.profile_photo} alt="Profile" className="navbar__dropdown-avatar__img" height={20} width={20} />
+                        ) : (
+                          <SVGIcon src={Icons.User} height={20} width={20} />
+                        )}
                       </div>
                       <div className="navbar__dropdown-text">
                         <p className="navbar__dropdown-text-name">{profile?.fullname || ''}</p>
@@ -178,6 +182,10 @@ const Navbar = (props: IProps) => {
                   </DropdownMenu>
                 </div>
               </>
+            )}
+
+            {(status !== 'loading' && status === 'authenticated' && data.user.role === 'admin-hotel' && asPath.startsWith('/business/hotel') && !['/business/hotel/login', '/business/hotel/signup', '/business/hotel/forgot-password'].filter((excluded) => asPath.startsWith(excluded)).length) && (
+              <button onClick={() => signOut({ redirect: true, callbackUrl: '/business/hotel/login' })} type="button" className="btn btn-sm btn-outline-success text-white">Logout</button>
             )}
 
             <AuthModal />

@@ -61,6 +61,7 @@ export default function Page({
 
   const [totalRoom, setTotalRoom] = useState<number>(1)
   const [statusAvailable, setStatusAvailable] = useState<boolean>(true)
+  const [defaultPrice, setDefaultPrice] = useState<number>(0)
   const [price, setPrice] = useState<number>(0)
   const [nonRefundable, setNonRefundable] = useState<boolean>(false)
   const [minimumStay, setMinimumStay] = useState<number>(1)
@@ -102,12 +103,42 @@ export default function Page({
 
     if (ok && data?.availability) {
       setData(data.availability)
+      setDefaultPrice(data?.price || 0)
     }
   }
 
+
   useEffect(() => {
-    loadCurrentMonthData()
+    if (currentMonth) loadCurrentMonthData()
   }, [currentMonth])
+
+  useEffect(() => {
+    if (defaultPrice > 0 && price === 0) setPrice(defaultPrice)
+  }, [defaultPrice])
+
+  useEffect(() => {
+    if (!selectedDate?.length) return
+
+    const isSelectedOnlyOne = moment(selectedDate[0]).isSame(selectedDate[1])
+
+    if (isSelectedOnlyOne) {
+      const dataOnThatDate = data.find(({ date }) => moment(selectedDate[0]).isSame(date))
+      if (!dataOnThatDate) return
+
+      const { to_left_sell, status_available, price } = dataOnThatDate
+
+      setTotalRoom(to_left_sell)
+      setStatusAvailable(status_available === 1)
+      setPrice(price)
+    } else {
+      setTotalRoom(1)
+      setStatusAvailable(true)
+      setPrice(defaultPrice)
+      setNonRefundable(false)
+      setMinimumStay(1)
+    }
+  }, [selectedDate])
+
 
   useEffect(() => {
     const handleClick = () => {
@@ -187,9 +218,9 @@ export default function Page({
                       ...data.map(({ status_available, to_left_sell, price, date, date_number }) => ({
                         title: '',
                         date: date,
-                        className: to_left_sell > 0 ? 'fc-custom-event-status' : 'fc-custom-event-status closed'
+                        className: status_available === 1 ? 'fc-custom-event-status' : 'fc-custom-event-status closed'
                       })),
-                      ...data.map(({ status_available, to_left_sell, price, date, date_number }) => to_left_sell > 0 && ({
+                      ...data.map(({ status_available, to_left_sell, price, date, date_number }) => status_available === 1 && ({
                         title: `${to_left_sell} left to sell`,
                         date: date,
                         className: 'fc-custom-event-status-left'
@@ -329,7 +360,9 @@ export default function Page({
                   onClick={onSave}
                   className="btn btn-md btn-success text-white w-100">{!loading ? 'Save' : 'Please wait...'}</button>
               </div>
-              <p className="admin-rate-availability__summary-footer-desc">Change will be made to the following date : 3 November</p>
+              {!!selectedDate?.length && (
+                <p className="admin-rate-availability__summary-footer-desc">Change will be made to the following date : {moment(selectedDate[0]).isSame(selectedDate[1]) ? moment(selectedDate[0]).format('D MMMM') : `${moment(selectedDate[0]).format('D MMMM')} - ${moment(selectedDate[1]).format('D MMMM')}`}</p>
+              )}
             </div>
           </div>
         </div>

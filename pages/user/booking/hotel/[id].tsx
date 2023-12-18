@@ -39,7 +39,7 @@ const BookingHotelDetails = (props) => {
   const id_hotel_booking = props.id ?? id;
   const idHotelBooking = id_hotel_booking;
   const id_customer = session?.user.id;
-  const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled']
+  const bookingStatus = ["Payment Needed", "Credit Card Not Verified", "Confirmed", "Rejected", "Cancelled", "Check In", "Check Out"];
   console.log("id_hotel_booking : ", id_hotel_booking)
   console.log("id_customer : ", id_customer)
 
@@ -163,11 +163,11 @@ const Utterance = (props: UtteranceProps & personalAndHotelDataProps) => {
 
   console.log(props);
 
-  const statusReservationValue = ['Need to fill out the payment form', 'Waiting Payment Verification', 'Confirmed', 'Rejected', 'Cancelled'];
+  const statusReservationValue = ['Need to fill out the payment form', 'Waiting Payment Verification', 'Confirmed', 'Rejected', 'Cancelled', 'Checked In', 'Checked Out', 'Completed'];
   const personalData = props.personalAndHotelData?.personalData;
   const hotelData = props.personalAndHotelData?.hotelData;
 
-  const statusIndex = hotelData?.status || 0; // Default to 0 if status is not available
+  const statusIndex = hotelData?.reservation_status == 1 ? 5 : hotelData?.reservation_status == 2 ? 6 : hotelData?.status || 0; // Default to 0 if status is not available
   const statusMessage = statusReservationValue[statusIndex];
 
   const componentRef = useRef();
@@ -572,26 +572,25 @@ const HotelManage = (props: idHotelBookingProps & personalAndHotelDataProps) => 
           <p>Edit guest details</p>
           <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
         </Link>
-        <Link href="#" className="cancelation__flight-manage">
-          <SVGIcon src={Icons.Pencil} className="cancelation__flight-manage-icon" width={24} height={24} />
-          <p>Change your room</p>
-          <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
-        </Link>
-        <Link href="#" className="cancelation__flight-manage">
-          <SVGIcon src={Icons.SandClock} className="cancelation__flight-manage-icon" width={24} height={24} />
-          <p>Reschedule</p>
-          <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
-        </Link>
-        <Link href="#" className="cancelation__flight-manage">
-          <SVGIcon src={Icons.Door} className="cancelation__flight-manage-icon" width={24} height={24} />
-          <p>Change your room</p>
-          <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
-        </Link>
-        <Link href={`/user/booking/hotel/cancellation?id_booking=${props?.idHotelBooking}`} className="cancelation__flight-manage cancelation__flight-manage--cancel">
-          <SVGIcon src={Icons.Cancel} width={24} height={24} />
-          <p>Cancel booking</p>
-          <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
-        </Link>
+        {hotelData?.reservation_status !== 1 && hotelData?.reservation_status !== 2 && (
+          <>
+          <Link href="#" className="cancelation__flight-manage">
+            <SVGIcon src={Icons.Pencil} className="cancelation__flight-manage-icon" width={24} height={24} />
+            <p>Change your room</p>
+            <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
+          </Link>
+          <Link href="#" className="cancelation__flight-manage">
+            <SVGIcon src={Icons.SandClock} className="cancelation__flight-manage-icon" width={24} height={24} />
+            <p>Reschedule</p>
+            <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
+          </Link>
+          <Link href={`/user/booking/hotel/cancellation?id_booking=${props?.idHotelBooking}`} className="cancelation__flight-manage cancelation__flight-manage--cancel">
+            <SVGIcon src={Icons.Cancel} width={24} height={24} />
+            <p>Cancel booking</p>
+            <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
+          </Link>
+          </>          
+        )}
       </div>
     </div>
   )

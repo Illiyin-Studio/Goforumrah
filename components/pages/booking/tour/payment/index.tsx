@@ -9,12 +9,14 @@ import TourBookingSummary from '../summary'
 
 interface IProps {
   handleNextStep: () => void
+  data: any
 }
 
 const BookingPayment = (props: IProps) => {
+  const { data } = props
   return (
     <>
-    
+
       <TimerSection />
       <div className="container">
         <div className="booking-tour__wrapper">
@@ -23,7 +25,7 @@ const BookingPayment = (props: IProps) => {
             <PaymentSection />
             <FooterSection {...props} />
           </form>
-          <TourBookingSummary />
+          <TourBookingSummary data={data.data} />
         </div>
       </div>
     </>

@@ -26,7 +26,8 @@ export default function PartnerCarFleet()  {
     "edition": null,
     "transmission": null,
     "aircon": null,
-    "quantity": null
+    "quantity": null,
+    "total_car": null
   });
   const [addingNew, setAddingNew] = useState(false);
 
@@ -63,7 +64,8 @@ export default function PartnerCarFleet()  {
       "edition": carFleetData[index]?.edition,
       "transmission": carFleetData[index]?.transmission,
       "aircon": carFleetData[index]?.aircon,
-      "quantity": carFleetData[index]?.quantity
+      "quantity": carFleetData[index]?.quantity,
+      "total_car": carFleetData[index]?.total_car
     });
     // Set editMode to true only for the clicked index
     setEditMode(Array(carFleetData.length).fill(false).map((mode, i) => i === index));
@@ -95,7 +97,8 @@ export default function PartnerCarFleet()  {
         "edition": null,
         "transmission": null,
         "aircon": null,
-        "quantity": null
+        "quantity": null,
+        "total_car": null
       });
 
       // Set editMode to false for all items
@@ -125,7 +128,8 @@ export default function PartnerCarFleet()  {
       "edition": "11 6i 5dr",
       "transmission": "Automatic",
       "aircon": 1,
-      "quantity": 1
+      "quantity": 1,
+      "total_car": 1
     });
     // Set editMode to true for the new entry
     setEditMode(Array(carFleetData.length + 1).fill(false).map((mode, i) => i === carFleetData.length));
@@ -165,7 +169,8 @@ export default function PartnerCarFleet()  {
         "edition": null,
         "transmission": null,
         "aircon": null,
-        "quantity": null
+        "quantity": null,
+        "total_car": null
       });
 
       // Set editMode to false for all items
@@ -260,6 +265,10 @@ export default function PartnerCarFleet()  {
                       <div className="admin-partner__fleet-body-block">
                         <label htmlFor="fleet-aircon">Quantity</label>
                         <input type="number" min={0} placeholder='0' className="form-control goform-input" defaultValue={data?.quantity || ''} disabled={!editMode?.[index]} onChange={(e) => handleInputChange('quantity', e.target.value)}/>
+                      </div>
+                      <div className="admin-partner__fleet-body-block">
+                        <label htmlFor="fleet-aircon">Total Car</label>
+                        <input type="number" min={0} placeholder='0' className="form-control goform-input" defaultValue={data?.total_car || ''} disabled={!editMode?.[index]} onChange={(e) => handleInputChange('total_car', e.target.value)}/>
                       </div>
                     </div>
                   </div>

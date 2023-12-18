@@ -116,11 +116,14 @@ export default function PartnerHotelDetail() {
     console.log(status, data, ok, error);
     if (ok) {
       fetchHotelData();
+      window.location.reload()
       console.log("success api handle submit admin partner layout photo delete", status, data, ok, error);
     } else {
       console.log("fail to handle submit post api admin partner layout photo delete", status, data, ok, error);
     }
   };
+
+
 
   console.log("hotelData", hotelData)
 
@@ -147,7 +150,14 @@ export default function PartnerHotelDetail() {
                                 <div className="admin-partner__photos-header-buttons">
                                   {/* Show "Remove" and "Add Photos" buttons if 'remove' state is not active */}
                                   {room.remove ? (
-                                    <button type="button" className="btn btn-outline-success" onClick={() => { toggleRemoveState(roomName); handleSubmitDelete(event); }}>Save</button>
+                                    <>
+                                      <button type="button" className="btn btn-outline-danger"
+                                        onClick={() => {
+                                          toggleRemoveState(roomName)
+                                          window.location.reload();
+                                        }}>Cancel</button>
+                                      <button type="button" className="btn btn-outline-success" onClick={() => { toggleRemoveState(roomName); handleSubmitDelete(event); }}>Save</button>
+                                    </>
                                   ) : (
                                     <>
                                       <button type="button" className="btn btn-outline-danger" onClick={() => toggleRemoveState(roomName)}>Remove</button>
@@ -157,11 +167,27 @@ export default function PartnerHotelDetail() {
                                 </div>
                               </div>
                               <div className="admin-partner__photos-list">
-                                {room.hotel_layout_photo?.slice(0, 5).map((photo, photoIndex) => {
-                                  return (
-                                    <HotelLayoutPhotos photos={photo?.photo || ''} remove={room.remove} key={photoIndex} onRemoveClick={() => addToFormDataPhotosDelete(photo.id_hotel_layout_photo)} />
-                                  )
-                                }
+                                {room.hotel_layout_photo && room.hotel_layout_photo.length > 0 ? (
+                                  room.hotel_layout_photo.slice(0, 5).map((photo, photoIndex) => (
+                                    <HotelLayoutPhotos
+                                      photos={photo?.photo || ''}
+                                      remove={room.remove}
+                                      key={photoIndex}
+                                      onRemoveClick={() => addToFormDataPhotosDelete(photo.id_hotel_layout_photo)}
+                                    />
+                                  ))
+                                ) : (
+                                  <div>
+                                    <div className="position-relative">
+                                      <BlurPlaceholderImage
+                                        src={placeholder}
+                                        className="admin-partner__detail-hotel__image-src"
+                                        alt=""
+                                        width={123}
+                                        height={123}
+                                      />
+                                    </div>
+                                  </div>
                                 )}
                               </div>
                             </>
@@ -243,6 +269,7 @@ const PartnerPhotosForm = ({ idHotelLayout, totalPhotos, inputFileRef, onActionF
         console.log("formData submitted ", base64Array);
         // Call onActionForm to refetch hotel data and scroll to the top
         onActionForm();
+        window.location.reload()
       } else {
         console.log("fail to handle submit post api admin partner layout photo store", status, data, ok, error);
       }

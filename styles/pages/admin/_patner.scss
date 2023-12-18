@@ -1060,6 +1060,15 @@
     border: toRem(1) solid $neutral-input;
     border-radius: toRem(12);
     cursor: pointer;
+
+    &.admin-partner__amenities-modal__content-item--text{
+      padding: toRem(16) toRem(24);
+    }
+
+    .form-text-input{
+      width: 100%;
+      border: none;
+    }
     
     p{
       font-size: $font-size-lg;
@@ -1100,6 +1109,7 @@
   }
   &__photos-list{
     @include flex(row);
+    flex-wrap: wrap !important;
     gap: toRem(16);
   }
 
@@ -1277,6 +1287,11 @@
     max-width: toRem(772);
     margin: 0 auto;
   }
+  &__fleet-car--name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   &__fleet-card{
     padding: toRem(24);
     border-radius: toRem(16);
@@ -1285,9 +1300,7 @@
     &--header{
       margin-bottom: toRem(24);
       @include flex(row, center, space-between);
-    }
-    &--name{
-      
+      gap: toRem(24)
     }
   }
   &__fleet-header{
@@ -1307,6 +1320,11 @@
   &__fleet-body{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    gap: toRem(24) toRem(16);
+  }
+  &__fleet-body--tour-package{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: toRem(24) toRem(16);
   }
   &__fleet-body-block{
@@ -1751,5 +1769,12 @@
     &__modal-block-paragraph {
       @extend .fs-lg;
       font-weight: 400;
+    }
+
+    // tour package addition
+    &__flex-container {
+      display: flex;
+      flex-direction: column;
+      gap: toRem(10);
     }
   }

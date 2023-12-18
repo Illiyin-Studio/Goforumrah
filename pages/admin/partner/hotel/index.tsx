@@ -80,11 +80,11 @@ export default function PartnerHotel() {
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
   const [dataHotel, setDataHotel] = useState(null);
-  const [filterPage, setfilterPage] = useState(1); // 1 = today, 2 = this week, 3 = this Month, 4 = this year
+  const [filterPage, setfilterPage] = useState(4); // 1 = today, 2 = this week, 3 = this Month, 4 = this year
   const filterString = ['Today', 'This Week', 'This Month', 'This Year'];
   const [search, setSearch] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
+  const [totalPages, setTotalPages] = useState({});
   const itemsPerPage = 10; // Number of items per page
 
 
@@ -144,17 +144,21 @@ export default function PartnerHotel() {
         'Declined': formatHotelData(dataDeclined.data.data),
       };
 
-      console.log('All: ', dataAll.data.data)
-      console.log('Need Review: ', dataNeedReview.data.data)
-      console.log('Active: ', dataActive.data.data)
-      console.log('Not Active: ', dataNotActive.data.data)
+      const totalCount = dataAll.data.total;
+      const totalPagesAll = Math.ceil(totalCount / itemsPerPage);
+      const totalPagesNeedReview = Math.ceil(dataNeedReview.data.total / itemsPerPage);
+      const totalPagesActive = Math.ceil(dataActive.data.total / itemsPerPage);
+      const totalPagesNotActive = Math.ceil(dataNotActive.data.total / itemsPerPage);
+      const totalPagesDecline = Math.ceil(dataDeclined.data.total / itemsPerPage);
 
-
-      // Calculate the total number of pages based on the total count and items per page
-      const totalCount = dataAll.data.total; // You can choose any of the data objects; they should have the same total count.
-      const totalPages = Math.ceil(totalCount / itemsPerPage);
-      // Set the total pages in the state
-      setTotalPages(totalPages);
+      // Set total pages in the state for each tab
+      setTotalPages({
+        'All': totalPagesAll,
+        "Need Review": totalPagesNeedReview,
+        "Active": totalPagesActive,
+        "Not Active": totalPagesNotActive,
+        "Declined": totalPagesDecline
+      });
 
       setTabs(updatedTabs);
       setLoading(false);
@@ -192,10 +196,6 @@ export default function PartnerHotel() {
   }
 
 
-  console.log('hotel: ', tabs);
-  console.log('selected tabs: ', selectedTab);
-
-
   return (
 
     <Layout>
@@ -206,26 +206,12 @@ export default function PartnerHotel() {
             <div className="admin-partner__wrapper">
               <div className="admin-partner__table-option">
                 <label className="admin-partner__table-option-details" data-bs-toggle="modal" data-bs-target="#export-modal">
-                    <SVGIcon src={Icons.File} width={20} height={20} className="" />
-                    <p>Import</p>
-                  
+                  <SVGIcon src={Icons.File} width={20} height={20} className="" />
+                  <p>Import</p>
+
                 </label>
               </div>
-              {/* <div className="custom-dropdown">
-                <div onClick={handleExportShow} className="custom-dropdown-toggle admin-partner__table-dropdown--hotel">
-                  <SVGIcon src={Icons.More} width={20} height={20} className="" />
-                </div>
-                <DropdownMenu show={showExportDropdown} setShow={setShowExportDropdown} className="admin-booking-hotel__header-dropdown-menu custom-dropdown-menu__partner-hotel" style={{ marginTop: 5, marginLeft: -110, width: 155 }}>
-                  <div className="custom-dropdown-menu__options">
-                    <label className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly" data-bs-toggle="modal" data-bs-target="#export-modal">
-                      <div className="admin-booking-hotel__dropdown-menu-option-details">
-                        <SVGIcon src={Icons.File} width={20} height={20} className="" />
-                        <p>Import</p>
-                      </div>
-                    </label>
-                  </div>
-                </DropdownMenu>
-              </div> */}
+
               <div className="admin-partner__header">
                 <div className="admin-partner__header-split">
                   <div className="admin-partner__header-tab-menu">
@@ -304,47 +290,40 @@ export default function PartnerHotel() {
           </div>
           <nav aria-label="Page navigation example">
             <div className="search-transfer__pagination">
-              <div className="pagination">
-                <button
-                  type="button"
-                  className="pagination__button pagination__button--arrow"
-                  onClick={() => setCurrentPage(currentPage - 1)}
-                  disabled={currentPage === 1}
-                >
-                  <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
-                </button>
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((number) => {
-                  const isCloseToCurrent = number >= currentPage - 2 && number <= currentPage + 2
-                  const hasMoreOnLeft = number !== 1 && number === currentPage - 3
-                  const hasMoreOnRight = number !== totalPages && number === currentPage + 3
-                  const isFirst = number === 1
-                  const isLast = number === totalPages
-
-                  const isVisible = isCloseToCurrent || hasMoreOnLeft || hasMoreOnRight || isFirst || isLast
-
-                  return isVisible && (
-                    <button key={number} onClick={() => !(hasMoreOnLeft || hasMoreOnRight) && setCurrentPage(number)} type="button" className={`pagination__button ${number === currentPage ? 'active' : ''}`} style={{ cursor: hasMoreOnLeft || hasMoreOnRight ? 'default' : 'pointer' }}>{(hasMoreOnLeft || hasMoreOnRight) ? '...' : number}</button>
-                  )
-                })}
-                {/* {Array.from({ length: totalPages }, (_, i) => (
+              {!loading &&
+                tabs[selectedTab].length > 0 &&
+                <div className="pagination">
                   <button
-                    key={i}
                     type="button"
-                    className={`pagination__button ${i + 1 === currentPage ? 'active' : ''}`}
-                    onClick={() => setCurrentPage(i + 1)}
+                    className="pagination__button pagination__button--arrow"
+                    onClick={() => { setCurrentPage(currentPage - 1), setLoading(true) }}
+                    disabled={currentPage === 1}
                   >
-                    {i + 1}
+                    <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
                   </button>
-                ))} */}
-                <button
-                  type="button"
-                  className="pagination__button pagination__button--arrow"
-                  onClick={() => setCurrentPage(currentPage + 1)}
-                  disabled={currentPage === totalPages}
-                >
-                  <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
-                </button>
-              </div>
+                  {Array.from({ length: totalPages[selectedTab] || 1 }, (_, i) => i + 1).map((number) => {
+                    const isCloseToCurrent = number >= currentPage - 2 && number <= currentPage + 2
+                    const hasMoreOnLeft = number !== 1 && number === currentPage - 3
+                    const hasMoreOnRight = number !== totalPages && number === currentPage + 3
+                    const isFirst = number === 1
+                    const isLast = number === totalPages
+
+                    const isVisible = isCloseToCurrent || hasMoreOnLeft || hasMoreOnRight || isFirst || isLast
+
+                    return isVisible && (
+                      <button key={number} onClick={() => !(hasMoreOnLeft || hasMoreOnRight) && (setLoading(true), setCurrentPage(number))} type="button" className={`pagination__button ${number === currentPage ? 'active' : ''}`} style={{ cursor: hasMoreOnLeft || hasMoreOnRight ? 'default' : 'pointer' }}>{(hasMoreOnLeft || hasMoreOnRight) ? '...' : number}</button>
+                    )
+                  })}
+                  <button
+                    type="button"
+                    className="pagination__button pagination__button--arrow"
+                    onClick={() => { setCurrentPage(currentPage + 1), setLoading(true) }}
+                    disabled={currentPage === totalPages[selectedTab]}
+                  >
+                    <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
+                  </button>
+                </div>
+              }
             </div>
           </nav>
         </div>
@@ -506,7 +485,6 @@ const PartnerSummary = () => {
 
     fetchStatistic();
   }, []);
-  console.log('partnerData : ', partnerData);
 
   return (
     <div className="admin-partner__summary">

@@ -128,6 +128,7 @@ const HotelBookingDetails = ({
     id_customer: number;
     id_hotel_business: number;
     hotel_name: string;
+    profile_icon: string;
     checkin: string;
     checkout: string;
     street_address: string;
@@ -141,6 +142,7 @@ const HotelBookingDetails = ({
     id_customer,
     id_hotel_business,
     hotel_name,
+    profile_icon,
     checkin,
     checkout,
     street_address,
@@ -167,7 +169,7 @@ const HotelBookingDetails = ({
         <div className="admin-booking-hotel-details__content-top">
           <BlurPlaceholderImage
             className="admin-booking-hotel-details__content-top-image"
-            src={Images.Placeholder}
+            src={profile_icon || Images.Placeholder}
             alt="Review Image"
             width={191}
             height={160}
@@ -283,9 +285,9 @@ const HotelBookingDetails = ({
                 </span>
               </div> */}
             </div>
-            <button className="admin-booking-hotel-details__content-location-btn btn btn-sm btn-success">
+            <a href={`https://maps.google.com/?q=${hotel_name} ${street_address}`} className="admin-booking-hotel-details__content-location-btn btn btn-sm btn-success" target="_blank" rel="noreferrer">
               Open in Google Map
-            </button>
+            </a>
           </div>
         </div>
         {/* <div className="admin-booking-hotel-details__content-information">

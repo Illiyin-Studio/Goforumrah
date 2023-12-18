@@ -17,19 +17,10 @@ const MyBooking = () => {
 
   const [loading, setLoading] = useState<boolean>(true);
   const [mystiflyBookings, setMystiflyBookings] = useState<any[]>([]);
-  // TODO: Get the mystifly MFRef IDs from our database
-  const [mystiflyBookingIDs, setMystiflyBookingIDs] = useState<string[]>([
-    "MF24151823",
-  ]);
+  const [mystiflyBookingIDs, setMystiflyBookingIDs] = useState<string[]>([]);
   const [hotelBookings, setHotelBookings] = useState<any[]>([]);
   const [carBookings, setCarBookings] = useState<any[]>([]);
-  const bookingStatus = [
-    "Payment Needed",
-    "Credit Card Not Verified",
-    "Confirmed",
-    "Rejected",
-    "Cancelled",
-  ];
+  const bookingStatus = ["Payment Needed", "Credit Card Not Verified", "Confirmed", "Rejected", "Cancelled", "Check In", "Check Out"];
 
   const [selectedFilter, setSelectedFilter] = useState("Filter");
   const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false);
@@ -64,6 +55,27 @@ const MyBooking = () => {
 
     (async () => {
       await Promise.all([
+        new Promise(async (resolve, reject) => {
+          try {
+            const { ok, data, error } = await callAPI(
+              "/flight-booking/show",
+              "POST",
+              { id_customer: session.user.id, sort: selectedSort },
+              true
+            );
+
+            if (ok && data) {
+              if (data?.length) setMystiflyBookingIDs(data.map((item) => item?.mfref).filter((value) => value));
+            }
+
+            // TODO: Add an error exception when the data isn't retrieved or error occurred
+            // console.error(error)
+
+            resolve(true);
+          } catch (error) {
+            reject(error);
+          }
+        }),
         new Promise(async (resolve, reject) => {
           try {
             const { ok, data, error } = await callAPI(
@@ -146,7 +158,9 @@ const MyBooking = () => {
           <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">
             Loading...
           </div>
-        ) : !hotelBookings.length ? (
+        ) : !mystiflyBookings.length &&
+        !hotelBookings.length &&
+        !carBookings.length ? (
           <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">
             You don't have any active booking.
           </div>
@@ -155,10 +169,9 @@ const MyBooking = () => {
             <div className="search-hotel__content-header">
               <div className="search-hotel__content-header-title">
                 {selectedFilter === "Filter" &&
-                  `Showing ${
-                    mystiflyBookings.length +
-                    hotelBookings.length +
-                    carBookings.length
+                  `Showing ${mystiflyBookings.length +
+                  hotelBookings.length +
+                  carBookings.length
                   } data from bookings`}
 
                 {selectedFilter === "Flight" &&
@@ -292,35 +305,35 @@ const MyBooking = () => {
                               ?.BookingStatus || ""
                           }
                           tenant={
-                            itineraries.length
+                            itineraries?.length
                               ? itineraries
-                                  .map(
-                                    (itinerary) =>
-                                      itinerary?.MarketingAirlineCode ||
-                                      itinerary?.OperatingAirlineCode ||
-                                      null
-                                  )
-                                  .filter(
-                                    (value, index, array) =>
-                                      value && array.indexOf(value) === index
-                                  )
-                                  .join(", ")
+                                .map(
+                                  (itinerary) =>
+                                    itinerary?.MarketingAirlineCode ||
+                                    itinerary?.OperatingAirlineCode ||
+                                    null
+                                )
+                                .filter(
+                                  (value, index, array) =>
+                                    value && array.indexOf(value) === index
+                                )
+                                .join(", ")
                               : ""
                           }
                           desc={{
                             date:
-                              itineraries.length &&
-                              itineraries[0]?.DepartureDateTime
+                              itineraries?.length &&
+                                itineraries[0]?.DepartureDateTime
                                 ? moment(
-                                    itineraries[0].DepartureDateTime
-                                  ).format("ddd, DD MMM YYYY")
+                                  itineraries[0].DepartureDateTime
+                                ).format("ddd, DD MMM YYYY")
                                 : "",
                             time:
-                              itineraries.length &&
-                              itineraries[0]?.DepartureDateTime
+                              itineraries?.length &&
+                                itineraries[0]?.DepartureDateTime
                                 ? moment(
-                                    itineraries[0].DepartureDateTime
-                                  ).format("HH:mm")
+                                  itineraries[0].DepartureDateTime
+                                ).format("HH:mm")
                                 : "",
                             people: data?.TripDetailsResult?.TravelItinerary
                               ?.PassengerInfos?.length
@@ -345,7 +358,7 @@ const MyBooking = () => {
                       name={{
                         name: item?.hotel_booking_details?.hotel?.property_name,
                       }}
-                      status={bookingStatus[item?.status]}
+                      status={ item.reservation_status == 1 ? bookingStatus[5] : item?.reservation_status == 2 ? bookingStatus[6] : bookingStatus[item?.status] }
                       location={`Hotel in ${item?.hotel_booking_details?.hotel?.city}, ${item?.hotel_booking_details?.hotel?.country}`}
                       id_booking={item?.id_hotel_booking}
                       desc={{
@@ -414,33 +427,33 @@ const MyBooking = () => {
                           tenant={
                             itineraries.length
                               ? itineraries
-                                  .map(
-                                    (itinerary) =>
-                                      itinerary?.MarketingAirlineCode ||
-                                      itinerary?.OperatingAirlineCode ||
-                                      null
-                                  )
-                                  .filter(
-                                    (value, index, array) =>
-                                      value && array.indexOf(value) === index
-                                  )
-                                  .join(", ")
+                                .map(
+                                  (itinerary) =>
+                                    itinerary?.MarketingAirlineCode ||
+                                    itinerary?.OperatingAirlineCode ||
+                                    null
+                                )
+                                .filter(
+                                  (value, index, array) =>
+                                    value && array.indexOf(value) === index
+                                )
+                                .join(", ")
                               : ""
                           }
                           desc={{
                             date:
                               itineraries.length &&
-                              itineraries[0]?.DepartureDateTime
+                                itineraries[0]?.DepartureDateTime
                                 ? moment(
-                                    itineraries[0].DepartureDateTime
-                                  ).format("ddd, DD MMM YYYY")
+                                  itineraries[0].DepartureDateTime
+                                ).format("ddd, DD MMM YYYY")
                                 : "",
                             time:
                               itineraries.length &&
-                              itineraries[0]?.DepartureDateTime
+                                itineraries[0]?.DepartureDateTime
                                 ? moment(
-                                    itineraries[0].DepartureDateTime
-                                  ).format("HH:mm")
+                                  itineraries[0].DepartureDateTime
+                                ).format("HH:mm")
                                 : "",
                             people: data?.TripDetailsResult?.TravelItinerary
                               ?.PassengerInfos?.length
@@ -467,7 +480,7 @@ const MyBooking = () => {
                           name: item?.hotel_booking_details?.hotel
                             ?.property_name,
                         }}
-                        status={bookingStatus[item?.status]}
+                        status={ item.reservation_status == 1 ? bookingStatus[5] : item?.reservation_status == 2 ? bookingStatus[6] : bookingStatus[item?.status] }
                         location={`Hotel in ${item?.hotel_booking_details?.hotel?.city}, ${item?.hotel_booking_details?.hotel?.country}`}
                         id_booking={item?.id_hotel_booking}
                         desc={{
