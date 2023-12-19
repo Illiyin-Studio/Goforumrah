@@ -44,10 +44,7 @@ const ReservationDetails = ({ propertyHotel }) => {
   // Check if idBooking is available
   useEffect(() => {
     if (!idBooking) {
-      // Redirect to previous page or a specific route
-      router.back(); // This will go back to the previous page
-      // Or you can redirect to a specific route like:
-      // router.push('/some-other-page');
+      router.back(); 
     }
   }, [idBooking]);
 
@@ -326,7 +323,7 @@ const ReservationDetails = ({ propertyHotel }) => {
                         <span>There are no special requests from customer</span>
                       ) : (
                         <>
-                          {data?.special_request.map((item, index) => (<span key={index}>{item}, </span>))}
+                          {data?.special_request.map((item, index) => (<span key={index}>{item.name}, </span>))}
                         </>
                       )}
                     </div>
@@ -568,7 +565,7 @@ export const getServerSideProps = async (ctx) => {
   const session = await getSession(ctx)
 
   const { ok, data } = await callAPI('/hotel/list-property', 'POST', { id_hotel_business: session?.user?.id }, true)
-
+  console.log("Data propertyHotel: ", ok, data);
   if (ok && data?.length) {
     return {
       props: {

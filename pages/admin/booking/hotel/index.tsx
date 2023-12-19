@@ -63,7 +63,7 @@ export default function BookingHotel() {
     }
 
     const payloadComplete = {
-      status: 2,
+      status: 6,
       search: search,
       filter: filter,
       show_per_page: itemsPerPage
@@ -590,8 +590,8 @@ const PartnerList = (props: HotelBookingItem & { index: number }) => {
           </div>
         )}
         {status === 2 && (
-          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--paid">
-            Complete
+          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--ongoing">
+            Confirmed
           </div>
         )}
         {status === 3 && (
@@ -602,6 +602,16 @@ const PartnerList = (props: HotelBookingItem & { index: number }) => {
         {status === 4 && (
           <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--canceled">
             Canceled
+          </div>
+        )}
+        {status === 5 && (
+          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--waiting">
+            Suspended
+          </div>
+        )}
+        {status === 6 && (
+          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--paid">
+            Complete
           </div>
         )}
       </td>

@@ -22,10 +22,10 @@ const Header = (props: HeaderProps) => {
 
   
   const fetchData = async () => {
-    if(!propertyHotelData){
+    if(!propertyHotelData && session.data.user.id){
       try {
         // Requires a user_id reference for the endpoint below
-        const { status, data, ok, error } =  await callAPI('/hotel/list-property', 'POST', { id_hotel_business: session?.data?.user?.id }, true)
+        const { status, data, ok, error } =  await callAPI('/hotel/list-property', 'POST', { id_hotel_business: session.data.user.id }, true)
         // Assuming propertyHotel is an array
         const lastIndex = data.length - 1;
         console.log(lastIndex)
@@ -37,10 +37,10 @@ const Header = (props: HeaderProps) => {
       }      
     }
 
-    if(!userData){
+    if(!userData && session.data.user.id){
       try {
         // Requires a user_id reference for the endpoint below
-        const { status : statusUser, data : dataUser, ok : okUser, error : errorUser } =  await callAPI('/hotel-business/show', 'POST', { id_hotel_business: session?.data?.user?.id }, true)
+        const { status : statusUser, data : dataUser, ok : okUser, error : errorUser } =  await callAPI('/hotel-business/show', 'POST', { id_hotel_business: session.data.user.id }, true)
         // Assuming propertyHotel is an array
         setUserData(dataUser);
       } catch (error) {
@@ -60,6 +60,7 @@ const Header = (props: HeaderProps) => {
 
   // console.log("propertyHotelData fetched : ", propertyHotelData)
   // console.log("userData fetched : ", userData)
+  // console.log("session User : ", session)
 
   return (
     <div className="admin-header">

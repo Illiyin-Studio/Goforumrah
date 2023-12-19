@@ -353,7 +353,7 @@ const MyBooking = () => {
                     <ManageCard
                       key={index}
                       type={Services.Hotel}
-                      image={Images.Placeholder}
+                      image={item?.hotel?.profile_icon ? item?.hotel?.profile_icon : item?.hotel?.hotel_photo[0]?.photo ? item?.hotel?.hotel_photo[0]?.photo : Images.Placeholder}
                       orderId={item?.id_hotel_booking}
                       name={{
                         name: item?.hotel_booking_details?.hotel?.property_name,

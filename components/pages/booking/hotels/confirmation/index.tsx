@@ -92,7 +92,7 @@ const BookingConfirmation = (props: IProps) => {
                 <SVGIcon src={Icons.CheckRounded} width={48} height={48} />
               </div>
               <div className="booking-hotel__confirmation-top-title">
-                <p className="booking-hotel__confirmation-top-title--name">Thanks, John!</p>
+                <p className="booking-hotel__confirmation-top-title--name">Thanks, {props.bookingDetailData.fullname}!</p>
                 <h4>Your booking is confirmed.</h4>
               </div>
             </div>
