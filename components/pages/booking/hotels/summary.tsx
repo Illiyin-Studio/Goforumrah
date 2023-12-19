@@ -10,17 +10,17 @@ interface HotelBookingSummaryProps {
 
 const HotelBookingSummary = (props: HotelBookingSummaryProps) => {
   const { data } = props;
-  console.log(data);
+  // console.log(data);
   const [passenger, setPassenger] = useState(null)
   useEffect(() => {
-    if(passenger) return
+    if (passenger) return
     // Load saved passenger
     const savedPassenger = localStorage.getItem('search-hotel-passenger')
     let initialPassenger: HotelPassenger = JSON.parse(savedPassenger)
     setPassenger(initialPassenger)
   }, [])
 
-  console.log("passenger : ", passenger);
+  // console.log("passenger : ", passenger);
 
   return (
     <div className="booking-hotel__summary">
@@ -47,12 +47,12 @@ const HotelBookingSummary = (props: HotelBookingSummaryProps) => {
             </div>
           </div>
           {passenger?.children > 0 && (
-          <div className="booking-hotel__summary-preview-content-box">
             <div className="booking-hotel__summary-preview-content-box">
-              <SVGIcon src={Icons.Users} width={16} height={16} />
-              <div>{passenger?.children} child</div>
+              <div className="booking-hotel__summary-preview-content-box">
+                <SVGIcon src={Icons.Users} width={16} height={16} />
+                <div>{passenger?.children} child</div>
+              </div>
             </div>
-          </div>            
           )}
         </div>
       </div>

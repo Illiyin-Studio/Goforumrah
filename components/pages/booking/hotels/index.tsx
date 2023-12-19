@@ -15,7 +15,7 @@ interface HotelRoomProps {
   data: any;
 }
 const BookingHotel = (props: HotelRoomProps) => {
-  const [activeStep, setActiveStep] = useState<WizardStep>('details')
+  const [activeStep, setActiveStep] = useState<WizardStep>('payment')
   const { data } = props
   const [bookingDetailData, setBookingDetailData] = useState<any>(null); // State to store booking data
   const [bookingPaymentData, setBookingPaymentData] = useState<any>(null); // State to store booking data
@@ -60,7 +60,7 @@ const BookingHotel = (props: HotelRoomProps) => {
   const handleDataSubmit = (formData: any) => {
     // This function is called when the child component (BookingDetails) submits the data
     // You can handle the data here or pass it to the next step (BookingPayment) as needed
-    console.log('Form data submitted from BookingDetails : ', formData);
+    // console.log('Form data submitted from BookingDetails : ', formData);
 
     // Set the bookingData state to the received formData
     setBookingDetailData(formData);
@@ -74,7 +74,7 @@ const BookingHotel = (props: HotelRoomProps) => {
   const handleDataPaymentSubmit = (formData: any) => {
     // This function is called when the child component (BookingDetails) submits the data
     // You can handle the data here or pass it to the next step (BookingPayment) as needed
-    console.log('Form data submitted from BookingPayment : ', formData);
+    // console.log('Form data submitted from BookingPayment : ', formData);
 
     // Set the bookingData state to the received formData
     setBookingPaymentData(formData);
