@@ -39,7 +39,7 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
   const [showSearchDropdown, setShowSearchDropdown] = useState<boolean>(false)
   const [locations, setLocations] = useState<any[]>([])
 
-  const today = new Date();
+  const today = new Date()
   const tomorrow = moment(today).add(1, 'day').toDate();
 
   const handleClickLocationOption = (search: string) => {
@@ -73,9 +73,9 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
       const startDateInLocal = new Date(initialDateRange.startDate)
       const today = new Date()
       if (startDateInLocal.getTime() < today.getTime()) {
-        initialDateRange.startDate = today
+        initialDateRange.startDate = moment(today).startOf('day').toDate()
       } else {
-        initialDateRange.startDate = new Date(initialDateRange.startDate)
+        initialDateRange.startDate = moment(initialDateRange.startDate).startOf('day').toDate()
       }
       initialDateRange.endDate = new Date(initialDateRange.endDate)
       setDateRange(initialDateRange)
@@ -84,7 +84,7 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
     // Load saved passenger
     const savedPassenger = localStorage.getItem('search-hotel-passenger')
     let initialPassenger: HotelPassenger = JSON.parse(savedPassenger)
-    
+
     if (!initialPassenger) {
       // If no saved passenger data, set default values and save to local storage
       initialPassenger = { adult: 1, children: 0, room: 1 };
