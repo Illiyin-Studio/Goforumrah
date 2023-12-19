@@ -9,8 +9,12 @@ import Link from "next/link";
 import { getSession, useSession } from "next-auth/react";
 import { callAPI } from "@/lib/axiosHelper";
 
-export default function Property({ propertyHotel, id_hotel }) {
+export default function Property({ propertyHotel }) {
   const [hotelData, setHotelData] = useState({});
+
+  const lastIndex = propertyHotel.length - 1;
+  const dataHotel = propertyHotel[lastIndex];
+  const id_hotel = dataHotel?.id_hotel;
 
   useEffect(() => {
     if (!id_hotel) {
@@ -122,11 +126,9 @@ export const getServerSideProps = async (ctx) => {
   );
 
   if (ok && data?.length) {
-    const id_hotel = data[0]?.id_hotel
     return {
       props: {
         propertyHotel: data,
-        id_hotel
       },
     };
   } else {

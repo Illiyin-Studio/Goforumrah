@@ -83,9 +83,10 @@ export default function Reservation({ propertyHotel }) {
     return `${month}/${day}/${year}`;
   }
 
-
   const lastIndex = propertyHotel.length - 1;
-  const id_hotel = propertyHotel[lastIndex];
+  const dataHotel = propertyHotel[lastIndex];
+  const id_hotel = dataHotel?.id_hotel;
+
 
   useEffect(() => {
     if (propertyHotel) {
