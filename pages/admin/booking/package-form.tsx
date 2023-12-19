@@ -9,35 +9,39 @@ import placeholder from "@/public/images/placeholder.svg";
 import SVGIcon from "@/components/elements/icons";
 import { callAPI } from "@/lib/axiosHelper";
 import LoadingOverlay from "@/components/loadingOverlay";
+import { parse } from "path";
 
 export default function NewPackageForm() {
-
   const [tourPackagePhotos, setTourPackagePhotos] = useState<any>([]);
   const [tourPackageInfoFields, setTourPackageInfoFields] = useState<any>([
     { title: "", description: "" },
   ]); // Handled
   const [tourPackagePlans, setTourPackagePlans] = useState<any>([
     {
-      typePlan: "",
-      planName: "",
+      type_plan: "",
+      plan_name: "",
       price: 0,
-      totalDay: 0,
-      city: "",
-      orderDay: "",
-      location: "",
-      locationActivity: "",
+      total_day: 0,
+      plan_location: [
+        {
+          city: "",
+          order_day: 0,
+          location: "",
+          location_activity: "",
+        },
+      ],
     },
   ]); // Handled
   const [facilities, setFacilities] = useState<any>([
-    { facility_name: "", included: true }
+    { facility_name: "", included: true },
   ]); // Handled
   const [tourPackage, setTourPackage] = useState<any>({
-    package_name: '',
-    city: '',
-    address: '',
-    description: '',
-  }) // Handled
-  const [isLoading, setIsLoading] = useState<boolean>(false)
+    package_name: "",
+    city: "",
+    address: "",
+    description: "",
+  }); // Handled
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   // Tour Package Info
 
   const addMoreTourPackageInfoField = () => {
@@ -48,42 +52,45 @@ export default function NewPackageForm() {
   };
 
   const handleTourPackageInfoChange = (index, field, value) => {
-
     const updatedFields = [...tourPackageInfoFields];
     updatedFields[index][field] = value;
-    console.log('Tour Package Info : ', updatedFields)
+    console.log("Tour Package Info : ", updatedFields);
     setTourPackageInfoFields(updatedFields);
   };
 
-  // Tour package Plan 
+  // Tour package Plan
 
   const handleAddMorePlan = () => {
     setTourPackagePlans((prevPlans) => [
       ...prevPlans,
       {
-        typePlan: "",
-        planName: "",
+        type_plan: "",
+        plan_name: "",
         price: 0,
-        totalDay: 0,
-        city: "",
-        orderDay: "",
-        location: "",
-        locationActivity: "",
+        total_day: 0,
+        plan_location: [
+          {
+            city: "",
+            order_day: 0,
+            location: "",
+            location_activity: "",
+          },
+        ],
       },
     ]);
   };
 
+  console.log("Tour Package Plans : ", tourPackagePlans);
+
   // Facility
 
   const handleAddMoreFacility = () => {
-    setFacilities(
-      [...facilities, { facility_name: "", included: true }
-      ]);
+    setFacilities([...facilities, { facility_name: "", included: true }]);
   };
 
   const handleFacilityChange = (index, value) => {
-    console.log('Facility Index : ', index)
-    console.log('Facility Value : ', value)
+    console.log("Facility Index : ", index);
+    console.log("Facility Value : ", value);
 
     const updatedFacilities = [...facilities];
     updatedFacilities[index] = value;
@@ -92,15 +99,34 @@ export default function NewPackageForm() {
 
   // Photos
 
-  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handlePhotoChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
-    const uploadedPhotos = Array.from(files).map((file) =>
-      URL.createObjectURL(file as Blob) // Explicitly type 'file' as Blob
-    );
-    setTourPackagePhotos([...tourPackagePhotos, ...uploadedPhotos]);
-    console.log("Photos : ", tourPackagePhotos)
 
+    const convertToBase64 = (file) => {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+
+        reader.onload = () => {
+          resolve(reader.result);
+        };
+
+        reader.onerror = reject;
+
+        reader.readAsDataURL(file);
+      });
+    };
+
+    const uploadedPhotos = await Promise.all(
+      Array.from(files).map(async (file) => {
+        const base64String = await convertToBase64(file);
+        return base64String;
+      })
+    );
+
+    setTourPackagePhotos([...tourPackagePhotos, ...uploadedPhotos]);
   };
+
+  console.log("Tour Photos : ", tourPackagePhotos);
 
   const handleDeletePhoto = (index) => {
     const updatedPhotos = [...tourPackagePhotos];
@@ -115,7 +141,7 @@ export default function NewPackageForm() {
       ...prevPackage,
       [name]: value,
     }));
-  }
+  };
 
   const handleSave = async () => {
     setIsLoading(true);
@@ -132,52 +158,146 @@ export default function NewPackageForm() {
         })),
       };
 
-      const { ok: tourPackageOk, data: tourPackageData, error: tourPackageError } = await callAPI('/tour-package/store', 'POST', payloadTourPackage, true);
+      const {
+        ok: tourPackageOk,
+        data: tourPackageData,
+        error: tourPackageError,
+      } = await callAPI(
+        "/tour-package/store",
+        "POST",
+        payloadTourPackage,
+        true
+      );
 
       if (tourPackageOk) {
-        console.log('Tour package data stored successfully');
-        const idTourPackage = tourPackageData.data.id_tour_package;
-        console.log('Stored : ', tourPackageData.data);
+        console.log("Tour package data stored successfully");
+        const idTourPackage = tourPackageData.id_tour_package;
+        console.log("Stored : ", tourPackageData);
 
         // After store tour package, store the facilities and retrieve id_tour_package from API response
 
         const facilitiesArray = facilities.map((facility) => ({
           facility_name: facility,
-          include_status: facility.included ? 1 : 2,
+          include_status: facility.included ? 2 : 1,
         }));
 
-        // Temporary 
+        // Temporary
         const payloadFacilities = {
           id_tour_package: idTourPackage, // Blocking
-          facilities: facilitiesArray
+          facilities: facilitiesArray,
         };
 
-        console.log('Payload Facilities: ', payloadFacilities);
+        console.log("Payload Facilities: ", payloadFacilities);
 
-        const { ok: facilitiesOk, data: facilitiesData, error: facilitiesError } = await callAPI('/tour-package/facilities-store', 'POST', payloadFacilities, true);
+        const {
+          ok: facilitiesOk,
+          data: facilitiesData,
+          error: facilitiesError,
+        } = await callAPI(
+          "/tour-package/facilities-store",
+          "POST",
+          payloadFacilities,
+          true
+        );
 
         if (facilitiesOk) {
-          console.log('Facilities data stored successfully');
+          console.log("Facilities data stored successfully");
           console.log(facilitiesData);
         } else {
-          console.error('Failed to store facilities data:', facilitiesError);
+          console.error("Failed to store facilities data:", facilitiesError);
         }
+
+        // After store facilities, store the photos and retrieve id_tour_package from API response\
+
+        const photosArray = tourPackagePhotos.map((photo) => ({
+          photo: photo,
+        }));
+
+        // Temporary
+        const payloadPhotos = {
+          id_tour_package: idTourPackage, // Blocking
+          photos: photosArray,
+        };
+
+        console.log("Payload Photos: ", payloadPhotos);
+
+        const {
+          ok: photosOk,
+          data: photosData,
+          error: photosError,
+        } = await callAPI(
+          "/tour-package/photos-store",
+          "POST",
+          payloadPhotos,
+          true
+        );
+
+        if (photosOk) {
+          console.log("Photos data stored successfully");
+          console.log(photosData);
+        } else {
+          console.error("Failed to store photos data:", photosError);
+        }
+
+        // After store photos, store the plans and retrieve id_tour_package from API response (Waiting change from API)
+
+        // const plansArrayOnly = tourPackagePlans.map((plan) => ({
+        //   type_plan: plan.type_plan,
+        //   plan_name: plan.plan_name,
+        //   price: plan.price,
+        //   total_day: plan.total_day,
+        // }));
+
+        // const plansArray = plansArrayOnly.map((plan) => ({
+        //   ...plan,
+        //   plan_location: plan.plan_location.map((location) => ({
+        //     city: location.city,
+        //     order_day: location.order_day,
+        //     location: location.location,
+        //     location_activity: location.location_activity,
+        //   })),
+        // }));
+
+        // // Temporary
+        // const payloadPlans = {
+        //   id_tour_package: idTourPackage, // Blocking
+        //   plans: plansArray,
+        // };
+
+        // console.log("Payload Plans: ", payloadPlans);
+
+        // const {
+        //   ok: plansOk,
+        //   data: plansData,
+        //   error: plansError,
+        // } = await callAPI(
+        //   "/tour-package/plan-store",
+        //   "POST",
+        //   payloadPlans,
+        //   true
+        // );
+
+        // if (plansOk) {
+        //   console.log("Plans data stored successfully");
+        //   console.log(plansData);
+        // } else {
+        //   console.error("Failed to store plans data:", plansError);
+        // }
+
+
       } else {
-        console.error('Failed to store tour package data:', tourPackageError);
+        console.error("Failed to store tour package data:", tourPackageError);
       }
 
       setIsLoading(false);
     } catch (error) {
-      console.error('An error occurred while storing data:', error);
+      console.error("An error occurred while storing data:", error);
       setIsLoading(false);
     }
   };
 
-
-  console.log('Tour Package : ', tourPackage)
-  console.log('Facilites : ', facilities)
-
-
+  console.log("Tour Package : ", tourPackage);
+  console.log("Facilites : ", facilities);
 
   return (
     <Layout>
@@ -240,7 +360,12 @@ export default function NewPackageForm() {
 // Interface Props
 interface TourPackageProps {
   tourPackagePhotos: string[];
-  tourPackage: { package_name: string, city: string, address: string, description: string };
+  tourPackage: {
+    package_name: string;
+    city: string;
+    address: string;
+    description: string;
+  };
   handlePhotoChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   handleTourPackage: (name: string, value: string) => void;
   handleDeletePhoto: (index: number) => void;
@@ -248,7 +373,11 @@ interface TourPackageProps {
 
 interface TourPackegeInformationProps {
   tourPackageInfoFields: { title: string; description: string }[];
-  handleTourPackageInfoChange: (index: number, field: string, value: string) => void;
+  handleTourPackageInfoChange: (
+    index: number,
+    field: string,
+    value: string
+  ) => void;
   addMoreTourPackageInfoField: () => void;
 }
 
@@ -260,33 +389,49 @@ interface TourPackageFacilitiesProps {
 
 interface TourPackagePlanProps {
   tourPackagePlans: {
-    typePlan: string;
-    planName: string;
+    type_plan: string;
+    plan_name: string;
     price: number;
-    totalDay: number;
-    city: string;
-    orderDay: string;
-    location: string;
-    locationActivity: string;
+    total_day: number;
+    plan_location: [
+      {
+        city: string;
+        order_day: number;
+        location: string;
+        location_activity: string;
+      }
+    ];
   }[];
   setTourPackagePlans: React.Dispatch<
-    React.SetStateAction<{
-      typePlan: string;
-      planName: string;
-      price: number;
-      totalDay: number;
-      city: string;
-      orderDay: string;
-      location: string;
-      locationActivity: string;
-    }[]>
+    React.SetStateAction<
+      {
+        type_plan: string;
+        plan_name: string;
+        price: number;
+        total_day: number;
+        plan_location: [
+          {
+            city: string;
+            order_day: number;
+            location: string;
+            location_activity: string;
+          }
+        ];
+      }[]
+    >
   >;
   handleAddMorePlan: () => void;
 }
 
-// Tour Package 
+// Tour Package
 const TourPackage = (props: TourPackageProps) => {
-  const { tourPackage, tourPackagePhotos, handlePhotoChange, handleDeletePhoto, handleTourPackage } = props;
+  const {
+    tourPackage,
+    tourPackagePhotos,
+    handlePhotoChange,
+    handleDeletePhoto,
+    handleTourPackage,
+  } = props;
   return (
     <div className="admin-partner__fleet-card">
       <div className="admin-partner__fleet-card--header">
@@ -351,8 +496,17 @@ const TourPackage = (props: TourPackageProps) => {
           <label>Imported Photos</label>
           <div className="admin-partner__photos-list ">
             {tourPackagePhotos.map((photo, index) => (
-              <div key={index} className="admin-partner__photos-list position-relative">
-                <img src={photo} alt={`Preview ${index}`} className="admin-partner__detail-hotel__image-src " width={123} height={123} />
+              <div
+                key={index}
+                className="admin-partner__photos-list position-relative"
+              >
+                <img
+                  src={photo}
+                  alt={`Preview ${index}`}
+                  className="admin-partner__detail-hotel__image-src "
+                  width={123}
+                  height={123}
+                />
                 <button
                   type="button"
                   className="admin-partner__detail-hotel__image-button show position-absolute"
@@ -366,12 +520,16 @@ const TourPackage = (props: TourPackageProps) => {
         </div>
       )}
     </div>
-  )
-}
+  );
+};
 
 // Tour Package Information
 const TourPackageInformation = (props: TourPackegeInformationProps) => {
-  const { tourPackageInfoFields, handleTourPackageInfoChange, addMoreTourPackageInfoField } = props
+  const {
+    tourPackageInfoFields,
+    handleTourPackageInfoChange,
+    addMoreTourPackageInfoField,
+  } = props;
 
   return (
     <div className="admin-partner__fleet-card">
@@ -380,10 +538,7 @@ const TourPackageInformation = (props: TourPackegeInformationProps) => {
       </div>
       <div className="admin-partner__fleet-body--tour-package admin-partner__flex-container">
         {tourPackageInfoFields.map((field, index) => (
-          <div
-            key={index}
-            className="admin-partner__fleet-body-block"
-          >
+          <div key={index} className="admin-partner__fleet-body-block">
             <label htmlFor={`title-${index}`}>Title</label>
             <input
               name={`title-${index}`}
@@ -392,16 +547,10 @@ const TourPackageInformation = (props: TourPackegeInformationProps) => {
               className=""
               value={field.title}
               onChange={(e) =>
-                handleTourPackageInfoChange(
-                  index,
-                  "title",
-                  e.target.value
-                )
+                handleTourPackageInfoChange(index, "title", e.target.value)
               }
             />
-            <label htmlFor={`description-${index}`}>
-              Description
-            </label>
+            <label htmlFor={`description-${index}`}>Description</label>
             <textarea
               name={`description-${index}`}
               id={`description-${index}`}
@@ -429,12 +578,12 @@ const TourPackageInformation = (props: TourPackegeInformationProps) => {
         </button>
       </div>
     </div>
-  )
-}
+  );
+};
 
 // Tour Package Facilities
 const TourPackageFacilities = (props: TourPackageFacilitiesProps) => {
-  const { facilities, handleFacilityChange, handleAddMoreFacility } = props
+  const { facilities, handleFacilityChange, handleAddMoreFacility } = props;
   return (
     <div className="admin-partner__fleet-card">
       <div className="admin-partner__fleet-card--header">
@@ -452,9 +601,7 @@ const TourPackageFacilities = (props: TourPackageFacilitiesProps) => {
                 id={`facilities-name-${index}`}
                 type="text"
                 value={facility.name}
-                onChange={(e) =>
-                  handleFacilityChange(index, e.target.value)
-                }
+                onChange={(e) => handleFacilityChange(index, e.target.value)}
               />
             </div>
             <br />
@@ -469,12 +616,24 @@ const TourPackageFacilities = (props: TourPackageFacilitiesProps) => {
         </button>
       </div>
     </div>
-  )
-}
+  );
+};
 
 // Tour Package Plan
 const TourPackagePlan = (props: TourPackagePlanProps) => {
-  const { tourPackagePlans, setTourPackagePlans, handleAddMorePlan, } = props
+  const { tourPackagePlans, setTourPackagePlans, handleAddMorePlan } = props;
+
+  const handleAddMorePlanLocation = (index: number, locationIndex: number) => {
+    const newPlans = [...tourPackagePlans];
+    newPlans[index].plan_location.push({
+      city: "",
+      order_day: 0,
+      location: "",
+      location_activity: "",
+    });
+    setTourPackagePlans(newPlans);
+  };
+
   return (
     <div className="admin-partner__fleet-card">
       <div className="admin-partner__fleet-card--header">
@@ -483,36 +642,33 @@ const TourPackagePlan = (props: TourPackagePlanProps) => {
       <div className="admin-partner__fleet-body--tour-package admin-partner__flex-container">
         {tourPackagePlans.map((plan, index) => (
           <div key={index}>
+            <h5>Plan {index + 1}</h5>
             <div className="admin-partner__fleet-body--tour-package">
               <div className="admin-partner__fleet-body-block">
-                <label htmlFor={`type-plan-${index}`}>
-                  Type Plan
-                </label>
+                <label htmlFor={`type-plan-${index}`}>Type Plan</label>
                 <input
                   type="text"
                   id={`type-plan-${index}`}
                   name={`type-plan-${index}`}
                   placeholder="Type 'A' etc..."
-                  value={plan.typePlan}
+                  value={plan.type_plan}
                   onChange={(e) => {
                     const newPlans = [...tourPackagePlans];
-                    newPlans[index].typePlan = e.target.value;
+                    newPlans[index].type_plan = e.target.value;
                     setTourPackagePlans(newPlans);
                   }}
                 />
               </div>
               <div className="admin-partner__fleet-body-block">
-                <label htmlFor={`plan-name-${index}`}>
-                  Plan Name
-                </label>
+                <label htmlFor={`plan-name-${index}`}>Plan Name</label>
                 <input
                   type="text"
                   id={`plan-name-${index}`}
                   name={`plan-name-${index}`}
-                  value={plan.planName}
+                  value={plan.plan_name}
                   onChange={(e) => {
                     const newPlans = [...tourPackagePlans];
-                    newPlans[index].planName = e.target.value;
+                    newPlans[index].plan_name = e.target.value;
                     setTourPackagePlans(newPlans);
                   }}
                 />
@@ -532,82 +688,111 @@ const TourPackagePlan = (props: TourPackagePlanProps) => {
                 />
               </div>
               <div className="admin-partner__fleet-body-block">
-                <label htmlFor={`total-day-${index}`}>
-                  Total Day
-                </label>
+                <label htmlFor={`total-day-${index}`}>Total Day</label>
                 <input
                   type="number"
                   id={`total-day-${index}`}
                   name={`total-day-${index}`}
-                  value={plan.totalDay}
+                  value={plan.total_day}
                   onChange={(e) => {
                     const newPlans = [...tourPackagePlans];
-                    newPlans[index].totalDay = parseInt(e.target.value);
-                    setTourPackagePlans(newPlans);
-                  }}
-                />
-              </div>
-              <div className="admin-partner__fleet-body-block">
-                <label htmlFor={`order-day-${index}`}>
-                  Order Day
-                </label>
-                <input
-                  type="text"
-                  id={`order-day-${index}`}
-                  name={`order-day-${index}`}
-                  value={plan.orderDay}
-                  onChange={(e) => {
-                    const newPlans = [...tourPackagePlans];
-                    newPlans[index].orderDay = e.target.value;
-                    setTourPackagePlans(newPlans);
-                  }}
-                />
-              </div>
-              <div className="admin-partner__fleet-body-block">
-                <label htmlFor={`city-${index}`}>City</label>
-                <input
-                  type="text"
-                  id={`city-${index}`}
-                  name={`city-${index}`}
-                  value={plan.city}
-                  onChange={(e) => {
-                    const newPlans = [...tourPackagePlans];
-                    newPlans[index].city = e.target.value;
+                    newPlans[index].total_day = parseInt(e.target.value);
                     setTourPackagePlans(newPlans);
                   }}
                 />
               </div>
             </div>
-            <div className="admin-partner__fleet-body-block">
-              <label htmlFor={`location-${index}`}>Location</label>
-              <input
-                type="text"
-                id={`location-${index}`}
-                name={`location-${index}`}
-                value={plan.location}
-                onChange={(e) => {
-                  const newPlans = [...tourPackagePlans];
-                  newPlans[index].location = e.target.value;
-                  setTourPackagePlans(newPlans);
-                }}
-              />
+            <br />
 
-              <label htmlFor={`location-${index}`}>
-                Location Activity
-              </label>
-              <textarea
-                id={`location-activity-${index}`}
-                name={`location-activity-${index}`}
-                value={plan.locationActivity}
-                rows={5}
-                onChange={(e) => {
-                  const newPlans = [...tourPackagePlans];
-                  newPlans[index].locationActivity = e.target.value;
-                  setTourPackagePlans(newPlans);
-                }}
-              />
-              <hr />
+            <div className="admin-partner__photos">
+              <div className="admin-partner__fleet-body-block">
+                {plan.plan_location.map((location, locationIndex) => (
+                  <div key={locationIndex}>
+                    <h6>
+                      Plan {index + 1} Location ({locationIndex + 1})
+                    </h6>{" "}
+                    <br />
+                    {/* Render input fields for plan location */}
+                    <label htmlFor={`order-day-${index}-${locationIndex}`}>
+                      Order Day
+                    </label>
+                    <input
+                      type="number"
+                      id={`order-day-${index}-${locationIndex}`}
+                      name={`order-day-${index}-${locationIndex}`}
+                      value={location.order_day}
+                      onChange={(e) => {
+                        const newPlans = [...tourPackagePlans];
+                        newPlans[index].plan_location[locationIndex].order_day =
+                          parseInt(e.target.value);
+                        setTourPackagePlans(newPlans);
+                      }}
+                    />
+                    <label htmlFor={`city-${index}-${locationIndex}`}>
+                      City
+                    </label>
+                    <input
+                      type="text"
+                      id={`city-${index}-${locationIndex}`}
+                      name={`city-${index}-${locationIndex}`}
+                      value={location.city}
+                      onChange={(e) => {
+                        const newPlans = [...tourPackagePlans];
+                        newPlans[index].plan_location[locationIndex].city =
+                          e.target.value;
+                        setTourPackagePlans(newPlans);
+                      }}
+                    />
+                    <label htmlFor={`location-${index}-${locationIndex}`}>
+                      Location
+                    </label>
+                    <input
+                      type="text"
+                      id={`location-${index}-${locationIndex}`}
+                      name={`location-${index}-${locationIndex}`}
+                      value={location.location}
+                      onChange={(e) => {
+                        const newPlans = [...tourPackagePlans];
+                        newPlans[index].plan_location[locationIndex].location =
+                          e.target.value;
+                        setTourPackagePlans(newPlans);
+                      }}
+                    />
+                    <label
+                      htmlFor={`location-activity-${index}-${locationIndex}`}
+                    >
+                      Location Activity
+                    </label>
+                    <textarea
+                      rows={5}
+                      id={`location-activity-${index}-${locationIndex}`}
+                      name={`location-activity-${index}-${locationIndex}`}
+                      value={location.location_activity}
+                      onChange={(e) => {
+                        const newPlans = [...tourPackagePlans];
+                        newPlans[index].plan_location[
+                          locationIndex
+                        ].location_activity = e.target.value;
+                        setTourPackagePlans(newPlans);
+                      }}
+                    />
+                    <hr />
+                  </div>
+                ))}
+                <button
+                  type="button"
+                  className="btn btn-sm btn-success"
+                  onClick={() =>
+                    handleAddMorePlanLocation(index, plan.plan_location.length)
+                  }
+                >
+                  Add More Plan Location
+                </button>
+                <hr />
+                <br />
+              </div>
             </div>
+            <br />
           </div>
         ))}
         <button
@@ -619,5 +804,5 @@ const TourPackagePlan = (props: TourPackagePlanProps) => {
         </button>
       </div>
     </div>
-  )
-}
+  );
+};
