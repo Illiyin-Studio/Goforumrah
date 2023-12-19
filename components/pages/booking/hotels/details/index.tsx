@@ -282,7 +282,7 @@ const BookingDetails = (props: IProps) => {
           />
           <GuestSection handleInputChange={handleInputChange} handleSelectChange={handleSelectChange} handleCheckboxGuestIdentityChange={handleCheckboxGuestIdentityChange} formData={formData} />
           <SpecialRequestSection handleTextareaChange={handleTextareaChange} handleSpecialRequestChange={handleSpecialRequestChange} formData={formData} />
-          <AdditionalServiceSection formData={formData} />
+          {/* <AdditionalServiceSection formData={formData} /> */}
           <AggreementSection agreementChecked={agreementChecked} handleAgreementChange={handleAgreementChange} />
           <FooterSection agreementChecked={agreementChecked} handleSubmit={handleSubmit} {...props} />
         </form>
