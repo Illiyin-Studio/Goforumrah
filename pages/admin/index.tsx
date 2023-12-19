@@ -523,8 +523,8 @@ const DashboardContent = () => {
                       </p>
                       <div
                         className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.earning_summary_percentage >= 0
-                            ? "--up"
-                            : "--down"
+                          ? "--up"
+                          : "--down"
                           }`}
                       >
                         <p>{bookingOverview?.earning_summary_percentage}%</p>
@@ -558,8 +558,8 @@ const DashboardContent = () => {
                       </p>
                       <div
                         className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.total_booking_percentage >= 0
-                            ? "--up"
-                            : "--down"
+                          ? "--up"
+                          : "--down"
                           }`}
                       >
                         <p>{bookingOverview?.total_booking_percentage}%</p>
@@ -593,8 +593,8 @@ const DashboardContent = () => {
                       </p>
                       <div
                         className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.active_user_percentage >= 0
-                            ? "--up"
-                            : "--down"
+                          ? "--up"
+                          : "--down"
                           }`}
                       >
                         <p>{bookingOverview?.active_user_percentage}%</p>
@@ -637,8 +637,8 @@ const DashboardContent = () => {
                       </p>
                       <div
                         className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.earning_summary_percentage >= 0
-                            ? "--up"
-                            : "--down"
+                          ? "--up"
+                          : "--down"
                           }`}
                       >
                         <p>{bookingOverview?.earning_summary_percentage}%</p>
@@ -672,8 +672,8 @@ const DashboardContent = () => {
                       </p>
                       <div
                         className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.total_booking_percentage >= 0
-                            ? "--up"
-                            : "--down"
+                          ? "--up"
+                          : "--down"
                           }`}
                       >
                         <p>{bookingOverview?.total_booking_percentage}%</p>
@@ -707,8 +707,8 @@ const DashboardContent = () => {
                       </p>
                       <div
                         className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.active_user_percentage >= 0
-                            ? "--up"
-                            : "--down"
+                          ? "--up"
+                          : "--down"
                           }`}
                       >
                         <p>{bookingOverview?.active_user_percentage}%</p>
@@ -751,8 +751,8 @@ const DashboardContent = () => {
                       </p>
                       <div
                         className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.earning_summary_percentage >= 0
-                            ? "--up"
-                            : "--down"
+                          ? "--up"
+                          : "--down"
                           }`}
                       >
                         <p>{bookingOverview?.earning_summary_percentage}%</p>
@@ -786,8 +786,8 @@ const DashboardContent = () => {
                       </p>
                       <div
                         className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.total_booking_percentage >= 0
-                            ? "--up"
-                            : "--down"
+                          ? "--up"
+                          : "--down"
                           }`}
                       >
                         <p>{bookingOverview?.total_booking_percentage}%</p>
@@ -821,8 +821,8 @@ const DashboardContent = () => {
                       </p>
                       <div
                         className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.active_user_percentage >= 0
-                            ? "--up"
-                            : "--down"
+                          ? "--up"
+                          : "--down"
                           }`}
                       >
                         <p>{bookingOverview?.active_user_percentage}%</p>
@@ -865,8 +865,8 @@ const DashboardContent = () => {
                       </p>
                       <div
                         className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.earning_summary_percentage >= 0
-                            ? "--up"
-                            : "--down"
+                          ? "--up"
+                          : "--down"
                           }`}
                       >
                         <p>{bookingOverview?.earning_summary_percentage}%</p>
@@ -900,8 +900,8 @@ const DashboardContent = () => {
                       </p>
                       <div
                         className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.total_booking_percentage >= 0
-                            ? "--up"
-                            : "--down"
+                          ? "--up"
+                          : "--down"
                           }`}
                       >
                         <p>{bookingOverview?.total_booking_percentage}%</p>
@@ -935,8 +935,8 @@ const DashboardContent = () => {
                       </p>
                       <div
                         className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.active_user_percentage >= 0
-                            ? "--up"
-                            : "--down"
+                          ? "--up"
+                          : "--down"
                           }`}
                       >
                         <p>{bookingOverview?.active_user_percentage}%</p>
@@ -1353,47 +1353,7 @@ const DashboardTable = () => {
       address: "Makkah, Saudi Arab",
       status: "paid",
       total: "$120.00",
-    },
-    {
-      id: "11045211312",
-      date: "7/Sept/2022",
-      name: "John Doe",
-      address: "Makkah, Saudi Arab",
-      status: "paid",
-      total: "$120.00",
-    },
-    {
-      id: "11045211312",
-      date: "7/Sept/2022",
-      name: "John Doe",
-      address: "Makkah, Saudi Arab",
-      status: "paid",
-      total: "$120.00",
-    },
-    {
-      id: "11045211312",
-      date: "7/Sept/2022",
-      name: "John Doe",
-      address: "Makkah, Saudi Arab",
-      status: "paid",
-      total: "$120.00",
-    },
-    {
-      id: "11045211312",
-      date: "7/Sept/2022",
-      name: "John Doe",
-      address: "Makkah, Saudi Arab",
-      status: "paid",
-      total: "$120.00",
-    },
-    {
-      id: "11045211312",
-      date: "7/Sept/2022",
-      name: "John Doe",
-      address: "Makkah, Saudi Arab",
-      status: "paid",
-      total: "$120.00",
-    },
+    }
   ];
   const [latestBooking, setLatestBooking] = useState(null);
   const [loadingLatestBooking, setLoadingLatestBooking] = useState(false);
@@ -1465,9 +1425,34 @@ const DashboardTable = () => {
                   </td>
                   <td>$ {d.total_price}</td>
                   <td>
-                    <Link href="#" className="dashboard__data-link">
-                      See Details
-                    </Link>
+                    {d.booking_type === 'hotel' &&
+                      <Link
+                        href={`/admin/booking/hotel/detail?id=${d.order_id}`}
+                        className="dashboard__data-link">
+                        See Details
+                      </Link>
+                    }
+                    {d.booking_type === 'car' &&
+                      <Link
+                        href={`/admin/booking/car/${d.order_id}`}
+                        className="dashboard__data-link">
+                        See Details
+                      </Link>
+                    }
+                    {d.booking_type === 'flight' &&
+                      <Link
+                        href={`/admin/booking/flight/${d.order_id}`}
+                        className="dashboard__data-link">
+                        See Details
+                      </Link>
+                    }
+                    {d.booking_type === 'tour' &&
+                      <Link
+                        href={`/admin/booking/tour-booking/${d.order_id}`}
+                        className="dashboard__data-link">
+                        See Details
+                      </Link>
+                    }
                   </td>
                 </tr>
               ))}

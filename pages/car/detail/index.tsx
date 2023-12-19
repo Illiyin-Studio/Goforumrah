@@ -17,55 +17,55 @@ import LoadingOverlay from '@/components/loadingOverlay'
 
 
 interface DetailProps {
-  car: any
+  data: any
 }
 const CarDetails = (props: DetailProps) => {
   const router = useRouter();
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  // const [data, setData] = useState(null);
+  // const [loading, setLoading] = useState(true);
+  // const [error, setError] = useState(null);
   const { id: id_car_business_fleet, checkin, checkout } = router.query;
   console.log("id_car_business_fleet : ", id_car_business_fleet);
   console.log("checkin : ", checkin);
   console.log("checkout : ", checkout);
-  const { car } = props;
-  console.log("Car", car);
+  const { data } = props;
+  // console.log("Car", car);
 
-  const fetchData = async () => {
+  // const fetchData = async () => {
 
-    const payload = {
-      id_car_business_fleet: id_car_business_fleet,
-      pickup_date_time: checkin,
-      dropoff_date_time: checkout,
-    };
-    try {
-      const { status, data, ok, error } = await callAPI('/car-business-booking/car-details', 'POST', payload, true);
-      console.log(status, data, ok, error);
-      setData(data)
-      setLoading(false)
-    } catch (error) {
-      return {
-        notFound: true,
-      };
-    }
-  }
+  //   const payload = {
+  //     id_car_business_fleet: id_car_business_fleet,
+  //     pickup_date_time: checkin,
+  //     dropoff_date_time: checkout,
+  //   };
+  //   try {
+  //     const { status, data, ok, error } = await callAPI('/car-business-booking/car-details', 'POST', payload);
+  //     console.log(status, data, ok, error);
+  //     setData(data)
+  //     setLoading(false)
+  //   } catch (error) {
+  //     return {
+  //       notFound: true,
+  //     };
+  //   }
+  // }
 
-  useEffect(() => {
-    if (data) return
-    fetchData();
-  }, []); // Trigger the fetch when the currentPage changes
+  // useEffect(() => {
+  //   if (data) return
+  //   fetchData();
+  // }, []); // Trigger the fetch when the currentPage changes
 
 
 
-  if (loading) {
-    return <LoadingOverlay />
-  }
+  // if (loading) {
+  //   return <LoadingOverlay />
+  // }
 
-  if (error) {
-    return {
-      notFound: true,
-    }
-  }
+  // if (error) {
+  //   return {
+  //     notFound: true,
+  //   }
+  // }
 
   console.log("data : ", data);
   return (
@@ -114,16 +114,18 @@ const CarBreadCrumb = (data: any) => {
   )
 }
 
-const CarDetailBrand = (data: any) => {
+const CarDetailBrand = (props) => {
+  const { data } = props;
+  console.log("Car Detail Brand : ", data)
   return (
     <div id='#Details'>
       <div className="hotel-details__brand">
-        <BlurPlaceholderImage src={data?.data?.car_company?.profile_icon ? data?.data?.car_company?.profile_icon : Images.Placeholder} className="hotel-details__brand-logo" alt="Trending City" width={60} height={60} />
+        <BlurPlaceholderImage src={data?.car_company?.profile_icon ? data?.car_company?.profile_icon : Images.Placeholder} className="hotel-details__brand-logo" alt="Trending City" width={60} height={60} />
         <div className="hotel-details__brand-content">
-          <h5>{data?.data?.car_company?.name}</h5>
+          <h5>{data?.car_company?.name}</h5>
           <div className="hotel-details__brand-rating">
             <SVGIcon src={Icons.Star} width={20} height={20} color="#EECA32" />
-            <div className="hotel-details__brand-chips">{data?.data?.car_company?.rating}</div>
+            <div className="hotel-details__brand-chips">{data?.car_company?.rating}</div>
           </div>
         </div>
       </div>
@@ -771,20 +773,20 @@ export async function getServerSideProps(context) {
   const checkout = isCheckoutValid ? check_out : defaultCheckout;
 
   const payload = {
-    id_car_business_fleet: id_car_business_fleet,
+    id_car_business_fleet,
     pickup_date_time: checkin,
-    dropoff_date_time: checkout,
+    dropoff_date_time: checkout
   };
 
   console.log("payload for car detail : ", payload);
 
-  const { status, data, ok, error } = await callAPI('/car-business-booking/car-details', 'POST', payload, true);
-  console.log(status, data, ok, error);
+  const { status, data, ok, error } = await callAPI('/car-business-booking/car-details', 'POST', payload);
+  console.log("Result Fetch : ", status, data, ok, error);
 
   if (ok) {
     return {
       props: {
-        car: {
+        data: {
           ...data,
           check_in: checkin,
           check_out: checkout,
@@ -793,8 +795,8 @@ export async function getServerSideProps(context) {
     };
   } else {
     return {
-      props: {},
-      // notFound: true,
+      // props: {},
+      notFound: true,
     };
   }
 }
