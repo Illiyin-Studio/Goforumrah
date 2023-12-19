@@ -1371,6 +1371,19 @@
     }
   }
 }
+.booking-error-banner{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: toRem(24);
+  border-radius: toRem(12);
+  border: 1px solid $danger-border;
+  background-color: $danger-main;
+  color: $white;
+}
+.booking-hotel__confirmation-image{
+  object-fit: cover;
+}
 
 @media screen {
   #bookingHotelInvoice,

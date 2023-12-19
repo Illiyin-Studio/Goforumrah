@@ -14,52 +14,42 @@ import BookingBookTransfer from '@/components/pages/booking/book-transfer'
 import BookingTourPackage from '@/components/pages/booking/tour'
 import { getSession, useSession } from "next-auth/react"
 import LoadingOverlay from '@/components/loadingOverlay/index'
+import BookingHeader from '@/components/pages/booking/header'
+import BookingPayment from '@/components/pages/booking/hotels/payment'
 
-interface IProps {
+
+// Retrieve Data from APIs
+export async function getServerSideProps(context) {
+  const idHotelBooking = context.params?.idHotelBooking;
+  return {
+    props: {
+      idHotelBooking,
+    },
+  };
 }
 
+interface IProps {
+  idHotelBooking: any
+}
 const Booking = (props: IProps) => {
   const router = useRouter();
   const service = Services.Hotel
   const session = useSession();
 
-  //Retrive Data from API
+  const { idHotelBooking } = props;
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const { id, checkin, checkout } = router.query;
-  console.log("Router Query : ", id, checkin, checkout);
 
-  if (session.status === "unauthenticated") {
-    router.push(`/hotel/detail?id=${id}&checkin=${checkin}&checkout=${checkout}&status=unauthenticated`);
-  }
 
   useEffect(() => {
     const fetchDataHotel = async () => {
-
-      const isCheckinValid = moment(checkin, 'YYYY-MM-DD', true).isValid();
-      const isCheckoutValid = moment(checkout, 'YYYY-MM-DD', true).isValid();
-
-      if (!isCheckinValid || !isCheckoutValid) {
-        return {
-          notFound: true,
-        };
-      }
-
-      const payload = {
-        id_hotel: id,
-        check_in: checkin.toString(),
-        check_out: checkout.toString()
-      }
-
       try {
-        const { status, data, ok, error } = await callAPI('/hotel/detail', 'POST', payload)
-        const updatedData = {
-          ...data,
-          checkin,
-          checkout
-        };
-        setData(updatedData);
+        const { status, data, ok, error } = await callAPI('/hotel-booking/detail', 'POST', {id_hotel_booking: idHotelBooking}, true)
+        if(data?.status !== 0){
+          router.push(`/booking/hotel/${data?.id_hotel}/${data?.id_hotel_booking}/complete`);
+        }
+        setData(data);
         setLoading(false);
       } catch (error) {
         setError(error);
@@ -83,12 +73,28 @@ const Booking = (props: IProps) => {
     }
   }
 
+  if (session.status === "unauthenticated") {
+    router.push(`/hotel/detail?id=${data?.id_hotel}&checkin=${data?.checkin}&checkout=${data?.checkout}&status=unauthenticated`);
+  }
+
+  const handlePreviousStep = () => {
+    router.back();
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }
+
+  console.log("data fetched on booking payment hotel : ", data)
+
   return (
-    <Layout>
-      <Navbar showCurrency={true} selectedServiceTab={service} />
-      <BookingHotel data={data} />
-      <Footer />
-    </Layout>
+    <>
+      <Layout>
+        <Navbar showCurrency={true} selectedServiceTab={service} />
+          <main className="booking-hotel booking-flight">
+            <BookingHeader current={'payment'} handlePreviousStep={handlePreviousStep} />
+            <BookingPayment data={data} />
+          </main>
+        <Footer />
+      </Layout>
+    </>
   )
 }
 

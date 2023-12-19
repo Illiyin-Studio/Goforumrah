@@ -12,10 +12,10 @@ import { Stripe, loadStripe } from '@stripe/stripe-js'
 import { GetServerSideProps } from 'next'
 
 interface IProps {
-  handleNextStep: () => void
+  handleNextStep?: () => void
   data: any;
-  bookingDetailData: any;
-  onDataPaymentSubmit: (formData: any) => void; // Add this prop for the callback function
+  bookingDetailData?: any;
+  onDataPaymentSubmit?: (formData: any) => void; // Add this prop for the callback function
 }
 interface formProps {
   formData: {
@@ -38,8 +38,10 @@ interface handleSubmitProps {
 }
 
 const BookingPayment = (props: IProps) => {
+  const data = props;
+  console.log("data BookingPayment index : ", data)
   //! I don't know with this price, get it from FooterSection. The hotel layout is wrong, need to update the flow
-  const price = props?.data?.hotel_layout?.[0]?.price || 0
+  const price = data?.data?.hotel_layout?.price;
 
   const { data: session, status } = useSession();
   const [dataPaymentUser, setDataPaymentUser] = useState(null);
@@ -169,7 +171,7 @@ const BookingPayment = (props: IProps) => {
     <>
       {loading && <LoadingOverlay />}
       {error && <LoadingOverlay title='An Error Occured' subtitle={error || 'Unknown error'} />}
-      <Countdown />
+      <Countdown data={data.data}/>
       <div className="container">
         <div className="booking-hotel__wrapper">
           <div className="booking-hotel__inner">
@@ -186,21 +188,34 @@ const BookingPayment = (props: IProps) => {
               />
             )}
           </div>
-          <HotelBookingSummary data={props.data} />
+          <HotelBookingSummary data={data.data} />
         </div>
       </div>
     </>
   )
 }
 
-const Countdown = () => {
+const Countdown = (props) => {
+  // console.log('Countdown : ', props.data);
+
+  const calculateRemainingTime = () => {
+    const createdAtTimestamp = new Date(props.data.created_at).getTime();
+    const currentTime = new Date().getTime();
+    const timeDifferenceInSeconds = Math.floor((currentTime - createdAtTimestamp) / 1000);
+
+    // Set a limit for the countdown (e.g., 24 hours)
+    const maxCountdown = 24 * 60 * 60;
+
+    return Math.max(maxCountdown - timeDifferenceInSeconds, 0);
+  };
+
   // Create a state variable for the remaining time (in seconds)
-  const [remainingTime, setRemainingTime] = useState(24 * 60 * 60);
+  const [remainingTime, setRemainingTime] = useState(calculateRemainingTime);
 
   // Update the countdown every second
   useEffect(() => {
     const timer = setInterval(() => {
-      setRemainingTime((prevTime) => prevTime - 1);
+      setRemainingTime((prevTime) => Math.max(prevTime - 1, 0));
     }, 1000);
 
     // Clear the interval when the component unmounts
@@ -208,7 +223,6 @@ const Countdown = () => {
       clearInterval(timer);
     };
   }, []);
-
   return (
     <div className="booking-hotel__timer">
       <div className="container">
