@@ -296,22 +296,10 @@ const SearchFlights = () => {
     return isFilteredStops && isFilteredDuration && isFilteredCarriers
   }).sort((a, b) => {
     if (sortBy === 'cheapest') {
-      if (a?.price?.amount < b?.price?.amount) {
-        return -1
-      }
-      if (a?.price?.amount > b?.price?.amount) {
-        return 1
-      }
-      return 0
+      return (a?.price?.amount || 0) - (b?.price?.amount)
     }
     if (sortBy === 'fastest') {
-      if ((a?.firstLegDurationInMinutes + a?.secondLegDurationInMinutes) < (b?.firstLegDurationInMinutes + b?.secondLegDurationInMinutes)) {
-        return -1
-      }
-      if ((a?.firstLegDurationInMinutes + a?.secondLegDurationInMinutes) > (b?.firstLegDurationInMinutes + b?.secondLegDurationInMinutes)) {
-        return 1
-      }
-      return 0
+      return (a?.firstLegDurationInMinutes + a?.secondLegDurationInMinutes) - (b?.firstLegDurationInMinutes + b?.secondLegDurationInMinutes)
     }
     return 0
   })
