@@ -44,8 +44,9 @@ export default function GuestReviewBusiness({ propertyHotel }) {
     "percentage_1_star": 0
   })
 
-  const { data: session, status } = useSession()
-  const id_hotel = (status === 'authenticated' || session) ? Number(session.user.id) : null;
+  const lastIndex = propertyHotel.length - 1;
+  const dataHotel = propertyHotel[lastIndex];
+  const id_hotel = dataHotel?.id_hotel;
 
   useEffect(() => {
     if (id_hotel === null) return
