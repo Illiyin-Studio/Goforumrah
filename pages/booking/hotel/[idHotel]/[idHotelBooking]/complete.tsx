@@ -94,7 +94,7 @@ const Booking = (props: IProps) => {
       <Layout>
         <Navbar showCurrency={true} selectedServiceTab={service} />
           <main className="booking-hotel booking-flight">
-            <BookingHeader current={'payment'} handlePreviousStep={handlePreviousStep} />
+            <BookingHeader current={'confirmation'} handlePreviousStep={handlePreviousStep} />
             <BookingConfirmation data={data} />
           </main>
         <Footer />
