@@ -241,30 +241,26 @@ export default function NewPackageForm() {
 
         // After store photos, store the plans and retrieve id_tour_package from API response (Waiting change from API)
 
-        // const plansArrayOnly = tourPackagePlans.map((plan) => ({
-        //   type_plan: plan.type_plan,
-        //   plan_name: plan.plan_name,
-        //   price: plan.price,
-        //   total_day: plan.total_day,
-        // }));
+        const plansArray = tourPackagePlans.map((plan) => ({
+          type_plan: plan.type_plan,
+          plan_name: plan.plan_name,
+          price: plan.price,
+          total_day: plan.total_day,
+          plan_location: plan.plan_location.map((location) => ({
+            city: location.city,
+            order_day: location.order_day,
+            location: location.location,
+            location_activity: location.location_activity,
+          })),
+        }));
 
-        // const plansArray = plansArrayOnly.map((plan) => ({
-        //   ...plan,
-        //   plan_location: plan.plan_location.map((location) => ({
-        //     city: location.city,
-        //     order_day: location.order_day,
-        //     location: location.location,
-        //     location_activity: location.location_activity,
-        //   })),
-        // }));
+        // Temporary
+        const payloadPlans = {
+          id_tour_package: idTourPackage, // Blocking
+          tour_plan: plansArray,
+        };
 
-        // // Temporary
-        // const payloadPlans = {
-        //   id_tour_package: idTourPackage, // Blocking
-        //   plans: plansArray,
-        // };
-
-        // console.log("Payload Plans: ", payloadPlans);
+        console.log("Payload Plans: ", payloadPlans);
 
         // const {
         //   ok: plansOk,
@@ -283,7 +279,6 @@ export default function NewPackageForm() {
         // } else {
         //   console.error("Failed to store plans data:", plansError);
         // }
-
 
       } else {
         console.error("Failed to store tour package data:", tourPackageError);
