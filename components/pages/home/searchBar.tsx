@@ -131,6 +131,15 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
     return () => clearTimeout(delayDebounceFn)
   }, [search])
 
+  const handleDateChange = (newDateRange: Range) => {
+    // Checking jika the new check-out date is before the check-in date
+    if (newDateRange.endDate.getTime() < newDateRange.startDate.getTime()) {
+      console.error("Check-out date cannot be before the check-in date");
+      return;
+    }
+    // Jika check-out date valid, update state
+    setDateRange(newDateRange);
+  };
 
   console.log(search)
 
@@ -232,7 +241,7 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
             direction="horizontal"
             ranges={[dateRange]}
             minDate={moment().toDate()}
-            onChange={item => setDateRange(item.selection)}
+            onChange={(item) => handleDateChange(item.selection)}
           />
         </DropdownMenu>
       </div>
