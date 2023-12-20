@@ -117,11 +117,13 @@ export default function BookingHotel() {
 
   useEffect(() => {
     if (!data.length) return
+    console.log(data);
 
-    setStatusOptions(data.map(item => item?.TripDetailsResult?.TravelItinerary?.BookingStatus).filter((value, index, array) => array.indexOf(value) === index))
+
+    setStatusOptions(data.map(item => item?.TripDetailsResult?.TravelItinerary?.BookingStatus).filter((value) => value !== undefined).filter((value, index, array) => array.indexOf(value) === index))
   }, [data])
 
-  const filteredData = data.filter(item => {
+  const filteredData = data.filter((item) => item !== null).filter(item => {
     const isFilteredTabs = !!(selectedTab === 'All' ? true : (item?.TripDetailsResult?.TravelItinerary?.BookingStatus === selectedTab))
 
     const isSearch = search ? (item?.name?.toLowerCase().includes(search.toLowerCase()) || item?.originName?.toLowerCase().includes(search.toLowerCase()) || item?.originKey?.toLowerCase().includes(search.toLowerCase()) || item?.returnOriginName?.toLowerCase().includes(search.toLowerCase()) || item?.returnOriginKey?.toLowerCase().includes(search.toLowerCase())) : true
@@ -130,6 +132,8 @@ export default function BookingHotel() {
   })
 
   const pageCounts = Math.ceil(filteredData.length / itemsPerPage)
+
+
 
 
   return (
