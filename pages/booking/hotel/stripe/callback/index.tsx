@@ -1,7 +1,8 @@
 import LoadingOverlay from '@/components/loadingOverlay'
 import { callAPI } from '@/lib/axiosHelper'
-import { PaymentIntent, StripePaymentElementOptions } from '@stripe/stripe-js'
+import { authOptions } from '@/pages/api/auth/[...nextauth]'
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next'
+import { getServerSession } from 'next-auth'
 import { useRouter } from 'next/router'
 import React, { useEffect, useState } from 'react'
 
@@ -9,23 +10,30 @@ export const getServerSideProps: GetServerSideProps<{
   hotelID: number
   hotelBookingID: number
   paymentIntent: string
-  status: string
+  redirectStatus: string
 }> = async (context) => {
-  // console.log({ test: context.query });
+  const session = await getServerSession(context.req, context.res, authOptions)
 
-  const paymentIntent = context.query?.payment_intent as string
-  const redirectStatus = context.query?.redirect_status as string
+  if (!session?.user) return { notFound: true }
 
-  const { ok, data, status, error } = await callAPI('/hotel-booking/details', 'POST', { payment_intent: paymentIntent })
+  const paymentIntent = (context.query?.payment_intent || '') as string
+  const redirectStatus = (context.query?.redirect_status || '') as string
 
-  // console.log({ ok, data, status, error });
-  if (ok && data?.id_hotel_booking && data?.id_hotel) {
-    return {
-      props: {
-        hotelID: data.id_hotel,
-        hotelBookingID: data.id_hotel_booking,
-        paymentIntent: paymentIntent,
-        status: redirectStatus
+  if (!paymentIntent || !redirectStatus) return { notFound: true }
+
+  const { ok, data, status, error } = await callAPI('/hotel-booking/detail', 'POST', { payment_intent: paymentIntent }, true, session.user.accessToken)
+
+  if (ok) {
+    if ([2, 3, 4].includes(data?.status)) return { notFound: true }
+
+    if (data?.id_hotel_booking && data?.id_hotel) {
+      return {
+        props: {
+          hotelID: data.id_hotel,
+          hotelBookingID: data.id_hotel_booking,
+          paymentIntent,
+          redirectStatus
+        }
       }
     }
   }
@@ -40,7 +48,7 @@ export default function Page({
   hotelID,
   hotelBookingID,
   paymentIntent,
-  status
+  redirectStatus
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const router = useRouter()
   const [error, setError] = useState<string>('')
@@ -51,7 +59,7 @@ export default function Page({
         id_hotel_booking: hotelBookingID
       }
 
-      if (status === 'succeeded') {
+      if (redirectStatus === 'succeeded') {
         const { ok } = await callAPI('/hotel-booking/confirm', 'POST', payload, true)
 
         if (!ok) {
@@ -59,7 +67,7 @@ export default function Page({
         }
 
         router.replace(`/booking/hotel/${hotelID}/${hotelBookingID}/complete`)
-      } else if (status === 'processing') {
+      } else if (redirectStatus === 'processing') {
         // Processing the order
       } else {
         const { ok } = await callAPI('/hotel-booking/cancel', 'POST', payload, true)
