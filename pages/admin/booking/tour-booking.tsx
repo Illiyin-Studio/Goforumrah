@@ -55,7 +55,7 @@ export default function PartnerHotel() {
     ]);
 
     // console.log(`dataAll: `, dataAll.data.data)
-    // console.log(`dataOnGoing: `, dataOnGoing.data.data)
+    console.log(`dataOnGoing: `, dataOnGoing.data.data)
     
     setTabs({
       'All': dataAll.data.data,
@@ -182,7 +182,7 @@ export default function PartnerHotel() {
                         <th>Tour Package</th>
                         <th>Country</th>
                         <th>Quantity</th>
-                        <th>Package type</th>
+                        <th className="admin-booking__table-list--center">Package Type</th>
                         <th>Date </th>
                         <th className="admin-partner__table-list--center">
                           Status
@@ -345,7 +345,7 @@ interface PartnerListProps {
   total_day: string;
   type_plan: string;
   start_date: string;
-  booking_status: number;
+  status: number;
   linkURL: string;
 }
 const PartnerList = (props: PartnerListProps) => {
@@ -357,7 +357,7 @@ const PartnerList = (props: PartnerListProps) => {
     total_day,
     type_plan,
     start_date,
-    booking_status,
+    status,
     linkURL,
   } = props;
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false);
@@ -393,17 +393,17 @@ const PartnerList = (props: PartnerListProps) => {
         </div>
       </td>
       <td>
-        {booking_status === 1 && (
+        {status === 0 && (
           <div className="admin-partner__table-status admin-partner__table-status--ongoing">
-            On Going
+            Ongoing
           </div>
         )}
-        {booking_status === 2 && (
+        {status === 1 && (
           <div className="admin-partner__table-status admin-partner__table-status--paid">
             Completed
           </div>
         )}
-        {booking_status === 3 && (
+        {status === 2 && (
           <div className="admin-partner__table-status admin-partner__table-status--canceled">
             Canceled
           </div>
