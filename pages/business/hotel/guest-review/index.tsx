@@ -44,9 +44,8 @@ export default function GuestReviewBusiness({ propertyHotel }) {
     "percentage_1_star": 0
   })
 
-  const lastIndex = propertyHotel.length - 1;
-  const dataHotel = propertyHotel[lastIndex];
-  const id_hotel = dataHotel?.id_hotel;
+  const firstData = propertyHotel[0];
+  const id_hotel = firstData?.id_hotel;
 
   useEffect(() => {
     if (id_hotel === null) return
