@@ -21,15 +21,19 @@ import BookingPayment from '@/components/pages/booking/hotels/payment'
 // Retrieve Data from APIs
 export async function getServerSideProps(context) {
   const idHotelBooking = context.params?.idHotelBooking;
+  const resolvedUrl = context?.resolvedUrl || '/'
+
   return {
     props: {
       idHotelBooking,
+      resolvedUrl
     },
   };
 }
 
 interface IProps {
   idHotelBooking: any
+  resolvedUrl: string
 }
 const Booking = (props: IProps) => {
   const router = useRouter();
@@ -45,8 +49,8 @@ const Booking = (props: IProps) => {
   useEffect(() => {
     const fetchDataHotel = async () => {
       try {
-        const { status, data, ok, error } = await callAPI('/hotel-booking/detail', 'POST', {id_hotel_booking: idHotelBooking}, true)
-        if(data?.status !== 0){
+        const { status, data, ok, error } = await callAPI('/hotel-booking/detail', 'POST', { id_hotel_booking: idHotelBooking }, true)
+        if (data?.status !== 0) {
           router.push(`/booking/hotel/${data?.id_hotel}/${data?.id_hotel_booking}/complete`);
         }
         setData(data);
@@ -88,10 +92,10 @@ const Booking = (props: IProps) => {
     <>
       <Layout>
         <Navbar showCurrency={true} selectedServiceTab={service} />
-          <main className="booking-hotel booking-flight">
-            <BookingHeader current={'payment'} handlePreviousStep={handlePreviousStep} />
-            <BookingPayment data={data} />
-          </main>
+        <main className="booking-hotel booking-flight">
+          <BookingHeader current={'payment'} handlePreviousStep={handlePreviousStep} />
+          <BookingPayment data={data} resolvedUrl={props.resolvedUrl} />
+        </main>
         <Footer />
       </Layout>
     </>

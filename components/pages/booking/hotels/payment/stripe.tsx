@@ -11,6 +11,7 @@ interface Props {
   stripe: Stripe
   clientSecret: string
   price: number
+  currentURL: string
   onError: (error: string) => void
   onSuccess: () => void
 }
@@ -35,7 +36,7 @@ export default function StripePaymentElements(props: Props) {
   )
 };
 
-const CheckoutForm = ({ hotelBookingID, price, onError, onSuccess }: Props) => {
+const CheckoutForm = ({ hotelBookingID, price, currentURL, onError, onSuccess }: Props) => {
   const options: StripePaymentElementOptions = {
     fields: {
       billingDetails: {
@@ -71,9 +72,6 @@ const CheckoutForm = ({ hotelBookingID, price, onError, onSuccess }: Props) => {
       //`Elements` instance that was used to create the Payment Element
       elements,
       confirmParams: {
-        // TODO: Create a new page that will receive a payment confirmation and store the data to the API
-        // Temporary redirect to user booking page
-        // return_url: origin + '/user',
         return_url: origin + '/booking/hotel/stripe/callback',
         payment_method_data: {
           billing_details: {
@@ -92,32 +90,37 @@ const CheckoutForm = ({ hotelBookingID, price, onError, onSuccess }: Props) => {
       // methods like iDEAL, your customer will be redirected to an intermediate
       // site first to authorize the payment, then redirected to the `return_url`.
 
-      // TODO: Update payment status
-      if (result.paymentIntent.status === 'succeeded') {
-        const payload = {
-          id_hotel_booking: hotelBookingID
+      const { ok } = await callAPI('/hotel-booking/payment', 'POST', { id_hotel_booking: hotelBookingID, payment_intent: result.paymentIntent.id }, true)
+
+      if (ok) {
+        if (result.paymentIntent.status === 'succeeded') {
+          const payload = {
+            id_hotel_booking: hotelBookingID
+          }
+
+          const { ok } = await callAPI('/hotel-booking/confirm', 'POST', payload, true)
+
+          if (!ok) {
+            onError('Stripe succeeded but failed to update booking status on our server');
+          }
+        } else if (result.paymentIntent.status === 'processing') {
+          // Processing the order
+        } else {
+          const payload = {
+            id_hotel_booking: hotelBookingID
+          }
+
+          const { ok } = await callAPI('/hotel-booking/cancel', 'POST', payload, true)
+
+          if (!ok) {
+            onError('Stripe canceled but failed to update booking status on our server');
+          }
         }
 
-        const { ok } = await callAPI('/hotel-booking/confirm', 'POST', payload, true)
-
-        if (!ok) {
-          onError('Stripe success but failed to update booking status on our server');
-        }
-      } else if (result.paymentIntent.status === 'processing') {
-        // Processing the order
+        onSuccess()
       } else {
-        const payload = {
-          id_hotel_booking: hotelBookingID
-        }
-
-        const { ok } = await callAPI('/hotel-booking/cancel', 'POST', payload, true)
-
-        if (!ok) {
-          onError('Stripe canceled but failed to update booking status on our server');
-        }
+        onError('Failed to update booking status on our server');
       }
-
-      onSuccess()
     }
 
     setLoading(false)

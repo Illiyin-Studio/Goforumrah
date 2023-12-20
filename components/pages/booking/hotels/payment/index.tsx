@@ -10,12 +10,11 @@ import LoadingOverlay from '@/components/loadingOverlay/index'
 import StripePaymentElements from './stripe'
 import { Stripe, loadStripe } from '@stripe/stripe-js'
 import { GetServerSideProps } from 'next'
+import { useRouter } from 'next/router'
 
 interface IProps {
-  handleNextStep?: () => void
-  data: any;
-  bookingDetailData?: any;
-  onDataPaymentSubmit?: (formData: any) => void; // Add this prop for the callback function
+  data: any
+  resolvedUrl: string
 }
 interface formProps {
   formData: {
@@ -37,67 +36,16 @@ interface handleSubmitProps {
   handleSubmit: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
 }
 
-const BookingPayment = (props: IProps) => {
-  const data = props;
-  console.log("data BookingPayment index : ", data)
-  //! I don't know with this price, get it from FooterSection. The hotel layout is wrong, need to update the flow
-  const price = data?.data?.hotel_layout?.price;
+const BookingPayment = ({ data, resolvedUrl }: IProps) => {
+  const price = data?.hotel_layout?.price;
+  const idHotelBooking = data?.id_hotel_booking;
 
-  const { data: session, status } = useSession();
-  const [dataPaymentUser, setDataPaymentUser] = useState(null);
+  const router = useRouter()
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(!price ? 'Unknown price' : null);
 
-  // console.log('Booking Payment ', props.bookingDetailData);
-  const idHotelBooking = props?.bookingDetailData?.id_hotel_booking ? props.bookingDetailData.id_hotel_booking : 1;
-
-  //Forms
-  const [formData, setFormData] = useState({
-    id_hotel_booking: Number(idHotelBooking),
-    card_name: "",
-    card_number: "",
-    card_type: "",
-    expired_date: "",
-    cvv: null,
-  });
-
-  const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-    event.preventDefault();
-
-    const { status, data, ok, error } = await callAPI('/hotel-booking/payment', 'POST', formData, true)
-    console.log(status, data, ok, error);
-    if (ok) {
-      console.log("success api handle submit BOOKING PAYMENT store   ", status, data, ok, error);
-      // Call the callback function with the formData when the API call is successful
-      props.onDataPaymentSubmit(data);
-    } else {
-      console.log("fail to handle submit post api BOOKING PAYMENT store   ", status, data, ok, error);
-    }
-  };
-
-  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = event.target;
-    setFormData((prevFormData) => ({
-      ...prevFormData,
-      [name]: value,
-    }));
-
-    console.log('Booking Payment Form Data Update : ', formData);
-  };
-
-  const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    const { name, value } = event.target;
-    setFormData((prevFormData) => ({
-      ...prevFormData,
-      [name]: value,
-    }));
-
-    console.log('Booking Payment Form Data Update : ', formData);
-  };
-
-
   // Start::Stripe logic
-
   const [stripePromise, setStripePromise] = useState<Stripe | null>(null);
   const [stripeClientSecret, setStripeClientSecret] = useState<string | null>(null);
 
@@ -136,59 +84,43 @@ const BookingPayment = (props: IProps) => {
     setStripePromise(stripePromise)
     setStripeClientSecret(stripeClientSecret as string)
   }
-
   // End::Stripe logic
 
-
-  const fetchData = async () => {
-    if (status !== 'authenticated') return
-    try {
-      const { status, data, ok, error } = await callAPI('/customer/payment/show', 'POST', { id_customer: session.user.id }, true);
-      setDataPaymentUser(data)
-      setFormData((prevFormData) => ({
-        ...prevFormData,
-        card_name: data.card_name,
-        card_number: data.card_number,
-        card_type: data.card_type,
-        expired_date: data.expired_date,
-        cvv: data.cvv,
-      }));
-      await initializeStripe()
-      setLoading(false)
-    } catch (error) {
-      return {
-        notFound: true,
-      };
-    }
-  }
-
   useEffect(() => {
-    if (dataPaymentUser) return
-    fetchData();
+    (async () => {
+      setLoading(true)
+
+      await initializeStripe()
+
+      setLoading(false)
+    })()
   }, []); // Trigger the fetch when the currentPage changes
 
   return (
     <>
       {loading && <LoadingOverlay />}
       {error && <LoadingOverlay title='An Error Occured' subtitle={error || 'Unknown error'} />}
-      <Countdown data={data.data}/>
+
+      <Countdown data={data} />
+
       <div className="container">
         <div className="booking-hotel__wrapper">
           <div className="booking-hotel__inner">
             <BannerSection />
-            {/* <PaymentSection handleInputChange={handleInputChange} handleSelectChange={handleSelectChange} formData={formData} /> */}
+
             {!!(stripePromise && stripeClientSecret) && (
               <StripePaymentElements
                 hotelBookingID={idHotelBooking}
                 stripe={stripePromise}
                 clientSecret={stripeClientSecret}
                 price={price}
+                currentURL={resolvedUrl}
                 onError={(error) => setError(error)}
-                onSuccess={() => props.handleNextStep()}
+                onSuccess={() => router.replace(resolvedUrl + '/complete')}
               />
             )}
           </div>
-          <HotelBookingSummary data={data.data} />
+          <HotelBookingSummary data={data} />
         </div>
       </div>
     </>
@@ -254,88 +186,6 @@ const BannerSection = () => {
   return (
     <div className="">
       <BannerInfo {...bannerInfo} />
-    </div>
-  )
-}
-
-const PaymentSection = (props: formProps & handleInputChangeProps & handleSelectChangeProps) => {
-  return (
-    <div className="booking-hotel__card">
-      <div className="booking-hotel__card-row">
-        <p className="booking-hotel__card-title">Payment Details</p>
-        <div className="booking-hotel__card-icon">
-          <SVGIcon src={Icons.PaymentMastercard} width={32} height={24} />
-          <SVGIcon src={Icons.PaymentVisa} width={32} height={24} />
-          <SVGIcon src={Icons.PaymentAmex} width={32} height={24} />
-          <SVGIcon src={Icons.PaymentDci} width={32} height={24} />
-          <SVGIcon src={Icons.PaymentJcb} width={32} height={24} />
-          <SVGIcon src={Icons.PaymentDiscover} width={32} height={24} />
-        </div>
-      </div>
-      <div className="booking-hotel__payment">
-        {/* <StripePaymentElements /> */}
-        <div className="booking-hotel__payment-block w-100">
-          <label htmlFor="card_name_Payment">Cardholder's Name</label>
-          <input type="text" name="card_name" id="card_name_Payment" placeholder="Enter Cardholder name" onChange={props.handleInputChange} value={props?.formData?.card_name} />
-        </div>
-        <div className="booking-hotel__payment-block w-100">
-          <label htmlFor="card_number_Payment">Card number</label>
-          <input type="text" name="card_number" id="card_number_Payment" placeholder="0000 0000 0000 0000" onChange={props.handleInputChange} value={props?.formData?.card_number} />
-        </div>
-        <div className="booking-hotel__payment-block w-100">
-          <label htmlFor="card_type_Payment">Card Type</label>
-          <select name="card_type" id="card_type_Payment" placeholder="Select your card type" onChange={props.handleSelectChange} value={props?.formData?.card_type}>
-            <option value="" disabled selected>Select your card type</option>
-            <option value="Credit Card">Credit Card</option>
-            <option value="Debit Card">Debit Card</option>
-            <option value="Regular Bank">Regular Bank</option>
-            <option value="Visa">Visa</option>
-            <option value="Master Card">Master Card</option>
-          </select>
-        </div>
-        <div className="booking-hotel__payment-row w-100">
-          <div className="booking-hotel__payment-block w-100">
-            <label htmlFor="expired_date_Payment">Expiry Date</label>
-            <div className="booking-hotel__payment-input">
-              <input type="text" name="expired_date" id="expired_date_Payment" placeholder="MM / YY" onChange={props.handleInputChange} value={props?.formData?.expired_date} />
-              <SVGIcon className="booking-hotel__payment-input--icon" src={Icons.Calendar} width={20} height={20} />
-            </div>
-          </div>
-          <div className="booking-hotel__payment-block w-100">
-            <label htmlFor="cvv_Payment">CVV/CVC</label>
-            <input type="number" name="cvv" id="cvv_Payment" min={0} placeholder="000" onChange={props.handleInputChange} value={props?.formData?.cvv} />
-          </div>
-        </div>
-
-      </div>
-    </div>
-  )
-}
-
-const FooterSection = (props: IProps & handleSubmitProps) => {
-  return (
-    <div className="booking-hotel__card">
-      <div className="booking-hotel__footer">
-        <div className="booking-hotel__footer-total">
-          <p>Total :</p>
-          <div className="booking-hotel__footer-price">
-            <h5>$
-              {props.data.hotel_layout[0].price}</h5>
-            <a href="#" className="booking-hotel__footer-details">See pricing details</a>
-          </div>
-        </div>
-        <button
-          onClick={(event) => {
-            // Call the handleSubmit function from props
-            props.handleSubmit(event);
-
-            // Check if the agreement checkbox is checked before proceeding to the next step
-            // if (props.agreementChecked) {
-            //   // Call the handleNextStep function to proceed to the next step
-            //   props.handleNextStep();
-            // }
-          }} type="button" className="btn btn-lg btn-success">Complete Booking</button>
-      </div>
     </div>
   )
 }
