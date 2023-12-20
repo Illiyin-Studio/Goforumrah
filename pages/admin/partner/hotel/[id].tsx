@@ -143,7 +143,7 @@ const PartnerHotelDetailContent = (props: HotelDataProps) => {
             </div>
             <div className="admin-partner__detail-hotel__row">
               <Link href={`/admin/partner/hotel/edit?id_hotel=${hotel.id_hotel}`} className="btn btn-sm btn-success admin-partner__detail-hotel__content-buttons">Edit</Link>
-              <Link href="/hotel-details" className="btn btn-sm btn-outline-success admin-partner__detail-hotel__content-buttons">Preview</Link>
+              <Link href={`/hotel/detail?id=${hotel.id_hotel}`} className="btn btn-sm btn-outline-success admin-partner__detail-hotel__content-buttons">Preview</Link>
             </div>
           </div>
         </div>
@@ -463,11 +463,15 @@ const HotelDetailsRoom = (props: HotelDataProps) => {
           <div key={index} className="hotel-details__room-item">
             <div className="hotel-details__room-item-preview">
               <Slider {...settings} className='hotel-details__slider-wrapper'>
-                <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
-                <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
-                <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
-                <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
-                <BlurPlaceholderImage src={hotelImagery2} className="hotel-details__room-item-preview-image" alt="reviewer profile" width={265} height={265} />
+                {hotel_layout.hotel_layout_photo.length > 0
+                  ? hotel_layout?.hotel_layout_photo
+                      .sort(() => Math.random() - 0.5)
+                      .slice(0, 5)
+                      .map((hotel_layout_photo, index) => (
+                        <img key={index} src={hotel_layout_photo?.photo} className="hotel-details__room-item-preview-image" alt="hotel room image" width={265} height={265}/>
+                      ))
+                  : <img src={Images.Placeholder} className="hotel-details__room-item-preview-image" alt="hotel room image" width={265} height={265}/>
+                }
               </Slider>
               <div className="hotel-details__room-item-preview-title">
                 <h5>Standard Room</h5>

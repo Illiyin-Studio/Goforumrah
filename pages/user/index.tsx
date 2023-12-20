@@ -349,7 +349,7 @@ const MyBooking = () => {
                       );
                     })}
 
-                  {hotelBookings.map((item, index) => (
+                  {!!hotelBookings?.length && hotelBookings?.map((item, index) => (
                     <ManageCard
                       key={index}
                       type={Services.Hotel}
@@ -373,7 +373,7 @@ const MyBooking = () => {
                     />
                   ))}
 
-                  {carBookings.map((item, index) => (
+                  {!!carBookings?.length && carBookings?.map((item, index) => (
                     <ManageCard
                       key={index}
                       type={Services.BookTransfer}
