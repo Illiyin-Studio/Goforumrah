@@ -55,7 +55,6 @@ export default function NewPackageForm() {
   const handleTourPackageInfoChange = (index, field, value) => {
     const updatedFields = [...tourPackageInfoFields];
     updatedFields[index][field] = value;
-    console.log("Tour Package Info : ", updatedFields);
     setTourPackageInfoFields(updatedFields);
   };
 
@@ -88,8 +87,8 @@ export default function NewPackageForm() {
   };
 
   const handleFacilityChange = (index, value) => {
-    console.log("Facility Index : ", index);
-    console.log("Facility Value : ", value);
+    // console.log("Facility Index : ", index);
+    // console.log("Facility Value : ", value);
 
     const updatedFacilities = [...facilities];
     updatedFacilities[index] = value;
@@ -295,8 +294,6 @@ export default function NewPackageForm() {
         address: "",
         description: "",
       });
-
-      alert("Data saved successfully");
 
       // redirect to /admin/booking/tour-booking
       const router = Router;

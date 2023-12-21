@@ -13,8 +13,8 @@ interface IProps {
 const BookingConfirmation = (props) => {
   const { data, bookingDetailData, bookingPaymentData } = props
   // Convert the array to an object using destructuring
-  const [objData] = data || []; // Default to an empty array if data is falsy
-  console.log('Booking Confrimation Page - Data : ', objData);
+  const objData = data[0] || []; // Default to an empty array if data is falsy
+  // console.log('Booking Confrimation Page - Data : ', objData);
   // console.log('Booking Confrimation Page - Detail : ', bookingDetailData);
   // console.log('Booking Confrimation Page - Payment : ', bookingPaymentData);
   
@@ -85,18 +85,18 @@ const BookingConfirmation = (props) => {
             <div className="booking-hotel__confirmation-content__title">
               <h5>{data?.car_brand || objData?.car_brand} {data?.edition || objData?.edition}</h5>
               <div className="booking-hotel__confirmation-content__title-brand">
-                <BlurPlaceholderImage src={Images.Placeholder} className="booking-hotel__confirmation-content__title-brand-image" alt="Trending City" width={24} height={24} />                
-                <p>Green Motion Rental</p>
+                <img src={ objData?.car_company?.profile_icon || Images.Placeholder} className="booking-hotel__confirmation-content__title-brand-image" alt="Trending City" width={24} height={24} />                
+                <p>{objData?.car_company?.name || data?.car_company?.name}</p>
               </div>
               <div className="booking-hotel__confirmation-content__details-row">
                 <div className="booking-hotel__confirmation-content__details-row">
                   <SVGIcon src={Icons.User} width={20} height={20} />
-                  <p>{data?.quantity || objData?.quantity} passengers</p>
+                  <p>{objData?.car_facilities.find(facility => facility.name_facility === "Seat")?.amount} passengers</p>
                 </div>
                 <div className="booking-hotel__confirmation-content__details-dot"></div>
                 <div className="booking-hotel__confirmation-content__details-row">
                   <SVGIcon src={Icons.Suitcase} width={20} height={20} />
-                  <p>2 baggages</p>
+                  <p>Baggages {objData?.car_facilities.find(facility => facility.name_facility === "Baggage")?.amount === "yes" ? 'Available' : 'Not Available'}</p>
                 </div>
               </div>              
             </div>
