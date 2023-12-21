@@ -42,7 +42,7 @@ const BookingPayment = (props: IProps) => {
   const { data, bookingDetailData } = props  
   // Convert the array to an object using destructuring
   const objData = data[0] || []; // Default to an empty array if data is falsy
-  // console.log("data BookingPayment index : ", data)
+  console.log("data BookingPayment index : ", objData)
   const [dataPaymentUser, setDataPaymentUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -64,33 +64,21 @@ const BookingPayment = (props: IProps) => {
 
   const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     event.preventDefault();
-    const { status, data, ok, error } = await callAPI('/car-business-booking/add-booking', 'POST', bookingDetailData, true)
-    // console.log(status, data, ok, error);
-    if (ok) {
-      console.log("success api handle submit detail booking car store   ", status, data, ok, error);
       setFormData((prevFormData) => ({
         ...prevFormData,
         id_car_booking: Number(data.id_car_booking),
       }));
-      // console.log("formData Car Payment : ", formData);
+      console.log("formData Car Payment : ", formData);
       // Call the callback function with the formData when the API call is successful
       if(data){        
-        const { status : statusPayment, data : dataPayment, ok : okPayment, error : errorPayment } = await callAPI('/car-business-booking/add-payment', 'POST', {id_car_booking: Number(data.id_car_booking), card_name: formData.card_name, card_number: formData.card_number, card_type: formData.card_type, expired_date: formData.expired_date, cvv: formData.cvv }, true)
-        if (ok) {
+        const { status : statusPayment, data : dataPayment, ok : okPayment, error : errorPayment } = await callAPI('/car-business-booking/add-payment', 'POST', {id_car_booking: Number(objData.id_car_booking), card_name: formData.card_name, card_number: formData.card_number, card_type: formData.card_type, expired_date: formData.expired_date, cvv: formData.cvv }, true)
+        if (okPayment) {
           // console.log("success api handle submit BOOKING car PAYMENT store   ", statusPayment, dataPayment, okPayment, errorPayment);
-          // Call the callback function with the formData when the API call is successful
-          props.onDataPaymentSubmit(dataPayment);
+          router.push(`/booking/book-transfer/${Number(objData?.id_car_business_fleet)}/${Number(objData.id_car_booking)}/complete`);
         } else {
           console.log("fail to handle submit post api BOOKING car PAYMENT store   ", statusPayment, dataPayment, okPayment, errorPayment);
         }
       }
-    } else {
-      console.log("fail to handle submit post api detail booking store   ", status, data, ok, error);
-      if (status === 400) {
-        // Redirect back to the booking details page with the query parameters
-        router.push(`/car/detail?${queryParams}`);
-      }
-    }
   };
 
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
