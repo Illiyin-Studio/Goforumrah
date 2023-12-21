@@ -120,7 +120,7 @@ const CarDetailBrand = (props) => {
   return (
     <div id='#Details'>
       <div className="hotel-details__brand">
-        <BlurPlaceholderImage src={data?.car_company?.profile_icon ? data?.car_company?.profile_icon : Images.Placeholder} className="hotel-details__brand-logo" alt="Trending City" width={60} height={60} />
+        <img src={data?.car_company?.profile_icon ? data?.car_company?.profile_icon : Images.Placeholder} className="hotel-details__brand-logo" alt="Trending City" width={60} height={60} />
         <div className="hotel-details__brand-content">
           <h5>{data?.car_company?.name}</h5>
           <div className="hotel-details__brand-rating">
@@ -422,7 +422,7 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout }) =
               <Link href="#" className="hotel-details__sidecontent-price-link">See pricing details</Link>
             </div>
           </div>
-          <Link href={`/booking/book-transfer?id=${id_car_business_fleet}&checkin=${checkin}&checkout=${checkout}`} className="btn btn-success">Book</Link>
+          <Link href={`/booking/book-transfer/${id_car_business_fleet}?checkin=${checkin}&checkout=${checkout}`} className="btn btn-success">Book</Link>
         </div>
         <div className="hotel-details__sidecontent-flag">
           <SVGIcon src={Icons.Warning} width={28} height={28} color="#475BCA" />

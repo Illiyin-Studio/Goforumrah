@@ -5,7 +5,6 @@ import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
 import BookingSummary from '@/components/pages/booking/book-transfer/summary'
 import BannerInfo from '@/components/pages/home/bannerInfo'
-import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/router'
 import AuthModal from '@/components/modals/auth'
 import { CountryCode } from 'libphonenumber-js/types'
@@ -13,11 +12,13 @@ import countryLabels from 'react-phone-number-input/locale/en.json'
 import PhoneInput, { getCountries, getCountryCallingCode, parsePhoneNumber } from 'react-phone-number-input/input'
 import { RFHDate, RFHInput, RFHSelect } from '@/components/forms/fields'
 import moment from 'moment'
+import { getSession, useSession } from "next-auth/react"
+
 interface IProps {
-  handleNextStep: () => void
+  handleNextStep?: () => void
   data?: any
   bookingDetailData?: any
-  onDataSubmit: (formData: any) => void // Add this prop for the callback function
+  onDataSubmit?: (formData: any) => void // Add this prop for the callback function
 }
 interface statusProps{
   status: string
@@ -89,10 +90,13 @@ interface selectedPhoneCodeProps {
 const BookingDetails = (props: IProps) => {
   const router = useRouter();
   const { data, bookingDetailData } = props
+  console.log("data BookingDetails index : ", data)
   const { data: session, status } = useSession()
 
-  const { id : id_car_business_fleet, checkin, checkout} = router.query;
+  const { checkin, checkout} = router.query;
+  const id_car_business_fleet = data?.id_car_business_fleet
   const queryParams = `id=${id_car_business_fleet}&checkin=${checkin}&checkout=${checkout}`;
+  const [errorBanner, setErrorBanner] = useState<string | null>(null);
   // console.log(queryParams)
 
   //Forms
@@ -103,46 +107,78 @@ const BookingDetails = (props: IProps) => {
     dropoff_date_time: checkout,
     title: "Mr",
     fullname: "",
-    country: "",
-    phone: "",
+    country: "GB",
+    phone: "+1",
     email: "",
     passenger_title: "Mr",
     passenger_firstname: "",
     passenger_lastname: "",
-    passenger_nationality: "",
+    passenger_nationality: "GB",
     passenger_datebirth: "",
     passenger_passport: "",
     passenger_issued_date: "",
-    passenger_issueing_country: "",
+    passenger_issueing_country: "GB",
     passenger_expiry_date: "",
     insurance: 1,
     smoking: 0,
     personal_request: "",
   });
 
-  console.log('Update FormData : ', formData);
-  
-  // const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-  //   event.preventDefault();
+  // useEffect to update id_customer when session changes
+  useEffect(() => {
+    if (session && session.user.id) {
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        id_customer: Number(session.user.id),
+      }));
+    }
+    if (data && data.id_car_business_fleet) {
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        id_car_business_fleet: Number(data.id_car_business_fleet),
+      }));
+    }
+  }, [session, data]);
 
-  //   const { status, data, ok, error } = await callAPI('/hotel-booking/store', 'POST', formData, true)
-  //   console.log(status, data, ok, error);
-  //   if (ok) {
-  //     console.log("success api handle submit detail booking store   ", status, data, ok, error);
-  //     // Call the callback function with the formData when the API call is successful
-  //     props.onDataSubmit(data);
-  //   } else {
-  //     console.log("fail to handle submit post api detail booking store   ", status, data, ok, error);
-  //     if (status === 400) {
-  //       // Redirect back to the booking details page with the query parameters
-  //       router.push(`/hotel/detail?${queryParams}`);
-  //     }
-  //   }
-  // };
+  console.log('Update FormData : ', formData);
   
   const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     event.preventDefault();
-    props.onDataSubmit(formData);
+    
+    // Check if required fields are empty
+    if (
+      formData.fullname.trim() === '' ||
+      formData.phone.trim() === '+1 ' ||
+      formData.email.trim() === '' ||
+      formData.passenger_firstname.trim() === '' ||
+      formData.passenger_lastname.trim() === '' ||
+      formData.passenger_nationality.trim() === '' ||
+      formData.passenger_datebirth.trim() === '' ||
+      formData.passenger_passport.trim() === '' ||
+      formData.passenger_issued_date.trim() === '' ||
+      formData.passenger_issueing_country.trim() === '' ||
+      formData.passenger_expiry_date.trim() === '' 
+    ) {
+      // Handle the case where required fields are empty
+      console.error('Please fill in all required fields.');
+      setErrorBanner('Please fill in all required fields.');
+      // Scroll to the top of the page
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const { status, data, ok, error } = await callAPI('/car-business-booking/add-booking', 'POST', formData, true)
+    console.log(status, data, ok, error);
+    if (ok) {
+      console.log("success api handle submit detail booking store   ", status, data, ok, error);
+      // Redirect back to the booking details page with the query parameters
+      router.push(`/booking/book-transfer/${data?.id_car_business_fleet}/${data?.id_car_booking}`);
+    } else {
+      console.log("fail to handle submit post api detail booking store : ", status, data, ok, error);
+      if (status === 400) {
+        // Redirect back to the booking details page with the query parameters
+        router.push(`/car/detail?${queryParams}`);
+      }
+    }
   };
 
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -343,6 +379,16 @@ const BookingDetails = (props: IProps) => {
 
   return (
     <div className="container">
+      <div className='mt-3'>
+        {errorBanner && 
+        <>
+          <div className='d-flex gap-3 booking-error-banner'>
+            <SVGIcon src={Icons.CircleErrorLarge} width={40} height={40} />
+            <p className='fs-xl'>{errorBanner}</p>
+          </div>
+        </>
+        }
+      </div>
       <div className="booking-hotel__wrapper">
         <form action="#" className="booking-hotel__inner">
           <BannerSection />
@@ -419,7 +465,7 @@ const ContactSection = (props) => {
         </div>
         <div className="booking-hotel__contact-block">
           <label htmlFor="contact-country">Country/Region</label>
-          <select name="country" id="countryBooking" placeholder="Select your country" onChange={props.handleSelectChange} value={props.bookingDetailData?.country}>
+          <select name="country" id="countryBooking" placeholder="Select your country" onChange={props.handleSelectChange} value={props.bookingDetailData?.country} defaultValue={"GB"}>
             {getCountries().map((country) => (
               <option key={country} value={country}>
                 {countryLabels[country]}
@@ -569,7 +615,7 @@ const PassengerSection = (props) => {
         <div className="booking-hotel__guest-row">
           <div className="booking-hotel__guest-block w-100">
             <label htmlFor="passengerNationality">Nationality</label>
-            <select name="passenger_nationality" id="passengerNationality" placeholder="Select your country" onChange={props.handleSelectChange} value={props.bookingDetailData?.passenger_nationality}>
+            <select name="passenger_nationality" id="passengerNationality" placeholder="Select your country" onChange={props.handleSelectChange} value={props.bookingDetailData?.passenger_nationality} defaultValue={'GB'}>
               {getCountries().map((country) => (
                 <option key={country} value={country}>
                   {countryLabels[country]}
@@ -595,7 +641,7 @@ const PassengerSection = (props) => {
         <div className="booking-hotel__guest-row">
           <div className="booking-hotel__guest-block w-100">
             <label htmlFor="passengerIssueingCountry">Issueing Country</label>
-            <select name="passenger_issueing_country" id="passengerIssueingCountry" placeholder="Select your country" onChange={props.handleSelectChange} value={props.bookingDetailData?.passenger_issueing_country}>
+            <select name="passenger_issueing_country" id="passengerIssueingCountry" placeholder="Select your country" onChange={props.handleSelectChange} value={props.bookingDetailData?.passenger_issueing_country} defaultValue={'GB'}>
               {getCountries().map((country) => (
                 <option key={country} value={country}>
                   {countryLabels[country]}

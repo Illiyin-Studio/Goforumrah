@@ -9,8 +9,9 @@ interface IProps {
   data?: any
 }
 
-const HotelBookingSummary = (props : IProps) => {
+const CarBookingSummary = (props : IProps) => {
   const { data } = props
+  console.log("CarBookingSummary : ", data)
   
   function formatDate(inputDate) {
     // Parse the input date string
@@ -58,11 +59,11 @@ const HotelBookingSummary = (props : IProps) => {
         <BlurPlaceholderImage className="booking-transfer__summary-booking-image" src={kingAbdulazizAirport} alt="Booking Details Preview" width={71} height={38} />
         <div className="booking-transfer__summary-booking-desc">
           <p className="booking-transfer__summary-booking-tag">Pick-up</p>
-          <p className="booking-transfer__summary-booking-name">{data?.book_details?.pickup}</p>
+          <p className="booking-transfer__summary-booking-name">{data?.book_details?.pickup || data?.pickup}</p>
           <div className="booking-transfer__summary-booking-date">
-            <p>{formatDate(data?.book_details?.pickup_date_time)}</p>
+            <p>{formatDate(data?.book_details?.pickup_date_time || data?.pickup_date_time)}</p>
             <div className="booking-transfer__summary-booking-date--dots"></div>
-            <p>{formatTime(data?.book_details?.pickup_date_time)}</p>
+            <p>{formatTime(data?.book_details?.pickup_date_time || data?.pickup_date_time)}</p>
           </div>
         </div>
       </div>
@@ -71,11 +72,11 @@ const HotelBookingSummary = (props : IProps) => {
         <BlurPlaceholderImage className="booking-transfer__summary-booking-image" src={kingAbdulazizAirport} alt="Booking Details Preview" width={71} height={38} />
         <div className="booking-transfer__summary-booking-desc">
           <p className="booking-transfer__summary-booking-tag">Drop - off</p>
-          <p className="booking-transfer__summary-booking-name">{data?.book_details?.dropoff}</p>
+          <p className="booking-transfer__summary-booking-name">{data?.book_details?.dropoff || data?.dropoff}</p>
           <div className="booking-transfer__summary-booking-date">
-            <p>{formatDate(data?.book_details?.dropoff_date_time)}</p>
+            <p>{formatDate(data?.book_details?.dropoff_date_time || data?.dropoff_date_time)}</p>
             <div className="booking-transfer__summary-booking-date--dots"></div>
-            <p>{formatTime(data?.book_details?.dropoff_date_time)}</p>
+            <p>{formatTime(data?.book_details?.dropoff_date_time || data?.dropoff_date_time)}</p>
           </div>
         </div>
       </div>
@@ -83,7 +84,7 @@ const HotelBookingSummary = (props : IProps) => {
       <div className="booking-transfer__summary-price">
         <p className="booking-transfer__summary-price-title">Total</p>
         <div className="booking-transfer__summary-price-column">
-          <h5>$ {data?.book_details?.total_price}</h5>
+          <h5>$ {data?.book_details?.total_price || data?.total_price}</h5>
           <Link href="#" className="booking-transfer__summary-price-link">See pricing details</Link>
         </div>
       </div>      
@@ -91,4 +92,4 @@ const HotelBookingSummary = (props : IProps) => {
   )
 }
 
-export default HotelBookingSummary
+export default CarBookingSummary
