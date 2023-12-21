@@ -23,8 +23,8 @@ export default function PartnerHotel() {
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0]);
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false);
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState(3);
-  const [displayFilter, setDisplayFilter] = useState("This Month");
+  const [filter, setFilter] = useState(4);
+  const [displayFilter, setDisplayFilter] = useState("This Year");
 
   const [loading, setLoading] = useState(true);
 
