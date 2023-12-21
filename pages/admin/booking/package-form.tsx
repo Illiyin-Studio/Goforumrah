@@ -10,6 +10,7 @@ import SVGIcon from "@/components/elements/icons";
 import { callAPI } from "@/lib/axiosHelper";
 import LoadingOverlay from "@/components/loadingOverlay";
 import { parse } from "path";
+import Router from "next/router";
 
 export default function NewPackageForm() {
   const [tourPackagePhotos, setTourPackagePhotos] = useState<any>([]);
@@ -80,8 +81,6 @@ export default function NewPackageForm() {
     ]);
   };
 
-  console.log("Tour Package Plans : ", tourPackagePlans);
-
   // Facility
 
   const handleAddMoreFacility = () => {
@@ -126,8 +125,6 @@ export default function NewPackageForm() {
     setTourPackagePhotos([...tourPackagePhotos, ...uploadedPhotos]);
   };
 
-  console.log("Tour Photos : ", tourPackagePhotos);
-
   const handleDeletePhoto = (index) => {
     const updatedPhotos = [...tourPackagePhotos];
     updatedPhotos.splice(index, 1);
@@ -147,6 +144,7 @@ export default function NewPackageForm() {
     setIsLoading(true);
 
     try {
+      // Store tour package data and retrieve id_tour_package from API response
       const payloadTourPackage = {
         package_name: tourPackage.package_name,
         address: tourPackage.address,
@@ -172,7 +170,6 @@ export default function NewPackageForm() {
       if (tourPackageOk) {
         console.log("Tour package data stored successfully");
         const idTourPackage = tourPackageData.id_tour_package;
-        console.log("Stored : ", tourPackageData);
 
         // After store tour package, store the facilities and retrieve id_tour_package from API response
 
@@ -185,8 +182,6 @@ export default function NewPackageForm() {
           id_tour_package: idTourPackage,
           facilities: facilitiesArray,
         };
-
-        console.log("Payload Facilities: ", payloadFacilities);
 
         const {
           ok: facilitiesOk,
@@ -201,7 +196,6 @@ export default function NewPackageForm() {
 
         if (facilitiesOk) {
           console.log("Facilities data stored successfully");
-          console.log(facilitiesData);
         } else {
           console.error("Failed to store facilities data:", facilitiesError);
         }
@@ -213,11 +207,9 @@ export default function NewPackageForm() {
         }));
 
         const payloadPhotos = {
-          id_tour_package: idTourPackage, 
+          id_tour_package: idTourPackage,
           photos: photosArray,
         };
-
-        console.log("Payload Photos: ", payloadPhotos);
 
         const {
           ok: photosOk,
@@ -232,16 +224,11 @@ export default function NewPackageForm() {
 
         if (photosOk) {
           console.log("Photos data stored successfully");
-          console.log(photosData);
         } else {
           console.error("Failed to store photos data:", photosError);
         }
 
-        // After store photos, store the plans and retrieve id_tour_package from API response (Waiting change from API)
-
-        console.log('====================================');
-        console.log(tourPackagePlans, 'tourPackagePlans');
-        console.log('====================================');
+        // After store photos, store the plans and retrieve id_tour_package from API response
         const plansArray = tourPackagePlans.map((plan) => ({
           id_tour_package: idTourPackage,
           type_plan: plan.type_plan,
@@ -268,33 +255,58 @@ export default function NewPackageForm() {
           ok: plansOk,
           data: plansData,
           error: plansError,
-        } = await callAPI(
-          "/tour-package/plan-store",
-          "POST",
-          plansArray,
-          true
-        );
+        } = await callAPI("/tour-package/plan-store", "POST", plansArray, true);
 
         if (plansOk) {
           console.log("Plans data stored successfully");
-          console.log(plansData);
         } else {
           console.error("Failed to store plans data:", plansError);
         }
-
       } else {
         console.error("Failed to store tour package data:", tourPackageError);
       }
 
       setIsLoading(false);
+
+      setTourPackagePhotos([]);
+      setTourPackageInfoFields([{ title: "", description: "" }]);
+      setTourPackagePlans([
+        {
+          type_plan: "",
+          plan_name: "",
+          price: 0,
+          total_day: 0,
+          plan_location: [
+            {
+              city: "",
+              order_day: 0,
+              location: "",
+              location_activity: "",
+            },
+          ],
+        },
+      ]);
+
+      setFacilities([{ facility_name: "" }]);
+
+      setTourPackage({
+        package_name: "",
+        city: "",
+        address: "",
+        description: "",
+      });
+
+      alert("Data saved successfully");
+
+      // redirect to /admin/booking/tour-booking
+      const router = Router;
+      router.push("/admin/booking/tour-booking");
+
     } catch (error) {
       console.error("An error occurred while storing data:", error);
       setIsLoading(false);
     }
   };
-
-  console.log("Tour Package : ", tourPackage);
-  console.log("Facilites : ", facilities);
 
   return (
     <Layout>
@@ -674,6 +686,7 @@ const TourPackagePlan = (props: TourPackagePlanProps) => {
                 <label htmlFor={`price-${index}`}>Price</label>
                 <input
                   type="number"
+                  min={0}
                   id={`price-${index}`}
                   name={`price-${index}`}
                   value={plan.price}
@@ -688,6 +701,7 @@ const TourPackagePlan = (props: TourPackagePlanProps) => {
                 <label htmlFor={`total-day-${index}`}>Total Day</label>
                 <input
                   type="number"
+                  min={0}
                   id={`total-day-${index}`}
                   name={`total-day-${index}`}
                   value={plan.total_day}
@@ -717,6 +731,7 @@ const TourPackagePlan = (props: TourPackagePlanProps) => {
                       type="number"
                       id={`order-day-${index}-${locationIndex}`}
                       name={`order-day-${index}-${locationIndex}`}
+                      min={0}
                       value={location.order_day}
                       onChange={(e) => {
                         const newPlans = [...tourPackagePlans];
