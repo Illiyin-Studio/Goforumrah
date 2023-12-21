@@ -1,6 +1,8 @@
 import React, { useState, useEffect, Fragment, useRef } from 'react'
 import { useRouter } from 'next/router'
 import { Icons, Images } from '@/types/enums'
+import Image from 'next/image';
+import logoTextDark from '@/assets/images/logo_text_dark.svg';
 import Layout from '@/components/layout'
 import UserLayout from '@/components/user/layout'
 import Navbar from '@/components/layout/navbar'
@@ -248,7 +250,7 @@ export default function Page({
                   {/* E TICKET */}
                   <div className='booking-hotel__invoice-container' id='bookingHotelPaymentInvoice' ref={ETicketRef}>
                     <main className='booking-hotel__invoice'>
-                      {/* <Image className='d-flex justify-content-center w-100 booking-hotel__invoice-image--keep-visible' src={logoTextDark} alt="Logo" width={300} /> */}
+                      <Image className='d-flex justify-content-center w-100 booking-hotel__invoice-image--keep-visible' src={logoTextDark} alt="Logo" width={300} />
                       <div className="booking-hotel__invoice-wrapper--top">
                         <div className='booking-hotel__invoice-top-header'>
                           <div className='booking-hotel__invoice-top-header booking-hotel__invoice-top-header--booking'>
