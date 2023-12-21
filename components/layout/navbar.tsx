@@ -33,8 +33,10 @@ const Navbar = (props: IProps) => {
   const { data, status } = useSession()
   const { asPath } = useRouter();
 
-  const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'customer'
-  const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'customer')
+
+  const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'admin-car'
+  const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'admin-car')
+
   const { selectedServiceTab, showCurrency, showHelp, showSearch, showNotification, hideAuthButtons, loggedIn, lightMode } = props
   // const [loggedIn, setLoggedIn] = useState(false)
   const [showRatingDropdown, setShowRatingDropdown] = useState<boolean>(false)
