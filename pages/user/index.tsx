@@ -169,10 +169,12 @@ const MyBooking = () => {
             <div className="search-hotel__content-header">
               <div className="search-hotel__content-header-title">
                 {selectedFilter === "Filter" &&
-                  `Showing ${mystiflyBookings.length +
-                  hotelBookings.length +
-                  carBookings.length
-                  } data from bookings`}
+                  `Showing ${
+                    (mystiflyBookings?.length || 0) +
+                    (hotelBookings?.length || 0) +
+                    (carBookings?.length || 0)
+                  } data from bookings`
+                }
 
                 {selectedFilter === "Flight" &&
                   `Showing ${mystiflyBookings.length} data from flight bookings`}
