@@ -11,10 +11,10 @@ import { useRouter } from 'next/router'
 import LoadingOverlay from '@/components/loadingOverlay/index'
 
 interface IProps {
-  handleNextStep: () => void
+  handleNextStep?: () => void
   data?: any
   bookingDetailData?: any
-  onDataPaymentSubmit: (formData: any) => void;
+  onDataPaymentSubmit?: (formData: any) => void;
 }
 interface formProps{
   formData: {
@@ -39,14 +39,17 @@ interface handleSubmitProps{
 const BookingPayment = (props: IProps) => {
   const { data: session, status } = useSession();
   const router = useRouter();
-  const { data, bookingDetailData } = props
+  const { data, bookingDetailData } = props  
+  // Convert the array to an object using destructuring
+  const [objData] = data || []; // Default to an empty array if data is falsy
+  console.log("data BookingPayment index : ", data)
   const [dataPaymentUser, setDataPaymentUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   console.log('Booking Detail Data :', bookingDetailData);
 
-  const { id : id_car_business_fleet, checkin, checkout} = router.query;
-  const queryParams = `id=${id_car_business_fleet}&checkin=${checkin}&checkout=${checkout}`;
+  const { checkin, checkout} = router.query;
+  const queryParams = `id=${objData?.id_car_business_fleet}&checkin=${checkin}&checkout=${checkout}`;
   // console.log(queryParams)
 
   //Forms
@@ -243,7 +246,7 @@ const BookingPayment = (props: IProps) => {
             <AggreementSection agreementChecked={agreementChecked} handleAgreementChange={handleAgreementChange} />
             <FooterSection agreementChecked={agreementChecked} handleSubmit={handleSubmit} {...props} />
           </form>
-          <BookingSummary data={data}/>
+          <BookingSummary data={objData}/>
         </div>
       </div>
     </>
@@ -314,6 +317,8 @@ const AggreementSection = (props) => {
 const FooterSection = (props) => {
   const {data : dataCarBooking} = props
   const { data, status } = useSession()
+  const [objDataCarBooking] = dataCarBooking || []; // Default to an empty array if data is falsy
+  console.log('objDataCarBooking footer', objDataCarBooking)
 
   const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'customer'
   const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'customer')
@@ -324,7 +329,7 @@ const FooterSection = (props) => {
         <div className="booking-hotel__footer-total">
           <p>Total :</p>
           <div className="booking-hotel__footer-price">
-            <h5>$ {props.data?.book_details?.total_price}</h5>
+            <h5>$ {objDataCarBooking?.total_price}</h5>
             <a href="#" className="booking-hotel__footer-details">See pricing details</a>
           </div>
         </div>        

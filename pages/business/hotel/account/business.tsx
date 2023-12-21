@@ -164,11 +164,20 @@ const ContentAccount = () => {
     const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
 
     const { data: session, status } = useSession();
-    const id_hotel = (status === 'authenticated' || session) ? Number(session.user.id) : null
+    // console.log("session on business : ", session);
+    const [id_hotel_business, setIdHotel] = useState(session?.user?.id);
+
+    useEffect(() => {
+        if(id_hotel_business) return
+        setIdHotel(session?.user?.id)
+        setFormDataProperty({ ...formDataProperty, id_hotel_business: session?.user?.id })
+        setFormDataContact({ ...formDataContact, id_hotel_business: session?.user?.id })
+        setFormDataLocation({ ...formDataLocation, id_hotel_business: session?.user?.id })
+    },[session, session?.user?.id])
 
     // Form Property
     const [formDataProperty, setFormDataProperty] = useState({
-        id_hotel: id_hotel,
+        id_hotel_business: id_hotel_business,
         property_name: '',
         star_rating: '',
         description: '',
@@ -177,7 +186,7 @@ const ContentAccount = () => {
 
     // Form Contact
     const [formDataContact, setFormDataContact] = useState({
-        id_hotel: id_hotel,
+        id_hotel_business: id_hotel_business,
         contact_name: '',
         phone: '',
         alternative_phone: '',
@@ -186,7 +195,7 @@ const ContentAccount = () => {
 
     // Form Location
     const [formDataLocation, setFormDataLocation] = useState({
-        id_hotel: id_hotel,
+        id_hotel_business: id_hotel_business,
         street_address: '',
         street_address2: '',
         country: '',
@@ -210,7 +219,7 @@ const ContentAccount = () => {
     useEffect(() => {
         if (businessProperty) return
         const fetchBusinessProperty = async () => {
-            const { status, data, ok, error } = await callAPI('/hotel-account-menu/business-setting-property/show', 'POST', { 'id_hotel': id_hotel }, true);
+            const { status, data, ok, error } = await callAPI('/hotel-account-menu/business-setting-property/show', 'POST', { 'id_hotel_business': id_hotel_business }, true);
             if (error) {
                 setBusinessPropertyError(true)
             } else {
@@ -218,8 +227,10 @@ const ContentAccount = () => {
                 if (ok) {
                     const businessProperty = data
 
+                    // console.log("Business Settings Property Show : ", businessProperty)
+
                     setFormDataProperty((prevData) => ({
-                        id_hotel: id_hotel,
+                        id_hotel_business: id_hotel_business,
                         property_name: businessProperty.property_name,
                         star_rating: businessProperty.star_rating,
                         description: businessProperty.description,
@@ -231,13 +242,13 @@ const ContentAccount = () => {
             }
         }
         fetchBusinessProperty()
-    }, [id_hotel])
+    }, [id_hotel_business])
 
     // Fetch Data Contact
     useEffect(() => {
         if (businessContact) return
         const fetchBusinessContact = async () => {
-            const { status, data, ok, error } = await callAPI('/hotel-account-menu/business-setting-contact/show', 'POST', { 'id_hotel': id_hotel }, true);
+            const { status, data, ok, error } = await callAPI('/hotel-account-menu/business-setting-contact/show', 'POST', { 'id_hotel_business': id_hotel_business }, true);
             if (error) {
                 setBusinessContactError(true)
             } else {
@@ -246,7 +257,7 @@ const ContentAccount = () => {
                     const businessContact = data
 
                     setFormDataContact((prevData) => ({
-                        id_hotel: id_hotel,
+                        id_hotel_business: id_hotel_business,
                         contact_name: businessContact.contact_name,
                         phone: businessContact.phone,
                         alternative_phone: businessContact.alternative_phone,
@@ -259,13 +270,13 @@ const ContentAccount = () => {
             }
         }
         fetchBusinessContact()
-    }, [id_hotel])
+    }, [id_hotel_business])
 
     // Fetch Data Location
     useEffect(() => {
         if (businessLocation) return
         const fetchBusinessLocation = async () => {
-            const { status, data, ok, error } = await callAPI('/hotel-account-menu/business-setting-location/show', 'POST', { 'id_hotel': id_hotel }, true);
+            const { status, data, ok, error } = await callAPI('/hotel-account-menu/business-setting-location/show', 'POST', { 'id_hotel_business': id_hotel_business }, true);
             if (error) {
                 setBusinessLocationError(true)
             } else {
@@ -274,7 +285,7 @@ const ContentAccount = () => {
                     const businessLocation = data
 
                     setFormDataLocation((prevData) => ({
-                        id_hotel: id_hotel,
+                        id_hotel_business: id_hotel_business,
                         street_address: businessLocation.street_address,
                         street_address2: businessLocation.street_address2,
                         country: businessLocation.country,
@@ -286,7 +297,7 @@ const ContentAccount = () => {
             }
         }
         fetchBusinessLocation()
-    }, [id_hotel])
+    }, [id_hotel_business])
 
     const defaultPhoneCountry = 'ID';
 
@@ -318,7 +329,8 @@ const ContentAccount = () => {
         if (!errorMessage.propertyDescValidation && !errorMessage.propertyNameValidation) {
             const { ok, error } = await callAPI('/hotel-account-menu/business-setting-property/update', 'POST', formDataPropertyCopy, true)
             if (ok) {
-                console.log('Success')
+                // console.log('Success')
+                window.location.reload();
             }
             else {
                 console.log(error)
@@ -340,7 +352,7 @@ const ContentAccount = () => {
             const { ok, error } = await callAPI('/hotel-account-menu/business-setting-contact/update', 'POST', formDataContactCopy, true)
             if (ok) {
                 router.push(`/business/hotel/account/business`)
-                console.log('Success')
+                // console.log('Success')
             }
             else {
                 console.log(error)
@@ -362,7 +374,7 @@ const ContentAccount = () => {
             const { ok, error } = await callAPI('/hotel-account-menu/business-setting-location/update', 'POST', formDataLocationCopy, true)
             if (ok) {
                 router.push(`/business/hotel/account/business`)
-                console.log('Success')
+                // console.log('Success')
             }
             else {
                 console.log(error)
@@ -373,8 +385,8 @@ const ContentAccount = () => {
 
     if (businessPropertyOk && businessContactOk && businessLocationOk) {
 
-        console.log('Data : ', businessLocation);
-        console.log('Form Data : ', formDataLocation);
+        // console.log('Data : ', businessLocation);
+        // console.log('Form Data : ', formDataLocation);
 
         return (
             <div className="admin-menu-settings__content">
