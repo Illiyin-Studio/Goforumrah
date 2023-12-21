@@ -19,30 +19,30 @@ const Header = (props: HeaderProps) => {
   const [propertyHotelData, setPropertyHotelData] = useState(null);
   const [userData, setUserData] = useState(null);
   // console.log("Session : ", session)
-  console.log(propertyHotelData);
+  // console.log(propertyHotelData);
 
 
 
   const fetchData = async () => {
-    if (!propertyHotelData && session.data.user.id) {
+    if (!propertyHotelData && session?.data?.user?.id) {
       try {
         // Requires a user_id reference for the endpoint below
         const { status, data, ok, error } = await callAPI('/hotel/list-property', 'POST', { id_hotel_business: session.data.user.id }, true)
         // Assuming propertyHotel is an array
         const lastIndex = data.length - 1;
-        console.log(lastIndex)
+        // console.log(lastIndex)
         if (lastIndex >= 0) {
-          setPropertyHotelData(data[lastIndex]);
+          setPropertyHotelData(data[0]);
         }
       } catch (error) {
         console.log(error);
       }
     }
 
-    if (!userData && session.data.user.id) {
+    if (!userData && session?.data?.user?.id) {
       try {
         // Requires a user_id reference for the endpoint below
-        const { status: statusUser, data: dataUser, ok: okUser, error: errorUser } = await callAPI('/hotel-business/show', 'POST', { id_hotel_business: session.data.user.id }, true)
+        const { status: statusUser, data: dataUser, ok: okUser, error: errorUser } = await callAPI('/hotel-business/show', 'POST', { id_hotel_business: session?.data?.user?.id }, true)
         // Assuming propertyHotel is an array
         setUserData(dataUser);
       } catch (error) {
@@ -56,7 +56,7 @@ const Header = (props: HeaderProps) => {
   useEffect(() => {
     if (propertyHotelData && userData) return
     fetchData();
-  }, []);
+  }, [session]);
 
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
 
@@ -74,6 +74,7 @@ const Header = (props: HeaderProps) => {
       }
       if (profileOk && profile) {
         setProfilePhoto(profile?.profile_icon)
+        // console.log("Profile Hotel Account Menu Business Settings Property Show : ", profile)
       }
     } catch (error) {
       console.error(error)
@@ -81,10 +82,13 @@ const Header = (props: HeaderProps) => {
   }
 
   useEffect(() => {
+    if (!session?.data?.user?.id) return
     if (!profilePhoto) {
       getPropertyProfile()
     }
-  }, [profilePhoto])
+  }, [session, session?.data?.user?.id, profilePhoto])
+
+  // console.log("propertyHotelData : ", propertyHotelData)
 
   return (
     <div className="admin-header">
@@ -94,11 +98,11 @@ const Header = (props: HeaderProps) => {
         </button>
         <div className="admin-business-header__left-content">
           <div className="admin-business-header__left-content-img">
-            <Image className="manage-review__modal-desc-image" src={profilePhoto || Images.Placeholder} alt="Review Image" width={48} height={48} />
+            <img className="manage-review__modal-desc-image" src={profilePhoto || Images.Placeholder} alt="Review Image" width={48} height={48} />
           </div>
           <div className="admin-business-header__left-content-wrapper">
-            <div className="admin-business-header__left-content-location">{propertyHotelData ? propertyHotelData?.property_name : "Big Makkah Hotel"}</div>
-            <div className="admin-business-header__left-content-desc">{propertyHotelData ? "#" + propertyHotelData?.id_hotel : "#10292827"}</div>
+            <div className="admin-business-header__left-content-location">{propertyHotelData && propertyHotelData?.property_name}</div>
+            <div className="admin-business-header__left-content-desc">{propertyHotelData && "#" + propertyHotelData?.id_hotel}</div>
           </div>
         </div>
         <div className="admin-business-header__left-content-link">
@@ -115,7 +119,7 @@ const Header = (props: HeaderProps) => {
         </div>
         <div className="admin-header__user">
           <div className="admin-header__user-toggle " onClick={() => setShowReviewDropdown(true)}>
-            <Image src={profilePhoto || defaultProfileImage} alt="Administrator" width={64} height={64} className="admin-header__user-image" />
+            <img src={profilePhoto || defaultProfileImage} alt="Administrator" width={64} height={64} className="admin-header__user-image" />
             <div className="admin-header__user-group">
               <div className="admin-header__user-name">{userData ? userData?.firstname + " " + userData?.lastname : ""}</div>
               <div className="admin-header__user-title">Administrator</div>
