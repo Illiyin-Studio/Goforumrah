@@ -5,7 +5,6 @@ import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
 import HotelBookingSummary from '@/components/pages/booking/hotels/summary'
 import BannerInfo from '@/components/pages/home/bannerInfo'
-import { useSession } from 'next-auth/react'
 import BookingPayment from '../payment'
 import { useRouter } from 'next/router'
 import AuthModal from '@/components/modals/auth';
@@ -13,11 +12,12 @@ import { getCountries, getCountryCallingCode } from 'react-phone-number-input/in
 import { CountryCode } from 'libphonenumber-js/types'
 import countryLabels from 'react-phone-number-input/locale/en.json'
 import PhoneInput from 'react-phone-number-input/input'
+import { getSession, useSession } from "next-auth/react"
 
 interface IProps {
-  handleNextStep: () => void
-  data: any;
-  onDataSubmit: (formData: any) => void; // Add this prop for the callback function
+  handleNextStep?: () => void
+  data?: any;
+  onDataSubmit?: (formData: any) => void; // Add this prop for the callback function
 }
 
 interface formProps {
@@ -81,28 +81,32 @@ interface selectedPhoneCodeProps {
 const BookingDetails = (props: IProps) => {
   const router = useRouter();
   const data = props;
+  console.log("data BookingDetails index : ", data)
+  const id_hotel = data.data?.id_hotel
+  const checkin = data.data?.check_in
+  const checkout = data.data?.check_out
 
-  const { id, checkin, checkout } = router.query;
-  const queryParams = `id=${id}&checkin=${checkin}&checkout=${checkout}`;
+  const queryParams = `id=${id_hotel}&checkin=${checkin}&checkout=${checkout}`;
   // console.log(queryParams)
 
   const { data: session, status } = useSession()
   const [specialReqSmoking, setSpecialReqSmoking] = useState("Non-smoking");
   const [specialReqBed, setSpecialReqBed] = useState("I’d like a large bed");
   const id_customer = (status === 'authenticated' || session) ? Number(session.user.id) : null;
+  const [errorBanner, setErrorBanner] = useState<string | null>(null);
   // console.log(status)
 
   //Forms
   const [formData, setFormData] = useState({
     id_hotel_booking: null,
-    id_customer: id_customer,
-    id_hotel: props.data.id_hotel,
-    id_hotel_layout: props.data?.hotel_layout[0].id_hotel_layout,
-    checkin: props.data.checkin,
-    checkout: props.data.checkout,
+    id_customer: session ? Number(session.user.id) : null,
+    id_hotel: data?.data?.id_hotel,
+    id_hotel_layout: data?.data?.hotel_layout?.id_hotel_layout,
+    checkin: checkin,
+    checkout: checkout,
     title: 'Mr',
     fullname: '',
-    country: 'asia',
+    country: 'GB',
     phone: '+1 ',
     email: '',
     guest_title: 'Mr',
@@ -111,17 +115,42 @@ const BookingDetails = (props: IProps) => {
     note: '',
   });
 
-  console.log('Detail Booking', formData);
+  // useEffect to update id_customer when session changes
+  useEffect(() => {
+    if (session && session.user.id) {
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        id_customer: Number(session.user.id),
+      }));
+    }
+  }, [session]);
+
+  console.log('formData Detail Booking : ', formData);
 
   const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     event.preventDefault();
+    
+    // Check if required fields are empty
+    if (
+      formData.fullname.trim() === '' ||
+      formData.phone.trim() === '+1 ' ||
+      formData.email.trim() === '' ||
+      formData.guest_fullname.trim() === ''
+    ) {
+      // Handle the case where required fields are empty
+      console.error('Please fill in all required fields.');
+      setErrorBanner('Please fill in all required fields.');
+      // Scroll to the top of the page
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
 
     const { status, data, ok, error } = await callAPI('/hotel-booking/store', 'POST', formData, true)
     console.log(status, data, ok, error);
     if (ok) {
       console.log("success api handle submit detail booking store   ", status, data, ok, error);
-      // Call the callback function with the formData when the API call is successful
-      props.onDataSubmit(data);
+      // Redirect back to the booking details page with the query parameters
+      router.push(`/booking/hotel/${id_hotel}/${data?.id_hotel_booking}`);
     } else {
       console.log("fail to handle submit post api detail booking store   ", status, data, ok, error);
       if (status === 400) {
@@ -269,6 +298,16 @@ const BookingDetails = (props: IProps) => {
 
   return (
     <div className="container">
+      <div className='mt-3'>
+        {errorBanner && 
+        <>
+          <div className='d-flex gap-3 booking-error-banner'>
+            <SVGIcon src={Icons.CircleErrorLarge} width={40} height={40} />
+            <p className='fs-xl'>{errorBanner}</p>
+          </div>
+        </>
+        }
+      </div>
       <div className="booking-hotel__wrapper">
         <form id="formBookingHotel" className="booking-hotel__inner">
           <BannerSection />
@@ -311,6 +350,8 @@ const BannerSection = () => {
 }
 
 const ContactSection = (props: formProps & handleInputChangeProps & handleSelectChangeProps & handlePhoneCodeChangeProps & handlePhoneSelectAndInputProps & selectedPhoneCodeProps) => {
+  const session = useSession();
+  const status = session.status;
 
   return (
     <div className="booking-hotel__card">
@@ -332,7 +373,7 @@ const ContactSection = (props: formProps & handleInputChangeProps & handleSelect
         </div>
         <div className="booking-hotel__contact-block">
           <label htmlFor="countryBooking">Country/Region</label>
-          <select name="country" id="countryBooking" placeholder="Select your country" onChange={props.handleSelectChange}>
+          <select name="country" id="countryBooking" placeholder="Select your country" onChange={props.handleSelectChange} defaultValue={"GB"}>
             {getCountries().map((country) => (
               <option key={country} value={country}>
                 {countryLabels[country]}
@@ -614,6 +655,7 @@ const AggreementSection = (props: AggreementSectionProps) => {
 }
 
 const FooterSection = (props: IProps & AggreementCheckedProps & handleSubmitProps) => {
+  console.log("FooterSection props : ", props);
   const { data, status } = useSession()
   console.log(data, status)
 
@@ -625,7 +667,7 @@ const FooterSection = (props: IProps & AggreementCheckedProps & handleSubmitProp
         <div className="booking-hotel__footer-total">
           <p>Total :</p>
           <div className="booking-hotel__footer-price">
-            <h5>$ {props.data.hotel_layout[0].price}</h5>
+            <h5>$ {props.data.hotel_layout.price}</h5>
             <a href="#" className="booking-hotel__footer-details">See pricing details</a>
           </div>
         </div>
