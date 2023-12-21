@@ -395,17 +395,32 @@ const PartnerList = (props: PartnerListProps) => {
       <td>
         {status === 0 && (
           <div className="admin-partner__table-status admin-partner__table-status--ongoing">
-            Ongoing
+            NeedPayment
           </div>
         )}
         {status === 1 && (
-          <div className="admin-partner__table-status admin-partner__table-status--paid">
-            Completed
+          <div className="admin-partner__table-status admin-partner__table-status--waiting">
+            Waiting Verification
           </div>
         )}
         {status === 2 && (
+          <div className="admin-partner__table-status admin-partner__table-status--ongoing">
+            Confirmed
+          </div>
+        )}
+        {status === 3  && (
+          <div className="admin-partner__table-status admin-partner__table-status--canceled">
+            Rejected
+          </div>
+        )}
+        {status === 4  && (
           <div className="admin-partner__table-status admin-partner__table-status--canceled">
             Canceled
+          </div>
+        )}
+        {status === 5  && (
+          <div className="admin-partner__table-status admin-partner__table-status--paid">
+            Completed
           </div>
         )}
       </td>
