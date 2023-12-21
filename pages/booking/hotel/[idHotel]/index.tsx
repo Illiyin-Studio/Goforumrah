@@ -57,7 +57,7 @@ export async function getServerSideProps(context) {
 
   const { status, data, ok, error } = await callAPI("/hotel/detail", "POST", payload);
   const { status : statusSelectedRoom, data : dataSelectedRoom, ok : okSelectedRoom, error : errorSelectedRoom } = await callAPI("/hotel/selected-layout", "POST", payloadSelectedRoom);
-  console.log(status, data, ok, error);
+  // console.log(status, data, ok, error);
 
   if (ok && okSelectedRoom) {
     return {
@@ -87,7 +87,7 @@ const Booking = (props: IProps) => {
 
   const { data } = props
   const { id, checkin, checkout } = router.query;
-  console.log("Router Query : ", id, checkin, checkout);
+  // console.log("Router Query : ", id, checkin, checkout);
 
   if (session.status === "unauthenticated") {
     router.push(`/hotel/detail?id=${id}&checkin=${checkin}&checkout=${checkout}&status=unauthenticated`);

@@ -41,12 +41,12 @@ const BookingPayment = (props: IProps) => {
   const router = useRouter();
   const { data, bookingDetailData } = props  
   // Convert the array to an object using destructuring
-  const [objData] = data || []; // Default to an empty array if data is falsy
-  console.log("data BookingPayment index : ", data)
+  const objData = data[0] || []; // Default to an empty array if data is falsy
+  // console.log("data BookingPayment index : ", data)
   const [dataPaymentUser, setDataPaymentUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  console.log('Booking Detail Data :', bookingDetailData);
+  // console.log('Booking Detail Data :', bookingDetailData);
 
   const { checkin, checkout} = router.query;
   const queryParams = `id=${objData?.id_car_business_fleet}&checkin=${checkin}&checkout=${checkout}`;
@@ -65,19 +65,19 @@ const BookingPayment = (props: IProps) => {
   const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     event.preventDefault();
     const { status, data, ok, error } = await callAPI('/car-business-booking/add-booking', 'POST', bookingDetailData, true)
-    console.log(status, data, ok, error);
+    // console.log(status, data, ok, error);
     if (ok) {
       console.log("success api handle submit detail booking car store   ", status, data, ok, error);
       setFormData((prevFormData) => ({
         ...prevFormData,
         id_car_booking: Number(data.id_car_booking),
       }));
-      console.log("formData Car Payment : ", formData);
+      // console.log("formData Car Payment : ", formData);
       // Call the callback function with the formData when the API call is successful
       if(data){        
         const { status : statusPayment, data : dataPayment, ok : okPayment, error : errorPayment } = await callAPI('/car-business-booking/add-payment', 'POST', {id_car_booking: Number(data.id_car_booking), card_name: formData.card_name, card_number: formData.card_number, card_type: formData.card_type, expired_date: formData.expired_date, cvv: formData.cvv }, true)
         if (ok) {
-          console.log("success api handle submit BOOKING car PAYMENT store   ", statusPayment, dataPayment, okPayment, errorPayment);
+          // console.log("success api handle submit BOOKING car PAYMENT store   ", statusPayment, dataPayment, okPayment, errorPayment);
           // Call the callback function with the formData when the API call is successful
           props.onDataPaymentSubmit(dataPayment);
         } else {
@@ -100,7 +100,7 @@ const BookingPayment = (props: IProps) => {
       [name]: value,
     }));
 
-    console.log('Booking Payment Form Data Update : ', formData);
+    // console.log('Booking Payment Form Data Update : ', formData);
   };
 
   const handleInputCardNumberChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -123,7 +123,7 @@ const BookingPayment = (props: IProps) => {
       card_number: formattedValue,
     }));
 
-    console.log('Booking Payment Form Data Update : ', formData);
+    // console.log('Booking Payment Form Data Update : ', formData);
   };
 
   
@@ -150,7 +150,7 @@ const BookingPayment = (props: IProps) => {
       }));
     }
 
-    console.log('Booking Payment Form Data Update : ', formData);
+    // console.log('Booking Payment Form Data Update : ', formData);
   };
   
   const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
@@ -160,7 +160,7 @@ const BookingPayment = (props: IProps) => {
       [name]: value,
     }));
 
-    console.log('Booking Payment Form Data Update : ', formData);
+    // console.log('Booking Payment Form Data Update : ', formData);
   };
   
   // Add a state for the checkbox
@@ -169,24 +169,28 @@ const BookingPayment = (props: IProps) => {
   // Handle the checkbox change event
   const handleAgreementChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setAgreementChecked(event.target.checked);
-    console.log('Update FormData : ', formData);
+    // console.log('Update FormData : ', formData);
   };  
 
-  // Create a state variable for the remaining time (in seconds)
-  const [remainingTime, setRemainingTime] = useState(24 * 60 * 60);
+  
+  const calculateRemainingTime = () => {
+    const createdAtTimestamp = new Date(objData.created_at || null).getTime();
+    const currentTime = new Date().getTime();
+    const timeDifferenceInSeconds = Math.floor((currentTime - createdAtTimestamp) / 1000);
 
-  // Create a function to format the remaining time as HH:mm:ss
-  const formatTime = (time) => {
-    const hours = Math.floor(time / 3600);
-    const minutes = Math.floor((time % 3600) / 60);
-    const seconds = time % 60;
-    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    // Set a limit for the countdown (e.g., 24 hours)
+    const maxCountdown = 24 * 60 * 60;
+
+    return Math.max(maxCountdown - timeDifferenceInSeconds, 0);
   };
+
+  // Create a state variable for the remaining time (in seconds)
+  const [remainingTime, setRemainingTime] = useState(calculateRemainingTime);
 
   // Update the countdown every second
   useEffect(() => {
     const timer = setInterval(() => {
-      setRemainingTime((prevTime) => prevTime - 1);
+      setRemainingTime((prevTime) => Math.max(prevTime - 1, 0));
     }, 1000);
 
     // Clear the interval when the component unmounts
@@ -194,8 +198,6 @@ const BookingPayment = (props: IProps) => {
       clearInterval(timer);
     };
   }, []);
-
-
 
   const fetchData = async () => {
     if(status !== 'authenticated') return
@@ -222,7 +224,7 @@ const BookingPayment = (props: IProps) => {
     if (dataPaymentUser) return
     fetchData();
   }, []); // Trigger the fetch when the currentPage changes
-  console.log('Booking Payment Form Data Update : ', formData);
+  // console.log('Booking Payment Form Data Update : ', formData);
   return (
     <>
       <div className="booking-hotel__timer">
@@ -317,8 +319,8 @@ const AggreementSection = (props) => {
 const FooterSection = (props) => {
   const {data : dataCarBooking} = props
   const { data, status } = useSession()
-  const [objDataCarBooking] = dataCarBooking || []; // Default to an empty array if data is falsy
-  console.log('objDataCarBooking footer', objDataCarBooking)
+  const objDataCarBooking = dataCarBooking[0] || []; // Default to an empty array if data is falsy
+  // console.log('objDataCarBooking footer', objDataCarBooking)
 
   const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'customer'
   const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'customer')

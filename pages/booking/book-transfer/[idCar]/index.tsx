@@ -15,64 +15,53 @@ import BookingDetails from '@/components/pages/booking/book-transfer/details'
 import BookingConfirmation from '@/components/pages/booking/book-transfer/confirmation'
 import BookingPayment from '@/components/pages/booking/book-transfer/payment'
 import LoadingOverlay from '@/components/loadingOverlay/index'
-
+import { authOptions } from '@/pages/api/auth/[...nextauth]'
+import { getServerSession } from 'next-auth'
 
 // Retrieve Data from APIs
 export async function getServerSideProps(context) {
+  const session = await getServerSession(context.req, context.res, authOptions)
+  if (!session?.user) return { notFound: true }
   const idCar = context.params?.idCar;
-  return {
-    props: {
-      idCar,
-    },
+
+  const { checkin, checkout } = context.query || {};
+
+  const payload = {
+    id_car_business_fleet: idCar,
+    pickup_date_time: checkin,
+    dropoff_date_time: checkout,
   };
+
+  const { status, data, ok, error } = await callAPI("/car-business-booking/car-details", "POST", payload, true, session.user.accessToken);
+  console.log(status, data, ok, error);
+
+  
+  if (ok) {
+    return {
+      props: {
+        idCar,
+        data,
+      },
+    };
+  } else {
+    return {
+      notFound: true,
+    };
+  }
 }
 
 interface IProps {
+  data: any
   idCar: any
 }
+
 const Booking = (props: IProps) => {
   const router = useRouter();
   const service = Services.BookTransfer
   const session = useSession();
 
-  const { idCar } = props;
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const { data, idCar } = props;
   const { checkin, checkout} = router.query;
-
-  useEffect(() => {
-    if(data) return
-    const fetchData = async () => {
-      const payload = {
-        id_car_business_fleet: idCar,
-        pickup_date_time: checkin,
-        dropoff_date_time: checkout,
-      };
-      try {
-        const { status, data, ok, error } = await callAPI('/car-business-booking/car-details', 'POST', payload, true);
-        console.log(status, data, ok, error);
-        setData(data)
-        setLoading(false)
-      } catch (error) {
-        return {
-          notFound: true,
-        };
-      }
-    }
-
-    fetchData();
-  }, [idCar, checkin, checkout]);
-
-  if (loading) {
-    return <LoadingOverlay />
-  }
-
-  if (error) {
-    return {
-      notFound: true,
-    }
-  }
 
   if (session.status === "unauthenticated") {
     router.push(`/car/detail?id=${idCar}&checkin=${checkin}&checkout=${checkout}&status=unauthenticated`);
