@@ -181,9 +181,8 @@ export default function NewPackageForm() {
           include_status: facility.included ? 2 : 1,
         }));
 
-        // Temporary
         const payloadFacilities = {
-          id_tour_package: idTourPackage, // Blocking
+          id_tour_package: idTourPackage,
           facilities: facilitiesArray,
         };
 
@@ -213,9 +212,8 @@ export default function NewPackageForm() {
           photo: photo,
         }));
 
-        // Temporary
         const payloadPhotos = {
-          id_tour_package: idTourPackage, // Blocking
+          id_tour_package: idTourPackage, 
           photos: photosArray,
         };
 
@@ -241,7 +239,11 @@ export default function NewPackageForm() {
 
         // After store photos, store the plans and retrieve id_tour_package from API response (Waiting change from API)
 
+        console.log('====================================');
+        console.log(tourPackagePlans, 'tourPackagePlans');
+        console.log('====================================');
         const plansArray = tourPackagePlans.map((plan) => ({
+          id_tour_package: idTourPackage,
           type_plan: plan.type_plan,
           plan_name: plan.plan_name,
           price: plan.price,
@@ -254,31 +256,31 @@ export default function NewPackageForm() {
           })),
         }));
 
-        // Temporary
-        const payloadPlans = {
-          id_tour_package: idTourPackage, // Blocking
-          tour_plan: plansArray,
-        };
+        // console.log(" Plans: ", plansArray);
 
-        console.log("Payload Plans: ", payloadPlans);
+        // const payloadPlans = {
+        //   plansArray
+        // };
 
-        // const {
-        //   ok: plansOk,
-        //   data: plansData,
-        //   error: plansError,
-        // } = await callAPI(
-        //   "/tour-package/plan-store",
-        //   "POST",
-        //   payloadPlans,
-        //   true
-        // );
+        // console.log("Payload Plans: ", payloadPlans);
 
-        // if (plansOk) {
-        //   console.log("Plans data stored successfully");
-        //   console.log(plansData);
-        // } else {
-        //   console.error("Failed to store plans data:", plansError);
-        // }
+        const {
+          ok: plansOk,
+          data: plansData,
+          error: plansError,
+        } = await callAPI(
+          "/tour-package/plan-store",
+          "POST",
+          plansArray,
+          true
+        );
+
+        if (plansOk) {
+          console.log("Plans data stored successfully");
+          console.log(plansData);
+        } else {
+          console.error("Failed to store plans data:", plansError);
+        }
 
       } else {
         console.error("Failed to store tour package data:", tourPackageError);
