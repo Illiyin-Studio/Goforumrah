@@ -23,8 +23,8 @@ export default function PartnerHotel() {
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0]);
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false);
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState(4);
-  const [displayFilter, setDisplayFilter] = useState("This Year");
+  const [filter, setFilter] = useState(3);
+  const [displayFilter, setDisplayFilter] = useState("This Month");
 
   const [loading, setLoading] = useState(true);
 
@@ -38,30 +38,46 @@ export default function PartnerHotel() {
       filter: filter,
       search: search,
       show_per_page: itemsPerPage,
-    };
+    }
 
     const payloadOnGoing = {
       booking_status: 1,
       filter: filter,
       search: search,
       show_per_page: itemsPerPage,
-    };
+    }
+
+    const payloadCompleted = {
+      booking_status: 2,
+      filter: filter,
+      search: search,
+      show_per_page: itemsPerPage
+    }
+
+    const payloadCanceled = {
+      booking_status: 3,
+      filter: filter,
+      search: search,
+      show_per_page: itemsPerPage
+    }
 
     try {
     // Fetch data for all table using Promise all
-    const [dataAll, dataOnGoing] = await Promise.all([
+    const [dataAll, dataOnGoing, dataCompleted, dataCanceled] = await Promise.all([
       callAPI(`/admin-tour-package/show-all`, "POST", payloadAll, true),
       callAPI(`/admin-tour-package/show-all`, "POST", payloadOnGoing, true),
+      callAPI(`/admin-tour-package/show-all`, "POST", payloadCompleted, true),
+      callAPI(`/admin-tour-package/show-all`, "POST", payloadCanceled, true),
     ]);
 
     // console.log(`dataAll: `, dataAll.data.data)
-    console.log(`dataOnGoing: `, dataOnGoing.data.data)
+    // console.log(`dataOnGoing: `, dataOnGoing.data.data)
     
     setTabs({
       'All': dataAll.data.data,
       'On Going': dataOnGoing.data.data,
-      'Completed': [],
-      'Canceled': []
+      'Completed': dataCompleted.data.data, 
+      'Canceled': dataCanceled.data.data
     })
     } catch (error) {
       console.log(error);
@@ -400,7 +416,7 @@ const PartnerList = (props: PartnerListProps) => {
         )}
         {status === 1 && (
           <div className="admin-partner__table-status admin-partner__table-status--waiting">
-            Waiting Verification
+            WaitingVerification
           </div>
         )}
         {status === 2 && (
