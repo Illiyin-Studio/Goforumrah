@@ -13,25 +13,40 @@ import BookingFlights from '@/components/pages/booking/flights'
 import BookingBookTransfer from '@/components/pages/booking/book-transfer'
 import BookingTourPackage from '@/components/pages/booking/tour'
 import { getSession, useSession } from "next-auth/react"
+import { authOptions } from '@/pages/api/auth/[...nextauth]'
+import { getServerSession } from 'next-auth'
 import LoadingOverlay from '@/components/loadingOverlay/index'
 import BookingHeader from '@/components/pages/booking/header'
 import BookingPayment from '@/components/pages/booking/hotels/payment'
 
-
 // Retrieve Data from APIs
-export async function getServerSideProps(context) {
+export async function getServerSideProps(context) {  
+  const session = await getServerSession(context.req, context.res, authOptions)
+  if (!session?.user) return { notFound: true }
+
   const idHotelBooking = context.params?.idHotelBooking;
   const resolvedUrl = context?.resolvedUrl || '/'
 
-  return {
-    props: {
-      idHotelBooking,
-      resolvedUrl
-    },
-  };
+
+  const { status, data, ok, error } = await callAPI('/hotel-booking/detail', 'POST', { id_hotel_booking: idHotelBooking }, true, session.user.accessToken)
+  
+  if (ok) {
+    return {
+      props: {
+        data,
+        idHotelBooking,
+        resolvedUrl
+      },
+    };
+  } else {
+    return {
+      notFound: true,
+    };
+  }
 }
 
 interface IProps {
+  data: any
   idHotelBooking: any
   resolvedUrl: string
 }
@@ -40,43 +55,11 @@ const Booking = (props: IProps) => {
   const service = Services.Hotel
   const session = useSession();
 
-  const { idHotelBooking } = props;
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-
-  useEffect(() => {
-    const fetchDataHotel = async () => {
-      try {
-        const { status, data, ok, error } = await callAPI('/hotel-booking/detail', 'POST', { id_hotel_booking: idHotelBooking }, true)
-        if (data?.status !== 0) {
-          router.push(`/booking/hotel/${data?.id_hotel}/${data?.id_hotel_booking}/complete`);
-        }
-        setData(data);
-        setLoading(false);
-      } catch (error) {
-        setError(error);
-        setLoading(false);
-      }
-    };
-    if (service === Services.Hotel) {
-      fetchDataHotel();
-    } else {
-      setLoading(false);
-    }
-  }, [router.query]);
-
-  if (loading) {
-    return <LoadingOverlay />
+  const { data, idHotelBooking } = props;
+  
+  if (data?.status !== 0) {
+    router.push(`/booking/hotel/${data?.id_hotel}/${data?.id_hotel_booking}/complete`);
   }
-
-  if (error) {
-    return {
-      notFound: true,
-    }
-  }
-
   if (session.status === "unauthenticated") {
     router.push(`/hotel/detail?id=${data?.id_hotel}&checkin=${data?.checkin}&checkout=${data?.checkout}&status=unauthenticated`);
   }
@@ -86,7 +69,7 @@ const Booking = (props: IProps) => {
     window.scrollTo({ top: 0, behavior: 'auto' })
   }
 
-  console.log("data fetched on booking payment hotel : ", data)
+  // console.log("data fetched on booking payment hotel : ", data)
 
   return (
     <>

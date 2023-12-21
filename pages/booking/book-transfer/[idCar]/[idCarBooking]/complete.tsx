@@ -15,61 +15,45 @@ import BookingDetails from '@/components/pages/booking/book-transfer/details'
 import BookingConfirmation from '@/components/pages/booking/book-transfer/confirmation'
 import BookingPayment from '@/components/pages/booking/book-transfer/payment'
 import LoadingOverlay from '@/components/loadingOverlay/index'
-
+import { authOptions } from '@/pages/api/auth/[...nextauth]'
+import { getServerSession } from 'next-auth'
 
 // Retrieve Data from APIs
 export async function getServerSideProps(context) {
+  const session = await getServerSession(context.req, context.res, authOptions)
+  if (!session?.user) return { notFound: true }
   const idCarBooking = context.params?.idCarBooking;
-  return {
-    props: {
-      idCarBooking,
-    },
-  };
+
+  const { status, data, ok, error } = await callAPI('/car-business-booking/show-booking', 'POST', {id_car_booking: idCarBooking}, true, session.user.accessToken);
+  // console.log(status, data, ok, error);
+  
+  if (ok) {
+    return {
+      props: {
+        idCarBooking,
+        data,
+      },
+    };
+  } else {
+    return {
+      notFound: true,
+    };
+  }
 }
 
 interface IProps {
   idCarBooking: any
+  data: any
 }
 const Booking = (props: IProps) => {
   const router = useRouter();
   const service = Services.BookTransfer
   const session = useSession();
 
-  const { idCarBooking } = props;
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const { checkin, checkout} = router.query;
+  const { idCarBooking, data } = props;
 
-  useEffect(() => {
-    if(data) return
-    const fetchData = async () => {
-      try {
-        const { status, data, ok, error } = await callAPI('/car-business-booking/show-booking', 'POST', {id_car_booking: idCarBooking}, true);
-        console.log(status, data, ok, error);
-        if(data?.[0]?.status === 0){
-          router.push(`/booking/book-transfer/${data?.[0]?.id_car_business_fleet}/${data?.[0]?.id_car_booking}`);
-        }
-        setData(data)
-        setLoading(false)
-      } catch (error) {
-        return {
-          notFound: true,
-        };
-      }
-    }
-
-    fetchData();
-  }, [idCarBooking]);
-
-  if (loading) {
-    return <LoadingOverlay />
-  }
-
-  if (error) {
-    return {
-      notFound: true,
-    }
+  if(data?.[0]?.status === 0){
+    router.push(`/booking/book-transfer/${data?.[0]?.id_car_business_fleet}/${data?.[0]?.id_car_booking}`);
   }
 
   if (session.status === "unauthenticated") {
@@ -81,7 +65,7 @@ const Booking = (props: IProps) => {
     window.scrollTo({ top: 0, behavior: 'auto' })
   }
 
-  console.log("data fetched on booking payment car : ", data)
+  // console.log("data fetched on booking payment car : ", data)
 
   return (
     <Layout>
