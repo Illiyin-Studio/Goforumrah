@@ -5,20 +5,17 @@ import DropdownMenu from "@/components/elements/dropdownMenu";
 import SVGIcon from "@/components/elements/icons";
 import { Icons } from "@/types/enums";
 import Link from "next/link";
-import { type } from "os";
-import axios from "axios";
 import { callAPI } from "@/lib/axiosHelper";
 import LoadingOverlay from "@/components/loadingOverlay";
 import moment from "moment";
-import { cl } from "@fullcalendar/core/internal-common";
 
 export default function PartnerHotel() {
   const [tabs, setTabs] = useState({
-    'All': [],
-    'On Going': [],
-    'Completed': [],
-    'Canceled': []
-  })
+    "All": [],
+    "On Going": [],
+    "Completed": [],
+    "Canceled": []
+  });
 
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0]);
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false);
@@ -32,63 +29,110 @@ export default function PartnerHotel() {
   const [totalPages, setTotalPages] = useState({});
   const itemsPerPage = 10;
 
-  const fetchData = async () => {
+  useEffect(() => {
+    fetchData(currentPage);
+  }, [currentPage, filter, search]);
+
+  const fetchData = async (page) => {
     const payloadAll = {
       booking_status: null,
       filter: filter,
       search: search,
       show_per_page: itemsPerPage,
-    }
+    };
 
     const payloadOnGoing = {
       booking_status: 1,
       filter: filter,
       search: search,
       show_per_page: itemsPerPage,
-    }
+    };
 
     const payloadCompleted = {
       booking_status: 2,
       filter: filter,
       search: search,
-      show_per_page: itemsPerPage
-    }
+      show_per_page: itemsPerPage,
+    };
 
     const payloadCanceled = {
       booking_status: 3,
       filter: filter,
       search: search,
-      show_per_page: itemsPerPage
-    }
+      show_per_page: itemsPerPage,
+    };
 
     try {
-    // Fetch data for all table using Promise all
-    const [dataAll, dataOnGoing, dataCompleted, dataCanceled] = await Promise.all([
-      callAPI(`/admin-tour-package/show-all`, "POST", payloadAll, true),
-      callAPI(`/admin-tour-package/show-all`, "POST", payloadOnGoing, true),
-      callAPI(`/admin-tour-package/show-all`, "POST", payloadCompleted, true),
-      callAPI(`/admin-tour-package/show-all`, "POST", payloadCanceled, true),
-    ]);
+      // Fetch data for all table using Promise all
+      const [dataAll, dataOnGoing, dataCompleted, dataCanceled] =
+        await Promise.all([
+          callAPI(
+            `/admin-tour-package/show-all?page=${page}`,
+            "POST",
+            payloadAll,
+            true
+          ),
+          callAPI(
+            `/admin-tour-package/show-all?page=${page}`,
+            "POST",
+            payloadOnGoing,
+            true
+          ),
+          callAPI(
+            `/admin-tour-package/show-all?page=${page}`,
+            "POST",
+            payloadCompleted,
+            true
+          ),
+          callAPI(
+            `/admin-tour-package/show-all?page=${page}`,
+            "POST",
+            payloadCanceled,
+            true
+          ),
+        ]);
 
-    // console.log(`dataAll: `, dataAll.data.data)
-    // console.log(`dataOnGoing: `, dataOnGoing.data.data)
-    
-    setTabs({
-      'All': dataAll.data.data,
-      'On Going': dataOnGoing.data.data,
-      'Completed': dataCompleted.data.data, 
-      'Canceled': dataCanceled.data.data
-    })
+      // console.log(`dataAll: `, dataAll.data.data)
+      // console.log(`dataOnGoing: `, dataOnGoing.data.data)
+
+      const updatedTabs = {
+        "All": dataAll.data.data,
+        "On Going": dataOnGoing.data.data,
+        "Completed": dataCompleted.data.data,
+        "Canceled": dataCanceled.data.data,
+      };
+
+      // Calculate total pages for each tab and set them in state
+      const totalCount = dataAll.data.total;
+      const totalPagesAll = Math.ceil(totalCount / itemsPerPage);
+      const totalPagesOnGoing = Math.ceil(
+        dataOnGoing.data.total / itemsPerPage
+      );
+      const totalPagesCompleted = Math.ceil(
+        dataCompleted.data.total / itemsPerPage
+      );
+      const totalPagesCanceled = Math.ceil(
+        dataCanceled.data.total / itemsPerPage
+      );
+
+      // set total pages in the state for each table
+      setTotalPages({
+        "All": totalPagesAll,
+        "On Going": totalPagesOnGoing,
+        "Completed": totalPagesCompleted,
+        "Canceled": totalPagesCanceled,
+      });
+
+      setTabs(updatedTabs);
+      setLoading(false);
     } catch (error) {
+      setLoading(false);
       console.log(error);
     }
     setLoading(false);
-  }
+  };
 
 
-  useEffect(() => {
-    fetchData()
-  }, [filter, search])
 
   // Handle for filter
   const handleFilter = (value) => {
@@ -118,7 +162,9 @@ export default function PartnerHotel() {
                       <button
                         key={index}
                         className={`btn ${tab === selectedTab ? "active" : ""}`}
-                        onClick={() => { setSelectedTab(tab), setCurrentPage(1) }}
+                        onClick={() => {
+                          setSelectedTab(tab), setCurrentPage(1);
+                        }}
                       >
                         {tab}
                       </button>
@@ -198,7 +244,9 @@ export default function PartnerHotel() {
                         <th>Tour Package</th>
                         <th>Country</th>
                         <th>Quantity</th>
-                        <th className="admin-booking__table-list--center">Package Type</th>
+                        <th className="admin-booking__table-list--center">
+                          Package Type
+                        </th>
                         <th>Date </th>
                         <th className="admin-partner__table-list--center">
                           Status
@@ -214,22 +262,62 @@ export default function PartnerHotel() {
                           </td>
                         </tr>
                       )}
-                      {!loading &&
-                        tabs[selectedTab].length === 0 && (
-                          <tr>
-                            <td colSpan={8} className="text-center">
-                              No data found
-                            </td>
-                          </tr>
-                        )}
+                      {!loading && tabs[selectedTab].length === 0 && (
+                        <tr>
+                          <td colSpan={8} className="text-center">
+                            No data found
+                          </td>
+                        </tr>
+                      )}
                       {!loading &&
                         tabs[selectedTab].length > 0 &&
                         tabs[selectedTab].map((tourItem, index) => (
-                          <PartnerList {...tourItem}  no={index + 1} key={index}/>
-                        ))
-                      }
+                          <PartnerList
+                            {...tourItem}
+                            no={index + 1}
+                            key={index}
+                          />
+                        ))}
                     </tbody>
                   </table>
+                </div>
+
+                <div className="admin-booking-tour__pagination">
+                  {!loading &&
+                    tabs[selectedTab].length > 0 &&
+                    <div className="pagination">
+                      <button
+                        type="button"
+                        className={`pagination__button pagination__button--arrow${currentPage === 2 ? ' disabled' : ''}}`}
+                        onClick={() => { setCurrentPage(currentPage - 1), setLoading(true) }}
+                        disabled={currentPage === 1}
+                      >
+                        <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
+                      </button>
+                      {Array.from({ length: totalPages[selectedTab] || 1 }, (_, i) => i + 1).map((number) => {
+                        const isCloseToCurrent = number >= currentPage - 2 && number <= currentPage + 2
+                        const hasMoreOnLeft = number !== 1 && number === currentPage - 3
+                        const hasMoreOnRight = number !== totalPages && number === currentPage + 3
+                        const isFirst = number === 1
+                        const isLast = number === totalPages
+
+                        const isVisible = isCloseToCurrent || hasMoreOnLeft || hasMoreOnRight || isFirst || isLast
+
+                        return isVisible && (
+                          <button key={number} onClick={() => !(hasMoreOnLeft || hasMoreOnRight) && (setLoading(true), setCurrentPage(number))} type="button" className={`pagination__button ${number === currentPage ? 'active' : ''}`} style={{ cursor: hasMoreOnLeft || hasMoreOnRight ? 'default' : 'pointer' }}>{(hasMoreOnLeft || hasMoreOnRight) ? '...' : number}</button>
+                        )
+                      })}
+                      <button
+                        type="button"
+                        className={`pagination__button pagination__button--arrow${currentPage === totalPages[selectedTab] ? 'disabled' : ''}`}
+                        onClick={() => { setCurrentPage(currentPage + 1), setLoading(true) }}
+                        disabled={currentPage === totalPages[selectedTab]}
+                      >
+                        <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
+                      </button>
+                    </div>
+                  }
+
                 </div>
               </div>
             </div>
@@ -424,17 +512,17 @@ const PartnerList = (props: PartnerListProps) => {
             Confirmed
           </div>
         )}
-        {status === 3  && (
+        {status === 3 && (
           <div className="admin-partner__table-status admin-partner__table-status--canceled">
             Rejected
           </div>
         )}
-        {status === 4  && (
+        {status === 4 && (
           <div className="admin-partner__table-status admin-partner__table-status--canceled">
             Canceled
           </div>
         )}
-        {status === 5  && (
+        {status === 5 && (
           <div className="admin-partner__table-status admin-partner__table-status--paid">
             Completed
           </div>
