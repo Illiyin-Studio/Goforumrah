@@ -19,6 +19,17 @@
     gap: toRem(32);
   }
 
+  .admin-business-header__left-content-img{
+    width: toRem(48);
+    height: toRem(48);
+    overflow: hidden;
+    img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
   &__left-content {
     @include flex(row, center);
     gap: toRem(8);

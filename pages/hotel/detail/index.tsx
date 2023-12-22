@@ -26,6 +26,7 @@ import hotelImagery5 from "@/assets/images/hotel_details_imagery_5.png";
 import reviewerProfile1 from "@/assets/images/reviewer_profile_1.png";
 import reviewerProfile2 from "@/assets/images/reviewer_profile_2.png";
 import reviewerProfile3 from "@/assets/images/reviewer_profile_3.png";
+import defaultProfileImage from '@/assets/images/default_profile_64x64.png'
 import logoText from "@/assets/images/logo_text.svg";
 import logoTextDark from "@/assets/images/logo_text_dark.svg";
 
@@ -394,7 +395,7 @@ const HotelDetailsDescription = (props: HotelDetailsDescriptionProps) => {
 
   const { hotel_facilities } = props;
   const facilitiesArray = hotel_facilities?.facilities.split(",").slice(0, 3);
-  console.log(facilitiesArray);
+  // console.log(facilitiesArray);
   const { description } = props;
 
   const renderFacilities = () => {
@@ -485,6 +486,7 @@ interface HotelDetailsReviewsProps {
   hotel_review_star_average: number;
 }
 const HotelDetailsReviews = (props: HotelDetailsReviewsProps) => {
+  // console.log("props.hotel_review", props.hotel_review);
   return (
     <div className="hotel-details__reviews">
       <div className="hotel-details__reviews-header">
@@ -509,12 +511,7 @@ const HotelDetailsReviews = (props: HotelDetailsReviewsProps) => {
       <div className="hotel-details__reviews-wrapper">
         {props.hotel_review.slice(0, 3).map((hotel_review, index) => (
           <div key={index} className="hotel-details__reviews-review">
-            <img
-              src={reviewerProfile1.toString()}
-              alt="reviewer profile"
-              width={48}
-              height={48}
-            />
+            <img src={Images.Placeholder} alt="reviewer profile" width={48} height={48}/>
             <div className="hotel-details__reviews-review-column">
               <div className="hotel-details__reviews-review-content">
                 <div className="hotel-details__reviews-review-content--chips">
@@ -963,6 +960,8 @@ const HotelDetailsGuestReview = (props: HotelDetailsGuestReviewProps) => {
 
   const sortedReviews = getSortedReviews();
 
+  // console.log("sortedReviews", sortedReviews)
+
   return (
     <div className="hotel-details__guest">
       <h4>Guest Reviews</h4>
@@ -1190,7 +1189,7 @@ const HotelDetailsGuestReview = (props: HotelDetailsGuestReviewProps) => {
                         props.hotel_review.length / itemsPerPage
                       ),
                     }).map((_, index) => {
-                      console.log(index);
+                      // console.log(index);
                       if (
                         index <
                         Math.ceil(props.hotel_review.length / itemsPerPage)
@@ -1451,7 +1450,7 @@ export async function getServerSideProps(context) {
     "POST",
     payload
   );
-  console.log(status, data, ok, error);
+  // console.log(status, data, ok, error);
 
   if (ok) {
     return {
