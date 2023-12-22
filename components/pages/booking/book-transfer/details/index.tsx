@@ -39,10 +39,6 @@ interface formProps {
     passenger_lastname: string
     passenger_nationality: string
     passenger_datebirth: any
-    passenger_passport: string
-    passenger_issued_date: any
-    passenger_issueing_country: string
-    passenger_expiry_date: any
     insurance: number
     smoking: number
     personal_request: string
@@ -90,7 +86,7 @@ interface selectedPhoneCodeProps {
 const BookingDetails = (props: IProps) => {
   const router = useRouter();
   const { data, bookingDetailData } = props
-  console.log("data BookingDetails index : ", data)
+  // console.log("data BookingDetails index : ", data)
   const { data: session, status } = useSession()
 
   const { checkin, checkout} = router.query;
@@ -115,10 +111,6 @@ const BookingDetails = (props: IProps) => {
     passenger_lastname: "",
     passenger_nationality: "GB",
     passenger_datebirth: "",
-    passenger_passport: "",
-    passenger_issued_date: "",
-    passenger_issueing_country: "GB",
-    passenger_expiry_date: "",
     insurance: 1,
     smoking: 0,
     personal_request: "",
@@ -140,7 +132,7 @@ const BookingDetails = (props: IProps) => {
     }
   }, [session, data]);
 
-  console.log('Update FormData : ', formData);
+  // console.log('Update FormData : ', formData);
   
   const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     event.preventDefault();
@@ -153,27 +145,23 @@ const BookingDetails = (props: IProps) => {
       formData.passenger_firstname.trim() === '' ||
       formData.passenger_lastname.trim() === '' ||
       formData.passenger_nationality.trim() === '' ||
-      formData.passenger_datebirth.trim() === '' ||
-      formData.passenger_passport.trim() === '' ||
-      formData.passenger_issued_date.trim() === '' ||
-      formData.passenger_issueing_country.trim() === '' ||
-      formData.passenger_expiry_date.trim() === '' 
+      formData.passenger_datebirth.trim() === '' 
     ) {
       // Handle the case where required fields are empty
-      console.error('Please fill in all required fields.');
+      // console.error('Please fill in all required fields.');
       setErrorBanner('Please fill in all required fields.');
       // Scroll to the top of the page
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
     const { status, data, ok, error } = await callAPI('/car-business-booking/add-booking', 'POST', formData, true)
-    console.log(status, data, ok, error);
+    // console.log(status, data, ok, error);
     if (ok) {
-      console.log("success api handle submit detail booking store   ", status, data, ok, error);
+      // console.log("success api handle submit detail booking store   ", status, data, ok, error);
       // Redirect back to the booking details page with the query parameters
       router.push(`/booking/book-transfer/${data?.id_car_business_fleet}/${data?.id_car_booking}`);
     } else {
-      console.log("fail to handle submit post api detail booking store : ", status, data, ok, error);
+      // console.log("fail to handle submit post api detail booking store : ", status, data, ok, error);
       if (status === 400) {
         // Redirect back to the booking details page with the query parameters
         router.push(`/car/detail?${queryParams}`);
@@ -188,7 +176,7 @@ const BookingDetails = (props: IProps) => {
       [name]: value,
     }));
 
-    console.log('Update FormData : ', formData);
+    // console.log('Update FormData : ', formData);
   };
 
   const handleTextareaChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -198,7 +186,7 @@ const BookingDetails = (props: IProps) => {
       [name]: value,
     }));
 
-    console.log('Update FormData : ', formData);
+    // console.log('Update FormData : ', formData);
   };
 
   const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
@@ -208,7 +196,7 @@ const BookingDetails = (props: IProps) => {
       [name]: value,
     }));
 
-    console.log('Update FormData : ', formData);
+    // console.log('Update FormData : ', formData);
   };
 
   const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -218,7 +206,7 @@ const BookingDetails = (props: IProps) => {
       [name]: checked,
     }));
 
-    console.log('Update FormData : ', formData);
+    // console.log('Update FormData : ', formData);
   };
 
 
@@ -238,8 +226,8 @@ const BookingDetails = (props: IProps) => {
 
   const handlePhoneSelectAndInput = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { value } = event.target;
-    console.log('selectedPhoneCode : ', selectedPhoneCode);
-    console.log('value : ', value);
+    // console.log('selectedPhoneCode : ', selectedPhoneCode);
+    // console.log('value : ', value);
     // Update the phone number and country code in formData
     setFormData((prevFormData) => {
       const phone = `${selectedPhoneCode} ${value}`.trim();
@@ -248,9 +236,9 @@ const BookingDetails = (props: IProps) => {
         phone: phone,
       };
     });
-    console.log('selectedPhoneCode : ', selectedPhoneCode);
-    console.log('value : ', value);
-    console.log('Update FormData : ', formData);
+    // console.log('selectedPhoneCode : ', selectedPhoneCode);
+    // console.log('value : ', value);
+    // console.log('Update FormData : ', formData);
   };
 
   // Inside the GuestSection component
@@ -324,7 +312,7 @@ const BookingDetails = (props: IProps) => {
   // Handle the checkbox change event
   const handleAgreementChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setAgreementChecked(event.target.checked);
-    console.log('Update FormData : ', formData);
+    // console.log('Update FormData : ', formData);
   };
 
   
@@ -357,10 +345,6 @@ const BookingDetails = (props: IProps) => {
         passenger_lastname: bookingDetailData?.passenger_lastname,
         passenger_nationality: bookingDetailData?.passenger_nationality,
         passenger_datebirth: bookingDetailData?.passenger_datebirth,
-        passenger_passport: bookingDetailData?.passenger_passport,
-        passenger_issued_date: bookingDetailData?.passenger_issued_date,
-        passenger_issueing_country: bookingDetailData?.passenger_issueing_country,
-        passenger_expiry_date: bookingDetailData?.passenger_expiry_date,
         insurance: bookingDetailData?.insurance ?? 1,
         smoking: bookingDetailData?.smoking,
         personal_request: bookingDetailData?.personal_request,
@@ -372,8 +356,8 @@ const BookingDetails = (props: IProps) => {
         setPassengerIdentity(true);
       }
 
-      console.log("bookingDetailData : ", bookingDetailData);
-      console.log("formData from bookingDetailData : ", formData);
+      // console.log("bookingDetailData : ", bookingDetailData);
+      // console.log("formData from bookingDetailData : ", formData);
     }    
   }, [bookingDetailData]); // Trigger the fetch when the currentPage changes
 
@@ -424,8 +408,8 @@ const BannerSection = () => {
 const ContactSection = (props) => {
   const [phoneCountry, setPhoneCountry] = useState<string>('US')
   const [phone, setPhone] = useState<string>()
-  console.log("phoneCountry : ", phoneCountry)
-  console.log("phone : ", phone)
+  // console.log("phoneCountry : ", phoneCountry)
+  // console.log("phone : ", phone)
 
   // Update the phone state whenever it changes
   const handlePhoneChange = (phone) => {
@@ -626,32 +610,6 @@ const PassengerSection = (props) => {
           <div className="booking-hotel__guest-block w-100">
             <label htmlFor="passenger_datebirth">Date of birth</label>
             <RFHDate date={passengerDateBirth} id='passenger_datebirth' name='passenger_datebirth' onDateChange={(date) => handleDateChange(date, 'passenger_datebirth')} type="text" placeholder="DD / MM / YY"/>
-          </div>
-        </div>
-        <div className="booking-hotel__guest-row">
-          <div className="booking-hotel__guest-block w-100">
-            <label htmlFor="passenger_passport">Passport No.</label>
-            <input type="text" name="passenger_passport" id="passenger_passport" placeholder="Enter your passport number" onChange={props.handleInputChange} defaultValue={props.bookingDetailData?.passenger_passport}/>
-          </div>
-          <div className="booking-hotel__guest-block w-100">
-            <label htmlFor="passenger_issued_date">Issued date</label>
-            <RFHDate date={passengerIssuedDate} id='passenger_issued_date' name='passenger_issued_date' onDateChange={(date) => handleDateChange(date, 'passenger_issued_date')} type="text" placeholder="DD / MM / YY"/>
-          </div>
-        </div>
-        <div className="booking-hotel__guest-row">
-          <div className="booking-hotel__guest-block w-100">
-            <label htmlFor="passengerIssueingCountry">Issueing Country</label>
-            <select name="passenger_issueing_country" id="passengerIssueingCountry" placeholder="Select your country" onChange={props.handleSelectChange} value={props.bookingDetailData?.passenger_issueing_country} defaultValue={'GB'}>
-              {getCountries().map((country) => (
-                <option key={country} value={country}>
-                  {countryLabels[country]}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="booking-hotel__guest-block w-100">
-            <label htmlFor="passenger_expiry_date">Expiry date</label>
-            <RFHDate date={passengerExpiredDate} id='passenger_expiry_date' name='passenger_expiry_date' onDateChange={(date) => handleDateChange(date, 'passenger_expiry_date')} type="text" placeholder="DD / MM / YY" />
           </div>
         </div>
       </div>

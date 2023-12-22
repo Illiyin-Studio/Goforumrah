@@ -11,7 +11,7 @@ interface IProps {
 
 const CarBookingSummary = (props : IProps) => {
   const { data } = props
-  console.log("CarBookingSummary : ", data)
+  // console.log("CarBookingSummary : ", data)
   
   function formatDate(inputDate) {
     // Parse the input date string

@@ -81,7 +81,7 @@ interface selectedPhoneCodeProps {
 const BookingDetails = (props: IProps) => {
   const router = useRouter();
   const data = props;
-  console.log("data BookingDetails index : ", data)
+  // console.log("data BookingDetails index : ", data)
   const id_hotel = data.data?.id_hotel
   const checkin = data.data?.check_in
   const checkout = data.data?.check_out
@@ -125,7 +125,7 @@ const BookingDetails = (props: IProps) => {
     }
   }, [session]);
 
-  console.log('formData Detail Booking : ', formData);
+  // console.log('formData Detail Booking : ', formData);
 
   const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     event.preventDefault();
@@ -138,7 +138,7 @@ const BookingDetails = (props: IProps) => {
       formData.guest_fullname.trim() === ''
     ) {
       // Handle the case where required fields are empty
-      console.error('Please fill in all required fields.');
+      // console.error('Please fill in all required fields.');
       setErrorBanner('Please fill in all required fields.');
       // Scroll to the top of the page
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -146,9 +146,9 @@ const BookingDetails = (props: IProps) => {
     }
 
     const { status, data, ok, error } = await callAPI('/hotel-booking/store', 'POST', formData, true)
-    console.log(status, data, ok, error);
+    // console.log(status, data, ok, error);
     if (ok) {
-      console.log("success api handle submit detail booking store   ", status, data, ok, error);
+      // console.log("success api handle submit detail booking store   ", status, data, ok, error);
       // Redirect back to the booking details page with the query parameters
       router.push(`/booking/hotel/${id_hotel}/${data?.id_hotel_booking}`);
     } else {
@@ -167,7 +167,7 @@ const BookingDetails = (props: IProps) => {
       [name]: value,
     }));
 
-    console.log('Detail Booking', formData);
+    // console.log('Detail Booking', formData);
   };
 
   const handleTextareaChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -177,7 +177,7 @@ const BookingDetails = (props: IProps) => {
       [name]: value,
     }));
 
-    console.log('Detail Booking', formData);
+    // console.log('Detail Booking', formData);
   };
 
   const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
@@ -187,7 +187,7 @@ const BookingDetails = (props: IProps) => {
       [name]: value,
     }));
 
-    console.log('Detail Booking', formData);
+    // console.log('Detail Booking', formData);
   };
 
   const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -197,7 +197,7 @@ const BookingDetails = (props: IProps) => {
       [name]: checked,
     }));
 
-    console.log('Detail Booking', formData);
+    // console.log('Detail Booking', formData);
   };
 
   const handleSpecialRequestChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -237,7 +237,7 @@ const BookingDetails = (props: IProps) => {
       }));
     }
 
-    console.log('Detail Booking', formData);
+    // console.log('Detail Booking', formData);
   };
 
   // Add a new state for the selected phone code
@@ -269,7 +269,7 @@ const BookingDetails = (props: IProps) => {
   const handleCheckboxGuestIdentityChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { checked } = event.target;
     // setGuestIdentity(checked);
-    console.log(checked)
+    // console.log(checked)
 
     // If the checkbox is checked, copy title and fullname from formData to guest_title and guest_fullname
     if (checked) {
@@ -426,7 +426,7 @@ const ContactSection = (props: formProps & handleInputChangeProps & handleSelect
 
 const GuestSection = (props: formProps & handleInputChangeProps & handleCheckboxGuestIdentityChangeProps & handleSelectChangeProps) => {
 
-  console.log(props)
+  // console.log(props)
 
   // Add the state for guestIdentity using useState
   const [guestIdentity, setGuestIdentity] = useState<boolean>(false);
@@ -447,7 +447,7 @@ const GuestSection = (props: formProps & handleInputChangeProps & handleCheckbox
             onChange={(event) => {
               props.handleCheckboxGuestIdentityChange(event); // Call the first function from props
               setGuestIdentity((prevGuestIdentity) => !prevGuestIdentity); // Toggle the guestIdentity state
-              console.log('Guest Identity : ', guestIdentity);
+              // console.log('Guest Identity : ', guestIdentity);
               // console.log(event);
             }}
             checked={guestIdentity}
@@ -655,9 +655,9 @@ const AggreementSection = (props: AggreementSectionProps) => {
 }
 
 const FooterSection = (props: IProps & AggreementCheckedProps & handleSubmitProps) => {
-  console.log("FooterSection props : ", props);
+  // console.log("FooterSection props : ", props);
   const { data, status } = useSession()
-  console.log(data, status)
+  // console.log(data, status)
 
   const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'customer'
   const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'customer')
