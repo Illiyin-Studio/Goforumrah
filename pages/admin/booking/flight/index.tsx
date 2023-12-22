@@ -11,6 +11,7 @@ import { useSession } from "next-auth/react"
 import { callAPI, callMystiflyAPI, callSkyscannerAPI } from "@/lib/axiosHelper"
 import moment from "moment"
 import LoadingOverlay from "@/components/loadingOverlay"
+import airlines from '@/lib/db/airlines.json'
 
 
 export default function BookingHotel() {
@@ -208,12 +209,19 @@ export default function BookingHotel() {
                     </thead>
                     <tbody>
                       {filteredData.map((item, index) => {
+                        const foundAirline = (airlines as any[]).find(
+                          (airline: any) =>
+                            airline.code ===
+                            item?.TripDetailsResult?.TravelItinerary?.Itineraries?.[0]?.ItineraryInfo
+                              ?.ReservationItems?.[0]?.MarketingAirlineCode
+                        );
+
                         return (
                           <PartnerList
                             key={index}
                             id={(index + 1).toString()}
                             customerName={item?.name}
-                            airline={item?.TripDetailsResult?.TravelItinerary?.Itineraries?.[0]?.ItineraryInfo?.ReservationItems?.MarketingAirlineCode}
+                            airline={foundAirline}
                             departure={`${item?.originName} ${item?.originKey ? `(${item?.originKey})` : ''}`}
                             departureDate={item?.originDepartureDate}
                             returnFrom={item?.returnOrigin ? `${item?.returnOriginName} ${item?.returnOriginKey ? `(${item?.returnOriginKey})` : ''}` : '-'}
@@ -324,7 +332,10 @@ const BookingSummary = () => {
 interface PartnerListProps {
   id: string,
   customerName: string,
-  airline: string,
+  airline: {
+    image: string,
+    name: string
+  },
   departure: string,
   departureDate: string,
   returnFrom: string,
@@ -348,8 +359,8 @@ const PartnerList = (props: PartnerListProps) => {
       </td>
       <td>
         <div className="admin-booking-flight__table-list--airline">
-          <BlurPlaceholderImage className="admin-booking-flight__table-list--icon" src={Images.Placeholder} alt="Review Image" width={20} height={20} />
-          {airline}
+          <img className="admin-booking-flight__table-list--icon" src={airline?.image || Images.Placeholder} alt="Review Image" width={20} height={20} />
+          {airline?.name}
         </div>
       </td>
       <td>
