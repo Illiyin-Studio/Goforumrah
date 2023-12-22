@@ -15,7 +15,7 @@ interface IProps {
 }
 const BookingConfirmation = (props: IProps) => {
   const data = props;
-  console.log("data BookingConfrimation / Completed index : ", data)
+  // console.log("data BookingConfrimation / Completed index : ", data)
 
   const pageStyle = `
     @page {
