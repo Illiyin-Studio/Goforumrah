@@ -1,8 +1,8 @@
 .search-bar {
   position: relative;
   @include flex(row, stretch);
-  gap: toRem(16);
-  padding: toRem(12);
+  gap: toRem(7);
+  padding: toRem(12) toRem(12) toRem(12) toRem(24);
   background-color: $white;
   border: 1px solid $neutral-input;
   border-radius: $border-radius-pill;
@@ -15,6 +15,7 @@
       height: unset;
       border-radius: toRem(24);
       padding: toRem(24);
+      gap: toRem(16);
     }
   }
 
@@ -88,7 +89,8 @@
     }
 
     &--grow {
-      flex: 1 1 auto;
+      flex: 1 0 auto;
+      padding-left: toRem(12);
     }
 
     &--active {
@@ -125,13 +127,13 @@
   &__field {
     height: 100%;
     @include flex(row, center);
-    gap: toRem(12);
-    padding-right: toRem(20);
-    padding-left: toRem(20);
+    gap: toRem(3);
+    padding-right: toRem(10);
+    padding-left: toRem(2);
     @extend .fs-lg;
     color: $neutral-subtle;
     overflow: hidden;
-    min-width: 0;
+    min-width: 0;        
 
     &--variant {
       height: auto;
