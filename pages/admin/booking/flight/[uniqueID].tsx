@@ -13,6 +13,7 @@ import airlineEmirates from '@/assets/images/airline_partner_emirates.png'
 import { GetServerSideProps, InferGetServerSidePropsType } from "next"
 import { callMystiflyAPI, callSkyscannerAPI } from "@/lib/axiosHelper"
 import moment from "moment"
+import dbAirlines from '@/lib/db/airlines.json'
 
 export const getServerSideProps: GetServerSideProps<{
     tripDetails: any
@@ -61,9 +62,11 @@ export default function Page({
     const [isReturnShow, setIsReturnShow] = useState<boolean>(false);
 
     const itineraries = tripDetails?.TravelItinerary?.Itineraries.length ? tripDetails?.TravelItinerary?.Itineraries[0]?.ItineraryInfo?.ReservationItems : []
+
     const itinerariesNoReturn = itineraries.filter(itinerary => !itinerary?.IsReturn)
     const itinerariesNoReturnDuration = itinerariesNoReturn.reduce((a, b) => a + parseInt(b?.JourneyDuration.toString()), 0)
     const itinerariesReturn = itineraries.filter(itinerary => itinerary?.IsReturn)
+
     const itinerariesReturnDuration = itinerariesReturn.reduce((a, b) => a + parseInt(b?.JourneyDuration.toString()), 0)
 
     const origin = itinerariesNoReturn?.length ? itinerariesNoReturn[0] : null
@@ -89,8 +92,9 @@ export default function Page({
     const passengers = tripDetails?.TravelItinerary?.PassengerInfos?.length ? tripDetails?.TravelItinerary?.PassengerInfos : []
     const airlines = itineraries.map(itinerary => itinerary?.MarketingAirlineCode || itinerary?.OperatingAirlineCode).filter((value, index, array) => value && array.indexOf(value) === index)
 
-    console.log({ tripDetails, airports });
-
+    const airline = (dbAirlines as any[]).find(
+        (airline: any) => airline.code === airlines[0]
+    );
 
     return (
         <Layout>
@@ -106,7 +110,7 @@ export default function Page({
                                     <>
                                         <div className="content-top-header">
                                             <div className="content-top-header__flight-brand">
-                                                <BlurPlaceholderImage src={Images.Placeholder} width={68} height={48} alt="Airline Name" />
+                                                <BlurPlaceholderImage src={airline.image ? airline.image : Images.Placeholder} width={68} height={48} alt={airline.name || 'Airline Name'} />
                                             </div>
                                             <div className="flight-card__routes">
                                                 <div className="flight-card__route-times">
@@ -166,7 +170,7 @@ export default function Page({
                                                                     </div>
                                                                     <div className="content-header-details__flight">
                                                                         <div className="content-header-details__flight-brand">
-                                                                            <BlurPlaceholderImage src={Images.Placeholder} width={20} height={20} alt="Airline Name" />
+                                                                            <BlurPlaceholderImage src={airline.image ? airline.image : Images.Placeholder} width={20} height={20} alt={airline.name || 'Airline Name'} />
                                                                         </div>
                                                                         <div>
                                                                             <div className="content-header-details__flight-code">{itinerary?.MarketingAirlineCode || itinerary?.OperatingAirlineCode}-{itinerary?.FlightNumber}</div>
@@ -203,7 +207,7 @@ export default function Page({
                                                     )
                                                 })}
                                             </div>
-                                            <a type="button" onClick={() => setIsShow(!isShow)} className="content-header-details__flight-link">{isShow ? 'Hide' : 'Show'}</a>
+                                            {itinerariesNoReturn.length > 1 && <a type="button" onClick={() => setIsShow(!isShow)} className="content-header-details__flight-link">{isShow ? 'Hide' : 'Show'}</a>}
                                         </div>
                                     </>
                                 )}
@@ -211,7 +215,7 @@ export default function Page({
                                     <>
                                         <div className="content-top-header" style={{ marginTop: 64 }}>
                                             <div className="content-top-header__flight-brand">
-                                                <BlurPlaceholderImage src={Images.Placeholder} width={68} height={48} alt="Airline Name" />
+                                                <BlurPlaceholderImage src={airline.image ? airline.image : Images.Placeholder} width={68} height={48} alt={airline.name || 'Airline Name'} />
                                             </div>
                                             <div className="flight-card__routes">
                                                 <div className="flight-card__route-times">
@@ -271,7 +275,7 @@ export default function Page({
                                                                     </div>
                                                                     <div className="content-header-details__flight">
                                                                         <div className="content-header-details__flight-brand">
-                                                                            <BlurPlaceholderImage src={Images.Placeholder} width={20} height={20} alt="Airline Name" />
+                                                                            <BlurPlaceholderImage src={airline.image ? airline.image : Images.Placeholder} width={20} height={20} alt={airline.name || 'Airline Name'} />
                                                                         </div>
                                                                         <div>
                                                                             <div className="content-header-details__flight-code">{itinerary?.MarketingAirlineCode || itinerary?.OperatingAirlineCode}-{itinerary?.FlightNumber}</div>
@@ -308,7 +312,8 @@ export default function Page({
                                                     )
                                                 })}
                                             </div>
-                                            <a type="button" onClick={() => setIsReturnShow(!isReturnShow)} className="content-header-details__flight-link">{isReturnShow ? 'Hide' : 'Show'}</a>
+                                            {itinerariesReturn.length > 1 && <a type="button" onClick={() => setIsReturnShow(!isReturnShow)} className="content-header-details__flight-link">{isReturnShow ? 'Hide' : 'Show'}</a>}
+
                                         </div>
                                     </>
                                 )}
@@ -380,14 +385,24 @@ export default function Page({
                                 <div className="admin-booking-flight-details__summary-row">
                                     <h5>Airlines</h5>
                                 </div>
-                                {airlines.map((airline, index) => (
+                                {/* {airlines.map((airline, index) => (
                                     <div key={`airline-${index}`} className="admin-booking-flight-details__summary-content">
                                         <div className="admin-booking-flight-details__summary-content-rounded"></div>
                                         <div className="admin-booking-flight-details__summary-content-wrapper">
                                             <p className="admin-booking-flight-details__summary-content-desc admin-booking-flight-details__summary-content-desc--value">{airline}</p>
                                         </div>
                                     </div>
-                                ))}
+                                ))} */}
+
+                                <div className="admin-booking-flight-details__summary-content">
+                                    <div className="admin-booking-flight-details__summary-content-rounded">
+                                        <img src={airline.image ? airline.image : Images.Placeholder} alt={airline.name || 'Airline Name'} style={{ width: '100%' }} />
+                                    </div>
+                                    <div className="admin-booking-flight-details__summary-content-wrapper">
+                                        <p className="admin-booking-flight-details__summary-content-desc admin-booking-flight-details__summary-content-desc--value">{airline?.name}</p>
+                                    </div>
+                                </div>
+
                             </div>
                         </div>
                     </div>
