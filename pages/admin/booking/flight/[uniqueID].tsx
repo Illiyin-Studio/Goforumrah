@@ -64,6 +64,7 @@ export default function Page({
     const itinerariesNoReturn = itineraries.filter(itinerary => !itinerary?.IsReturn)
     const itinerariesNoReturnDuration = itinerariesNoReturn.reduce((a, b) => a + parseInt(b?.JourneyDuration.toString()), 0)
     const itinerariesReturn = itineraries.filter(itinerary => itinerary?.IsReturn)
+
     const itinerariesReturnDuration = itinerariesReturn.reduce((a, b) => a + parseInt(b?.JourneyDuration.toString()), 0)
 
     const origin = itinerariesNoReturn?.length ? itinerariesNoReturn[0] : null
@@ -203,7 +204,7 @@ export default function Page({
                                                     )
                                                 })}
                                             </div>
-                                            <a type="button" onClick={() => setIsShow(!isShow)} className="content-header-details__flight-link">{isShow ? 'Hide' : 'Show'}</a>
+                                            {itinerariesNoReturn.length > 1 && <a type="button" onClick={() => setIsShow(!isShow)} className="content-header-details__flight-link">{isShow ? 'Hide' : 'Show'}</a>}
                                         </div>
                                     </>
                                 )}
@@ -308,7 +309,8 @@ export default function Page({
                                                     )
                                                 })}
                                             </div>
-                                            <a type="button" onClick={() => setIsReturnShow(!isReturnShow)} className="content-header-details__flight-link">{isReturnShow ? 'Hide' : 'Show'}</a>
+                                            {itinerariesReturn.length > 1 && <a type="button" onClick={() => setIsReturnShow(!isReturnShow)} className="content-header-details__flight-link">{isReturnShow ? 'Hide' : 'Show'}</a>}
+
                                         </div>
                                     </>
                                 )}
