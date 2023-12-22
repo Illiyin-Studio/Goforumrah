@@ -131,6 +131,15 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
     return () => clearTimeout(delayDebounceFn)
   }, [search])
 
+  const handleDateChange = (newDateRange: Range) => {
+    // Checking jika the new check-out date is before the check-in date
+    if (newDateRange.endDate.getTime() < newDateRange.startDate.getTime()) {
+      console.error("Check-out date cannot be before the check-in date");
+      return;
+    }
+    // Jika check-out date valid, update state
+    setDateRange(newDateRange);
+  };
 
   console.log(search)
 
@@ -232,7 +241,7 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
             direction="horizontal"
             ranges={[dateRange]}
             minDate={moment().toDate()}
-            onChange={item => setDateRange(item.selection)}
+            onChange={(item) => handleDateChange(item.selection)}
           />
         </DropdownMenu>
       </div>
@@ -557,7 +566,7 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
           </div>
         </DropdownMenu>
       </div>
-      <div style={{ marginInline: -16, flex: 'none', alignSelf: 'center' }}>
+      <div style={{ marginInline: 10, flex: 'none', alignSelf: 'center' }}>
         <SVGIcon src={isOneWay ? Icons.ArrowRight : Icons.ArrowLeftRight} width={20} height={20} color="#9E9E9E" />
       </div>
       <div className={`search-bar__item search-bar__item--grow ${showFlightToDropdown ? 'search-bar__item--active' : ''}`}>
@@ -771,10 +780,33 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
 
   const [showPickupTimeDropdown, setShowPickupTimeDropdown] = useState<boolean>(false)
   const [pickupTime, setPickupTime] = useState<string>('')
-  const handleClickPickupTimeOption = (pickupTime: string) => {
-    setPickupTime(pickupTime)
-    setShowPickupTimeDropdown(false)
+
+
+const handleClickPickupTimeOption = (pickupTime: string) => {
+  // Check if the dates are the same
+  const isSameDate = moment(dateRange.startDate).isSame(dateRange.endDate, 'day');
+
+  if (isSameDate) {
+    // Check if pickup time is strictly earlier than drop-off time
+    const pickupTimeMoment = moment(pickupTime, 'HH:mm');
+    const dropOffTimeMoment = moment(dropOffTime, 'HH:mm');
+
+    if (pickupTimeMoment.isBefore(dropOffTimeMoment) && !pickupTimeMoment.isSame(dropOffTimeMoment)) {
+
+      setPickupTime(pickupTime);
+      setShowPickupTimeDropdown(false);
+    } else {
+
+      console.error('Invalid pickup time');
+
+    }
+  } else {
+
+    setPickupTime(pickupTime);
+    setShowPickupTimeDropdown(false);
   }
+};
+
 
   const [dropOffSearch, setDropOffSearch] = useState<string>(props.dropOffSearch || '')
   const [showDropOffLocationDropdown, setShowDropOffLocationDropdown] = useState<boolean>(false)
@@ -786,37 +818,83 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
 
   const [showDropOffTimeDropdown, setShowDropOffTimeDropdown] = useState<boolean>(false)
   const [dropOffTime, setDropOffTime] = useState<string>('')
-  const handleClickDropOffTimeOption = (dropOffTime: string) => {
-    setDropOffTime(dropOffTime)
-    setShowDropOffTimeDropdown(false)
-  }
 
+const handleClickDropOffTimeOption = (dropOffTime: string) => {
+  
+  const isSameDate = moment(dateRange.startDate).isSame(dateRange.endDate, 'day');
+
+  if (isSameDate) {
+    
+    const pickupTimeMoment = moment(pickupTime, 'HH:mm');
+    const dropOffTimeMoment = moment(dropOffTime, 'HH:mm');
+
+    if (pickupTimeMoment.isSameOrAfter(dropOffTimeMoment)) {
+      
+      console.error('Drop-off time must be later than pickup time');
+      
+    } else {
+      
+      setDropOffTime(dropOffTime);
+      setShowDropOffTimeDropdown(false);
+    }
+  } else {
+    // If dates are different,  set the drop-off time
+    setDropOffTime(dropOffTime);
+    setShowDropOffTimeDropdown(false);
+  }
+};
+ const [isComponentMounted, setIsComponentMounted] = useState(false);
   const [showDateDropdown, setShowDateDropdown] = useState<boolean>(false)
   const [dateRange, setDateRange] = useState<Range>({
     startDate: new Date(),
     endDate: new Date(),
     key: 'selection',
   })
-  const isDateRangeHasChanged = dateRange.startDate.getTime() !== dateRange.endDate.getTime()
+ 
 
+  const isDateRangeHasChanged = dateRange.startDate.getTime() <= dateRange.endDate.getTime() 
+  const handleDateChange = (newDateRange: Range) => {
+    if (newDateRange.startDate.getTime() === dateRange.endDate.getTime()) {
+      // If the date has changed, set pickup and drop-off times to default values
+      setPickupTime('00:00');
+      setDropOffTime('23:30');
+    }
+  console.log('New Date Range:', newDateRange);
+    // Update the date range
+    setDateRange(newDateRange);
+  };
   useEffect(() => {
     // Load saved date
-    const savedDateRange = localStorage.getItem('search-book-transfer-date')
-    let initialDateRange: Range = JSON.parse(savedDateRange)
+    const savedDateRange = localStorage.getItem('search-book-transfer-date');
+    let initialDateRange: Range;
+  
+    if (savedDateRange) {
+      initialDateRange = JSON.parse(savedDateRange);
+  
+      const startDateInLocal = new Date(initialDateRange.startDate);
+      const endDateInLocal = new Date(initialDateRange.endDate);
+      const today = new Date();
+  
+      // Adjust start date if it's less than today
+      initialDateRange.startDate = startDateInLocal.getTime() < today.getTime() ? today : startDateInLocal;
+  
+      // Adjust end date if it's less than today
+      initialDateRange.endDate = endDateInLocal.getTime() < today.getTime() ? today : endDateInLocal;
+    } 
+  
+    setDateRange(initialDateRange);
+    setIsComponentMounted(true);
+  }, []);
+  
 
-    if (initialDateRange) {
-      const startDateInLocal = new Date(initialDateRange.startDate)
-      const today = new Date()
-
-      if (startDateInLocal.getTime() < today.getTime()) {
-        initialDateRange.startDate = today
-      } else {
-        initialDateRange.startDate = new Date(initialDateRange.startDate)
-      }
-
-      initialDateRange.endDate = new Date(initialDateRange.endDate)
-      setDateRange(initialDateRange)
+  useEffect(() => {
+    if (isComponentMounted && dateRange.startDate.getTime() <= dateRange.endDate.getTime()) {
+      localStorage.setItem('search-book-transfer-date', JSON.stringify(dateRange));
     }
+  }, [isComponentMounted, dateRange]);
+  
+    
+  useEffect(() => {
 
     const savedPickupTime = localStorage.getItem('search-book-transfer-pickup-time')
     let initialPickupTime = savedPickupTime
@@ -832,12 +910,6 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
       setDropOffTime(initialDropOffTime)
     }
   }, [])
-
-  useEffect(() => {
-    if (dateRange.startDate.getTime() !== dateRange.endDate.getTime()) {
-      localStorage.setItem('search-book-transfer-date', JSON.stringify(dateRange))
-    }
-  }, [dateRange])
 
   useEffect(() => {
     if (pickupTime) {
@@ -1065,15 +1137,15 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
             </div>
           </div>
 
-          <DropdownMenu className='search-bar__date-range--homepage' show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
-            <DateRange
-              months={2}
-              direction="horizontal"
-              ranges={[dateRange]}
-              minDate={moment().toDate()}
-              onChange={item => setDateRange(item.selection)}
-            />
-          </DropdownMenu>
+            <DropdownMenu className='search-bar__date-range--homepage' show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 36, overflow: 'hidden' }}>
+              <DateRange
+                months={2}
+                direction="horizontal"
+                ranges={[dateRange]}
+                minDate={moment().toDate()}
+                onChange={item =>  handleDateChange(item.selection)}//pp
+              />
+            </DropdownMenu>
         </div>
       ) : (
         <>
@@ -1151,7 +1223,7 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
           {isDifferentLocation && (
             <>
               <div className="search-bar__separator"></div>
-              <div className={`search-bar__item search-bar__item--grow ${showDropOffLocationDropdown ? 'search-bar__item--active' : ''}`}>
+              <div className={`search-bar__item  ${showDropOffLocationDropdown ? 'search-bar__item--active' : ''}`}>
                 <div className={`search-bar__field ${dropOffLocation ? 'has-value' : ''}`}>
                   <SVGIcon src={Icons.Car} width={20} height={20} />
                   <input
@@ -1222,7 +1294,7 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
                 direction="horizontal"
                 ranges={[dateRange]}
                 minDate={moment().toDate()}
-                onChange={item => setDateRange(item.selection)}
+                onChange={item =>  handleDateChange(item.selection)}
               />
             </DropdownMenu>
           </div>
