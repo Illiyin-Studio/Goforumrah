@@ -11,6 +11,7 @@ import { BlurPlaceholderImage } from '@/components/elements/images'
 import { Images } from "@/types/enums"
 import { getCountries, getCountryCallingCode } from 'react-phone-number-input/input'
 import { CountryCode } from 'libphonenumber-js/types'
+import { parsePhoneNumberFromString } from 'libphonenumber-js';
 import countryLabels from 'react-phone-number-input/locale/en.json'
 import PhoneInput from 'react-phone-number-input/input'
 import { callAPI } from "@/lib/axiosHelper"
@@ -168,12 +169,12 @@ const ContentAccount = () => {
     const [id_hotel_business, setIdHotel] = useState(session?.user?.id);
 
     useEffect(() => {
-        if(id_hotel_business) return
+        if (id_hotel_business) return
         setIdHotel(session?.user?.id)
         setFormDataProperty({ ...formDataProperty, id_hotel_business: session?.user?.id })
         setFormDataContact({ ...formDataContact, id_hotel_business: session?.user?.id })
         setFormDataLocation({ ...formDataLocation, id_hotel_business: session?.user?.id })
-    },[session, session?.user?.id])
+    }, [session, session?.user?.id])
 
     // Form Property
     const [formDataProperty, setFormDataProperty] = useState({
@@ -263,6 +264,15 @@ const ContentAccount = () => {
                         alternative_phone: businessContact.alternative_phone,
                         multiple_hotel: businessContact.multiple_hotel
                     }))
+
+                    const phoneData = parsePhoneNumberFromString(businessContact.phone)
+                    const phoneCountry = phoneData.country
+                    setPhoneCountry(phoneCountry)
+
+                    const phoneData2 = parsePhoneNumberFromString(businessContact.alternative_phone)
+                    const phoneCountry2 = phoneData2.country
+                    setPhoneCountry2(phoneCountry2)
+
                     setPhone(businessContact.phone)
                     setAlternative_phone(businessContact.alternative_phone)
                 }
