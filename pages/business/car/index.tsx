@@ -1,7 +1,7 @@
 import Layout from '@/components/layout'
 import React, { useEffect } from 'react'
 import ReactDOM from 'react-dom';
-import Navbar from '@/components/layout/navbar'
+import Navbar from '@/components/business/car/navbar'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import { useState } from "react"
@@ -16,7 +16,7 @@ import moment from 'moment';
 
 export default function DashboardUser() {
 
-  const {data: session, status} = useSession()
+  const { data: session, status } = useSession()
   const id_car_business = (status === 'authenticated' || session ? Number(session.user.id) : null)
 
 
@@ -32,10 +32,10 @@ export default function DashboardUser() {
   })
 
   useEffect(() => {
-    if(!id_car_business) return
+    if (!id_car_business) return
 
     const getDataOverview = async () => {
-      const {data, error, ok} = await callAPI('/car-business-dashboard/overview', 'POST', {id_car_business: id_car_business}, true)
+      const { data, error, ok } = await callAPI('/car-business-dashboard/overview', 'POST', { id_car_business: id_car_business }, true)
       if (error) {
         console.log(error);
       }
@@ -52,11 +52,11 @@ export default function DashboardUser() {
   return (
     <Layout>
       <div className="car-dashboard">
-        <Navbar showCurrency={true} showHelp={false} lightMode={true} showNotification={true} loggedIn={true} />
+        <Navbar showHelp={true} lightMode={true} showNotification={true} loggedIn={true} />
         <div className="container">
           <div className='car-dashboard__content-container'>
-            <NotificationDashboard new_reservation={dataOverview.new_reservation}/>
-            <CarDashboardUser 
+            <NotificationDashboard new_reservation={dataOverview.new_reservation} />
+            <CarDashboardUser
               total_car={dataOverview.total_car}
               available_car={dataOverview.available_car}
               reservation_today={dataOverview.reservation_today}
@@ -114,16 +114,16 @@ const NotificationDashboard: React.FC<NotificationDashboardProps> = (props: Noti
 }
 
 interface CarDashboardUserProps {
-    total_car: number;
-    available_car: number;
-    reservation_today: number;
-    reservation_tomorrow: number;
-    overview: any
-  
+  total_car: number;
+  available_car: number;
+  reservation_today: number;
+  reservation_tomorrow: number;
+  overview: any
+
 }
 
 const CarDashboardUser = (props: CarDashboardUserProps) => {
-  
+
   return (
     <Layout>
       <form >
@@ -147,7 +147,7 @@ const CarDashboardUser = (props: CarDashboardUserProps) => {
             <div className="col-xl-8 col-lg-8 col-md-12 col-sm-12">
               <div className="car-dashboard__content-statistic">
                 <div className="car-dashboard__statistic-wrapper">
-                  
+
                   <div className="car-dashboard__content-progress">
                     <div className="car-dashboard__progress-title">
                       <p className="car-dashboard__content-caption-title">Available Car</p>
@@ -167,7 +167,7 @@ const CarDashboardUser = (props: CarDashboardUserProps) => {
                       </div>
                     </div>
                   </div>
-                  
+
                   <div className="car-dashboard__content-progress">
                     <div className="car-dashboard__progress-title">
                       <p className="car-dashboard__content-caption-title">Reservation Status</p>
@@ -301,7 +301,7 @@ export const options = {
 
 
 const getChartData = (overviewData: any[]) => {
-  
+
   return {
     labels: overviewData.map(item => item.month),
     datasets: [
@@ -332,7 +332,7 @@ const getChartData = (overviewData: any[]) => {
 
 
 const DashboardTable = () => {
-  const {data: session, status} = useSession()
+  const { data: session, status } = useSession()
   const id_car_business = (status === 'authenticated' || session ? Number(session.user.id) : null)
 
   const [dataRecentOrder, setDataRecentOrder] = useState([])
@@ -349,7 +349,7 @@ const DashboardTable = () => {
   const [searchResult, setSearchResult] = useState([])
 
   useEffect(() => {
-    if(!id_car_business) return
+    if (!id_car_business) return
 
     const payload = {
       id_car_business: id_car_business,
@@ -359,7 +359,7 @@ const DashboardTable = () => {
 
 
     const getRecentOrder = async () => {
-      const {data, error, ok} = await callAPI('/car-business-dashboard/recent-order', 'POST', payload, true)
+      const { data, error, ok } = await callAPI('/car-business-dashboard/recent-order', 'POST', payload, true)
       if (error) {
         console.log(error);
       }
@@ -426,31 +426,31 @@ const DashboardTable = () => {
               <div className="admin-customer__header-dropdown-menu" style={{ marginTop: 8, position: 'absolute', top: '100%', left: '0', zIndex: '1', backgroundColor: '#ffffff', padding: '0.5rem', border: '1px solid #C2C8ED', borderRadius: '12px' }}>
                 <div className="custom-dropdown-menu__options">
                   <Link
-                    href={'#'} 
+                    href={'#'}
                     onClick={() => {
                       handleFilter('today')
                       setDisplayFilter('Today')
-                    }} 
+                    }}
                     className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
                   >
                     Today
                   </Link>
                   <Link
-                    href={'#'} 
+                    href={'#'}
                     onClick={() => {
                       handleFilter('weekly')
                       setDisplayFilter('This Week')
-                    }} 
+                    }}
                     className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
                   >
                     This Week
                   </Link>
                   <Link
-                    href={'#'} 
+                    href={'#'}
                     onClick={() => {
                       handleFilter('monthly')
                       setDisplayFilter('This Month')
-                    }} 
+                    }}
                     className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
                   >
                     This Month
@@ -462,7 +462,7 @@ const DashboardTable = () => {
           <div className="custom-dropdown">
             <div onClick={handleSortToggle} className="custom-dropdown-toggle">
               <SVGIcon src={Icons.Filter} width={20} height={20} />
-              <div style={{ whiteSpace: "nowrap" }}>{(sort === 'ASC') ? ('Newest'):('Oldest')}</div>
+              <div style={{ whiteSpace: "nowrap" }}>{(sort === 'ASC') ? ('Newest') : ('Oldest')}</div>
               <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
             </div>
             {showSortDropdown && (
@@ -512,9 +512,9 @@ const DashboardTable = () => {
 
           </tbody>
         </table>
-        
+
         {searchResult.length === 0 &&
-        <p className='text-center w-100'>Data not found</p>
+          <p className='text-center w-100'>Data not found</p>
         }
       </div>
     </div>

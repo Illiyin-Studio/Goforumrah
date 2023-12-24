@@ -122,7 +122,7 @@ const SearchFlights = () => {
       ],
       RequestOptions: "Fifty",
       NearByAirports: true,
-      Target: "Test",
+      Target: process.env.NODE_ENV === 'production' ? 'Production' : 'Test',
     }
 
     const { ok, data, status, error } = await callMystiflyAPI({

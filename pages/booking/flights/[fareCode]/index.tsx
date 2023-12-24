@@ -35,7 +35,7 @@ export const getServerSideProps: GetServerSideProps<{
 
   const payload = {
     FareSourceCode: fareSourceCode,
-    Target: 'Test'
+    Target: process.env.NODE_ENV === 'production' ? 'Production' : 'Test'
   }
 
   // return {
@@ -227,7 +227,7 @@ export default function Page({
         Email: email,
         PostCode: postcode
       },
-      Target: "Test",
+      Target: process.env.NODE_ENV === 'production' ? 'Production' : 'Test',
     }
 
     setLoading(true)
