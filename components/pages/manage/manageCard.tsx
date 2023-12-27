@@ -160,7 +160,7 @@ const ManageCard = (props: ManageCardProps) => {
             {type === Services.BookTransfer && (
               <>
                 <div className="manage__card-desc-tenant">
-                  <BlurPlaceholderImage alt="Tenant Logo" className="manage__card-desc-tenant--icon" src={tenantImage || Images.Placeholder} width={24} height={24} />
+                  <img alt="Tenant Logo" className="manage__card-desc-tenant--icon" src={tenantImage || Images.Placeholder} width={24} height={24} />
                   <p>{tenant}</p>
                 </div>
                 <div className="manage__card-desc-detail">

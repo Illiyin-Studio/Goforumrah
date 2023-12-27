@@ -95,7 +95,7 @@ export default function Page({
 
     const payload = {
       UniqueID: uniqueID,
-      Target: 'Test'
+      Target: process.env.NODE_ENV === 'production' ? 'Production' : 'Test'
     }
 
     setLoading(true)
@@ -139,7 +139,7 @@ export default function Page({
   useEffect(() => {
     const getDataPayment = async () => {
       try {
-        const {data, error, ok} = await callAPI('/customer/payment/show', 'POST', {id_customer: id_customer}, true)
+        const { data, error, ok } = await callAPI('/customer/payment/show', 'POST', { id_customer: id_customer }, true)
         if (error) {
           console.log(error);
         }
@@ -155,7 +155,7 @@ export default function Page({
     }
   }, [id_customer])
 
-  const {card_name, card_number, card_type, expired_date, cvv} = paymentData
+  const { card_name, card_number, card_type, expired_date, cvv } = paymentData
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -194,7 +194,7 @@ export default function Page({
                   <div className="booking-hotel__payment">
                     <div className="booking-hotel__payment-block w-100">
                       <label htmlFor="payment-cardHolder">Cardholder's Name</label>
-                      <input type="text" value={card_name} onChange={handleInputChange} name="card_name" id="payment-cardHolder" placeholder="Enter Cardholder name"/>
+                      <input type="text" value={card_name} onChange={handleInputChange} name="card_name" id="payment-cardHolder" placeholder="Enter Cardholder name" />
                     </div>
                     <div className="booking-hotel__payment-block w-100">
                       <label htmlFor="payment-cardNumber">Card number</label>

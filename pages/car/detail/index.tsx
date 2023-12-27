@@ -17,55 +17,54 @@ import LoadingOverlay from '@/components/loadingOverlay'
 
 
 interface DetailProps {
-  car: any
+  data: any
 }
 const CarDetails = (props: DetailProps) => {
+  const { data: session, status } = useSession();
   const router = useRouter();
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const { id: id_car_business_fleet, checkin, checkout } = router.query;
+  const { id: id_car_business_fleet, checkin, checkout, status : statusQuery } = router.query;
   console.log("id_car_business_fleet : ", id_car_business_fleet);
   console.log("checkin : ", checkin);
   console.log("checkout : ", checkout);
-  const { car } = props;
-  console.log("Car", car);
+  const { data } = props;
 
-  const fetchData = async () => {
-
-    const payload = {
-      id_car_business_fleet: id_car_business_fleet,
-      pickup_date_time: checkin,
-      dropoff_date_time: checkout,
-    };
-    try {
-      const { status, data, ok, error } = await callAPI('/car-business-booking/car-details', 'POST', payload, true);
-      console.log(status, data, ok, error);
-      setData(data)
-      setLoading(false)
-    } catch (error) {
-      return {
-        notFound: true,
-      };
+  console.log("Session : ", session);
+  const [buttonReady, setButtonReady] = useState(false);
+  
+  useEffect(() => {
+    // Check if the button is ready
+    const button = document.getElementById("auth-login-button");
+    if (button) {
+      setButtonReady(true);
     }
-  }
+  }, []);
 
   useEffect(() => {
-    if (data) return
-    fetchData();
-  }, []); // Trigger the fetch when the currentPage changes
-
-
-
-  if (loading) {
-    return <LoadingOverlay />
-  }
-
-  if (error) {
-    return {
-      notFound: true,
+    // When the statusQuery changes and the button is ready, open the modal
+    if (statusQuery === "unauthenticated" && buttonReady) {
+      setTimeout(() => {
+        const button = document.getElementById("auth-login-button");
+        if (button) {
+          button.click();
+        }
+      }, 0); // Delay execution to ensure the button is in the DOM
     }
-  }
+  }, [statusQuery, buttonReady]);
+  
+
+  const handleBookClick = () => {
+    if (session?.user) {
+      // User is logged in, proceed with booking
+      router.push(`/booking/book-transfer/${id_car_business_fleet}?checkin=${checkin}&checkout=${checkout}`);
+    } else {
+      setTimeout(() => {
+        const button = document.getElementById("auth-login-button");
+        if (button) {
+          button.click();
+        }
+      }, 0); // Delay execution to ensure the button is in the DOM
+    }
+  };
 
   console.log("data : ", data);
   return (
@@ -78,8 +77,8 @@ const CarDetails = (props: DetailProps) => {
             <CarBreadCrumb data={data} />
             <div className="hotel-details__content">
               <CarDetailBrand data={data} />
-              <CarDetailsImagery />
-              <CarDetailsSummary data={data} id_car_business_fleet={id_car_business_fleet} checkin={checkin} checkout={checkout} />
+              <CarDetailsImagery data={data} />
+              <CarDetailsSummary data={data} id_car_business_fleet={id_car_business_fleet} checkin={checkin} checkout={checkout} handleBookClick={handleBookClick}/>
               <CarDetailsPassengerReview />
               {/* <CarDetailsMoreInformation /> */}
               <CarDetailSimilar data={data} />
@@ -114,16 +113,18 @@ const CarBreadCrumb = (data: any) => {
   )
 }
 
-const CarDetailBrand = (data: any) => {
+const CarDetailBrand = (props) => {
+  const { data } = props;
+  console.log("Car Detail Brand : ", data)
   return (
     <div id='#Details'>
       <div className="hotel-details__brand">
-        <BlurPlaceholderImage src={data?.data?.car_company?.profile_icon ? data?.data?.car_company?.profile_icon : Images.Placeholder} className="hotel-details__brand-logo" alt="Trending City" width={60} height={60} />
+        <img src={data?.car_company?.profile_icon ? data?.car_company?.profile_icon : Images.Placeholder} className="hotel-details__brand-logo" alt="Trending City" width={60} height={60} />
         <div className="hotel-details__brand-content">
-          <h5>{data?.data?.car_company?.name}</h5>
+          <h5>{data?.car_company?.name}</h5>
           <div className="hotel-details__brand-rating">
             <SVGIcon src={Icons.Star} width={20} height={20} color="#EECA32" />
-            <div className="hotel-details__brand-chips">{data?.data?.car_company?.rating}</div>
+            <div className="hotel-details__brand-chips">{data?.car_company?.rating}</div>
           </div>
         </div>
       </div>
@@ -131,10 +132,10 @@ const CarDetailBrand = (data: any) => {
   )
 }
 
-const CarDetailsImagery = () => {
+const CarDetailsImagery = ({data}) => {
   return (
     <div className="hotel-details__imagery">
-      <BlurPlaceholderImage src={carImagery1} alt="Trending City" width={644} height={468} />
+      <BlurPlaceholderImage src={data.photo.photo || carImagery1} alt="Trending City" width={644} height={468} />
       <div className="hotel-details__imagery-src">
         <BlurPlaceholderImage src={carImagery2} alt="Trending City" width={230} height={230} />
         <BlurPlaceholderImage src={carImagery2} alt="Trending City" width={230} height={230} />
@@ -145,7 +146,7 @@ const CarDetailsImagery = () => {
   )
 }
 
-const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout }) => {
+const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout, handleBookClick }) => {
 
   function formatDate(inputDate) {
     // Parse the input date string
@@ -420,7 +421,7 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout }) =
               <Link href="#" className="hotel-details__sidecontent-price-link">See pricing details</Link>
             </div>
           </div>
-          <Link href={`/booking/book-transfer?id=${id_car_business_fleet}&checkin=${checkin}&checkout=${checkout}`} className="btn btn-success">Book</Link>
+          <Link href={`#`} className="btn btn-success" onClick={handleBookClick}>Book</Link>
         </div>
         <div className="hotel-details__sidecontent-flag">
           <SVGIcon src={Icons.Warning} width={28} height={28} color="#475BCA" />
@@ -771,20 +772,20 @@ export async function getServerSideProps(context) {
   const checkout = isCheckoutValid ? check_out : defaultCheckout;
 
   const payload = {
-    id_car_business_fleet: id_car_business_fleet,
+    id_car_business_fleet,
     pickup_date_time: checkin,
-    dropoff_date_time: checkout,
+    dropoff_date_time: checkout
   };
 
   console.log("payload for car detail : ", payload);
 
-  const { status, data, ok, error } = await callAPI('/car-business-booking/car-details', 'POST', payload, true);
-  console.log(status, data, ok, error);
+  const { status, data, ok, error } = await callAPI('/car-business-booking/car-details', 'POST', payload);
+  console.log("Result Fetch : ", status, data, ok, error);
 
   if (ok) {
     return {
       props: {
-        car: {
+        data: {
           ...data,
           check_in: checkin,
           check_out: checkout,
@@ -793,8 +794,8 @@ export async function getServerSideProps(context) {
     };
   } else {
     return {
-      props: {},
-      // notFound: true,
+      // props: {},
+      notFound: true,
     };
   }
 }

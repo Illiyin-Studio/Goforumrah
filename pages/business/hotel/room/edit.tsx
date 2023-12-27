@@ -46,6 +46,7 @@ const Photos = () => {
   const [selectedAmenities, setSelectedAmenities] = useState([]);
   const [images, setImages] = useState([]);
   const [removePhoto, setRemovePhoto] = useState([]);
+  const [idHotel, setIdHotel] = useState(null);
   const [roomType, setRoomType] = useState("");
   const [hotelBed, setHotelBed] = useState([]);
   const [guestCount, setGuestCount] = useState(1);
@@ -116,6 +117,7 @@ const Photos = () => {
         console.log("Error get data hotel: ", error);
       }
       if (ok) {
+        setIdHotel(data.id_hotel)
         setRoomType(data.room_type);
         setHotelBed(data.hotel_bed);
         setGuestCount(data.guest_count);
@@ -189,10 +191,14 @@ const Photos = () => {
     ]);
   };
 
+
   if (loading) {
     return <LoadingOverlay />
   }
   const onFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    if (!idHotel) {
+      return
+    }
     setLoading(true);
     e.preventDefault();
 
@@ -229,7 +235,7 @@ const Photos = () => {
       "POST",
       {
         id_hotel_layout: id_hotel_layout,
-        id_hotel: 1,
+        id_hotel: idHotel,
         room_type: payload.roomType,
         guest_count: payload.guestCount,
         bed_layout: payload.hotelBed,
@@ -249,6 +255,10 @@ const Photos = () => {
       alert(`Success updated for ${payload.roomType}`);
     }
   };
+
+  const onCancel = () => {
+    router.push('/business/hotel/room')
+  }
 
   return (
     <Layout>
@@ -535,7 +545,7 @@ const Photos = () => {
                         type="button"
                         className="button goform-button goform-button--outline-green hotel-dashboard__button-list-item"
                         data-bs-toggle="modal"
-                        data-bs-target="#AddValidation"
+                        data-bs-target="#CancelValidation"
                       >
                         Cancel
                       </button>
@@ -556,6 +566,7 @@ const Photos = () => {
         </div>
       </div>
       <ModalSaveValidation onConfirm={onFormSubmit} />
+      <ModalCancelValidation onCancel={onCancel} />
     </Layout>
   );
 };
@@ -597,6 +608,56 @@ const ModalSaveValidation = ({ onConfirm }) => {
             <div className="col-xl-6 col-lg-6 col-md-6 col-sm-6">
               <button
                 onClick={onConfirm}
+                type="button"
+                data-bs-dismiss="modal"
+                className="button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form"
+              >
+                Yes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+const ModalCancelValidation = ({ onCancel }) => {
+  return (
+    <div
+      className="modal fade"
+      id="CancelValidation"
+      tabIndex={-1}
+      aria-labelledby="CancelValidationLabel"
+      aria-hidden="true"
+    >
+      <div className="modal-dialog cancelation__modal admin-reservation__modal">
+        <div className="modal-content admin-reservation__modal-content">
+          <div className="admin-reservation__modal-wrapper">
+            <div className="admin-reservation__notification-icon admin-reservation__notification-icon--success">
+              <SVGIcon src={Icons.CheckRoundedGreen} width={48} height={48} />
+            </div>
+            <div className="company-detail__popup-contents">
+              <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">
+                Are you sure you want to leave the editing room?
+              </h3>
+              <p className="company-detail__content-caption--popup">
+                If you agree, the room will not be updated
+              </p>
+            </div>
+          </div>
+          <div className="company-detail__button-list-group row">
+            <div className="col-xl-6 col-lg-6 col-md-6 col-sm-6">
+              <button
+                type="button"
+                data-bs-dismiss="modal"
+                className="button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item"
+              >
+                Cancel
+              </button>
+            </div>
+            <div className="col-xl-6 col-lg-6 col-md-6 col-sm-6">
+              <button
+                onClick={onCancel}
                 type="button"
                 data-bs-dismiss="modal"
                 className="button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form"

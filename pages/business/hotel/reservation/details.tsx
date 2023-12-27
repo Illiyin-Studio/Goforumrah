@@ -44,10 +44,7 @@ const ReservationDetails = ({ propertyHotel }) => {
   // Check if idBooking is available
   useEffect(() => {
     if (!idBooking) {
-      // Redirect to previous page or a specific route
-      router.back(); // This will go back to the previous page
-      // Or you can redirect to a specific route like:
-      // router.push('/some-other-page');
+      router.back(); 
     }
   }, [idBooking]);
 
@@ -326,7 +323,7 @@ const ReservationDetails = ({ propertyHotel }) => {
                         <span>There are no special requests from customer</span>
                       ) : (
                         <>
-                          {data?.special_request.map((item, index) => (<span key={index}>{item}, </span>))}
+                          {data?.special_request.map((item, index) => (<span key={index}>{item.name}, </span>))}
                         </>
                       )}
                     </div>
@@ -339,8 +336,8 @@ const ReservationDetails = ({ propertyHotel }) => {
                       <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? null : 'd-none'} ${statusReservation === 'Check-Out' ? 'admin-reservation__button-reservation--out' : null}`} data-bs-toggle="modal" data-bs-target="#CheckOutModal" disabled={statusReservation === 'Check-Out'}> Mark as Check-out </button>
                       <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'} data-bs-toggle="modal" data-bs-target="#CheckInModal"> Mark as Check-in </button>
                       <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'} data-bs-toggle="modal" data-bs-target="#NoShowModal">Mark as no-show</button>
-                      <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Change reservation date & price</button>
-                      <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Report guest misconduct</button>
+                      {/* <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Change reservation date & price</button>
+                      <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Report guest misconduct</button> */}
                       <button onClick={handlePrint} type="button" className=" btn btn-md btn-outline-success admin-reservation__button-reservation">Print this page</button>
                     </div>
                     {statusReservation === 'Check-In' ? null : <div className="separator"></div>}
@@ -386,7 +383,7 @@ const ReservationDetails = ({ propertyHotel }) => {
 
 
 const PopupCheckIn = ({ idHotelBooking, onStatusUpdate, statusReservation }) => {
-  console.log("Pop Up Check In : ", idHotelBooking);
+  // console.log("Pop Up Check In : ", idHotelBooking);
 
   //Forms
   const [formData, setFormData] = useState({
@@ -400,10 +397,10 @@ const PopupCheckIn = ({ idHotelBooking, onStatusUpdate, statusReservation }) => 
       const { status, data, ok, error } = await callAPI('/hotel-business-reservation/mark-as-checkin', 'POST', formData, true);
 
       if (ok) {
-        console.log("Success: Booking marked as checked-in");
+        // console.log("Success: Booking marked as checked-in");
         // Update the status
         onStatusUpdate('Check-In');
-        console.log("Current Status:", statusReservation); // Log the current status prop value
+        // console.log("Current Status:", statusReservation); // Log the current status prop value
       } else {
         console.log("Error: Failed to mark booking as checked-in");
         // Handle the error condition if the API call was not successful
@@ -444,7 +441,7 @@ const PopupCheckIn = ({ idHotelBooking, onStatusUpdate, statusReservation }) => 
 
 
 const PopupCheckOut = ({ idHotelBooking, onStatusUpdate, statusReservation }) => {
-  console.log("Pop Up Check Out : ", idHotelBooking);
+  // console.log("Pop Up Check Out : ", idHotelBooking);
 
   //Forms
   const [formData, setFormData] = useState({
@@ -458,10 +455,10 @@ const PopupCheckOut = ({ idHotelBooking, onStatusUpdate, statusReservation }) =>
       const { status, data, ok, error } = await callAPI('/hotel-business-reservation/mark-as-checkout', 'POST', formData, true);
 
       if (ok) {
-        console.log("Success: Booking marked as checked-out");
+        // console.log("Success: Booking marked as checked-out");
         // Update the status
         onStatusUpdate('Check-Out');
-        console.log("Current Status:", statusReservation); // Log the current status prop value
+        // console.log("Current Status:", statusReservation); // Log the current status prop value
       } else {
         console.log("Error: Failed to mark booking as checked-out");
         // Handle the error condition if the API call was not successful
@@ -501,7 +498,7 @@ const PopupCheckOut = ({ idHotelBooking, onStatusUpdate, statusReservation }) =>
 }
 
 const PopupNoShow = ({ idHotelBooking, room_type, onStatusUpdate, statusReservation }) => {
-  console.log("Pop Up No Show : ", idHotelBooking, "  ", room_type);
+  // console.log("Pop Up No Show : ", idHotelBooking, "  ", room_type);
 
   //Forms
   const [formData, setFormData] = useState({
@@ -515,10 +512,10 @@ const PopupNoShow = ({ idHotelBooking, room_type, onStatusUpdate, statusReservat
       const { status, data, ok, error } = await callAPI('/hotel-business-reservation/mark-as-noshow', 'POST', formData, true);
 
       if (ok) {
-        console.log("Success: Booking marked as no-show");
+        // console.log("Success: Booking marked as no-show");
         // Update the status
         onStatusUpdate('No-Show');
-        console.log("Current Status:", statusReservation); // Log the current status prop value
+        // console.log("Current Status:", statusReservation); // Log the current status prop value
       } else {
         console.log("Error: Failed to mark booking as no-show");
         // Handle the error condition if the API call was not successful
@@ -568,7 +565,7 @@ export const getServerSideProps = async (ctx) => {
   const session = await getSession(ctx)
 
   const { ok, data } = await callAPI('/hotel/list-property', 'POST', { id_hotel_business: session?.user?.id }, true)
-
+  // console.log("Data propertyHotel: ", ok, data);
   if (ok && data?.length) {
     return {
       props: {

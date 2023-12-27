@@ -149,6 +149,107 @@ const MyBooking = () => {
     setSelectedSort(selectedSort);
     setShowSortDropdown(false);
   };
+  
+
+  // Combine all bookings into a unified array
+  const allBookings = [
+    ...mystiflyBookings.map((data) => {
+      const itineraries =
+        data?.TripDetailsResult?.TravelItinerary?.Itineraries[0]?.ItineraryInfo?.ReservationItems || [];
+    
+      return {
+        type: Services.Flights,
+        created_at: data?.TripDetailsResult?.BookingCreatedOn,
+        image: Images.Placeholder,
+        orderId: data?.TripDetailsResult?.TravelItinerary?.MFRef || "",
+        name: {
+          from: data?.TripDetailsResult?.TravelItinerary?.Origin || "",
+          to: data?.TripDetailsResult?.TravelItinerary?.Destination || "",
+        },
+        status: data?.TripDetailsResult?.TravelItinerary?.BookingStatus || "",
+        location: "",
+        tenantImage: "",
+        tenant: itineraries?.length
+          ? itineraries
+              .map(
+                (itinerary) =>
+                  itinerary?.MarketingAirlineCode ||
+                  itinerary?.OperatingAirlineCode ||
+                  null
+              )
+              .filter((value, index, array) => value && array.indexOf(value) === index)
+              .join(", ")
+          : "",
+        desc: {
+          date:
+            itineraries?.length && itineraries[0]?.DepartureDateTime
+              ? moment(itineraries[0].DepartureDateTime).format("ddd, DD MMM YYYY")
+              : "",
+          time:
+            itineraries?.length && itineraries[0]?.DepartureDateTime
+              ? moment(itineraries[0].DepartureDateTime).format("HH:mm")
+              : "",
+          people: data?.TripDetailsResult?.TravelItinerary?.PassengerInfos?.length
+            ? `${data?.TripDetailsResult?.TravelItinerary?.PassengerInfos?.length} passenger`
+            : "",
+        },
+        linkURL: "#",
+        id_booking: data?.TripDetailsResult?.TravelItinerary?.MFRef || "",
+      };
+    }),
+    ...hotelBookings.map((item) => ({
+      type: Services.Hotel,
+      created_at: item?.created_at,
+      image: item?.hotel?.profile_icon ? item?.hotel?.profile_icon : item?.hotel?.hotel_photo[0]?.photo ? item?.hotel?.hotel_photo[0]?.photo : Images.Placeholder,
+      orderId: item?.id_hotel_booking,
+      name: {
+        name: item?.hotel_booking_details?.hotel?.property_name,
+      },
+      status:item.reservation_status == 1 ? bookingStatus[5] : item?.reservation_status == 2 ? bookingStatus[6] : bookingStatus[item?.status],
+      location:`Hotel in ${item?.hotel_booking_details?.hotel?.city}, ${item?.hotel_booking_details?.hotel?.country}`,
+      tenant:"",
+      tenantImage:"",
+      id_booking: item?.id_hotel_booking,
+      desc:{
+        date: moment(item?.checkin).format("ddd, DD MMM YYYY"),
+        people: `${1} Guest`,
+        duration: `${moment(item?.checkout).diff(
+          moment(item?.checkin),
+          "days"
+        )} day`,
+      },
+      linkURL: `/user/booking/hotel/${item?.id_hotel_booking}`,
+    })),
+    ...carBookings.map((item) => ({
+      type: Services.BookTransfer,
+      created_at: item?.created_at,
+      image:Images.Placeholder,
+      orderId:item?.id_car_booking,
+      name:{ name: `${item?.car_brand} ${item?.edition}` },
+      status: bookingStatus[item?.status],
+      tenant: item?.car_company?.name,
+      tenantImage: item.car_company.profile_icon,
+      location: "",
+      id_booking: item?.id_car_booking,
+      desc:{
+        date: moment(item?.pickup_date_time).format(
+          "ddd, DD MMM YYYY"
+        ),
+        vehicle: `${1} Car`,
+        duration: `${item?.total_day_for_rent} day`,
+      },
+      linkURL:`/user/booking/book-transfer/${item?.id_car_booking}`,
+    })),
+  ];  
+
+  // Sort the combined array by unified created_at and selectedSort
+  allBookings.sort((a, b) => {
+    const dateA = new Date(a.created_at || 0);
+    const dateB = new Date(b.created_at || 0);
+  
+    // Use selectedSort instead of sortOrder
+    return (selectedSort === 1 ? 1 : -1) * (dateB.getTime() - dateA.getTime());
+  });
 
   return (
     <Layout>
@@ -169,10 +270,12 @@ const MyBooking = () => {
             <div className="search-hotel__content-header">
               <div className="search-hotel__content-header-title">
                 {selectedFilter === "Filter" &&
-                  `Showing ${mystiflyBookings.length +
-                  hotelBookings.length +
-                  carBookings.length
-                  } data from bookings`}
+                  `Showing ${
+                    (mystiflyBookings?.length || 0) +
+                    (hotelBookings?.length || 0) +
+                    (carBookings?.length || 0)
+                  } data from bookings`
+                }
 
                 {selectedFilter === "Flight" &&
                   `Showing ${mystiflyBookings.length} data from flight bookings`}
@@ -277,128 +380,56 @@ const MyBooking = () => {
             <div className="search-hotel__content-list">
               {selectedFilter === "Filter" ? (
                 <>
-                  {!!mystiflyBookings.length &&
-                    mystiflyBookings.map((data, index) => {
-                      const itineraries =
-                        data?.TripDetailsResult?.TravelItinerary?.Itineraries[0]
-                          ?.ItineraryInfo?.ReservationItems;
-
-                      return (
-                        <ManageCard
-                          key={index}
-                          type={Services.Flights}
-                          image={Images.Placeholder}
-                          orderId={
-                            data?.TripDetailsResult?.TravelItinerary?.MFRef ||
-                            ""
-                          }
-                          name={{
-                            from:
-                              data?.TripDetailsResult?.TravelItinerary
-                                ?.Origin || "",
-                            to:
-                              data?.TripDetailsResult?.TravelItinerary
-                                ?.Destination || "",
-                          }}
-                          status={
-                            data?.TripDetailsResult?.TravelItinerary
-                              ?.BookingStatus || ""
-                          }
-                          tenant={
-                            itineraries?.length
-                              ? itineraries
-                                .map(
-                                  (itinerary) =>
-                                    itinerary?.MarketingAirlineCode ||
-                                    itinerary?.OperatingAirlineCode ||
-                                    null
-                                )
-                                .filter(
-                                  (value, index, array) =>
-                                    value && array.indexOf(value) === index
-                                )
-                                .join(", ")
-                              : ""
-                          }
-                          desc={{
-                            date:
-                              itineraries?.length &&
-                                itineraries[0]?.DepartureDateTime
-                                ? moment(
-                                  itineraries[0].DepartureDateTime
-                                ).format("ddd, DD MMM YYYY")
-                                : "",
-                            time:
-                              itineraries?.length &&
-                                itineraries[0]?.DepartureDateTime
-                                ? moment(
-                                  itineraries[0].DepartureDateTime
-                                ).format("HH:mm")
-                                : "",
-                            people: data?.TripDetailsResult?.TravelItinerary
-                              ?.PassengerInfos?.length
-                              ? `${data?.TripDetailsResult?.TravelItinerary?.PassengerInfos?.length} passenger`
-                              : "",
-                          }}
-                          linkURL="#"
-                          id_booking={
-                            data?.TripDetailsResult?.TravelItinerary?.MFRef ||
-                            ""
-                          }
-                        />
-                      );
-                    })}
-
-                  {hotelBookings.map((item, index) => (
-                    <ManageCard
-                      key={index}
-                      type={Services.Hotel}
-                      image={Images.Placeholder}
-                      orderId={item?.id_hotel_booking}
-                      name={{
-                        name: item?.hotel_booking_details?.hotel?.property_name,
-                      }}
-                      status={ item.reservation_status == 1 ? bookingStatus[5] : item?.reservation_status == 2 ? bookingStatus[6] : bookingStatus[item?.status] }
-                      location={`Hotel in ${item?.hotel_booking_details?.hotel?.city}, ${item?.hotel_booking_details?.hotel?.country}`}
-                      id_booking={item?.id_hotel_booking}
-                      desc={{
-                        date: moment(item?.checkin).format("ddd, DD MMM YYYY"),
-                        people: `${1} Guest`,
-                        duration: `${moment(item?.checkout).diff(
-                          moment(item?.checkin),
-                          "days"
-                        )} day`,
-                      }}
-                      linkURL="#"
-                    />
+                  {allBookings.map((booking, index) => (
+                    (booking.type === Services.Flights && (
+                      <ManageCard
+                        key={index}
+                        type={Services.Flights}
+                        id_booking={booking.id_booking}
+                        image={booking.image}
+                        orderId={booking.orderId}
+                        name={booking.name}
+                        status={booking.status}
+                        tenant={booking.tenant}
+                        desc={booking.desc}
+                        linkURL={booking.linkURL}
+                      />
+                    )) ||
+                    (booking.type === Services.Hotel && (
+                      <ManageCard
+                        key={index}
+                        type={Services.Hotel}
+                        id_booking={booking.id_booking}
+                        image={booking.image}
+                        orderId={booking.orderId}
+                        name={booking.name}
+                        status={booking.status}
+                        location={booking.location}
+                        desc={booking.desc}
+                        linkURL={booking.linkURL}
+                      />
+                    )) ||
+                    (booking.type === Services.BookTransfer && (
+                      <ManageCard
+                        key={index}
+                        type={Services.BookTransfer}
+                        id_booking={booking.id_booking}
+                        image={booking.image}
+                        orderId={booking.orderId}
+                        name={booking.name}
+                        status={booking.status}
+                        tenant={booking.tenant}
+                        tenantImage={booking.tenantImage}
+                        desc={booking.desc}
+                        linkURL={booking.linkURL}
+                      />
+                    ))
                   ))}
 
-                  {carBookings.map((item, index) => (
-                    <ManageCard
-                      key={index}
-                      type={Services.BookTransfer}
-                      image={Images.Placeholder}
-                      orderId={item?.id_car_booking}
-                      name={{ name: `${item?.car_brand} ${item?.edition}` }}
-                      status={bookingStatus[item?.status]}
-                      tenant={`I don't know :(  :(  :(`}
-                      id_booking={item?.id_car_booking}
-                      desc={{
-                        date: moment(item?.pickup_date_time).format(
-                          "ddd, DD MMM YYYY"
-                        ),
-                        vehicle: `${1} Car`,
-                        duration: `${item?.total_day_for_rent} day`,
-                      }}
-                      linkURL="#"
-                    />
-                  ))}
                 </>
               ) : (
                 <>
-                  {selectedFilter === "Flight" &&
-                    !!mystiflyBookings.length &&
-                    mystiflyBookings.map((data, index) => {
+                  {selectedFilter === "Flight" && !!mystiflyBookings.length && mystiflyBookings.map((data, index) => {
                       const itineraries =
                         data?.TripDetailsResult?.TravelItinerary?.Itineraries[0]
                           ?.ItineraryInfo?.ReservationItems;
@@ -469,8 +500,7 @@ const MyBooking = () => {
                       );
                     })}
 
-                  {selectedFilter === "Hotel" &&
-                    hotelBookings.map((item, index) => (
+                  {selectedFilter === "Hotel" && !!hotelBookings.length && hotelBookings.map((item, index) => (
                       <ManageCard
                         key={index}
                         type={Services.Hotel}
@@ -497,8 +527,7 @@ const MyBooking = () => {
                       />
                     ))}
 
-                  {selectedFilter === "Car" &&
-                    carBookings.map((item, index) => (
+                  {selectedFilter === "Car" && !!carBookings.length && carBookings.map((item, index) => (
                       <ManageCard
                         key={index}
                         type={Services.BookTransfer}
@@ -506,7 +535,8 @@ const MyBooking = () => {
                         orderId={item?.id_car_booking}
                         name={{ name: `${item?.car_brand} ${item?.edition}` }}
                         status={bookingStatus[item?.status]}
-                        tenant={`I don't know :(  :(  :(`}
+                        tenant={item?.car_company?.name}
+                        tenantImage={item?.car_company?.profile_icon}
                         id_booking={item?.id_car_booking}
                         desc={{
                           date: moment(item?.pickup_date_time).format(
@@ -526,56 +556,6 @@ const MyBooking = () => {
       </UserLayout>
       <Footer />
     </Layout>
-  );
-};
-
-const ManageList = () => {
-  const manages = [
-    {
-      type: Services.Flights,
-      image: Images.Placeholder,
-      orderId: "123456789",
-      name: { from: "Jakarta", to: "Jeddah" },
-      status: "check-in",
-      tenant: "Emirates airlines",
-      desc: { date: "Sun, 27 Oct 2022", time: "16.30", people: "1 Adult" },
-      linkURL: "#",
-      id_booking: 1,
-    },
-    {
-      type: Services.Hotel,
-      image: Images.Placeholder,
-      orderId: "123456789",
-      name: { name: "Sheraton Makkah Jabal Al Kaaba" },
-      status: "confirm",
-      location: "Hotel in Ayjad, Makkah",
-      desc: {
-        date: "Sun, 27 Oct 2022",
-        people: "2 Guest",
-        duration: "2 Guest",
-      },
-      linkURL: "#",
-      id_booking: 1,
-    },
-    {
-      type: Services.BookTransfer,
-      image: Images.Placeholder,
-      orderId: "123456789",
-      name: { name: "Mercedez-Benz E-Class Estate" },
-      status: "check-in",
-      tenant: "Green Motion Rental",
-      desc: { date: "Sun, 27 Oct 2022", vehicle: "1 Car", duration: "1 day" },
-      linkURL: "#",
-      id_booking: 1,
-    },
-  ];
-
-  return (
-    <div className="search-hotel__content-list">
-      {manages.map((manages, index) => (
-        <ManageCard {...manages} key={index} />
-      ))}
-    </div>
   );
 };
 

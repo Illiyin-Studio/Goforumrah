@@ -7,14 +7,16 @@ import kingAbdulazizAirport from '@/assets/images/king_abdulaziz_international_a
 
 interface IProps {
   data: any;
-  bookingDetailData: any;
-  bookingPaymentData: any;
+  bookingDetailData?: any;
+  bookingPaymentData?: any;
 }
 const BookingConfirmation = (props) => {
   const { data, bookingDetailData, bookingPaymentData } = props
-  console.log('Booking Confrimation Page - Data : ', data);
-  console.log('Booking Confrimation Page - Detail : ', bookingDetailData);
-  console.log('Booking Confrimation Page - Payment : ', bookingPaymentData);
+  // Convert the array to an object using destructuring
+  const objData = data[0] || []; // Default to an empty array if data is falsy
+  // console.log('Booking Confrimation Page - Data : ', objData);
+  // console.log('Booking Confrimation Page - Detail : ', bookingDetailData);
+  // console.log('Booking Confrimation Page - Payment : ', bookingPaymentData);
   
   function formatDate(inputDate) {
     // Parse the input date string
@@ -64,7 +66,7 @@ const BookingConfirmation = (props) => {
               <SVGIcon src={Icons.CheckRounded} width={48} height={48} />
             </div>
             <div className="booking-hotel__confirmation-top-title">
-              <p className="booking-hotel__confirmation-top-title--name">Thanks, {bookingDetailData?.fullname}!</p>
+              <p className="booking-hotel__confirmation-top-title--name">Thanks, {bookingDetailData?.fullname || objData?.fullname}!</p>
               <h4>Your booking is confirmed.</h4>
             </div>
           </div>
@@ -78,23 +80,23 @@ const BookingConfirmation = (props) => {
         </div>
         <div className="booking-hotel__confirmation-separator"></div>
         <div className="booking-hotel__confirmation-details">
-          <BlurPlaceholderImage className="booking-hotel__confirmation-image" src={carConfirmationPreview} alt="Hotel Preview" width={600} height={465} />
+          <img className="booking-hotel__confirmation-image" src={objData?.photo || carConfirmationPreview} alt="Hotel Preview" width={600} height={465} />
           <div className="booking-hotel__confirmation-content">
             <div className="booking-hotel__confirmation-content__title">
-              <h5>{data?.car_brand} {data?.edition}</h5>
+              <h5>{data?.car_brand || objData?.car_brand} {data?.edition || objData?.edition}</h5>
               <div className="booking-hotel__confirmation-content__title-brand">
-                <BlurPlaceholderImage src={Images.Placeholder} className="booking-hotel__confirmation-content__title-brand-image" alt="Trending City" width={24} height={24} />                
-                <p>Green Motion Rental</p>
+                <img src={ objData?.car_company?.profile_icon || Images.Placeholder} className="booking-hotel__confirmation-content__title-brand-image" alt="Trending City" width={24} height={24} />                
+                <p>{objData?.car_company?.name || data?.car_company?.name}</p>
               </div>
               <div className="booking-hotel__confirmation-content__details-row">
                 <div className="booking-hotel__confirmation-content__details-row">
                   <SVGIcon src={Icons.User} width={20} height={20} />
-                  <p>{data?.quantity} passengers</p>
+                  <p>{objData?.car_facilities.find(facility => facility.name_facility === "Seat")?.amount} passengers</p>
                 </div>
                 <div className="booking-hotel__confirmation-content__details-dot"></div>
                 <div className="booking-hotel__confirmation-content__details-row">
                   <SVGIcon src={Icons.Suitcase} width={20} height={20} />
-                  <p>2 baggages</p>
+                  <p>Baggages {objData?.car_facilities.find(facility => facility.name_facility === "Baggage")?.amount === "yes" ? 'Available' : 'Not Available'}</p>
                 </div>
               </div>              
             </div>
@@ -104,11 +106,11 @@ const BookingConfirmation = (props) => {
                 <BlurPlaceholderImage className="booking-hotel__confirmation-preview__booking-image" src={kingAbdulazizAirport} alt="Booking Details Preview" width={71} height={38} />
                 <div className="booking-hotel__confirmation-preview__booking-desc">
                   <p className="booking-hotel__confirmation-preview__booking-tag">Pick-up</p>
-                  <p className="booking-hotel__confirmation-preview__booking-name">{data?.book_details?.pickup}</p>
+                  <p className="booking-hotel__confirmation-preview__booking-name">{data?.book_details?.pickup || objData?.pickup}</p>
                   <div className="booking-hotel__confirmation-preview__booking-date">                    
-                    <p>{formatDate(data?.book_details?.pickup_date_time)}</p>
+                    <p>{formatDate(data?.book_details?.pickup_date_time || objData?.pickup_date_time)}</p>
                     <div className="booking-hotel__confirmation-preview__booking-date--dots"></div>
-                    <p>{formatTime(data?.book_details?.pickup_date_time)}</p>
+                    <p>{formatTime(data?.book_details?.pickup_date_time || objData?.pickup_date_time)}</p>
                   </div>
                 </div>
               </div>              
@@ -116,11 +118,11 @@ const BookingConfirmation = (props) => {
                 <BlurPlaceholderImage className="booking-hotel__confirmation-preview__booking-image" src={kingAbdulazizAirport} alt="Booking Details Preview" width={71} height={38} />
                 <div className="booking-hotel__confirmation-preview__booking-desc">
                   <p className="booking-hotel__confirmation-preview__booking-tag">Drop - off</p>
-                  <p className="booking-hotel__confirmation-preview__booking-name">{data?.book_details?.dropoff}</p>
+                  <p className="booking-hotel__confirmation-preview__booking-name">{data?.book_details?.dropoff || objData?.dropoff}</p>
                   <div className="booking-hotel__confirmation-preview__booking-date">       
-                    <p>{formatDate(data?.book_details?.dropoff_date_time)}</p>
+                    <p>{formatDate(data?.book_details?.dropoff_date_time || objData?.dropoff_date_time)}</p>
                     <div className="booking-hotel__confirmation-preview__booking-date--dots"></div>
-                    <p>{formatTime(data?.book_details?.dropoff_date_time)}</p>
+                    <p>{formatTime(data?.book_details?.dropoff_date_time || objData?.dropoff_date_time)}</p>
                   </div>
                 </div>
               </div>
@@ -131,7 +133,7 @@ const BookingConfirmation = (props) => {
                 <SVGIcon className="booking-hotel__confirmation-content__info-icon" src={Icons.Check} width={20} height={20} />
                 <div className="booking-hotel__confirmation-content__info-text">
                   We’ve sent your confirmation email to
-                  <span className="booking-hotel__confirmation-content__info-text--highlighted"> {bookingDetailData?.email}.</span>
+                  <span className="booking-hotel__confirmation-content__info-text--highlighted"> {bookingDetailData?.email || objData?.email}.</span>
                   <a href="#" className="booking-hotel__confirmation-content__info-text--link"> Change email</a>
                 </div>
               </div>
