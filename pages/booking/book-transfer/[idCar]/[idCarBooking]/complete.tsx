@@ -52,9 +52,9 @@ const Booking = (props: IProps) => {
 
   const { idCarBooking, data } = props;
 
-  if(data?.[0]?.status === 0){
-    router.push(`/booking/book-transfer/${data?.[0]?.id_car_business_fleet}/${data?.[0]?.id_car_booking}`);
-  }
+  // if(data?.[0]?.status === 0){
+  //   router.push(`/booking/book-transfer/${data?.[0]?.id_car_business_fleet}/${data?.[0]?.id_car_booking}`);
+  // }
 
   if (session.status === "unauthenticated") {
     router.push(`/car/detail?id=${idCarBooking}&checkin=${data?.pickup_date_time}&checkout=${data?.dropoff_date_time}&status=unauthenticated`);
