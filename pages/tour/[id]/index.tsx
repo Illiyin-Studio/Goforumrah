@@ -501,11 +501,13 @@ const TourTopNav = () => {
 }
 
 const TourDetailBookingSummary = ({ data, onPlanChange }) => {
-  // console.log(data);
-  const [idTourPlan, setIdTourPlan] = useState<number>(1)
+  const [idTourPlan, setIdTourPlan] = useState<number>(data.tour_plans[0].id_tour_plan)
   const [date, setDate] = useState(null)
   const [ticket, setTicket] = useState<number>(1)
-  const [totalPrice, setTotalPrice] = useState(data.tour_plans[0].price)
+  const [totalPrice, setTotalPrice] = useState(data.tour_plans[0]?.price)
+
+  console.log('idTourPlan: ', idTourPlan);
+
 
 
   useEffect(() => {
