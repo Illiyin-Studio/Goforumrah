@@ -136,14 +136,13 @@ const BookingDetails = (props: IProps) => {
   
   const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     event.preventDefault();
-    
+    console.log("formData : ", formData)
     // Check if required fields are empty
     if (
       formData.fullname.trim() === '' ||
       formData.phone.trim() === '+1 ' ||
       formData.email.trim() === '' ||
       formData.passenger_firstname.trim() === '' ||
-      formData.passenger_lastname.trim() === '' ||
       formData.passenger_nationality.trim() === '' ||
       formData.passenger_datebirth.trim() === '' 
     ) {
@@ -568,11 +567,11 @@ const PassengerSection = (props) => {
           </div>
           <div className="booking-hotel__guest-block w-100">
             <label htmlFor="passenger-first-name">First name</label>
-            <input type="text" name="passenger-first-name" id="passenger-first-name" placeholder="Enter your first name" value={passengerFirstName} onChange={props.handleInputChange}/>
+            <input type="text" name="passenger_firstname" id="passenger-first-name" placeholder="Enter your first name" value={passengerFirstName} onChange={props.handleInputChange}/>
           </div>
           <div className="booking-hotel__guest-block w-100">
             <label htmlFor="passenger-last-name">Last name</label>
-            <input type="text" name="passenger-last-name" id="passenger-last-name" placeholder="Enter your last name" value={passengerLastName} onChange={props.handleInputChange}/>
+            <input type="text" name="passenger_lastname" id="passenger-last-name" placeholder="Enter your last name" value={passengerLastName} onChange={props.handleInputChange}/>
           </div>
         </div>
         ) : (
@@ -588,11 +587,11 @@ const PassengerSection = (props) => {
             </div>
             <div className="booking-hotel__guest-block w-100">
               <label htmlFor="passenger-first-name">First name</label>
-              <input type="text" name="passenger-first-name" id="passenger-first-name" placeholder="Enter your first name" onChange={props.handleInputChange} />
+              <input type="text" name="passenger_firstname" id="passenger-first-name" placeholder="Enter your first name" onChange={props.handleInputChange} />
             </div>
             <div className="booking-hotel__guest-block w-100">
               <label htmlFor="passenger-last-name">Last name</label>
-              <input type="text" name="passenger-last-name" id="passenger-last-name" placeholder="Enter your last name" onChange={props.handleInputChange} />
+              <input type="text" name="passenger_lastname" id="passenger-last-name" placeholder="Enter your last name" onChange={props.handleInputChange} />
             </div>
           </div>
         )}
