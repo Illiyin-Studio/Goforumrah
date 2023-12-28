@@ -16,6 +16,8 @@ import { getSession, useSession } from "next-auth/react"
 import LoadingOverlay from '@/components/loadingOverlay/index'
 import BookingHeader from '@/components/pages/booking/header'
 import BookingDetails from '@/components/pages/booking/hotels/details'
+import { authOptions } from '@/pages/api/auth/[...nextauth]'
+import { getServerSession } from 'next-auth'
 
 
 // Retrieve Data from APIs
@@ -26,6 +28,17 @@ export async function getServerSideProps(context) {
     checkin: check_in,
     checkout: check_out,
   } = context.query || {};
+
+  const session = await getServerSession(context.req, context.res, authOptions)
+  if (!session?.user) {
+    // Redirect to the specified URL
+    return {
+      redirect: {
+        destination: `/hotel/detail?id=${id_hotel}${check_in ? `&checkin=${check_in}` : ''}${check_out ? `&checkout=${check_out}` : ''}&status=unauthenticated`,
+        permanent: false,
+      },
+    };
+  }
 
   const isCheckinValid = moment(check_in, "YYYY-MM-DD", true).isValid();
   const isCheckoutValid = moment(check_out, "YYYY-MM-DD", true).isValid();

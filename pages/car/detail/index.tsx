@@ -133,14 +133,44 @@ const CarDetailBrand = (props) => {
 }
 
 const CarDetailsImagery = ({data}) => {
+  const firstPhoto = data.photos?.[0]?.photo;
+  const restPhotos = data.photos.slice(1, 5);
   return (
     <div className="hotel-details__imagery">
-      <BlurPlaceholderImage src={data.photo.photo || carImagery1} alt="Trending City" width={644} height={468} />
+      <img src={firstPhoto || carImagery1} alt="Car Photo" width={644} height={468} />
       <div className="hotel-details__imagery-src">
-        <BlurPlaceholderImage src={carImagery2} alt="Trending City" width={230} height={230} />
-        <BlurPlaceholderImage src={carImagery2} alt="Trending City" width={230} height={230} />
-        <BlurPlaceholderImage src={carImagery2} alt="Trending City" width={230} height={230} />
-        <BlurPlaceholderImage src={carImagery2} alt="Trending City" width={230} height={230} />
+        {!!restPhotos.length ? (
+          restPhotos.map((photo, index) => (
+            <img key={index} src={photo.photo || carImagery2} alt="Car Photo" width={230} height={230} />
+          ))
+        ) : (
+          <>
+            <img
+              src={Images.Placeholder}
+              alt="Car Photo"
+              width={270}
+              height={230}
+            />
+            <img
+              src={Images.Placeholder}
+              alt="Car Photo"
+              width={270}
+              height={230}
+            />
+            <img
+              src={Images.Placeholder}
+              alt="Car Photo"
+              width={270}
+              height={230}
+            />
+            <img
+              src={Images.Placeholder}
+              alt="Car Photo"
+              width={270}
+              height={230}
+            />
+          </>
+        )}
       </div>
     </div>
   )
@@ -214,20 +244,26 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout, han
     if (nameFacility === 'Seat' || nameFacility === 'Doors') {
       // Customize rendering for 'Seat' and 'Doors'
       return (
-        facility?.status === 1 && (
-          <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
-            <SVGIcon src={icon} width={20} height={20} />
-            <p>{facility?.amount} {nameFacility}</p>
-          </div>
-        )
+        <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
+          <SVGIcon src={icon} width={20} height={20} />
+          <p>{facility?.amount} {nameFacility}</p>
+        </div>
+      );
+    } if (nameFacility === 'Transmission') {
+      // Customize rendering for 'Seat' and 'Doors'
+      return (
+        <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
+          <SVGIcon src={icon} width={20} height={20} />
+          <p>{facility?.amount}</p>
+        </div>
       );
     } else {
       // Default rendering for other facilities
       return (
-        facility?.status === 1 && (
+        facility?.amount === 'yes' && (
           <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
             <SVGIcon src={icon} width={20} height={20} />
-            <p>{facility?.amount ?? nameFacility}</p>
+            <p>{nameFacility}</p>
           </div>
         )
       );
@@ -279,7 +315,7 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout, han
         </div>
         <div className="hotel-details__summary-item">
           <p className="hotel-details__summary-item-title">Facilities</p>
-          <div className="hotel-details__desc-facilities">
+          <div className="hotel-details__desc-facilities car-facilities">
             {showAllFacilities ?
               data?.car_facilities.map(({ name_facility }) => renderFacilityItem(name_facility)) : ['Seat', 'Doors', 'Transmission', 'Air Condition'].map(nameFacility =>
                 renderFacilityItem(nameFacility)
