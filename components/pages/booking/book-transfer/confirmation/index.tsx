@@ -14,7 +14,7 @@ const BookingConfirmation = (props) => {
   const { data, bookingDetailData, bookingPaymentData } = props
   // Convert the array to an object using destructuring
   const objData = data[0] || []; // Default to an empty array if data is falsy
-  // console.log('Booking Confrimation Page - Data : ', objData);
+  console.log('Booking Confrimation Page - Data : ', objData);
   // console.log('Booking Confrimation Page - Detail : ', bookingDetailData);
   // console.log('Booking Confrimation Page - Payment : ', bookingPaymentData);
   

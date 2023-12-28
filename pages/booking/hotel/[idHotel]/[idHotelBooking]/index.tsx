@@ -21,10 +21,20 @@ import BookingPayment from '@/components/pages/booking/hotels/payment'
 
 // Retrieve Data from APIs
 export async function getServerSideProps(context) {  
-  const session = await getServerSession(context.req, context.res, authOptions)
-  if (!session?.user) return { notFound: true }
-
+  const idHotel = context.params?.idHotel;
   const idHotelBooking = context.params?.idHotelBooking;
+
+  const session = await getServerSession(context.req, context.res, authOptions)
+  if (!session?.user) {
+    // Redirect to the specified URL
+    return {
+      redirect: {
+        destination: `/hotel/detail?id=${idHotel}&status=unauthenticated`,
+        permanent: false,
+      },
+    };
+  }
+
   const resolvedUrl = context?.resolvedUrl || '/'
 
 
