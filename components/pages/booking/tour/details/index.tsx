@@ -121,22 +121,19 @@ const BookingDetails = (props: IProps) => {
   const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     event.preventDefault();
 
-    // const { status, data, ok, error } = await callAPI('/tour-package/booking', 'POST', formData, true)
-    // console.log(status, data, ok, error);
-    // if (ok) {
-    //   console.log("success api handle submit detail booking store   ", status, data, ok, error);
-    //   // Call the callback function with the formData when the API call is successful
-    //   props.onDataSubmit(data);
-    // } else {
-    //   console.log("fail to handle submit post api detail booking store   ", status, data, ok, error);
-    //   if (status === 400) {
-    //     // Redirect back to the booking details page with the query parameters
-    //     router.push(`/tour/${id}`);
-    //   }
-    // }
-    console.log('Form submit detail: ', formData);
-    props.onDataSubmit(data);
-
+    const { status, data, ok, error } = await callAPI('/tour-package/booking', 'POST', formData, true)
+    console.log(status, data, ok, error);
+    if (ok) {
+      console.log("success api handle submit detail booking store   ", status, data, ok, error);
+      // Call the callback function with the formData when the API call is successful
+      props.onDataSubmit(data);
+    } else {
+      console.log("fail to handle submit post api detail booking store   ", status, data, ok, error);
+      if (status === 400) {
+        // Redirect back to the booking details page with the query parameters
+        router.push(`/tour/${id}`);
+      }
+    }
   };
 
   // Add a state for the checkbox
