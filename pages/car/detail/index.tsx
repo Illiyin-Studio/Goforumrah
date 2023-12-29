@@ -13,6 +13,7 @@ import Navbar from '@/components/layout/navbar'
 import Footer from '@/components/layout/footer'
 import carImagery1 from '@/assets/images/car_details_image_1.png'
 import carImagery2 from '@/assets/images/car_details_image_2.png'
+import kingAbdulazizAirport from '@/assets/images/king_abdulaziz_international_airport.png'
 import LoadingOverlay from '@/components/loadingOverlay'
 
 
@@ -136,7 +137,7 @@ const CarDetailsImagery = ({data}) => {
   const firstPhoto = data.photos?.[0]?.photo;
   const restPhotos = data.photos.slice(1, 5);
   return (
-    <div className="hotel-details__imagery">
+    <div className="hotel-details__imagery hotel-details__imagery-featured">
       <img src={firstPhoto || carImagery1} alt="Car Photo" width={644} height={468} />
       <div className="hotel-details__imagery-src">
         {!!restPhotos.length ? (
@@ -425,7 +426,7 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout, han
         <div className="hotel-details__sidecontent-details">
           <p className="hotel-details__sidecontent-details-title">Starts from</p>
           <div className="hotel-details__sidecontent-booking">
-            <BlurPlaceholderImage className="hotel-details__sidecontent-booking-image" src={Images.Placeholder} alt="Booking Details Preview" width={71} height={38} />
+            <BlurPlaceholderImage className="hotel-details__sidecontent-booking-image" src={kingAbdulazizAirport} alt="Booking Details Preview" width={71} height={38} />
             <div className="hotel-details__sidecontent-booking-desc">
               <p className="hotel-details__sidecontent-booking-tag">Pick-up</p>
               <p className="hotel-details__sidecontent-booking-name">{data?.book_details?.pickup}</p>
@@ -438,7 +439,7 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout, han
           </div>
           <div className="hotel-details__sidecontent-details-separator"></div>
           <div className="hotel-details__sidecontent-booking">
-            <BlurPlaceholderImage className="hotel-details__sidecontent-booking-image" src={Images.Placeholder} alt="Booking Details Preview" width={71} height={38} />
+            <BlurPlaceholderImage className="hotel-details__sidecontent-booking-image" src={kingAbdulazizAirport} alt="Booking Details Preview" width={71} height={38} />
             <div className="hotel-details__sidecontent-booking-desc">
               <p className="hotel-details__sidecontent-booking-tag">Drop - off</p>
               <p className="hotel-details__sidecontent-booking-name">{data?.book_details?.dropoff}</p>
@@ -457,7 +458,7 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout, han
               <Link href="#" className="hotel-details__sidecontent-price-link">See pricing details</Link>
             </div>
           </div>
-          <Link href={`#`} className="btn btn-success" onClick={handleBookClick}>Book</Link>
+          <button className="btn btn-success" onClick={handleBookClick}>Book</button>
         </div>
         <div className="hotel-details__sidecontent-flag">
           <SVGIcon src={Icons.Warning} width={28} height={28} color="#475BCA" />
@@ -751,18 +752,18 @@ const CarDetailSimilar = (data: any) => {
     <div className="hotel-details__similar">
       <h4>Similar Car</h4>
       <div className="hotel-details__similar-list">
-        {data?.data?.related_car.slice(0, 3).map((related_car, index) => (
+        {data?.data?.related_car.slice(0, 4).map((related_car, index) => (
           <div key={index} className="hotel-details__similar-card">
-            <BlurPlaceholderImage className="hotel-details__similar-card-image" src={Images.Placeholder} alt="Similar Car" width={265} height={169} />
+            <img className="hotel-details__similar-card-image" src={related_car?.photo?.photo || Images.Placeholder} alt="Similar Car" width={265} height={169} />
             <div className="hotel-details__similar-card-content">
               <div className="hotel-details__similar-card-text">
-                <p className="hotel-details__similar-card-title">{related_car?.car_brand} {related_car?.edition}</p>
+                <p className="hotel-details__similar-card-title">{related_car?.car_brand} {related_car?.model} {related_car?.edition}</p>
                 <div className="hotel-details__similar-card-location">
                   <SVGIcon src={Icons.MapPin} className="hotel-details__similar-card-location--icon" width={20} height={20} />
                   <p>{related_car?.address_line}</p>
                 </div>
                 <div className="hotel-details__similar-card-price">
-                  <p className="hotel-details__similar-card-price--total">$ {related_car?.price ?? 0}</p>
+                  <p className="hotel-details__similar-card-price--total">$ {related_car?.price || 0}</p>
                   <p className="hotel-details__similar-card-price--range">/ Day</p>
                 </div>
               </div>

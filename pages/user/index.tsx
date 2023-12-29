@@ -150,6 +150,7 @@ const MyBooking = () => {
     setShowSortDropdown(false);
   };
   
+  console.log("carBookings : ", carBookings);
 
   // Combine all bookings into a unified array
   const allBookings = [
@@ -223,7 +224,7 @@ const MyBooking = () => {
     ...carBookings.map((item) => ({
       type: Services.BookTransfer,
       created_at: item?.created_at,
-      image:Images.Placeholder,
+      image: item?.photo || Images.Placeholder,
       orderId:item?.id_car_booking,
       name:{ name: `${item?.car_brand} ${item?.edition}` },
       status: bookingStatus[item?.status],

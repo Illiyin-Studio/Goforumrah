@@ -34,6 +34,15 @@ export async function getServerSideProps(context) {
     };
   }
 
+  if(checkin === undefined || checkout === undefined) {
+    return {
+      redirect: {
+        destination: `/car/detail?id=${idCar}${!session?.user ? `&status=unauthenticated` : ''}`,
+        permanent: false,
+      },
+    };
+  }
+
   const payload = {
     id_car_business_fleet: idCar,
     pickup_date_time: checkin,
