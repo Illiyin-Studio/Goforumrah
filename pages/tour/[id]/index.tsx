@@ -501,11 +501,13 @@ const TourTopNav = () => {
 }
 
 const TourDetailBookingSummary = ({ data, onPlanChange }) => {
-  // console.log(data);
-  const [idTourPlan, setIdTourPlan] = useState<number>(1)
-  const [date, setDate] = useState<string>('')
+  const [idTourPlan, setIdTourPlan] = useState<number>(data.tour_plans[0].id_tour_plan)
+  const [date, setDate] = useState(null)
   const [ticket, setTicket] = useState<number>(1)
-  const [totalPrice, setTotalPrice] = useState(data.tour_plans[0].price)
+  const [totalPrice, setTotalPrice] = useState(data.tour_plans[0]?.price)
+
+  console.log('idTourPlan: ', idTourPlan);
+
 
 
   useEffect(() => {
@@ -522,7 +524,7 @@ const TourDetailBookingSummary = ({ data, onPlanChange }) => {
       <div className="tour-booking-details__summary-title">Booking Details</div>
       <div className="tour-booking-details__ticket-block">
         <label className="tour-booking-details__ticket-block" htmlFor="tour-package">Choose Package</label>
-        <select value={idTourPlan} onChange={(e) => { setIdTourPlan(Number(e.target.value)), onPlanChange(Number(e.target.value)) }} name="tour-plan" id="tour-plan" placeholder="Select your plan">
+        <select required value={idTourPlan} onChange={(e) => { setIdTourPlan(Number(e.target.value)), onPlanChange(Number(e.target.value)) }} name="tour-plan" id="tour-plan" placeholder="Select your plan">
           {data.tour_plans.map(({ type_plan, id_tour_plan }, index) => (
             <option value={id_tour_plan} key={index}>Plan {type_plan}</option>
           ))}
@@ -531,7 +533,7 @@ const TourDetailBookingSummary = ({ data, onPlanChange }) => {
       <div className="tour-booking-details__ticket-block">
         <label htmlFor="payment-date">Date</label>
         <div className="tour-booking-details__payment-input">
-          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} name="payment-date" id="payment-date" placeholder="MM / DD / YYYY" />
+          <input required type="date" value={date} onChange={(e) => setDate(e.target.value)} name="payment-date" id="payment-date" placeholder="MM / DD / YYYY" />
           <SVGIcon className="tour-booking-details__payment-input--icon" src={Icons.Calendar} width={20} height={20} />
         </div>
       </div>
@@ -557,9 +559,16 @@ const TourDetailBookingSummary = ({ data, onPlanChange }) => {
           <div className="tour-booking-details__summary-total-price--text">$ {totalPrice}</div>
         </div>
       </div>
-      <Link
-        href={`/booking/tour?id=${data.id_tour_package}&id_plan=${idTourPlan}&start_date=${date}&tickets=${ticket}`}
-        className="btn btn-success tour-booking-details__summary-button">Book</Link>
+      {!idTourPlan || !date || !ticket ? (
+        <button disabled className="btn btn-success tour-booking-details__summary-button">Book</button>
+      ) : (
+        <Link
+          href={`/booking/tour?id=${data.id_tour_package}&id_plan=${idTourPlan}&start_date=${date}&tickets=${ticket}`}
+          className="btn btn-success tour-booking-details__summary-button"
+        >
+          Book
+        </Link>
+      )}
     </div>
 
   )
