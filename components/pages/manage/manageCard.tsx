@@ -33,7 +33,7 @@ const ManageCard = (props: ManageCardProps) => {
   console.log(props)
   return (
     <div className="manage__card">
-      <BlurPlaceholderImage className="manage__card-image" src={image} alt="Booking Image" width={220} height={240} />
+      <img className="manage__card-image" src={image as string} alt="Booking Image" width={220} height={240} />
       <div className="manage__card-content">
         <div className="manage__card-header">
           <div className="manage__card-header-type">

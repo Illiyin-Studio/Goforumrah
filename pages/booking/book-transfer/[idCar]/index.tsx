@@ -28,7 +28,16 @@ export async function getServerSideProps(context) {
     // Redirect to the specified URL
     return {
       redirect: {
-        destination: `/car/detail?id=${idCar}&checkin=${checkin}&checkout=${checkout}&status=unauthenticated`,
+        destination: `/car/detail?id=${idCar}${checkin ? `&checkin=${checkin}` : ''}${checkout ? `&checkout=${checkout}` : ''}&status=unauthenticated`,
+        permanent: false,
+      },
+    };
+  }
+
+  if(checkin === undefined || checkout === undefined) {
+    return {
+      redirect: {
+        destination: `/car/detail?id=${idCar}${!session?.user ? `&status=unauthenticated` : ''}`,
         permanent: false,
       },
     };

@@ -500,9 +500,9 @@ const HotelDetailsReviews = (props: HotelDetailsReviewsProps) => {
               : "N/A"}
           </div>
           <p className="hotel-details__reviews-header-name">
-            {props.hotel_review_star_average >= 4.8
+            {props?.hotel_review_star_average >= 4.8
               ? "Excellent"
-              : props.hotel_review_star_average >= 3.5
+              : props?.hotel_review_star_average >= 3.5
               ? "Good"
               : "Normal"}
           </p>
