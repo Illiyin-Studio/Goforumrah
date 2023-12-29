@@ -40,6 +40,15 @@ export async function getServerSideProps(context) {
     };
   }
 
+  if(check_in === undefined || check_out === undefined) {
+    return {
+      redirect: {
+        destination: `/hotel/detail?id=${id_hotel}${!session?.user ? `&status=unauthenticated` : ''}`,
+        permanent: false,
+      },
+    };
+  }
+
   const isCheckinValid = moment(check_in, "YYYY-MM-DD", true).isValid();
   const isCheckoutValid = moment(check_out, "YYYY-MM-DD", true).isValid();
 

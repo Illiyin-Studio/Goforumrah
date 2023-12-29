@@ -147,7 +147,7 @@ const BookingConfirmation = (props) => {
                 <SVGIcon className="booking-hotel__confirmation-content__info-icon" src={Icons.Check} width={20} height={20} />
                 <div className="booking-hotel__confirmation-content__info-text">
                   Your payment will be handled by
-                  <span className="booking-hotel__confirmation-content__info-text--handler"> Green Motion Rental.</span>
+                  <span className="booking-hotel__confirmation-content__info-text--handler"> {objData?.car_company?.name || data?.car_company?.name}.</span>
                   <a href="#" className="booking-hotel__confirmation-content__info-text--link"> Click here </a>
                   for the  payment details.
                 </div>
