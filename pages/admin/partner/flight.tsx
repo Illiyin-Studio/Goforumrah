@@ -20,21 +20,29 @@ export default function PartnerFlight() {
   const [startIndex, setStartIndex] = useState(0);
   const itemsPerPage = 10; // Jumlah item per halaman
   const [endIndex, setEndIndex] = useState(startIndex + itemsPerPage);
+  const [currentPage, setCurrentPage] = useState(1)
+  const [pageCounts, setPageCount] = useState(0)
+
   const [dataShow, setDataShow] = useState<Airline[]>([]);
-  const [currentPage, setCurrentPage] = useState<number>(1);
-  const [totalPages, setTotalPages] = useState<number>(0);
   const [search, setSearch] = useState('')
 
-
   const allData: Airline[] = Array.isArray(airlines) ? airlines : [];
-  console.log(dataShow);
 
 
   useEffect(() => {
-    setDataShow(allData.filter((item) =>
-      item.name.toLowerCase().includes(search.toLowerCase())
-    ));
-  }, [search]);
+    setStartIndex(0)
+    setEndIndex(10)
+    setCurrentPage(1)
+  }, [search])
+
+  useEffect(() => {
+    const filterData = allData.filter((item) =>
+      item.name.toLowerCase().includes(search.toLowerCase()) || item.code.toLowerCase().includes(search.toLowerCase())
+    )
+
+    setDataShow(filterData.slice(startIndex, endIndex));
+    setPageCount(Math.ceil(filterData.length / itemsPerPage))
+  }, [search, startIndex, endIndex]);
 
 
 
@@ -175,9 +183,17 @@ export default function PartnerFlight() {
                     </thead>
                     <tbody>
                       {
-                        dataShow.map((item, index) => (
-                          <PartnerList {...item} no={(currentPage - 1) * itemsPerPage + index + 1} key={index} />
-                        ))
+                        !dataShow.length ? (
+                          <tr>
+                            <td colSpan={4}>
+                              <div className="text-center">Sorry, there aren't any airlines that match your filter.</div>
+                            </td>
+                          </tr>
+                        ) : (
+                          dataShow.map((item, index) => (
+                            <PartnerList {...item} no={(currentPage - 1) * itemsPerPage + index + 1} key={index} />
+                          ))
+                        )
                       }
                       {/* {loading && (
                         <tr>
@@ -204,44 +220,35 @@ export default function PartnerFlight() {
                 </div>
                 <div className="admin-booking-car__pagination">
 
-
-                  {/* <div className="pagination">
-                    <button
-                      type="button"
-                      className="pagination__button pagination__button--arrow"
-                      onClick={() => { setStartIndex(startIndex - itemsPerPage), setEndIndex(endIndex - itemsPerPage) }}
-                      disabled={startIndex === 0}
-                    >
-                      <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
+                  <div className="pagination">
+                    <button type="button"
+                      onClick={() => { currentPage > 1 && setCurrentPage(currentPage - 1), setStartIndex(startIndex - itemsPerPage), setEndIndex(endIndex - itemsPerPage) }}
+                      className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(90deg)', cursor: currentPage === 1 ? 'default' : 'pointer' }}>
+                      <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
                     </button>
-                    {
-                      Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
-                        const pageNumber = i + 1;
-                        const showPage = pageNumber + startIndex / itemsPerPage;
+                    {Array.from({ length: pageCounts }, (_, i) => i + 1).map((number) => {
+                      const isCloseToCurrent = number >= currentPage - 2 && number <= currentPage + 2
+                      const hasMoreOnLeft = number !== 1 && number === currentPage - 3
+                      const hasMoreOnRight = number !== pageCounts && number === currentPage + 3
+                      const isFirst = number === 1
+                      const isLast = number === pageCounts
 
-                        return (
-                          <button
-                            key={i}
-                            type="button"
-                            className={`pagination__button ${showPage === currentPage ? 'active' : ''
-                              }`}
-                            onClick={() => handlePageClick(showPage)}
-                          >
-                            {showPage}
-                          </button>
-                        );
-                      })
-                    }
-                    <button
-                      type="button"
-                      className="pagination__button pagination__button--arrow"
-                      onClick={() => { setStartIndex(startIndex + itemsPerPage), setEndIndex(endIndex + itemsPerPage) }}
-                      disabled={endIndex >= allData.length}
-                    >
-                      <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
+                      const isVisible = isCloseToCurrent || hasMoreOnLeft || hasMoreOnRight || isFirst || isLast
+
+                      return isVisible && (
+                        <button key={number}
+                          onClick={() => {
+                            !(hasMoreOnLeft || hasMoreOnRight) && setCurrentPage(number)
+                            setStartIndex(number * itemsPerPage - itemsPerPage)
+                            setEndIndex(number * itemsPerPage)
+                          }}
+                          type="button" className={`pagination__button ${number === currentPage ? 'active' : ''}`} style={{ cursor: hasMoreOnLeft || hasMoreOnRight ? 'default' : 'pointer' }}>{(hasMoreOnLeft || hasMoreOnRight) ? '...' : number}</button>
+                      )
+                    })}
+                    <button type="button" onClick={() => { currentPage < pageCounts && setCurrentPage(currentPage + 1), setStartIndex(startIndex + itemsPerPage), setEndIndex(endIndex + itemsPerPage) }} className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(-90deg)', cursor: currentPage === pageCounts ? 'default' : 'pointer' }}>
+                      <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
                     </button>
-                  </div> */}
-
+                  </div>
 
                 </div>
               </div>
