@@ -18,7 +18,6 @@ const TourBookingSummary = (props: PropsTourBookingSummary) => {
   const foundPlan = data?.tour_plans?.find(plan => plan.id_tour_plan === Number(id_plan));
   const totalPrice = parseFloat(foundPlan?.price) * Number(tickets);
 
-
   return (
     <div className="booking-tour__summary">
       <div className="booking-tour__summary-title">Booking Details</div>
