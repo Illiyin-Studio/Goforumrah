@@ -20,9 +20,19 @@ import { getServerSession } from 'next-auth'
 
 // Retrieve Data from APIs
 export async function getServerSideProps(context) {
-  const session = await getServerSession(context.req, context.res, authOptions)
-  if (!session?.user) return { notFound: true }
   const idCarBooking = context.params?.idCarBooking;
+  const idCar = context.params?.idCar;
+
+  const session = await getServerSession(context.req, context.res, authOptions)
+  if (!session?.user) {
+    // Redirect to the specified URL
+    return {
+      redirect: {
+        destination: `/car/detail?id=${idCar}&status=unauthenticated`,
+        permanent: false,
+      },
+    };
+  }
 
   const { status, data, ok, error } = await callAPI('/car-business-booking/show-booking', 'POST', {id_car_booking: idCarBooking}, true, session.user.accessToken);
   // console.log(status, data, ok, error);
@@ -52,9 +62,9 @@ const Booking = (props: IProps) => {
 
   const { idCarBooking, data } = props;
 
-  if(data?.[0]?.status === 0){
-    router.push(`/booking/book-transfer/${data?.[0]?.id_car_business_fleet}/${data?.[0]?.id_car_booking}`);
-  }
+  // if(data?.[0]?.status === 0){
+  //   router.push(`/booking/book-transfer/${data?.[0]?.id_car_business_fleet}/${data?.[0]?.id_car_booking}`);
+  // }
 
   if (session.status === "unauthenticated") {
     router.push(`/car/detail?id=${idCarBooking}&checkin=${data?.pickup_date_time}&checkout=${data?.dropoff_date_time}&status=unauthenticated`);

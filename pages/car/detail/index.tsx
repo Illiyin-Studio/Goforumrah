@@ -13,6 +13,7 @@ import Navbar from '@/components/layout/navbar'
 import Footer from '@/components/layout/footer'
 import carImagery1 from '@/assets/images/car_details_image_1.png'
 import carImagery2 from '@/assets/images/car_details_image_2.png'
+import kingAbdulazizAirport from '@/assets/images/king_abdulaziz_international_airport.png'
 import LoadingOverlay from '@/components/loadingOverlay'
 
 
@@ -20,52 +21,51 @@ interface DetailProps {
   data: any
 }
 const CarDetails = (props: DetailProps) => {
+  const { data: session, status } = useSession();
   const router = useRouter();
-  // const [data, setData] = useState(null);
-  // const [loading, setLoading] = useState(true);
-  // const [error, setError] = useState(null);
-  const { id: id_car_business_fleet, checkin, checkout } = router.query;
+  const { id: id_car_business_fleet, checkin, checkout, status : statusQuery } = router.query;
   console.log("id_car_business_fleet : ", id_car_business_fleet);
   console.log("checkin : ", checkin);
   console.log("checkout : ", checkout);
   const { data } = props;
-  // console.log("Car", car);
 
-  // const fetchData = async () => {
+  console.log("Session : ", session);
+  const [buttonReady, setButtonReady] = useState(false);
+  
+  useEffect(() => {
+    // Check if the button is ready
+    const button = document.getElementById("auth-login-button");
+    if (button) {
+      setButtonReady(true);
+    }
+  }, []);
 
-  //   const payload = {
-  //     id_car_business_fleet: id_car_business_fleet,
-  //     pickup_date_time: checkin,
-  //     dropoff_date_time: checkout,
-  //   };
-  //   try {
-  //     const { status, data, ok, error } = await callAPI('/car-business-booking/car-details', 'POST', payload);
-  //     console.log(status, data, ok, error);
-  //     setData(data)
-  //     setLoading(false)
-  //   } catch (error) {
-  //     return {
-  //       notFound: true,
-  //     };
-  //   }
-  // }
+  useEffect(() => {
+    // When the statusQuery changes and the button is ready, open the modal
+    if (statusQuery === "unauthenticated" && buttonReady) {
+      setTimeout(() => {
+        const button = document.getElementById("auth-login-button");
+        if (button) {
+          button.click();
+        }
+      }, 0); // Delay execution to ensure the button is in the DOM
+    }
+  }, [statusQuery, buttonReady]);
+  
 
-  // useEffect(() => {
-  //   if (data) return
-  //   fetchData();
-  // }, []); // Trigger the fetch when the currentPage changes
-
-
-
-  // if (loading) {
-  //   return <LoadingOverlay />
-  // }
-
-  // if (error) {
-  //   return {
-  //     notFound: true,
-  //   }
-  // }
+  const handleBookClick = () => {
+    if (session?.user) {
+      // User is logged in, proceed with booking
+      router.push(`/booking/book-transfer/${id_car_business_fleet}?checkin=${checkin}&checkout=${checkout}`);
+    } else {
+      setTimeout(() => {
+        const button = document.getElementById("auth-login-button");
+        if (button) {
+          button.click();
+        }
+      }, 0); // Delay execution to ensure the button is in the DOM
+    }
+  };
 
   console.log("data : ", data);
   return (
@@ -78,8 +78,8 @@ const CarDetails = (props: DetailProps) => {
             <CarBreadCrumb data={data} />
             <div className="hotel-details__content">
               <CarDetailBrand data={data} />
-              <CarDetailsImagery />
-              <CarDetailsSummary data={data} id_car_business_fleet={id_car_business_fleet} checkin={checkin} checkout={checkout} />
+              <CarDetailsImagery data={data} />
+              <CarDetailsSummary data={data} id_car_business_fleet={id_car_business_fleet} checkin={checkin} checkout={checkout} handleBookClick={handleBookClick}/>
               <CarDetailsPassengerReview />
               {/* <CarDetailsMoreInformation /> */}
               <CarDetailSimilar data={data} />
@@ -133,21 +133,51 @@ const CarDetailBrand = (props) => {
   )
 }
 
-const CarDetailsImagery = () => {
+const CarDetailsImagery = ({data}) => {
+  const firstPhoto = data.photos?.[0]?.photo;
+  const restPhotos = data.photos.slice(1, 5);
   return (
-    <div className="hotel-details__imagery">
-      <BlurPlaceholderImage src={carImagery1} alt="Trending City" width={644} height={468} />
+    <div className="hotel-details__imagery hotel-details__imagery-featured">
+      <img src={firstPhoto || carImagery1} alt="Car Photo" width={644} height={468} />
       <div className="hotel-details__imagery-src">
-        <BlurPlaceholderImage src={carImagery2} alt="Trending City" width={230} height={230} />
-        <BlurPlaceholderImage src={carImagery2} alt="Trending City" width={230} height={230} />
-        <BlurPlaceholderImage src={carImagery2} alt="Trending City" width={230} height={230} />
-        <BlurPlaceholderImage src={carImagery2} alt="Trending City" width={230} height={230} />
+        {!!restPhotos.length ? (
+          restPhotos.map((photo, index) => (
+            <img key={index} src={photo.photo || carImagery2} alt="Car Photo" width={230} height={230} />
+          ))
+        ) : (
+          <>
+            <img
+              src={Images.Placeholder}
+              alt="Car Photo"
+              width={270}
+              height={230}
+            />
+            <img
+              src={Images.Placeholder}
+              alt="Car Photo"
+              width={270}
+              height={230}
+            />
+            <img
+              src={Images.Placeholder}
+              alt="Car Photo"
+              width={270}
+              height={230}
+            />
+            <img
+              src={Images.Placeholder}
+              alt="Car Photo"
+              width={270}
+              height={230}
+            />
+          </>
+        )}
       </div>
     </div>
   )
 }
 
-const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout }) => {
+const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout, handleBookClick }) => {
 
   function formatDate(inputDate) {
     // Parse the input date string
@@ -215,20 +245,26 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout }) =
     if (nameFacility === 'Seat' || nameFacility === 'Doors') {
       // Customize rendering for 'Seat' and 'Doors'
       return (
-        facility?.status === 1 && (
-          <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
-            <SVGIcon src={icon} width={20} height={20} />
-            <p>{facility?.amount} {nameFacility}</p>
-          </div>
-        )
+        <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
+          <SVGIcon src={icon} width={20} height={20} />
+          <p>{facility?.amount} {nameFacility}</p>
+        </div>
+      );
+    } if (nameFacility === 'Transmission') {
+      // Customize rendering for 'Seat' and 'Doors'
+      return (
+        <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
+          <SVGIcon src={icon} width={20} height={20} />
+          <p>{facility?.amount}</p>
+        </div>
       );
     } else {
       // Default rendering for other facilities
       return (
-        facility?.status === 1 && (
+        facility?.amount === 'yes' && (
           <div className="hotel-details__desc-facilities-item hotel-details__desc-facilities-item--grow">
             <SVGIcon src={icon} width={20} height={20} />
-            <p>{facility?.amount ?? nameFacility}</p>
+            <p>{nameFacility}</p>
           </div>
         )
       );
@@ -280,7 +316,7 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout }) =
         </div>
         <div className="hotel-details__summary-item">
           <p className="hotel-details__summary-item-title">Facilities</p>
-          <div className="hotel-details__desc-facilities">
+          <div className="hotel-details__desc-facilities car-facilities">
             {showAllFacilities ?
               data?.car_facilities.map(({ name_facility }) => renderFacilityItem(name_facility)) : ['Seat', 'Doors', 'Transmission', 'Air Condition'].map(nameFacility =>
                 renderFacilityItem(nameFacility)
@@ -390,7 +426,7 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout }) =
         <div className="hotel-details__sidecontent-details">
           <p className="hotel-details__sidecontent-details-title">Starts from</p>
           <div className="hotel-details__sidecontent-booking">
-            <BlurPlaceholderImage className="hotel-details__sidecontent-booking-image" src={Images.Placeholder} alt="Booking Details Preview" width={71} height={38} />
+            <BlurPlaceholderImage className="hotel-details__sidecontent-booking-image" src={kingAbdulazizAirport} alt="Booking Details Preview" width={71} height={38} />
             <div className="hotel-details__sidecontent-booking-desc">
               <p className="hotel-details__sidecontent-booking-tag">Pick-up</p>
               <p className="hotel-details__sidecontent-booking-name">{data?.book_details?.pickup}</p>
@@ -403,7 +439,7 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout }) =
           </div>
           <div className="hotel-details__sidecontent-details-separator"></div>
           <div className="hotel-details__sidecontent-booking">
-            <BlurPlaceholderImage className="hotel-details__sidecontent-booking-image" src={Images.Placeholder} alt="Booking Details Preview" width={71} height={38} />
+            <BlurPlaceholderImage className="hotel-details__sidecontent-booking-image" src={kingAbdulazizAirport} alt="Booking Details Preview" width={71} height={38} />
             <div className="hotel-details__sidecontent-booking-desc">
               <p className="hotel-details__sidecontent-booking-tag">Drop - off</p>
               <p className="hotel-details__sidecontent-booking-name">{data?.book_details?.dropoff}</p>
@@ -422,7 +458,7 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout }) =
               <Link href="#" className="hotel-details__sidecontent-price-link">See pricing details</Link>
             </div>
           </div>
-          <Link href={`/booking/book-transfer/${id_car_business_fleet}?checkin=${checkin}&checkout=${checkout}`} className="btn btn-success">Book</Link>
+          <button className="btn btn-success" onClick={handleBookClick}>Book</button>
         </div>
         <div className="hotel-details__sidecontent-flag">
           <SVGIcon src={Icons.Warning} width={28} height={28} color="#475BCA" />
@@ -716,18 +752,18 @@ const CarDetailSimilar = (data: any) => {
     <div className="hotel-details__similar">
       <h4>Similar Car</h4>
       <div className="hotel-details__similar-list">
-        {data?.data?.related_car.slice(0, 3).map((related_car, index) => (
+        {data?.data?.related_car.slice(0, 4).map((related_car, index) => (
           <div key={index} className="hotel-details__similar-card">
-            <BlurPlaceholderImage className="hotel-details__similar-card-image" src={Images.Placeholder} alt="Similar Car" width={265} height={169} />
+            <img className="hotel-details__similar-card-image" src={related_car?.photo?.photo || Images.Placeholder} alt="Similar Car" width={265} height={169} />
             <div className="hotel-details__similar-card-content">
               <div className="hotel-details__similar-card-text">
-                <p className="hotel-details__similar-card-title">{related_car?.car_brand} {related_car?.edition}</p>
+                <p className="hotel-details__similar-card-title">{related_car?.car_brand} {related_car?.model} {related_car?.edition}</p>
                 <div className="hotel-details__similar-card-location">
                   <SVGIcon src={Icons.MapPin} className="hotel-details__similar-card-location--icon" width={20} height={20} />
                   <p>{related_car?.address_line}</p>
                 </div>
                 <div className="hotel-details__similar-card-price">
-                  <p className="hotel-details__similar-card-price--total">$ {related_car?.price ?? 0}</p>
+                  <p className="hotel-details__similar-card-price--total">$ {related_car?.price || 0}</p>
                   <p className="hotel-details__similar-card-price--range">/ Day</p>
                 </div>
               </div>

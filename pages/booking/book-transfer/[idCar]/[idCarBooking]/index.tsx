@@ -20,9 +20,19 @@ import { getServerSession } from 'next-auth'
 
 // Retrieve Data from APIs
 export async function getServerSideProps(context) {
-  const session = await getServerSession(context.req, context.res, authOptions)
-  if (!session?.user) return { notFound: true }
   const idCarBooking = context.params?.idCarBooking;
+  const idCar = context.params?.idCar;
+
+  const session = await getServerSession(context.req, context.res, authOptions)
+  if (!session?.user) {
+    // Redirect to the specified URL
+    return {
+      redirect: {
+        destination: `/car/detail?id=${idCar}&status=unauthenticated`,
+        permanent: false,
+      },
+    };
+  }
 
   const { status, data, ok, error } = await callAPI('/car-business-booking/show-booking', 'POST', {id_car_booking: idCarBooking}, true, session.user.accessToken);
   // console.log(status, data, ok, error);

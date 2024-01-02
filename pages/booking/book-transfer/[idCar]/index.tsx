@@ -20,11 +20,28 @@ import { getServerSession } from 'next-auth'
 
 // Retrieve Data from APIs
 export async function getServerSideProps(context) {
-  const session = await getServerSession(context.req, context.res, authOptions)
-  if (!session?.user) return { notFound: true }
   const idCar = context.params?.idCar;
-
   const { checkin, checkout } = context.query || {};
+
+  const session = await getServerSession(context.req, context.res, authOptions)
+  if (!session?.user) {
+    // Redirect to the specified URL
+    return {
+      redirect: {
+        destination: `/car/detail?id=${idCar}${checkin ? `&checkin=${checkin}` : ''}${checkout ? `&checkout=${checkout}` : ''}&status=unauthenticated`,
+        permanent: false,
+      },
+    };
+  }
+
+  if(checkin === undefined || checkout === undefined) {
+    return {
+      redirect: {
+        destination: `/car/detail?id=${idCar}${!session?.user ? `&status=unauthenticated` : ''}`,
+        permanent: false,
+      },
+    };
+  }
 
   const payload = {
     id_car_business_fleet: idCar,

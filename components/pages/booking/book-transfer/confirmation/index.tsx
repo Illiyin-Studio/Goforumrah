@@ -14,7 +14,7 @@ const BookingConfirmation = (props) => {
   const { data, bookingDetailData, bookingPaymentData } = props
   // Convert the array to an object using destructuring
   const objData = data[0] || []; // Default to an empty array if data is falsy
-  // console.log('Booking Confrimation Page - Data : ', objData);
+  console.log('Booking Confrimation Page - Data : ', objData);
   // console.log('Booking Confrimation Page - Detail : ', bookingDetailData);
   // console.log('Booking Confrimation Page - Payment : ', bookingPaymentData);
   
@@ -147,7 +147,7 @@ const BookingConfirmation = (props) => {
                 <SVGIcon className="booking-hotel__confirmation-content__info-icon" src={Icons.Check} width={20} height={20} />
                 <div className="booking-hotel__confirmation-content__info-text">
                   Your payment will be handled by
-                  <span className="booking-hotel__confirmation-content__info-text--handler"> Green Motion Rental.</span>
+                  <span className="booking-hotel__confirmation-content__info-text--handler"> {objData?.car_company?.name || data?.car_company?.name}.</span>
                   <a href="#" className="booking-hotel__confirmation-content__info-text--link"> Click here </a>
                   for the  payment details.
                 </div>
