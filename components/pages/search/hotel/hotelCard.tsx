@@ -5,7 +5,7 @@ import { BlurPlaceholderImage } from "@/components/elements/images"
 import SVGIcon from '@/components/elements/icons'
 
 interface HotelCardProps {
-  image: StaticImageData | string,
+  image: string,
   name: string,
   linkURL: string,
   location: string,
@@ -22,7 +22,7 @@ const HotelCard = ({ image, name, linkURL, location, price, star, starDescriptio
   return (
     <div className="search-hotel__hotel">
       <div className="search-hotel__hotel-image">
-        <BlurPlaceholderImage className="search-hotel__hotel-image-src" src={image} alt={name} width={264} height={264} />
+        <img className="search-hotel__hotel-image-src" src={image} alt={name} width={264} height={264} />
         <div className="search-hotel__hotel-image-favorite">
           <SVGIcon src={Icons.Heart} width={24} height={24} />
         </div>
