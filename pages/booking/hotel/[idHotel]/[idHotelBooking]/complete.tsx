@@ -40,13 +40,22 @@ export async function getServerSideProps(context) {
 
   const { status, data, ok, error } = await callAPI('/hotel-booking/detail', 'POST', { id_hotel_booking: idHotelBooking }, true, session.user.accessToken)
   
-  if (ok) {
-    return {
-      props: {
-        data,
-        idHotelBooking,
-      },
-    };
+  if (ok) {            
+    if(data.status === 0){
+      return {
+        redirect: {
+          destination: `/booking/hotel/${data?.id_hotel}/${data?.id_hotel_booking}`,
+          permanent: false,
+        },
+      };
+    }else{
+      return {
+        props: {
+          data,
+          idHotelBooking,
+        },
+      };
+    }
   } else {
     return {
       notFound: true,
@@ -65,19 +74,10 @@ const Booking = (props: IProps) => {
 
   const { data, idHotelBooking } = props;               
   
-  if(data?.status === 0){
-    router.push(`/booking/hotel/${data?.id_hotel}/${data?.id_hotel_booking}`);
-  }
-  if (session.status === "unauthenticated") {
-    router.push(`/hotel/detail?id=${data?.id_hotel}&checkin=${data?.checkin}&checkout=${data?.checkout}&status=unauthenticated`);
-  }
-
   const handlePreviousStep = () => {
     router.back();
     window.scrollTo({ top: 0, behavior: 'auto' })
   }
-
-  // console.log("data fetched on booking payment hotel : ", data)
 
   return (
     <>
