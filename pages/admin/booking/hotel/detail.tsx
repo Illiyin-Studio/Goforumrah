@@ -201,7 +201,8 @@ const HotelBookingDetails = (props) => {
                   </p>
                 </div>
               </div>
-              <div className="admin-booking-hotel-details__content-top-desc-item">
+              {/* For room number. waiting backend flow */}
+              {/* <div className="admin-booking-hotel-details__content-top-desc-item">
                 <p className="admin-booking-hotel-details__content-top-desc-item">
                   Room
                 </p>
@@ -211,7 +212,8 @@ const HotelBookingDetails = (props) => {
                     Room {room_number}
                   </p>
                 </div>
-              </div>
+              </div> */}
+
               {/* <div className="admin-booking-hotel-details__content-top-desc-item">
                 <p className="admin-booking-hotel-details__content-top-desc-item">
                   Guest
