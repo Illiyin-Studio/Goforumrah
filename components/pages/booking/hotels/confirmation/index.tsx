@@ -471,10 +471,10 @@ const BookingConfirmation = (props: IProps) => {
             </div>
             {data?.data?.hotel?.hotel_photo?.length > 0 ? (
               data?.data?.hotel?.hotel_photo.slice(0, 1).map((photo, index) => (
-                <BlurPlaceholderImage key={index} src={photo.photo} className="booking-hotel__confirmation-image" alt="Hotel Preview" width={400} height={400} />
+                <img key={index} src={photo.photo} className="booking-hotel__confirmation-image" alt="Hotel Preview" width={400} height={400} />
               ))
             ) : (
-              <BlurPlaceholderImage className="booking-hotel__confirmation-image" src={Images.Placeholder} alt="Hotel Preview" width={400} height={400} />
+              <img className="booking-hotel__confirmation-image" src={Images.Placeholder} alt="Hotel Preview" width={400} height={400} />
             )}
           </div>
 

@@ -109,7 +109,7 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
   }, [passenger, passengerHasChanged])
 
   useEffect(() => {
-    setSearch(props.search || 'Makkah')
+    setSearch(props.search || '')
   }, [props.search])
 
   useEffect(() => {
@@ -149,16 +149,18 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
         {useVariant && (
           <div className="search-bar__item-title">Destination</div>
         )}
-        <div className={`search-bar__field ${search ? 'has-value' : ''} ${useVariant ? 'search-bar__field--variant' : ''}`}>
-          <SVGIcon src={Icons.Hotel} width={20} height={20} />
-          <input
-            type="text"
-            value={search || 'Makkah'}
-            onChange={(e) => setSearch(e.currentTarget.value || 'Makkah')}
-            onFocus={() => setShowSearchDropdown(true)}
-            onClick={() => setShowSearchDropdown(true)}
-            className="search-bar__input"
-            placeholder="Where are you going?" />
+        <div className={`search-bar__field--text`}>
+          <div className={`search-bar__field ${search ? 'has-value' : ''} ${useVariant ? 'search-bar__field--variant' : ''}`}>
+            <SVGIcon src={Icons.Hotel} width={20} height={20} />
+            <input
+              type="text"
+              value={search || ''}
+              onChange={(e) => setSearch(e.currentTarget.value || '')}
+              onFocus={() => setShowSearchDropdown(true)}
+              onClick={() => setShowSearchDropdown(true)}
+              className="search-bar__input"
+              placeholder="Where are you going?" />
+          </div>
         </div>
         <DropdownMenu show={showSearchDropdown} setShow={setShowSearchDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, maxWidth: 396 }}>
           {search ? (
@@ -539,18 +541,20 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
           </label>
         </div>
       </div>
-      <div className={`search-bar__item search-bar__item--grow ${showFlightFromDropdown ? 'search-bar__item--active' : ''}`}>
-        <div className={`search-bar__field ${flightFromSearch ? 'has-value' : ''}`}>
-          <SVGIcon src={Icons.AirplaneTakeOff} width={20} height={20} />
-          <input
-            type="text"
-            value={flightFromSearch}
-            onChange={(e) => setFlightFromSearch(e.currentTarget.value)}
-            onFocus={() => setShowFlightFromDropdown(true)}
-            onClick={() => setShowFlightFromDropdown(true)}
-            onBlur={() => setFlightFromSearch(flightFrom ? `${flightFrom.cityName || flightFrom.name} (${flightFrom.iataCode || flightFrom?.airportInformation?.iataCode})` : '')}
-            className="search-bar__input"
-            placeholder="Where from?" />
+      <div className={`search-bar__item search-bar__item--grow ${showFlightFromDropdown ? 'search-bar__item--active' : ''}`}>        
+        <div className={`search-bar__field--text`}>
+          <div className={`search-bar__field  ${flightFromSearch ? 'has-value' : ''}`}>
+            <SVGIcon src={Icons.AirplaneTakeOff} width={20} height={20} />
+            <input
+              type="text"
+              value={flightFromSearch}
+              onChange={(e) => setFlightFromSearch(e.currentTarget.value)}
+              onFocus={() => setShowFlightFromDropdown(true)}
+              onClick={() => setShowFlightFromDropdown(true)}
+              onBlur={() => setFlightFromSearch(flightFrom ? `${flightFrom.cityName || flightFrom.name} (${flightFrom.iataCode || flightFrom?.airportInformation?.iataCode})` : '')}
+              className="search-bar__input"
+              placeholder="Where from?" />
+          </div>
         </div>
         <DropdownMenu show={showFlightFromDropdown} setShow={setShowFlightFromDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
           <div className="custom-dropdown-menu__options">
@@ -570,17 +574,19 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
         <SVGIcon src={isOneWay ? Icons.ArrowRight : Icons.ArrowLeftRight} width={20} height={20} color="#9E9E9E" />
       </div>
       <div className={`search-bar__item search-bar__item--grow ${showFlightToDropdown ? 'search-bar__item--active' : ''}`}>
-        <div className={`search-bar__field ${flightTo ? 'has-value' : ''}`}>
-          <SVGIcon src={Icons.AirplaneLanding} width={20} height={20} />
-          <input
-            type="text"
-            value={flightToSearch}
-            onChange={(e) => setFlightToSearch(e.currentTarget.value)}
-            onFocus={() => setShowFlightToDropdown(true)}
-            onClick={() => setShowFlightToDropdown(true)}
-            onBlur={() => setFlightToSearch(flightTo ? `${flightTo.cityName || flightTo.name} (${flightTo?.airportInformation?.iataCode})` : '')}
-            className="search-bar__input"
-            placeholder="Where to?" />
+        <div className={`search-bar__field--text`}>
+          <div className={`search-bar__field ${flightTo ? 'has-value' : ''}`}>
+            <SVGIcon src={Icons.AirplaneLanding} width={20} height={20} />
+            <input
+              type="text"
+              value={flightToSearch}
+              onChange={(e) => setFlightToSearch(e.currentTarget.value)}
+              onFocus={() => setShowFlightToDropdown(true)}
+              onClick={() => setShowFlightToDropdown(true)}
+              onBlur={() => setFlightToSearch(flightTo ? `${flightTo.cityName || flightTo.name} (${flightTo?.airportInformation?.iataCode})` : '')}
+              className="search-bar__input"
+              placeholder="Where to?" />
+          </div>
         </div>
         <DropdownMenu show={showFlightToDropdown} setShow={setShowFlightToDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
           <div className="custom-dropdown-menu__options">
@@ -981,16 +987,18 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
             <div className={`search-bar__item ${showPickupLocationDropdown ? 'search-bar__item--active' : ''} ${showDateDropdown ? 'search-bar__item--active' : ''} ${showPickupTimeDropdown ? 'search-bar__item--active' : ''}`}>
               <div className="search-bar__item-title">Pick-up</div>
               <div className="search-bar__item-content">
-                <div className={`search-bar__field ${pickupLocation ? 'has-value' : ''} search-bar__field--variant search-bar__field--transfer`}>
-                  <SVGIcon src={Icons.Car} width={20} height={20} />
-                  <input
-                    type="text"
-                    value={pickupSearch}
-                    onChange={(e) => setPickupSearch(e.currentTarget.value)}
-                    onFocus={() => setShowPickupLocationDropdown(true)}
-                    onClick={() => setShowPickupLocationDropdown(true)}
-                    className="search-bar__input"
-                    placeholder="Pick-up location" />
+                <div className={`search-bar__field--text`}>
+                  <div className={`search-bar__field ${pickupLocation ? 'has-value' : ''} search-bar__field--variant search-bar__field--transfer`}>
+                    <SVGIcon src={Icons.Car} width={20} height={20} />
+                    <input
+                      type="text"
+                      value={pickupSearch}
+                      onChange={(e) => setPickupSearch(e.currentTarget.value)}
+                      onFocus={() => setShowPickupLocationDropdown(true)}
+                      onClick={() => setShowPickupLocationDropdown(true)}
+                      className="search-bar__input"
+                      placeholder="Pick-up location" />
+                  </div>
                 </div>
                 <DropdownMenu show={showPickupLocationDropdown} setShow={setShowPickupLocationDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
                   {pickupSearch ? (
@@ -1063,16 +1071,18 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
             <div className={`search-bar__item ${showDropOffLocationDropdown ? 'search-bar__item--active' : ''} ${showDateDropdown ? 'search-bar__item--active' : ''} ${showDropOffTimeDropdown ? 'search-bar__item--active' : ''}`}>
               <div className="search-bar__item-title">Drop-off</div>
               <div className="search-bar__item-content">
-                <div className={`search-bar__field ${dropOffLocation ? 'has-value' : ''} search-bar__field--variant search-bar__field--transfer`}>
-                  <SVGIcon src={Icons.Car} width={20} height={20} />
-                  <input
-                    type="text"
-                    value={dropOffSearch}
-                    onChange={(e) => setDropOffSearch(e.currentTarget.value)}
-                    onFocus={() => setShowDropOffLocationDropdown(true)}
-                    onClick={() => setShowDropOffLocationDropdown(true)}
-                    className="search-bar__input"
-                    placeholder="Drop-off location?" />
+                <div className={`search-bar__field--text`}>
+                  <div className={`search-bar__field ${dropOffLocation ? 'has-value' : ''} search-bar__field--variant search-bar__field--transfer`}>
+                    <SVGIcon src={Icons.Car} width={20} height={20} />
+                    <input
+                      type="text"
+                      value={dropOffSearch}
+                      onChange={(e) => setDropOffSearch(e.currentTarget.value)}
+                      onFocus={() => setShowDropOffLocationDropdown(true)}
+                      onClick={() => setShowDropOffLocationDropdown(true)}
+                      className="search-bar__input"
+                      placeholder="Drop-off location?" />
+                  </div>
                 </div>
                 <DropdownMenu show={showDropOffLocationDropdown} setShow={setShowDropOffLocationDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
                   {dropOffSearch ? (
@@ -1168,16 +1178,18 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
             </div>
           </div>
           <div className={`search-bar__item search-bar__item--grow ${showPickupLocationDropdown ? 'search-bar__item--active' : ''}`}>
-            <div className={`search-bar__field ${pickupLocation ? 'has-value' : ''}`}>
-              <SVGIcon src={Icons.Car} width={20} height={20} />
-              <input
-                type="text"
-                value={pickupSearch}
-                onChange={(e) => setPickupSearch(e.currentTarget.value)}
-                onFocus={() => setShowPickupLocationDropdown(true)}
-                onClick={() => setShowPickupLocationDropdown(true)}
-                className="search-bar__input"
-                placeholder="Your pick-up location?" />
+            <div className={`search-bar__field--text`}>
+              <div className={`search-bar__field ${pickupLocation ? 'has-value' : ''}`}>
+                <SVGIcon src={Icons.Car} width={20} height={20} />
+                <input
+                  type="text"
+                  value={pickupSearch}
+                  onChange={(e) => setPickupSearch(e.currentTarget.value)}
+                  onFocus={() => setShowPickupLocationDropdown(true)}
+                  onClick={() => setShowPickupLocationDropdown(true)}
+                  className="search-bar__input"
+                  placeholder="Your pick-up location?" />
+              </div>
             </div>
             <DropdownMenu show={showPickupLocationDropdown} setShow={setShowPickupLocationDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
               {pickupSearch ? (
@@ -1228,16 +1240,18 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
             <>
               <div className="search-bar__separator"></div>
               <div className={`search-bar__item  ${showDropOffLocationDropdown ? 'search-bar__item--active' : ''}`}>
-                <div className={`search-bar__field ${dropOffLocation ? 'has-value' : ''}`}>
-                  <SVGIcon src={Icons.Car} width={20} height={20} />
-                  <input
-                    type="text"
-                    value={dropOffSearch}
-                    onChange={(e) => setDropOffSearch(e.currentTarget.value)}
-                    onFocus={() => setShowDropOffLocationDropdown(true)}
-                    onClick={() => setShowDropOffLocationDropdown(true)}
-                    className="search-bar__input"
-                    placeholder="Your drop-off location?" />
+                <div className={`search-bar__field--text`}>
+                  <div className={`search-bar__field ${dropOffLocation ? 'has-value' : ''}`}>
+                    <SVGIcon src={Icons.Car} width={20} height={20} />
+                    <input
+                      type="text"
+                      value={dropOffSearch}
+                      onChange={(e) => setDropOffSearch(e.currentTarget.value)}
+                      onFocus={() => setShowDropOffLocationDropdown(true)}
+                      onClick={() => setShowDropOffLocationDropdown(true)}
+                      className="search-bar__input"
+                      placeholder="Your drop-off location?" />
+                  </div>
                 </div>
                 <DropdownMenu show={showDropOffLocationDropdown} setShow={setShowDropOffLocationDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
                   {dropOffSearch ? (
@@ -1384,16 +1398,18 @@ export const TourPackageSearchBar = (props: TourPackageSearchBarProps) => {
   return (
     <div className={`search-bar ${homepage ? 'search-bar--homepage' : ''}`}>
       <div className={`search-bar__item search-bar__item--grow ${showLocationDropdown ? 'search-bar__item--active' : ''}`}>
-        <div className={`search-bar__field ${location ? 'has-value' : ''}`}>
-          <SVGIcon src={Icons.Hotel} width={20} height={20} />
-          <input
-            type="text"
-            value={location}
-            onChange={(e) => setLocation(e.currentTarget.value)}
-            onFocus={() => setShowLocationDropdown(true)}
-            onClick={() => setShowLocationDropdown(true)}
-            className="search-bar__input"
-            placeholder="Where are you going?" />
+        <div className={`search-bar__field--text`}>
+          <div className={`search-bar__field ${location ? 'has-value' : ''}`}>
+            <SVGIcon src={Icons.Hotel} width={20} height={20} />
+            <input
+              type="text"
+              value={location}
+              onChange={(e) => setLocation(e.currentTarget.value)}
+              onFocus={() => setShowLocationDropdown(true)}
+              onClick={() => setShowLocationDropdown(true)}
+              className="search-bar__input"
+              placeholder="Where are you going?" />
+          </div>
         </div>
         <DropdownMenu show={showLocationDropdown} setShow={setShowLocationDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
           <div className="custom-dropdown-menu__header">
@@ -1689,17 +1705,19 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
         </div>
       </div>
       <div className={`search-bar__item search-bar__item--grow ${showFlightFromDropdown ? 'search-bar__item--active' : ''}`}>
-        <div className={`search-bar__field ${flightFromSearch ? 'has-value' : ''}`}>
-          <SVGIcon src={Icons.AirplaneTakeOff} width={20} height={20} />
-          <input
-            type="text"
-            value={flightFromSearch}
-            onChange={(e) => setFlightFromSearch(e.currentTarget.value)}
-            onFocus={() => setShowFlightFromDropdown(true)}
-            onClick={() => setShowFlightFromDropdown(true)}
-            onBlur={() => setFlightFromSearch(flightFrom ? `${flightFrom.cityName || flightFrom.name} (${flightFrom?.airportInformation?.iataCode})` : '')}
-            className="search-bar__input"
-            placeholder="Where from?" />
+        <div className={`search-bar__field--text`}>
+          <div className={`search-bar__field ${flightFromSearch ? 'has-value' : ''}`}>
+            <SVGIcon src={Icons.AirplaneTakeOff} width={20} height={20} />
+            <input
+              type="text"
+              value={flightFromSearch}
+              onChange={(e) => setFlightFromSearch(e.currentTarget.value)}
+              onFocus={() => setShowFlightFromDropdown(true)}
+              onClick={() => setShowFlightFromDropdown(true)}
+              onBlur={() => setFlightFromSearch(flightFrom ? `${flightFrom.cityName || flightFrom.name} (${flightFrom?.airportInformation?.iataCode})` : '')}
+              className="search-bar__input"
+              placeholder="Where from?" />
+          </div>
         </div>
         <DropdownMenu show={showFlightFromDropdown} setShow={setShowFlightFromDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
           <div className="custom-dropdown-menu__options">
@@ -1719,17 +1737,19 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
         <SVGIcon src={isOneWay ? Icons.ArrowRight : Icons.ArrowLeftRight} width={20} height={20} color="#9E9E9E" />
       </div>
       <div className={`search-bar__item search-bar__item--grow ${showFlightToDropdown ? 'search-bar__item--active' : ''}`}>
-        <div className={`search-bar__field ${flightTo ? 'has-value' : ''}`}>
-          <SVGIcon src={Icons.AirplaneLanding} width={20} height={20} />
-          <input
-            type="text"
-            value={flightToSearch}
-            onChange={(e) => setFlightToSearch(e.currentTarget.value)}
-            onFocus={() => setShowFlightToDropdown(true)}
-            onClick={() => setShowFlightToDropdown(true)}
-            onBlur={() => setFlightToSearch(flightTo ? `${flightTo.cityName || flightTo.name} (${flightTo?.airportInformation?.iataCode})` : '')}
-            className="search-bar__input"
-            placeholder="Where to?" />
+        <div className={`search-bar__field--text`}>
+          <div className={`search-bar__field ${flightTo ? 'has-value' : ''}`}>
+            <SVGIcon src={Icons.AirplaneLanding} width={20} height={20} />
+            <input
+              type="text"
+              value={flightToSearch}
+              onChange={(e) => setFlightToSearch(e.currentTarget.value)}
+              onFocus={() => setShowFlightToDropdown(true)}
+              onClick={() => setShowFlightToDropdown(true)}
+              onBlur={() => setFlightToSearch(flightTo ? `${flightTo.cityName || flightTo.name} (${flightTo?.airportInformation?.iataCode})` : '')}
+              className="search-bar__input"
+              placeholder="Where to?" />
+          </div>
         </div>
         <DropdownMenu show={showFlightToDropdown} setShow={setShowFlightToDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36, width: 396 }}>
           <div className="custom-dropdown-menu__options">
@@ -1916,16 +1936,18 @@ export const CarSearchBar = () => {
           <div className={`search-bar__item ${showDateDropdown ? 'search-bar__item--active' : ''} ${showPickUpDropdown ? 'search-bar__item--active' : ''}`}>
             <div className="search-bar__item-title">Check In</div>
             <div className="search-bar__item-content">
-              <div className={`search-bar__field ${pickUp ? 'has-value' : ''} search-bar__field--variant search-bar__field--transfer`}>
-                <SVGIcon src={Icons.Hotel} width={20} height={20} />
-                <input
-                  type="text"
-                  value={pickUp}
-                  onChange={(e) => setPickUp(e.currentTarget.value)}
-                  onFocus={() => setShowPickUpDropdown(true)}
-                  onClick={() => setShowPickUpDropdown(true)}
-                  className="search-bar__input"
-                  placeholder="Pick-up" />
+              <div className={`search-bar__field--text`}>
+                <div className={`search-bar__field ${pickUp ? 'has-value' : ''} search-bar__field--variant search-bar__field--transfer`}>
+                  <SVGIcon src={Icons.Hotel} width={20} height={20} />
+                  <input
+                    type="text"
+                    value={pickUp}
+                    onChange={(e) => setPickUp(e.currentTarget.value)}
+                    onFocus={() => setShowPickUpDropdown(true)}
+                    onClick={() => setShowPickUpDropdown(true)}
+                    className="search-bar__input"
+                    placeholder="Pick-up" />
+                </div>
               </div>
               <DropdownMenu show={showPickUpDropdown} setShow={setShowPickUpDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36 }}>
                 <div className="custom-dropdown-menu__header">
@@ -1968,16 +1990,18 @@ export const CarSearchBar = () => {
           <div className={`search-bar__item ${showDateDropdown ? 'search-bar__item--active' : ''} ${showDropOffDropdown ? 'search-bar__item--active' : ''}`}>
             <div className="search-bar__item-title">Check Out</div>
             <div className="search-bar__item-content">
-              <div className={`search-bar__field ${dropOff ? 'has-value' : ''} search-bar__field--variant search-bar__field--transfer`}>
-                <SVGIcon src={Icons.Hotel} width={20} height={20} />
-                <input
-                  type="text"
-                  value={dropOff}
-                  onChange={(e) => setDropOff(e.currentTarget.value)}
-                  onFocus={() => setShowDropOffDropdown(true)}
-                  onClick={() => setShowDropOffDropdown(true)}
-                  className="search-bar__input"
-                  placeholder="Pick-up" />
+              <div className={`search-bar__field--text`}>
+                <div className={`search-bar__field ${dropOff ? 'has-value' : ''} search-bar__field--variant search-bar__field--transfer`}>
+                  <SVGIcon src={Icons.Hotel} width={20} height={20} />
+                  <input
+                    type="text"
+                    value={dropOff}
+                    onChange={(e) => setDropOff(e.currentTarget.value)}
+                    onFocus={() => setShowDropOffDropdown(true)}
+                    onClick={() => setShowDropOffDropdown(true)}
+                    className="search-bar__input"
+                    placeholder="Pick-up" />
+                </div>
               </div>
               <DropdownMenu show={showDropOffDropdown} setShow={setShowDropOffDropdown} className="search-bar__location-dropdown" style={{ marginTop: 36 }}>
                 <div className="custom-dropdown-menu__header">
@@ -2109,14 +2133,16 @@ export const BlogPageSearchBar = ({ search: initialSearch, filter: initialFilter
   return (
     <div className="search-bar search-bar--homepage">
       <div className={`search-bar__item search-bar__item--grow ${showSearchDropdown ? 'search-bar__item--active' : ''}`}>
-        <div className={`search-bar__field ${search ? 'has-value' : ''} `}>
-          <SVGIcon src={Icons.Search} width={20} height={20} />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => handleChange(e.target.value)}
-            className="search-bar__input"
-            placeholder="Search your articles" />
+        <div className={`search-bar__field--text`}>
+          <div className={`search-bar__field ${search ? 'has-value' : ''} `}>
+            <SVGIcon src={Icons.Search} width={20} height={20} />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => handleChange(e.target.value)}
+              className="search-bar__input"
+              placeholder="Search your articles" />
+          </div>
         </div>
         <DropdownMenu show={showSearchDropdown} setShow={setShowSearchDropdown} className="search-bar__location-dropdown--blog" style={{ marginTop: 24, width: 396 }}>
           <div className="custom-dropdown-menu__header">
@@ -2174,16 +2200,18 @@ export const CareerPageSearchBar = () => {
   return (
     <div className="search-bar search-bar--homepage">
       <div className={`search-bar__item search-bar__item--grow ${showSearchDropdown ? 'search-bar__item--active' : ''}`}>
-        <div className={`search-bar__field ${search ? 'has-value' : ''} `}>
-          <SVGIcon src={Icons.Search} width={20} height={20} />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.currentTarget.value)}
-            onFocus={() => setShowSearchDropdown(true)}
-            onClick={() => setShowSearchDropdown(true)}
-            className="search-bar__input"
-            placeholder="Search for jobs by title or keyboard" />
+        <div className={`search-bar__field--text`}>
+          <div className={`search-bar__field ${search ? 'has-value' : ''} `}>
+            <SVGIcon src={Icons.Search} width={20} height={20} />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.currentTarget.value)}
+              onFocus={() => setShowSearchDropdown(true)}
+              onClick={() => setShowSearchDropdown(true)}
+              className="search-bar__input"
+              placeholder="Search for jobs by title or keyboard" />
+          </div>
         </div>
         <DropdownMenu show={showSearchDropdown} setShow={setShowSearchDropdown} className="search-bar__location-dropdown" style={{ marginTop: 24, width: 396 }}>
           <div className="custom-dropdown-menu__header">

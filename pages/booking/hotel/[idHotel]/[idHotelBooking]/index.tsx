@@ -37,17 +37,25 @@ export async function getServerSideProps(context) {
 
   const resolvedUrl = context?.resolvedUrl || '/'
 
-
   const { status, data, ok, error } = await callAPI('/hotel-booking/detail', 'POST', { id_hotel_booking: idHotelBooking }, true, session.user.accessToken)
   
-  if (ok) {
-    return {
-      props: {
-        data,
-        idHotelBooking,
-        resolvedUrl
-      },
-    };
+  if (ok) {            
+    if(data.status !== 0){
+      return {
+        redirect: {
+          destination: `/booking/hotel/${data?.id_hotel}/${data?.id_hotel_booking}/complete`,
+          permanent: false,
+        },
+      };
+    }else{
+      return {
+        props: {
+          data,
+          idHotelBooking,
+          resolvedUrl
+        },
+      };
+    }
   } else {
     return {
       notFound: true,
@@ -67,9 +75,6 @@ const Booking = (props: IProps) => {
 
   const { data, idHotelBooking } = props;
   
-  if (data?.status !== 0) {
-    router.push(`/booking/hotel/${data?.id_hotel}/${data?.id_hotel_booking}/complete`);
-  }
   if (session.status === "unauthenticated") {
     router.push(`/hotel/detail?id=${data?.id_hotel}&checkin=${data?.checkin}&checkout=${data?.checkout}&status=unauthenticated`);
   }
