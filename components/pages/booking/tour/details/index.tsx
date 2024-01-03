@@ -10,8 +10,10 @@ import Footer from '@/components/layout/footer'
 import BookingHeader from '@/components/pages/booking/header'
 import TourBookingSummary from '../summary'
 import { useRouter } from 'next/router'
-import { getCountries } from 'react-phone-number-input'
+import { getCountries, getCountryCallingCode } from 'react-phone-number-input/input'
+import { CountryCode } from 'libphonenumber-js/types'
 import countryLabels from 'react-phone-number-input/locale/en.json'
+import PhoneInput from 'react-phone-number-input/input'
 import { useSession } from 'next-auth/react'
 import { callAPI } from '@/lib/axiosHelper'
 
@@ -38,9 +40,8 @@ interface formProps {
 }
 
 interface handleInputChangeProps {
-  handleInputChange: (event: React.ChangeEvent<HTMLInputElement>) => void
+  handleInputChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
 }
-
 interface handleTextareaChangeProps {
   handleTextareaChange: (event: React.ChangeEvent<HTMLTextAreaElement>) => void;
 }
@@ -92,8 +93,8 @@ const BookingDetails = (props: IProps) => {
     lastname: '',
     phone_number: '+1',
     email_address: '',
-    // contact_title: 'Owner',
-    region: 'asia',
+    contact_title: 'mr',
+    region: 'ID',
     special_requirement: '',
     start_date: start_date.toString(),
     number_of_tickets: Number(tickets)
@@ -114,8 +115,6 @@ const BookingDetails = (props: IProps) => {
       ...prevFormData,
       [name]: value,
     }));
-
-    console.log('Detail Booking', formData);
   };
 
   const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
@@ -134,6 +133,25 @@ const BookingDetails = (props: IProps) => {
         router.push(`/tour/${id}`);
       }
     }
+  };
+
+  // Handler for the phone code select
+  const handlePhoneCodeChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    setSelectedPhoneCode(event.target.value);
+  };
+
+  // Add a new state for the selected phone code
+  const [selectedPhoneCode, setSelectedPhoneCode] = useState<string>('ID');
+
+  const handlePhoneSelectAndInput = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { value } = event.target;
+    // Update the phone number and country code in formData
+    setFormData((prevFormData) => {
+      return {
+        ...prevFormData,
+        phone_number: value,
+      };
+    });
   };
 
   // Add a state for the checkbox
@@ -157,6 +175,9 @@ const BookingDetails = (props: IProps) => {
                   formData={formData}
                   handleInputChange={handleInputChange}
                   handleSelectChange={handleSelectChange}
+                  handlePhoneCodeChange={handlePhoneCodeChange} // Pass the handler to the ContactSection
+                  handlePhoneSelectAndInput={handlePhoneSelectAndInput} // Pass the handler to the ContactSection
+                  selectedPhoneCode={selectedPhoneCode}
                 />
                 <AdditionalSection formData={formData} handleInputChange={handleInputChange} />
                 <GuestSection formData={formData} handleInputChange={handleInputChange} />
@@ -193,7 +214,7 @@ const BannerSection = () => {
   )
 }
 
-const ContactSection = (props: formProps & handleInputChangeProps & handleSelectChangeProps) => {
+const ContactSection = (props: formProps & handleInputChangeProps & handleSelectChangeProps & selectedPhoneCodeProps & handlePhoneCodeChangeProps & handlePhoneSelectAndInputProps) => {
   return (
     <div className="booking-tour__card">
       <p className="booking-tour__card-title">Contact Details</p>
@@ -202,11 +223,11 @@ const ContactSection = (props: formProps & handleInputChangeProps & handleSelect
           <div className="booking-tour__contact-block">
             <label htmlFor="contact_title">Title</label>
             <select name="contact_title" id="contact_title" placeholder="Your title"
-            // onChange={props.handleSelectChange}
+              onChange={props.handleSelectChange}
             >
-              <option value="owner">Owner</option>
-              <option value="manager">Manager</option>
-              <option value="member">Member</option>
+              <option value="Mr">Mr</option>
+              <option value="Mrs">Mrs</option>
+              <option value="-">-</option>
             </select>
           </div>
           <div className="booking-tour__contact-block w-100">
@@ -216,7 +237,7 @@ const ContactSection = (props: formProps & handleInputChangeProps & handleSelect
         </div>
         <div className="booking-tour__contact-block">
           <label htmlFor="region">Country/Region</label>
-          <select name="region" id="region" placeholder="Select your country" onChange={props.handleSelectChange}>
+          <select name="region" id="region" placeholder="Select your country" onChange={props.handleSelectChange} defaultValue={"GB"}>
             {getCountries().map((country) => (
               <option key={country} value={country}>
                 {countryLabels[country]}
@@ -225,16 +246,33 @@ const ContactSection = (props: formProps & handleInputChangeProps & handleSelect
           </select>
         </div>
 
-        <div className="booking-tour__contact-block">
-          <label htmlFor="contact-phone">Phone Number</label>
-          <div className="booking-tour__contact-combobox">
-            <select name="contact-title" id="contact-title" placeholder="Select your country" defaultValue="us">
-              <option value="id">+62</option>
-              <option value="us">+1</option>
-              <option value="arab">+966</option>
-            </select>
-            <div className="booking-tour__contact-combobox-separator"></div>
-            <input type="number" name="contact-phone" id="contact-phone" placeholder="(888) 888-8888" />
+        <div className="PhoneInput form-control-wrapper">
+          <div className="booking-hotel__contact-block">
+            <label htmlFor="phoneBooking">Phone Number</label>
+            <div className={`form-control-field`}>
+              <div className="PhoneInputCountry">
+                <select
+                  value={props.selectedPhoneCode}
+                  onChange={props.handlePhoneCodeChange}
+                  name="phone-code">
+                  {getCountries().map((country) => (
+                    <option key={country} value={country}>
+                      {countryLabels[country]} +{getCountryCallingCode(country)}
+                    </option>
+                  ))}
+                </select>
+                <div className={`PhoneInputSelectedValue ${props.selectedPhoneCode ? 'HasValue' : ''}`}>+{getCountryCallingCode(props.selectedPhoneCode as CountryCode)}</div>
+              </div>
+              <PhoneInput
+                international={true}
+                country={props.selectedPhoneCode as CountryCode}
+                onChange={(value: string) => {
+                  const event = { target: { value } } as React.ChangeEvent<HTMLInputElement>;
+                  props.handlePhoneSelectAndInput(event);
+                }}
+                placeholder="(888) 888-8888"
+              />
+            </div>
           </div>
         </div>
 
@@ -506,7 +544,6 @@ const FooterSection = (props: IProps & AggreementCheckedProps & handleSubmitProp
   const totalPrice = parseFloat(foundPlan?.price) * Number(tickets);
 
   const { data, status } = useSession()
-  console.log(data, status)
 
   const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'customer'
   const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'customer')

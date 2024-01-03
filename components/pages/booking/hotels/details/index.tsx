@@ -13,6 +13,7 @@ import { CountryCode } from 'libphonenumber-js/types'
 import countryLabels from 'react-phone-number-input/locale/en.json'
 import PhoneInput from 'react-phone-number-input/input'
 import { getSession, useSession } from "next-auth/react"
+import moment from 'moment'
 
 interface IProps {
   handleNextStep?: () => void
@@ -82,9 +83,15 @@ const BookingDetails = (props: IProps) => {
   const router = useRouter();
   const data = props;
   // console.log("data BookingDetails index : ", data)
+
+  const dateCheckin = data.data?.check_in
+  const dateCheckout = data.data?.check_out
+  const timeCheckin = data.data?.hotel_policies?.checkin_from
+  const timeCheckout = data.data?.hotel_policies?.checkout_to
+
   const id_hotel = data.data?.id_hotel
-  const checkin = data.data?.check_in
-  const checkout = data.data?.check_out
+  const checkin = `${dateCheckin} ${timeCheckin}`
+  const checkout = `${dateCheckout} ${timeCheckout}`
 
   const queryParams = `id=${id_hotel}&checkin=${checkin}&checkout=${checkout}`;
   // console.log(queryParams)
@@ -95,6 +102,7 @@ const BookingDetails = (props: IProps) => {
   const id_customer = (status === 'authenticated' || session) ? Number(session.user.id) : null;
   const [errorBanner, setErrorBanner] = useState<string | null>(null);
   // console.log(status)
+
 
   //Forms
   const [formData, setFormData] = useState({
@@ -129,7 +137,7 @@ const BookingDetails = (props: IProps) => {
 
   const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     event.preventDefault();
-    
+
     // Check if required fields are empty
     if (
       formData.fullname.trim() === '' ||
@@ -144,6 +152,9 @@ const BookingDetails = (props: IProps) => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
+
+    console.log('Form: ', formData);
+
 
     const { status, data, ok, error } = await callAPI('/hotel-booking/store', 'POST', formData, true)
     // console.log(status, data, ok, error);
@@ -299,13 +310,13 @@ const BookingDetails = (props: IProps) => {
   return (
     <div className="container">
       <div className='mt-3'>
-        {errorBanner && 
-        <>
-          <div className='d-flex gap-3 booking-error-banner'>
-            <SVGIcon src={Icons.CircleErrorLarge} width={40} height={40} />
-            <p className='fs-xl'>{errorBanner}</p>
-          </div>
-        </>
+        {errorBanner &&
+          <>
+            <div className='d-flex gap-3 booking-error-banner'>
+              <SVGIcon src={Icons.CircleErrorLarge} width={40} height={40} />
+              <p className='fs-xl'>{errorBanner}</p>
+            </div>
+          </>
         }
       </div>
       <div className="booking-hotel__wrapper">

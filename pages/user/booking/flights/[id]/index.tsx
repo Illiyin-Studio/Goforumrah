@@ -18,6 +18,7 @@ import moment from 'moment'
 import { useReactToPrint } from 'react-to-print';
 import { jsPDF } from "jspdf";
 import html2canvas from 'html2canvas';
+import airlines from "@/lib/db/airlines.json"
 
 
 export const getServerSideProps: GetServerSideProps<{
@@ -97,6 +98,8 @@ export default function Page({
 
   const isBeforeDeparture = moment(origin?.DepartureDateTime).isBefore()
   const cancelAllowed = (fareBreakdowns?.AirRefundCharges?.[isBeforeDeparture ? 'IsRefundableBeforeDeparture' : 'IsRefundableAfterDeparture'] || '').toLowerCase() === 'yes'
+
+  const foundAirline = (airlines as any[]).find((airline: any) => airline.code === itineraries?.[0]?.MarketingAirlineCode)
 
   useEffect(() => {
 
@@ -192,9 +195,9 @@ export default function Page({
       });
 
       const contentHeight = (canvas.height * 297) / canvas.width;
-      console.log('canvas height : ', canvas.height)
-      console.log('canvas width : ', canvas.width)
-      console.log('content height : ', contentHeight)
+      // console.log('canvas height : ', canvas.height)
+      // console.log('canvas width : ', canvas.width)
+      // console.log('content height : ', contentHeight)
 
       pdf.addImage(imgData, 'PNG', 0, 0, 297, contentHeight);
 
@@ -206,8 +209,8 @@ export default function Page({
   };
 
 
-  console.log(tripDetails)
-  console.log(destination)
+  // console.log(tripDetails)
+  // console.log(destination)
   // console.log(fareBreakdowns)
 
   return (
@@ -413,7 +416,7 @@ export default function Page({
                 </a>
                 <div className="cancelation__flight-summary">
                   <div className="cancelation__flight-summary-logo">
-                    <BlurPlaceholderImage className="" src={Images.Placeholder} alt="Flight Logo" width={69} height={48} />
+                    <BlurPlaceholderImage className="" src={foundAirline?.image || Images.Placeholder} alt="Flight Logo" width={69} height={48} />
                   </div>
                   <div className="cancelation__flight-summary-content">
                     <div className="cancelation__flight-summary-schedule">
@@ -464,7 +467,7 @@ export default function Page({
                             </div>
                             <div className="cancelation__flight-details-plane">
                               <div className="cancelation__flight-details-logo">
-                                <BlurPlaceholderImage className="" src={Images.Placeholder} alt="Flight Logo" width={35} height={24} />
+                                <BlurPlaceholderImage className="" src={foundAirline?.image || Images.Placeholder} alt="Flight Logo" width={35} height={24} />
                               </div>
                               <div>
                                 <p className="cancelation__flight-details-plane--type">{itinerary?.MarketingAirlineCode || itinerary?.OperatingAirlineCode}-{itinerary?.FlightNumber}</p>
@@ -509,7 +512,7 @@ export default function Page({
                   </a>
                   <div className="cancelation__flight-summary">
                     <div className="cancelation__flight-summary-logo">
-                      <BlurPlaceholderImage className="" src={Images.Placeholder} alt="Flight Logo" width={69} height={48} />
+                      <BlurPlaceholderImage className="" src={foundAirline?.image || Images.Placeholder} alt="Flight Logo" width={69} height={48} />
                     </div>
                     <div className="cancelation__flight-summary-content">
                       <div className="cancelation__flight-summary-schedule">
@@ -560,7 +563,7 @@ export default function Page({
                               </div>
                               <div className="cancelation__flight-details-plane">
                                 <div className="cancelation__flight-details-logo">
-                                  <BlurPlaceholderImage className="" src={Images.Placeholder} alt="Flight Logo" width={35} height={24} />
+                                  <BlurPlaceholderImage className="" src={foundAirline?.image || Images.Placeholder} alt="Flight Logo" width={35} height={24} />
                                 </div>
                                 <div>
                                   <p className="cancelation__flight-details-plane--type">{itinerary?.MarketingAirlineCode || itinerary?.OperatingAirlineCode}-{itinerary?.FlightNumber}</p>
