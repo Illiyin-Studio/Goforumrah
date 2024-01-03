@@ -56,6 +56,7 @@ import popularTour2 from '@/assets/images/popular_tour_package_2.png'
 import popularTour3 from '@/assets/images/popular_tour_package_3.png'
 import popularTour4 from '@/assets/images/popular_tour_package_4.png'
 import placeholder from '@/assets/images/placeholder.svg'
+import bannerHeroHomepage from '@/assets/images/Banner Image - goforumrah.com.jpg'
 import { getCsrfToken } from 'next-auth/react'
 import { callAPI } from '@/lib/axiosHelper'
 import useFetch from '@/hooks/useFetch'
@@ -121,7 +122,7 @@ const Home = (props: IProps) => {
         <Header
           title={header[service].title}
           description={header[service]?.description}
-          coverImage={(<BlurPlaceholderImage src={header[service].cover || placeholder} alt={header[service].title} />)}
+          coverImage={(<BlurPlaceholderImage src={bannerHeroHomepage} alt={header[service].title} />)}
           service={service}
           onServiceChange={handleServiceChange} />
 
