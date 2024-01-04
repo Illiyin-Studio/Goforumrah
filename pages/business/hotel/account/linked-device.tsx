@@ -8,6 +8,7 @@ import { Icons } from "@/types/enums"
 import { signOut, useSession } from "next-auth/react"
 import Link from "next/link"
 import { callAPI } from "@/lib/axiosHelper"
+import LoadingOverlay from "@/components/loadingOverlay"
 
 const SidebarMenus = [
     {
@@ -71,6 +72,7 @@ const SidebarSettings = () => {
 
 const ContentLinkedDevice = () => {
 
+    const [loading, setLoading] = useState(true);
     const [linkedDevice, setLinkedDevice] = useState([])
 
     const { data: session, status } = useSession()
@@ -83,6 +85,7 @@ const ContentLinkedDevice = () => {
             const {data, error, ok} = await callAPI('/hotel-business/linked-devices/show', 'POST', {id_hotel_business: id_hotel_business}, true)
             if (ok && data) {
                 setLinkedDevice(data)
+                setLoading(false)
             }
             if (error) {
                 console.log(error);
@@ -101,6 +104,10 @@ const ContentLinkedDevice = () => {
         if (error) {
             console.log(error);
         }
+    }
+    
+    if (loading) {
+        return <LoadingOverlay />
     }
 
     return (

@@ -14,7 +14,7 @@ import countryLabels from 'react-phone-number-input/locale/en.json'
 import PhoneInput from 'react-phone-number-input/input'
 import useFetch from "@/hooks/useFetch"
 import { callAPI } from "@/lib/axiosHelper"
-
+import LoadingOverlay from "@/components/loadingOverlay"
 
 const SidebarMenus = [
     {
@@ -80,6 +80,8 @@ const SidebarSettings = () => {
 const ContentAccount = () => {
     const [fullCallingCode, setFullCallingCode] = useState('')
     const defaultPhoneCountry = 'GB';
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(false);
 
     const [errorUsername, setErrorUsername] = useState('')
     const [errorEmail, setErrorEmail] = useState('')
@@ -118,10 +120,11 @@ const ContentAccount = () => {
                     'email': data.email
                 })
 
-
+                setLoading(false)
             }
             if (error) {
                 console.log(error)
+                setError(true)
             }
         }
 
@@ -226,6 +229,10 @@ const ContentAccount = () => {
             }
         }
 
+    }
+    
+    if (loading) {
+        return <LoadingOverlay />
     }
 
     if (id_hotel_business) {
@@ -334,8 +341,6 @@ const ContentAccount = () => {
             </div>
         )
     }
-
-
 }
 
 const LinkedDevice = () => {
