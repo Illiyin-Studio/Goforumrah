@@ -15,6 +15,7 @@ import { parsePhoneNumberFromString } from 'libphonenumber-js';
 import countryLabels from 'react-phone-number-input/locale/en.json'
 import PhoneInput from 'react-phone-number-input/input'
 import { callAPI } from "@/lib/axiosHelper"
+import LoadingOverlay from "@/components/loadingOverlay"
 
 const SidebarMenus = [
     {
@@ -87,16 +88,19 @@ const ContentAccount = () => {
     // Retrive data from API
     const [businessProperty, setBusinessProperty] = useState(null)
     const [businessPropertyLoading, setBusinessPropertyLoading] = useState(false)
+    const [businessPropertyLoadingFirst, setBusinessPropertyLoadingFirst] = useState(true)
     const [businessPropertyOk, setBusinessPropertyOk] = useState(false)
     const [businessPropertyError, setBusinessPropertyError] = useState(false)
 
     const [businessContact, setBusinessContact] = useState(null)
     const [businessContactLoading, setBusinessContactLoading] = useState(false)
+    const [businessContactLoadingFirst, setBusinessContactLoadingFirst] = useState(true)
     const [businessContactOk, setBusinessContactOk] = useState(false)
     const [businessContactError, setBusinessContactError] = useState(false)
 
     const [businessLocation, setBusinessLocation] = useState(null)
     const [businessLocationLoading, setBusinessLocationLoading] = useState(false)
+    const [businessLocationLoadingFirst, setBusinessLocationLoadingFirst] = useState(true)
     const [businessLocationOk, setBusinessLocationOk] = useState(false)
     const [businessLocationError, setBusinessLocationError] = useState(false)
 
@@ -240,6 +244,7 @@ const ContentAccount = () => {
                     setImage(businessProperty.profile_icon)
                 }
                 setBusinessPropertyOk(ok)
+                setBusinessPropertyLoadingFirst(false)
             }
         }
         fetchBusinessProperty()
@@ -277,6 +282,7 @@ const ContentAccount = () => {
                     setAlternative_phone(businessContact.alternative_phone)
                 }
                 setBusinessContactOk(ok)
+                setBusinessContactLoadingFirst(false)
             }
         }
         fetchBusinessContact()
@@ -304,6 +310,7 @@ const ContentAccount = () => {
                     }))
                 }
                 setBusinessLocationOk(ok)
+                setBusinessLocationLoadingFirst(false)
             }
         }
         fetchBusinessLocation()
@@ -392,11 +399,15 @@ const ContentAccount = () => {
         }
         setBusinessLocationLoading(false)
     }
+    
+    if (businessPropertyLoadingFirst && businessContactLoadingFirst && businessLocationLoadingFirst) {
+        return <LoadingOverlay />
+    }
 
     if (businessPropertyOk && businessContactOk && businessLocationOk) {
 
         // console.log('Data : ', businessLocation);
-        // console.log('Form Data : ', formDataLocation);
+        console.log('formDataLocation : ', formDataLocation);
 
         return (
             <div className="admin-menu-settings__content">
