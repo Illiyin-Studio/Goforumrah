@@ -8,130 +8,80 @@ import { callAPI } from "@/lib/axiosHelper";
 import useFetch from "@/hooks/useFetch";
 import { BlurPlaceholderImage } from "@/components/elements/images";
 import { Icons, Images } from "@/types/enums";
+import LoadingOverlay from "@/components/loadingOverlay";
 
 export default function Customer() {
   const [customer, setCustomer] = useState<any>([]);
   const [search, setSearch] = useState<string>("");
-  const [customerOverview, setCustomerOverview] = useState<any>(null);
   const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [filterStatus, setFilterStatus] = useState<string>("thisYear"); // Current Year
-  const [filterType, setFilterType] = useState<number>(4); // Current Year
+  const [displayFilter, setDisplayFilter] = useState("This Year");
+  const [loading, setLoading] = useState(true);
+  const [filter, setFilter] = useState(4);
+
   // Pagination Settings
   const itemsPerPage = 8;
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [totalPages, setTotalPages] = useState<number>(1);
 
   const startIndex = (currentPage - 1) * itemsPerPage;
-  const endIndex = Math.min(startIndex + itemsPerPage, customer?.length);
-  const [filteredCustomer, setFilteredCustomer] = useState<any>([]);
-  const visibleCustomer = filteredCustomer?.slice(startIndex, endIndex);
+  // const endIndex = Math.min(startIndex + itemsPerPage, filteredCustomer.length);
+  const visibleCustomer = customer;
+  console.log(visibleCustomer);
 
-  useEffect(() => {
-    const filteredCustomer = async () => {
-      const filteredResults = searchFunction(customer, search);
-      setFilteredCustomer(filteredResults);
-    };
+  // Handle for filter
+  const handleFilterChange = (value) => {
+    if (value !== filter) {
+      setFilter(Number(value));
 
-    filteredCustomer();
-  }, [search, customer]);
-
-  useEffect(() => {
-    // Customer Summary
-    const fetchDataCustomerOverview = async () => {
-      try {
-        const { status, data, ok, error } = await callAPI(
-          "/admin-customer/statistic",
-          "GET",
-          {},
-          true
-        );
-
-        if (ok) {
-          setCustomerOverview(data);
-          setIsLoading(false);
-
-          fetchDataCustomerTable(data);
-        }
-      } catch (err) {
-        console.error(err.message);
-      }
-    };
-
-    // Customer Table Data
-    const fetchDataCustomerTable = async (customerOverview) => {
-      const { listed_customer } = customerOverview;
-
-      const payload = {
-        filter: filterType,
-        show_per_page: customer.length < 8 ? listed_customer : customer.length,
-        start: (currentPage - 1) * itemsPerPage,
-        end: currentPage * itemsPerPage,
-      };
-
-      try {
-        const { status, data, ok, error } = await callAPI(
-          "/admin-customer/list",
-          "POST",
-          payload,
-          true
-        );
-
-        if (ok) {
-          const customerData = data?.data;
-          const totalData = data?.total;
-          const totalPageCount = Math.ceil(totalData / itemsPerPage);
-
-          setTotalPages(totalPageCount);
-          setCustomer(customerData);
-          setIsLoading(false);
-        }
-      } catch (err) {
-        console.error(err.message);
-      }
-    };
-
-    fetchDataCustomerOverview();
-  }, [filterStatus, filterType]);
-
-  const searchFunction = (customer, search) => {
-    // console.log('Search query:', search);
-
-    if (!search) {
-      return customer;
+      if (value === 1) setDisplayFilter("Today");
+      if (value === 2) setDisplayFilter("This Week");
+      if (value === 3) setDisplayFilter("This Month");
+      if (value === 4) setDisplayFilter("This Year");
     }
-
-    const normalizedSearch = search.toLowerCase().trim();
-
-    return customer.filter((customer) => {
-      console.log(customer);
-      const customerName = customer?.customer_personal?.fullname?.toLowerCase();
-      const customerEmail = customer?.customer_personal?.email?.toLowerCase();
-      const customerPhone = customer?.customer_personal?.phone?.toLowerCase();
-      const customerLastActive = customer?.last_active;
-      const customerTotalBooking = String(customer?.total_booking);
-
-      // check if any of the fields contains the normalized search query
-      return (
-        customerName?.includes(normalizedSearch) ||
-        customerEmail?.includes(normalizedSearch) ||
-        customerPhone?.includes(normalizedSearch) ||
-        customerLastActive?.includes(normalizedSearch) ||
-        customerTotalBooking?.includes(normalizedSearch)
-      );
-    });
-  };
-  const handleSearchChange = (event) => {
-    console.log(event.target.value);
-    setSearch(event.target.value);
-  };
-  // Handle Filter Change
-  const handleFilterChange = (selectedType, selectedStatus) => {
-    setFilterType(selectedType);
-    setFilterStatus(selectedStatus);
-    setShowFilterDropdown(false);
+    setLoading(true);
     setCurrentPage(1);
+    setShowFilterDropdown(false);
   };
+
+  useEffect(() => {
+    fetchData(currentPage);
+  }, [currentPage, filter, search]);
+
+  const fetchData = async (page) => {
+    const payloadAll = {
+      filter: filter,
+      search: search,
+      show_per_page: itemsPerPage,
+    };
+
+    try {
+      // Fetch data for all table
+      const [dataAll] = await Promise.all([
+        callAPI(`/admin-customer/list?page=${page}`, "POST", payloadAll, true),
+      ]);
+
+      const updatedTabs = dataAll.data.data;
+      console.log(dataAll);
+
+      const totalCount = dataAll.data.total;
+      const totalPagesAll = Math.ceil(totalCount / itemsPerPage);
+
+      setTotalPages(totalPagesAll);
+
+      setCustomer(updatedTabs);
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+      console.log(error);
+    }
+    setLoading(false);
+  };
+
+  // const handleSearchChange = (event) => {
+  //   console.log(event.target.value);
+  //   setSearch(event.target.value);
+  // };
+
   return (
     <Layout>
       <AdminLayout pageTitle="Customer">
@@ -146,7 +96,7 @@ export default function Customer() {
                     className="form-control admin-customer__search-input"
                     placeholder="Search"
                     value={search}
-                    onChange={() => handleSearchChange(event)}
+                    onChange={(e) => setSearch(e.target.value)}
                   />
                   <SVGIcon src={Icons.Search} width={20} height={20} />
                 </div>
@@ -161,10 +111,7 @@ export default function Customer() {
                       height={20}
                       color="#1B1B1B"
                     />
-                    {filterStatus === "today" && "Today"}
-                    {filterStatus === "thisWeek" && "This Week"}
-                    {filterStatus === "thisMonth" && "This Month"}
-                    {filterStatus === "thisYear" && "This Year"}
+                    <div style={{ whiteSpace: "nowrap" }}>{displayFilter}</div>
                     <SVGIcon
                       src={Icons.ArrowDown}
                       width={16}
@@ -182,28 +129,28 @@ export default function Customer() {
                     <div className="custom-dropdown-menu__options">
                       <Link
                         href="#"
-                        onClick={() => handleFilterChange(1, "today")}
+                        onClick={() => handleFilterChange(1)}
                         className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
                       >
                         Today
                       </Link>
                       <Link
                         href="#"
-                        onClick={() => handleFilterChange(2, "thisWeek")}
+                        onClick={() => handleFilterChange(2)}
                         className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
                       >
                         This Week
                       </Link>
                       <Link
                         href="#"
-                        onClick={() => handleFilterChange(3, "thisMonth")}
+                        onClick={() => handleFilterChange(3)}
                         className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
                       >
                         This Month
                       </Link>
                       <Link
                         href="#"
-                        onClick={() => handleFilterChange(4, "thisYear")}
+                        onClick={() => handleFilterChange(4)}
                         className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
                       >
                         This Year
@@ -230,6 +177,13 @@ export default function Customer() {
                       </tr>
                     </thead>
                     <tbody>
+                      {loading && (
+                        <tr>
+                          <td>
+                            <LoadingOverlay />
+                          </td>
+                        </tr>
+                      )}
                       {visibleCustomer?.length ? (
                         visibleCustomer?.map((customer, index) => (
                           <CustomerList
@@ -241,13 +195,89 @@ export default function Customer() {
                       ) : (
                         <tr className="admin-customer__table-list">
                           <td colSpan={9} className="text-center">
-                            Sorry, No Customer found. Try a different search term
-                            or check your filter better results.
+                            Sorry, No Customer found. Try a different search
+                            term or check your filter better results.
                           </td>
                         </tr>
                       )}
                     </tbody>
                   </table>
+                </div>
+                <div className="hotel-details__guest-pagination">
+                  <div className="pagination">
+                    <button
+                      type="button"
+                      className={`pagination__button pagination__button--arrow${
+                        currentPage > 1 ? "" : "disabled"
+                      }`}
+                      onClick={() => {
+                        setCurrentPage(currentPage - 1);
+                        setLoading(true);
+                      }}
+                      disabled={currentPage === 1}
+                    >
+                      <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
+                    </button>
+
+                    {Array.from(
+                      { length: totalPages || 1 },
+                      (_, i) => i + 1
+                    ).map((number) => {
+                      const isCloseToCurrent =
+                        number >= currentPage - 2 && number <= currentPage + 2;
+                      const hasMoreOnLeft =
+                        number !== 1 && number === currentPage - 3;
+                      const hasMoreOnRight =
+                        number !== totalPages && number === currentPage + 3;
+                      const isFirst = number === 1;
+                      const isLast = number === totalPages;
+
+                      const isVisible =
+                        isCloseToCurrent ||
+                        hasMoreOnLeft ||
+                        hasMoreOnRight ||
+                        isFirst ||
+                        isLast;
+
+                      return (
+                        isVisible && (
+                          <button
+                            key={number}
+                            onClick={() =>
+                              !(hasMoreOnLeft || hasMoreOnRight) &&
+                              (setLoading(true), setCurrentPage(number))
+                            }
+                            type="button"
+                            className={`pagination__button ${
+                              number === currentPage ? "active" : ""
+                            }`}
+                            style={{
+                              cursor:
+                                hasMoreOnLeft || hasMoreOnRight
+                                  ? "default"
+                                  : "pointer",
+                            }}
+                          >
+                            {hasMoreOnLeft || hasMoreOnRight ? "..." : number}
+                          </button>
+                        )
+                      );
+                    })}
+
+                    <button
+                      type="button"
+                      className={`pagination__button pagination__button--arrow${
+                        currentPage === totalPages ? "disabled" : ""
+                      }`}
+                      onClick={() => {
+                        setCurrentPage(currentPage + 1);
+                        setLoading(true);
+                      }}
+                      disabled={currentPage === totalPages}
+                    >
+                      <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -423,37 +453,6 @@ const CustomerList = (props: CustomerListProps & { index: number }) => {
   } = props;
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false);
 
-  // // Format Last Active
-  // const formatLastActive = (lastActive: string) => {
-  //   const lastActiveDate = new Date(lastActive);
-  //   const now = new Date();
-
-  //   if (isNaN(lastActiveDate.getTime()) || isNaN(now.getTime())) {
-  //     return 'Invalid date';
-  //   }
-
-  //   const differenceInYears: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60 * 24 * 365));
-
-  //   if (differenceInYears > 0) {
-  //     return `${differenceInYears} ${differenceInYears === 1 ? 'Year' : 'Years'} ago`;
-  //   }
-
-  //   const differenceInDays: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60 * 24));
-
-  //   if (differenceInDays > 0) {
-  //     return `${differenceInDays} ${differenceInDays === 1 ? 'Day' : 'Days'} ago`;
-  //   }
-
-  //   const differenceInHours: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60 * 60));
-
-  //   if (differenceInHours > 0) {
-  //     return `${differenceInHours} ${differenceInHours === 1 ? 'Hour' : 'Hours'} ago`;
-  //   }
-
-  //   const differenceInMinutes: number = Math.floor((now.getTime() - lastActiveDate.getTime()) / (1000 * 60));
-  //   return `${differenceInMinutes} ${differenceInMinutes === 1 ? 'Minute' : 'Minutes'} ago`;
-  // };
-
   return (
     <tr className="admin-customer__table-list">
       <td>{index < 10 ? `0${index}` : index}</td>
@@ -488,7 +487,7 @@ const CustomerList = (props: CustomerListProps & { index: number }) => {
           </div>
         )}
         {status === 9 && (
-          <div className="admin-partner__table-status admin-partner__table-status--ongoing">
+          <div className="admin-partner__table-status admin-partner__table-status--ongoing mx-0">
             Suspended
           </div>
         )}

@@ -131,7 +131,7 @@ export default function Customer() {
           const agentData = data?.data;
           const totalData = data?.total;
           const totalPageCount = Math.ceil(totalData / itemsPerPage);
-
+console.log(agentData)
           setTotalPages(totalPageCount);
           setAgents(agentData);
           setIsLoading(false);
