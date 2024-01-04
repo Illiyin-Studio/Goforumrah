@@ -129,7 +129,7 @@ const MainSection = (props) => {
     <div className="admin-booking-car-details__content-wrapper">
       <div className="admin-booking-car-details__content">
         <div className="admin-booking-car-details__content-top">
-          <BlurPlaceholderImage className="admin-booking-car-details__content-top-image" src={carData?.booking_details?.photo ? carData?.booking_details?.photo : Images.Placeholder} alt="Review Image" width={191} height={160} />
+          <img className="admin-booking-car-details__content-top-image" src={carData.booking_details.photo ? carData.booking_details.photo : Images.Placeholder} alt="Review Image" width={191} height={160} />
           <div className="admin-booking-car-details__content-top-wrapper">
             <div className="admin-booking-car-details__content-top-header">
               <div className="admin-booking-car-details__content-top-header-value">
