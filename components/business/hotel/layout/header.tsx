@@ -27,7 +27,7 @@ const Header = (props: HeaderProps) => {
     if (!propertyHotelData && session?.data?.user?.id) {
       try {
         // Requires a user_id reference for the endpoint below
-        const { status, data, ok, error } = await callAPI('/hotel/list-property', 'POST', { id_hotel_business: session.data.user.id }, true)
+        const { status, data, ok, error } = await callAPI('/hotel/list-property', 'POST', { id_hotel_business: 196 }, true)
         // Assuming propertyHotel is an array
         const lastIndex = data.length - 1;
         // console.log(lastIndex)
@@ -42,7 +42,7 @@ const Header = (props: HeaderProps) => {
     if (!userData && session?.data?.user?.id) {
       try {
         // Requires a user_id reference for the endpoint below
-        const { status: statusUser, data: dataUser, ok: okUser, error: errorUser } = await callAPI('/hotel-business/show', 'POST', { id_hotel_business: session?.data?.user?.id }, true)
+        const { status: statusUser, data: dataUser, ok: okUser, error: errorUser } = await callAPI('/hotel-business/show', 'POST', { id_hotel_business: 196 }, true)
         // Assuming propertyHotel is an array
         setUserData(dataUser);
       } catch (error) {
@@ -68,13 +68,26 @@ const Header = (props: HeaderProps) => {
 
   const getPropertyProfile = async () => {
     try {
-      const { data: profile, ok: profileOk, error: profileError } = await callAPI(`/hotel-account-menu/business-setting-property/show`, 'POST', { id_hotel_business: session.data.user.id }, true)
+      const idHotelBusiness = session?.data?.user?.id;
+      if (!idHotelBusiness) return;
+
+      // Check if data is already in local storage
+      const storedProfileData = localStorage.getItem(`profileData_${idHotelBusiness}`);
+      if (storedProfileData) {
+        const { profile_icon } = JSON.parse(storedProfileData);
+        setProfilePhoto(profile_icon);
+        return;
+      }
+
+      const { data: profile, ok: profileOk, error: profileError } = await callAPI(`/hotel-account-menu/business-setting-property/show`, 'POST', { id_hotel_business: 196 }, true)
       if (profileError) {
         console.error('Fetching error: ', profileError)
       }
       if (profileOk && profile) {
         setProfilePhoto(profile?.profile_icon)
-        // console.log("Profile Hotel Account Menu Business Settings Property Show : ", profile)
+        // Save data to local storage
+        localStorage.setItem(`profileData_${idHotelBusiness}`, JSON.stringify(profile));
+        // console.log("Profile Hotel Account Menu Business Settings Property Show : ", profile);
       }
     } catch (error) {
       console.error(error)
@@ -86,7 +99,7 @@ const Header = (props: HeaderProps) => {
     if (!profilePhoto) {
       getPropertyProfile()
     }
-  }, [session, session?.data?.user?.id, profilePhoto])
+  }, [session?.data?.user?.id])
 
   // console.log("propertyHotelData : ", propertyHotelData)
 
@@ -119,7 +132,7 @@ const Header = (props: HeaderProps) => {
         </div>
         <div className="admin-header__user">
           <div className="admin-header__user-toggle " onClick={() => setShowReviewDropdown(true)}>
-            <img src={profilePhoto || defaultProfileImage} alt="Administrator" width={64} height={64} className="admin-header__user-image" />
+            <img src={profilePhoto || Images.Placeholder} alt="Administrator" width={64} height={64} className="admin-header__user-image" />
             <div className="admin-header__user-group">
               <div className="admin-header__user-name">{userData ? userData?.firstname + " " + userData?.lastname : ""}</div>
               <div className="admin-header__user-title">Administrator</div>

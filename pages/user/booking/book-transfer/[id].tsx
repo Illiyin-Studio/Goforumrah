@@ -170,8 +170,8 @@ const BookingCarDetails = (props) => {
                       {personalAndCarData?.carData[0]?.car_brand} {personalAndCarData?.carData[0]?.edition}
                     </p>
                     <div className="cancelation__car-summary-brand">
-                      <BlurPlaceholderImage className="cancelation__car-summary-brand--image" src={Images.Placeholder} alt="Hotel Preview" width={24} height={24} />
-                      <p>Green Motion Rental</p>
+                      <img className="cancelation__car-summary-brand--image" src={ personalAndCarData?.carData[0]?.car_company?.profile_icon || Images.Placeholder} alt="Hotel Preview" width={24} height={24} />
+                      <p>{personalAndCarData?.carData[0]?.car_company?.name}</p>
                     </div>
                   </div>
                   <div className="cancelation__car-summary-confirmation">

@@ -194,13 +194,13 @@ const ReservationContent = ({dateSelect, handleNotPickup}) => {
                   <p className='car-reservation__caption-id--large'>{reservation.id_car_booking}</p>
                 </div>
                 <div className="car-reservation__info">
-                  {reservation.reservation_status >= 3 && 
+                  {/* {reservation.reservation_status >= 3 && 
+                  } */}
                   <a onClick={() => handleNotPickup(reservation)} data-bs-toggle="modal" data-bs-target="#downloadModal">
                     <button  type="button" className="car-reservation__top-header-btn btn btn-md car-reservation__info-danger">
                       Car wasn’t picked up
                     </button>
                   </a>
-                  }
 
                   {/* <p className="car-reservation__info-danger">Car wasn’t picked up</p> */}
 
