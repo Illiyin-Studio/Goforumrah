@@ -106,7 +106,7 @@ export default function Reservation({ propertyHotel }) {
         date_from: dateInPayload,
         date_to: dateOutPayload,
         search: search,
-        sort: 'asc'
+        sort: 'desc'
       };
 
       try {
@@ -122,6 +122,7 @@ export default function Reservation({ propertyHotel }) {
           const updatedData = {
             reservation: data.map((item) => ({
               idBooking: item?.id_hotel_booking,
+              photo: item?.profile_photo,
               Guest: item?.guest_fullname,
               type: item?.room_type,
               hotelName: "Sheraton Hotel",
@@ -344,7 +345,7 @@ export default function Reservation({ propertyHotel }) {
                             <div className="admin-reservation__guest-profile">
                               <BlurPlaceholderImage
                                 className="admin-reservation__blur-image"
-                                src={Images.Placeholder}
+                                src={hotel.photo || Images.Placeholder}
                                 alt="Review Image"
                                 width={20}
                                 height={20}
