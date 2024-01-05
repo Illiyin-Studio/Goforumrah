@@ -48,6 +48,7 @@ export default function PartnerCar() {
       filter: filter,
       search: search,
       soft_delete: null,
+      sort: 'DESC',
       show_per_page: itemsPerPage
     };
 
@@ -56,6 +57,7 @@ export default function PartnerCar() {
       filter: filter,
       search: search,
       soft_delete: null,
+      sort: 'DESC',
       show_per_page: itemsPerPage
     }
 
@@ -64,6 +66,7 @@ export default function PartnerCar() {
       filter: filter,
       search: search,
       soft_delete: null,
+      sort: 'DESC',
       show_per_page: itemsPerPage
     }
 
@@ -72,6 +75,7 @@ export default function PartnerCar() {
       filter: filter,
       search: search,
       soft_delete: 0,
+      sort: 'DESC',
       show_per_page: itemsPerPage
     }
 
@@ -80,6 +84,7 @@ export default function PartnerCar() {
       filter: filter,
       search: search,
       soft_delete: 1,
+      sort: 'DESC',
       show_per_page: itemsPerPage
     }
 
