@@ -19,7 +19,7 @@ export default function Customer() {
   const [filter, setFilter] = useState(4);
 
   // Pagination Settings
-  const itemsPerPage = 8;
+  const itemsPerPage = 10;
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [totalPages, setTotalPages] = useState<number>(1);
 
