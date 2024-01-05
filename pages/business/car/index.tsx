@@ -48,7 +48,7 @@ export default function DashboardUser() {
 
   }, [id_car_business])
 
-  console.log("dataOverview : ",dataOverview)
+  console.log("dataOverview : ", dataOverview)
 
   return (
     <Layout>
@@ -507,7 +507,7 @@ const DashboardTable = () => {
                 <td>
                   {item.dropoff_date_time}
                 </td>
-                <td><Link href="#" className="dashboard__data-link">See Details</Link></td>
+                <td><Link href={`/business/car/reservation/details?idBooking=${item.id_car_booking}`} className="dashboard__data-link">See Details</Link></td>
               </tr>
             ))}
 
