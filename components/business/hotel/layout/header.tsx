@@ -27,7 +27,7 @@ const Header = (props: HeaderProps) => {
     if (!propertyHotelData && session?.data?.user?.id) {
       try {
         // Requires a user_id reference for the endpoint below
-        const { status, data, ok, error } = await callAPI('/hotel/list-property', 'POST', { id_hotel_business: session.data.user.id }, true)
+        const { status, data, ok, error } = await callAPI('/hotel/list-property', 'POST', { id_hotel_business: session?.data?.user?.id }, true)
         // Assuming propertyHotel is an array
         const lastIndex = data.length - 1;
         // console.log(lastIndex)
@@ -68,13 +68,12 @@ const Header = (props: HeaderProps) => {
 
   const getPropertyProfile = async () => {
     try {
-      const { data: profile, ok: profileOk, error: profileError } = await callAPI(`/hotel-account-menu/business-setting-property/show`, 'POST', { id_hotel_business: session.data.user.id }, true)
+      const { data: profile, ok: profileOk, error: profileError } = await callAPI(`/hotel-account-menu/business-setting-property/show`, 'POST', { id_hotel_business: session?.data?.user?.id }, true)
       if (profileError) {
         console.error('Fetching error: ', profileError)
       }
       if (profileOk && profile) {
-        setProfilePhoto(profile?.profile_icon)
-        // console.log("Profile Hotel Account Menu Business Settings Property Show : ", profile)
+        setProfilePhoto(profile?.profile_icon || profile?.hotel_photos?.[0]?.photo)
       }
     } catch (error) {
       console.error(error)
@@ -86,19 +85,19 @@ const Header = (props: HeaderProps) => {
     if (!profilePhoto) {
       getPropertyProfile()
     }
-  }, [session, session?.data?.user?.id, profilePhoto])
+  }, [session?.data?.user?.id])
 
-  // console.log("propertyHotelData : ", propertyHotelData)
+  console.log("profilePhoto : ", profilePhoto)
 
   return (
-    <div className="admin-header">
+    <div className="admin-header admin-business-header">
       <div className="admin-business-header__left">
         <button className="admin-header__sidemenu-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasLeft" aria-controls="offcanvasLeft">
           <SVGIcon src={Icons.Sort} width={24} height={24} />
         </button>
         <div className="admin-business-header__left-content">
           <div className="admin-business-header__left-content-img">
-            <img className="manage-review__modal-desc-image" src={profilePhoto || Images.Placeholder} alt="Review Image" width={48} height={48} />
+            <img src={profilePhoto || Images.Placeholder} alt="" width={48} height={48} />
           </div>
           <div className="admin-business-header__left-content-wrapper">
             <div className="admin-business-header__left-content-location">{propertyHotelData && propertyHotelData?.property_name}</div>
@@ -119,7 +118,7 @@ const Header = (props: HeaderProps) => {
         </div>
         <div className="admin-header__user">
           <div className="admin-header__user-toggle " onClick={() => setShowReviewDropdown(true)}>
-            <img src={profilePhoto || defaultProfileImage} alt="Administrator" width={64} height={64} className="admin-header__user-image" />
+            <img src={profilePhoto || Images.Placeholder} alt="Administrator" width={64} height={64} className="admin-header__user-image" />
             <div className="admin-header__user-group">
               <div className="admin-header__user-name">{userData ? userData?.firstname + " " + userData?.lastname : ""}</div>
               <div className="admin-header__user-title">Administrator</div>
