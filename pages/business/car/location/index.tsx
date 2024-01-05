@@ -1,6 +1,6 @@
 import Layout from '@/components/layout'
 import React from 'react'
-import Navbar from '@/components/layout/navbar'
+import Navbar from '@/components/business/car/navbar'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import arrowLeft from 'assets/images/arrow_left_green.svg'
 import Link from 'next/link';
@@ -11,7 +11,7 @@ export default function LocationManagement() {
   return (
     <Layout>
       <div className="add-location">
-        <Navbar showHelp={false} lightMode={true} showNotification={true} loggedIn={true} />
+        <Navbar showHelp={true} lightMode={true} showNotification={true} loggedIn={true} />
         <HeaderLocation />
         <div className="container">
           <div className='add-location__content-container'>

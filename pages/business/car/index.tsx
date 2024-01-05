@@ -13,13 +13,14 @@ import { Chart, Line } from "react-chartjs-2"
 import { useSession } from 'next-auth/react';
 import { callAPI } from '@/lib/axiosHelper';
 import moment from 'moment';
+import LoadingOverlay from '@/components/loadingOverlay';
 
 export default function DashboardUser() {
 
   const { data: session, status } = useSession()
   const id_car_business = (status === 'authenticated' || session ? Number(session.user.id) : null)
 
-
+  const [loading, setLoading] = useState(true)
   const [dataOverview, setDataOverview] = useState({
     "new_reservation": false,
     "overview": [],
@@ -35,20 +36,30 @@ export default function DashboardUser() {
     if (!id_car_business) return
 
     const getDataOverview = async () => {
-      const { data, error, ok } = await callAPI('/car-business-dashboard/overview', 'POST', { id_car_business: id_car_business }, true)
-      if (error) {
+      try {
+        const { data, error, ok } = await callAPI('/car-business-dashboard/overview', 'POST', { id_car_business: id_car_business }, true)
+        if (error) {
+          console.log(error);
+        }
+        if (ok && data) {
+          setDataOverview(data)
+        }
+      } catch (error) {
         console.log(error);
+      } finally {
+        setLoading(false)
       }
-      if (ok && data) {
-        setDataOverview(data)
-      }
+
     }
 
     getDataOverview()
 
   }, [id_car_business])
 
-  console.log("dataOverview : ", dataOverview)
+  if (loading) {
+    return <LoadingOverlay />
+  }
+
 
   return (
     <Layout>
@@ -172,10 +183,7 @@ const CarDashboardUser = (props: CarDashboardUserProps) => {
                   <div className="car-dashboard__content-progress">
                     <div className="car-dashboard__progress-title">
                       <p className="car-dashboard__content-caption-title">Reservation Status</p>
-                      <Link href={"/business/book-transfer/reservation"} className="goform-live goform-live--borderless">
-                        <p className="car-dashboard__content-button car-dashboard__content-button--green">See all</p>
-                        <SVGIcon src={Icons.ArrowCircleRight} width={20} height={20} color="#1CB78D" className='car-dashboard__svg-button' />
-                      </Link>
+
                     </div>
                     <div className="car-dashboard__progress-wrapper">
                       <div className="car-dashboard__progress-card">
@@ -227,6 +235,18 @@ const CarDashboardUser = (props: CarDashboardUserProps) => {
                 <div className="car-dashboard__card-menu">
                   <div className="car-dashboard__card-content">
                     <div className="car-dashboard__card-menu--left">
+                      <SVGIcon src={Icons.UserThree} width={20} height={20} color="#1CB78D" />
+                      <p className="car-dashboard__card-menu-title">All Reservation</p>
+                    </div>
+                    <Link href={"/business/car/reservation"} className="goform-live goform-live--borderless">
+                      <p className="car-dashboard__content-button car-dashboard__content-button--green">See all</p>
+                      <SVGIcon src={Icons.ArrowCircleRight} width={20} height={20} color="#1CB78D" className='car-dashboard__svg-button' />
+                    </Link>
+                  </div>
+                </div>
+                <div className="car-dashboard__card-menu">
+                  <div className="car-dashboard__card-content">
+                    <div className="car-dashboard__card-menu--left">
                       <SVGIcon src={Icons.Car} width={20} height={20} color="#1CB78D" />
                       <p className="car-dashboard__card-menu-title">My Fleet</p>
                     </div>
@@ -243,18 +263,6 @@ const CarDashboardUser = (props: CarDashboardUserProps) => {
                       <p className="car-dashboard__card-menu-title">Location Management</p>
                     </div>
                     <Link href={"/business/car/location"} className="goform-live goform-live--borderless">
-                      <p className="car-dashboard__content-button car-dashboard__content-button--green">See all</p>
-                      <SVGIcon src={Icons.ArrowCircleRight} width={20} height={20} color="#1CB78D" className='car-dashboard__svg-button' />
-                    </Link>
-                  </div>
-                </div>
-                <div className="car-dashboard__card-menu">
-                  <div className="car-dashboard__card-content">
-                    <div className="car-dashboard__card-menu--left">
-                      <SVGIcon src={Icons.UserThree} width={20} height={20} color="#1CB78D" />
-                      <p className="car-dashboard__card-menu-title">User Management</p>
-                    </div>
-                    <Link href={"/business/car/profile/account"} className="goform-live goform-live--borderless">
                       <p className="car-dashboard__content-button car-dashboard__content-button--green">See all</p>
                       <SVGIcon src={Icons.ArrowCircleRight} width={20} height={20} color="#1CB78D" className='car-dashboard__svg-button' />
                     </Link>
@@ -337,9 +345,10 @@ const DashboardTable = () => {
   const id_car_business = (status === 'authenticated' || session ? Number(session.user.id) : null)
 
   const [dataRecentOrder, setDataRecentOrder] = useState([])
+  const [loading, setLoading] = useState(false);
 
   // Sort
-  const [sort, setSort] = useState('ASC')
+  const [sort, setSort] = useState('DESC')
 
   // Filter
   const [filter, setFilter] = useState<string>(null)
@@ -351,6 +360,7 @@ const DashboardTable = () => {
 
   useEffect(() => {
     if (!id_car_business) return
+    setLoading(true)
 
     const payload = {
       id_car_business: id_car_business,
@@ -358,16 +368,22 @@ const DashboardTable = () => {
       date_range: filter
     }
 
-
     const getRecentOrder = async () => {
-      const { data, error, ok } = await callAPI('/car-business-dashboard/recent-order', 'POST', payload, true)
-      if (error) {
+      try {
+        const { data, error, ok } = await callAPI('/car-business-dashboard/recent-order', 'POST', payload, true)
+        if (error) {
+          console.log(error);
+        }
+        if (ok && data) {
+          setDataRecentOrder(data)
+          setSearchResult(data)
+        }
+      } catch (error) {
         console.log(error);
+      } finally {
+        setLoading(false)
       }
-      if (ok && data) {
-        setDataRecentOrder(data)
-        setSearchResult(data)
-      }
+
     }
 
     getRecentOrder()
@@ -463,16 +479,16 @@ const DashboardTable = () => {
           <div className="custom-dropdown">
             <div onClick={handleSortToggle} className="custom-dropdown-toggle">
               <SVGIcon src={Icons.Filter} width={20} height={20} />
-              <div style={{ whiteSpace: "nowrap" }}>{(sort === 'ASC') ? ('Newest') : ('Oldest')}</div>
+              <div style={{ whiteSpace: "nowrap" }}>{(sort === 'DESC') ? ('Newest') : ('Oldest')}</div>
               <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
             </div>
             {showSortDropdown && (
               <div className="admin-customer__header-dropdown-menu" style={{ marginTop: 8, position: 'absolute', top: '100%', left: '0', zIndex: '1', backgroundColor: '#ffffff', padding: '0.5rem', border: '1px solid #C2C8ED', borderRadius: '12px' }}>
                 <div className="custom-dropdown-menu__options">
-                  <Link href="#" onClick={() => handleSort('ASC')} className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                  <Link href="#" onClick={() => handleSort('DESC')} className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                     Newest
                   </Link>
-                  <Link href="#" onClick={() => handleSort('DESC')} className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                  <Link href="#" onClick={() => handleSort('ASC')} className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                     Oldest
                   </Link>
                 </div>
@@ -495,30 +511,58 @@ const DashboardTable = () => {
             </tr>
           </thead>
           <tbody>
-            {searchResult.map((item, index) => (
-              <tr key={index} className="dashboard__data-list">
-                <td>{item.id_car_booking}</td>
-                <td>{item.created_at}</td>
-                <td>{item.fullname}</td>
-                <td>{item.car_brand}</td>
-                <td>
-                  {item.pickup_date_time}
-                </td>
-                <td>
-                  {item.dropoff_date_time}
-                </td>
-                <td><Link href={`/business/car/reservation/details?idBooking=${item.id_car_booking}`} className="dashboard__data-link">See Details</Link></td>
+            {loading ? (
+              <tr className="dashboard__data-list">
+                <td className='text-center' colSpan={7}>Loading...</td>
               </tr>
-            ))}
+            ) : (
+              searchResult.map((item, index) => (
+                <DataList {...item} key={index} />
+              ))
+            )}
 
           </tbody>
         </table>
 
-        {searchResult.length === 0 &&
+        {!loading && searchResult.length === 0 &&
           <p className='text-center w-100'>Data not found</p>
         }
       </div>
     </div>
   )
+}
+
+interface PropsDataList {
+  id_car_booking: number;
+  created_at: string;
+  fullname: string;
+  car_brand: string;
+  pickup_date_time: string;
+  dropoff_date_time: string;
+}
+
+const DataList = (props: PropsDataList) => {
+  const { id_car_booking, created_at, fullname, car_brand, pickup_date_time, dropoff_date_time } = props
+
+  return (
+    <tr className="dashboard__data-list">
+      <td>{id_car_booking}</td>
+      <td>{moment(created_at).format("DD/MMM/YYYY")}</td>
+      <td>{fullname}</td>
+      <td>{car_brand}</td>
+      <td>
+        {moment(pickup_date_time).format("ddd, MMM DD, YYYY")}
+        <br />
+        {moment(pickup_date_time).format("LT")}
+      </td>
+      <td>
+        {moment(dropoff_date_time).format("ddd, MMM DD, YYYY")}
+        <br />
+        {moment(dropoff_date_time).format("LT")}
+      </td>
+      <td><Link href="#" className="dashboard__data-link">See Details</Link></td>
+    </tr>
+  )
+
 }
 

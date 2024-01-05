@@ -50,7 +50,7 @@ export default function BookingHotel() {
 
     const payloadComplete = {
       search: search,
-      status: 2,
+      status: 6,
       filter: filter,
       show_per_page: itemsPerPage
     }
@@ -72,10 +72,10 @@ export default function BookingHotel() {
       ]);
 
       const updatedTabs = {
-        'All': dataAll.data.data,
-        "Ongoing": dataOngoing.data.data,
-        "Complete": dataComplete.data.data,
-        "Cancelled": dataCancelled.data.data
+        'All': formatCarData(dataAll.data.data),
+        "Ongoing": formatCarData(dataOngoing.data.data),
+        "Complete": formatCarData(dataComplete.data.data),
+        "Cancelled": formatCarData(dataCancelled.data.data)
       }
 
       // Calculate total pages for each tab and set them in state
@@ -100,6 +100,22 @@ export default function BookingHotel() {
       console.log(error);
     }
 
+  };
+
+  const formatCarData = (carData) => {
+    return carData.map((car, index) => ({
+      number: (currentPage - 1) * itemsPerPage + index + 1,
+      id_car_booking: car.id_car_booking,
+      fullname: car.fullname,
+      car_brand: car.car_brand,
+      model: car.model,
+      edition: car.edition,
+      pickup: car.pickup,
+      pickup_date_time: car.pickup_date_time,
+      dropoff: car.dropoff,
+      dropoff_date_time: car.dropoff_date_time,
+      status: car.status
+    }));
   };
 
   const handleFilter = (value) => {
@@ -388,6 +404,7 @@ const BookingSummary = () => {
 };
 
 interface PartnerListProps {
+  number: number
   id_car_booking: number;
   fullname: string;
   car_brand: string;
@@ -402,6 +419,7 @@ interface PartnerListProps {
 }
 const PartnerList = (props: PartnerListProps & { index: number }) => {
   const {
+    number,
     id_car_booking,
     fullname,
     car_brand,
@@ -427,7 +445,7 @@ const PartnerList = (props: PartnerListProps & { index: number }) => {
 
   return (
     <tr className="admin-booking-car__table-list">
-      <td>{index + 1}</td>
+      <td>{number}</td>
       <td className="text-start">{fullname}</td>
       <td>{car_brand} {model} {edition}</td>
       <td className="text-start">
@@ -453,19 +471,39 @@ const PartnerList = (props: PartnerListProps & { index: number }) => {
         </div>
       </td>
       <td>
-        {status === 1 && (
+        {status === 0 && (
           <div className="admin-booking-car__table-status admin-booking-car__table-status--waiting">
+            Waiting for payment
+          </div>
+        )}
+        {status === 1 && (
+          <div className="admin-booking-car__table-status admin-booking-car__table-status--ongoing">
             Ongoing
           </div>
         )}
         {status === 2 && (
+          <div className="admin-booking-car__table-status admin-booking-car__table-status--ongoing">
+            Confirmed
+          </div>
+        )}
+        {status === 3 && (
           <div className="admin-booking-car__table-status admin-booking-car__table-status--canceled">
-            Complete
+            Rejected
           </div>
         )}
         {status === 4 && (
           <div className="admin-booking-car__table-status admin-booking-car__table-status--canceled">
             Canceled
+          </div>
+        )}
+        {status === 5 && (
+          <div className="admin-booking-car__table-status admin-booking-car__table-status--waiting">
+            Suspended
+          </div>
+        )}
+        {status === 6 && (
+          <div className="admin-booking-car__table-status admin-booking-car__table-status--paid">
+            Complete
           </div>
         )}
       </td>

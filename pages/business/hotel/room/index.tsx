@@ -8,18 +8,19 @@ import { Icons, Images } from "@/types/enums";
 import Link from "next/link";
 import { getSession, useSession } from "next-auth/react";
 import { callAPI } from "@/lib/axiosHelper";
+import LoadingOverlay from "@/components/loadingOverlay";
 
 export default function Property({ propertyHotel }) {
-  const [hotelData, setHotelData] = useState({});
-
   const firstData = propertyHotel[0];
   const id_hotel = firstData?.id_hotel;
 
 
+  const [hotelData, setHotelData] = useState({});
+  const [loading, setLoading] = useState(true)
+
+  // Get data hotel
   useEffect(() => {
-    if (!id_hotel) {
-      return;
-    }
+    if (!id_hotel) return;
 
     const getDataHotel = async () => {
       const { ok, error, data } = await callAPI(
@@ -34,6 +35,7 @@ export default function Property({ propertyHotel }) {
     };
 
     getDataHotel();
+    setLoading(false)
   }, [id_hotel]);
 
 
@@ -49,6 +51,10 @@ export default function Property({ propertyHotel }) {
       }
     }
   }, [propertyHotel]);
+
+  if (loading) {
+    return <LoadingOverlay />
+  }
 
 
 
