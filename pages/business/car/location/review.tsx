@@ -1,6 +1,6 @@
 import Layout from '@/components/layout'
 import React from 'react'
-import Navbar from '@/components/layout/navbar'
+import Navbar from '@/components/business/car/navbar'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import Link from 'next/link';
 import SVGIcon from '@/components/elements/icons'
@@ -12,7 +12,7 @@ export default function ReviewLocation() {
   return (
     <Layout>
       <div className="add-location">
-        <Navbar showHelp={false} lightMode={true} showNotification={true} loggedIn={true} />
+        <Navbar showHelp={true} lightMode={true} showNotification={true} loggedIn={true} />
         <HeaderLocation />
         <div className="container">
           <div className='add-location__content-container'>

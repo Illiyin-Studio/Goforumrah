@@ -1,6 +1,6 @@
 import Layout from '@/components/layout'
 import React from 'react'
-import Navbar from '@/components/layout/navbar'
+import Navbar from '@/components/business/car/navbar'
 import CustomFullCalendar from '@/components/fullcalendar'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import arrowLeft from 'assets/images/arrow_left_green.svg'
@@ -13,7 +13,7 @@ import carImage from 'assets/images/car_details_image_2.png'
 export default function LocationManagement() {
   return (
     <Layout>
-      <Navbar showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
+      <Navbar showHelp={true} lightMode={true} showNotification={true} loggedIn={true} />
       <HeaderReservation />
       <div className="add-location">
         <div className="container">
