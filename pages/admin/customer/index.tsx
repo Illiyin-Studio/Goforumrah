@@ -77,10 +77,11 @@ export default function Customer() {
     setLoading(false);
   };
 
-  // const handleSearchChange = (event) => {
-  //   console.log(event.target.value);
-  //   setSearch(event.target.value);
-  // };
+  const handleSearchChange = (event) => {
+    setSearch(event.target.value);
+    setLoading(false);
+    setCurrentPage(1);
+  };
 
   return (
     <Layout>
@@ -96,7 +97,7 @@ export default function Customer() {
                     className="form-control admin-customer__search-input"
                     placeholder="Search"
                     value={search}
-                    onChange={(e) => setSearch(e.target.value)}
+                    onChange={handleSearchChange}
                   />
                   <SVGIcon src={Icons.Search} width={20} height={20} />
                 </div>
