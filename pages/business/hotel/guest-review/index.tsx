@@ -18,7 +18,6 @@ export default function GuestReviewBusiness({ propertyHotel }) {
     if (propertyHotel) {
       // Assuming propertyHotel is an array
       const lastIndex = propertyHotel.length - 1;
-      console.log(lastIndex)
       if (lastIndex >= 0) {
         setPropertyHotelData(propertyHotel[lastIndex]);
         // sethotelBusinessID(propertyHotel[lastIndex]?.id_hotel)
@@ -26,8 +25,19 @@ export default function GuestReviewBusiness({ propertyHotel }) {
     }
   }, [propertyHotel]);
 
+
+  const firstData = propertyHotel[0];
+  const id_hotel = firstData?.id_hotel;
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
   const [showTimeSpanDropdown, setShowTimeSpanDropdown] = useState<boolean>(false)
+  const [filter, setFilter] = useState(1)
+  const [sort, setSort] = useState('DESC')
+  const [star, setStar] = useState([])
+  const [isLoadingReview, setIsLoadingReview] = useState(false)
+  const [isLoadingOverall, setIsLoadingOverall] = useState(false)
+
+
+  // Overall Data
   const [overallData, setOverallData] = useState({
     "total_review": 0,
     "average_star": 0,
@@ -43,23 +53,6 @@ export default function GuestReviewBusiness({ propertyHotel }) {
     "percentage_2_star": 0,
     "percentage_1_star": 0
   })
-
-  const firstData = propertyHotel[0];
-  const id_hotel = firstData?.id_hotel;
-
-  useEffect(() => {
-    if (id_hotel === null) return
-
-    const fetchOverallData = async () => {
-      const { data, ok, error } = await callAPI(`/hotel-review/overall`, 'POST', { 'id_hotel': id_hotel }, true)
-      if (ok) {
-        setOverallData(data)
-      }
-    }
-
-    fetchOverallData()
-  }, [id_hotel])
-
 
   // Review Data
   const [reviewData, setReviewData] = useState([{
@@ -77,27 +70,61 @@ export default function GuestReviewBusiness({ propertyHotel }) {
     "created_at": ''
   }])
 
-  const [filter, setFilter] = useState(1)
-  const [sort, setSort] = useState('DESC')
-  const [star, setStar] = useState([])
+  // Get Overall Data
+  useEffect(() => {
+    if (id_hotel === null) return
+    setIsLoadingOverall(true)
 
+    const fetchOverallData = async () => {
+      try {
+        const { data, ok, error } = await callAPI(`/hotel-review/overall`, 'POST', { 'id_hotel': id_hotel }, true)
+        if (error) {
+          console.log(error);
+        }
+        if (ok && data) {
+          setOverallData(data)
+        }
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setIsLoadingOverall(false)
+      }
+    }
+
+
+    fetchOverallData()
+  }, [id_hotel])
+
+  // Get Review Data
   useEffect(() => {
     if (id_hotel === null) return
 
+    setIsLoadingReview(true)
+
     const fetchReviewData = async () => {
-      const { data, ok, error } = await callAPI(
-        `/hotel-review/show`,
-        'POST',
-        {
-          'id_hotel': id_hotel,
-          "filter": filter,
-          "sort": sort,
-          "star": star
-        }, true
-      )
-      if (ok) {
-        setReviewData(data)
+      try {
+        const { data, ok, error } = await callAPI(
+          `/hotel-review/show`,
+          'POST',
+          {
+            'id_hotel': id_hotel,
+            "filter": filter,
+            "sort": sort,
+            "star": star
+          }, true
+        )
+        if (error) {
+          console.log(error);
+        }
+        if (ok) {
+          setReviewData(data)
+        }
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setIsLoadingReview(false)
       }
+
     }
 
     fetchReviewData()
@@ -134,189 +161,196 @@ export default function GuestReviewBusiness({ propertyHotel }) {
               <h4 className="admin-latest-business__top-header-title">Guest Review</h4>
             </div>
           </div>
-          <div className="admin-guestreview-business__summary">
-            <div className="admin-guestreview-business__top-content">
-              <div className="admin-guestreview-business__average-rating--wrapper">
-                <div className="admin-guestreview-business__average-rating--header">
-                  <p className="admin-guestreview-business__average-rating--header">Average Rating</p>
-                  <div className="admin-guestreview-business__average-rating--overall">
-                    <div className="admin-guestreview-business__average-rating--review">
-                      <h5 className="admin-guestreview-business__average-rating--review">{overallData.average_star}</h5>
-                      <div className="admin-guestreview-business__average-rating--star">
-                        <SVGIcon src={Icons.Star} width={20} height={20} />
-                        <SVGIcon src={Icons.Star} width={20} height={20} />
-                        <SVGIcon src={Icons.Star} width={20} height={20} />
-                        <SVGIcon src={Icons.Star} width={20} height={20} />
-                        <SVGIcon src={Icons.Star} width={20} height={20} />
+          {isLoadingOverall ? (
+            <div className="admin-guestreview-business__summary">
+              Loading Data Overall...
+            </div>
+          ) : (
+            <div className="admin-guestreview-business__summary">
+              <div className="admin-guestreview-business__top-content">
+                <div className="admin-guestreview-business__average-rating--wrapper">
+                  <div className="admin-guestreview-business__average-rating--header">
+                    <p className="admin-guestreview-business__average-rating--header">Average Rating</p>
+                    <div className="admin-guestreview-business__average-rating--overall">
+                      <div className="admin-guestreview-business__average-rating--review">
+                        <h5 className="admin-guestreview-business__average-rating--review">{overallData.average_star}</h5>
+                        <div className="admin-guestreview-business__average-rating--star">
+                          <SVGIcon src={Icons.Star} width={20} height={20} />
+                          <SVGIcon src={Icons.Star} width={20} height={20} />
+                          <SVGIcon src={Icons.Star} width={20} height={20} />
+                          <SVGIcon src={Icons.Star} width={20} height={20} />
+                          <SVGIcon src={Icons.Star} width={20} height={20} />
+                        </div>
+                      </div>
+                      <p className="admin-guestreview-business__average-rating--desc">Based on {overallData.total_review} Reviews</p>
+                    </div>
+                  </div>
+                  <div className="admin-guestreview-business__average-rating-chart">
+                    <div className="admin-guestreview-business__average-rating-rate">
+                      <div className="admin-guestreview-business__average-rating-rate--number">
+                        <p className="admin-guestreview-business__average-rating-rate--rating">5</p>
+                        <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
+                      </div>
+                      <div className="admin-guestreview-business__average-rating-rate--bar">
+                        <div className="admin-guestreview-business__average-rating-rate--level"
+                          style={{ width: `${overallData.percentage_5_star}%` }}>
+                        </div>
+
                       </div>
                     </div>
-                    <p className="admin-guestreview-business__average-rating--desc">Based on {overallData.total_review} Reviews</p>
+                    <div className="admin-guestreview-business__average-rating-rate">
+                      <div className="admin-guestreview-business__average-rating-rate--number">
+                        <p className="admin-guestreview-business__average-rating-rate--rating">4</p>
+                        <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
+                      </div>
+                      <div className="admin-guestreview-business__average-rating-rate--bar">
+                        <div className="admin-guestreview-business__average-rating-rate--level" style={{ width: `${overallData.percentage_4_star}%` }}></div>
+                      </div>
+                    </div>
+                    <div className="admin-guestreview-business__average-rating-rate">
+                      <div className="admin-guestreview-business__average-rating-rate--number">
+                        <p className="admin-guestreview-business__average-rating-rate--rating">3</p>
+                        <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
+                      </div>
+                      <div className="admin-guestreview-business__average-rating-rate--bar">
+                        <div className="admin-guestreview-business__average-rating-rate--level" style={{ width: `${overallData.percentage_3_star}%` }}></div>
+                      </div>
+                    </div>
+                    <div className="admin-guestreview-business__average-rating-rate">
+                      <div className="admin-guestreview-business__average-rating-rate--number">
+                        <p className="admin-guestreview-business__average-rating-rate--rating">2</p>
+                        <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
+                      </div>
+                      <div className="admin-guestreview-business__average-rating-rate--bar">
+                        <div className="admin-guestreview-business__average-rating-rate--level" style={{ width: `${overallData.percentage_2_star}%` }}></div>
+                      </div>
+                    </div>
+                    <div className="admin-guestreview-business__average-rating-rate">
+                      <div className="admin-guestreview-business__average-rating-rate--number">
+                        <p className="admin-guestreview-business__average-rating-rate--rating">1</p>
+                        <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
+                      </div>
+                      <div className="admin-guestreview-business__average-rating-rate--bar">
+                        <div className="admin-guestreview-business__average-rating-rate--level" style={{ width: `${overallData.percentage_1_star}%` }}></div>
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <div className="admin-guestreview-business__average-rating-chart">
-                  <div className="admin-guestreview-business__average-rating-rate">
-                    <div className="admin-guestreview-business__average-rating-rate--number">
-                      <p className="admin-guestreview-business__average-rating-rate--rating">5</p>
-                      <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
+                <div className="admin-guestreview-business__top-content-separator"></div>
+                <div className="admin-guestreview-business__overall-category">
+                  <div className="admin-guestreview-business__overall-category--header">
+                    <p className="admin-guestreview-business__overall-category--header">Overall Category :</p>
+                    <div className="admin-guestreview-business__overall-category--desc">
+                      it is the most common aspect of any guest experience. They are rated by your guests and are independent of your overall review score
                     </div>
-                    <div className="admin-guestreview-business__average-rating-rate--bar">
-                      <div className="admin-guestreview-business__average-rating-rate--level"
-                        style={{ width: `${overallData.percentage_5_star}%` }}>
-                      </div>
+                  </div>
 
+                  <div className="admin-guestreview-business__overall-category-split--wrapper">
+                    <div className="admin-guestreview-business__overall-category-split">
+                      <div className="admin-guestreview-business__overall-category-chart">
+                        <div className="admin-guestreview-business__overall-category-chart--wrapper">
+                          <p className="admin-guestreview-business__overall-category-chart--desc">Location</p>
+                          <div className="admin-guestreview-business__overall-category-bar--wrapper">
+                            <div className="admin-guestreview-business__overall-category-rate">
+                              <div className="admin-guestreview-business__overall-category-rate-bar">
+                                <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `${overallData.average_location / 5 * 100}%` }}></div>
+                              </div>
+                            </div>
+                            <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_location}</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="admin-guestreview-business__overall-category-chart">
+                        <div className="admin-guestreview-business__overall-category-chart--wrapper">
+                          <p className="admin-guestreview-business__overall-category-chart--desc">Staff</p>
+                          <div className="admin-guestreview-business__overall-category-bar--wrapper">
+                            <div className="admin-guestreview-business__overall-category-rate">
+                              <div className="admin-guestreview-business__overall-category-rate-bar">
+                                <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `${overallData.average_staff / 5 * 100}%` }}></div>
+                              </div>
+                            </div>
+                            <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_staff}</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="admin-guestreview-business__overall-category-chart">
+                        <div className="admin-guestreview-business__overall-category-chart--wrapper">
+                          <p className="admin-guestreview-business__overall-category-chart--desc">Cleanliness</p>
+                          <div className="admin-guestreview-business__overall-category-bar--wrapper">
+                            <div className="admin-guestreview-business__overall-category-rate">
+                              <div className="admin-guestreview-business__overall-category-rate-bar">
+                                <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `${overallData.average_clean / 5 * 100}%` }}></div>
+                              </div>
+                            </div>
+                            <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_clean}</p>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                  <div className="admin-guestreview-business__average-rating-rate">
-                    <div className="admin-guestreview-business__average-rating-rate--number">
-                      <p className="admin-guestreview-business__average-rating-rate--rating">4</p>
-                      <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
-                    </div>
-                    <div className="admin-guestreview-business__average-rating-rate--bar">
-                      <div className="admin-guestreview-business__average-rating-rate--level" style={{ width: `${overallData.percentage_4_star}%` }}></div>
-                    </div>
-                  </div>
-                  <div className="admin-guestreview-business__average-rating-rate">
-                    <div className="admin-guestreview-business__average-rating-rate--number">
-                      <p className="admin-guestreview-business__average-rating-rate--rating">3</p>
-                      <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
-                    </div>
-                    <div className="admin-guestreview-business__average-rating-rate--bar">
-                      <div className="admin-guestreview-business__average-rating-rate--level" style={{ width: `${overallData.percentage_3_star}%` }}></div>
-                    </div>
-                  </div>
-                  <div className="admin-guestreview-business__average-rating-rate">
-                    <div className="admin-guestreview-business__average-rating-rate--number">
-                      <p className="admin-guestreview-business__average-rating-rate--rating">2</p>
-                      <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
-                    </div>
-                    <div className="admin-guestreview-business__average-rating-rate--bar">
-                      <div className="admin-guestreview-business__average-rating-rate--level" style={{ width: `${overallData.percentage_2_star}%` }}></div>
-                    </div>
-                  </div>
-                  <div className="admin-guestreview-business__average-rating-rate">
-                    <div className="admin-guestreview-business__average-rating-rate--number">
-                      <p className="admin-guestreview-business__average-rating-rate--rating">1</p>
-                      <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
-                    </div>
-                    <div className="admin-guestreview-business__average-rating-rate--bar">
-                      <div className="admin-guestreview-business__average-rating-rate--level" style={{ width: `${overallData.percentage_1_star}%` }}></div>
+                    <div className="admin-guestreview-business__overall-category-split">
+                      <div className="admin-guestreview-business__overall-category-chart">
+                        <div className="admin-guestreview-business__overall-category-chart--wrapper">
+                          <p className="admin-guestreview-business__overall-category-chart--desc">Comfort</p>
+                          <div className="admin-guestreview-business__overall-category-bar--wrapper">
+                            <div className="admin-guestreview-business__overall-category-rate">
+                              <div className="admin-guestreview-business__overall-category-rate-bar">
+                                <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `${overallData.average_comfortable / 5 * 100}%` }}></div>
+                              </div>
+                            </div>
+                            <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_comfortable}</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="admin-guestreview-business__overall-category-chart">
+                        <div className="admin-guestreview-business__overall-category-chart--wrapper">
+                          <p className="admin-guestreview-business__overall-category-chart--desc">Value for money</p>
+                          <div className="admin-guestreview-business__overall-category-bar--wrapper">
+                            <div className="admin-guestreview-business__overall-category-rate">
+                              <div className="admin-guestreview-business__overall-category-rate-bar">
+                                <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `${overallData.average_money / 5 * 100}%` }}></div>
+                              </div>
+                            </div>
+                            <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_money}</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="admin-guestreview-business__overall-category-chart">
+                        <div className="admin-guestreview-business__overall-category-chart--wrapper">
+                          <p className="admin-guestreview-business__overall-category-chart--desc">Facilities</p>
+                          <div className="admin-guestreview-business__overall-category-bar--wrapper">
+                            <div className="admin-guestreview-business__overall-category-rate">
+                              <div className="admin-guestreview-business__overall-category-rate-bar">
+                                <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `${overallData.average_facilities / 5 * 100}%` }}></div>
+                              </div>
+                            </div>
+                            <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_facilities}</p>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-              <div className="admin-guestreview-business__top-content-separator"></div>
-              <div className="admin-guestreview-business__overall-category">
-                <div className="admin-guestreview-business__overall-category--header">
-                  <p className="admin-guestreview-business__overall-category--header">Overall Category :</p>
-                  <div className="admin-guestreview-business__overall-category--desc">
-                    it is the most common aspect of any guest experience. They are rated by your guests and are independent of your overall review score
-                  </div>
-                </div>
-
-                <div className="admin-guestreview-business__overall-category-split--wrapper">
-                  <div className="admin-guestreview-business__overall-category-split">
-                    <div className="admin-guestreview-business__overall-category-chart">
-                      <div className="admin-guestreview-business__overall-category-chart--wrapper">
-                        <p className="admin-guestreview-business__overall-category-chart--desc">Location</p>
-                        <div className="admin-guestreview-business__overall-category-bar--wrapper">
-                          <div className="admin-guestreview-business__overall-category-rate">
-                            <div className="admin-guestreview-business__overall-category-rate-bar">
-                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `${overallData.average_location / 5 * 100}%` }}></div>
-                            </div>
-                          </div>
-                          <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_location}</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="admin-guestreview-business__overall-category-chart">
-                      <div className="admin-guestreview-business__overall-category-chart--wrapper">
-                        <p className="admin-guestreview-business__overall-category-chart--desc">Staff</p>
-                        <div className="admin-guestreview-business__overall-category-bar--wrapper">
-                          <div className="admin-guestreview-business__overall-category-rate">
-                            <div className="admin-guestreview-business__overall-category-rate-bar">
-                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `${overallData.average_staff / 5 * 100}%` }}></div>
-                            </div>
-                          </div>
-                          <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_staff}</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="admin-guestreview-business__overall-category-chart">
-                      <div className="admin-guestreview-business__overall-category-chart--wrapper">
-                        <p className="admin-guestreview-business__overall-category-chart--desc">Cleanliness</p>
-                        <div className="admin-guestreview-business__overall-category-bar--wrapper">
-                          <div className="admin-guestreview-business__overall-category-rate">
-                            <div className="admin-guestreview-business__overall-category-rate-bar">
-                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `${overallData.average_clean / 5 * 100}%` }}></div>
-                            </div>
-                          </div>
-                          <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_clean}</p>
-                        </div>
-                      </div>
+              <div className="admin-guestreview-business__banner-wrapper">
+                <div className="homepage__banner" >
+                  <div className="col-auto">
+                    <div className="icon">
+                      <SVGIcon src={Icons.Lamp} width={24} height={24} />
                     </div>
                   </div>
-                  <div className="admin-guestreview-business__overall-category-split">
-                    <div className="admin-guestreview-business__overall-category-chart">
-                      <div className="admin-guestreview-business__overall-category-chart--wrapper">
-                        <p className="admin-guestreview-business__overall-category-chart--desc">Comfort</p>
-                        <div className="admin-guestreview-business__overall-category-bar--wrapper">
-                          <div className="admin-guestreview-business__overall-category-rate">
-                            <div className="admin-guestreview-business__overall-category-rate-bar">
-                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `${overallData.average_comfortable / 5 * 100}%` }}></div>
-                            </div>
-                          </div>
-                          <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_comfortable}</p>
-                        </div>
-                      </div>
+                  <div className="col">
+                    <div className="details">
+                      <div className="fs-lg">Get deeper insights on the guest experience page to learn how to improve your review score</div>
                     </div>
-                    <div className="admin-guestreview-business__overall-category-chart">
-                      <div className="admin-guestreview-business__overall-category-chart--wrapper">
-                        <p className="admin-guestreview-business__overall-category-chart--desc">Value for money</p>
-                        <div className="admin-guestreview-business__overall-category-bar--wrapper">
-                          <div className="admin-guestreview-business__overall-category-rate">
-                            <div className="admin-guestreview-business__overall-category-rate-bar">
-                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `${overallData.average_money / 5 * 100}%` }}></div>
-                            </div>
-                          </div>
-                          <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_money}</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="admin-guestreview-business__overall-category-chart">
-                      <div className="admin-guestreview-business__overall-category-chart--wrapper">
-                        <p className="admin-guestreview-business__overall-category-chart--desc">Facilities</p>
-                        <div className="admin-guestreview-business__overall-category-bar--wrapper">
-                          <div className="admin-guestreview-business__overall-category-rate">
-                            <div className="admin-guestreview-business__overall-category-rate-bar">
-                              <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `${overallData.average_facilities / 5 * 100}%` }}></div>
-                            </div>
-                          </div>
-                          <p className="admin-guestreview-business__overall-category-rate--value">{overallData.average_facilities}</p>
-                        </div>
-                      </div>
-                    </div>
+                  </div>
+                  <div className="col-auto">
+                    <Link href="#" className="link-green-01 fs-lg">See Tips</Link>
                   </div>
                 </div>
               </div>
             </div>
-            <div className="admin-guestreview-business__banner-wrapper">
-              <div className="homepage__banner" >
-                <div className="col-auto">
-                  <div className="icon">
-                    <SVGIcon src={Icons.Lamp} width={24} height={24} />
-                  </div>
-                </div>
-                <div className="col">
-                  <div className="details">
-                    <div className="fs-lg">Get deeper insights on the guest experience page to learn how to improve your review score</div>
-                  </div>
-                </div>
-                <div className="col-auto">
-                  <Link href="#" className="link-green-01 fs-lg">See Tips</Link>
-                </div>
-              </div>
-            </div>
-          </div>
+          )}
+
 
           {/* REVIEW */}
 
@@ -487,133 +521,142 @@ export default function GuestReviewBusiness({ propertyHotel }) {
                 </div>
               </div>
 
-
               {
-                reviewData.map((review, index) => (
-                  <div className="admin-guestreview-business__guest-summary" key={index}>
-                    <div className="admin-guestreview-business__guest-summary-header">
-                      <div className="admin-guestreview-business__guest-summary-rating">
-                        <h5 className="admin-guestreview-business__guest-summary-rating--value">{review.star}</h5>
-                        <SVGIcon src={Icons.Star} width={20} height={20} />
-                      </div>
-                      <div className="admin-guestreview-business__guest-summary-header-separator"></div>
-                      <div className="admin-guestreview-business__guest-summary-desc--wrapper">
-                        <div className="admin-guestreview-business__guest-summary-desc">
-                          <p className="admin-guestreview-business__guest-summary-desc--customer">{review.fullname}</p>
-                          <p className="admin-guestreview-business__guest-summary-desc--id">Reservation ID : {review.id_hotel_booking}</p>
-                        </div>
-                        <div className="admin-guestreview-business__guest-summary-desc--date">
-                          {review.created_at && (
-                            new Date(review.created_at).toLocaleDateString('en-US', {
-                              day: 'numeric',
-                              month: 'short',
-                              year: 'numeric'
-                            })
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                    <div className="admin-guestreview-business__sidemenu-separator"></div>
-                    <div className="admin-guestreview-business__guest-summary-split--wrapper">
-                      <div className="admin-guestreview-business__guest-summary-split">
-                        <div className="admin-guestreview-business__guest-summary-chart">
-                          <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                            <p className="admin-guestreview-business__guest-summary-chart--desc">Location</p>
-                            <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                              <div className="admin-guestreview-business__guest-summary-rate">
-                                <div className="admin-guestreview-business__guest-summary-rate-bar">
-                                  <div
-                                    className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"
-                                    style={{ width: `${review.location / 5 * 100}%` }}
-                                  >
-                                  </div>
-                                </div>
-                              </div>
-                              <p className="admin-guestreview-business__guest-summary-rate--value">{review.location}</p>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="admin-guestreview-business__guest-summary-chart">
-                          <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                            <p className="admin-guestreview-business__guest-summary-chart--desc">Staff</p>
-                            <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                              <div className="admin-guestreview-business__guest-summary-rate">
-                                <div className="admin-guestreview-business__guest-summary-rate-bar">
-                                  <div
-                                    className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"
-                                    style={{ width: `${review.staff / 5 * 100}%` }}
-                                  >
-                                  </div>
-                                </div>
-                              </div>
-                              <p className="admin-guestreview-business__guest-summary-rate--value">{review.staff}</p>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="admin-guestreview-business__guest-summary-chart">
-                          <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                            <p className="admin-guestreview-business__guest-summary-chart--desc">Cleanliness</p>
-                            <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                              <div className="admin-guestreview-business__guest-summary-rate">
-                                <div className="admin-guestreview-business__guest-summary-rate-bar">
-                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width: `${review.clean / 5 * 100}%` }}></div>
-                                </div>
-                              </div>
-                              <p className="admin-guestreview-business__guest-summary-rate--value">{review.clean}</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="admin-guestreview-business__guest-summary-split">
-                        <div className="admin-guestreview-business__guest-summary-chart">
-                          <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                            <p className="admin-guestreview-business__guest-summary-chart--desc">Comfort</p>
-                            <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                              <div className="admin-guestreview-business__guest-summary-rate">
-                                <div className="admin-guestreview-business__guest-summary-rate-bar">
-                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width: `${review.comfortable / 5 * 100}%` }}></div>
-                                </div>
-                              </div>
-                              <p className="admin-guestreview-business__guest-summary-rate--value">{review.comfortable}</p>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="admin-guestreview-business__guest-summary-chart">
-                          <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                            <p className="admin-guestreview-business__guest-summary-chart--desc">Value for money</p>
-                            <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                              <div className="admin-guestreview-business__guest-summary-rate">
-                                <div className="admin-guestreview-business__guest-summary-rate-bar">
-                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width: `${review.money / 5 * 100}%` }}></div>
-                                </div>
-                              </div>
-                              <p className="admin-guestreview-business__guest-summary-rate--value">{review.money}</p>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="admin-guestreview-business__guest-summary-chart">
-                          <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                            <p className="admin-guestreview-business__guest-summary-chart--desc">Facilities</p>
-                            <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                              <div className="admin-guestreview-business__guest-summary-rate">
-                                <div className="admin-guestreview-business__guest-summary-rate-bar">
-                                  <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width: `${review.facilities / 5 * 100}%` }}></div>
-                                </div>
-                              </div>
-                              <p className="admin-guestreview-business__guest-summary-rate--value">{review.facilities}</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="admin-guestreview-business__guest-summary-comment">
-                      <p className="admin-guestreview-business__guest-summary-comment--value">{review.description}</p>
-                    </div>
+                isLoadingReview ? (
+                  <div className="admin-guestreview-business__guest-summary">
+                    Loading Data Review...
                   </div>
-                ))
+                ) : (
+                  !reviewData.length ? (
+                    <div className="admin-guestreview-business__guest-summary">
+                      Data not found
+                    </div>
+                  ) : (
+                    reviewData.map((review, index) => (
+                      <div className="admin-guestreview-business__guest-summary" key={index}>
+                        <div className="admin-guestreview-business__guest-summary-header">
+                          <div className="admin-guestreview-business__guest-summary-rating">
+                            <h5 className="admin-guestreview-business__guest-summary-rating--value">{review.star}</h5>
+                            <SVGIcon src={Icons.Star} width={20} height={20} />
+                          </div>
+                          <div className="admin-guestreview-business__guest-summary-header-separator"></div>
+                          <div className="admin-guestreview-business__guest-summary-desc--wrapper">
+                            <div className="admin-guestreview-business__guest-summary-desc">
+                              <p className="admin-guestreview-business__guest-summary-desc--customer">{review.fullname}</p>
+                              <p className="admin-guestreview-business__guest-summary-desc--id">Reservation ID : {review.id_hotel_booking}</p>
+                            </div>
+                            <div className="admin-guestreview-business__guest-summary-desc--date">
+                              {review.created_at && (
+                                new Date(review.created_at).toLocaleDateString('en-US', {
+                                  day: 'numeric',
+                                  month: 'short',
+                                  year: 'numeric'
+                                })
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="admin-guestreview-business__sidemenu-separator"></div>
+                        <div className="admin-guestreview-business__guest-summary-split--wrapper">
+                          <div className="admin-guestreview-business__guest-summary-split">
+                            <div className="admin-guestreview-business__guest-summary-chart">
+                              <div className="admin-guestreview-business__guest-summary-chart--wrapper">
+                                <p className="admin-guestreview-business__guest-summary-chart--desc">Location</p>
+                                <div className="admin-guestreview-business__guest-summary-bar--wrapper">
+                                  <div className="admin-guestreview-business__guest-summary-rate">
+                                    <div className="admin-guestreview-business__guest-summary-rate-bar">
+                                      <div
+                                        className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"
+                                        style={{ width: `${review.location / 5 * 100}%` }}
+                                      >
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <p className="admin-guestreview-business__guest-summary-rate--value">{review.location}</p>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="admin-guestreview-business__guest-summary-chart">
+                              <div className="admin-guestreview-business__guest-summary-chart--wrapper">
+                                <p className="admin-guestreview-business__guest-summary-chart--desc">Staff</p>
+                                <div className="admin-guestreview-business__guest-summary-bar--wrapper">
+                                  <div className="admin-guestreview-business__guest-summary-rate">
+                                    <div className="admin-guestreview-business__guest-summary-rate-bar">
+                                      <div
+                                        className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"
+                                        style={{ width: `${review.staff / 5 * 100}%` }}
+                                      >
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <p className="admin-guestreview-business__guest-summary-rate--value">{review.staff}</p>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="admin-guestreview-business__guest-summary-chart">
+                              <div className="admin-guestreview-business__guest-summary-chart--wrapper">
+                                <p className="admin-guestreview-business__guest-summary-chart--desc">Cleanliness</p>
+                                <div className="admin-guestreview-business__guest-summary-bar--wrapper">
+                                  <div className="admin-guestreview-business__guest-summary-rate">
+                                    <div className="admin-guestreview-business__guest-summary-rate-bar">
+                                      <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width: `${review.clean / 5 * 100}%` }}></div>
+                                    </div>
+                                  </div>
+                                  <p className="admin-guestreview-business__guest-summary-rate--value">{review.clean}</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="admin-guestreview-business__guest-summary-split">
+                            <div className="admin-guestreview-business__guest-summary-chart">
+                              <div className="admin-guestreview-business__guest-summary-chart--wrapper">
+                                <p className="admin-guestreview-business__guest-summary-chart--desc">Comfort</p>
+                                <div className="admin-guestreview-business__guest-summary-bar--wrapper">
+                                  <div className="admin-guestreview-business__guest-summary-rate">
+                                    <div className="admin-guestreview-business__guest-summary-rate-bar">
+                                      <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width: `${review.comfortable / 5 * 100}%` }}></div>
+                                    </div>
+                                  </div>
+                                  <p className="admin-guestreview-business__guest-summary-rate--value">{review.comfortable}</p>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="admin-guestreview-business__guest-summary-chart">
+                              <div className="admin-guestreview-business__guest-summary-chart--wrapper">
+                                <p className="admin-guestreview-business__guest-summary-chart--desc">Value for money</p>
+                                <div className="admin-guestreview-business__guest-summary-bar--wrapper">
+                                  <div className="admin-guestreview-business__guest-summary-rate">
+                                    <div className="admin-guestreview-business__guest-summary-rate-bar">
+                                      <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width: `${review.money / 5 * 100}%` }}></div>
+                                    </div>
+                                  </div>
+                                  <p className="admin-guestreview-business__guest-summary-rate--value">{review.money}</p>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="admin-guestreview-business__guest-summary-chart">
+                              <div className="admin-guestreview-business__guest-summary-chart--wrapper">
+                                <p className="admin-guestreview-business__guest-summary-chart--desc">Facilities</p>
+                                <div className="admin-guestreview-business__guest-summary-bar--wrapper">
+                                  <div className="admin-guestreview-business__guest-summary-rate">
+                                    <div className="admin-guestreview-business__guest-summary-rate-bar">
+                                      <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width: `${review.facilities / 5 * 100}%` }}></div>
+                                    </div>
+                                  </div>
+                                  <p className="admin-guestreview-business__guest-summary-rate--value">{review.facilities}</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="admin-guestreview-business__guest-summary-comment">
+                          <p className="admin-guestreview-business__guest-summary-comment--value">{review.description}</p>
+                        </div>
+                      </div>
+                    ))
+                  )
+                )
               }
-
-
 
             </div>
           </div>

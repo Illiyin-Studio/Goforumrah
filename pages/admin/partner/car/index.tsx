@@ -94,11 +94,11 @@ export default function PartnerCar() {
       ]);
 
       const updatedTabs = {
-        'All': dataAll.data.data,
-        "Need Review": dataNeedReview.data.data,
-        "Verified": dataVerified.data.data,
-        "Active": dataActive.data.data,
-        "Not Active": dataNotActive.data.data
+        'All': formatCarData(dataAll.data.data),
+        "Need Review": formatCarData(dataNeedReview.data.data),
+        "Verified": formatCarData(dataVerified.data.data),
+        "Active": formatCarData(dataActive.data.data),
+        "Not Active": formatCarData(dataNotActive.data.data)
       }
 
       // Calculate total pages for each tab and set them in state
@@ -125,6 +125,20 @@ export default function PartnerCar() {
       console.log(error);
     }
 
+  };
+
+  const formatCarData = (carData) => {
+    return carData.map((car, index) => ({
+      number: (currentPage - 1) * itemsPerPage + index + 1,
+      id_car_business: car.id_car_business,
+      company_detail: car.company_detail,
+      firstname: car.firstname,
+      car_location: car.car_location,
+      car_fleet: car.car_fleet,
+      status: car.status,
+      soft_delete: car.soft_delete,
+      last_active: car.last_active,
+    }));
   };
 
 
@@ -332,7 +346,7 @@ export default function PartnerCar() {
                       {!loading &&
                         tabs[selectedTab].length > 0 &&
                         tabs[selectedTab].map((car, index) => (
-                          <PartnerList {...car} no={index + 1} key={index} />
+                          <PartnerList {...car} key={index} />
                         ))}
                     </tbody>
                   </table>
@@ -712,6 +726,7 @@ const PartnerSummary = () => {
 };
 
 interface PartnerListProps {
+  number: number;
   id_car_business: number;
   company_detail: any;
   firstname: string;
@@ -721,10 +736,10 @@ interface PartnerListProps {
   status: number;
   soft_delete: number;
   linkURL: string;
-  no: number;
 }
 const PartnerList = (props: PartnerListProps) => {
   const {
+    number,
     id_car_business,
     company_detail,
     firstname,
@@ -733,8 +748,6 @@ const PartnerList = (props: PartnerListProps) => {
     status,
     soft_delete,
     last_active,
-    linkURL,
-    no,
   } = props;
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false);
 
@@ -743,7 +756,7 @@ const PartnerList = (props: PartnerListProps) => {
   const fleet = car_fleet?.length;
   return (
     <tr className="admin-partner__table-list">
-      <td>{no}</td>
+      <td>{number}</td>
       <td>{businessName}</td>
       <td>{firstname}</td>
       <td>

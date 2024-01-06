@@ -91,6 +91,10 @@
     &--grow {
       flex: 1 0 auto;
       padding-left: toRem(12);
+
+      @include media-breakpoint-down(lg) {
+        padding-left: 0;
+      }
     }
 
     &--active {

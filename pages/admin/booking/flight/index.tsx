@@ -104,6 +104,7 @@ export default function BookingHotel() {
             }).filter((value) => value))
 
             setData(bookings)
+            setDataShow(bookings.slice(0, 10))
 
             resolve(true)
           } catch (error) {
@@ -132,8 +133,17 @@ export default function BookingHotel() {
     return isFilteredTabs && isSearch
   })
 
+
+  const [dataShow, setDataShow] = useState<any[]>([])
   const pageCounts = Math.ceil(filteredData.length / itemsPerPage)
 
+  useEffect(() => {
+    const data = filteredData.slice(0, 10)
+
+    setDataShow(data)
+  }, [search])
+
+  console.log("show", dataShow);
 
 
 
@@ -191,7 +201,7 @@ export default function BookingHotel() {
               <div className="admin-booking-flight__content">
                 {loading ? (
                   <LoadingOverlay />
-                ) : (!filteredData.length ? (
+                ) : (!dataShow.length ? (
                   <div className="text-center">Sorry, there aren't any flights data.</div>
                 ) : (
                   <table className="admin-booking-flight__table">
@@ -208,7 +218,7 @@ export default function BookingHotel() {
                       </tr>
                     </thead>
                     <tbody>
-                      {filteredData.map((item, index) => {
+                      {dataShow.map((item, index) => {
                         const foundAirline = (airlines as any[]).find(
                           (airline: any) =>
                             airline.code ===
