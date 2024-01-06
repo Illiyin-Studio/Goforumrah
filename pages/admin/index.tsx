@@ -156,8 +156,8 @@ export default function Dashboard() {
 }
 
 const DashboardContent = () => {
-  const [earningBarOverview, setEarningBarOverview] = useState(null);
   const [bookingBarOverview, setBookingBarOverview] = useState(null);
+  const [earningBarOverview, setEarningBarOverview] = useState(null);
   const [bookingOverview, setBookingOverview] = useState(null);
   const tabs = {
     Hotel: 1,
@@ -175,8 +175,6 @@ const DashboardContent = () => {
   const [displayFilter, setDisplayFilter] = useState("This Year");
 
   useEffect(() => {
-    let earningOverviewData = {};
-    let bookingBarChart = [];
     const fetchDataBookingOverview = async () => {
       const { data, error, ok } = await callAPI(
         "/admin-dashboard/booking-overview",
@@ -190,45 +188,30 @@ const DashboardContent = () => {
       if (ok && data) {
         setBookingOverview(data);
 
-        // For earning overview
-
-        // Dummy data for earning overview
-        const dummyEarningChart = {
-          January: 805,
-          February: 980,
-          March: 912,
-          April: 1145,
-          Mei: 1200,
-          Juni: 1085
+        // for booking overview
+        const bookingBarChart = data.earning_overview
+        let labelOverview
+        let dataBarChart
+        if (filter === 4) {
+          labelOverview = Object.keys(bookingBarChart)
+          dataBarChart = Object.values(bookingBarChart)
+        }
+        if (filter === 3 || filter === 2) {
+          labelOverview = bookingBarChart.map(item => Object.keys(item)[0]);
+          dataBarChart = bookingBarChart.map(item => Object.values(item)[0]);
         }
 
-        // Dummy data for booking bar chart
-        const dummyBarChart = [
-          { "Jan": 100 },
-          { "Feb": 124 },
-          { "Mar": 110 },
-          { "Apr": 163 },
-        ];
+        const barDataOverview = getDataOverview(labelOverview, dataBarChart);
+        setBookingBarOverview(barDataOverview);
 
-
-        // If response ready
-        // earningOverviewData = data.earning_overview;
-
-        earningOverviewData = dummyEarningChart;
-        bookingBarChart = dummyBarChart
+        // for earning overview
+        const earningOverviewData = data.earning_bar_chart;
 
         const labels = Object.keys(earningOverviewData);
         const dataEarnings = Object.values(earningOverviewData);
         const getChart = getChartData(labels, dataEarnings);
         setEarningBarOverview(getChart);
 
-        // bookingBarChart = data.booking_bar_chart;
-        const labelOverview = bookingBarChart.map((obj) => Object.keys(obj)[0]);
-        const dataBarChart = bookingBarChart.map(
-          (obj) => Object.values(obj)[0]
-        );
-        const barDataOverview = getDataOverview(labelOverview, dataBarChart);
-        setBookingBarOverview(barDataOverview);
       }
     };
 
@@ -538,7 +521,7 @@ const DashboardContent = () => {
                     </div>
                     <div className="dashboard__summary-box-content">
                       <p className="dashboard__summary-box-data">
-                        $ {bookingOverview?.earning_summary || 'N/A'}
+                        $ {bookingOverview?.earning_summary || 0}
                       </p>
                       <div
                         className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.earning_summary_percentage >= 0
@@ -573,7 +556,7 @@ const DashboardContent = () => {
                     </div>
                     <div className="dashboard__summary-box-content">
                       <p className="dashboard__summary-box-data">
-                        {bookingOverview?.total_booking || 'N/A'}
+                        {bookingOverview?.total_booking || 0}
                       </p>
                       <div
                         className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.total_booking_percentage >= 0
@@ -608,18 +591,18 @@ const DashboardContent = () => {
                     </div>
                     <div className="dashboard__summary-box-content">
                       <p className="dashboard__summary-box-data">
-                        {bookingOverview?.active_partner || 'N/A'}
+                        {bookingOverview?.partner_active || 0}
                       </p>
                       <div
-                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.active_partner_percentage >= 0
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.partner_active_percentage >= 0
                           ? "--up"
                           : "--down"
                           }`}
                       >
-                        <p>{bookingOverview?.active_partner_percentage}%</p>
+                        <p>{bookingOverview?.partner_active_percentage}%</p>
                         <SVGIcon
                           src={
-                            bookingOverview?.active_partner_percentage >= 0
+                            bookingOverview?.partner_active_percentage >= 0
                               ? Icons.TrendUp
                               : Icons.TrendDown
                           }
@@ -727,18 +710,18 @@ const DashboardContent = () => {
                     </div>
                     <div className="dashboard__summary-box-content">
                       <p className="dashboard__summary-box-data">
-                        {bookingOverview?.active_partner || 'N/A'}
+                        {bookingOverview?.partner_active || 0}
                       </p>
                       <div
-                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.active_partner_percentage >= 0
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.partner_active_percentage >= 0
                           ? "--up"
                           : "--down"
                           }`}
                       >
-                        <p>{bookingOverview?.active_partner_percentage}%</p>
+                        <p>{bookingOverview?.partner_active_percentage}%</p>
                         <SVGIcon
                           src={
-                            bookingOverview?.active_partner_percentage >= 0
+                            bookingOverview?.partner_active_percentage >= 0
                               ? Icons.TrendUp
                               : Icons.TrendDown
                           }
@@ -771,7 +754,7 @@ const DashboardContent = () => {
                     </div>
                     <div className="dashboard__summary-box-content">
                       <p className="dashboard__summary-box-data">
-                        $ {bookingOverview?.earning_summary || 'N/A'}
+                        $ {bookingOverview?.earning_summary || 0}
                       </p>
                       <div
                         className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.earning_summary_percentage >= 0
@@ -806,7 +789,7 @@ const DashboardContent = () => {
                     </div>
                     <div className="dashboard__summary-box-content">
                       <p className="dashboard__summary-box-data">
-                        {bookingOverview?.total_booking || 'N/A'}
+                        {bookingOverview?.total_booking || 0}
                       </p>
                       <div
                         className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.total_booking_percentage >= 0
@@ -841,18 +824,18 @@ const DashboardContent = () => {
                     </div>
                     <div className="dashboard__summary-box-content">
                       <p className="dashboard__summary-box-data">
-                        {bookingOverview?.active_partner || 'N/A'}
+                        {bookingOverview?.partner_active || 0}
                       </p>
                       <div
-                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.active_partner_percentage >= 0
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.partner_active_percentage >= 0
                           ? "--up"
                           : "--down"
                           }`}
                       >
-                        <p>{bookingOverview?.active_partner_percentage}%</p>
+                        <p>{bookingOverview?.partner_active_percentage}%</p>
                         <SVGIcon
                           src={
-                            bookingOverview?.active_partner_percentage >= 0
+                            bookingOverview?.partner_active_percentage >= 0
                               ? Icons.TrendUp
                               : Icons.TrendDown
                           }
@@ -960,18 +943,18 @@ const DashboardContent = () => {
                     </div>
                     <div className="dashboard__summary-box-content">
                       <p className="dashboard__summary-box-data">
-                        {bookingOverview?.active_partner || 'N/A'}
+                        {bookingOverview?.partner_active || 0}
                       </p>
                       <div
-                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.active_partner_percentage >= 0
+                        className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingOverview?.partner_active_percentage >= 0
                           ? "--up"
                           : "--down"
                           }`}
                       >
-                        <p>{bookingOverview?.active_partner_percentage}%</p>
+                        <p>{bookingOverview?.partner_active_percentage}%</p>
                         <SVGIcon
                           src={
-                            bookingOverview?.active_partner_percentage >= 0
+                            bookingOverview?.partner_active_percentage >= 0
                               ? Icons.TrendUp
                               : Icons.TrendDown
                           }
