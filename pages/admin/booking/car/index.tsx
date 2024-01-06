@@ -38,6 +38,7 @@ export default function BookingHotel() {
       search: search,
       status: null,
       filter: filter,
+      sort: 'DESC',
       show_per_page: itemsPerPage
     };
 
@@ -45,6 +46,7 @@ export default function BookingHotel() {
       search: search,
       status: 1,
       filter: filter,
+      sort: 'DESC',
       show_per_page: itemsPerPage
     }
 
@@ -52,6 +54,7 @@ export default function BookingHotel() {
       search: search,
       status: 6,
       filter: filter,
+      sort: 'DESC',
       show_per_page: itemsPerPage
     }
 
@@ -59,6 +62,7 @@ export default function BookingHotel() {
       search: search,
       status: 4,
       filter: filter,
+      sort: 'DESC',
       show_per_page: itemsPerPage
     }
 
@@ -328,17 +332,17 @@ const BookingSummary = () => {
       <div className="admin-booking-car__summary-box">
         <div className="admin-booking-car__summary-row">
           <p className="admin-booking-car__summary-header-text">Revenue</p>
-          <SVGIcon src={Icons.Money} width={20} height={20} className="admin-booking-car__summary-header-icon"/>
+          <SVGIcon src={Icons.Money} width={20} height={20} className="admin-booking-car__summary-header-icon" />
         </div>
         <div className="admin-booking-car__summary-row">
           <p className="admin-booking-car__summary-content-value">
             $ {dataSummary?.total_revenue}
           </p>
-          <div className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${dataSummary?.percentage_total_revenue >= 0 ? "--success" : "--unsuccessfull" }`}>
+          <div className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${dataSummary?.percentage_total_revenue >= 0 ? "--success" : "--unsuccessfull"}`}>
             <p className="admin-booking-car__summary-content-recap--text">
               {dataSummary?.percentage_total_revenue ? parseFloat(dataSummary?.percentage_total_revenue.toFixed(2)) : 0}%
             </p>
-            <SVGIcon src={ dataSummary?.percentage_total_revenue >= 0 ? Icons.TrendUp : Icons.TrendDown } width={20} height={20} className={`${dataSummary?.percentage_total_revenue >= 0 ? "admin-booking-car__summary-header-icon" : "summary-header-icon--unsuccessfull" }`}/>
+            <SVGIcon src={dataSummary?.percentage_total_revenue >= 0 ? Icons.TrendUp : Icons.TrendDown} width={20} height={20} className={`${dataSummary?.percentage_total_revenue >= 0 ? "admin-booking-car__summary-header-icon" : "summary-header-icon--unsuccessfull"}`} />
           </div>
         </div>
       </div>
@@ -347,17 +351,17 @@ const BookingSummary = () => {
           <p className="admin-booking-car__summary-header-text">
             Total Booking
           </p>
-          <SVGIcon src={Icons.Book} width={20} height={20} className="admin-booking-car__summary-header-icon"/>
+          <SVGIcon src={Icons.Book} width={20} height={20} className="admin-booking-car__summary-header-icon" />
         </div>
         <div className="admin-booking-car__summary-row">
           <p className="admin-booking-car__summary-content-value">
             {dataSummary?.total_booking}
           </p>
-          <div className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${dataSummary?.percentage_total_booking >= 0 ? "--success" : "--unsuccessfull" }`}>
+          <div className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${dataSummary?.percentage_total_booking >= 0 ? "--success" : "--unsuccessfull"}`}>
             <p className="admin-booking-car__summary-content-recap--text">
               {dataSummary?.percentage_total_booking ? parseFloat(dataSummary?.percentage_total_booking.toFixed(2)) : 0}%
             </p>
-            <SVGIcon src={ dataSummary?.percentage_total_booking >= 0 ? Icons.TrendUp : Icons.TrendDown } width={20} height={20} className={`${dataSummary?.percentage_total_booking >= 0 ? "admin-booking-car__summary-header-icon" : "summary-header-icon--unsuccessfull" }`}/>
+            <SVGIcon src={dataSummary?.percentage_total_booking >= 0 ? Icons.TrendUp : Icons.TrendDown} width={20} height={20} className={`${dataSummary?.percentage_total_booking >= 0 ? "admin-booking-car__summary-header-icon" : "summary-header-icon--unsuccessfull"}`} />
           </div>
         </div>
       </div>
@@ -366,17 +370,17 @@ const BookingSummary = () => {
           <p className="admin-booking-car__summary-header-text">
             Booking Cancelled
           </p>
-          <SVGIcon src={Icons.BookingCancel} width={20} height={20} className="admin-booking-car__summary-header-icon"/>
+          <SVGIcon src={Icons.BookingCancel} width={20} height={20} className="admin-booking-car__summary-header-icon" />
         </div>
         <div className="admin-booking-car__summary-row">
           <p className="admin-booking-car__summary-content-value">
             {dataSummary?.booking_canceled}
           </p>
-          <div className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${dataSummary?.percentage_booking_canceled >= 0 ? "--success" : "--unsuccessfull" }`}>
+          <div className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${dataSummary?.percentage_booking_canceled >= 0 ? "--success" : "--unsuccessfull"}`}>
             <p className="admin-booking-car__summary-content-recap--text">
               {dataSummary?.percentage_booking_canceled ? parseFloat(dataSummary?.percentage_booking_canceled.toFixed(2)) : 0}%
             </p>
-            <SVGIcon src={ dataSummary?.percentage_booking_canceled >= 0 ? Icons.TrendUp : Icons.TrendDown } width={20} height={20} className={`${dataSummary?.percentage_booking_canceled >= 0 ? "admin-booking-car__summary-header-icon" : "summary-header-icon--unsuccessfull" }`}/>
+            <SVGIcon src={dataSummary?.percentage_booking_canceled >= 0 ? Icons.TrendUp : Icons.TrendDown} width={20} height={20} className={`${dataSummary?.percentage_booking_canceled >= 0 ? "admin-booking-car__summary-header-icon" : "summary-header-icon--unsuccessfull"}`} />
           </div>
         </div>
       </div>
@@ -385,17 +389,17 @@ const BookingSummary = () => {
           <p className="admin-booking-car__summary-header-text">
             Booking Complete
           </p>
-          <SVGIcon src={Icons.BookingComplete} width={20} height={20} className="admin-booking-car__summary-header-icon"/>
+          <SVGIcon src={Icons.BookingComplete} width={20} height={20} className="admin-booking-car__summary-header-icon" />
         </div>
         <div className="admin-booking-car__summary-row">
           <p className="admin-booking-car__summary-content-value">
             {dataSummary?.booking_complete}
           </p>
-          <div className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${dataSummary?.percentage_booking_complete >= 0 ? "--success" : "--unsuccessfull" }`}>
+          <div className={`admin-booking-car__summary-content-recap admin-booking-car__summary-content-recap${dataSummary?.percentage_booking_complete >= 0 ? "--success" : "--unsuccessfull"}`}>
             <p className="admin-booking-car__summary-content-recap--text">
               {dataSummary?.percentage_booking_complete ? parseFloat(dataSummary?.percentage_booking_complete.toFixed(2)) : 0}%
             </p>
-            <SVGIcon src={ dataSummary?.percentage_booking_complete >= 0 ? Icons.TrendUp : Icons.TrendDown } width={20} height={20} className={`${dataSummary?.percentage_booking_complete >= 0 ? "admin-booking-car__summary-header-icon" : "summary-header-icon--unsuccessfull" }`}/>
+            <SVGIcon src={dataSummary?.percentage_booking_complete >= 0 ? Icons.TrendUp : Icons.TrendDown} width={20} height={20} className={`${dataSummary?.percentage_booking_complete >= 0 ? "admin-booking-car__summary-header-icon" : "summary-header-icon--unsuccessfull"}`} />
           </div>
         </div>
       </div>

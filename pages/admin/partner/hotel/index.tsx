@@ -97,30 +97,35 @@ export default function PartnerHotel() {
       status: null,
       filter: filterPage,
       search: search,
+      sort: 'DESC',
       show_per_page: itemsPerPage
     };
     const payloadNeedReview = {
       status: 0,
       filter: filterPage,
       search: search,
+      sort: 'DESC',
       show_per_page: itemsPerPage
     };
     const payloadActive = {
       status: 1,
       filter: filterPage,
       search: search,
+      sort: 'DESC',
       show_per_page: itemsPerPage
     };
     const payloadNotActive = {
       status: 2,
       filter: filterPage,
       search: search,
+      sort: 'DESC',
       show_per_page: itemsPerPage
     };
     const payloadDeclined = {
       status: 3,
       filter: filterPage,
       search: search,
+      sort: 'DESC',
       show_per_page: itemsPerPage
     };
 
