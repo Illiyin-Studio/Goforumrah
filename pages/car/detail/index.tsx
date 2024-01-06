@@ -109,7 +109,7 @@ const CarBreadCrumb = (data: any) => {
       <p>/</p>
       <Link className="hotel-details__header-breadcrumb--link" href="#" onClick={() => window.history.back()}>Search Car</Link>
       <p>/</p>
-      <p className="hotel-details__header-breadcrumb--current">{data?.data?.car_brand} {data?.data?.edition}</p>
+      <p className="hotel-details__header-breadcrumb--current">{data?.data?.car_brand} {data?.data?.model} {data?.data?.edition}</p>
     </div>
   )
 }
@@ -275,7 +275,7 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout, han
     <div className="hotel-details__summary">
       <div className="hotel-details__summary-main">
         <div className="hotel-details__summary-item">
-          <h3>{data?.car_brand} {data?.edition}</h3>
+          <h3>{data?.car_brand} {data?.model} {data?.edition}</h3>
           <div className="hotel-details__summary-left-stars">
             <SVGIcon src={Icons.Star} width={32} height={32} color="#EECA32" />
             <SVGIcon src={Icons.Star} width={32} height={32} color="#EECA32" />

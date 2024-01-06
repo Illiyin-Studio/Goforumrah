@@ -4239,3 +4239,17 @@
     flex-wrap: nowrap;
   }
 }
+
+.admin-layout{
+  .admin-layout__content{
+    .admin-booking-car-details__container{
+      .admin-booking-car-details{
+        display: grid;
+        grid-template-columns: 1fr max-content;
+        @include media-breakpoint-down(lg) {
+          grid-template-columns: 1fr;
+        }
+      }
+    }
+  }
+}

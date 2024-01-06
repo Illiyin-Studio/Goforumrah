@@ -78,7 +78,7 @@ export default function Dashboard({ propertyHotel }) {
   const [departureDataLength, setDepartureDataLength] = useState()
   const [arrivalDataLength, setArrivalDataLength] = useState()
   const [stayoverDataLength, setStayoverDataLength] = useState()
-  const [filteredData, setFilteredData] = useState('This Month')
+  const [filteredData, setFilteredData] = useState('All Times')
 
   // console.log(propertyHotel)
   const lastIndex = propertyHotel.length - 1;
