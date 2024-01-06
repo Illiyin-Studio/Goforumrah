@@ -188,7 +188,7 @@ const DashboardContent = () => {
       if (ok && data) {
         setBookingOverview(data);
 
-        // for booking overview
+        // for booking overview bar
         const bookingBarChart = data.earning_overview
         let labelOverview
         let dataBarChart
@@ -204,7 +204,7 @@ const DashboardContent = () => {
         const barDataOverview = getDataOverview(labelOverview, dataBarChart);
         setBookingBarOverview(barDataOverview);
 
-        // for earning overview
+        // for earning overview bar
         const earningOverviewData = data.earning_bar_chart;
 
         const labels = Object.keys(earningOverviewData);
@@ -253,12 +253,7 @@ const DashboardContent = () => {
   };
 
   // Calculate Monthly Report
-  const [dataMonthly, setDataMonthly] = useState({
-    total_properties: 0,
-    new_booking: 0,
-    transaction: 0,
-    new_customer: 0,
-  });
+  const [dataMonthly, setDataMonthly] = useState<any>();
 
   const [selectedTabMonthly, setSelectedTabMonthly] = useState<String>(
     Object.keys(tabs)[0]
@@ -291,9 +286,6 @@ const DashboardContent = () => {
 
     getDataMonthly();
   }, [selectedTabMonthlyValue]);
-
-  const { total_properties, new_booking, new_customer, transaction } =
-    dataMonthly;
 
   const [dataMonthlyReport, setDataMonthlyReport] = useState({
     performance_score: 0,
@@ -1020,7 +1012,7 @@ const DashboardContent = () => {
                         Total Properties
                       </p>
                       <div className="dashboard__calculate-box-content">
-                        <p>{total_properties} Hotel</p>
+                        <p>{dataMonthly?.total_properties} Hotel</p>
                         <SVGIcon
                           className="dashboard__calculate-box-icon"
                           src={Icons.Hotel}
@@ -1032,7 +1024,7 @@ const DashboardContent = () => {
                     <div className="dashboard__calculate-box">
                       <p className="dashboard__calculate-title">Total Booking</p>
                       <div className="dashboard__calculate-box-content">
-                        <p>{new_booking}</p>
+                        <p>{dataMonthly?.booking}</p>
                         <SVGIcon
                           className="dashboard__calculate-box-icon"
                           src={Icons.Book}
@@ -1044,7 +1036,7 @@ const DashboardContent = () => {
                     <div className="dashboard__calculate-box">
                       <p className="dashboard__calculate-title">Total Partner</p>
                       <div className="dashboard__calculate-box-content">
-                        <p>{new_customer}</p>
+                        <p>{dataMonthly?.total_partner}</p>
                         <SVGIcon
                           className="dashboard__calculate-box-icon"
                           src={Icons.Group}
@@ -1056,7 +1048,7 @@ const DashboardContent = () => {
                     <div className="dashboard__calculate-box">
                       <p className="dashboard__calculate-title">Total Revenue</p>
                       <div className="dashboard__calculate-box-content">
-                        <p>{transaction}</p>
+                        <p>{dataMonthly?.transaction_revenue}</p>
                         <SVGIcon
                           className="dashboard__calculate-box-icon"
                           src={Icons.Money}
@@ -1136,7 +1128,7 @@ const DashboardContent = () => {
                         Total Units
                       </p>
                       <div className="dashboard__calculate-box-content">
-                        <p>203 Cars</p>
+                        <p>{dataMonthly?.total_properties}</p>
                         <SVGIcon
                           className="dashboard__calculate-box-icon"
                           src={Icons.Car}
@@ -1148,7 +1140,7 @@ const DashboardContent = () => {
                     <div className="dashboard__calculate-box">
                       <p className="dashboard__calculate-title">Total Booking</p>
                       <div className="dashboard__calculate-box-content">
-                        <p>899</p>
+                        <p>{dataMonthly?.booking}</p>
                         <SVGIcon
                           className="dashboard__calculate-box-icon"
                           src={Icons.Book}
@@ -1160,7 +1152,7 @@ const DashboardContent = () => {
                     <div className="dashboard__calculate-box">
                       <p className="dashboard__calculate-title">Total Partner</p>
                       <div className="dashboard__calculate-box-content">
-                        <p>1.1K</p>
+                        <p>{dataMonthly?.total_partner}</p>
                         <SVGIcon
                           className="dashboard__calculate-box-icon"
                           src={Icons.Group}
@@ -1174,7 +1166,7 @@ const DashboardContent = () => {
                         Total Revenue
                       </p>
                       <div className="dashboard__calculate-box-content">
-                        <p>20K</p>
+                        <p>{dataMonthly?.transaction_revenue}</p>
                         <SVGIcon
                           className="dashboard__calculate-box-icon"
                           src={Icons.Money}
@@ -1188,49 +1180,46 @@ const DashboardContent = () => {
 
                 {/* Tour is coming soon */}
                 {!loadingMonthly && selectedTabMonthly === "Tour" && (
-                  <div>
-                    Coming soon
-                  </div>
-                  // <>
-                  //   <div className="dashboard__calculate-box">
-                  //     <p className="dashboard__calculate-title">
-                  //       Total Package
-                  //     </p>
-                  //     <div className="dashboard__calculate-box-content">
-                  //       <p>203 Cars</p>
-                  //       <SVGIcon
-                  //         className="dashboard__calculate-box-icon"
-                  //         src={Icons.Car}
-                  //         width={24}
-                  //         height={24}
-                  //       />
-                  //     </div>
-                  //   </div>
-                  //   <div className="dashboard__calculate-box">
-                  //     <p className="dashboard__calculate-title">Total Booking</p>
-                  //     <div className="dashboard__calculate-box-content">
-                  //       <p>899</p>
-                  //       <SVGIcon
-                  //         className="dashboard__calculate-box-icon"
-                  //         src={Icons.Book}
-                  //         width={24}
-                  //         height={24}
-                  //       />
-                  //     </div>
-                  //   </div>
-                  //   <div className="dashboard__calculate-box">
-                  //     <p className="dashboard__calculate-title">Total Revenue</p>
-                  //     <div className="dashboard__calculate-box-content">
-                  //       <p>1100</p>
-                  //       <SVGIcon
-                  //         className="dashboard__calculate-box-icon"
-                  //         src={Icons.Money}
-                  //         width={24}
-                  //         height={24}
-                  //       />
-                  //     </div>
-                  //   </div>
-                  // </>
+                  <>
+                    <div className="dashboard__calculate-box">
+                      <p className="dashboard__calculate-title">
+                        Total Package
+                      </p>
+                      <div className="dashboard__calculate-box-content">
+                        <p>{dataMonthly?.total_properties}</p>
+                        <SVGIcon
+                          className="dashboard__calculate-box-icon"
+                          src={Icons.Car}
+                          width={24}
+                          height={24}
+                        />
+                      </div>
+                    </div>
+                    <div className="dashboard__calculate-box">
+                      <p className="dashboard__calculate-title">Total Booking</p>
+                      <div className="dashboard__calculate-box-content">
+                        <p>{dataMonthly?.booking}</p>
+                        <SVGIcon
+                          className="dashboard__calculate-box-icon"
+                          src={Icons.Book}
+                          width={24}
+                          height={24}
+                        />
+                      </div>
+                    </div>
+                    <div className="dashboard__calculate-box">
+                      <p className="dashboard__calculate-title">Total Revenue</p>
+                      <div className="dashboard__calculate-box-content">
+                        <p>{dataMonthly?.transaction_revenue}</p>
+                        <SVGIcon
+                          className="dashboard__calculate-box-icon"
+                          src={Icons.Money}
+                          width={24}
+                          height={24}
+                        />
+                      </div>
+                    </div>
+                  </>
                 )}
               </div>
             </div>
@@ -1334,7 +1323,7 @@ const DashboardContent = () => {
                         {very_poor_customer} User
                       </p>
                       <p className="dashboard__customer-desc-text dashboard__customer-desc-text--percentage">
-                        {very_good_customer_percentage}%
+                        {very_poor_customer_percentage}%
                       </p>
                     </div>
                   </div>
