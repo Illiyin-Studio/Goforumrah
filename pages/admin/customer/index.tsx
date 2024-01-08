@@ -465,13 +465,6 @@ const CustomerList = (props: CustomerListProps & { index: number }) => {
       <td>{customer_personal?.email || "NULLEMAIL"}</td>
       <td>
         <div className="admin-customer__table-list--icon">
-          <BlurPlaceholderImage
-            className="admin-business__card-header-info-image"
-            src={customer_personal?.profile_photo}
-            alt={Images.Placeholder}
-            width={24}
-            height={24}
-          />
           {customer_personal?.country || "NULLLOCATION"}
         </div>
       </td>
