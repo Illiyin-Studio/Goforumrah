@@ -156,6 +156,10 @@ export enum Icons {
   WifiHigh = "/images/icons/wifi_high_icon.svg",
   Youtube = "/images/icons/youtube_icon.svg",
   DashoardUserIcon = "/images/icons/dashboard_user_icon.svg",
+  IDFlag = "/images/icons/flags/ID.svg",
+  USFlag = "/images/icons/flags/US.svg",
+  SAFlag = "/images/icons/flags/SA.svg",
+  JPFlag = "/images/icons/flags/JP.svg",
 }
 
 export enum Images {

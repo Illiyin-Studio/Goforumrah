@@ -1,0 +1,16 @@
+.change-language__header-title {
+  font-size: toRem(20);
+}
+.change-language {
+  .change-language__box {
+    display: flex;
+    gap: toRem(24);
+    justify-content: space-between;
+    .change-language__item {
+        cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: toRem(4);
+    }
+  }
+}

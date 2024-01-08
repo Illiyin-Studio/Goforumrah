@@ -14,6 +14,7 @@ import { signOut, useSession } from 'next-auth/react';
 import AuthModal from '../modals/auth';
 import useFetch from '@/hooks/useFetch';
 import { callAPI } from '@/lib/axiosHelper';
+import ChangeLanguageModal from '../modals/changeLanguage';
 
 interface IProps {
   children?: React.ReactNode
@@ -98,8 +99,10 @@ const Navbar = (props: IProps) => {
             )}
 
             <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark' : ''}`}>
-              <SVGIcon src={Icons.Globe} height={24} width={24} />
-              <div>En</div>
+              <button type="button" className="btn text-white" data-bs-toggle="modal" data-bs-target="#change-language-modal" id='change-language-button'>
+                <SVGIcon src={Icons.Globe} height={24} width={24} />
+                <div>En</div>
+              </button>
             </div>
 
             {(showNotification && isNotAuthenticated) && (
@@ -189,6 +192,7 @@ const Navbar = (props: IProps) => {
             )}
 
             <AuthModal />
+            <ChangeLanguageModal />
           </div>
         </div>
       </div>
