@@ -115,7 +115,7 @@ const HeaderReservation = () => {
         <div className="container car-dashboard__content-header">
           <Link href={"/business/car"} className='car-dashboard__content-header car-dashboard__content-header--link'>
             <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
-            <h4 className='car-dashboard__content-title-heading'>All Reservation</h4>
+            <h4 className='car-dashboard__content-title-heading'>Dashboard</h4>
           </Link>
         </div>
       </div>
@@ -131,6 +131,7 @@ const ReservationContent = ({ dateSelect, handleNotPickup }) => {
   const [showFilterDropdown, setShowFilterDropdown] = useState(false);
   const [selectedDate, setSelectedDate] = useState('')
   const [dataReservation, setDataReservation] = useState([])
+
   const [loading, setLoading] = useState(false)
 
   useEffect(() => {
@@ -269,7 +270,7 @@ const ReservationContent = ({ dateSelect, handleNotPickup }) => {
                           <SVGIcon src={Icons.Compas} width={16} height={16} color='' />
                           <div className="car-reservation__caption-id--small">{reservation?.transmission}</div>
                         </div>
-                        <Link href="#" className="dashboard__data-link">See More</Link>
+                        <Link href={`/business/car/reservation/details?id_car_booking=${reservation?.id_car_booking}&id_customer=${reservation?.id_customer}`} className="dashboard__data-link">See More</Link>
                       </div>
                     </div>
                     <div className="car-reservation__car-list-wrapper car-reservation__car-list-wrapper--var">
