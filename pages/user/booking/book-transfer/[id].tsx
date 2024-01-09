@@ -164,13 +164,13 @@ const BookingCarDetails = (props) => {
               <p className="cancelation__card-title">Booking details</p>
               <div className="cancelation__car">
                 <div className="cancelation__car-summary">
-                  <BlurPlaceholderImage className="cancelation__car-summary-image" src={Images.Placeholder} alt="Hotel Preview" width={120} height={100} />
+                  <img className="cancelation__car-summary-image" src={ personalAndCarData?.carData[0]?.photo || Images.Placeholder } alt="" width={120} height={100} />
                   <div className="cancelation__car-summary-text">
                     <p className="cancelation__car-summary-name">
                       {personalAndCarData?.carData[0]?.car_brand} {personalAndCarData?.carData[0]?.edition}
                     </p>
                     <div className="cancelation__car-summary-brand">
-                      <img className="cancelation__car-summary-brand--image" src={ personalAndCarData?.carData[0]?.car_company?.profile_icon || Images.Placeholder} alt="Hotel Preview" width={24} height={24} />
+                      <img className="cancelation__car-summary-brand--image" src={ personalAndCarData?.carData[0]?.car_company?.profile_icon || Images.Placeholder} alt="" width={24} height={24} />
                       <p>{personalAndCarData?.carData[0]?.car_company?.name}</p>
                     </div>
                   </div>
