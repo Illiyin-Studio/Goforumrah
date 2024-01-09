@@ -271,6 +271,15 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout, han
     }
   };
 
+  const [showPriceDetail, setShowPriceDetail] = useState(false);
+
+  const handleSeePricingDetailsClick = (e) => {
+    e.preventDefault(); // Prevent the default behavior of the link
+    setShowPriceDetail(!showPriceDetail); // Toggle showPriceDetail
+  };
+
+  console.log("data : ", data);
+
   return (
     <div className="hotel-details__summary">
       <div className="hotel-details__summary-main">
@@ -452,10 +461,15 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout, han
           </div>
           <div className="hotel-details__sidecontent-details-separator"></div>
           <div className="hotel-details__sidecontent-price">
-            <p className="hotel-details__sidecontent-price-title">Total</p>
+            <p>Price</p>
+            <div className="hotel-details__sidecontent-price-column">
+              <p>${data?.price} /day</p>
+            </div>
+          </div>
+          <div className="hotel-details__sidecontent-price">
+            <p className="hotel-details__sidecontent-price-title">Total Price</p>
             <div className="hotel-details__sidecontent-price-column">
               <h5>$ {data?.book_details?.total_price}</h5>
-              <Link href="#" className="hotel-details__sidecontent-price-link">See pricing details</Link>
             </div>
           </div>
           <button className="btn btn-success" onClick={handleBookClick}>Book</button>
