@@ -51,7 +51,6 @@ export default function MyFleet() {
 
   }, [fleetList, id_car_business])
 
-  console.log(fleetList);
 
   const formatFleet = (fleetData) => {
     return fleetData.map((fleet, index) => ({
@@ -165,10 +164,10 @@ const HeaderMyFleet = () => {
             <h4 className='my-fleet__content-title-heading'>My Fleet</h4>
           </Link>
           <div>
-            <button className='my-fleet__content-header-button btn btn-success btn-md'>
+            <Link href={"/business/car/my-fleet/add"} className='my-fleet__content-header-button btn btn-success btn-md'>
               <SVGIcon src={Icons.Plus} width={24} height={24} />
               Add New
-            </button>
+            </Link>
           </div>
         </div>
       </div>
