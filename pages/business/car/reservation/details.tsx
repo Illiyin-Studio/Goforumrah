@@ -63,6 +63,8 @@ export default function CarReservationDetails() {
         getDetails()
     }, [id_car_business, details])
 
+    const seat = details?.car_facilities?.find(item => item.name_facility === 'Seat' && item.status === 1);
+    const door = details?.car_facilities?.find(item => item.name_facility === 'Doors' && item.status === 1);
 
     const getCountryFlagUrl = (countryCode) => {
         return `https://flagsapi.com/${countryCode}/flat/64.png`;
@@ -209,7 +211,7 @@ export default function CarReservationDetails() {
                                                 <div className="admin-reservation__title-content">Car Specs</div>
                                                 <div className="admin-reservation__info-content">
                                                     <SVGIcon src={Icons.Car} width={20} height={20} />
-                                                    <p className="admin-reservation__title-semibold">4 door, 4 Seats</p>
+                                                    <p className="admin-reservation__title-semibold">{door ? `${door.amount} ${door.name_facility}, ` : ''} {seat ? `${seat.amount} ${seat.name_facility}` : ''}</p>
                                                 </div>
                                             </div>
                                             <div className="admin-reservation__content-card">
@@ -224,22 +226,28 @@ export default function CarReservationDetails() {
                                     <div className="cancelation__car-facility mb-5">
                                         <p className="cancelation__car-facility fw-semibold">Fasilities</p>
                                         <div className="cancelation__car-facility-list">
-                                            <div className="cancelation__car-facility-item">
-                                                <SVGIcon src={Icons.Automatic} width={20} height={20} />
-                                                <p>Automatic</p>
-                                            </div>
-                                            <div className="cancelation__car-facility-item">
+                                            {details?.transmission &&
+                                                <div className="cancelation__car-facility-item">
+                                                    <SVGIcon src={Icons.Automatic} width={20} height={20} />
+                                                    <p>{details?.transmission}</p>
+                                                </div>
+                                            }
+                                            {/* <div className="cancelation__car-facility-item">
                                                 <SVGIcon src={Icons.Suitcase} width={20} height={20} />
                                                 <p>4 Small Bags</p>
-                                            </div>
-                                            <div className="cancelation__car-facility-item">
-                                                <SVGIcon src={Icons.GasPump} width={20} height={20} />
-                                                <p>Hydrogen</p>
-                                            </div>
-                                            <div className="cancelation__car-facility-item">
-                                                <SVGIcon src={Icons.AirConditioner} width={20} height={20} />
-                                                <p>Air Conditioning</p>
-                                            </div>
+                                            </div> */}
+                                            {details?.fuel_type &&
+                                                <div className="cancelation__car-facility-item">
+                                                    <SVGIcon src={Icons.GasPump} width={20} height={20} />
+                                                    <p>{details?.fuel_type}</p>
+                                                </div>
+                                            }
+                                            {details?.aircon === 1 &&
+                                                <div className="cancelation__car-facility-item">
+                                                    <SVGIcon src={Icons.AirConditioner} width={20} height={20} />
+                                                    <p>Air Conditioning</p>
+                                                </div>
+                                            }
 
                                         </div>
                                     </div>
