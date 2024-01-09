@@ -41,6 +41,14 @@ const ChangeLanguageModal = () => {
     }
   };
 
+  // set goog-te-gadget opacity to 0 to hide it
+  const hideGoogleTranslate = () => {
+    const googleTranslate = document.querySelector("#google_translate_element") as HTMLDivElement;
+    if (googleTranslate) {
+      googleTranslate.style.opacity = "0";
+    }
+  };
+
   useEffect(() => {
     const addScript = document.createElement("script");
     addScript.setAttribute(
@@ -49,19 +57,8 @@ const ChangeLanguageModal = () => {
     );
     document.body.appendChild(addScript);
     window.googleTranslateElementInit = googleTranslateElementInit;
-  }, []);
 
-  // set goog-te-gadget opacity to 0 to hide it
-  const hideGoogleTranslate = () => {
-    const googleTranslate = document.querySelector(".goog-te-gadget") as HTMLDivElement;
-    if (googleTranslate) {
-      googleTranslate.style.opacity = "0";
-    }
-  };
-
-  useEffect(() => {
     const modal = modalRef.current;
-
     const handleModalOpen = () => {
       // Run the hideGoogleTranslate function when the modal is open
       hideGoogleTranslate();
@@ -79,9 +76,6 @@ const ChangeLanguageModal = () => {
       }
     };
   }, []);
-
-
-
 
   return (
     <div ref={modalRef} className="modal change-language-modal fade pe-0" id="change-language-modal" aria-hidden="true" tabIndex={-1}>
