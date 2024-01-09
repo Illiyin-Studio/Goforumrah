@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import arrowLeft from 'assets/images/arrow_left_green.svg'
 import Layout from "@/components/layout";
-import Navbar from "@/components/layout/navbar";
+import Navbar from '@/components/business/car/navbar'
 import InnerLayout from "@/components/business/hotel/layout"
 import { Icons, Images } from "@/types/enums"
 import SVGIcon from "@/components/elements/icons"
@@ -118,7 +118,7 @@ export default function CarReservationDetails() {
     return (
         <Layout>
             <div className="sticky-top">
-                {/* <Navbar lightMode={true} showNotification={true} loggedIn={true} /> */}
+                <Navbar showHelp={true} lightMode={true} showNotification={true} loggedIn={true} />
                 <HeaderReservation />
             </div>
 
@@ -299,7 +299,7 @@ const HeaderReservation = () => {
                 <div className="container car-dashboard__content-header">
                     <Link href={"/business/car/reservation"} className='car-dashboard__content-header car-dashboard__content-header--link'>
                         <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
-                        <h4 className='car-dashboard__content-title-heading'>All Reservation</h4>
+                        <h4 className='car-dashboard__content-title-heading'>Reservation Details</h4>
                     </Link>
                 </div>
             </div>

@@ -43,7 +43,7 @@ const ContentManagement = () => {
   return (
     <div className="add-location__content-tabel">
       <p className='add-location__tabel-text'>You have : <span>2 Locations</span></p>
-      <button className='btn btn-success add-location__tabel-button'>Add new location</button>
+      <Link href={'/business/car/location/add'} className='btn btn-success add-location__tabel-button'>Add new location</Link>
     </div>
   )
 }

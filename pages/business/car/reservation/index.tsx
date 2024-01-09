@@ -115,7 +115,7 @@ const HeaderReservation = () => {
         <div className="container car-dashboard__content-header">
           <Link href={"/business/car"} className='car-dashboard__content-header car-dashboard__content-header--link'>
             <BlurPlaceholderImage className='' alt='image' src={arrowLeft} width={24} height={24} />
-            <h4 className='car-dashboard__content-title-heading'>Dashboard</h4>
+            <h4 className='car-dashboard__content-title-heading'>All Reservation</h4>
           </Link>
         </div>
       </div>
