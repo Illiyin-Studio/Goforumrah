@@ -18,60 +18,6 @@ import LoadingOverlay from "@/components/loadingOverlay"
 
 ChartJS.register(ArcElement, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Filler, Legend);
 
-export const options = {
-  elements: {
-    bar: {
-      borderRadius: 30,
-      borderSkipped: false,
-      barPercentage: 0.1
-    }
-  },
-  responsive: true,
-  scales: {
-    x: {
-      grid: {
-        display: false
-      }
-    },
-    y: {
-      ticks: {
-        stepSize: 100
-      }
-    }
-  },
-  plugins: {
-    legend: { display: false },
-    title: { display: false },
-    tooltip: { enabled: false },
-  }
-};
-
-const labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-export const dataOverview = {
-  labels,
-  datasets: [
-    {
-      label: "Earnings",
-      data: [180, 350, 340, 240, 100, 250, 50, 290, 310, 190, 110, 290],
-      backgroundColor: "#1CB78D",
-      barThickness: 6
-    },
-    {
-      label: "Booking",
-      data: [100, 310, 240, 140, 370, 120, 220, 350, 160, 180, 330, 70],
-      backgroundColor: "#8DDBC6",
-      barThickness: 6
-    },
-    {
-      label: "User",
-      data: [50, 220, 340, 160, 230, 370, 190, 140, 330, 270, 210, 150],
-      backgroundColor: "#E8F8F4",
-      barThickness: 6
-    }
-  ]
-};
-
 const PartnerCarDetail = (props) => {
   const router = useRouter()
   const { id } = router.query;
@@ -111,7 +57,7 @@ const PartnerCarDetail = (props) => {
     return <div>Error Fetching Data</div>;
   }
 
-  console.log("data : ", carData)
+  // console.log("data : ", carData)
 
   return (
     <Layout>
@@ -201,7 +147,7 @@ const PartnerCarDetailContent = (props: CarProps) => {
         </div>
         {(selectedTab === 'Overview') && (
           <div className="admin-partner__detail-content__tab-content">
-            <CarDetailsOverview />
+            <CarDetailsOverview carData={data} />
             <CarBookingOverview />
           </div>
         )}
@@ -279,8 +225,164 @@ const PartnerCarDetailContent = (props: CarProps) => {
   )
 }
 
-const CarDetailsOverview = () => {
+const CarDetailsOverview = (props) => {
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
+  const [selectedFilter, setSelectedFilter] = useState(2); // Default filter: this month
+  const {carData} = props
+  // console.log("carData CarDetailsOverview :", carData)
+  const id_car_business = carData?.car?.id_car_business
+
+  //Retrive Data from API
+  const [overviewRevenue, setOverviewRevenue] = useState(null);
+  const [overviewRevenueLoading, setOverviewRevenueLoading] = useState(true);
+  const [overviewRevenueError, setOverviewRevenueError] = useState(null);
+  
+  const options = {
+    elements: {
+      bar: {
+        borderRadius: 30,
+        borderSkipped: false,
+        barPercentage: 0.1
+      }
+    },
+    responsive: true,
+    scales: {
+      x: {
+        grid: {
+          display: false
+        }
+      },
+      y: {
+        ticks: {
+          stepSize: 100
+        }
+      }
+    },
+    plugins: {
+      legend: { display: false },
+      title: { display: false },
+      tooltip: { enabled: false },
+    }
+  };
+
+  // Initial labels and data for the chart
+  const [chartData, setChartData] = useState({
+    labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    datasets: [
+      {
+        label: "Earnings",
+        data: [180, 350, 340, 240, 100, 250, 50, 290, 310, 190, 110, 290],
+        backgroundColor: "#1CB78D",
+        barThickness: 6
+      },
+      {
+        label: "Booking",
+        data: [100, 310, 240, 140, 370, 120, 220, 350, 160, 180, 330, 70],
+        backgroundColor: "#8DDBC6",
+        barThickness: 6
+      }
+    ],
+  });
+
+  const payload = {
+    id_car_business: id_car_business,
+    filter: selectedFilter //filter (1 = this week, 2 = this month, 3 = this year) default = 2.
+  };
+
+  useEffect(() => {
+    if (!id_car_business) return
+    // Check if personalData or OverviewRevenue is already available
+    if (overviewRevenue) return;
+
+    const fetchOverviewRevenue = async () => {
+      try {
+        const { status, data, ok, error } = await callAPI('/admin-car-business/overview-revenue', 'POST', payload, true);
+
+        // Update chart data based on fetched data
+        const updatedChartData = {
+          labels: data.map((item) => item.label), // Update labels based on fetched data
+          datasets: [
+            {
+              label: "Earnings",
+              data: data.map((item) => item.revenue), // Update data based on fetched data
+              backgroundColor: "#1CB78D",
+              barThickness: 6,
+            },
+            {
+              label: "Booking",
+              data: data.map((item) => item.revenue), // Update data based on fetched data
+              backgroundColor: "#8DDBC6",
+              barThickness: 6,
+            },
+          ],
+        };
+
+        setChartData(updatedChartData);
+        setOverviewRevenue(data);
+        setOverviewRevenueLoading(false);
+      } catch (error) {
+        setOverviewRevenueError(error);
+        setOverviewRevenueLoading(false);
+      }
+    };
+
+    fetchOverviewRevenue();
+  }, [id_car_business]);
+
+
+  if (overviewRevenueLoading) {
+    return <LoadingOverlay />;
+  }
+
+  if (overviewRevenueError) {
+    return <div>Error Fetching Data</div>;
+  }
+
+
+  const handleFilterChange = (filterValue) => {
+    setSelectedFilter(filterValue);
+
+    // Refetch data with the new filter value
+    const newPayload = {
+      id_car_business: id_car_business,
+      filter: filterValue,
+    };
+
+    const fetchOverviewRevenue = async () => {
+      try {
+        const { status, data, ok, error } = await callAPI('/admin-car-business/overview-revenue', 'POST', newPayload, true);
+
+        // Update chart data based on fetched data
+        const updatedChartData = {
+          labels: data.map((item) => item.label), // Update labels based on fetched data
+          datasets: [
+            {
+              label: "Earnings",
+              data: data.map((item) => item.revenue), // Update data based on fetched data
+              backgroundColor: "#1CB78D",
+              barThickness: 6,
+            },
+            {
+              label: "Booking",
+              data: data.map((item) => item.booking), // Update data based on fetched data
+              backgroundColor: "#8DDBC6",
+              barThickness: 6,
+            },
+          ],
+        };
+
+        setChartData(updatedChartData);
+        setOverviewRevenue(data);
+        setOverviewRevenueLoading(false);
+      } catch (error) {
+        setOverviewRevenueError(error);
+        setOverviewRevenueLoading(false);
+      }
+    };
+
+    fetchOverviewRevenue();
+  };
+
   return (
     <div className="hotel-details__information admin-partner__detail-content__inner">
       <div className="hotel-details__information-header">
@@ -288,25 +390,31 @@ const CarDetailsOverview = () => {
         <div className="custom-dropdown">
           <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
             <SVGIcon src={Icons.Filter} width={20} height={20} />
-            <div style={{ whiteSpace: "nowrap" }}>This Month</div>
+            <div style={{ whiteSpace: "nowrap" }}>
+              {selectedFilter === 1
+                ? 'This Week'
+                : selectedFilter === 2
+                  ? 'This Month'
+                  : 'This Year'}
+            </div>
             <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
           </div>
           <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-partner__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
             <div className="custom-dropdown-menu__options">
-              <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                Today
-              </Link>
-              <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+              <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly" onClick={() => handleFilterChange(1)}>
                 This Week
               </Link>
-              <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+              <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly" onClick={() => handleFilterChange(2)}>
                 This Month
+              </Link>
+              <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly" onClick={() => handleFilterChange(3)}>
+                This Year
               </Link>
             </div>
           </DropdownMenu>
         </div>
       </div>
-      <Bar options={options} data={dataOverview} />
+      <Bar options={options} data={chartData} />
     </div>
   )
 }

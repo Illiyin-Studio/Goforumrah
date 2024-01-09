@@ -310,7 +310,7 @@ const HotelDetailsDescription = (props: HotelDataProps) => {
 
   const payload = {
     id_hotel: id_hotel,
-    filter: 2 //filter (1 = this week, 2 = this month, 3 = this year) default = 2.
+    filter: selectedFilter //filter (1 = this week, 2 = this month, 3 = this year) default = 2.
   };
 
 
@@ -407,6 +407,9 @@ const HotelDetailsDescription = (props: HotelDataProps) => {
 
     fetchOverviewRevenue();
   };
+
+  console.log("chartData", chartData)
+  console.log("overviewRevenue", overviewRevenue)
   return (
     <div className="hotel-details__information admin-partner__detail-content__inner">
       <div className="hotel-details__information-header">
