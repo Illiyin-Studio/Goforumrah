@@ -43,6 +43,13 @@ export default function BookingHotelDetails() {
         }
         if (ok && data) {
           setBookingDetail(data);
+          if (data.booking_details.status === 6) {
+            setIsComplete(true);
+          } else if (data.booking_details.status === 5) {
+            setIsSuspended(true);
+          } else if (data.booking_details.status === 4) {
+            setIsCanceled(true);
+          }
         }
       } catch (error) {
         console.log("Error Fetching Data");
@@ -71,6 +78,8 @@ export default function BookingHotelDetails() {
       console.log(data);
     }
   };
+
+  console.log("booking_details : ", booking_details);
 
   return (
     <Layout>
@@ -120,23 +129,9 @@ export default function BookingHotelDetails() {
   );
 }
 
-const HotelBookingDetails = ({
-  bookingDetails,
-}: {
-  bookingDetails: {
-    id_hotel_booking: number;
-    id_customer: number;
-    id_hotel_business: number;
-    hotel_name: string;
-    profile_icon: string;
-    checkin: string;
-    checkout: string;
-    street_address: string;
-    note: string;
-    price_amount: number;
-    total_room: string;
-  };
-}) => {
+const HotelBookingDetails = (props) => {
+  const bookingDetails = props.bookingDetails;
+
   const {
     id_hotel_booking,
     id_customer,
@@ -148,8 +143,11 @@ const HotelBookingDetails = ({
     street_address,
     note,
     price_amount,
-    total_room,
+    room_number,
+    hotel_photo,
   } = bookingDetails;
+
+  console.log("bookingDetails on component : ", bookingDetails);
 
   const originalCheckin = checkin;
   const dateCheckinObj = moment(originalCheckin);
@@ -162,18 +160,13 @@ const HotelBookingDetails = ({
   const timeCheckout = dateCheckoutObj.format("HH:mm");
 
   const duration = moment(checkout).diff(moment(checkin), "days");
+  console.log("bookingDetails:", bookingDetails);
 
   return (
     <div className="admin-booking-hotel-details__content-wrapper">
       <div className="admin-booking-hotel-details__content">
         <div className="admin-booking-hotel-details__content-top">
-          <BlurPlaceholderImage
-            className="admin-booking-hotel-details__content-top-image"
-            src={profile_icon || Images.Placeholder}
-            alt="Review Image"
-            width={191}
-            height={160}
-          />
+          <img className="admin-booking-hotel-details__content-top-image" src={bookingDetails?.hotel_photo?.[0]?.photo} alt="Review Image" width={191} height={160} />
           <div className="admin-booking-hotel-details__content-top-wrapper">
             <div className="admin-booking-hotel-details__content-top-header">
               <div className="admin-booking-hotel-details__content-top-header-value">
@@ -208,17 +201,19 @@ const HotelBookingDetails = ({
                   </p>
                 </div>
               </div>
-              <div className="admin-booking-hotel-details__content-top-desc-item">
+              {/* For room number. waiting backend flow */}
+              {/* <div className="admin-booking-hotel-details__content-top-desc-item">
                 <p className="admin-booking-hotel-details__content-top-desc-item">
                   Room
                 </p>
                 <div className="admin-booking-hotel-details__content-top-desc-info">
                   <SVGIcon src={Icons.Calendar} width={20} height={20} />
                   <p className="admin-booking-hotel-details__content-top-desc-info">
-                    {total_room} Room
+                    Room {room_number}
                   </p>
                 </div>
-              </div>
+              </div> */}
+
               {/* <div className="admin-booking-hotel-details__content-top-desc-item">
                 <p className="admin-booking-hotel-details__content-top-desc-item">
                   Guest
@@ -391,7 +386,13 @@ const BookingHotelDetailsSummary = ({
           </a>
         </div>
         <div className="admin-booking-hotel-details__summary-content">
-          <div className="admin-booking-hotel-details__summary-content-rounded"></div>
+          <div className="admin-booking-hotel-details__summary-content-rounded">
+            {profile_photo ? (
+              <img src={profile_photo} alt="Profile" className="img" height={64} width={64} />
+            ) : (
+              <SVGIcon src={Icons.User} height={40} width={40} className="admin-booking-hotel-details__summary-content-rounded-content admin-booking-hotel-details__summary-content-rounded--icon" />
+            )}
+          </div>
           <div className="admin-booking-hotel-details__summary-content-wrapper">
             <p className="admin-booking-hotel-details__summary-content-desc admin-booking-hotel-details__summary-content-desc--value">
               {fullname}
@@ -413,7 +414,9 @@ const BookingHotelDetailsSummary = ({
           </a>
         </div>
         <div className="admin-booking-hotel-details__summary-content">
-          <div className="admin-booking-hotel-details__summary-content-rounded"></div>
+          <div className="admin-booking-hotel-details__summary-content-rounded">
+            <SVGIcon src={Icons.User} height={40} width={40} className="admin-booking-hotel-details__summary-content-rounded-content admin-booking-hotel-details__summary-content-rounded--icon" />
+          </div>
           <div className="admin-booking-hotel-details__summary-content-wrapper">
             <p className="admin-booking-hotel-details__summary-content-desc admin-booking-hotel-details__summary-content-desc--value">
               {hotelUsername}

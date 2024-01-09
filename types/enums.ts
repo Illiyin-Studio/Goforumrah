@@ -160,6 +160,7 @@ export enum Icons {
   USFlag = "/images/icons/flags/US.svg",
   SAFlag = "/images/icons/flags/SA.svg",
   JPFlag = "/images/icons/flags/JP.svg",
+  GEFlag = "/images/icons/flags/DE.svg",
 }
 
 export enum Images {

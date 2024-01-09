@@ -10,10 +10,12 @@ import { useReactToPrint } from 'react-to-print';
 
 interface IProps {
   data: any;
-  bookingDetailData: any;
-  bookingPaymentData: any;
+  bookingDetailData?: any;
+  bookingPaymentData?: any;
 }
 const BookingConfirmation = (props: IProps) => {
+  const data = props;
+  // console.log("data BookingConfrimation / Completed index : ", data)
 
   const pageStyle = `
     @page {
@@ -44,22 +46,16 @@ const BookingConfirmation = (props: IProps) => {
   const componentRef = useRef();
   const handlePrint = useReactToPrint({
     content: () => componentRef.current,
-    documentTitle: `${props?.bookingDetailData?.fullname}-${props?.bookingDetailData?.id_hotel_booking}-${props?.data?.property_name} [${props?.data?.id_hotel}]`,
+    documentTitle: `${data?.data?.fullname}-${data?.data?.id_hotel_booking}-${data?.data?.property_name} [${data?.data?.id_hotel}]`,
     pageStyle
   });
 
   const paymentRef = useRef();
   const handlePaymentPrint = useReactToPrint({
     content: () => paymentRef.current,
-    documentTitle: `${props?.bookingDetailData?.fullname}-${props?.bookingDetailData?.id_hotel_booking}-${props?.data?.property_name} [${props?.data?.id_hotel}]`,
+    documentTitle: `${data?.data?.fullname}-${data?.data?.id_hotel_booking}-${data?.data?.property_name} [${data?.data?.id_hotel}]`,
     pageStyle
   });
-
-  // console.log('Booking Confrimation Page - Data :   ', props?.data);
-  // console.log('Booking Confrimation Page - Detail :   ', props?.bookingDetailData);
-  // console.log('Booking Confrimation Page - Payment :   ', props?.bookingPaymentData);
-
-  // console.log(props)
 
   // console.log(facilitiesObj)
   
@@ -69,9 +65,9 @@ const BookingConfirmation = (props: IProps) => {
   // }))
   // console.log(props.data.hotel_policies.cancellation_day);
   
-  const facilitiesObj = props?.data?.hotel_facilities;
+  const facilitiesObj = data?.data?.hotel_facilities;
 
-  const starRating = props.data.star_rating;
+  const starRating = data?.data?.hotel?.star_rating;
   const stars = [];
   for (let i = 1; i <= 5; i++) {
     const starColor = starRating >= i ? "#EECA32" : "#D9E0E4";
@@ -92,7 +88,7 @@ const BookingConfirmation = (props: IProps) => {
                 <SVGIcon src={Icons.CheckRounded} width={48} height={48} />
               </div>
               <div className="booking-hotel__confirmation-top-title">
-                <p className="booking-hotel__confirmation-top-title--name">Thanks, John!</p>
+                <p className="booking-hotel__confirmation-top-title--name">Thanks, {data?.data?.fullname}!</p>
                 <h4>Your booking is confirmed.</h4>
               </div>
             </div>
@@ -111,18 +107,18 @@ const BookingConfirmation = (props: IProps) => {
                   <div className='booking-hotel__invoice-top-header'>
                     <div className='booking-hotel__invoice-top-header booking-hotel__invoice-top-header--booking'>
                       <span className='booking-hotel__invoice-top-header-label'>Booking ID</span>
-                      <div className='booking-hotel__invoice-top-header-value'>{props.bookingDetailData.id_hotel_booking}</div>
+                      <div className='booking-hotel__invoice-top-header-value'>{data?.data?.id_hotel_booking}</div>
                     </div>
                     <div className="booking-hotel__confirmation-separator"></div>
                     <div className='booking-hotel__invoice-top-header booking-hotel__invoice-top-header--hotel'>
                       <span className='booking-hotel__invoice-top-header-label'>Hotel ID</span>
-                      <div className='booking-hotel__invoice-top-header-value'>{props.data.id_hotel}</div>
+                      <div className='booking-hotel__invoice-top-header-value'>{data?.data?.id_hotel}</div>
                     </div>
                   </div>
                   <div className="booking-hotel__invoice-top-header">
                     <div className="booking-hotel__invoice-top-header">
                       <h4 className='booking-hotel__invoice-top-header--title'>
-                        {props.data.property_name}
+                        {data?.data?.hotel?.property_name}
                       </h4>
                       <div className="booking-hotel__invoice-top-header-star">
                         {stars}
@@ -130,16 +126,16 @@ const BookingConfirmation = (props: IProps) => {
                     </div>
                     <span className='booking-hotel__invoice-top-header-address'>
                       <SVGIcon src={Icons.MapPin} width={24} height={24} />
-                      {props.data.street_address}
+                      {data?.data?.street_address}
                     </span>
                     <div className="booking-hotel__invoice-top-header-checkin">
                       <div className='booking-hotel__invoice-top-header-checkin--wrap'>
                         <span className='booking-hotel__invoice-top-header-checkin'>Check-in</span>
-                        <span className='booking-hotel__invoice-top-header-checkin booking-hotel__invoice-top-header-checkin--date'>{new Date(props.data.checkin).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                        <span className='booking-hotel__invoice-top-header-checkin booking-hotel__invoice-top-header-checkin--date'>{new Date(data?.data?.checkin).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span>
                       </div>
                       <div className='booking-hotel__invoice-top-header-checkin--wrap'>
                         <span>Check-out</span>
-                        <span className='booking-hotel__invoice-top-header-checkin--date'>{new Date(props.data.checkout).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                        <span className='booking-hotel__invoice-top-header-checkin--date'>{new Date(data?.data?.checkout).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span>
                       </div>
                     </div>
                   </div>
@@ -163,11 +159,11 @@ const BookingConfirmation = (props: IProps) => {
                       <tbody>
                         <tr>
                           <td>1</td>
-                          <td className='booking-hotel__invoice-booking-important'>{props.bookingDetailData.fullname}</td>
-                          <td>{props.bookingDetailData.email}</td>
-                          <td className='booking-hotel__invoice-booking-important'>{props.data.hotel_layout[0].room_type}</td>
-                          <td>{props.data.hotel_layout[0].guest_count}</td>
-                          <td>${props.bookingDetailData.price_amount}</td>
+                          <td className='booking-hotel__invoice-booking-important'>{data?.data?.fullname}</td>
+                          <td>{data?.data?.email}</td>
+                          <td className='booking-hotel__invoice-booking-important'>{data?.data?.hotel_layout?.room_type}</td>
+                          <td>{data?.data?.hotel_layout?.guest_count}</td>
+                          <td>${data?.data?.price_amount}</td>
                         </tr>
                       </tbody>
                     </table>
@@ -179,15 +175,15 @@ const BookingConfirmation = (props: IProps) => {
                       <h4 className='booking-hotel__invoice-header-title'><i>Facilities</i></h4>
                     </div>
                     {/* <h4 className='booking-hotel__invoice-top-header-title'><i>Facilities</i></h4> */}
-                    {props.data?.hotel_facilities ? (
-                      Object.entries(props.data.hotel_facilities)
+                    {data?.data?.hotel?.hotel_facilities ? (
+                      Object.entries(data?.data?.hotel?.hotel_facilities)
                         .filter(([key, value]) => key !== 'breakfast_price') // Filter breakfast_price
                         .map(([key, value], index) => (
                           <div key={index}>
                             {typeof value === 'string' && key !== 'breakfast_price' ? (
                               <ul>
                                 <li style={{ fontSize: '16px', fontWeight: '500' }}>
-                                  {key === 'breakfast' ? `${value} (${props.data?.hotel_facilities?.breakfast_price})` : value}
+                                  {key === 'breakfast' ? `${value} (${data?.data?.hotel?.hotel_facilities?.breakfast_price})` : value}
                                 </li>
                               </ul>
                             ) : (
@@ -205,45 +201,45 @@ const BookingConfirmation = (props: IProps) => {
                     </div>
                     {/* <h4 className='booking-hotel__invoice-top-header-title'><i>Hotel Cancellation Policies</i></h4> */}
                     <div className="booking-hotel__invoice-includes-wrapper">
-                      {props.data?.hotel_policies ? (
+                      {data?.data?.hotel_policies ? (
                         <>
                           <div>
                             <ul>
-                              <li style={{ fontSize: '16px', fontWeight: '500' }}>Cancelation Day : {props.data?.hotel_policies?.cancellation_day} Days</li>
+                              <li style={{ fontSize: '16px', fontWeight: '500' }}>Cancelation Day : {data?.data?.hotel_policies?.cancellation_day} Days</li>
                             </ul>
                           </div>
                           <div>
                             <ul>
-                              <li style={{ fontSize: '16px', fontWeight: '500' }}>Check in from : {props.data?.hotel_policies?.checkin_from}</li>
+                              <li style={{ fontSize: '16px', fontWeight: '500' }}>Check in from : {data?.data?.hotel_policies?.checkin_from}</li>
                             </ul>
                           </div>
                           <div>
                             <ul>
-                              <li style={{ fontSize: '16px', fontWeight: '500' }}>Check in to : {props.data?.hotel_policies?.checkin_to}</li>
+                              <li style={{ fontSize: '16px', fontWeight: '500' }}>Check in to : {data?.data?.hotel_policies?.checkin_to}</li>
                             </ul>
                           </div>
                           <div>
                             <ul>
-                              <li style={{ fontSize: '16px', fontWeight: '500' }}>Check out from : {props.data?.hotel_policies?.checkout_from} </li>
+                              <li style={{ fontSize: '16px', fontWeight: '500' }}>Check out from : {data?.data?.hotel_policies?.checkout_from} </li>
                             </ul>
                           </div>
                           <div>
                             <ul>
-                              <li style={{ fontSize: '16px', fontWeight: '500' }}>Check out to : {props.data?.hotel_policies?.checkout_to} </li>
+                              <li style={{ fontSize: '16px', fontWeight: '500' }}>Check out to : {data?.data?.hotel_policies?.checkout_to} </li>
                             </ul>
                           </div>
                           <div>
-                            {props.data.hotel_policies.children !== undefined && (
+                            {data?.data.hotel_policies.children !== undefined && (
                               <ul>
                                 <li style={{ fontSize: '16px', fontWeight: '500' }}>
-                                  Children are allowed (Max {props.data.hotel_policies.children} child)
+                                  Children are allowed (Max {data?.data.hotel_policies.children} child)
                                 </li>
                               </ul>
                             )}
-                            {props.data.hotel_policies.pets !== undefined && (
+                            {data?.data.hotel_policies.pets !== undefined && (
                               <ul>
                                 <li style={{ fontSize: '16px', fontWeight: '500' }}>
-                                  Pets are allowed (Max {props.data.hotel_policies.pets} pet)
+                                  Pets are allowed (Max {data?.data.hotel_policies.pets} pet)
                                 </li>
                               </ul>
                             )}
@@ -278,7 +274,7 @@ const BookingConfirmation = (props: IProps) => {
                     <span className='booking-hotel__invoice-footer-title'>  BOOKING ID </span>
                     <div className="booking-hotel__invoice-footer-link">
                       <SVGIcon src={Icons.BookingComplete} width={24} height={24} />
-                      {props.bookingDetailData.id_hotel_booking}
+                      {data?.data?.id_hotel_booking}
                     </div>
                   </div>
                 </div>
@@ -303,18 +299,18 @@ const BookingConfirmation = (props: IProps) => {
                   <div className='booking-hotel__invoice-top-header'>
                     <div className='booking-hotel__invoice-top-header booking-hotel__invoice-top-header--booking'>
                       <span className='booking-hotel__invoice-top-header-label'>Booking ID</span>
-                      <div className='booking-hotel__invoice-top-header-value'>{props.bookingDetailData.id_hotel_booking}</div>
+                      <div className='booking-hotel__invoice-top-header-value'>{data?.data?.id_hotel_booking}</div>
                     </div>
                     <div className="booking-hotel__confirmation-separator"></div>
                     <div className='booking-hotel__invoice-top-header booking-hotel__invoice-top-header--hotel'>
                       <span className='booking-hotel__invoice-top-header-label'>Hotel ID</span>
-                      <div className='booking-hotel__invoice-top-header-value'>{props.data.id_hotel}</div>
+                      <div className='booking-hotel__invoice-top-header-value'>{data?.data.id_hotel}</div>
                     </div>
                   </div>
                   <div className="booking-hotel__invoice-top-header">
                     <div className="booking-hotel__invoice-top-header">
                       <h4 className='booking-hotel__invoice-top-header--title'>
-                        {props.data.property_name}
+                        {data?.data.property_name}
                       </h4>
                       <div className="booking-hotel__invoice-top-header-star">
                         {stars}
@@ -322,16 +318,16 @@ const BookingConfirmation = (props: IProps) => {
                     </div>
                     <span className='booking-hotel__invoice-top-header-address'>
                       <SVGIcon src={Icons.MapPin} width={24} height={24} />
-                      {props.data.street_address}
+                      {data?.data.street_address}
                     </span>
                     <div className="booking-hotel__invoice-top-header-checkin">
                       <div className='booking-hotel__invoice-top-header-checkin--wrap'>
                         <span className='booking-hotel__invoice-top-header-checkin'>Check-in</span>
-                        <span className='booking-hotel__invoice-top-header-checkin booking-hotel__invoice-top-header-checkin--date'>{new Date(props.data.checkin).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                        <span className='booking-hotel__invoice-top-header-checkin booking-hotel__invoice-top-header-checkin--date'>{new Date(data?.data.checkin).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span>
                       </div>
                       <div className='booking-hotel__invoice-top-header-checkin--wrap'>
                         <span>Check-out</span>
-                        <span className='booking-hotel__invoice-top-header-checkin--date'>{new Date(props.data.checkout).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                        <span className='booking-hotel__invoice-top-header-checkin--date'>{new Date(data?.data.checkout).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span>
                       </div>
                     </div>
                   </div>
@@ -354,12 +350,12 @@ const BookingConfirmation = (props: IProps) => {
                       </thead>
                       <tbody>
                         <tr>
-                          <td className='booking-hotel__invoice-booking-important'>{props?.bookingPaymentData?.card_name}</td>
-                          <td>{props?.bookingPaymentData?.card_number}</td>
-                          <td className='booking-hotel__invoice-booking-important'>{props?.bookingPaymentData?.card_type}</td>
-                          <td>{props?.bookingPaymentData?.cvv}</td>
-                          <td>{props?.bookingPaymentData?.expired_date}</td>
-                          <td>${props.bookingDetailData.price_amount}</td>
+                          <td className='booking-hotel__invoice-booking-important'>{props?.data?.card_name}</td>
+                          <td>{props?.data?.card_number}</td>
+                          <td className='booking-hotel__invoice-booking-important'>{props?.data?.card_type}</td>
+                          <td>{props?.data?.cvv}</td>
+                          <td>{props?.data?.expired_date}</td>
+                          <td>${data?.data?.price_amount}</td>
                         </tr>
                       </tbody>
                     </table>
@@ -388,7 +384,7 @@ const BookingConfirmation = (props: IProps) => {
                     <span className='booking-hotel__invoice-footer-title'>  BOOKING ID </span>
                     <div className="booking-hotel__invoice-footer-link">
                       <SVGIcon src={Icons.BookingComplete} width={24} height={24} />
-                      {props.bookingDetailData.id_hotel_booking}
+                      {data?.data?.id_hotel_booking}
                     </div>
                   </div>
                 </div>
@@ -409,26 +405,26 @@ const BookingConfirmation = (props: IProps) => {
           <div className="booking-hotel__confirmation-details">
             <div className="booking-hotel__confirmation-content" id="bookingHotelConfirmation">
               <div className="booking-hotel__confirmation-content__title">
-                <h5>{props.data.property_name} </h5>
+                <h5>{data?.data.property_name} </h5>
                 <div className="booking-hotel__confirmation-content__title-location">
                   <SVGIcon src={Icons.MapPin} width={24} height={24} />
-                  <p className="booking-hotel__confirmation-content__title-location">Hotel in {props.data.city}, {props.data.country}</p>
+                  <p className="booking-hotel__confirmation-content__title-location">Hotel in {data?.data?.hotel?.city}, {data?.data?.hotel?.country}</p>
                 </div>
                 <div className="booking-hotel__confirmation-content__title-rating">
                   {stars}
                 </div>
               </div>
               <div className="booking-hotel__confirmation-content__details">
-                <p>{props.data.hotel_layout[0].room_type}</p>
+                <p>{data?.data?.hotel_layout?.room_type}</p>
                 <div className="booking-hotel__confirmation-content__details-row">
                   <div className="booking-hotel__confirmation-content__details-row">
                     <SVGIcon src={Icons.Moon} width={20} height={20} />
-                    <p>{Math.ceil(Number(new Date(props.data.checkout)) - Number(new Date(props.data.checkin))) / (1000 * 60 * 60 * 24)} nights</p>
+                    <p>{Math.ceil(Number(new Date(data?.data.checkout)) - Number(new Date(data?.data.checkin))) / (1000 * 60 * 60 * 24)} nights</p>
                   </div>
                   <div className="booking-hotel__confirmation-content__details-dot"></div>
                   <div className="booking-hotel__confirmation-content__details-row">
                     <SVGIcon src={Icons.Users} width={20} height={20} />
-                    <p>{props.data.hotel_layout[0].guest_count} people</p>
+                    <p>{data?.data?.hotel_layout?.guest_count} people</p>
                   </div>
                 </div>
                 <div className="booking-hotel__confirmation-content__details-schedule">
@@ -436,14 +432,14 @@ const BookingConfirmation = (props: IProps) => {
                     <SVGIcon src={Icons.CircleTime} width={20} height={20} />
                     <p>Check-in Time : </p>
                   </div>
-                  <p>{new Date(props.data.checkin).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</p>
+                  <p>{new Date(data?.data.checkin).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</p>
                 </div>
                 <div className="booking-hotel__confirmation-content__details-schedule">
                   <div className="booking-hotel__confirmation-content__details-schedule-type">
                     <SVGIcon src={Icons.CircleTime} width={20} height={20} />
                     <p>Check-out Time : </p>
                   </div>
-                  <p>{new Date(props.data.checkout).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</p>
+                  <p>{new Date(data?.data.checkout).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</p>
                 </div>
                 <div className="booking-hotel__confirmation-separator"></div>
               </div>
@@ -452,7 +448,7 @@ const BookingConfirmation = (props: IProps) => {
                   <SVGIcon className="booking-hotel__confirmation-content__info-icon" src={Icons.Check} width={20} height={20} />
                   <div className="booking-hotel__confirmation-content__info-text">
                     We’ve sent your confirmation email to
-                    <span className="booking-hotel__confirmation-content__info-text--highlighted"> {props.bookingDetailData.email}.</span>
+                    <span className="booking-hotel__confirmation-content__info-text--highlighted"> {data?.data?.email}.</span>
                     {/* <a href="#" className="booking-hotel__confirmation-content__info-text--link"> Change email</a> */}
                   </div>
                 </div>
@@ -466,19 +462,19 @@ const BookingConfirmation = (props: IProps) => {
                   <SVGIcon className="booking-hotel__confirmation-content__info-icon" src={Icons.Check} width={20} height={20} />
                   <div className="booking-hotel__confirmation-content__info-text">
                     Your payment will be handled by
-                    <span className="booking-hotel__confirmation-content__info-text--handler"> {props.data.property_name}.</span>
+                    <span className="booking-hotel__confirmation-content__info-text--handler"> {data?.data.property_name}.</span>
                     <a href="#" className="booking-hotel__confirmation-content__info-text--link" onClick={handlePaymentPrint}> Click here </a>
                     for the  payment details.
                   </div>
                 </div>
               </div>
             </div>
-            {props.data.hotel_photo.length > 0 ? (
-              props.data.hotel_photo.slice(0, 1).map((photo, index) => (
-                <BlurPlaceholderImage key={index} src={photo.photo} className="booking-hotel__confirmation-image" alt="Hotel Preview" width={400} height={400} />
+            {data?.data?.hotel?.hotel_photo?.length > 0 ? (
+              data?.data?.hotel?.hotel_photo.slice(0, 1).map((photo, index) => (
+                <img key={index} src={photo.photo} className="booking-hotel__confirmation-image" alt="Hotel Preview" width={400} height={400} />
               ))
             ) : (
-              <BlurPlaceholderImage className="booking-hotel__confirmation-image" src={Images.Placeholder} alt="Hotel Preview" width={400} height={400} />
+              <img className="booking-hotel__confirmation-image" src={Images.Placeholder} alt="Hotel Preview" width={400} height={400} />
             )}
           </div>
 

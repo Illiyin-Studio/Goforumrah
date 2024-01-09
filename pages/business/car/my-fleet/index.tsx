@@ -1,6 +1,6 @@
 import Layout from '@/components/layout'
 import React, { useRef, useEffect } from 'react';
-import Navbar from '@/components/layout/navbar'
+import Navbar from '@/components/business/car/navbar'
 import CustomFullCalendar from '@/components/fullcalendar'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import arrowLeft from 'assets/images/arrow_left_green.svg'
@@ -29,7 +29,7 @@ export default function MyFleet() {
 
   return (
     <Layout>
-      <Navbar showCurrency={true} lightMode={true} showNotification={true} loggedIn={true} />
+      <Navbar showHelp={true} lightMode={true} showNotification={true} loggedIn={true} />
       <HeaderMyFleet />
       <div className="my-fleet">
         <div className="container">

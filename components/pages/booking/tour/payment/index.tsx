@@ -1,10 +1,13 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Icons, Images } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
 import HotelBookingSummary from '@/components/pages/booking/hotels/summary'
 import BannerInfo from '@/components/pages/home/bannerInfo'
 import TourBookingSummary from '../summary'
+import { useRouter } from 'next/router'
+import { callAPI } from '@/lib/axiosHelper'
+import { useSession } from 'next-auth/react'
 
 
 interface IProps {
@@ -14,6 +17,38 @@ interface IProps {
 
 const BookingPayment = (props: IProps) => {
   const { data } = props
+
+  const [dataPaymentUser, setDataPaymentUser] = useState(null)
+
+  const { data: session, status: sessionStatus } = useSession()
+  console.log(sessionStatus);
+  console.log(session);
+
+  const id_customer = (sessionStatus === 'authenticated' ? session.user.id : null)
+
+  useEffect(() => {
+    // get data payment user
+    const getDataPayment = async () => {
+      try {
+        const { data, error, ok } = await callAPI('/customer/payment/show', 'POST', { id_customer: id_customer }, true)
+        if (error) {
+          console.log('Error fetching: ', error);
+        }
+        if (ok && data) {
+          setDataPaymentUser(data)
+        }
+      } catch (error) {
+        console.log(error);
+
+      }
+    }
+
+    if (id_customer && !dataPaymentUser) {
+      getDataPayment()
+    }
+
+  }, [dataPaymentUser, id_customer])
+
   return (
     <>
 
@@ -22,10 +57,10 @@ const BookingPayment = (props: IProps) => {
         <div className="booking-tour__wrapper">
           <form action="#" className="booking-tour__inner">
             <BannerSection />
-            <PaymentSection />
+            <PaymentSection dataPaymentUser={dataPaymentUser} setDataPaymentUser={setDataPaymentUser} />
             <FooterSection {...props} />
           </form>
-          <TourBookingSummary data={data.data} />
+          <TourBookingSummary data={data} />
         </div>
       </div>
     </>
@@ -68,7 +103,18 @@ const BannerSection = () => {
   )
 }
 
-const PaymentSection = () => {
+
+const PaymentSection = ({ dataPaymentUser, setDataPaymentUser }) => {
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    // Update state with the new value based on input name
+    setDataPaymentUser(prevData => ({
+      ...prevData,
+      [name]: value
+    }));
+  };
+
   return (
     <div className="booking-tour__card">
       <div className="booking-tour__card-row">
@@ -84,16 +130,16 @@ const PaymentSection = () => {
       </div>
       <div className="booking-tour__payment">
         <div className="booking-tour__payment-block w-100">
-          <label htmlFor="payment-cardHolder">Cardholder's Name</label>
-          <input type="text" name="payment-cardHolder" id="payment-cardHolder" placeholder="Enter Cardholder name" />
+          <label htmlFor="card_name">Cardholder's Name</label>
+          <input value={dataPaymentUser?.card_name} onChange={handleInputChange} type="text" name="card_name" id="card_name" placeholder="Enter Cardholder name" />
         </div>
         <div className="booking-tour__payment-block w-100">
-          <label htmlFor="payment-cardNumber">Card number</label>
-          <input type="number" name="payment-cardNumber" id="payment-cardNumber" placeholder="0000 0000 0000 0000" />
+          <label htmlFor="card_number">Card number</label>
+          <input value={dataPaymentUser?.card_number} onChange={handleInputChange} type="text" name="card_number" id="card_number" placeholder="0000 0000 0000 0000" />
         </div>
         <div className="booking-tour__payment-block w-100">
-          <label htmlFor="payment-cardType">Card Type</label>
-          <select name="payment-cardType" id="payment-cardType" placeholder="Select your card type">
+          <label htmlFor="card_type">Card Type</label>
+          <select value={dataPaymentUser?.card_type} onChange={handleInputChange} name="card_type" id="card_type" placeholder="Select your card type">
             <option value="asia">Credit Card</option>
             <option value="europe">Debit Card</option>
             <option value="rusia">Regular Bank</option>
@@ -101,15 +147,15 @@ const PaymentSection = () => {
         </div>
         <div className="booking-tour__payment-row w-100">
           <div className="booking-tour__payment-block w-100">
-            <label htmlFor="payment-expiryDate">Expiry Date</label>
+            <label htmlFor="expired_date">Expiry Date</label>
             <div className="booking-tour__payment-input">
-              <input type="text" name="payment-expiryDate" id="payment-expiryDate" placeholder="MM / YY" />
+              <input value={dataPaymentUser?.expired_date} onChange={handleInputChange} type="text" name="expired_date" id="expired_date" placeholder="MM / YY" />
               <SVGIcon className="booking-tour__payment-input--icon" src={Icons.Calendar} width={20} height={20} />
             </div>
           </div>
           <div className="booking-tour__payment-block w-100">
-            <label htmlFor="payment-cvv">CVV/CVC</label>
-            <input type="number" name="payment-cvv" id="payment-cvv" placeholder="000" />
+            <label htmlFor="cvv">CVV/CVC</label>
+            <input value={dataPaymentUser?.cvv} type="number" name="cvv" id="cvv" placeholder="000" />
           </div>
         </div>
 
@@ -119,13 +165,19 @@ const PaymentSection = () => {
 }
 
 const FooterSection = (props: IProps) => {
+  const router = useRouter()
+  const { id_plan, tickets } = router.query
+
+  const foundPlan = props.data?.tour_plans?.find(plan => plan.id_tour_plan === Number(id_plan));
+  const totalPrice = parseFloat(foundPlan?.price) * Number(tickets);
+
   return (
     <div className="booking-tour__card">
       <div className="booking-tour__footer">
         <div className="booking-tour__footer-total">
           <p>Total :</p>
           <div className="booking-tour__footer-price">
-            <h5>$ 2,350.00</h5>
+            <h5>$ {totalPrice}</h5>
             <a href="#" className="booking-tour__footer-details">See pricing details</a>
           </div>
         </div>

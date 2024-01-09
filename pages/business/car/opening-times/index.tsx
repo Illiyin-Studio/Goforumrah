@@ -1,6 +1,6 @@
 import Layout from '@/components/layout'
 import React from 'react'
-import Navbar from '@/components/layout/navbar'
+import Navbar from '@/components/business/car/navbar'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import Link from 'next/link';
 import SVGIcon from '@/components/elements/icons'
@@ -11,7 +11,7 @@ import iconCheck from 'assets/images/icon_check_soft.svg'
 export default function OpeningTime() {
   return (
     <Layout>
-      <Navbar showHelp={false} hideAuthButtons={true} />
+      <Navbar showHelp={true} lightMode={true} showNotification={true} loggedIn={true} />
       <div className="car-dashboard">
         <HeaderOpeningTime />
         <div className="container">

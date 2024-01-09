@@ -78,7 +78,7 @@ export default function Dashboard({ propertyHotel }) {
   const [departureDataLength, setDepartureDataLength] = useState()
   const [arrivalDataLength, setArrivalDataLength] = useState()
   const [stayoverDataLength, setStayoverDataLength] = useState()
-  const [filteredData, setFilteredData] = useState('This Month')
+  const [filteredData, setFilteredData] = useState('All Times')
 
   // console.log(propertyHotel)
   const lastIndex = propertyHotel.length - 1;
@@ -126,6 +126,10 @@ export default function Dashboard({ propertyHotel }) {
             } else if (filteredData === "This Year") {
               filterStartDate = moment().startOf('year').format('YYYY-MM-DD');
               filterEndDate = moment().endOf('year').format('YYYY-MM-DD');
+            } else if (filteredData === "All Times") {
+              // Set the date range for "All Times" from January 1, 1970, to the end of next year
+              filterStartDate = moment('1970-01-01').format('YYYY-MM-DD');
+              filterEndDate = moment().endOf('year').add(1, 'year').format('YYYY-MM-DD');
             } else {
               filterStartDate = moment().format('YYYY-MM-DD')
               filterEndDate = moment().format('YYYY-MM-DD')
@@ -268,6 +272,9 @@ export default function Dashboard({ propertyHotel }) {
                       </Link>
                       <Link onClick={() => setFilteredData('This Year')} href="#" className="admin-business__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         This Year
+                      </Link>
+                      <Link onClick={() => setFilteredData('All Times')} href="#" className="admin-business__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                        All Times
                       </Link>
                     </div>
                   </DropdownMenu>

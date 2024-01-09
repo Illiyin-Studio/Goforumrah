@@ -132,6 +132,9 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: toRem(8);
+      border-top-right-radius: toRem(16);
+      border-bottom-right-radius: toRem(16);
+      overflow: hidden;
 
       img{
         overflow: hidden;
@@ -237,7 +240,7 @@
         }
   }
 
-  &__summary{
+  .hotel-details__summary{
     display: flex;
     justify-content: space-between;
     gap: toRem(40);
@@ -250,7 +253,7 @@
       flex: 1;
     }
 
-    &-item{
+    .hotel-details__summary-item{
       display: flex;
       flex-direction: column;
       align-items: stretch;
@@ -260,6 +263,11 @@
 
       &:last-child{
         border: 0;
+      }
+
+      .car-facilities{
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
       }
 
       &-title{
@@ -1748,6 +1756,12 @@
       color: $green-01;
       opacity: 1;
       font-size: 8px;
+    }
+  }
+
+  .hotel-details__reviews-review{
+    img{
+      border-radius: 100%;
     }
   }
 }

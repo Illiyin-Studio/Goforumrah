@@ -1,6 +1,6 @@
 import Layout from '@/components/layout'
 import React, { useRef, useEffect } from 'react';
-import Navbar from '@/components/layout/navbar'
+import Navbar from '@/components/business/car/navbar'
 import CustomFullCalendar from '@/components/fullcalendar'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import arrowLeft from 'assets/images/arrow_left_green.svg'
@@ -18,7 +18,7 @@ import { current } from '@reduxjs/toolkit';
 export default function AllAllocation() {
   return (
     <Layout>
-      <Navbar showCurrency={true} lightMode={true} showNotification={true} />
+      <Navbar showHelp={true} lightMode={true} showNotification={true} loggedIn={true} />
       <HeaderAllocation />
       <div className="add-location">
         <div className="container">
@@ -493,7 +493,7 @@ const SidebarOffcanvas = () => {
                     <div style={{ whiteSpace: 'nowrap' }}>{departureEndOnly ? moment(departureEndOnly).format('ddd, MMM DD') : formatedDay}</div>
                     <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                   </div>
-                  <DropdownMenu show={showEndDateDropdown} setShow={setShowEndDateDropdown} style={{ marginTop: 16,marginRight: 64, overflow: 'hidden' }}>
+                  <DropdownMenu show={showEndDateDropdown} setShow={setShowEndDateDropdown} style={{ marginTop: 16, marginRight: 64, overflow: 'hidden' }}>
                     <Calendar
                       months={1}
                       direction="horizontal"

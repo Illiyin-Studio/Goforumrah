@@ -11,6 +11,7 @@ import LoadingOverlay from "@/components/loadingOverlay";
 import { callAPI } from "@/lib/axiosHelper";
 
 interface HotelBookingItem {
+  number: number;
   id_hotel_booking: number;
   id_hotel: number;
   customer_name: string;
@@ -52,6 +53,7 @@ export default function BookingHotel() {
       status: null,
       search: search,
       filter: filter,
+      sort: 'DESC',
       show_per_page: itemsPerPage
     };
 
@@ -59,13 +61,15 @@ export default function BookingHotel() {
       status: 1,
       search: search,
       filter: filter,
+      sort: 'DESC',
       show_per_page: itemsPerPage
     }
 
     const payloadComplete = {
-      status: 2,
+      status: 6,
       search: search,
       filter: filter,
+      sort: 'DESC',
       show_per_page: itemsPerPage
     }
 
@@ -73,6 +77,7 @@ export default function BookingHotel() {
       status: 4,
       search: search,
       filter: filter,
+      sort: 'DESC',
       show_per_page: itemsPerPage
     }
 
@@ -86,10 +91,10 @@ export default function BookingHotel() {
       ]);
 
       const updatedTabs = {
-        'All': dataAll.data.data,
-        "Ongoing": dataOngoing.data.data,
-        "Complete": dataComplete.data.data,
-        "Cancelled": dataCancelled.data.data
+        'All': formatHotelData(dataAll.data.data),
+        "Ongoing": formatHotelData(dataOngoing.data.data),
+        "Complete": formatHotelData(dataComplete.data.data),
+        "Cancelled": formatHotelData(dataCancelled.data.data)
       }
 
       // Calculate total pages for each tab and set them in state
@@ -114,6 +119,20 @@ export default function BookingHotel() {
       console.log(error);
     }
 
+  };
+
+  const formatHotelData = (hotelData) => {
+    return hotelData.map((hotel, index) => ({
+      number: (currentPage - 1) * itemsPerPage + index + 1,
+      id_hotel_booking: hotel.id_hotel_booking,
+      customer_name: hotel.customer_name,
+      hotel_name: hotel.hotel_name,
+      room_type: hotel.room_type,
+      street_address: hotel.street_address,
+      checkin: hotel.checkin,
+      total_room: hotel.total_room,
+      status: hotel.status,
+    }));
   };
 
   const handleFilter = (value) => {
@@ -530,8 +549,9 @@ const BookingSummary = () => {
   );
 };
 
-const PartnerList = (props: HotelBookingItem & { index: number }) => {
+const PartnerList = (props: HotelBookingItem) => {
   const {
+    number,
     id_hotel_booking,
     customer_name,
     hotel_name,
@@ -540,16 +560,14 @@ const PartnerList = (props: HotelBookingItem & { index: number }) => {
     checkin,
     total_room,
     status,
-    index,
   } = props;
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false);
 
   return (
     <tr
-      key={`table-row-index-${index}`}
       className="admin-booking-hotel__table-list"
     >
-      <td>{index + 1}</td>
+      <td>{number}</td>
       <td>{customer_name}</td>
       <td>{hotel_name}</td>
       <td>{room_type}</td>
@@ -590,8 +608,8 @@ const PartnerList = (props: HotelBookingItem & { index: number }) => {
           </div>
         )}
         {status === 2 && (
-          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--paid">
-            Complete
+          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--ongoing">
+            Confirmed
           </div>
         )}
         {status === 3 && (
@@ -602,6 +620,16 @@ const PartnerList = (props: HotelBookingItem & { index: number }) => {
         {status === 4 && (
           <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--canceled">
             Canceled
+          </div>
+        )}
+        {status === 5 && (
+          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--waiting">
+            Suspended
+          </div>
+        )}
+        {status === 6 && (
+          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--paid">
+            Complete
           </div>
         )}
       </td>

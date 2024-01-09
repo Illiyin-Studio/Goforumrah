@@ -9,11 +9,12 @@ import { signOut, useSession } from "next-auth/react"
 import Link from "next/link"
 import { getCountries, getCountryCallingCode } from 'react-phone-number-input/input'
 import { CountryCode } from 'libphonenumber-js/types'
+import { parsePhoneNumberFromString } from 'libphonenumber-js';
 import countryLabels from 'react-phone-number-input/locale/en.json'
 import PhoneInput from 'react-phone-number-input/input'
 import useFetch from "@/hooks/useFetch"
 import { callAPI } from "@/lib/axiosHelper"
-
+import LoadingOverlay from "@/components/loadingOverlay"
 
 const SidebarMenus = [
     {
@@ -77,9 +78,10 @@ const SidebarSettings = () => {
 
 
 const ContentAccount = () => {
-    const [phoneCountry, setPhoneCountry] = useState<string>()
-    const [phone, setPhone] = useState<string>()
+    const [fullCallingCode, setFullCallingCode] = useState('')
     const defaultPhoneCountry = 'GB';
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(false);
 
     const [errorUsername, setErrorUsername] = useState('')
     const [errorEmail, setErrorEmail] = useState('')
@@ -93,28 +95,36 @@ const ContentAccount = () => {
         'firstname': '',
         'lastname': '',
         'username': '',
-        'phone':'',
+        'phone_country': '',
+        'phone': '',
         'email': ''
     })
 
-    
+
     useEffect(() => {
-        if(!id_hotel_business) return
+        if (!id_hotel_business) return
 
         const fetchAccountData = async () => {
-            const { data, error, ok } = await callAPI(`/hotel-account-menu/account-setting/show`, 'POST', { 'id_hotel_business': id_hotel_business }, true);    
+            const { data, error, ok } = await callAPI(`/hotel-account-menu/account-setting/show`, 'POST', { 'id_hotel_business': id_hotel_business }, true);
             if (ok) {
+                const userPhone = parsePhoneNumberFromString(data.phone)
+                setFullCallingCode(`+${userPhone.countryCallingCode}`)
+
                 setAccountData({
                     'id_hotel_business': id_hotel_business,
                     'firstname': data.firstname,
                     'lastname': data.lastname,
                     'username': data.username,
-                    'phone': data.phohe,
+                    'phone_country': userPhone.country,
+                    'phone': userPhone.nationalNumber,
                     'email': data.email
                 })
+
+                setLoading(false)
             }
             if (error) {
                 console.log(error)
+                setError(true)
             }
         }
 
@@ -122,11 +132,14 @@ const ContentAccount = () => {
 
     }, [id_hotel_business])
 
+
     const [validations, setValidations] = useState({
         firstname: '',
         lastname: '',
         username: '',
-        email: ''
+        email: '',
+        phone_country: '',
+        phone: '',
     });
 
     const validateInput = (fieldName, value) => {
@@ -159,6 +172,14 @@ const ContentAccount = () => {
         return ""
     }
 
+    const handlePhoneCodeChange = (value) => {
+        const countryCode = value;
+        const callingCode = getCountryCallingCode(countryCode);
+        const fullCallingCode = `+${callingCode}`;
+
+        setFullCallingCode(fullCallingCode);
+    }
+
     const handleChange = (fieldName, value) => {
         setAccountData(prevData => ({
             ...prevData,
@@ -174,8 +195,7 @@ const ContentAccount = () => {
         setErrorUsername('')
     }
 
-    
-    
+
     const handleSubmit = async (e) => {
         e.preventDefault();
 
@@ -183,20 +203,36 @@ const ContentAccount = () => {
             alert("Incorrect input")
             return;
         }
-        
-        const {ok, error} = await callAPI(`/hotel-account-menu/account-setting/update`, 'POST', accountData, true)
+
+        const phone = `${fullCallingCode}${accountData.phone}`
+
+        const payload = {
+            "id_hotel_business": accountData.id_hotel_business,
+            "firstname": accountData.firstname,
+            "lastname": accountData.lastname,
+            "username": accountData.username,
+            "phone": phone,
+            "email": accountData.email
+        }
+
+
+        const { ok, error } = await callAPI(`/hotel-account-menu/account-setting/update`, 'POST', payload, true)
         if (ok) {
             alert("Success")
         }
         if (error) {
             console.log(error);
-            if (error === 'Username is already used.') {                    
+            if (error === 'Username is already used.') {
                 setErrorUsername('Username is already used.')
-            }else if (error === 'Email is already used.') {                    
+            } else if (error === 'Email is already used.') {
                 setErrorEmail('Email is already used.')
             }
         }
-        
+
+    }
+    
+    if (loading) {
+        return <LoadingOverlay />
     }
 
     if (id_hotel_business) {
@@ -207,8 +243,8 @@ const ContentAccount = () => {
                         <div className='goform-group row'>
                             <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 admin-account__content-label'>
                                 <label htmlFor="addressLine" className="form-label goform-label">First Name</label>
-                                <input 
-                                    type="text" 
+                                <input
+                                    type="text"
                                     className="form-control goform-input goform-input--active"
                                     id="addressLine"
                                     aria-describedby="addressLineHelp"
@@ -216,27 +252,27 @@ const ContentAccount = () => {
                                     onChange={(e) => handleChange('firstname', e.target.value)}
                                 />
                                 {validations.firstname && <p className="text-danger mt-1">{validations.firstname}</p>}
-    
+
                             </div>
                             <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 admin-account__content-label'>
                                 <label htmlFor="city" className="form-label goform-label">Last Name</label>
-                                <input 
-                                    type="text" 
-                                    className="form-control goform-input goform-input--active" 
-                                    id="city" 
+                                <input
+                                    type="text"
+                                    className="form-control goform-input goform-input--active"
+                                    id="city"
                                     aria-describedby="cityHelp"
                                     value={accountData.lastname}
                                     onChange={(e) => handleChange('lastname', e.target.value)}
                                 />
                                 {validations.lastname && <p className="text-danger mt-1">{validations.lastname}</p>}
-    
+
                             </div>
                             <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 admin-account__content-label'>
                                 <label htmlFor="Passcode" className="form-label goform-label">Username</label>
-                                <input 
-                                    type="text" 
-                                    className="form-control goform-input goform-input--active" 
-                                    id="passcode" 
+                                <input
+                                    type="text"
+                                    className="form-control goform-input goform-input--active"
+                                    id="passcode"
                                     aria-describedby="passcodeHelp"
                                     value={accountData.username}
                                     onChange={(e) => handleChange('username', e.target.value)}
@@ -244,16 +280,19 @@ const ContentAccount = () => {
                                 {validations.username && <p className="text-danger mt-1">{validations.username}</p>}
                                 <p className="text-danger mt-1">{errorUsername}</p>
                             </div>
-    
-    
+
+
                             <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6 admin-account__content-label'>
                                 <label htmlFor="Passcode" className="form-label goform-label">Phone Number</label>
                                 <div className="PhoneInput form-control-wrapper">
                                     <div className={`form-control-field`}>
                                         <div className="PhoneInputCountry">
                                             <select
-                                                value={phoneCountry}
-                                                onChange={e => setPhoneCountry(e.target.value || null)}
+                                                value={accountData.phone_country}
+                                                onChange={(e) => {
+                                                    handleChange('phone_country', e.target.value)
+                                                    handlePhoneCodeChange(e.target.value)
+                                                }}
                                                 name="phone-code">
                                                 {getCountries().map((country) => (
                                                     <option key={country} value={country}>
@@ -261,30 +300,26 @@ const ContentAccount = () => {
                                                     </option>
                                                 ))}
                                             </select>
-                                            <div className={`PhoneInputSelectedValue ${phoneCountry ? 'HasValue' : ''}`}>+{getCountryCallingCode((phoneCountry || defaultPhoneCountry) as CountryCode)}</div>
+                                            <div className={`PhoneInputSelectedValue ${accountData.phone_country ? 'HasValue' : ''}`}>+{getCountryCallingCode((accountData.phone_country || defaultPhoneCountry) as CountryCode)}</div>
                                         </div>
-                                        <PhoneInput
-                                            international={true} 
-                                            country={(phoneCountry || defaultPhoneCountry) as CountryCode} 
-                                            value={phone} 
-                                            onChange={(value) => {
-                                                setPhone(value)
-                                                setAccountData({...accountData, phone: value})
-                                            }} 
-                                            placeholder="(888) 888-8888" 
+                                        <input
+                                            type="number"
+                                            value={accountData.phone}
+                                            onChange={(e) => { handleChange('phone', e.target.value) }}
+                                            placeholder="(888) 888-8888"
                                         />
                                     </div>
                                 </div>
                             </div>
-    
-    
+
+
                             <div className='col-xl-12 col-lg-5 col-md-5 col-sm-5'>
                                 <label htmlFor="locationName" className="form-label goform-label">Email address</label>
-                                <input 
-                                    type="email" 
-                                    className="form-control goform-input goform-input--active" 
-                                    id="locationName" 
-                                    aria-describedby="locationNameHelp" 
+                                <input
+                                    type="email"
+                                    className="form-control goform-input goform-input--active"
+                                    id="locationName"
+                                    aria-describedby="locationNameHelp"
                                     value={accountData.email}
                                     onChange={(e) => handleChange('email', e.target.value)}
                                 />
@@ -293,9 +328,9 @@ const ContentAccount = () => {
                             </div>
                         </div>
                         <div className="admin-change-password__content-bottom">
-                            <button 
+                            <button
                                 // href="/business/hotel/account/success" 
-                                type="submit" 
+                                type="submit"
                                 className="btn btn-lg btn-password btn-success"
                             >
                                 Save
@@ -306,8 +341,6 @@ const ContentAccount = () => {
             </div>
         )
     }
-
-    
 }
 
 const LinkedDevice = () => {
