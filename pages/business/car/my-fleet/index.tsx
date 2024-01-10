@@ -10,22 +10,70 @@ import { Icons, Images, Services } from '@/types/enums'
 import { useState } from "react"
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import carImage from 'assets/images/car_details_image_2.png'
+import { useSession } from 'next-auth/react';
+import { callAPI } from '@/lib/axiosHelper';
+import LoadingOverlay from '@/components/loadingOverlay';
+import moment from 'moment';
 
 export default function MyFleet() {
-  const tabs = {
-    'All': [
-      { id: '01', customerName: 'John Doe', carName: 'Mercedez-Benz E-Class Estate', carBrand: 'BMW', quantity: 20, addedDate: '2 Min Ago', total: '2 Room', status: '1', linkURL: '#' },
-      { id: '02', customerName: 'John Doe', carName: 'Mercedez-Benz E-Class Estate', carBrand: 'BMW', quantity: 20, addedDate: '2 Min Ago', total: '4 Room', status: '1', linkURL: '#' },
-      { id: '03', customerName: 'John Doe', carName: 'Mercedez-Benz E-Class Estate', carBrand: 'BMW', quantity: 20, addedDate: '2 Min Ago', total: '1 Room', status: '1', linkURL: '#' },
-      { id: '04', customerName: 'John Doe', carName: 'Mercedez-Benz E-Class Estate', carBrand: 'BMW', quantity: 20, addedDate: '2 Min Ago', total: '2 Room', status: '2', linkURL: '#' },
-      { id: '05', customerName: 'John Doe', carName: 'Mercedez-Benz E-Class Estate', carBrand: 'BMW', quantity: 20, addedDate: '2 Min Ago', total: '1 Room', status: '0', linkURL: '#' },
-      { id: '06', customerName: 'John Doe', carName: 'Mercedez-Benz E-Class Estate', carBrand: 'BMW', quantity: 20, addedDate: '2 Min Ago', total: '1 Room', status: '1', linkURL: '#' },
-      { id: '07', customerName: 'John Doe', carName: 'Mercedez-Benz E-Class Estate', carBrand: 'BMW', quantity: 20, addedDate: '2 Min Ago', total: '2 Room', status: '2', linkURL: '#' },
-      { id: '08', customerName: 'John Doe', carName: 'Mercedez-Benz E-Class Estate', carBrand: 'BMW', quantity: 20, addedDate: '2 Min Ago', total: '3 Room', status: '1', linkURL: '#' },
-    ]
+
+  const { data: session, status } = useSession()
+
+  const id_car_business = (status === 'authenticated' || session ? Number(session.user.id) : null)
+  const [fleetList, setFleetList] = useState<any>(null)
+  const [loading, setLoading] = useState<boolean>(true)
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [itemsPerPage] = useState<number>(10)
+
+  useEffect(() => {
+    if (!id_car_business || fleetList) {
+      return
+    }
+
+    // Get data for fleet list
+    const getFleetList = async () => {
+      try {
+        const { data, error, ok } = await callAPI(`/car-business/fleet/show`, 'POST', { id_car_business: id_car_business }, true)
+        if (error) {
+          console.log(error);
+        }
+        if (ok) {
+          setFleetList(formatFleet(data))
+        }
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    getFleetList()
+
+  }, [fleetList, id_car_business])
+
+
+  const formatFleet = (fleetData) => {
+    return fleetData.map((fleet, index) => ({
+      number: (currentPage - 1) * itemsPerPage + index + 1,
+      carName: `${fleet.car_brand} ${fleet.model}`,
+      carBrand: fleet.car_brand,
+      quantity: fleet.quantity,
+      addedDate: moment(fleet.created_at).format('DD MMM YYYY'),
+      idFleet: fleet.id_car_business_fleet,
+    }));
   }
 
-  const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
+  const indexOfLastItem = currentPage * itemsPerPage;
+  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+  const currentItems = fleetList?.slice(indexOfFirstItem, indexOfLastItem);
+  const pageCounts = Math.ceil(fleetList?.length / itemsPerPage)
+
+
+  if (loading) {
+    return <LoadingOverlay />
+  }
+
+
 
   return (
     <Layout>
@@ -51,25 +99,48 @@ export default function MyFleet() {
                         </tr>
                       </thead>
                       <tbody>
-                        {tabs[selectedTab].map((hotel, index) => (
-                          <PartnerList {...hotel} key={index} />
+                        {currentItems && currentItems.map((fleet, index) => (
+                          <FleetList {...fleet} key={index} />
                         ))}
-                        {/* {console.log(tabs)} */}
                       </tbody>
                     </table>
                   </div>
                   <div className="my-fleet__pagination">
                     <div className="pagination justify-content-center">
-                      <button type="button" className="pagination__button pagination__button--arrow">
-                        <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
+                      <button type="button"
+                        onClick={() => {
+                          if (currentPage > 1) {
+                            setCurrentPage(currentPage - 1);
+                          }
+                        }}
+                        className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(90deg)', cursor: currentPage === 1 ? 'default' : 'pointer' }}>
+                        <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
                       </button>
-                      <button type="button" className="pagination__button active">1</button>
-                      <button type="button" className="pagination__button">2</button>
-                      <button type="button" className="pagination__button">3</button>
-                      <button type="button" className="pagination__button">...</button>
-                      <button type="button" className="pagination__button">12</button>
-                      <button type="button" className="pagination__button pagination__button--arrow">
-                        <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
+                      {Array.from({ length: pageCounts }, (_, i) => i + 1).map((number) => {
+                        const isCloseToCurrent = number >= currentPage - 2 && number <= currentPage + 2
+                        const hasMoreOnLeft = number !== 1 && number === currentPage - 3
+                        const hasMoreOnRight = number !== pageCounts && number === currentPage + 3
+                        const isFirst = number === 1
+                        const isLast = number === pageCounts
+
+                        const isVisible = isCloseToCurrent || hasMoreOnLeft || hasMoreOnRight || isFirst || isLast
+
+                        return isVisible && (
+                          <button key={number}
+                            onClick={() => {
+                              !(hasMoreOnLeft || hasMoreOnRight) && setCurrentPage(number)
+                            }}
+                            type="button" className={`pagination__button ${number === currentPage ? 'active' : ''}`} style={{ cursor: hasMoreOnLeft || hasMoreOnRight ? 'default' : 'pointer' }}>{(hasMoreOnLeft || hasMoreOnRight) ? '...' : number}</button>
+                        )
+                      })}
+                      <button type="button"
+                        onClick={() => {
+                          if (currentPage < pageCounts) {
+                            setCurrentPage(currentPage + 1);
+                          }
+                        }}
+                        className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(-90deg)', cursor: currentPage === pageCounts ? 'default' : 'pointer' }}>
+                        <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
                       </button>
                     </div>
                   </div>
@@ -93,10 +164,10 @@ const HeaderMyFleet = () => {
             <h4 className='my-fleet__content-title-heading'>My Fleet</h4>
           </Link>
           <div>
-            <button className='my-fleet__content-header-button btn btn-success btn-md'>
+            <Link href={"/business/car/my-fleet/add"} className='my-fleet__content-header-button btn btn-success btn-md'>
               <SVGIcon src={Icons.Plus} width={24} height={24} />
               Add New
-            </button>
+            </Link>
           </div>
         </div>
       </div>
@@ -104,26 +175,23 @@ const HeaderMyFleet = () => {
   )
 }
 
-interface PartnerListProps {
-  id: string,
-  customerName: string,
+interface FleetListProps {
+  number: number,
   carName: string,
   carBrand: string,
-  carBrandaddedDate: string,
-  quantity: string,
-  returnaddedDate: string,
+  quantity: number,
   addedDate: string,
-  total: string,
-  status: string,
-  linkURL: string,
+  idFleet: number
 }
-const PartnerList = (props: PartnerListProps) => {
-  const { id, carName, carBrand, quantity, addedDate, status } = props
+
+const FleetList = (props: FleetListProps) => {
+  const { number, carName, carBrand, quantity, addedDate, idFleet } = props
+
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
   return (
     <tr className="my-fleet__table-list">
-      <td>{id}</td>
+      <td>{number}</td>
       <td>
         <div className="my-fleet__table-list--carname">
           <BlurPlaceholderImage className="my-fleet__table-list--icon" src={Images.Placeholder} alt="Review Image" width={20} height={20} />
@@ -140,6 +208,7 @@ const PartnerList = (props: PartnerListProps) => {
           <p>{quantity}</p>
         </div>
       </td>
+
       <td>
         {(status === '0') && (
           <div className="my-fleet__table-status my-fleet__table-status--waiting">Waiting</div>
@@ -154,6 +223,7 @@ const PartnerList = (props: PartnerListProps) => {
           <div className="my-fleet__table-status my-fleet__table-status--ongoing">Ongoing</div>
         )}
       </td>
+
       <td>
         <div className="my-fleet__table-list--icon">
           <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />
@@ -167,7 +237,7 @@ const PartnerList = (props: PartnerListProps) => {
           </div>
           <DropdownMenu show={showActionDropdown} setShow={setShowActionDropdown} className="admin-booking-flight__header-dropdown-menu" style={{ marginTop: 8, marginLeft: -110, width: 155 }}>
             <div className="custom-dropdown-menu__options">
-              <Link href="/admin/booking/flight/detail" className="admin-booking-flight__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+              <Link href="#" className="admin-booking-flight__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                 <div className="admin-booking-flight__dropdown-menu-option-details">
                   <SVGIcon src={Icons.Eye} width={20} height={20} className="" />
                   <p>See Details</p>

@@ -42,18 +42,13 @@ const HeaderLocation = () => {
 const ContentManagement = () => {
   return (
     <div className="add-location__content-tabel">
-      <p className='add-location__tabel-text'>You have : <span>2 Locations</span></p>
-      <button className='btn btn-success add-location__tabel-button'>Add new location</button>
+      <Link href={'/business/car/location/add'} className='btn btn-success add-location__tabel-button'>Add new location</Link>
     </div>
   )
 }
 
 const TableLocation = () => {
-  const data = [
-    { number: '01', name: 'Jeddah', approval: 'Need Approval', address: 'Corniche Street, Al Shatie District', city: 'Jeddah', passcode: '23415', action: 'Review', },
-    { number: '02', name: 'Jeddah', approval: 'Need Approval', address: 'Corniche Street, Al Shatie District', city: 'Jeddah', passcode: '23415', action: 'Review', },
-    { number: '03', name: 'Jeddah', approval: 'Need Approval', address: 'Corniche Street, Al Shatie District', city: 'Jeddah', passcode: '23415', action: 'Review', },
-  ]
+
 
   return (
     <div className="dashboard__data">
@@ -61,7 +56,6 @@ const TableLocation = () => {
         <table className="dashboard__data-table table">
           <thead>
             <tr className="dashboard__data-list">
-              <th>Number</th>
               <th>Name</th>
               <th>Address</th>
               <th>City</th>
@@ -70,28 +64,25 @@ const TableLocation = () => {
             </tr>
           </thead>
           <tbody>
-            {data.map((d, index) => (
-              <tr key={index} className="dashboard__data-list">
-                <td>{d.number}</td>
-                <td>
-                  <div className="admin-booking__table-list--icon">
-                    {d.name}
-                    <div className="add-location__info-approval">{d.approval}</div>
-                  </div>
-                </td>
-                <td>
-                  <div className="admin-booking__table-list--icon">
-                    <SVGIcon src={Icons.MapPinOutline} width={20} height={20} color="#1b1b1bf5" />
-                    {d.address}
-                  </div>
-                </td>
-                <td>{d.city}</td>
-                <td>{d.passcode}</td>
-                <td>
-                  <Link href='/business/car/location/review' className='btn btn-outline-success btn-sm'>{d.action}</Link>
-                </td>
-              </tr>
-            ))}
+            <tr className="dashboard__data-list">
+              <td>
+                <div className="admin-booking__table-list--icon">
+                  Name
+                  <div className="add-location__info-approval">approval</div>
+                </div>
+              </td>
+              <td>
+                <div className="admin-booking__table-list--icon">
+                  <SVGIcon src={Icons.MapPinOutline} width={20} height={20} color="#1b1b1bf5" />
+                  address
+                </div>
+              </td>
+              <td>city</td>
+              <td>passcode</td>
+              <td>
+                <Link href='/business/car/location/review' className='btn btn-outline-success btn-sm'>Review</Link>
+              </td>
+            </tr>
           </tbody>
         </table>
       </div>
