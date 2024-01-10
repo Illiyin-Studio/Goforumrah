@@ -14,6 +14,10 @@
       }
     }
     .navbar__dropdown{
+      .navbar__dropdown-text{
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
       .navbar__dropdown-profile{
         align-items: center;
       }
