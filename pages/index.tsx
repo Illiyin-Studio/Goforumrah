@@ -457,7 +457,7 @@ const PopularTourPackage = (props: { service: Services }) => {
 
 const HotelRecommendationSection = (props: { service: Services }) => {
   const hasHotelRecommendationSection = [Services.Hotel, Services.Flights].includes(props.service)
-  const [tabs, setTabs] = useState<{ [city: string]: [{ id_hotel, property_name, star_rating, street_address, street_address2, photo, price_per_night }] }>({})
+  const [tabs, setTabs] = useState<{ [city: string]: [{ id_hotel, property_name, star_rating, street_address, street_address2, hotel_photo, price_per_night }] }>({})
   const [selectedTab, setSelectedTab] = useState<string>()
   const { error, ok, data, loading } = useFetch('/homepage/featured-hotels', 'GET')
 
@@ -473,15 +473,6 @@ const HotelRecommendationSection = (props: { service: Services }) => {
       setSelectedTab(Object.keys(tabs)[0])
     }
   }, [loading, data, ok])
-
-  // static ImageUrls, menunggu dinamis fix dari apis
-  const imageUrls = [
-    "https://api.goforumrah.com/storage/hotel_photos/1678507013-NagK7SrYEB.png",
-    "https://api.goforumrah.com/storage/hotel_photos/1686108251-8lkI5LiZuG.png",
-    "https://api.goforumrah.com/storage/hotel_photos/1678507013-NagK7SrYEB.png",
-    "https://api.goforumrah.com/storage/hotel_photos/1686108251-8lkI5LiZuG.png",
-  ];
-
 
   return hasHotelRecommendationSection && (
     <>
@@ -504,11 +495,10 @@ const HotelRecommendationSection = (props: { service: Services }) => {
               </div>
             </div>
             <div className="homepage__hotels row row-cols-2 row-cols-md-4 g-4">
-              {tabs[selectedTab].length ? tabs[selectedTab].filter((_, index) => index < 4).map(({ id_hotel, property_name, street_address, price_per_night }) => {
-                const randomImageUrl = imageUrls[Math.floor(Math.random() * imageUrls.length)];
+              {tabs[selectedTab].length ? tabs[selectedTab].filter((_, index) => index < 4).map(({ id_hotel, property_name, street_address, price_per_night, hotel_photo }) => {
                 return (
                   <div key={`featured-hotel-${id_hotel}`} className="col">
-                    <HotelCard title={property_name} image={randomImageUrl} location={street_address} price={{ amount: `$ ${price_per_night}`, description: 'night' }} linkURL={`/hotel/detail?id=${id_hotel}`} />
+                    <HotelCard title={property_name} image={hotel_photo} location={street_address} price={{ amount: `$ ${price_per_night}`, description: 'night' }} linkURL={`/hotel/detail?id=${id_hotel}`} />
                   </div>
                 );
               }) : (
