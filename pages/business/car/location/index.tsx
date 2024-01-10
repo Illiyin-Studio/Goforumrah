@@ -81,6 +81,7 @@ const ContentManagement = ({ location }) => {
 
   return (
     <div className="add-location__content-tabel">
+      <p className='add-location__tabel-text'></p>
       {location ? (
         ''
       ) : (
