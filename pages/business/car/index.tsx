@@ -368,7 +368,7 @@ const DashboardTable = () => {
 
   // Filter
   const [filter, setFilter] = useState<string>(null)
-  const [displayFilter, setDisplayFilter] = useState<string>('Filter')
+  const [displayFilter, setDisplayFilter] = useState<string>('All Times')
 
   // Search
   const [search, setSearch] = useState<string>('')
@@ -458,6 +458,16 @@ const DashboardTable = () => {
             {showFilterDropdown && (
               <div className="admin-customer__header-dropdown-menu" style={{ marginTop: 8, position: 'absolute', top: '100%', left: '0', zIndex: '1', backgroundColor: '#ffffff', padding: '0.5rem', border: '1px solid #C2C8ED', borderRadius: '12px' }}>
                 <div className="custom-dropdown-menu__options">
+                  <Link
+                    href={'#'}
+                    onClick={() => {
+                      handleFilter(null)
+                      setDisplayFilter('All Times')
+                    }}
+                    className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                  >
+                    All Times
+                  </Link>
                   <Link
                     href={'#'}
                     onClick={() => {
