@@ -369,12 +369,7 @@ const HotelDetailsSummary = (props: HotelDetailsSummaryProps) => {
             <p className="hotel-details__summary-right-total--range">/night</p>
           </div>
         </div>
-        <a
-          href="#Rooms"
-          className="btn btn-success hotel-details__summary-right-button"
-        >
-          See Rooms
-        </a>
+        <a href="#Rooms" className="btn btn-success hotel-details__summary-right-button">See Rooms</a>
       </div>
     </div>
   );

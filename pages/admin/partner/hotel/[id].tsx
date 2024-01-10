@@ -335,7 +335,7 @@ const HotelDetailsDescription = (props: HotelDataProps) => {
             },
             {
               label: "Booking",
-              data: data.map((item) => item.revenue), // Update data based on fetched data
+              data: data.map((item) => item.total_booking), // Update data based on fetched data
               backgroundColor: "#8DDBC6",
               barThickness: 6,
             },
@@ -389,7 +389,7 @@ const HotelDetailsDescription = (props: HotelDataProps) => {
             },
             {
               label: "Booking",
-              data: data.map((item) => item.booking), // Update data based on fetched data
+              data: data.map((item) => item.total_booking), // Update data based on fetched data
               backgroundColor: "#8DDBC6",
               barThickness: 6,
             },
