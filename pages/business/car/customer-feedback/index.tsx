@@ -475,7 +475,7 @@ export default function CustomerFeedbackBusiness({ propertyCar }) {
                                       </div>
                                     </div>
                                   </div>
-                                  <p className="admin-guestreview-business__guest-summary-rate--value">2.5I</p>
+                                  <p className="admin-guestreview-business__guest-summary-rate--value">2.5</p>
                                 </div>
                               </div>
                             </div>
@@ -539,6 +539,7 @@ export default function CustomerFeedbackBusiness({ propertyCar }) {
                           <p className="admin-guestreview-business__guest-summary-comment--value">i like the swimming pool because the water is cleaan and fresh, there is a jogging track too. Highly recommended!</p>
                         </div>
                       </div>
+                      
                     // ))
                   )
                 )
