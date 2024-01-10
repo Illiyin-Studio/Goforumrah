@@ -31,12 +31,14 @@ export default function DashboardUser() {
     "reservation_tomorrow": 0,
     "customer_feedback": null
   })
+  const [company, setCompany] = useState<any>(null)
 
   useEffect(() => {
     if (!id_car_business) return
 
-    const getDataOverview = async () => {
+    const getData = async () => {
       try {
+        // Get data for overview
         const { data, error, ok } = await callAPI('/car-business-dashboard/overview', 'POST', { id_car_business: id_car_business }, true)
         if (error) {
           console.log(error);
@@ -44,6 +46,17 @@ export default function DashboardUser() {
         if (ok && data) {
           setDataOverview(data)
         }
+
+
+        // Get data for header company
+        const { data: company, error: companyError, ok: companyOk } = await callAPI('/car-business/details/show', 'POST', { id_car_business: id_car_business }, true)
+        if (companyError) {
+          console.log(companyError);
+        }
+        if (companyOk) {
+          setCompany(company)
+        }
+
       } catch (error) {
         console.log(error);
       } finally {
@@ -52,7 +65,7 @@ export default function DashboardUser() {
 
     }
 
-    getDataOverview()
+    getData()
 
   }, [id_car_business])
 
@@ -75,6 +88,7 @@ export default function DashboardUser() {
               reservation_tomorrow={dataOverview.reservation_tomorrow}
               overview={getChartData(dataOverview.overview)}
 
+              company={company}
             />
             <DashboardTable />
           </div>
@@ -130,11 +144,13 @@ interface CarDashboardUserProps {
   available_car: number;
   reservation_today: number;
   reservation_tomorrow: number;
-  overview: any
+  overview: any;
 
+  company: any;
 }
 
 const CarDashboardUser = (props: CarDashboardUserProps) => {
+
 
   return (
     <Layout>
@@ -144,8 +160,8 @@ const CarDashboardUser = (props: CarDashboardUserProps) => {
             <div className="car-dashboard__user-title">
               <SVGIcon src={Icons.DashoardUserIcon} width={48} height={48} />
               <div className="car-dashboard__content-text">
-                <h4 className="car-dashboard__title-caption">Big Makkah Hotel</h4>
-                <p className="car-dashboard__content-caption">#10292827</p>
+                <h4 className="car-dashboard__title-caption">{props.company?.company_name}</h4>
+                <p className="car-dashboard__content-caption">#{props.company?.id_car_business}</p>
               </div>
             </div>
             <button className="goform-live">
