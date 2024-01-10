@@ -46,7 +46,7 @@ const BookingHotel = (props: HotelRoomProps) => {
 
     if (!previousStep) {
       if (activeStep === 'details') {
-        router.push(`/hotel/detail?id=${data.id_hotel}`)
+        router.push(`/loyalty`)
       }
       return
     }
@@ -98,9 +98,6 @@ const BookingHotel = (props: HotelRoomProps) => {
           <BookingHeader current={activeStep} handlePreviousStep={handlePreviousStep} />
         }
         {activeStep === 'details' && <BookingDetails handleNextStep={handleNextStep} onDataSubmit={handleDataSubmit} />}
-        {/* 
-        //? Commented cause it's not used again, idk 
-        */}
         {activeStep === 'payment' && <BookingPayment handleNextStep={handleNextStep} data={data} bookingDetailData={bookingDetailData} onDataPaymentSubmit={handleDataPaymentSubmit} />}
         {activeStep === 'confirmation' && <BookingConfirmation data={data} bookingDetailData={bookingDetailData} bookingPaymentData={bookingPaymentData} />}
       </main>

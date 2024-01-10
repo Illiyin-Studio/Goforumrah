@@ -27,7 +27,7 @@ const Footer = (props: IProps) => {
                 <Link href="/search/book-transfer">Transfers</Link>
                 <Link href="/search/tour-package">Packages</Link>
                 <Link href="#">Shopping</Link>
-                <Link href="#">Loyalty</Link>
+                <Link href="/loyalty">Loyalty</Link>
               </div>
             </div>
           </div>

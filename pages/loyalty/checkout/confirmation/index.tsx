@@ -19,55 +19,6 @@ const BookingConfirmation = (props: IProps) => {
   const router = useRouter()
   // console.log("data BookingConfrimation / Completed index : ", data)
 
-  const pageStyle = `
-    @page {
-        size: A3;
-    }
-
-    @media all {
-        .pagebreak {
-          display: none;
-        }
-      }
-
-    @media print {
-
-    .pagebreak {
-      page-break-before: always;
-    }
-
-    @supports (-webkit-print-color-adjust: exact) {
-      body {
-        -webkit-print-color-adjust: exact;
-      }
-    }
-  }
-  `;
-
-  // Handle print
-  const componentRef = useRef();
-  const handlePrint = useReactToPrint({
-    content: () => componentRef.current,
-    documentTitle: `${data?.data?.fullname}-${data?.data?.id_hotel_booking}-${data?.data?.property_name} [${data?.data?.id_hotel}]`,
-    pageStyle
-  });
-
-  const paymentRef = useRef();
-  const handlePaymentPrint = useReactToPrint({
-    content: () => paymentRef.current,
-    documentTitle: `${data?.data?.fullname}-${data?.data?.id_hotel_booking}-${data?.data?.property_name} [${data?.data?.id_hotel}]`,
-    pageStyle
-  });
-  
-  const facilitiesObj = data?.data?.hotel_facilities;
-
-  const starRating = data?.data?.hotel?.star_rating;
-  const stars = [];
-  for (let i = 1; i <= 5; i++) {
-    const starColor = starRating >= i ? "#EECA32" : "#D9E0E4";
-    stars.push(<SVGIcon key={i} src={Icons.Star} width={24} height={24} color={starColor} />);
-  }
-
   return (
     <>
       <div className="container" >
