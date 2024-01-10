@@ -225,10 +225,10 @@ const CarDashboardUser = (props: CarDashboardUserProps) => {
                       </div>
                       <p className="car-dashboard__user-caption">Base on 10 Customer review</p>
                     </div>
-                    <button className="goform-live goform-live--borderless">
+                    <Link href={"/business/car/customer-feedback"} className="goform-live goform-live--borderless">
                       <p className="car-dashboard__content-button car-dashboard__content-button--green">See all</p>
                       <SVGIcon src={Icons.ArrowCircleRight} width={20} height={20} color="#1CB78D" className='car-dashboard__svg-button' />
-                    </button>
+                    </Link>
                   </div>
                 </div>
                 <p className="car-dashboard__user-title">Quick Menu</p>
