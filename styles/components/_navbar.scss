@@ -15,8 +15,19 @@
     }
     .navbar__dropdown{
       .navbar__dropdown-text{
-        overflow: hidden;
+        overflow:hidden;
+      }
+      .navbar__dropdown-text-name {
         text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+        max-width: 10rem;
+      }
+      .navbar__dropdown-text-email {
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+        max-width: 10rem;
       }
       .navbar__dropdown-profile{
         align-items: center;
