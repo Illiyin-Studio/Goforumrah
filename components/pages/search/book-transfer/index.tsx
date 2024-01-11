@@ -47,6 +47,8 @@ const SearchBookTransfer = () => {
     specification: []
   })
 
+  const [checkInDate, setCheckInDate] = useState(null)
+  const [checkOutDate, setCheckOutDate] = useState(null)
   const [data, setData] = useState<BookTransfer[]>([])
   const [loading, setLoading] = useState<boolean>(false)
   const [currentPage, setCurrentPage] = useState<number>(1)
@@ -84,8 +86,8 @@ const SearchBookTransfer = () => {
       }),
     }
 
-    const checkInDate = moment(initialDateRange.startDate).format('YYYY-MM-DD')
-    const checkOutDate = moment(initialDateRange.endDate).format('YYYY-MM-DD')
+    setCheckInDate(moment(initialDateRange.startDate).format('YYYY-MM-DD'))
+    setCheckOutDate(moment(initialDateRange.endDate).format('YYYY-MM-DD'))
     const currentDateString = moment().format('YYYY-MM-DD'); // Get the current date in a valid format
     const pickupTime = moment(currentDateString + ' ' + savedPickupTime).format('HH:mm');
     const dropOffTime = moment(currentDateString + ' ' + savedDropOffTime).format('HH:mm');
@@ -149,6 +151,7 @@ const SearchBookTransfer = () => {
       <div className="container">
         <div className="search-transfer__wrapper">
           <Sidebar
+            dropOff={dropoff} checkInDate={checkInDate} checkOutDate={checkOutDate}
             price={{
               values: filters.price_range,
               onChange: (price_range) => setFilters(prevState => ({ ...prevState, price_range }))
@@ -299,7 +302,7 @@ interface SidebarFilters {
   specification: { spec_name: string, spec_total: number }[]
 }
 
-const Sidebar = ({ filters, price }: {
+const Sidebar = ({ filters, price, dropOff, checkInDate, checkOutDate }: {
   filters: {
     supplier: {
       values: string[]
@@ -323,9 +326,18 @@ const Sidebar = ({ filters, price }: {
     values: [number, number]
     onChange: (values: [number, number]) => void
   }
+  dropOff: any
+  checkInDate: any
+  checkOutDate: any
 }) => {
-  const { data, loading }: { loading: boolean, data: SidebarFilters } = useFetch('/car-business-booking/filters', 'POST')
-  console.log("allData : ", data);
+  const payload = {
+    drop_off: dropOff,
+    check_in: checkInDate,
+    check_out: checkOutDate,
+    price_range: `${price.values[0]}-${price.values[1]}`,
+  }
+  const { data, loading }: { loading: boolean, data: SidebarFilters } = useFetch('/car-business-booking/filters', 'POST', payload)
+  console.log("filter data : ", data);
   return loading ? (
     <LoadingOverlay />
   ) : (
