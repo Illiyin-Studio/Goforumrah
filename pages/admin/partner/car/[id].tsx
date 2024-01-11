@@ -148,7 +148,7 @@ const PartnerCarDetailContent = (props: CarProps) => {
         {(selectedTab === 'Overview') && (
           <div className="admin-partner__detail-content__tab-content">
             <CarDetailsOverview carData={data} />
-            <CarBookingOverview />
+            <CarBookingOverview carData={data} />
           </div>
         )}
         {(selectedTab === 'Details') && (
@@ -310,7 +310,7 @@ const CarDetailsOverview = (props) => {
             },
             {
               label: "Booking",
-              data: data.map((item) => item.revenue), // Update data based on fetched data
+              data: data.map((item) => item.total_booking), // Update data based on fetched data
               backgroundColor: "#8DDBC6",
               barThickness: 6,
             },
@@ -333,11 +333,6 @@ const CarDetailsOverview = (props) => {
   if (overviewRevenueLoading) {
     return <LoadingOverlay />;
   }
-
-  if (overviewRevenueError) {
-    return <div>Error Fetching Data</div>;
-  }
-
 
   const handleFilterChange = (filterValue) => {
     setSelectedFilter(filterValue);
@@ -364,7 +359,7 @@ const CarDetailsOverview = (props) => {
             },
             {
               label: "Booking",
-              data: data.map((item) => item.booking), // Update data based on fetched data
+              data: data.map((item) => item.total_booking), // Update data based on fetched data
               backgroundColor: "#8DDBC6",
               barThickness: 6,
             },
@@ -414,12 +409,25 @@ const CarDetailsOverview = (props) => {
           </DropdownMenu>
         </div>
       </div>
-      <Bar options={options} data={chartData} />
+      {overviewRevenueError ? (
+        <div>Error Fetching Data</div>
+      ) : (
+        <Bar options={options} data={chartData} />
+      )}
     </div>
   )
 }
 
-const CarBookingOverview = () => {
+const CarBookingOverview = (props) => {
+  const [selectedFilter, setSelectedFilter] = useState(2); // Default filter: this month
+  const {carData} = props
+  const id_car_business = carData?.car?.id_car_business
+
+  //Retrive Data from API
+  const [overviewBooking, setOverviewBooking] = useState(null);
+  const [overviewBookingLoading, setOverviewBookingLoading] = useState(true);
+  const [overviewBookingError, setOverviewBookingError] = useState(null);
+
   const booking = [
     { id: '01', type: 'Mercedez-Benz E-Class Estate', pickupDate: 'Fri, 05 Oct 22', pickupLocation: 'King Abdulaziz International Airport - Jeddah', dropoffDate: 'Mon, 8 Oct 22', dropoffLocation: 'Makkah Station - Mekkah', status: '0', linkURL: '#' },
     { id: '02', type: 'Mercedez-Benz E-Class Estate', pickupDate: 'Fri, 05 Oct 22', pickupLocation: 'King Abdulaziz International Airport - Jeddah', dropoffDate: 'Mon, 8 Oct 22', dropoffLocation: 'Makkah Station - Mekkah', status: '0', linkURL: '#' },
@@ -432,70 +440,129 @@ const CarBookingOverview = () => {
   ]
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
 
+  const payload = {
+    id_car_business: id_car_business,
+    filter: selectedFilter //filter (1 = this week, 2 = this month, 3 = this year) default = 2.
+  };
+  
+  const handleFilterChange = (filterValue) => {
+    setSelectedFilter(filterValue);
+  };
+
+  const fetchOverviewBooking = async () => {
+    try {
+      const { status, data, ok, error } = await callAPI('/admin-car-business/overview-booking', 'POST', payload, true);
+      setOverviewBooking(data);
+      setOverviewBookingLoading(false);
+    } catch (error) {
+      setOverviewBookingError(error);
+      setOverviewBookingLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!id_car_business) return
+
+    fetchOverviewBooking();
+  }, [id_car_business, selectedFilter]);
+
+  // console.log("overviewBooking : ", overviewBooking, " selectedFilter : ", selectedFilter);
   return (
     <div className="admin-partner__detail-content__inner">
       <div className="admin-partner__detail-content__inner-head">
         <div className="admin-partner__detail-content__inner-head--left">
           <h5>Booking Overview</h5>
-          <div className="admin-partner__header-search">
-            <input type="text" className="form-control" placeholder="Search" />
-            <SVGIcon src={Icons.Search} width={20} height={20} />
-          </div>
         </div>
         <div className="custom-dropdown">
           <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
             <SVGIcon src={Icons.Filter} width={20} height={20} />
-            <div style={{ whiteSpace: "nowrap" }}>This Month</div>
+            <div style={{ whiteSpace: "nowrap" }}>{selectedFilter === 1 ? 'This Week' : selectedFilter === 2 ? 'This Month' : 'This Year'}</div>
             <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
           </div>
           <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-partner__header-dropdown-menu" style={{ marginTop: 8, width: 180 }}>
             <div className="custom-dropdown-menu__options">
-              <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                Today
-              </Link>
-              <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+              <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly" onClick={(e) => {
+                e.preventDefault();
+                handleFilterChange(1)
+                }}>
                 This Week
               </Link>
-              <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+              <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly" onClick={(e) => {
+                e.preventDefault();
+                handleFilterChange(2)
+                }}>
                 This Month
+              </Link>
+              <Link href="#" className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly" onClick={(e) => {
+                e.preventDefault();
+                handleFilterChange(3)
+                }}>
+                This Year
               </Link>
             </div>
           </DropdownMenu>
         </div>
       </div>
       <div className="admin-partner__content">
-        <table className="admin-partner__table">
-          <thead>
-            <tr className="admin-partner__table-list">
-              <th>No.</th>
-              <th>Car Type</th>
-              <th>Pick-up</th>
-              <th>Drop-off</th>
-              <th className="admin-partner__table-list--center">Status</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            {booking.map((car, index) => (
-              <BookingList {...car} key={index} />
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div className="admin-booking-hotel__pagination">
-        <div className="pagination">
-          <button type="button" className="pagination__button pagination__button--arrow">
-            <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
-          </button>
-          <button type="button" className="pagination__button active">1</button>
-          <button type="button" className="pagination__button">2</button>
-          <button type="button" className="pagination__button">3</button>
-          <button type="button" className="pagination__button">...</button>
-          <button type="button" className="pagination__button">12</button>
-          <button type="button" className="pagination__button pagination__button--arrow">
-            <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
-          </button>
-        </div>
+        {overviewBookingLoading ? (
+          <p>Loading ...</p>
+        ) : (
+          <table className="admin-partner__table">
+            <thead>
+              <tr className="admin-partner__table-list">
+                <th>No.</th>
+                <th>Car Type</th>
+                <th>Pick-up</th>
+                <th>Drop-off</th>
+                <th className="admin-partner__table-list--center">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              { overviewBooking.length === 0 ? (
+                <tr>
+                  <td colSpan={6} className="admin-partner__table-list--empty">
+                    No data
+                  </td>
+                </tr>
+              ) : overviewBooking.map((booking, index) => (
+                <tr className="admin-partner__table-list" key="index">
+                  <td>{index + 1}</td>
+                  <td className="admin-partner__table-list--truncate">{booking?.car_brand} {booking?.model} {booking?.edition}</td>
+                  <td className="admin-partner__table-list--truncate">
+                    <div className="admin-partner__table-list--col">
+                      <p>{booking?.pickup}</p>
+                      <p className="admin-partner__table-list--col-desc">{booking?.pickup_date_time}</p>
+                    </div>
+                  </td>
+                  <td className="admin-partner__table-list--truncate">
+                    <div>
+                      <p>{booking?.dropoff}</p>
+                      <p className="admin-partner__table-list--col-desc">{booking?.dropoff_date_time}</p>
+                    </div>
+                  </td>
+                  <td>
+                    {booking?.status === 0 ? (
+                      <div className="admin-partner__table-status admin-partner__table-status--waiting">Waiting Payment</div>                      
+                    ) : booking?.status === 1 ? (
+                      <div className="admin-partner__table-status admin-partner__table-status--waiting">Waiting Credit Card Verification</div>                      
+                    ) : booking?.status === 2 ? (
+                      <div className="admin-partner__table-status admin-partner__table-status--paid">Confrimed</div>                      
+                    ) : booking?.status === 2 ? (
+                      <div className="admin-partner__table-status admin-partner__table-status--paid">Confrimed</div>                      
+                    ) : booking?.status === 2 && booking?.dropoff_date_time <= new Date() ? (
+                      <div className="admin-partner__table-status admin-partner__table-status--paid">Completed</div>                      
+                    ) : (
+                      <div className="admin-partner__table-status admin-partner__table-status--completed">undifined</div>
+                    )}
+                  </td>
+                </tr>
+              ))}
+              {/* {booking.map((car, index) => (
+                <BookingList {...car} key={index} />
+              ))} */}
+            </tbody>
+          </table>          
+        )}
       </div>
     </div>
   )

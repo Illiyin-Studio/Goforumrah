@@ -35,5 +35,16 @@
           margin-left: 0;
         }
       }
+      &-customer-feedback {
+        // margin-top: 92px;
+        // margin-left: 233px;
+        // padding: toRem(24) toRem(24) toRem(48);
+        // min-height: calc(100vh - 92px);
+        background-color: $neutral-light;
+    
+        @include media-breakpoint-down(xl) {
+          margin-left: 0;
+        }
+      }
   }
 }
