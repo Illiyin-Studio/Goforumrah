@@ -335,6 +335,12 @@ interface UtteranceProps {
 }
 
 const Utterance = (props) => {
+
+  const statusReservationValue = ['Need to fill out the payment form', 'Waiting Payment Verification', 'Confirmed', 'Rejected', 'Cancelled', 'Checked In', 'Checked Out', 'Completed'];
+  const carData = props?.personalAndCarData?.carData[0];
+  const statusIndex = carData?.reservation_status == 1 ? 5 : carData?.reservation_status == 2 ? 6 : carData?.status || 0; // Default to 0 if status is not available
+  const statusMessage = statusReservationValue[statusIndex];
+
   return (
     <div className="cancelation__card cancelation__card--row">
       <div className="cancelation__utterance ">
@@ -343,7 +349,7 @@ const Utterance = (props) => {
         </div>
         <div className="cancelation__utterance-subtitile">
           <p className="cancelation__utterance-subtitile">Thanks {props?.personalAndCarData?.carData[0]?.fullname}</p>
-          <h4>Your booking in {props?.personalAndCarData?.carData[0]?.pickup} to {props?.personalAndCarData?.carData[0]?.dropoff}  is confirmed </h4>
+          <h4>Your booking in {props?.personalAndCarData?.carData[0]?.pickup} to {props?.personalAndCarData?.carData[0]?.dropoff}  is {statusMessage}  </h4>
         </div>
       </div>
       {!props.isStatusCompleted && (

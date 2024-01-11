@@ -51,22 +51,22 @@ export default function CustomerFeedbackBusiness({ propertyCar }) {
       <Navbar showHelp={true} lightMode={true} showNotification={true} loggedIn={true} />
                 <HeaderCustomer />
             </div>
-        <div className="container container-guestreview">
+        <div className="container container-customerfeedback">
 
           {isLoadingOverall ? (
-            <div className="admin-guestreview-business__summary">
+            <div className="admin-customerfeedback-business__summary">
               Loading Data Overall...
             </div>
           ) : (
-            <div className="admin-guestreview-business__summary">
-              <div className="admin-guestreview-business__top-content">
-                <div className="admin-guestreview-business__average-rating--wrapper">
-                  <div className="admin-guestreview-business__average-rating--header">
-                    <p className="admin-guestreview-business__average-rating--header">Average Rating</p>
-                    <div className="admin-guestreview-business__average-rating--overall">
-                      <div className="admin-guestreview-business__average-rating--review">
-                        <h5 className="admin-guestreview-business__average-rating--review">4.0</h5>
-                        <div className="admin-guestreview-business__average-rating--star">
+            <div className="admin-customerfeedback-business__summary">
+              <div className="admin-customerfeedback-business__top-content">
+                <div className="admin-customerfeedback-business__average-rating--wrapper">
+                  <div className="admin-customerfeedback-business__average-rating--header">
+                    <p className="admin-customerfeedback-business__average-rating--header">Average Rating</p>
+                    <div className="admin-customerfeedback-business__average-rating--overall">
+                      <div className="admin-customerfeedback-business__average-rating--review">
+                        <h5 className="admin-customerfeedback-business__average-rating--review">4.0</h5>
+                        <div className="admin-customerfeedback-business__average-rating--star">
                           <SVGIcon src={Icons.Star} width={20} height={20} />
                           <SVGIcon src={Icons.Star} width={20} height={20} />
                           <SVGIcon src={Icons.Star} width={20} height={20} />
@@ -74,148 +74,148 @@ export default function CustomerFeedbackBusiness({ propertyCar }) {
                           <SVGIcon src={Icons.Star} width={20} height={20} />
                         </div>
                       </div>
-                      <p className="admin-guestreview-business__average-rating--desc">Based on {32} Reviews</p>
+                      <p className="admin-customerfeedback-business__average-rating--desc">Based on {32} Reviews</p>
                     </div>
                   </div>
-                  <div className="admin-guestreview-business__average-rating-chart">
-                    <div className="admin-guestreview-business__average-rating-rate">
-                      <div className="admin-guestreview-business__average-rating-rate--number">
-                        <p className="admin-guestreview-business__average-rating-rate--rating">5</p>
-                        <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
+                  <div className="admin-customerfeedback-business__average-rating-chart">
+                    <div className="admin-customerfeedback-business__average-rating-rate">
+                      <div className="admin-customerfeedback-business__average-rating-rate--number">
+                        <p className="admin-customerfeedback-business__average-rating-rate--rating">5</p>
+                        <SVGIcon className="admin-customerfeedback-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
                       </div>
-                      <div className="admin-guestreview-business__average-rating-rate--bar">
-                        <div className="admin-guestreview-business__average-rating-rate--level"
+                      <div className="admin-customerfeedback-business__average-rating-rate--bar">
+                        <div className="admin-customerfeedback-business__average-rating-rate--level"
                           style={{ width: `70%` }}>
                         </div>
 
                       </div>
                     </div>
-                    <div className="admin-guestreview-business__average-rating-rate">
-                      <div className="admin-guestreview-business__average-rating-rate--number">
-                        <p className="admin-guestreview-business__average-rating-rate--rating">4</p>
-                        <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
+                    <div className="admin-customerfeedback-business__average-rating-rate">
+                      <div className="admin-customerfeedback-business__average-rating-rate--number">
+                        <p className="admin-customerfeedback-business__average-rating-rate--rating">4</p>
+                        <SVGIcon className="admin-customerfeedback-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
                       </div>
-                      <div className="admin-guestreview-business__average-rating-rate--bar">
-                        <div className="admin-guestreview-business__average-rating-rate--level" style={{ width: `70%` }}></div>
-                      </div>
-                    </div>
-                    <div className="admin-guestreview-business__average-rating-rate">
-                      <div className="admin-guestreview-business__average-rating-rate--number">
-                        <p className="admin-guestreview-business__average-rating-rate--rating">3</p>
-                        <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
-                      </div>
-                      <div className="admin-guestreview-business__average-rating-rate--bar">
-                        <div className="admin-guestreview-business__average-rating-rate--level" style={{ width: `70%` }}></div>
+                      <div className="admin-customerfeedback-business__average-rating-rate--bar">
+                        <div className="admin-customerfeedback-business__average-rating-rate--level" style={{ width: `70%` }}></div>
                       </div>
                     </div>
-                    <div className="admin-guestreview-business__average-rating-rate">
-                      <div className="admin-guestreview-business__average-rating-rate--number">
-                        <p className="admin-guestreview-business__average-rating-rate--rating">2</p>
-                        <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
+                    <div className="admin-customerfeedback-business__average-rating-rate">
+                      <div className="admin-customerfeedback-business__average-rating-rate--number">
+                        <p className="admin-customerfeedback-business__average-rating-rate--rating">3</p>
+                        <SVGIcon className="admin-customerfeedback-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
                       </div>
-                      <div className="admin-guestreview-business__average-rating-rate--bar">
-                        <div className="admin-guestreview-business__average-rating-rate--level" style={{ width: `70%` }}></div>
+                      <div className="admin-customerfeedback-business__average-rating-rate--bar">
+                        <div className="admin-customerfeedback-business__average-rating-rate--level" style={{ width: `70%` }}></div>
                       </div>
                     </div>
-                    <div className="admin-guestreview-business__average-rating-rate">
-                      <div className="admin-guestreview-business__average-rating-rate--number">
-                        <p className="admin-guestreview-business__average-rating-rate--rating">1</p>
-                        <SVGIcon className="admin-guestreview-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
+                    <div className="admin-customerfeedback-business__average-rating-rate">
+                      <div className="admin-customerfeedback-business__average-rating-rate--number">
+                        <p className="admin-customerfeedback-business__average-rating-rate--rating">2</p>
+                        <SVGIcon className="admin-customerfeedback-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
                       </div>
-                      <div className="admin-guestreview-business__average-rating-rate--bar">
-                        <div className="admin-guestreview-business__average-rating-rate--level" style={{ width: `70%` }}></div>
+                      <div className="admin-customerfeedback-business__average-rating-rate--bar">
+                        <div className="admin-customerfeedback-business__average-rating-rate--level" style={{ width: `70%` }}></div>
+                      </div>
+                    </div>
+                    <div className="admin-customerfeedback-business__average-rating-rate">
+                      <div className="admin-customerfeedback-business__average-rating-rate--number">
+                        <p className="admin-customerfeedback-business__average-rating-rate--rating">1</p>
+                        <SVGIcon className="admin-customerfeedback-business__average-rating-rate--number" src={Icons.Star} width={12} height={12} />
+                      </div>
+                      <div className="admin-customerfeedback-business__average-rating-rate--bar">
+                        <div className="admin-customerfeedback-business__average-rating-rate--level" style={{ width: `70%` }}></div>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div className="admin-guestreview-business__top-content-separator"></div>
-                <div className="admin-guestreview-business__overall-category">
-                  <div className="admin-guestreview-business__overall-category--header">
-                    <p className="admin-guestreview-business__overall-category--header">Overall Category :</p>
-                    <div className="admin-guestreview-business__overall-category--desc">
+                <div className="admin-customerfeedback-business__top-content-separator"></div>
+                <div className="admin-customerfeedback-business__overall-category">
+                  <div className="admin-customerfeedback-business__overall-category--header">
+                    <p className="admin-customerfeedback-business__overall-category--header">Overall Category :</p>
+                    <div className="admin-customerfeedback-business__overall-category--desc">
                       it is the most common aspect of any guest experience. They are rated by your guests and are independent of your overall review score
                     </div>
                   </div>
 
-                  <div className="admin-guestreview-business__overall-category-split--wrapper">
-                    <div className="admin-guestreview-business__overall-category-split">
-                      <div className="admin-guestreview-business__overall-category-chart">
-                        <div className="admin-guestreview-business__overall-category-chart--wrapper">
-                          <p className="admin-guestreview-business__overall-category-chart--desc">Value for money</p>
-                          <div className="admin-guestreview-business__overall-category-bar--wrapper">
-                            <div className="admin-guestreview-business__overall-category-rate">
-                              <div className="admin-guestreview-business__overall-category-rate-bar">
-                                <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `85%` }}></div>
+                  <div className="admin-customerfeedback-business__overall-category-split--wrapper">
+                    <div className="admin-customerfeedback-business__overall-category-split">
+                      <div className="admin-customerfeedback-business__overall-category-chart">
+                        <div className="admin-customerfeedback-business__overall-category-chart--wrapper">
+                          <p className="admin-customerfeedback-business__overall-category-chart--desc">Value for money</p>
+                          <div className="admin-customerfeedback-business__overall-category-bar--wrapper">
+                            <div className="admin-customerfeedback-business__overall-category-rate">
+                              <div className="admin-customerfeedback-business__overall-category-rate-bar">
+                                <div className="admin-customerfeedback-business__overall-category-rate-level admin-customerfeedback-business__overall-category-rate-level--1" style={{ width: `85%` }}></div>
                               </div>
                             </div>
-                            <p className="admin-guestreview-business__overall-category-rate--value">4.5</p>
+                            <p className="admin-customerfeedback-business__overall-category-rate--value">4.5</p>
                           </div>
                         </div>
                       </div>
-                      <div className="admin-guestreview-business__overall-category-chart">
-                        <div className="admin-guestreview-business__overall-category-chart--wrapper">
-                          <p className="admin-guestreview-business__overall-category-chart--desc">Condition</p>
-                          <div className="admin-guestreview-business__overall-category-bar--wrapper">
-                            <div className="admin-guestreview-business__overall-category-rate">
-                              <div className="admin-guestreview-business__overall-category-rate-bar">
-                                <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `50%` }}></div>
+                      <div className="admin-customerfeedback-business__overall-category-chart">
+                        <div className="admin-customerfeedback-business__overall-category-chart--wrapper">
+                          <p className="admin-customerfeedback-business__overall-category-chart--desc">Condition</p>
+                          <div className="admin-customerfeedback-business__overall-category-bar--wrapper">
+                            <div className="admin-customerfeedback-business__overall-category-rate">
+                              <div className="admin-customerfeedback-business__overall-category-rate-bar">
+                                <div className="admin-customerfeedback-business__overall-category-rate-level admin-customerfeedback-business__overall-category-rate-level--1" style={{ width: `50%` }}></div>
                               </div>
                             </div>
-                            <p className="admin-guestreview-business__overall-category-rate--value">2.5</p>
+                            <p className="admin-customerfeedback-business__overall-category-rate--value">2.5</p>
                           </div>
                         </div>
                       </div>
-                      <div className="admin-guestreview-business__overall-category-chart">
-                        <div className="admin-guestreview-business__overall-category-chart--wrapper">
-                          <p className="admin-guestreview-business__overall-category-chart--desc">Cleanliness</p>
-                          <div className="admin-guestreview-business__overall-category-bar--wrapper">
-                            <div className="admin-guestreview-business__overall-category-rate">
-                              <div className="admin-guestreview-business__overall-category-rate-bar">
-                                <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `70%` }}></div>
+                      <div className="admin-customerfeedback-business__overall-category-chart">
+                        <div className="admin-customerfeedback-business__overall-category-chart--wrapper">
+                          <p className="admin-customerfeedback-business__overall-category-chart--desc">Cleanliness</p>
+                          <div className="admin-customerfeedback-business__overall-category-bar--wrapper">
+                            <div className="admin-customerfeedback-business__overall-category-rate">
+                              <div className="admin-customerfeedback-business__overall-category-rate-bar">
+                                <div className="admin-customerfeedback-business__overall-category-rate-level admin-customerfeedback-business__overall-category-rate-level--1" style={{ width: `70%` }}></div>
                               </div>
                             </div>
-                            <p className="admin-guestreview-business__overall-category-rate--value">4.3</p>
+                            <p className="admin-customerfeedback-business__overall-category-rate--value">4.3</p>
                           </div>
                         </div>
                       </div>
                     </div>
-                    <div className="admin-guestreview-business__overall-category-split">
-                      <div className="admin-guestreview-business__overall-category-chart">
-                        <div className="admin-guestreview-business__overall-category-chart--wrapper">
-                          <p className="admin-guestreview-business__overall-category-chart--desc">Facilities</p>
-                          <div className="admin-guestreview-business__overall-category-bar--wrapper">
-                            <div className="admin-guestreview-business__overall-category-rate">
-                              <div className="admin-guestreview-business__overall-category-rate-bar">
-                                <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `70%` }}></div>
+                    <div className="admin-customerfeedback-business__overall-category-split">
+                      <div className="admin-customerfeedback-business__overall-category-chart">
+                        <div className="admin-customerfeedback-business__overall-category-chart--wrapper">
+                          <p className="admin-customerfeedback-business__overall-category-chart--desc">Facilities</p>
+                          <div className="admin-customerfeedback-business__overall-category-bar--wrapper">
+                            <div className="admin-customerfeedback-business__overall-category-rate">
+                              <div className="admin-customerfeedback-business__overall-category-rate-bar">
+                                <div className="admin-customerfeedback-business__overall-category-rate-level admin-customerfeedback-business__overall-category-rate-level--1" style={{ width: `70%` }}></div>
                               </div>
                             </div>
-                            <p className="admin-guestreview-business__overall-category-rate--value">4.3</p>
+                            <p className="admin-customerfeedback-business__overall-category-rate--value">4.3</p>
                           </div>
                         </div>
                       </div>
-                      <div className="admin-guestreview-business__overall-category-chart">
-                        <div className="admin-guestreview-business__overall-category-chart--wrapper">
-                          <p className="admin-guestreview-business__overall-category-chart--desc">Comfort</p>
-                          <div className="admin-guestreview-business__overall-category-bar--wrapper">
-                            <div className="admin-guestreview-business__overall-category-rate">
-                              <div className="admin-guestreview-business__overall-category-rate-bar">
-                                <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `98%` }}></div>
+                      <div className="admin-customerfeedback-business__overall-category-chart">
+                        <div className="admin-customerfeedback-business__overall-category-chart--wrapper">
+                          <p className="admin-customerfeedback-business__overall-category-chart--desc">Comfort</p>
+                          <div className="admin-customerfeedback-business__overall-category-bar--wrapper">
+                            <div className="admin-customerfeedback-business__overall-category-rate">
+                              <div className="admin-customerfeedback-business__overall-category-rate-bar">
+                                <div className="admin-customerfeedback-business__overall-category-rate-level admin-customerfeedback-business__overall-category-rate-level--1" style={{ width: `98%` }}></div>
                               </div>
                             </div>
-                            <p className="admin-guestreview-business__overall-category-rate--value">4.9</p>
+                            <p className="admin-customerfeedback-business__overall-category-rate--value">4.9</p>
                           </div>
                         </div>
                       </div>
-                      <div className="admin-guestreview-business__overall-category-chart">
-                        <div className="admin-guestreview-business__overall-category-chart--wrapper">
-                          <p className="admin-guestreview-business__overall-category-chart--desc">Staff</p>
-                          <div className="admin-guestreview-business__overall-category-bar--wrapper">
-                            <div className="admin-guestreview-business__overall-category-rate">
-                              <div className="admin-guestreview-business__overall-category-rate-bar">
-                                <div className="admin-guestreview-business__overall-category-rate-level admin-guestreview-business__overall-category-rate-level--1" style={{ width: `70%` }}></div>
+                      <div className="admin-customerfeedback-business__overall-category-chart">
+                        <div className="admin-customerfeedback-business__overall-category-chart--wrapper">
+                          <p className="admin-customerfeedback-business__overall-category-chart--desc">Staff</p>
+                          <div className="admin-customerfeedback-business__overall-category-bar--wrapper">
+                            <div className="admin-customerfeedback-business__overall-category-rate">
+                              <div className="admin-customerfeedback-business__overall-category-rate-bar">
+                                <div className="admin-customerfeedback-business__overall-category-rate-level admin-customerfeedback-business__overall-category-rate-level--1" style={{ width: `70%` }}></div>
                               </div>
                             </div>
-                            <p className="admin-guestreview-business__overall-category-rate--value">4.3</p>
+                            <p className="admin-customerfeedback-business__overall-category-rate--value">4.3</p>
                           </div>
                         </div>
                       </div>
@@ -223,7 +223,7 @@ export default function CustomerFeedbackBusiness({ propertyCar }) {
                   </div>
                 </div>
               </div>
-              <div className="admin-guestreview-business__banner-wrapper">
+              <div className="admin-customerfeedback-business__banner-wrapper">
                 <div className="homepage__banner" >
                   <div className="col-auto">
                     <div className="icon">
@@ -246,15 +246,15 @@ export default function CustomerFeedbackBusiness({ propertyCar }) {
 
           {/* REVIEW */}
 
-          <div className="admin-guestreview-business__guest-rating">
-            <div className="admin-guestreview-business__sidemenu-filter">
-              <div className="admin-guestreview-business__sidemenu-filter-block">
-                <a className="admin-guestreview-business__sidemenu-filter-head" data-bs-toggle="collapse" href="#popularFilterCollapse" role="button" aria-expanded="true" aria-controls="popularFilterCollapse">
-                  <div className="admin-guestreview-business__sidemenu-filter-head--title">Stars</div>
+          <div className="admin-customerfeedback-business__guest-rating">
+            <div className="admin-customerfeedback-business__sidemenu-filter">
+              <div className="admin-customerfeedback-business__sidemenu-filter-block">
+                <a className="admin-customerfeedback-business__sidemenu-filter-head" data-bs-toggle="collapse" href="#popularFilterCollapse" role="button" aria-expanded="true" aria-controls="popularFilterCollapse">
+                  <div className="admin-customerfeedback-business__sidemenu-filter-head--title">Stars</div>
                   <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
                 </a>
-                <div id="popularFilterCollapse" className="collapse show admin-guestreview-business__sidemenu-filter-block">
-                  <div className="admin-guestreview-business__sidemenu-filter-item form-check">
+                <div id="popularFilterCollapse" className="collapse show admin-customerfeedback-business__sidemenu-filter-block">
+                  <div className="admin-customerfeedback-business__sidemenu-filter-item form-check">
                     <input
                       type="checkbox"
                       id="filterInput5Star"
@@ -263,7 +263,7 @@ export default function CustomerFeedbackBusiness({ propertyCar }) {
                       onChange={() => handleStarFilter(5)}
                     />
                     <label htmlFor="filterInput5Star" className="form-check-label">
-                      <div className="admin-guestreview-business__sidemenu-rating-star">
+                      <div className="admin-customerfeedback-business__sidemenu-rating-star">
                         <SVGIcon src={Icons.Star} width={20} height={20} />
                         <SVGIcon src={Icons.Star} width={20} height={20} />
                         <SVGIcon src={Icons.Star} width={20} height={20} />
@@ -272,7 +272,7 @@ export default function CustomerFeedbackBusiness({ propertyCar }) {
                       </div>
                     </label>
                   </div>
-                  <div className="admin-guestreview-business__sidemenu-filter-item form-check">
+                  <div className="admin-customerfeedback-business__sidemenu-filter-item form-check">
                     <input
                       type="checkbox"
                       id="filterInput4Star"
@@ -281,7 +281,7 @@ export default function CustomerFeedbackBusiness({ propertyCar }) {
                       onChange={() => handleStarFilter(4)}
                     />
                     <label htmlFor="filterInput4Star" className="form-check-label">
-                      <div className="admin-guestreview-business__sidemenu-rating-star">
+                      <div className="admin-customerfeedback-business__sidemenu-rating-star">
                         <SVGIcon src={Icons.Star} width={20} height={20} />
                         <SVGIcon src={Icons.Star} width={20} height={20} />
                         <SVGIcon src={Icons.Star} width={20} height={20} />
@@ -289,7 +289,7 @@ export default function CustomerFeedbackBusiness({ propertyCar }) {
                       </div>
                     </label>
                   </div>
-                  <div className="admin-guestreview-business__sidemenu-filter-item form-check">
+                  <div className="admin-customerfeedback-business__sidemenu-filter-item form-check">
                     <input
                       type="checkbox"
                       id="filterInput3Star"
@@ -298,14 +298,14 @@ export default function CustomerFeedbackBusiness({ propertyCar }) {
                       onChange={() => handleStarFilter(3)}
                     />
                     <label htmlFor="filterInput3Star" className="form-check-label">
-                      <div className="admin-guestreview-business__sidemenu-rating-star">
+                      <div className="admin-customerfeedback-business__sidemenu-rating-star">
                         <SVGIcon src={Icons.Star} width={20} height={20} />
                         <SVGIcon src={Icons.Star} width={20} height={20} />
                         <SVGIcon src={Icons.Star} width={20} height={20} />
                       </div>
                     </label>
                   </div>
-                  <div className="admin-guestreview-business__sidemenu-filter-item form-check">
+                  <div className="admin-customerfeedback-business__sidemenu-filter-item form-check">
                     <input
                       type="checkbox"
                       id="filterInput2Star"
@@ -314,13 +314,13 @@ export default function CustomerFeedbackBusiness({ propertyCar }) {
                       onChange={() => handleStarFilter(2)}
                     />
                     <label htmlFor="filterInput2Star" className="form-check-label">
-                      <div className="admin-guestreview-business__sidemenu-rating-star">
+                      <div className="admin-customerfeedback-business__sidemenu-rating-star">
                         <SVGIcon src={Icons.Star} width={20} height={20} />
                         <SVGIcon src={Icons.Star} width={20} height={20} />
                       </div>
                     </label>
                   </div>
-                  <div className="admin-guestreview-business__sidemenu-filter-item form-check">
+                  <div className="admin-customerfeedback-business__sidemenu-filter-item form-check">
                     <input
                       type="checkbox"
                       id="filterInput1Star"
@@ -329,18 +329,18 @@ export default function CustomerFeedbackBusiness({ propertyCar }) {
                       onChange={() => handleStarFilter(1)}
                     />
                     <label htmlFor="filterInput1Star" className="form-check-label">
-                      <div className="admin-guestreview-business__sidemenu-rating-star">
+                      <div className="admin-customerfeedback-business__sidemenu-rating-star">
                         <SVGIcon src={Icons.Star} width={20} height={20} />
                       </div>
                     </label>
                   </div>
                 </div>
               </div>
-              <div className="admin-guestreview-business__sidemenu-separator"></div>
+              <div className="admin-customerfeedback-business__sidemenu-separator"></div>
 
             </div>
-            <div className="admin-guestreview-business__guest-rating-inner">
-              <div className="admin-guestreview-business__guest-rating-inner-info">
+            <div className="admin-customerfeedback-business__guest-rating-inner">
+              <div className="admin-customerfeedback-business__guest-rating-inner-info">
                 <div className="custom-dropdown">
                   <div onClick={() => setShowReviewDropdown(true)} className="custom-dropdown-toggle">
                     {filter === 1 &&
@@ -364,19 +364,19 @@ export default function CustomerFeedbackBusiness({ propertyCar }) {
 
 
                   </div>
-                  <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-guestreview-business__dropdown-menu-option" style={{ marginTop: 8, width: 194 }}>
-                    <div className="admin-guestreview-business__guest-rating-dropdown custom-dropdown-menu__options">
-                      <Link href="#" onClick={() => handleFilter(1)} className="admin-guestreview-business__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                  <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-customerfeedback-business__dropdown-menu-option" style={{ marginTop: 8, width: 194 }}>
+                    <div className="admin-customerfeedback-business__guest-rating-dropdown custom-dropdown-menu__options">
+                      <Link href="#" onClick={() => handleFilter(1)} className="admin-customerfeedback-business__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         All Review
-                        {filter === 1 && <SVGIcon src={Icons.Check} width={16} height={16} className="admin-guestreview-business__dropdown dropdown-toggle-arrow" />}
+                        {filter === 1 && <SVGIcon src={Icons.Check} width={16} height={16} className="admin-customerfeedback-business__dropdown dropdown-toggle-arrow" />}
                       </Link>
-                      <Link href="#" onClick={() => handleFilter(2)} className="admin-guestreview-business__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href="#" onClick={() => handleFilter(2)} className="admin-customerfeedback-business__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         With Comment
-                        {filter === 2 && <SVGIcon src={Icons.Check} width={16} height={16} className="admin-guestreview-business__dropdown dropdown-toggle-arrow" />}
+                        {filter === 2 && <SVGIcon src={Icons.Check} width={16} height={16} className="admin-customerfeedback-business__dropdown dropdown-toggle-arrow" />}
                       </Link>
-                      <Link href="#" onClick={() => handleFilter(3)} className="admin-guestreview-business__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href="#" onClick={() => handleFilter(3)} className="admin-customerfeedback-business__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         No Reply
-                        {filter === 3 && <SVGIcon src={Icons.Check} width={16} height={16} className="admin-guestreview-business__dropdown dropdown-toggle-arrow" />}
+                        {filter === 3 && <SVGIcon src={Icons.Check} width={16} height={16} className="admin-customerfeedback-business__dropdown dropdown-toggle-arrow" />}
                       </Link>
                     </div>
                   </DropdownMenu>
@@ -400,13 +400,13 @@ export default function CustomerFeedbackBusiness({ propertyCar }) {
                   </div>
                   <DropdownMenu show={showTimeSpanDropdown} setShow={setShowTimeSpanDropdown} className="guest-rating-inner__header-dropdown-menu" style={{ marginTop: 8, width: 194 }}>
                     <div className="custom-dropdown-menu__options">
-                      <Link href="#" onClick={() => handleSort('DESC')} className="admin-guestreview-business__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href="#" onClick={() => handleSort('DESC')} className="admin-customerfeedback-business__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         Newest To Oldest
-                        {sort === 'DESC' && <SVGIcon src={Icons.Check} width={16} height={16} className="admin-guestreview-business__dropdown dropdown-toggle-arrow" />}
+                        {sort === 'DESC' && <SVGIcon src={Icons.Check} width={16} height={16} className="admin-customerfeedback-business__dropdown dropdown-toggle-arrow" />}
                       </Link>
-                      <Link href="#" onClick={() => handleSort('ASC')} className="admin-guestreview-business__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                      <Link href="#" onClick={() => handleSort('ASC')} className="admin-customerfeedback-business__dropdown custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         Oldest To Newest
-                        {sort === 'ASC' && <SVGIcon src={Icons.Check} width={16} height={16} className="admin-guestreview-business__dropdown dropdown-toggle-arrow" />}
+                        {sort === 'ASC' && <SVGIcon src={Icons.Check} width={16} height={16} className="admin-customerfeedback-business__dropdown dropdown-toggle-arrow" />}
                       </Link>
                     </div>
                   </DropdownMenu>
@@ -415,128 +415,128 @@ export default function CustomerFeedbackBusiness({ propertyCar }) {
 
               {
                 isLoadingReview ? (
-                  <div className="admin-guestreview-business__guest-summary">
+                  <div className="admin-customerfeedback-business__guest-summary">
                     Loading Data Review...
                   </div>
                 ) : (
                   isLoadingReview ? (
-                    <div className="admin-guestreview-business__guest-summary">
+                    <div className="admin-customerfeedback-business__guest-summary">
                       Data not found
                     </div>
                   ) : (
                     // reviewData.map((review, index) => (
-                      <div className="admin-guestreview-business__guest-summary" >
-                        <div className="admin-guestreview-business__guest-summary-header">
-                          <div className="admin-guestreview-business__guest-summary-rating">
-                            <h5 className="admin-guestreview-business__guest-summary-rating--value">4.0</h5>
+                      <div className="admin-customerfeedback-business__guest-summary" >
+                        <div className="admin-customerfeedback-business__guest-summary-header">
+                          <div className="admin-customerfeedback-business__guest-summary-rating">
+                            <h5 className="admin-customerfeedback-business__guest-summary-rating--value">4.0</h5>
                             <SVGIcon src={Icons.Star} width={20} height={20} />
                           </div>
-                          <div className="admin-guestreview-business__guest-summary-header-separator"></div>
-                          <div className="admin-guestreview-business__guest-summary-desc--wrapper">
-                            <div className="admin-guestreview-business__guest-summary-desc">
-                              <p className="admin-guestreview-business__guest-summary-desc--customer">James John</p>
-                              <p className="admin-guestreview-business__guest-summary-desc--id">Reservation ID : 321321522021</p>
+                          <div className="admin-customerfeedback-business__guest-summary-header-separator"></div>
+                          <div className="admin-customerfeedback-business__guest-summary-desc--wrapper">
+                            <div className="admin-customerfeedback-business__guest-summary-desc">
+                              <p className="admin-customerfeedback-business__guest-summary-desc--customer">James John</p>
+                              <p className="admin-customerfeedback-business__guest-summary-desc--id">Reservation ID : 321321522021</p>
                             </div>
-                            <div className="admin-guestreview-business__guest-summary-desc--date">
+                            <div className="admin-customerfeedback-business__guest-summary-desc--date">
                               10 JAN 2023
                             </div>
                           </div>
                         </div>
-                        <div className="admin-guestreview-business__sidemenu-separator"></div>
-                        <div className="admin-guestreview-business__guest-summary-split--wrapper">
-                          <div className="admin-guestreview-business__guest-summary-split">
-                            <div className="admin-guestreview-business__guest-summary-chart">
-                              <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                                <p className="admin-guestreview-business__guest-summary-chart--desc">Value for money</p>
-                                <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                                  <div className="admin-guestreview-business__guest-summary-rate">
-                                    <div className="admin-guestreview-business__guest-summary-rate-bar">
+                        <div className="admin-customerfeedback-business__sidemenu-separator"></div>
+                        <div className="admin-customerfeedback-business__guest-summary-split--wrapper">
+                          <div className="admin-customerfeedback-business__guest-summary-split">
+                            <div className="admin-customerfeedback-business__guest-summary-chart">
+                              <div className="admin-customerfeedback-business__guest-summary-chart--wrapper">
+                                <p className="admin-customerfeedback-business__guest-summary-chart--desc">Value for money</p>
+                                <div className="admin-customerfeedback-business__guest-summary-bar--wrapper">
+                                  <div className="admin-customerfeedback-business__guest-summary-rate">
+                                    <div className="admin-customerfeedback-business__guest-summary-rate-bar">
                                       <div
-                                        className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"
+                                        className="admin-customerfeedback-business__guest-summary-rate-level admin-customerfeedback-business__guest-summary-rate-level--1"
                                         style={{ width: `85%` }}
                                       >
                                       </div>
                                     </div>
                                   </div>
-                                  <p className="admin-guestreview-business__guest-summary-rate--value">4.5</p>
+                                  <p className="admin-customerfeedback-business__guest-summary-rate--value">4.5</p>
                                 </div>
                               </div>
                             </div>
-                            <div className="admin-guestreview-business__guest-summary-chart">
-                              <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                                <p className="admin-guestreview-business__guest-summary-chart--desc">Condition</p>
-                                <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                                  <div className="admin-guestreview-business__guest-summary-rate">
-                                    <div className="admin-guestreview-business__guest-summary-rate-bar">
+                            <div className="admin-customerfeedback-business__guest-summary-chart">
+                              <div className="admin-customerfeedback-business__guest-summary-chart--wrapper">
+                                <p className="admin-customerfeedback-business__guest-summary-chart--desc">Condition</p>
+                                <div className="admin-customerfeedback-business__guest-summary-bar--wrapper">
+                                  <div className="admin-customerfeedback-business__guest-summary-rate">
+                                    <div className="admin-customerfeedback-business__guest-summary-rate-bar">
                                       <div
-                                        className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1"
+                                        className="admin-customerfeedback-business__guest-summary-rate-level admin-customerfeedback-business__guest-summary-rate-level--1"
                                         style={{ width: `50%` }}
                                       >
                                       </div>
                                     </div>
                                   </div>
-                                  <p className="admin-guestreview-business__guest-summary-rate--value">2.5</p>
+                                  <p className="admin-customerfeedback-business__guest-summary-rate--value">2.5</p>
                                 </div>
                               </div>
                             </div>
-                            <div className="admin-guestreview-business__guest-summary-chart">
-                              <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                                <p className="admin-guestreview-business__guest-summary-chart--desc">Cleanliness</p>
-                                <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                                  <div className="admin-guestreview-business__guest-summary-rate">
-                                    <div className="admin-guestreview-business__guest-summary-rate-bar">
-                                      <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width: `70%` }}></div>
+                            <div className="admin-customerfeedback-business__guest-summary-chart">
+                              <div className="admin-customerfeedback-business__guest-summary-chart--wrapper">
+                                <p className="admin-customerfeedback-business__guest-summary-chart--desc">Cleanliness</p>
+                                <div className="admin-customerfeedback-business__guest-summary-bar--wrapper">
+                                  <div className="admin-customerfeedback-business__guest-summary-rate">
+                                    <div className="admin-customerfeedback-business__guest-summary-rate-bar">
+                                      <div className="admin-customerfeedback-business__guest-summary-rate-level admin-customerfeedback-business__guest-summary-rate-level--1" style={{ width: `70%` }}></div>
                                     </div>
                                   </div>
-                                  <p className="admin-guestreview-business__guest-summary-rate--value">4.3</p>
+                                  <p className="admin-customerfeedback-business__guest-summary-rate--value">4.3</p>
                                 </div>
                               </div>
                             </div>
                           </div>
-                          <div className="admin-guestreview-business__guest-summary-split">
-                            <div className="admin-guestreview-business__guest-summary-chart">
-                              <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                                <p className="admin-guestreview-business__guest-summary-chart--desc">Facilities</p>
-                                <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                                  <div className="admin-guestreview-business__guest-summary-rate">
-                                    <div className="admin-guestreview-business__guest-summary-rate-bar">
-                                      <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width: `70%` }}></div>
+                          <div className="admin-customerfeedback-business__guest-summary-split">
+                            <div className="admin-customerfeedback-business__guest-summary-chart">
+                              <div className="admin-customerfeedback-business__guest-summary-chart--wrapper">
+                                <p className="admin-customerfeedback-business__guest-summary-chart--desc">Facilities</p>
+                                <div className="admin-customerfeedback-business__guest-summary-bar--wrapper">
+                                  <div className="admin-customerfeedback-business__guest-summary-rate">
+                                    <div className="admin-customerfeedback-business__guest-summary-rate-bar">
+                                      <div className="admin-customerfeedback-business__guest-summary-rate-level admin-customerfeedback-business__guest-summary-rate-level--1" style={{ width: `70%` }}></div>
                                     </div>
                                   </div>
-                                  <p className="admin-guestreview-business__guest-summary-rate--value">4.3</p>
+                                  <p className="admin-customerfeedback-business__guest-summary-rate--value">4.3</p>
                                 </div>
                               </div>
                             </div>
-                            <div className="admin-guestreview-business__guest-summary-chart">
-                              <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                                <p className="admin-guestreview-business__guest-summary-chart--desc">Comfort</p>
-                                <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                                  <div className="admin-guestreview-business__guest-summary-rate">
-                                    <div className="admin-guestreview-business__guest-summary-rate-bar">
-                                      <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width: `98%` }}></div>
+                            <div className="admin-customerfeedback-business__guest-summary-chart">
+                              <div className="admin-customerfeedback-business__guest-summary-chart--wrapper">
+                                <p className="admin-customerfeedback-business__guest-summary-chart--desc">Comfort</p>
+                                <div className="admin-customerfeedback-business__guest-summary-bar--wrapper">
+                                  <div className="admin-customerfeedback-business__guest-summary-rate">
+                                    <div className="admin-customerfeedback-business__guest-summary-rate-bar">
+                                      <div className="admin-customerfeedback-business__guest-summary-rate-level admin-customerfeedback-business__guest-summary-rate-level--1" style={{ width: `98%` }}></div>
                                     </div>
                                   </div>
-                                  <p className="admin-guestreview-business__guest-summary-rate--value">4.9</p>
+                                  <p className="admin-customerfeedback-business__guest-summary-rate--value">4.9</p>
                                 </div>
                               </div>
                             </div>
-                            <div className="admin-guestreview-business__guest-summary-chart">
-                              <div className="admin-guestreview-business__guest-summary-chart--wrapper">
-                                <p className="admin-guestreview-business__guest-summary-chart--desc">Staff</p>
-                                <div className="admin-guestreview-business__guest-summary-bar--wrapper">
-                                  <div className="admin-guestreview-business__guest-summary-rate">
-                                    <div className="admin-guestreview-business__guest-summary-rate-bar">
-                                      <div className="admin-guestreview-business__guest-summary-rate-level admin-guestreview-business__guest-summary-rate-level--1" style={{ width: `70%` }}></div>
+                            <div className="admin-customerfeedback-business__guest-summary-chart">
+                              <div className="admin-customerfeedback-business__guest-summary-chart--wrapper">
+                                <p className="admin-customerfeedback-business__guest-summary-chart--desc">Staff</p>
+                                <div className="admin-customerfeedback-business__guest-summary-bar--wrapper">
+                                  <div className="admin-customerfeedback-business__guest-summary-rate">
+                                    <div className="admin-customerfeedback-business__guest-summary-rate-bar">
+                                      <div className="admin-customerfeedback-business__guest-summary-rate-level admin-customerfeedback-business__guest-summary-rate-level--1" style={{ width: `70%` }}></div>
                                     </div>
                                   </div>
-                                  <p className="admin-guestreview-business__guest-summary-rate--value">4.3</p>
+                                  <p className="admin-customerfeedback-business__guest-summary-rate--value">4.3</p>
                                 </div>
                               </div>
                             </div>
                           </div>
                         </div>
-                        <div className="admin-guestreview-business__guest-summary-comment">
-                          <p className="admin-guestreview-business__guest-summary-comment--value">i like the swimming pool because the water is cleaan and fresh, there is a jogging track too. Highly recommended!</p>
+                        <div className="admin-customerfeedback-business__guest-summary-comment">
+                          <p className="admin-customerfeedback-business__guest-summary-comment--value">i like the swimming pool because the water is cleaan and fresh, there is a jogging track too. Highly recommended!</p>
                         </div>
                       </div>
                       
