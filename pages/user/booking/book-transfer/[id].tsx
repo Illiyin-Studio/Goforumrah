@@ -338,7 +338,7 @@ const Utterance = (props) => {
 
   const carData = props?.personalAndCarData?.carData[0];
   
-  const statusReservationValue = ['Need to fill out the payment form', 'Waiting Payment Verification', 'Confirmed', 'Rejected because' + carData?.note, 'Cancelled', 'Checked In', 'Checked Out', 'Completed'];
+  const statusReservationValue = ['Need to fill out the payment form', 'Waiting Payment Verification', 'Confirmed', 'Rejected by admin', 'Cancelled', 'Checked In', 'Checked Out', 'Completed'];
 
   const statusIndex = carData?.reservation_status == 1 ? 5 : carData?.reservation_status == 2 ? 6 : carData?.status || 0; // Default to 0 if status is not available
   const statusMessage = statusReservationValue[statusIndex];
