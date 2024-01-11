@@ -163,9 +163,10 @@ const Utterance = (props: UtteranceProps & personalAndHotelDataProps) => {
 
   console.log(props);
 
-  const statusReservationValue = ['Need to fill out the payment form', 'Waiting Payment Verification', 'Confirmed', 'Rejected', 'Cancelled', 'Checked In', 'Checked Out', 'Completed'];
   const personalData = props.personalAndHotelData?.personalData;
   const hotelData = props.personalAndHotelData?.hotelData;
+
+  const statusReservationValue = ['Need to fill out the payment form', 'Waiting Payment Verification', 'Confirmed', 'Rejected because ' + hotelData?.note, 'Cancelled', 'Checked In', 'Checked Out', 'Completed'];
 
   const statusIndex = hotelData?.reservation_status == 1 ? 5 : hotelData?.reservation_status == 2 ? 6 : hotelData?.status || 0; // Default to 0 if status is not available
   const statusMessage = statusReservationValue[statusIndex];
