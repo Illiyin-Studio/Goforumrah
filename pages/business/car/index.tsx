@@ -164,10 +164,10 @@ const CarDashboardUser = (props: CarDashboardUserProps) => {
                 <p className="car-dashboard__content-caption">#{props.company?.id_car_business}</p>
               </div>
             </div>
-            <button className="goform-live">
+            {/* <button className="goform-live">
               <p className="car-dashboard__content-button">See Live</p>
               <SVGIcon src={Icons.ArrowCircleRight} width={20} height={20} color="#1CB78D" />
-            </button>
+            </button> */}
           </div>
         </div>
         <div className="car-dashboard__content-form">
