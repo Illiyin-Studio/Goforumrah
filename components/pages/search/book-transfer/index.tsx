@@ -196,7 +196,7 @@ const SearchBookTransfer = () => {
                 </DropdownMenu>
               </div>
             </div>
-            <CarType />
+            {/* <CarType /> */}
             <div className="search-transfer__content-list">
               {loading ? (
                 <LoadingOverlay />
@@ -275,25 +275,25 @@ const BookTransferBreadCrumb = () => {
   )
 }
 
-const CarType = () => {
-  const types = [
-    { image: carTypeImage, name: 'Small', desc: '3 pax, 3 bags' },
-    { image: carTypeImage, name: 'Medium', desc: '3 pax, 3 bags' },
-    { image: carTypeImage, name: 'Medium', desc: '3 pax, 3 bags' },
-    { image: carTypeImage, name: 'Estate', desc: '3 pax, 3 bags' },
-    { image: carTypeImage, name: 'Premium', desc: '3 pax, 3 bags' },
-    { image: carTypeImage, name: 'Minivans', desc: '3 pax, 3 bags' },
-    { image: carTypeImage, name: 'MiniBus', desc: '3 pax, 3 bags' },
-  ]
+// const CarType = () => {
+//   const types = [
+//     { image: carTypeImage, name: 'Small', desc: '3 pax, 3 bags' },
+//     { image: carTypeImage, name: 'Medium', desc: '3 pax, 3 bags' },
+//     { image: carTypeImage, name: 'Medium', desc: '3 pax, 3 bags' },
+//     { image: carTypeImage, name: 'Estate', desc: '3 pax, 3 bags' },
+//     { image: carTypeImage, name: 'Premium', desc: '3 pax, 3 bags' },
+//     { image: carTypeImage, name: 'Minivans', desc: '3 pax, 3 bags' },
+//     { image: carTypeImage, name: 'MiniBus', desc: '3 pax, 3 bags' },
+//   ]
 
-  return (
-    <div className="search-transfer__content-type">
-      {types.map((types, index) => (
-        <CarTypeCard {...types} key={index} />
-      ))}
-    </div>
-  )
-}
+//   return (
+//     <div className="search-transfer__content-type">
+//       {types.map((types, index) => (
+//         <CarTypeCard {...types} key={index} />
+//       ))}
+//     </div>
+//   )
+// }
 
 interface SidebarFilters {
   dropoff: { region: string }[]
