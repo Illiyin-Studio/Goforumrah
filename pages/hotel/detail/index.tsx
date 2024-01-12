@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import axios from 'axios';
 import { callAPI } from "@/lib/axiosHelper";
 import { useRouter } from "next/router";
 import moment from "moment";
@@ -39,6 +40,7 @@ const HotelDetails = (props: DetailProps) => {
   const { id, checkin, checkout, status, search } = router.query;
   const { hotel } = props;
   const { hotel_layout } = hotel;
+  console.log("hotel detail : ", hotel);
 
   const [buttonReady, setButtonReady] = useState(false);
   const [fromHomepage, setFromHomepage] = useState(true);
@@ -238,18 +240,41 @@ interface HotelDetailsImageryProps {
     photo: string;
   }[];
 }
-const HotelDetailsImagery = (props: HotelDetailsImageryProps) => {
+const HotelDetailsImagery: React.FC<HotelDetailsImageryProps> = (props) => {
   const { hotel_photo } = props;
   const firstPhoto = hotel_photo[0]?.photo;
   const restPhotos = hotel_photo.slice(1, 5);
+
+  const handleImageError = (target: HTMLImageElement) => {
+    if (target.src !== Images.Placeholder) {
+      target.src = Images.Placeholder;
+    }
+  };
+
   return (
     <div className="hotel-details__imagery">
       <img
         className="hotel-details__imagery-featured"
         src={firstPhoto?.toString() ?? hotelImagery1.toString()}
-        alt="Trending City"
+        alt=""
         width={644}
         height={468}
+        onLoad={(e) => {
+          const target = e.target as HTMLImageElement;
+          if (target.naturalWidth === 0) {
+            handleImageError(target);
+          }
+        }}
+        onError={(e) => {
+          console.error(`Error loading image: ${firstPhoto}`);
+          const target = e.target as HTMLImageElement;
+          handleImageError(target);
+        }}
+        onErrorCapture={(e) => {
+          console.error(`Error loading image: ${firstPhoto}`);
+          const target = e.target as HTMLImageElement;
+          handleImageError(target);
+        }}
       />
       <div className="hotel-details__imagery-src">
         {!!restPhotos.length ? (
@@ -257,37 +282,34 @@ const HotelDetailsImagery = (props: HotelDetailsImageryProps) => {
             <img
               key={index}
               src={photo?.photo}
-              alt="Trending City"
+              alt=""
               width={270}
               height={230}
+              onLoad={(e) => {
+                const target = e.target as HTMLImageElement;
+                if (target.naturalWidth === 0) {
+                  handleImageError(target);
+                }
+              }}
+              onError={(e) => {
+                console.error(`Error loading image: ${photo?.photo}`);
+                const target = e.target as HTMLImageElement;
+                handleImageError(target);
+              }}
+              onErrorCapture={(e) => {
+                console.error(`Error loading image: ${photo?.photo}`);
+                const target = e.target as HTMLImageElement;
+                handleImageError(target);
+              }}
             />
           ))
         ) : (
+          // Render placeholder images if no additional photos
           <>
-            <img
-              src={Images.Placeholder}
-              alt="Trending City"
-              width={270}
-              height={230}
-            />
-            <img
-              src={Images.Placeholder}
-              alt="Trending City"
-              width={270}
-              height={230}
-            />
-            <img
-              src={Images.Placeholder}
-              alt="Trending City"
-              width={270}
-              height={230}
-            />
-            <img
-              src={Images.Placeholder}
-              alt="Trending City"
-              width={270}
-              height={230}
-            />
+            <img src={Images.Placeholder} alt="" width={270} height={230} />
+            <img src={Images.Placeholder} alt="" width={270} height={230} />
+            <img src={Images.Placeholder} alt="" width={270} height={230} />
+            <img src={Images.Placeholder} alt="" width={270} height={230} />
           </>
         )}
       </div>
@@ -763,12 +785,6 @@ const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
                             <SVGIcon src={Icons.Users} width={20} height={20} />
                             <p>{hotel_layout.guest_count} guests</p>
                           </div>
-                          <Link
-                            href="#"
-                            className="hotel-details__room-detail-split__action-link--resp"
-                          >
-                            See room details
-                          </Link>
                         </div>
                         <div className="hotel-details__room-detail-content--separator"></div>
                       </div>
@@ -792,13 +808,6 @@ const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
                               Room Unavailable
                             </button>
                           )}
-
-                          <Link
-                            href="#"
-                            className="hotel-details__room-detail-split__action-link"
-                          >
-                            See room details
-                          </Link>
                         </div>
                       </div>
                     </div>
@@ -1411,16 +1420,11 @@ const BannerSection = () => {
   );
 };
 
-// Retrieve Data from APIs
 export async function getServerSideProps(context) {
-  const {
-    id: id_hotel,
-    checkin: check_in,
-    checkout: check_out,
-  } = context.query || {};
+  const { id: id_hotel, checkin: check_in, checkout: check_out } = context.query || {};
 
-  const isCheckinValid = moment(check_in, "YYYY-MM-DD", true).isValid();
-  const isCheckoutValid = moment(check_out, "YYYY-MM-DD", true).isValid();
+  const isCheckinValid = moment(check_in, 'YYYY-MM-DD', true).isValid();
+  const isCheckoutValid = moment(check_out, 'YYYY-MM-DD', true).isValid();
 
   let tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
@@ -1428,8 +1432,8 @@ export async function getServerSideProps(context) {
   let dayAfterTomorrow = new Date(tomorrow);
   dayAfterTomorrow.setDate(dayAfterTomorrow.getDate() + 1);
 
-  const defaultCheckin = tomorrow.toISOString().split("T")[0];
-  const defaultCheckout = dayAfterTomorrow.toISOString().split("T")[0];
+  const defaultCheckin = tomorrow.toISOString().split('T')[0];
+  const defaultCheckout = dayAfterTomorrow.toISOString().split('T')[0];
 
   const checkin = isCheckinValid ? check_in : defaultCheckin;
   const checkout = isCheckoutValid ? check_out : defaultCheckout;
@@ -1440,14 +1444,12 @@ export async function getServerSideProps(context) {
     check_out: checkout,
   };
 
-  const { status, data, ok, error } = await callAPI(
-    "/hotel/detail",
-    "POST",
-    payload
-  );
-  // console.log(status, data, ok, error);
+  const { status, data, ok, error } = await callAPI('/hotel/detail', 'POST', payload);
 
   if (ok) {
+    validateImageUrls(data.hotel_photo);
+    validateImageUrlsInLayout(data.hotel_layout);
+
     return {
       props: {
         hotel: {
@@ -1461,6 +1463,49 @@ export async function getServerSideProps(context) {
     return {
       notFound: true,
     };
+  }
+}
+
+function validateImageUrls(photos) {
+  if (!photos || !Array.isArray(photos)) {
+    return;
+  }
+
+  photos.forEach((photo, index) => {
+    if (photo && !checkImageStatus(photo.photo)) {
+      console.log(`Image at index ${index} is not valid. Replacing with placeholder.`);
+      photo.photo = Images.Placeholder;
+    } else {
+      console.log(`Image at index ${photo.photo} is valid.`);
+    }
+  });
+}
+
+function validateImageUrlsInLayout(layouts) {
+  if (!layouts || !Array.isArray(layouts)) {
+    return;
+  }
+
+  layouts.forEach((layout) => {
+    if (layout?.hotel_layout_photo) {
+      validateImageUrls(layout.hotel_layout_photo);
+    }
+  });
+}
+
+export async function checkImageStatus(imageUrl) {
+  try {
+    const response = await axios.head(imageUrl);
+    console.log('Response Status:', response.status);
+    console.log('Response Headers:', response.headers);
+
+    if (response.status >= 200 && response.status < 300 && response.headers['content-type'].includes('image') && response.headers['content-length'] > 0) {
+      return true; // Image is valid
+    } else {
+      return false; // Image is not valid
+    }
+  } catch (error) {
+    return false;
   }
 }
 

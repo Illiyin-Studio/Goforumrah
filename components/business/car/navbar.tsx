@@ -114,17 +114,17 @@ const Navbar = (props: IProps) => {
                     )}
                   </div>
                   <DropdownMenu show={showRatingDropdown} setShow={setShowRatingDropdown} className="navbar__dropdown" style={{ marginTop: 28, width: 396 }}>
-                    <Link href="#" className="navbar__dropdown-menu-link">
+                    <Link href="/business/car/profile/account" className="navbar__dropdown-menu-link">
                       <SVGIcon src={Icons.User} width={20} height={20} />
                       <p>Account setting</p>
                       <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="navbar__dropdown-menu-link--arrow" />
                     </Link>
-                    <Link href="#" className="navbar__dropdown-menu-link">
+                    <Link href="/business/car/profile/company" className="navbar__dropdown-menu-link">
                       <SVGIcon src={Icons.Info} width={20} height={20} />
                       <p>Company setting</p>
                       <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="navbar__dropdown-menu-link--arrow" />
                     </Link>
-                    <Link href="#" className="navbar__dropdown-menu-link">
+                    <Link href="/business/car/opening-times" className="navbar__dropdown-menu-link">
                       <SVGIcon src={Icons.CircleTime} width={20} height={20} />
                       <p>Opening times</p>
                       <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="navbar__dropdown-menu-link--arrow" />
