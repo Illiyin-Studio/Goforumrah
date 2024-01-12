@@ -161,34 +161,47 @@ const ProfileForm = () => {
     setFormData();
   }, [businessAccount]);
 
-  const onSubmitAccount = async (e) => {
-    e.preventDefault();
+  // Add a state variable to track whether a new file has been selected
+const [isNewFileSelected, setIsNewFileSelected] = useState(false);
 
-    setBusinessAccountLoading(true);
+const onSubmitAccount = async (e) => {
+  e.preventDefault();
 
-    const formDataAccountCopy = {
-      ...formDataAccount,
-    };
-    console.log("PLIS", formDataAccountCopy);
-    if (
-      !errorMessage.AccountDescValidation &&
-      !errorMessage.AccountNameValidation
-    ) {
-      const { ok, error } = await callAPI(
-        "/car-business/store-v2",
-        "POST",
-        formDataAccountCopy,
-        true
-      );
-      if (ok) {
-        console.log("Success");
-        window.location.reload();
-      } else {
-        console.log("iniiiieror", error);
-      }
-    }
-    setBusinessAccountLoading(false);
+  setBusinessAccountLoading(true);
+
+  const formDataAccountCopy = {
+    ...formDataAccount,
   };
+
+  // Set profile_photo to an empty string only if a new file is not selected
+  if (!isNewFileSelected) {
+    formDataAccountCopy.profile_photo = "";
+  }
+
+  console.log("PLIS", formDataAccountCopy);
+
+  if (
+    !errorMessage.AccountDescValidation &&
+    !errorMessage.AccountNameValidation
+  ) {
+    const { ok, error } = await callAPI(
+      "/car-business/store-v2",
+      "POST",
+      formDataAccountCopy,
+      true
+    );
+    if (ok) {
+      console.log("Success");
+      window.location.reload();
+    } else {
+      console.log("iniiiieror", error);
+    }
+  }
+
+  setBusinessAccountLoading(false);
+};
+
+  
 
   const [profilePhoto, setProfilePhoto] = useState(null);
 
@@ -199,6 +212,7 @@ const ProfileForm = () => {
   const handleFileChange = (e) => {
     e.preventDefault();
     const file = e.target.files[0];
+  
     if (file) {
       const reader = new FileReader();
       reader.onload = () => {
@@ -209,10 +223,16 @@ const ProfileForm = () => {
         }));
       };
       reader.readAsDataURL(file);
+      setIsNewFileSelected(true); // Set the flag for a new file
+    } else {
+      setIsNewFileSelected(false); // Reset the flag if no file is selected
     }
   };
+  
 
-  const handleButtonClick = () => {
+  const handleButtonClick = (e) => {
+    e.preventDefault(); // Prevent the default form submission behavior
+  
     if (fileInputRef.current) {
       fileInputRef.current.click();
     }
