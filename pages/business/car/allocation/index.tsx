@@ -13,6 +13,9 @@ import DropdownMenu from "@/components/elements/dropdownMenu"
 import { DateRange, Calendar, Range } from 'react-date-range';
 import moment from 'moment';
 import { current } from '@reduxjs/toolkit';
+import { useSession } from 'next-auth/react';
+import LoadingOverlay from '@/components/loadingOverlay';
+import { callAPI } from '@/lib/axiosHelper';
 
 
 export default function AllAllocation() {
@@ -26,7 +29,6 @@ export default function AllAllocation() {
             <div className="col">
               <div className='add-location__content-container'>
                 <ContentReservation />
-                <SidebarOffcanvas />
               </div>
             </div>
           </div>
@@ -52,117 +54,14 @@ const HeaderAllocation = () => {
 }
 
 const ContentReservation = () => {
+  const { data: session, status } = useSession()
+  const id_car_business = (status === 'authenticated' || session ? Number(session.user.id) : null)
 
-  const [showFilterDropdown, setShowFilterDropdown] = useState(false);
-  const [showSortDropdown, setShowSortDropdown] = useState(false);
-  const [showDateStartDropdown, setShowDateStartDropdown] = useState(false);
-  const [showDateEndDropdown, setShowDateEndDropdown] = useState(false);
-
-  const handleFilterToggle = () => {
-    setShowFilterDropdown(!showFilterDropdown);
-    setShowSortDropdown(false); // Menutup dropdown sort saat dropdown filter diklik
-    setShowDateStartDropdown(false); // Menutup dropdown sort saat dropdown filter diklik
-    setShowDateEndDropdown(false); // Menutup dropdown sort saat dropdown filter diklik
-  };
-
-  const handleSortToggle = () => {
-    setShowSortDropdown(!showSortDropdown);
-    setShowFilterDropdown(false); // Menutup dropdown filter saat dropdown sort diklik
-    setShowDateStartDropdown(false); // Menutup dropdown filter saat dropdown sort diklik
-    setShowDateEndDropdown(false); // Menutup dropdown filter saat dropdown sort diklik
-  };
-
-  const handleStartToggle = () => {
-    setShowDateStartDropdown(!showDateStartDropdown);
-    setShowFilterDropdown(false); // Menutup dropdown filter saat dropdown sort diklik
-    setShowSortDropdown(false);
-    setShowDateEndDropdown(false);
-  };
-
-  const handleEndToggle = () => {
-    setShowDateEndDropdown(!showDateEndDropdown);
-    setShowFilterDropdown(false); // Menutup dropdown filter saat dropdown sort diklik
-    setShowSortDropdown(false); // Menutup dropdown filter saat dropdown sort diklik
-    setShowDateStartDropdown(false); // Menutup dropdown filter saat dropdown sort diklik
-  };
-
-  // calendar
-
-  const list1ContainerRef = useRef(null);
-  const list2ContainerRef = useRef(null);
-  const list3ContainerRef = useRef(null);
-  const list4ContainerRef = useRef(null);
-
-  const handleScroll = (e) => {
-    const scrollLeft = e.target.scrollLeft;
-    list1ContainerRef.current.scrollLeft = scrollLeft;
-    list2ContainerRef.current.scrollLeft = scrollLeft;
-    list3ContainerRef.current.scrollLeft = scrollLeft;
-    list4ContainerRef.current.scrollLeft = scrollLeft;
-  };
-
-  // Sidebar
-  const [isOpen, setIsOpen] = useState(false);
-  const [isClosed, setIsClosed] = useState(false);
-
-  const toggleSidebar = () => {
-    if (isClosed) {
-      setIsClosed(false);
-    } else {
-      setIsOpen(!isOpen);
-    }
-  };
-
-  const closeSidebar = () => {
-    setIsClosed(true);
-  };
-
-  const carAvailabilities = [
-    { id: '1', carName: 'Mercedes A-Class', availability: '5' },
-    { id: '2', carName: 'BMW 3 Series', availability: '3' },
-    { id: '3', carName: 'Audi Q5', availability: '7' },
-    { id: '4', carName: 'Toyota Camry', availability: '6' },
-    { id: '5', carName: 'Ford Explorer', availability: '2' },
-    { id: '6', carName: 'Honda Civic', availability: '4' },
-    { id: '7', carName: 'Nissan Altima', availability: '8' },
-    { id: '8', carName: 'Chevrolet Malibu', availability: '3' },
-    { id: '9', carName: 'Volkswagen Passat', availability: '5' },
-    { id: '10', carName: 'Hyundai Elantra', availability: '2' },
-    { id: '11', carName: 'Kia Forte', availability: '6' },
-    { id: '12', carName: 'Subaru Outback', availability: '4' },
-    { id: '13', carName: 'Mazda CX-5', availability: '7' },
-    { id: '14', carName: 'Jeep Cherokee', availability: '3' },
-    { id: '15', carName: 'Volvo XC60', availability: '5' },
-    { id: '16', carName: 'Lexus ES', availability: '4' },
-    { id: '17', carName: 'Mercedes E-Class', availability: '2' },
-    { id: '18', carName: 'Audi A4', availability: '6' },
-    { id: '19', carName: 'Toyota Corolla', availability: '3' },
-    { id: '20', carName: 'Ford Escape', availability: '5' },
-    { id: '21', carName: 'Honda Accord', availability: '7' },
-    { id: '22', carName: 'Nissan Rogue', availability: '2' },
-    { id: '23', carName: 'Chevrolet Equinox', availability: '4' },
-    { id: '24', carName: 'Volkswagen Jetta', availability: '8' },
-    { id: '25', carName: 'Hyundai Tucson', availability: '5' },
-    { id: '26', carName: 'Kia Seltos', availability: '3' },
-    { id: '27', carName: 'Subaru Crosstrek', availability: '7' },
-    { id: '28', carName: 'Mazda3', availability: '6' },
-    { id: '29', carName: 'Jeep Wrangler', availability: '4' },
-    { id: '30', carName: 'Toyota RAV4', availability: '2' },
-  ];
-
-  // Dropdown date
-
-  const [dateRange, setDateRange] = useState<Range>({
-    startDate: new Date(),
-    endDate: new Date(),
-    // endDate: moment().add(1, 'day').toDate(),
-    key: 'selection',
-  })
-  const [showDateDropdown, setShowDateDropdown] = useState<boolean>(false)
-  const isDateRangeHasChanged = dateRange.startDate.getTime() !== dateRange.endDate.getTime()
-  const [departureOnly, setDepartureOnly] = useState<Date>(null)
-
-
+  //Retrive Data from API
+  const [carAllocationData, setCarAllocationData] = useState(null);
+  const [carAllocationLoading, setCarAllocationLoading] = useState(true);
+  const [carAllocationError, setCarAllocationError] = useState(null);
+  const [carAllocationFleetID, setCarAllocationFleetID] = useState(null);
 
   // Handle date, month change
   const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -174,18 +73,15 @@ const ContentReservation = () => {
     'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
   ]
 
-
   // Current day in a month
   const getDaysInMonth = (year, month) => {
     return new Date(year, month + 1, 0).getDate();
   };
 
   const currentDate = new Date();
-  const year = currentDate.getFullYear();
-  const month = currentDate.getMonth();
-  const day = currentDate.getDay();
-  const date = currentDate.getDate();
-  const formatedDay = days[day] + ', ' + shortenedMoths[month] + ' ' + date;
+  const [month, setMonth] = useState(currentDate.getMonth());
+  const [year, setYear] = useState(currentDate.getFullYear());
+  const [formattedDate, setFormattedDate] = useState(`${year}-${String(month + 1).padStart(2, '0')}-01`);
 
   const daysInMonth = getDaysInMonth(year, month);
 
@@ -200,20 +96,70 @@ const ContentReservation = () => {
   }
 
   const handleNextMonth = () => {
-    {/* For handling next month */ }
-    console.log('Next month')
+    // Increment the month
+    const newMonth = month + 1;
 
-  }
-  const handlePreviousMonth = () => {
-    {/* For handling previous month */ }
-    console.log('Previous month')
+    // Check if we need to increment the year
+    const newYear = newMonth > 11 ? year + 1 : year;
+
+    // Calculate the new month index (0-11)
+    const newMonthIndex = newMonth % 12;
+
+    // Update the state variables
+    setMonth(newMonthIndex);
+    setYear(newYear);
   };
 
-  const [isBooked, setIsBooked] = useState(false);
+  const handlePreviousMonth = () => {
+    // Decrement the month
+    const newMonth = month - 1;
 
+    // Check if we need to decrement the year
+    const newYear = newMonth < 0 ? year - 1 : year;
+
+    // Calculate the new month index (0-11)
+    const newMonthIndex = newMonth < 0 ? 11 : newMonth;
+
+    // Update the state variables
+    setMonth(newMonthIndex);
+    setYear(newYear);
+
+  };
+
+  const [showSortDropdown, setShowSortDropdown] = useState(false);
+
+  const handleSortToggle = () => {
+    setShowSortDropdown(!showSortDropdown);
+  };
+
+  const fetchCarAllocation = async () => {
+    try {
+      const { status, data, ok, error } = await callAPI('/car-business-allocation/show', 'POST', { id_car_business: id_car_business, date: formattedDate }, true);
+      setCarAllocationData(data);
+      setCarAllocationLoading(false);
+    } catch (error) {
+      setCarAllocationError(error);
+      setCarAllocationLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!id_car_business) return
+    // Check if carAllocationData already available
+    fetchCarAllocation();
+  }, [id_car_business, formattedDate]);
+
+  const [isBooked, setIsBooked] = useState(false)
+  if (carAllocationLoading) {
+    return <LoadingOverlay />;
+  }
+
+  if (carAllocationError) {
+    return <div>Error Fetching Data</div>;
+  }
   return (
     <div className="allocation-car__content">
-      <div className="allocation-car__content-form">
+      {/* <div className="allocation-car__content-form">
         <div className="allocation-car__content-allocation">
           <div className="allocation-car__content-date">
             <div className="allocation-car__content-label">
@@ -238,13 +184,13 @@ const ContentReservation = () => {
               <label className="form-check-label allocation-car__check-label" htmlFor="allroomCheck">Hide inactive vehicles</label>
             </div>
           </div>
-          {/* <Link href={"/business/book-transfer/discount-setting"}>
+          <Link href={"/business/book-transfer/discount-setting"}>
             <button type="button" className="btn btn-sm btn-outline-success allocation-car__btn">
               Discount setting
             </button>
-          </Link> */}
+          </Link>
         </div>
-      </div>
+      </div> */}
       <div className="allocation-car__content-form allocation-car__content-form--top">
         <div className="allocation-car__content-location ">
           <div className="custom-dropdown">
@@ -273,19 +219,22 @@ const ContentReservation = () => {
             <label className="form-check-label allocation-car__check-label" htmlFor="allroomCheck2">Hide inactive vehicles</label>
           </div>
         </div>
+
+        {/* Calender */}
         <div className="allocation-car__calendar w-75">
           <div className="allocation-car__calendar-header">
-            <button type='button' className="allocation-car__button-month">
+            <button type='button' className="allocation-car__button-month" onClick={handlePreviousMonth}>
               <SVGIcon src={Icons.ArrowLeft} width={20} height={20} className="dropdown-toggle-arrow" color='#1CB78D' />
               <p className="allocation-car__date-button-caption">{months[newMonthBefore]}</p>
             </button>
             <p className="allocation-car__date-title">{months[month]} {year}</p>
-            <button type='button' className="allocation-car__button-month">
+            <button type='button' className="allocation-car__button-month" onClick={handleNextMonth}>
               <p className="allocation-car__date-button-caption">{months[newMonthAfter]}</p>
               <SVGIcon src={Icons.ArrowRight} width={20} height={20} className="dropdown-toggle-arrow" color='#1CB78D' />
             </button>
           </div>
-          <div id="list-container" className="scroll-container overflow-auto allocation-car__list-group" onScroll={handleScroll} ref={list1ContainerRef}>
+          <div id="list-container" className="scroll-container overflow-auto allocation-car__list-group"
+          >
             {/* This is still dummy data, change to dynamic when ready to fetch data*/}
             {Array.from({ length: daysInMonth }, (_, index) => {
               const dayOfMonth = index + 1;
@@ -307,90 +256,147 @@ const ContentReservation = () => {
             })}
           </div>
         </div>
+        {/* End Calender */}
+
       </div>
       <div className="allocation-car__content-form allocation-car__content-form--car">
-        <div className="allocation-car__car-list">
-          <div className="allocation-car__car-list-wrapper col-xl-3 col-lg-3 col-md-3 col-sm-12">
-            <BlurPlaceholderImage className='allocation-car__image-car' alt='image' src={carImage} width={56} height={56} />
-            <div className="allocation-car__content-wrapper">
-              <p className="allocation-car__car-caption-title">Mercedez-Benz E-Class Estate</p>
-              <a data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight" >
-                <button type='button' className='allocation-car__button-edit car-dashboard__content-button car-dashboard__content-button--green' data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">
-                  Edit
-                </button>
-              </a>
+
+        {/* Show List Allocation */}
+        {carAllocationData?.map((item, index) => (
+
+          <div key={index} className="allocation-car__car-list">
+            <div className="allocation-car__car-list-wrapper col-xl-3 col-lg-3 col-md-3 col-sm-12">
+              <BlurPlaceholderImage className='allocation-car__image-car' alt='image' src={carImage} width={56} height={56} />
+              <div className="allocation-car__content-wrapper">
+                <p className="allocation-car__car-caption-title">{item?.car_brand} {item?.model} {item?.edition}</p>
+                <a data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight" >
+                  <button type='button' className='allocation-car__button-edit car-dashboard__content-button car-dashboard__content-button--green' data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight"
+                    onClick={() => { setCarAllocationFleetID(item?.id_car_business_fleet); }}
+                  >
+                    Edit
+                  </button>
+                </a>
+              </div>
+            </div>
+            <div id="list-container" className="scroll-container allocation-car__list-group w-75"
+            >
+              <ul id="list" className="scrollable-content allocation-car__list-group list-group list-group-horizontal position-relative">
+
+                {item?.allocation.map((item, index) => (
+                  <li key={index} className="allocation-car__list-content">
+                    <p className="allocation-car__list-content-caption">{item?.total_car ? item?.total_car : 0}</p>
+                  </li>
+                ))}
+
+              </ul>
             </div>
           </div>
-          <div id="list-container" className="scroll-container scroll-container__hidden allocation-car__list-group w-75" onScroll={handleScroll} ref={list2ContainerRef}>
-            <ul id="list" className="scrollable-content allocation-car__list-group list-group list-group-horizontal position-relative">
-              {Array.from({ length: daysInMonth }, (_, index) => (
-                // Booked UI Styles Example
-                <li key={index} className="allocation-car__list-content booked">
-                  <p className="allocation-car__list-content-caption">5</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <div className="allocation-car__car-list">
-          <div className="allocation-car__car-list-wrapper col-xl-3 col-lg-3 col-md-3 col-sm-12">
-            <BlurPlaceholderImage className='allocation-car__image-car' alt='image' src={carImage} width={56} height={56} />
-            <div className="allocation-car__content-wrapper">
-              <p className="allocation-car__car-caption-title">Mercedez-Benz E-Class Estate</p>
-              <a data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight" >
-                <button type='button' className='allocation-car__button-edit car-dashboard__content-button car-dashboard__content-button--green' data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">
-                  Edit
-                </button>
-              </a>
-            </div>
-          </div>
-          <div id="list-container" className="scroll-container scroll-container__hidden allocation-car__list-group w-75" onScroll={handleScroll} ref={list3ContainerRef}>
-            <ul id="list" className="scrollable-content allocation-car__list-group list-group list-group-horizontal position-relative">
-              {Array.from({ length: daysInMonth }, (_, index) => (
-                <li key={index} className="allocation-car__list-content">
-                  <p className="allocation-car__list-content-caption">5</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <div className="allocation-car__car-list">
-          <div className="allocation-car__car-list-wrapper col-xl-3 col-lg-3 col-md-3 col-sm-12
-          ">
-            <BlurPlaceholderImage className='allocation-car__image-car' alt='image' src={carImage} width={56} height={56} />
-            <div className="allocation-car__content-wrapper">
-              <p className="allocation-car__car-caption-title">Mercedez-Benz E-Class Estate</p>
-              <a data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight" >
-                <button type='button' className='allocation-car__button-edit car-dashboard__content-button car-dashboard__content-button--green' data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">
-                  Edit
-                </button>
-              </a>
-            </div>
-          </div>
-          <div id="list-container" className="scroll-container scroll-container__hidden allocation-car__list-group w-75" onScroll={handleScroll} ref={list4ContainerRef}>
-            <ul id="list" className="scrollable-content allocation-car__list-group list-group list-group-horizontal position-relative">
-              {Array.from({ length: daysInMonth }, (_, index) => (
-                <li key={index} className="allocation-car__list-content">
-                  <p className="allocation-car__list-content-caption">5</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        ))}
+
+        {/* End Show List Allocation */}
+
       </div>
 
+      <SidebarOffcanvas carAllocationFleetID={carAllocationFleetID} formattedDate={formattedDate} fetchCarAllocation={fetchCarAllocation} />
     </div>
   )
 
 }
 
-const SidebarOffcanvas = () => {
+const SidebarOffcanvas = ({ carAllocationFleetID, formattedDate, fetchCarAllocation }) => {
+
+  const [carAllocationFleetDetail, setCarAllocationFleetDetail] = useState(null);
+  const [formData, setFormData] = useState({
+    "id_car_business_fleet": null,
+    "total_car": null,
+    "status_available": null,
+    "start_date": null,
+    "end_date": null,
+    "price": null,
+    "soft_delete": 0
+  });
+
+  const fetchCarAllocationFleet = async () => {
+    try {
+      const { status, data, ok, error } = await callAPI('/car-business-allocation/show-for-edit', 'POST', { id_car_business_fleet: carAllocationFleetID, date: formattedDate }, true);
+      setCarAllocationFleetDetail(data);
+      setFormData({
+        ...formData,
+        id_car_business_fleet: carAllocationFleetID,
+        total_car: data?.allocation_edit?.total_car,
+        status_available: data?.allocation_edit?.status_available,
+        start_date: data?.allocation_edit?.start_date,
+        end_date: data?.allocation_edit?.end_date,
+        price: data?.allocation_edit?.price,
+        soft_delete: 0
+      })
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    if (!carAllocationFleetID) return
+    // Check if carAllocationData already available
+    fetchCarAllocationFleet();
+  }, [carAllocationFleetID]);
+
+
+  const handleStartDateChange = (date) => {
+    const formattedDate = formatDate(date);
+    setFormData((prevData) => ({ ...prevData, start_date: formattedDate }));
+  };
+
+  const handleEndDateChange = (date) => {
+    const formattedDate = formatDate(date);
+    setFormData((prevData) => ({ ...prevData, end_date: formattedDate }));
+  };
+
+  const handleTotalCarChange = (event) => {
+    setFormData((prevData) => ({ ...prevData, total_car: event.target.value }));
+  };
+
+  const handlePriceChange = (event) => {
+    setFormData((prevData) => ({ ...prevData, price: event.target.value }));
+  };
+
+  const formatDate = (date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  };
+
+  const handleSaveChanges = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+    event.preventDefault();
+    try {
+      console.log("formData : ", formData);
+      const { status, data, ok, error } = await callAPI('/car-business-allocation/store', 'POST', formData, true);
+      console.log(status, data, ok, error);
+      if (ok) {
+        console.log("Success API handle submit admin partner car allocation store ", status, data, ok, error);
+        // Call onActionForm to refetch carFleetData data and scroll to the top
+        fetchCarAllocation();
+      } else {
+        console.log("Fail to handle submit post API admin partner car allocation store   ", status, data, ok, error);
+      }
+      // Reset formData
+      setFormData({
+        "id_car_business_fleet": null,
+        "total_car": null,
+        "status_available": null,
+        "start_date": null,
+        "end_date": null,
+        "price": null,
+        "soft_delete": 0
+      });
+    } catch (error) {
+      console.error("Error while saving changes:", error);
+    }
+  };
+
   const [showDateDropdown, setShowDateDropdown] = useState<boolean>(false)
   const [showEndDateDropdown, setShowEndDateDropdown] = useState<boolean>(false)
-
-  const [departureOnly, setDepartureOnly] = useState<Date>(null)
-  const [departureEndOnly, setDepartureEndOnly] = useState<Date>(null)
-
 
 
   // Handle date, month change
@@ -403,12 +409,6 @@ const SidebarOffcanvas = () => {
     'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
   ]
 
-
-  // Current day in a month
-  const getDaysInMonth = (year, month) => {
-    return new Date(year, month + 1, 0).getDate();
-  };
-
   const currentDate = new Date();
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
@@ -416,40 +416,6 @@ const SidebarOffcanvas = () => {
   const date = currentDate.getDate();
   const formatedDay = days[day] + ', ' + shortenedMoths[month] + ' ' + date;
 
-  const daysInMonth = getDaysInMonth(year, month);
-
-  const [showFilterDropdown, setShowFilterDropdown] = useState(false);
-  const [showSortDropdown, setShowSortDropdown] = useState(false);
-  const [showDateStartDropdown, setShowDateStartDropdown] = useState(false);
-  const [showDateEndDropdown, setShowDateEndDropdown] = useState(false);
-
-  const handleFilterToggle = () => {
-    setShowFilterDropdown(!showFilterDropdown);
-    setShowSortDropdown(false); // Menutup dropdown sort saat dropdown filter diklik
-    setShowDateStartDropdown(false); // Menutup dropdown sort saat dropdown filter diklik
-    setShowDateEndDropdown(false); // Menutup dropdown sort saat dropdown filter diklik
-  };
-
-  const handleSortToggle = () => {
-    setShowSortDropdown(!showSortDropdown);
-    setShowFilterDropdown(false); // Menutup dropdown filter saat dropdown sort diklik
-    setShowDateStartDropdown(false); // Menutup dropdown filter saat dropdown sort diklik
-    setShowDateEndDropdown(false); // Menutup dropdown filter saat dropdown sort diklik
-  };
-
-  const handleStartToggle = () => {
-    setShowDateStartDropdown(!showDateStartDropdown);
-    setShowFilterDropdown(false); // Menutup dropdown filter saat dropdown sort diklik
-    setShowSortDropdown(false);
-    setShowDateEndDropdown(false);
-  };
-
-  const handleEndToggle = () => {
-    setShowDateEndDropdown(!showDateEndDropdown);
-    setShowFilterDropdown(false); // Menutup dropdown filter saat dropdown sort diklik
-    setShowSortDropdown(false); // Menutup dropdown filter saat dropdown sort diklik
-    setShowDateStartDropdown(false); // Menutup dropdown filter saat dropdown sort diklik
-  };
   return (
     <>
       {/* <button className="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">Toggle right offcanvas</button> */}
@@ -464,7 +430,7 @@ const SidebarOffcanvas = () => {
             <div className="allocation-car__sidebar-car">
               <div className="allocation-car__car-info">
                 <BlurPlaceholderImage className='allocation-car__image-car' alt='image' src={carImage} width={56} height={56} />
-                <p className="allocation-car__sidebar-car-title">Mercedez-Benz E-Class Estate</p>
+                <p className="allocation-car__sidebar-car-title">{carAllocationFleetDetail?.car_brand} {carAllocationFleetDetail?.model} {carAllocationFleetDetail?.edition}</p>
               </div>
               <button className='allocation-car__close-button'><SVGIcon src={Icons.Trash} width={24} height={24} color='#CA3232' /></button>
             </div>
@@ -473,15 +439,15 @@ const SidebarOffcanvas = () => {
                 <p className="allocation-car__caption--semibold">Start date</p>
                 <div className="custom-dropdown">
                   <div onClick={() => setShowDateDropdown(true)} className="custom-dropdown-toggle custom-dropdown-toggle--reservation">
-                    <div style={{ whiteSpace: 'nowrap' }}>{departureOnly ? moment(departureOnly).format('ddd, MMM DD') : formatedDay}</div>
+                    <div style={{ whiteSpace: 'nowrap' }}>{formData?.start_date ? moment(formData?.start_date).format('ddd, MMM DD') : formatedDay}</div>
                     <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                   </div>
                   <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 16, overflow: 'hidden' }}>
                     <Calendar
                       months={1}
                       direction="horizontal"
-                      date={departureOnly}
-                      onChange={date => setDepartureOnly(date)}
+                      date={new Date(formData?.start_date)}
+                      onChange={handleStartDateChange}
                     />
                   </DropdownMenu>
                 </div>
@@ -490,86 +456,50 @@ const SidebarOffcanvas = () => {
                 <p className="allocation-car__caption--semibold">End date</p>
                 <div className="custom-dropdown">
                   <div onClick={() => setShowEndDateDropdown(true)} className="custom-dropdown-toggle custom-dropdown-toggle--reservation">
-                    <div style={{ whiteSpace: 'nowrap' }}>{departureEndOnly ? moment(departureEndOnly).format('ddd, MMM DD') : formatedDay}</div>
+                    <div style={{ whiteSpace: 'nowrap' }}>{formData?.end_date ? moment(formData?.end_date).format('ddd, MMM DD') : formatedDay}</div>
                     <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                   </div>
                   <DropdownMenu show={showEndDateDropdown} setShow={setShowEndDateDropdown} style={{ marginTop: 16, marginRight: 64, overflow: 'hidden' }}>
                     <Calendar
                       months={1}
                       direction="horizontal"
-                      date={departureEndOnly}
-                      onChange={date => setDepartureEndOnly(date)}
+                      date={new Date(formData?.end_date)}
+                      onChange={handleEndDateChange}
                     />
                   </DropdownMenu>
                 </div>
-                {/* <div className="custom-dropdown">
-                  <div onClick={handleEndToggle} className="custom-dropdown-toggle custom-dropdown-toggle--reservation">
-                    <div style={{ whiteSpace: "nowrap" }}>20 Nov 2022</div>
-                    <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
-                  </div>
-                  
-                  {showDateEndDropdown && (
-                    <div className="admin-customer__header-dropdown-menu" style={{ marginTop: 8, position: 'absolute', top: '100%', left: '0', zIndex: '1', backgroundColor: '#ffffff', padding: '0.5rem', border: '1px solid #C2C8ED', borderRadius: '12px' }}>
-                      <div className="custom-dropdown-menu__options">
-                        <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                          24 Nov 2022
-                        </Link>
-                        <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                          25 Nov 2022
-                        </Link>
-                        <Link href="#" className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-                          26 Nov 2022
-                        </Link>
-                      </div>
-                    </div>
-                  )}
-                </div> */}
+
               </div>
             </div>
             <div className="allocation-car__sidebar-radio">
               <p className="allocation-car__sidebar-caption">Set allocation</p>
-              <input type="number" placeholder='0' className="form-control goform-input" id="Name" aria-describedby="NameHelp" />
-
-              {/* <div className="form-check hotel-registration__amenities-radio">
-                <input className="form-check-input" type="radio" name="acRadioOptions" id="acRadio1" defaultValue="new" />
-                <label className="form-check-label" htmlFor="acRadio1">New Allocation</label>
-              </div>
-              <div className='goform-group allocation-car__sidebar-input'>
-                <input type="text" placeholder='0' className="form-control goform-input" id="Name" aria-describedby="NameHelp" />
-              </div>
-              <div className="form-check hotel-registration__amenities-radio">
-                <input className="form-check-input" type="radio" name="acRadioOptions" id="acRadio2" defaultValue="inc" />
-                <label className="form-check-label" htmlFor="acRadio2">Increase allocation</label>
-              </div>
-              <div className="form-check hotel-registration__amenities-radio">
-                <input className="form-check-input" type="radio" name="acRadioOptions" id="acRadio3" defaultValue="dec" />
-                <label className="form-check-label" htmlFor="acRadio3">Decrease Allocation</label>
-              </div> */}
+              <input
+                type="number"
+                placeholder='0'
+                className="form-control goform-input"
+                aria-describedby="totalCarHelp"
+                id="total_car"
+                value={formData?.total_car || ''} onChange={handleTotalCarChange}
+              />
             </div>
             <div className="allocation-car__sidebar-radio">
               <p className="allocation-car__sidebar-caption">Set Pricing</p>
-              {/* <div className="form-check hotel-registration__amenities-radio">
-                <input className="form-check-input" type="radio" name="acRadioOptions" id="acRadio4" defaultValue="new" />
-                <label className="form-check-label" htmlFor="acRadio4">New Price</label>
-              </div> */}
               <div className='goform-group allocation-car__sidebar-input'>
                 <div className="input-group goform-dropdown-phone">
                   <div className="goform-dollar" aria-expanded="false">$</div>
-                  <input type="text" placeholder='00.00' className="form-control" aria-label="OnlinePricePerDay" />
+                  <input type="text" placeholder='00.00' className="form-control" aria-label="OnlinePricePerDay"
+                    value={formData?.price || ''} onChange={handlePriceChange}
+                  />
                 </div>
               </div>
-              {/* <div className="form-check hotel-registration__amenities-radio">
-                <input className="form-check-input" type="radio" name="acRadioOptions" id="acRadio5" defaultValue="inc" />
-                <label className="form-check-label" htmlFor="acRadio5">Increase allocation</label>
-              </div>
-              <div className="form-check hotel-registration__amenities-radio">
-                <input className="form-check-input" type="radio" name="acRadioOptions" id="acRadio6" defaultValue="dec" />
-                <label className="form-check-label" htmlFor="acRadio6">Decrease Allocation</label>
-              </div> */}
+
             </div>
-            <Link href={"#"} className='allocation-car__sidebar-button'>
-              <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Update</button>
-            </Link>
+            <div className='allocation-car__sidebar-button'>
+              <button type='button' className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'
+                data-bs-dismiss="offcanvas" aria-label="Close"
+                onClick={handleSaveChanges}
+              >Update</button>
+            </div>
           </div>
         </div>
       </div>
