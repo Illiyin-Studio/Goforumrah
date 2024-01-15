@@ -18,9 +18,9 @@ declare global {
 
 const ChangeLanguageModal = () => {
     const modalRef = useRef<HTMLDivElement>(null)
-    const router = useRouter();
+
     const googleTranslateElementInit = () => {
-        new window.google.translate.TranslateElement(
+        new window.google.translate.TranslateElement(   
             {
                 pageLanguage: "sa",
                 autoDisplay: false
@@ -33,19 +33,10 @@ const ChangeLanguageModal = () => {
         const googleTranslate = document.querySelector("#google_translate_element") as HTMLDivElement;
         if (googleTranslate) {
             googleTranslate.style.opacity = "0";
+        } else {
+            console.log("Google translate element not found");
         }
     };
-
-    // const closeGoogleTranslateElement = () => {
-    //     // close google translate element by hit this class VIpgJd-ZVi9od-TvD9Pc-hSRGPd
-    //     const closeBtn = document.querySelector(".VIpgJd-ZVi9od-TvD9Pc-hSRGPd") as HTMLDivElement;
-    //     if (closeBtn) {
-    //         closeBtn.click();
-    //     } else {
-    //         console.log("close button not found");
-    //     }
-    // }
-
 
     useEffect(() => {
         var addScript = document.createElement("script");
@@ -62,19 +53,26 @@ const ChangeLanguageModal = () => {
 
         handleModalOpen()
 
-        // const handleRouterChange = () => {
-        //     closeGoogleTranslateElement()
-        // }
+        const existingScript = document.querySelector("script[src*='//translate.google.com']");
 
-        // router.events.on('routeChangeStart', handleRouterChange);
+        if (!existingScript) {
+            var addScript = document.createElement("script");
+            addScript.setAttribute(
+                "src",
+                "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+            );
+            document.body.appendChild(addScript);
+            window.googleTranslateElementInit = googleTranslateElementInit;
+        }
 
-        // // Cleanup the event listener on component unmount
-        // return () => {
-        //     router.events.off('routeChangeStart', handleRouterChange);
-        // };
+        return () => {
+            const scriptElement = document.querySelector("script[src*='//translate.google.com']");
 
-
-    }, [router]);
+            if (scriptElement && scriptElement.parentNode === document.body) {
+                document.body.removeChild(scriptElement);
+            }
+        };
+    }, []);
 
     function changeLanguage(languageCode: string) {
         let selectField = document.querySelector(".goog-te-combo") as HTMLSelectElement;
@@ -88,9 +86,6 @@ const ChangeLanguageModal = () => {
         }
     }
 
-    useEffect(() => {
-        const modal = modalRef.current
-    }, [])
     return (
         <div ref={modalRef} className="modal change-language-modal  fade" id="change-language-modal" aria-hidden="true" tabIndex={-1}>
             <div id="google_translate_element"></div>
