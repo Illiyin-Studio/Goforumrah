@@ -141,8 +141,6 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
     setDateRange(newDateRange);
   };
 
-  console.log(search)
-
   return (
     <div className={`search-bar ${useVariant ? 'search-bar--variant' : ''} ${homepage ? 'search-bar--homepage' : ''}`}>
       <div className={`search-bar__item search-bar__item--grow ${showSearchDropdown ? 'search-bar__item--active' : ''}`}>
@@ -541,7 +539,7 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
           </label>
         </div>
       </div>
-      <div className={`search-bar__item search-bar__item--grow ${showFlightFromDropdown ? 'search-bar__item--active' : ''}`}>        
+      <div className={`search-bar__item search-bar__item--grow ${showFlightFromDropdown ? 'search-bar__item--active' : ''}`}>
         <div className={`search-bar__field--text`}>
           <div className={`search-bar__field  ${flightFromSearch ? 'has-value' : ''}`}>
             <SVGIcon src={Icons.AirplaneTakeOff} width={20} height={20} />
@@ -1373,16 +1371,24 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
 interface TourPackageSearchBarProps {
   homepage?: boolean
   useVariant?: boolean
+  destination?: string
+  onSearchChange?: () => void
 }
 
 export const TourPackageSearchBar = (props: TourPackageSearchBarProps) => {
-  const { useVariant, homepage } = props
+  const { useVariant, homepage, onSearchChange } = props
+  const router = useRouter()
+
   const [showLocationDropdown, setShowLocationDropdown] = useState<boolean>(false)
-  const [location, setLocation] = useState<string>('')
+  const [location, setLocation] = useState<string>(props.destination || '')
   const handleClickLocationOption = (location: string) => {
     setLocation(location)
     setShowLocationDropdown(false)
   }
+
+  useEffect(() => {
+    setLocation(props.destination || '')
+  }, [props.destination])
 
   const [showDateDropdown, setShowDateDropdown] = useState<boolean>(false)
   const [date, setDate] = useState<Date>(null)
@@ -1396,7 +1402,7 @@ export const TourPackageSearchBar = (props: TourPackageSearchBarProps) => {
   }
 
   return (
-    <div className={`search-bar ${homepage ? 'search-bar--homepage' : ''}`}>
+    <div className={`search-bar ${useVariant ? 'search-bar--variant search-bar--single' : ''} ${homepage ? 'search-bar--homepage' : ''}`}>
       <div className={`search-bar__item search-bar__item--grow ${showLocationDropdown ? 'search-bar__item--active' : ''}`}>
         <div className={`search-bar__field--text`}>
           <div className={`search-bar__field ${location ? 'has-value' : ''}`}>
@@ -1490,7 +1496,18 @@ export const TourPackageSearchBar = (props: TourPackageSearchBarProps) => {
         </DropdownMenu>
       </div>
       <div className="search-bar__item">
-        <Link href="/search/tour-package" className="btn btn-success rounded-pill search-bar__search-button">Search Tour</Link></div>
+        <button
+          onClick={() => {
+            onSearchChange && onSearchChange()
+              ; (location && router.push({
+                pathname: '/search/tour-package',
+                query: { location: location }
+              }))
+          }}
+          className="btn btn-success rounded-pill search-bar__search-button"
+        >
+          {useVariant ? 'Change Search' : 'Search Tour'}
+        </button></div>
     </div>
   )
 }

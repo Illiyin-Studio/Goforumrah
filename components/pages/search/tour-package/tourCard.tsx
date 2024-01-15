@@ -9,14 +9,12 @@ interface HotelCardProps {
   name: string,
   linkURL: string,
   location: string,
-  price: {
-    amount: string
-    description: string
-  },
+  price: string,
+  description: string
 }
 
 const TourCard = (props: HotelCardProps) => {
-  const { image, name, linkURL, location, price } = props
+  const { image, name, linkURL, location, price, description } = props
 
   return (
     <div className="search-tour-package__hotel">
@@ -51,8 +49,8 @@ const TourCard = (props: HotelCardProps) => {
             <div className="search-tour-package__hotel-content__facilities-pricing">Free cancellation available</div>
           </div>
           <div className="search-tour-package__hotel-content__facilities-duration">
-            <div className="search-tour-package__hotel-content__facilities-duration">{price.description}</div>
-            <h6 className="fw-bold">{price.amount}</h6>  
+            <div className="search-tour-package__hotel-content__facilities-duration">{description}</div>
+            <h6 className="fw-bold">{price}</h6>
           </div>
         </div>
       </div>
