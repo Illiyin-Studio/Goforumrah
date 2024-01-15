@@ -164,10 +164,10 @@ const CarDashboardUser = (props: CarDashboardUserProps) => {
                 <p className="car-dashboard__content-caption">#{props.company?.id_car_business}</p>
               </div>
             </div>
-            <button className="goform-live">
+            {/* <button className="goform-live">
               <p className="car-dashboard__content-button">See Live</p>
               <SVGIcon src={Icons.ArrowCircleRight} width={20} height={20} color="#1CB78D" />
-            </button>
+            </button> */}
           </div>
         </div>
         <div className="car-dashboard__content-form">
@@ -368,7 +368,7 @@ const DashboardTable = () => {
 
   // Filter
   const [filter, setFilter] = useState<string>(null)
-  const [displayFilter, setDisplayFilter] = useState<string>('Filter')
+  const [displayFilter, setDisplayFilter] = useState<string>('All Times')
 
   // Search
   const [search, setSearch] = useState<string>('')
@@ -458,6 +458,16 @@ const DashboardTable = () => {
             {showFilterDropdown && (
               <div className="admin-customer__header-dropdown-menu" style={{ marginTop: 8, position: 'absolute', top: '100%', left: '0', zIndex: '1', backgroundColor: '#ffffff', padding: '0.5rem', border: '1px solid #C2C8ED', borderRadius: '12px' }}>
                 <div className="custom-dropdown-menu__options">
+                  <Link
+                    href={'#'}
+                    onClick={() => {
+                      handleFilter(null)
+                      setDisplayFilter('All Times')
+                    }}
+                    className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                  >
+                    All Times
+                  </Link>
                   <Link
                     href={'#'}
                     onClick={() => {

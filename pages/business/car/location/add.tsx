@@ -13,6 +13,7 @@ import { callAPI } from '@/lib/axiosHelper'
 import { useRouter } from 'next/router'
 import { useCallback } from 'react';
 import { GoogleMap, LoadScript, Marker } from '@react-google-maps/api';
+import LoadingOverlay from '@/components/loadingOverlay'
 
 const MapComponent = ({ onMapClick }) => {
    const mapStyles = {
@@ -65,7 +66,6 @@ const AddLocation = () => {
    const id_car_business = (status === 'authenticated' || session) ? Number(session.user.id) : null
 
    const [formData, setFormData] = useState({
-      id_car_business: id_car_business,
       location_name: '',
       address_line: '',
       city: '',
@@ -76,49 +76,42 @@ const AddLocation = () => {
    })
 
    const [workingTimeMon, setWorkingTimeMon] = useState({
-      id_car_business: id_car_business,
       day_name: "Monday",
       status: "0",
       from: "",
       to: ""
    })
    const [workingTimeTue, setWorkingTimeTue] = useState({
-      id_car_business: id_car_business,
       day_name: "Tuesday",
       status: "0",
       from: "",
       to: ""
    })
    const [workingTimeWed, setWorkingTimeWed] = useState({
-      id_car_business: id_car_business,
       day_name: "Wednesday",
       status: "0",
       from: "",
       to: ""
    })
    const [workingTimeThu, setWorkingTimeThu] = useState({
-      id_car_business: id_car_business,
       day_name: "Thursday",
       status: "0",
       from: "",
       to: ""
    })
    const [workingTimeFri, setWorkingTimeFri] = useState({
-      id_car_business: id_car_business,
       day_name: "Friday",
       status: "0",
       from: "",
       to: ""
    })
    const [workingTimeSat, setWorkingTimeSat] = useState({
-      id_car_business: id_car_business,
       day_name: "Saturday",
       status: "0",
       from: "",
       to: ""
    })
    const [workingTimeSun, setWorkingTimeSun] = useState({
-      id_car_business: id_car_business,
       day_name: "Sunday",
       status: "0",
       from: "",
@@ -131,6 +124,14 @@ const AddLocation = () => {
       cityValidation: '',
       passcodeValidation: '',
       regionValidation: '',
+
+      workingTimeMon: '',
+      workingTimeTue: '',
+      workingTimeWed: '',
+      workingTimeThu: '',
+      workingTimeFri: '',
+      workingTimeSat: '',
+      workingTimeSun: ''
    })
 
    const toggleSwitchMon = () => {
@@ -139,12 +140,20 @@ const AddLocation = () => {
          ...prevData,
          status: isCheckedMon ? '0' : '1'
       }))
+      setErrorMessage((prevData) => ({
+         ...prevData,
+         workingTimeMon: '',
+      }))
    };
    const toggleSwitchTue = () => {
       setIsCheckedTue(!isCheckedTue);
       setWorkingTimeTue((prevData) => ({
          ...prevData,
          status: isCheckedTue ? '0' : '1'
+      }))
+      setErrorMessage((prevData) => ({
+         ...prevData,
+         workingTimeTue: '',
       }))
    };
    const toggleSwitchWed = () => {
@@ -153,12 +162,20 @@ const AddLocation = () => {
          ...prevData,
          status: isCheckedWed ? '0' : '1'
       }))
+      setErrorMessage((prevData) => ({
+         ...prevData,
+         workingTimeWed: '',
+      }))
    };
    const toggleSwitchThu = () => {
       setIsCheckedThu(!isCheckedThu);
       setWorkingTimeThu((prevData) => ({
          ...prevData,
          status: isCheckedThu ? '0' : '1'
+      }))
+      setErrorMessage((prevData) => ({
+         ...prevData,
+         workingTimeThu: '',
       }))
    };
    const toggleSwitchFri = () => {
@@ -167,6 +184,10 @@ const AddLocation = () => {
          ...prevData,
          status: isCheckedFri ? '0' : '1'
       }))
+      setErrorMessage((prevData) => ({
+         ...prevData,
+         workingTimeFri: '',
+      }))
    };
    const toggleSwitchSat = () => {
       setIsCheckedSat(!isCheckedSat);
@@ -174,12 +195,20 @@ const AddLocation = () => {
          ...prevData,
          status: isCheckedSat ? '0' : '1'
       }))
+      setErrorMessage((prevData) => ({
+         ...prevData,
+         workingTimeSat: '',
+      }))
    };
    const toggleSwitchSun = () => {
       setIsCheckedSun(!isCheckedSun);
       setWorkingTimeSun((prevData) => ({
          ...prevData,
          status: isCheckedSun ? '0' : '1'
+      }))
+      setErrorMessage((prevData) => ({
+         ...prevData,
+         workingTimeSun: '',
       }))
    };
 
@@ -195,8 +224,6 @@ const AddLocation = () => {
 
    const onSubmit = async (e) => {
       e.preventDefault()
-
-      console.log('Form Data : ', formData);
 
       if (formData.location_name === '') {
          errorMessage.locationValidation = 'Location name is required';
@@ -233,48 +260,143 @@ const AddLocation = () => {
          errorMessage.regionValidation = '';
       }
 
+      const validateTimeFormat = (time) => {
+         const timeRegex = /^([01]\d|2[0-3]):([0-5]\d):([0-5]\d)$/;
+         return timeRegex.test(time);
+      };
+
+      if (workingTimeMon.status !== "0") {
+         if (!validateTimeFormat(workingTimeMon.from) || !validateTimeFormat(workingTimeMon.to)) {
+            errorMessage.workingTimeMon = 'Format time is 00:00:00 24 hours';
+            hasError = true
+         }
+      } else {
+         errorMessage.workingTimeMon = '';
+      }
+
+      if (workingTimeTue.status !== "0") {
+         if (!validateTimeFormat(workingTimeTue.from) || !validateTimeFormat(workingTimeTue.to)) {
+            errorMessage.workingTimeTue = 'Format time is 00:00:00 24 hours';
+            hasError = true
+         }
+      } else {
+         errorMessage.workingTimeTue = '';
+      }
+
+      if (workingTimeWed.status !== "0") {
+         if (!validateTimeFormat(workingTimeWed.from) || !validateTimeFormat(workingTimeWed.to)) {
+            errorMessage.workingTimeWed = 'Format time is 00:00:00 24 hours';
+            hasError = true
+         }
+      } else {
+         errorMessage.workingTimeWed = '';
+      }
+
+      if (workingTimeThu.status !== "0") {
+         if (!validateTimeFormat(workingTimeThu.from) || !validateTimeFormat(workingTimeThu.to)) {
+            errorMessage.workingTimeThu = 'Format time is 00:00:00 24 hours';
+            hasError = true
+         }
+      } else {
+         errorMessage.workingTimeThu = '';
+      }
+
+      if (workingTimeFri.status !== "0") {
+         if (!validateTimeFormat(workingTimeFri.from) || !validateTimeFormat(workingTimeFri.to)) {
+            errorMessage.workingTimeFri = 'Format time is 00:00:00 24 hours';
+            hasError = true
+         }
+      } else {
+         errorMessage.workingTimeFri = '';
+      }
+
+      if (workingTimeSat.status !== "0") {
+         if (!validateTimeFormat(workingTimeSat.from) || !validateTimeFormat(workingTimeSat.to)) {
+            errorMessage.workingTimeSat = 'Format time is 00:00:00 24 hours';
+            hasError = true
+         }
+      } else {
+         errorMessage.workingTimeSat = '';
+      }
+
+      if (workingTimeSun.status !== "0") {
+         if (!validateTimeFormat(workingTimeSun.from) || !validateTimeFormat(workingTimeSun.to)) {
+            errorMessage.workingTimeSun = 'Format time is 00:00:00 24 hours';
+            hasError = true
+         }
+      } else {
+         errorMessage.workingTimeSun = '';
+      }
+
       setErrorMessage({
          locationValidation: errorMessage.locationValidation,
          addressValidation: errorMessage.addressValidation,
          cityValidation: errorMessage.cityValidation,
          passcodeValidation: errorMessage.passcodeValidation,
-         regionValidation: errorMessage.regionValidation
+         regionValidation: errorMessage.regionValidation,
+
+         workingTimeMon: errorMessage.workingTimeMon,
+         workingTimeTue: errorMessage.workingTimeTue,
+         workingTimeWed: errorMessage.workingTimeWed,
+         workingTimeThu: errorMessage.workingTimeThu,
+         workingTimeFri: errorMessage.workingTimeFri,
+         workingTimeSat: errorMessage.workingTimeSat,
+         workingTimeSun: errorMessage.workingTimeSun
       })
+
 
       if (!hasError) {
          hasError = false
       }
 
       if (!hasError) {
-         const { ok, error } = await callAPI('/car-business/location/store', 'POST', formData, true)
+         const payload = { ...formData, id_car_business: id_car_business }
 
-         if (ok) {
-            console.log('Success');
 
-            // Store Working Time
-            const { ok: okMon, error: errorMon } = await callAPI('/car-business/working-time/store', 'POST', workingTimeMon, true)
-            const { ok: okTue, error: errorTue } = await callAPI('/car-business/working-time/store', 'POST', workingTimeTue, true)
-            const { ok: okWed, error: errorWed } = await callAPI('/car-business/working-time/store', 'POST', workingTimeWed, true)
-            const { ok: okThu, error: errorThu } = await callAPI('/car-business/working-time/store', 'POST', workingTimeThu, true)
-            const { ok: okFri, error: errorFri } = await callAPI('/car-business/working-time/store', 'POST', workingTimeFri, true)
-            const { ok: okSat, error: errorSat } = await callAPI('/car-business/working-time/store', 'POST', workingTimeSat, true)
-            const { ok: okSun, error: errorSun } = await callAPI('/car-business/working-time/store', 'POST', workingTimeSun, true)
+         const { ok, error } = await callAPI('/car-business/location/store', 'POST', payload, true)
 
-            router.push(`/business/car/registration`)
-         } else {
-            console.log(error);
 
+         console.log('Success');
+         const payloadMon = { ...workingTimeMon, id_car_business: id_car_business }
+         const payloadTue = { ...workingTimeTue, id_car_business: id_car_business }
+         const payloadWed = { ...workingTimeWed, id_car_business: id_car_business }
+         const payloadThu = { ...workingTimeThu, id_car_business: id_car_business }
+         const payloadFri = { ...workingTimeFri, id_car_business: id_car_business }
+         const payloadSat = { ...workingTimeSat, id_car_business: id_car_business }
+         const payloadSun = { ...workingTimeSun, id_car_business: id_car_business }
+
+         // Store Working Time
+         const { ok: okMon, error: errorMon } = await callAPI('/car-business/working-time/store', 'POST', payloadMon, true)
+         const { ok: okTue, error: errorTue } = await callAPI('/car-business/working-time/store', 'POST', payloadTue, true)
+         const { ok: okWed, error: errorWed } = await callAPI('/car-business/working-time/store', 'POST', payloadWed, true)
+         const { ok: okThu, error: errorThu } = await callAPI('/car-business/working-time/store', 'POST', payloadThu, true)
+         const { ok: okFri, error: errorFri } = await callAPI('/car-business/working-time/store', 'POST', payloadFri, true)
+         const { ok: okSat, error: errorSat } = await callAPI('/car-business/working-time/store', 'POST', payloadSat, true)
+         const { ok: okSun, error: errorSun } = await callAPI('/car-business/working-time/store', 'POST', payloadSun, true)
+
+         if (ok && okMon && okTue && okWed && okThu && okFri && okSat && okSun) {
+            router.push(`/business/car/location`)
          }
+         else {
+            console.log('Something when wrong');
+         }
+
       }
    }
 
    const handleMapClick = (location) => {
-      // setFormData((prevData) => ({
-      //    ...prevData,
-      //    lat: location.lat,
-      //    long: location.lng
-      // }))
+      setFormData((prevData) => ({
+         ...prevData,
+         lat: location.lat,
+         long: location.lng
+      }))
    };
+
+
+   if (!id_car_business) {
+      return <LoadingOverlay />
+   }
+
 
    return (
       <Layout>
@@ -432,8 +554,15 @@ const AddLocation = () => {
                                                       ...prevData,
                                                       from: newValue,
                                                    }))
+                                                   setErrorMessage((prevData) => ({
+                                                      ...prevData,
+                                                      workingTimeMon: '',
+                                                   }))
                                                 }}
                                              />
+                                             <div className="form-control-message form-control-message--error">
+                                                {errorMessage.workingTimeMon}
+                                             </div>
                                           </div>
                                           <div className='add-location__content-label--time'>
                                              <input disabled={!isCheckedMon} type="text" placeholder='to' className="form-control goform-input" id="workingTimeTo" aria-describedby="workingTimeToHelp"
@@ -443,12 +572,18 @@ const AddLocation = () => {
                                                       ...prevData,
                                                       to: newValue,
                                                    }))
+                                                   setErrorMessage((prevData) => ({
+                                                      ...prevData,
+                                                      workingTimeMon: '',
+                                                   }))
                                                 }}
                                              />
                                           </div>
                                        </div>
                                     </div>
                                  </div>
+
+
                                  <div className="add-location__content-time">
                                     <div className="add-location__content-time--left">
                                        <p className="add-location__content-title add-location__content-title--time">Tuesday</p>
@@ -473,8 +608,15 @@ const AddLocation = () => {
                                                       ...prevData,
                                                       from: newValue,
                                                    }))
+                                                   setErrorMessage((prevData) => ({
+                                                      ...prevData,
+                                                      workingTimeTue: '',
+                                                   }))
                                                 }}
                                              />
+                                             <div className="form-control-message form-control-message--error">
+                                                {errorMessage.workingTimeTue}
+                                             </div>
                                           </div>
                                           <div className='add-location__content-label--time'>
                                              <input disabled={!isCheckedTue} type="text" placeholder='to' className="form-control goform-input" id="workingTimeTo" aria-describedby="workingTimeToHelp"
@@ -484,12 +626,17 @@ const AddLocation = () => {
                                                       ...prevData,
                                                       to: newValue,
                                                    }))
+                                                   setErrorMessage((prevData) => ({
+                                                      ...prevData,
+                                                      workingTimeTue: '',
+                                                   }))
                                                 }}
                                              />
                                           </div>
                                        </div>
                                     </div>
                                  </div>
+
                                  <div className="add-location__content-time">
                                     <div className="add-location__content-time--left">
                                        <p className="add-location__content-title add-location__content-title--time">Wednesday</p>
@@ -514,8 +661,15 @@ const AddLocation = () => {
                                                       ...prevData,
                                                       from: newValue,
                                                    }))
+                                                   setErrorMessage((prevData) => ({
+                                                      ...prevData,
+                                                      workingTimeWed: '',
+                                                   }))
                                                 }}
                                              />
+                                             <div className="form-control-message form-control-message--error">
+                                                {errorMessage.workingTimeWed}
+                                             </div>
                                           </div>
                                           <div className='add-location__content-label--time'>
                                              <input disabled={!isCheckedWed} type="text" placeholder='to' className="form-control goform-input" id="workingTimeTo" aria-describedby="workingTimeToHelp"
@@ -525,12 +679,17 @@ const AddLocation = () => {
                                                       ...prevData,
                                                       to: newValue,
                                                    }))
+                                                   setErrorMessage((prevData) => ({
+                                                      ...prevData,
+                                                      workingTimeWed: '',
+                                                   }))
                                                 }}
                                              />
                                           </div>
                                        </div>
                                     </div>
                                  </div>
+
                                  <div className="add-location__content-time">
                                     <div className="add-location__content-time--left">
                                        <p className="add-location__content-title add-location__content-title--time">Thursday</p>
@@ -555,8 +714,15 @@ const AddLocation = () => {
                                                       ...prevData,
                                                       from: newValue,
                                                    }))
+                                                   setErrorMessage((prevData) => ({
+                                                      ...prevData,
+                                                      workingTimeThu: '',
+                                                   }))
                                                 }}
                                              />
+                                             <div className="form-control-message form-control-message--error">
+                                                {errorMessage.workingTimeThu}
+                                             </div>
                                           </div>
                                           <div className='add-location__content-label--time'>
                                              <input disabled={!isCheckedThu} type="text" placeholder='to' className="form-control goform-input" id="workingTimeTo" aria-describedby="workingTimeToHelp"
@@ -566,12 +732,17 @@ const AddLocation = () => {
                                                       ...prevData,
                                                       to: newValue,
                                                    }))
+                                                   setErrorMessage((prevData) => ({
+                                                      ...prevData,
+                                                      workingTimeThu: '',
+                                                   }))
                                                 }}
                                              />
                                           </div>
                                        </div>
                                     </div>
                                  </div>
+
                                  <div className="add-location__content-time">
                                     <div className="add-location__content-time--left">
                                        <p className="add-location__content-title add-location__content-title--time">Friday</p>
@@ -596,8 +767,15 @@ const AddLocation = () => {
                                                       ...prevData,
                                                       from: newValue,
                                                    }))
+                                                   setErrorMessage((prevData) => ({
+                                                      ...prevData,
+                                                      workingTimeFri: '',
+                                                   }))
                                                 }}
                                              />
+                                             <div className="form-control-message form-control-message--error">
+                                                {errorMessage.workingTimeFri}
+                                             </div>
                                           </div>
                                           <div className='add-location__content-label--time'>
                                              <input disabled={!isCheckedFri} type="text" placeholder='to' className="form-control goform-input" id="workingTimeTo" aria-describedby="workingTimeToHelp"
@@ -607,12 +785,17 @@ const AddLocation = () => {
                                                       ...prevData,
                                                       to: newValue,
                                                    }))
+                                                   setErrorMessage((prevData) => ({
+                                                      ...prevData,
+                                                      workingTimeFri: '',
+                                                   }))
                                                 }}
                                              />
                                           </div>
                                        </div>
                                     </div>
                                  </div>
+
                                  <div className="add-location__content-time">
                                     <div className="add-location__content-time--left">
                                        <p className="add-location__content-title add-location__content-title--time">Saturday</p>
@@ -637,8 +820,15 @@ const AddLocation = () => {
                                                       ...prevData,
                                                       from: newValue,
                                                    }))
+                                                   setErrorMessage((prevData) => ({
+                                                      ...prevData,
+                                                      workingTimeSat: '',
+                                                   }))
                                                 }}
                                              />
+                                             <div className="form-control-message form-control-message--error">
+                                                {errorMessage.workingTimeSat}
+                                             </div>
                                           </div>
                                           <div className='add-location__content-label--time'>
                                              <input disabled={!isCheckedSat} type="text" placeholder='to' className="form-control goform-input" id="workingTimeTo" aria-describedby="workingTimeToHelp"
@@ -648,12 +838,17 @@ const AddLocation = () => {
                                                       ...prevData,
                                                       to: newValue,
                                                    }))
+                                                   setErrorMessage((prevData) => ({
+                                                      ...prevData,
+                                                      workingTimeSat: '',
+                                                   }))
                                                 }}
                                              />
                                           </div>
                                        </div>
                                     </div>
                                  </div>
+
                                  <div className="add-location__content-time">
                                     <div className="add-location__content-time--left">
                                        <p className="add-location__content-title add-location__content-title--time">Sunday</p>
@@ -678,8 +873,15 @@ const AddLocation = () => {
                                                       ...prevData,
                                                       from: newValue,
                                                    }))
+                                                   setErrorMessage((prevData) => ({
+                                                      ...prevData,
+                                                      workingTimeSun: '',
+                                                   }))
                                                 }}
                                              />
+                                             <div className="form-control-message form-control-message--error">
+                                                {errorMessage.workingTimeSun}
+                                             </div>
                                           </div>
                                           <div className='add-location__content-label--time'>
                                              <input disabled={!isCheckedSun} type="text" placeholder='to' className="form-control goform-input" id="workingTimeTo" aria-describedby="workingTimeToHelp"
@@ -689,12 +891,17 @@ const AddLocation = () => {
                                                       ...prevData,
                                                       to: newValue,
                                                    }))
+                                                   setErrorMessage((prevData) => ({
+                                                      ...prevData,
+                                                      workingTimeSun: '',
+                                                   }))
                                                 }}
                                              />
                                           </div>
                                        </div>
                                     </div>
                                  </div>
+
                               </div>
                               <div className="col-xl-12 col-lg-12 col-md-12 col-sm-12"></div>
                               <div className='add-location__button-list add-location__button-list--payment col-xl-12 col-lg-12 col-md-12 col-sm-12'>

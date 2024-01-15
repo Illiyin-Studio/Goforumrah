@@ -1,13 +1,50 @@
 import Layout from '@/components/layout'
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Navbar from '@/components/business/car/navbar'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import arrowLeft from 'assets/images/arrow_left_green.svg'
 import Link from 'next/link';
 import SVGIcon from '@/components/elements/icons'
 import { Icons, Images, Services } from '@/types/enums'
+import { useSession } from 'next-auth/react'
+import { callAPI } from '@/lib/axiosHelper'
+import LoadingOverlay from '@/components/loadingOverlay'
 
 export default function LocationManagement() {
+  const { data: session, status } = useSession()
+  const id_car_business = (status === 'authenticated' || session ? Number(session.user.id) : null)
+
+  const [location, setLocation] = useState<any>()
+  const [loading, setLoading] = useState<boolean>(true)
+
+  useEffect(() => {
+    if (!id_car_business) return
+
+    // getLocation
+    const getLocation = async () => {
+      try {
+        const { error, ok, data } = await callAPI('/car-business/location/show', 'POST', { id_car_business: id_car_business }, true)
+        if (error) {
+          console.log(error);
+        }
+        if (ok) {
+          setLocation(data)
+        }
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    getLocation()
+  }, [id_car_business])
+
+
+
+  if (loading) {
+    return <LoadingOverlay />
+  }
   return (
     <Layout>
       <div className="add-location">
@@ -15,8 +52,8 @@ export default function LocationManagement() {
         <HeaderLocation />
         <div className="container">
           <div className='add-location__content-container'>
-            <ContentManagement />
-            <TableLocation />
+            <ContentManagement location={location} />
+            <TableLocation {...location} />
           </div>
         </div>
       </div>
@@ -39,16 +76,29 @@ const HeaderLocation = () => {
   )
 }
 
-const ContentManagement = () => {
+const ContentManagement = ({ location }) => {
+
+
   return (
     <div className="add-location__content-tabel">
-      <Link href={'/business/car/location/add'} className='btn btn-success add-location__tabel-button'>Add new location</Link>
+      <p className='add-location__tabel-text'></p>
+      {location ? (
+        ''
+      ) : (
+        <Link href={'/business/car/location/add'} className='btn btn-success add-location__tabel-button'>Add new location</Link>
+      )}
     </div>
   )
 }
 
-const TableLocation = () => {
 
+interface TableLocationProps {
+  location_name: string;
+  address_line: string;
+  city: string;
+  postcode: string
+}
+const TableLocation = (props: TableLocationProps) => {
 
   return (
     <div className="dashboard__data">
@@ -67,18 +117,18 @@ const TableLocation = () => {
             <tr className="dashboard__data-list">
               <td>
                 <div className="admin-booking__table-list--icon">
-                  Name
+                  {props.location_name}
                   <div className="add-location__info-approval">approval</div>
                 </div>
               </td>
               <td>
                 <div className="admin-booking__table-list--icon">
                   <SVGIcon src={Icons.MapPinOutline} width={20} height={20} color="#1b1b1bf5" />
-                  address
+                  {props.address_line}
                 </div>
               </td>
-              <td>city</td>
-              <td>passcode</td>
+              <td>{props.city}</td>
+              <td>{props.postcode}</td>
               <td>
                 <Link href='/business/car/location/review' className='btn btn-outline-success btn-sm'>Review</Link>
               </td>
