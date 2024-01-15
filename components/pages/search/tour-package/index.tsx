@@ -185,26 +185,7 @@ const Sidebar = ({ searchValue, handleSearchChange, handleSearchSumbit, selected
         </button>
       </div>
       <div className="search-tour-package__sidemenu-filter">
-        <div className="search-tour-package__sidemenu-filter-block">
-          <a className="search-tour-package__sidemenu-filter-head" data-bs-toggle="collapse" href="#popularFilterCollapse" role="button" aria-expanded="true" aria-controls="popularFilterCollapse">
-            <div className="search-tour-package__sidemenu-filter-head--title">Category</div>
-            <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
-          </a>
-          <div id="popularFilterCollapse" className="collapse show search-tour-package__sidemenu-filter-block">
-            <div className="search-tour-package__sidemenu-filter-item form-check">
-              <input type="checkbox" id="filterInputAll" className="form-check-input" defaultChecked />
-              <label htmlFor="filterInputAll" className="form-check-label">All</label>
-            </div>
-            <div className="search-tour-package__sidemenu-filter-item form-check">
-              <input type="checkbox" id="filterInput1" className="form-check-input" />
-              <label htmlFor="filterInput1" className="form-check-label">Tour</label>
-            </div>
-            <div className="search-tour-package__sidemenu-filter-item form-check">
-              <input type="checkbox" id="filterInput2" className="form-check-input" />
-              <label htmlFor="filterInput2" className="form-check-label">Activities</label>
-            </div>
-          </div>
-        </div>
+
         <div className="search-tour-package__sidemenu-separator"></div>
         <div className="search-tour-package__sidemenu-filter-block">
           <a className="search-tour-package__sidemenu-filter-head" data-bs-toggle="collapse" href="#sortFilterCollapse" role="button" aria-expanded="true" aria-controls="sortFilterCollapse">
