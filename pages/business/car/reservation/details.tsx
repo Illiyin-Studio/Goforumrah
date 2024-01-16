@@ -67,7 +67,15 @@ export default function CarReservationDetails() {
     const door = details?.car_facilities?.find(item => item.name_facility === 'Doors' && item.status === 1);
 
     const getCountryFlagUrl = (countryCode) => {
-        return `https://flagsapi.com/${countryCode}/flat/64.png`;
+
+        if (countryCode.length >= 3) {
+            const code = countryList.getCode(countryCode || 'SA')
+            return `https://flagsapi.com/${code}/flat/64.png`
+        } else {
+            return `https://flagsapi.com/${countryCode}/flat/64.png`
+        }
+
+        // return country
     };
 
     // for pickup adn dropoff format
@@ -147,7 +155,7 @@ export default function CarReservationDetails() {
                                                 </div>
                                                 <div className="admin-reservation__profile-region">
                                                     <img src={getCountryFlagUrl(details?.country)} width={20} height={20} />
-                                                    <p className="admin-reservation__caption-content--black">{countryList.getName(details?.country || '')}</p>
+                                                    <p className="admin-reservation__caption-content--black">{countryList.getName(details?.country) || details?.country}</p>
                                                 </div>
                                             </div>
                                         </div>
@@ -157,7 +165,17 @@ export default function CarReservationDetails() {
                                         </div>
                                     </div>
                                     <div className="cancelation__car-summary mb-5">
-                                        <img className="cancelation__car-summary-image" src={details?.photo || Images.Placeholder} alt="Car Preview" width={120} height={100} />
+                                        <img
+                                            className="cancelation__car-summary-image"
+                                            src={details?.photo || Images.Placeholder}
+                                            onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
+                                                const target = e.currentTarget;
+                                                target.src = Images.Placeholder; // Ganti dengan placeholder jika terjadi kesalahan
+                                            }}
+                                            alt="Car Preview"
+                                            width={120}
+                                            height={100}
+                                        />
                                         <div className="cancelation__car-summary-text">
                                             <p className="cancelation__car-summary-name">
                                                 {`${details?.car_brand} ${details?.model}`}
