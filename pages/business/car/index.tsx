@@ -150,7 +150,39 @@ interface CarDashboardUserProps {
 }
 
 const CarDashboardUser = (props: CarDashboardUserProps) => {
+  const { data: session, status } = useSession()
+  const id_car_business = (status === 'authenticated' || session ? Number(session.user.id) : null)
+  const [feedback, setFeedback] = useState(null)
 
+  const getReviewData = async () => {
+    const payload = {
+      id_car_business: id_car_business,
+    }
+    try {
+      const { ok, error, data } = await callAPI('/car-business-dashboard/customer-feedback', 'POST', payload, true)
+      if (error) {
+        console.log(error);
+      }
+      if (ok) {
+        setFeedback(data)
+      }
+    } catch (error) {
+      console.log('Error Fetch Data');
+    }
+  }
+
+  useEffect(() => {
+    if (!id_car_business || feedback) return
+
+    getReviewData()
+  }, [feedback, id_car_business])
+
+  const totalStarReview =
+    feedback?.car_review_rating?.one_star +
+    feedback?.car_review_rating?.two_star +
+    feedback?.car_review_rating?.three_star +
+    feedback?.car_review_rating?.four_star +
+    feedback?.car_review_rating?.five_star
 
   return (
     <Layout>
@@ -235,11 +267,11 @@ const CarDashboardUser = (props: CarDashboardUserProps) => {
                       <div className="car-dashboard__content-wrapper">
                         <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
                         <div className="car-dashboard__feedback-rating">
-                          <h5 className="car-dashboard__rating-active">4.5</h5>
+                          <h5 className="car-dashboard__rating-active">{feedback?.car_review_rating?.star_average || 0}</h5>
                           <p className='car-dashboard__rating-default'>/5.0</p>
                         </div>
                       </div>
-                      <p className="car-dashboard__user-caption">Base on 10 Customer review</p>
+                      <p className="car-dashboard__user-caption">Base on {totalStarReview || 0} Customer review</p>
                     </div>
                     <Link href={"/business/car/customer-feedback"} className="goform-live goform-live--borderless">
                       <p className="car-dashboard__content-button car-dashboard__content-button--green">See all</p>
