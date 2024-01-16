@@ -39,6 +39,8 @@ export default function MyFleet() {
         }
         if (ok) {
           setFleetList(formatFleet(data))
+          console.log(data);
+
         }
       } catch (error) {
         console.log(error);
@@ -93,7 +95,6 @@ export default function MyFleet() {
                           <th>Car Name</th>
                           <th>Car Brand</th>
                           <th>Quantity</th>
-                          <th className="my-fleet__table-list">Allocate</th>
                           <th>AddedDate</th>
                           <th>Action</th>
                         </tr>
@@ -207,21 +208,6 @@ const FleetList = (props: FleetListProps) => {
         <div className="my-fleet__table-list--return">
           <p>{quantity}</p>
         </div>
-      </td>
-
-      <td>
-        {(status === '0') && (
-          <div className="my-fleet__table-status my-fleet__table-status--waiting">Waiting</div>
-        )}
-        {(status === '1') && (
-          <div className="my-fleet__table-status my-fleet__table-status--paid">Yes</div>
-        )}
-        {(status === '2') && (
-          <div className="my-fleet__table-status my-fleet__table-status--canceled">No</div>
-        )}
-        {(status === '3') && (
-          <div className="my-fleet__table-status my-fleet__table-status--ongoing">Ongoing</div>
-        )}
       </td>
 
       <td>
