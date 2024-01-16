@@ -22,6 +22,8 @@ import { GetServerSideProps, InferGetServerSidePropsType } from 'next'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/pages/api/auth/[...nextauth]'
 import { callAPI } from '@/lib/axiosHelper'
+import { useRouter } from 'next/router'
+import moment from 'moment'
 
 
 interface TourData {
@@ -501,8 +503,10 @@ const TourTopNav = () => {
 }
 
 const TourDetailBookingSummary = ({ data, onPlanChange }) => {
-  const [idTourPlan, setIdTourPlan] = useState<number>(data.tour_plans[0].id_tour_plan)
-  const [date, setDate] = useState(null)
+  const router = useRouter()
+  const date = router.query?.date
+  const [idTourPlan, setIdTourPlan] = useState<number>(data.tour_plans[0]?.id_tour_plan)
+  // const [date, setDate] = useState(null)
   const [ticket, setTicket] = useState<number>(1)
   const [totalPrice, setTotalPrice] = useState(data.tour_plans[0]?.price)
 
@@ -533,7 +537,7 @@ const TourDetailBookingSummary = ({ data, onPlanChange }) => {
       <div className="tour-booking-details__ticket-block">
         <label htmlFor="payment-date">Date</label>
         <div className="tour-booking-details__payment-input">
-          <input required type="date" value={date} onChange={(e) => setDate(e.target.value)} name="payment-date" id="payment-date" placeholder="MM / DD / YYYY" />
+          <input disabled required type="text" value={moment(date).format("MM / DD / YYYY")} name="payment-date" id="payment-date" placeholder="MM / DD / YYYY" />
           <SVGIcon className="tour-booking-details__payment-input--icon" src={Icons.Calendar} width={20} height={20} />
         </div>
       </div>

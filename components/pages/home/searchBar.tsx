@@ -1375,6 +1375,7 @@ interface TourPackageSearchBarProps {
   homepage?: boolean
   useVariant?: boolean
   destination?: string
+  date?: string
   onSearchChange?: () => void
 }
 
@@ -1394,15 +1395,12 @@ export const TourPackageSearchBar = (props: TourPackageSearchBarProps) => {
   }, [props.destination])
 
   const [showDateDropdown, setShowDateDropdown] = useState<boolean>(false)
-  const [date, setDate] = useState<Date>(null)
+  const [date, setDate] = useState<Date>(moment(props.date).toDate() || null)
 
-  const [showPassengerDropdown, setShowPassengerDropdown] = useState<boolean>(false)
-  const [passengerHasChanged, setPassengerHasChanged] = useState<boolean>(false)
-  const [passenger, setPassenger] = useState<TourPackagePassenger>({ people: 1 })
-  const handleUpdatePassenger = (passenger: TourPackagePassenger) => {
-    setPassenger(passenger)
-    setPassengerHasChanged(true)
-  }
+  useEffect(() => {
+    setDate(moment(props.date).toDate() || null)
+  }, [props.date])
+
 
   return (
     <div className={`search-bar ${useVariant ? 'search-bar--variant search-bar--single' : ''} ${homepage ? 'search-bar--homepage' : ''}`}>
@@ -1450,6 +1448,8 @@ export const TourPackageSearchBar = (props: TourPackageSearchBarProps) => {
         </DropdownMenu>
       </div>
       <div className="search-bar__separator"></div>
+
+      {/* For Date */}
       <div className={`search-bar__item ${showDateDropdown ? 'search-bar__item--active' : ''}`}>
         <div onClick={() => setShowDateDropdown(true)} className={`search-bar__field ${date ? 'has-value' : ''}`} style={{ cursor: 'pointer' }}>
           <SVGIcon src={Icons.Calendar} width={20} height={20} />
@@ -1465,53 +1465,24 @@ export const TourPackageSearchBar = (props: TourPackageSearchBarProps) => {
           />
         </DropdownMenu>
       </div>
-      <div className="search-bar__separator"></div>
-      <div className={`search-bar__item ${showPassengerDropdown ? 'search-bar__item--active' : ''}`}>
-        <div onClick={() => setShowPassengerDropdown(true)} className={`search-bar__field ${passengerHasChanged ? 'has-value' : ''}`} style={{ cursor: 'pointer' }}>
-          <SVGIcon src={Icons.Users} width={20} height={20} />
-          <div>{passenger.people} People</div>
-        </div>
+      {/* End Date */}
 
-        <DropdownMenu show={showPassengerDropdown} setShow={setShowPassengerDropdown} className="search-bar__passenger-dropdown" style={{ marginTop: 36, width: 289 }}>
-          <div className="custom-dropdown-menu__header">
-            <div className="custom-dropdown-menu__title">Passenger</div>
-          </div>
-          <div className="custom-dropdown-menu__options">
-            <div className="custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
-              <div className="search-bar__passenger-option">
-                <div className="search-bar__passenger-option-type">
-                  <div>People</div>
-                </div>
-                <div>
-                  <button onClick={() => handleUpdatePassenger({ ...passenger, people: passenger.people - 1 })} type="button" className="search-bar__passenger-option-button" disabled={passenger.people <= 1}>
-                    <SVGIcon src={Icons.Minus} width={20} height={20} />
-                  </button>
-                </div>
-                <div className="search-bar__passenger-option-value">{passenger.people}</div>
-                <div>
-                  <button onClick={() => handleUpdatePassenger({ ...passenger, people: passenger.people + 1 })} type="button" className="search-bar__passenger-option-button" disabled={passenger.people >= 99}>
-                    <SVGIcon src={Icons.Plus} width={20} height={20} />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </DropdownMenu>
-      </div>
+
       <div className="search-bar__item">
         <button
+          disabled={!location || !date}
           onClick={() => {
             onSearchChange && onSearchChange()
-              ; (location && router.push({
+              ; (location && date && router.push({
                 pathname: '/search/tour-package',
-                query: { location: location }
+                query: { location: location, date: moment(date).format('YYYY-MM-DD') }
               }))
           }}
           className="btn btn-success rounded-pill search-bar__search-button"
         >
           {useVariant ? 'Change Search' : 'Search Tour'}
         </button></div>
-    </div>
+    </div >
   )
 }
 
