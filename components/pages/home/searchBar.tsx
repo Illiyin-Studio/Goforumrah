@@ -783,12 +783,14 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
   }
 
   const [showPickupTimeDropdown, setShowPickupTimeDropdown] = useState<boolean>(false)
-  const [pickupTime, setPickupTime] = useState<string>('')
+  const [pickupTime, setPickupTime] = useState<string>('00:00')
 
 
   const handleClickPickupTimeOption = (pickupTime: string) => {
     // Check if the dates are the same
     const isSameDate = moment(dateRange.startDate).isSame(dateRange.endDate, 'day');
+    console.log('Pickup', pickupTime);
+
 
     if (isSameDate) {
       // Check if pickup time is strictly earlier than drop-off time
@@ -802,6 +804,7 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
       } else {
 
         console.error('Invalid pickup time');
+        alert('Pickup time should not be the same as or later than dropoff')
 
       }
     } else {
@@ -821,7 +824,7 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
   }
 
   const [showDropOffTimeDropdown, setShowDropOffTimeDropdown] = useState<boolean>(false)
-  const [dropOffTime, setDropOffTime] = useState<string>('')
+  const [dropOffTime, setDropOffTime] = useState<string>('23:30')
 
   const handleClickDropOffTimeOption = (dropOffTime: string) => {
 
@@ -834,7 +837,7 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
 
       if (pickupTimeMoment.isSameOrAfter(dropOffTimeMoment)) {
 
-        console.error('Drop-off time must be later than pickup time');
+        alert('Drop-off time must be later than pickup time');
 
       } else {
 
