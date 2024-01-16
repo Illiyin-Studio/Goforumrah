@@ -45,7 +45,6 @@ const SearchTourPackage = () => {
     setSortName(null)
   }
 
-  console.log('sort: ', selectedSort);
 
   useEffect(() => {
     // for sort
@@ -98,7 +97,6 @@ const SearchTourPackage = () => {
       price: price,
       rating: rating
     }
-    console.log('payload: ', payload);
 
 
     const { error, ok, data } = await callAPI('/tour-package/show-all', 'POST', payload, true)
@@ -127,7 +125,6 @@ const SearchTourPackage = () => {
     }));
   };
 
-  console.log('Tour data: ', data);
 
   return (
     <main className="search-tour-package">
