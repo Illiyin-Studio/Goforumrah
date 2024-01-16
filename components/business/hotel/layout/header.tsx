@@ -87,7 +87,7 @@ const Header = (props: HeaderProps) => {
     }
   }, [session?.data?.user?.id])
 
-  console.log("profilePhoto : ", profilePhoto)
+  // console.log("profilePhoto : ", profilePhoto)
 
   return (
     <div className="admin-header admin-business-header">
