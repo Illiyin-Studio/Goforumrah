@@ -57,6 +57,7 @@ export default function MyFleet() {
   const formatFleet = (fleetData) => {
     return fleetData.map((fleet, index) => ({
       number: (currentPage - 1) * itemsPerPage + index + 1,
+      photo: fleet.photo?.photo,
       carName: `${fleet.car_brand} ${fleet.model}`,
       carBrand: fleet.car_brand,
       quantity: fleet.quantity,
@@ -178,6 +179,7 @@ const HeaderMyFleet = () => {
 
 interface FleetListProps {
   number: number,
+  photo: string,
   carName: string,
   carBrand: string,
   quantity: number,
@@ -186,7 +188,7 @@ interface FleetListProps {
 }
 
 const FleetList = (props: FleetListProps) => {
-  const { number, carName, carBrand, quantity, addedDate, idFleet } = props
+  const { number, photo, carName, carBrand, quantity, addedDate, idFleet } = props
 
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
@@ -195,7 +197,7 @@ const FleetList = (props: FleetListProps) => {
       <td>{number}</td>
       <td>
         <div className="my-fleet__table-list--carname">
-          <BlurPlaceholderImage className="my-fleet__table-list--icon" src={Images.Placeholder} alt="Review Image" width={20} height={20} />
+          <img className="my-fleet__table-list--icon" src={photo || Images.Placeholder} alt="Review Image" width={20} height={20} />
           {carName}
         </div>
       </td>
