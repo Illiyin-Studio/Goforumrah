@@ -75,7 +75,7 @@ export default function Customer() {
       console.log(error);
     }
     setLoading(false);
-  };
+  };  
 
   const handleSearchChange = (event) => {
     setSearch(event.target.value);
@@ -480,7 +480,7 @@ const CustomerList = (props: CustomerListProps & { index: number }) => {
             Active
           </div>
         )}
-        {status === 9 && (
+        {status === 2 && (
           <div className="admin-partner__table-status admin-partner__table-status--ongoing mx-0">
             Suspended
           </div>
@@ -508,7 +508,7 @@ const CustomerList = (props: CustomerListProps & { index: number }) => {
           >
             <div className="custom-dropdown-menu__options">
               <Link
-                href="/admin/customer/details"
+                href={`/admin/customer/details?id=${id_customer}`}
                 className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
               >
                 <div className="admin-booking-hotel__dropdown-menu-option-details">
