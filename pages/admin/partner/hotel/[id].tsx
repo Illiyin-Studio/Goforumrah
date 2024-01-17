@@ -111,7 +111,7 @@ const PartnerHotelDetailContent = (props: HotelDataProps) => {
     <div className="admin-partner__detail-content">
       <div className="admin-partner__detail-split">
         <div className="admin-partner__detail-hotel">
-          <BlurPlaceholderImage src={hotel.hotel_photo[0]?.photo || placeholder} className="admin-partner__detail-hotel__image" alt="Trending City" width={200} height={193} />
+          <img src={hotel.hotel_photo[0]?.photo || placeholder} className="admin-partner__detail-hotel__image" alt="Trending City" width={200} height={193} />
           <div className="admin-partner__detail-hotel__content">
             <div className="admin-partner__detail-hotel__row admin-partner__detail-hotel__content-code">
               <p className="admin-partner__detail-hotel__content-code--text">#{hotel?.id_hotel}</p>
@@ -237,7 +237,7 @@ const PartnerHotelDetailContent = (props: HotelDataProps) => {
             <Link href="#" className="admin-partner__detail-hotel__owner-header-link">See Details</Link>
           </div>
           <div className="admin-partner__detail-hotel__owner-content">
-            <BlurPlaceholderImage src={profilePlaceholder} className="admin-partner__detail-hotel__owner-photo" alt="Profile Picture" width={64} height={64} />
+            <img src={profilePlaceholder.src} className="admin-partner__detail-hotel__owner-photo" alt="Profile Picture" width={64} height={64} />
             <div className="admin-partner__detail-hotel__owner-detail">
               <p className="admin-partner__detail-hotel__owner-detail--name">{hotel?.hotel_business?.firstname} {hotel?.hotel_business?.lastname}</p>
               <p className="admin-partner__detail-hotel__owner-detail--other">{hotel?.hotel_business?.email}</p>
@@ -692,7 +692,7 @@ const HotelDetailsGuestReview = (props: HotelDataProps) => {
           {hotel?.hotel_review.slice(0, 3).map((hotel_review, index) => (
             <div className="hotel-details__guest-review" key={index}>
               <div className="hotel-details__guest-review-guest">
-                <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
+                <img src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
                 <div className="hotel-details__guest-review-guest--bio">
                   <p className="hotel-details__guest-review-guest--name">{hotel_review?.customer?.customer_personal?.fullname}</p>
                   <div className="hotel-details__guest-review-guest--location">

@@ -16,7 +16,6 @@ const AddFleet = () => {
    const id_car_business = (status === 'authenticated' || session) ? Number(session.user.id) : null
 
    const [formData, setFormData] = useState<any>({
-      id_car_business: id_car_business,
       fuel_type: '',
       car_brand: '',
       model: '',
@@ -25,6 +24,16 @@ const AddFleet = () => {
       aircon: '',
       quantity: ''
    })
+
+   useEffect(() => {
+      if (!id_car_business) return
+
+      const addIdCar = {
+         ...formData,
+         id_car_business
+      }
+      setFormData(addIdCar)
+   }, [id_car_business])
 
    const [errors, setErrors] = useState<any>(null);
 
@@ -92,7 +101,12 @@ const AddFleet = () => {
 
       // Submit form
       try {
-         const { data, error, ok } = await callAPI('/car-business/fleet/store', 'POST', formData, true)
+         const payload = {
+            ...formData,
+            total_car: formData.quantity
+         }
+
+         const { data, error, ok } = await callAPI('/car-business/fleet/store', 'POST', payload, true)
          if (error) {
             console.log(error);
          }
