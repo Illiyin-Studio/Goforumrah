@@ -1,0 +1,307 @@
+import { Fragment, useEffect, useState } from "react";
+import Layout from "@/components/layout";
+import AdminLayout from "@/components/admin/layout";
+import Link from "next/link";
+import { Icons } from "@/types/enums";
+import { cl } from "@fullcalendar/core/internal-common";
+import React from "react";
+import placeholder from "@/public/images/placeholder.svg";
+import SVGIcon from "@/components/elements/icons";
+import { callAPI } from "@/lib/axiosHelper";
+import LoadingOverlay from "@/components/loadingOverlay";
+import { parse } from "path";
+import Router from "next/router";
+import { get } from "http";
+
+export default function NewPackageForm() {
+  const [tourPackageInfoFields, setTourPackageInfoFields] = useState<any>([
+    { title: "", description: "" },
+  ]); // Handled
+
+  const [tourPackage, setTourPackage] = useState<any>({
+    package_name: "",
+    city: "",
+    address: "",
+    description: "",
+  }); // Handled
+
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  // Tour Package Info
+
+  const addMoreTourPackageInfoField = () => {
+    setTourPackageInfoFields([
+      ...tourPackageInfoFields,
+      { title: "", description: "" },
+    ]);
+  };
+
+  const handleTourPackageInfoChange = (index, field, value) => {
+    const updatedFields = [...tourPackageInfoFields];
+    updatedFields[index][field] = value;
+    setTourPackageInfoFields(updatedFields);
+  };
+
+  // Tour Package
+  const handleTourPackage = (name, value) => {
+    setTourPackage((prevPackage) => ({
+      ...prevPackage,
+      [name]: value,
+    }));
+  };
+
+  const getData = async () => {
+    setIsLoading(true);
+
+    // Get id_tour_package from the router
+    const router = Router;
+    const { id: id_tour_package } = router.query;
+
+    try {
+      // Get detail tour package from API
+      const { ok, data, error } = await callAPI("/tour-package/tour-details", "POST", { id_tour_package }, true);
+
+      if (ok) {
+        console.log("data", data);
+        // Set data to tour package info fields & tour package
+        // setTourPackageInfoFields(data.more_information);
+        console.log('info field', tourPackageInfoFields);
+        setTourPackage({
+          package_name: data.package_name,
+          city: data.city,
+          address: data.address,
+          description: data.description,
+        });
+      } else {
+        console.error("Failed to fetch tour package data:", error);
+      }
+    } catch (error) {
+      console.error("An error occurred while getting tour package data:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  const handleSave = async () => {
+    const router = Router;
+    const { id: id_tour_package } = router.query;
+    setIsLoading(true);
+
+    try {
+      // Store tour package data and retrieve id_tour_package from API response
+      const payloadTourPackage = {
+        id_tour_package: typeof id_tour_package === "string" ? parseInt(id_tour_package) : id_tour_package,
+        package_name: tourPackage.package_name,
+        address: tourPackage.address,
+        city: tourPackage.city,
+        description: tourPackage.description,
+        // more_information: tourPackageInfoFields.map((infoField) => ({
+        //   title: infoField.title,
+        //   description: infoField.description,
+        // })), // WAITING FOR API
+      };
+
+      console.log('payload :', payloadTourPackage);
+
+      // const {
+      //   ok: tourPackageOk,
+      //   data: tourPackageData,
+      //   error: tourPackageError,
+      // } = await callAPI(
+      //   "/tour-package/store",
+      //   "POST",
+      //   payloadTourPackage,
+      //   true
+      // );
+
+      // if (tourPackageOk) {
+      //   console.log("Tour package data stored successfully");
+      // } else {
+      //   console.error("Failed to store tour package data:", tourPackageError);
+      // }
+
+      setIsLoading(false);
+      // getData();
+    } catch (error) {
+      console.error("An error occurred while storing data:", error);
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    getData();
+  }, [])
+
+  return (
+    <Layout>
+      <AdminLayout pageTitle="Package Form" enableBack={true}>
+        <div className="admin-partner__detail">
+          <div className="container">
+            <form action="" className="admin-partner__car-edit">
+              <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
+                <button
+                  type="button"
+                  className="btn btn-lg btn-success"
+                  onClick={handleSave}
+                >
+                  Save
+                </button>
+              </div>
+              {isLoading ? (
+                <LoadingOverlay />
+              ) : (
+                <Fragment>
+                  <TourPackage
+                    handleTourPackage={handleTourPackage}
+                    tourPackage={tourPackage}
+                  />
+                  <TourPackageInformation
+                    handleTourPackageInfoChange={handleTourPackageInfoChange}
+                    addMoreTourPackageInfoField={addMoreTourPackageInfoField}
+                    tourPackageInfoFields={tourPackageInfoFields}
+                  />
+                </Fragment>
+              )}
+            </form>
+          </div>
+        </div>
+      </AdminLayout>
+    </Layout>
+  );
+}
+
+// Interface Props
+interface TourPackageProps {
+  tourPackage: {
+    package_name: string;
+    city: string;
+    address: string;
+    description: string;
+  };
+  handleTourPackage: (name: string, value: string) => void;
+}
+
+interface TourPackegeInformationProps {
+  tourPackageInfoFields: { title: string; description: string }[];
+  handleTourPackageInfoChange: (
+    index: number,
+    field: string,
+    value: string
+  ) => void;
+  addMoreTourPackageInfoField: () => void;
+}
+
+// Tour Package
+const TourPackage = (props: TourPackageProps) => {
+  const {
+    tourPackage,
+    handleTourPackage,
+  } = props;
+  return (
+    <div className="admin-partner__fleet-card">
+      <div className="admin-partner__fleet-card--header">
+        <h5>Tour Package</h5>
+      </div>
+      <div className="admin-partner__fleet-body--tour-package">
+        <div className="admin-partner__fleet-body-block">
+          <label htmlFor="package-name">Package Name</label>
+          <input
+            name="package_name"
+            id="package_name"
+            type="text"
+            value={tourPackage.package_name}
+            onChange={(e) => handleTourPackage(e.target.name, e.target.value)}
+          />
+        </div>
+        <div className="admin-partner__fleet-body-block ">
+          <label htmlFor="city">City</label>
+          <input
+            name="city"
+            id="city"
+            type="text"
+            className=""
+            value={tourPackage.city}
+            onChange={(e) => handleTourPackage(e.target.name, e.target.value)}
+          />
+        </div>
+      </div>
+      <br />
+      <div className="admin-partner__fleet-body-block admin-partner__flex-container">
+        <label htmlFor="address">Address</label>
+        <input
+          type="text"
+          name="address"
+          id="address"
+          className=""
+          value={tourPackage.address}
+          onChange={(e) => handleTourPackage(e.target.name, e.target.value)}
+        />
+        <label htmlFor="description">Description</label>
+        <textarea
+          name="description"
+          id="description"
+          rows={5}
+          value={tourPackage.description}
+          onChange={(e) => handleTourPackage(e.target.name, e.target.value)}
+        />
+      </div>
+    </div>
+  );
+};
+
+// Tour Package Information
+const TourPackageInformation = (props: TourPackegeInformationProps) => {
+  const {
+    tourPackageInfoFields,
+    handleTourPackageInfoChange,
+    addMoreTourPackageInfoField,
+  } = props;
+
+  return (
+    <div className="admin-partner__fleet-card">
+      <div className="admin-partner__fleet-card--header">
+        <h5>Tour Package Information</h5>
+      </div>
+      <div className="admin-partner__fleet-body--tour-package admin-partner__flex-container">
+        {tourPackageInfoFields?.map((field, index) => (
+          <div key={index} className="admin-partner__fleet-body-block">
+            <label htmlFor={`title-${index}`}>Title</label>
+            <input
+              name={`title-${index}`}
+              id={`title-${index}`}
+              type="text"
+              className=""
+              value={field.title}
+              onChange={(e) =>
+                handleTourPackageInfoChange(index, "title", e.target.value)
+              }
+            />
+            <label htmlFor={`description-${index}`}>Description</label>
+            <textarea
+              name={`description-${index}`}
+              id={`description-${index}`}
+              cols={30}
+              rows={5}
+              value={field.description}
+              onChange={(e) =>
+                handleTourPackageInfoChange(
+                  index,
+                  "description",
+                  e.target.value
+                )
+              }
+            />
+            <br />
+          </div>
+        ))}
+
+        <button
+          type="button"
+          className="btn btn-sm btn-success"
+          onClick={addMoreTourPackageInfoField}
+        >
+          Add More
+        </button>
+      </div>
+    </div>
+  );
+};

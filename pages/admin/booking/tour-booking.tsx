@@ -428,15 +428,6 @@ const PartnerSummary = () => {
           </div>
         </div>
       </div>
-
-      <div className="admin-partner__summary">
-        <Link
-          href="/admin/booking/package-form"
-          className="btn btn-sm btn-outline-success"
-        >
-          Add New Package
-        </Link>
-      </div>
     </div>
   );
 };
