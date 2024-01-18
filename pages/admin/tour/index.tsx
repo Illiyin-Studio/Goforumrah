@@ -156,24 +156,26 @@ const Tour = (
         onActionForm
     }) => {
 
-    // const handleSubmitDelete = async (event) => {
-    //     event.preventDefault();
+    const handleSubmitDelete = async (event) => {
+        event.preventDefault();
 
-    //     const formDataDelete = {
-    //         id_blog: idBlogtoDelete,
-    //         soft_delete: 1,
-    //     };
+        const formDataDelete = {
+            id_tour_package: idBlogtoDelete,
+            soft_delete: 1,
+        };
 
-    //     const { status, data, ok, error } = await callAPI('/blog/store', 'POST', formDataDelete, true)
-    //     console.log(status, data, ok, error);
-    //     if (ok) {
-    //         console.log("Success", status, data, ok, error);
-    //         // Call the onActionForm callback here
-    //         onActionForm();
-    //     } else {
-    //         console.log(error);
-    //     }
-    // }
+        const { status, data, ok, error } = await callAPI('/tour-package/store', 'POST', formDataDelete, true)
+
+        console.log('PAYLOAD DELETE', formDataDelete);
+        console.log(status, data, ok, error);
+        if (ok) {
+            console.log("Success", status, data, ok, error);
+            // Call the onActionForm callback here
+            onActionForm();
+        } else {
+            console.log(error);
+        }
+    }
 
     if (tourOk) {
         return (
@@ -248,7 +250,7 @@ const Tour = (
                             </div>
                             <div className="cancelation__modal-footer">
                                 <button data-bs-dismiss="modal" className="btn btn-lg btn-outline-secondary cancelation__modal-button">Cancel</button>
-                                <button data-bs-dismiss="modal" className="btn btn-lg goform-button--fill-red cancelation__modal-button">Confirm Delete</button>
+                                <button data-bs-dismiss="modal" className="btn btn-lg goform-button--fill-red cancelation__modal-button" onClick={handleSubmitDelete}>Confirm Delete</button>
                             </div>
                         </div>
                     </div>

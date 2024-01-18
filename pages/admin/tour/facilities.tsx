@@ -9,7 +9,7 @@ import placeholder from "@/public/images/placeholder.svg";
 import SVGIcon from "@/components/elements/icons";
 import { callAPI } from "@/lib/axiosHelper";
 import LoadingOverlay from "@/components/loadingOverlay";
-import Router from "next/router";
+import {useRouter} from "next/router";
 
 export default function FacilitiesDetails() {
     const [facilities, setFacilities] = useState<any>([
@@ -37,12 +37,12 @@ export default function FacilitiesDetails() {
         setFacilities(updatedFacilities);
     };
 
+      // get id_tour_package from router
+      const router = useRouter();
+      const { id: id_tour_package } = router.query;
+
     const getFacilitiesData = async () => {
         setIsLoading(true); // Set loading to true when starting data fetching
-
-        // get id_tour_package from router
-        const router = Router;
-        const { id: id_tour_package } = router.query;
 
         try {
             // Get detail tour package from api
@@ -67,10 +67,6 @@ export default function FacilitiesDetails() {
         setIsLoading(true);
     
         try {
-            // get id_tour_package from router
-            const router = Router;
-            const { id: id_tour_package } = router.query;
-    
             // After storing the tour package, store the facilities and retrieve id_tour_package from API response
             const facilitiesArray = facilities.map((facility) => ({
                 id_tour_facility: facility.id_tour_facility || null, // Add this line to handle existing facilities
@@ -113,7 +109,7 @@ export default function FacilitiesDetails() {
 
     useEffect(() => {
         getFacilitiesData();
-    }, [])
+    }, [id_tour_package])
 
     return (
         <Layout>

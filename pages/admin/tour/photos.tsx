@@ -9,16 +9,23 @@ import placeholder from "@/public/images/placeholder.svg";
 import SVGIcon from "@/components/elements/icons";
 import { callAPI } from "@/lib/axiosHelper";
 import LoadingOverlay from "@/components/loadingOverlay";
-import { parse } from "path";
-import Router from "next/router";
+import { parse, resolve } from "path";
 import { BlurPlaceholderImage } from "@/components/elements/images";
+import { useRouter } from "next/router";
 
 export default function PackagePhoto() {
     const [tourPackagePhotos, setTourPackagePhotos] = useState<any>([]);
     const [isLoading, setIsLoading] = useState<boolean>(false);
     // State to track whether the "Edit" button is pressed
     const [isEditing, setIsEditing] = useState(false);
+    const [photosToDelete, setPhotosToDelete] = useState<any>([]);
 
+    const router = useRouter();
+    const { id: id_tour_package } = router.query;
+
+    console.log("tour package photos", tourPackagePhotos)
+
+    console.log("photos to delete", photosToDelete);
 
 
     // Function to toggle editing mode
@@ -26,111 +33,141 @@ export default function PackagePhoto() {
         setIsEditing(!isEditing);
     };
 
+    const toggleCancel = () => {
+        setIsEditing(false);
+        router.reload();
+    }
+
     // Photos
 
-    const handlePhotoChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handlePhotoChange = async (e,) => {
+
         const files = e.target.files;
+        const formData = {
+            id_tour_package: id_tour_package,
+            photos: []
+        }
 
-        const convertToBase64 = (file) => {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
+        const promises = []
 
-                reader.onload = () => {
-                    resolve(reader.result);
-                };
+        for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+            console.log(file);
 
-                reader.onerror = reject;
+            const reader = new FileReader();
 
-                reader.readAsDataURL(file);
-            });
-        };
+            promises.push(
+                new Promise((resolve, reject) => {
+                    reader.onload = (e) => {
+                        const base64String = e.target.result
+                        formData.photos.push({ photo: base64String, soft_delete: 0 });
+                        resolve(base64String);
+                    }
 
-        const uploadedPhotos = await Promise.all(
-            Array.from(files).map(async (file) => {
-                const base64String = await convertToBase64(file);
-                return base64String;
-            })
-        );
+                    reader.onerror = (err) => {
+                        reject(err);
+                    }
 
-        setTourPackagePhotos([...tourPackagePhotos, ...uploadedPhotos]);
+                    reader.readAsDataURL(file);
+                })
+            )
+        }
+
+
+        try {
+            setIsLoading(true);
+            await Promise.all(promises);
+
+            const { ok, data, error } = await callAPI("/tour-package/photos-store", "POST", formData, true);
+
+            console.log('Form data store', formData);
+
+            if (ok) {
+                console.log(`success API call for photos store ${id_tour_package}`),
+                    router.reload()
+            } else {
+                console.error("Failed to Store:", error);
+            }
+        } catch (error) {
+            console.log('Error reading files: ', error);
+        }
     };
 
     const handleDeletePhoto = (index) => {
-        const updatedPhotos = [...tourPackagePhotos];
-        updatedPhotos.splice(index, 1);
-        setTourPackagePhotos(updatedPhotos);
+        setTourPackagePhotos(tourPackagePhotos.filter((photo) => photo.id_tour_photo !== index));
+        setPhotosToDelete([...photosToDelete, index]);
     };
+
+    // Handle to delete selected photos
+    const handleSave = async () => {
+        console.log('Saved');
+
+        const formData = {
+            id_tour_package: id_tour_package,
+            photos: []
+        }
+
+        photosToDelete.map((photo) => {
+            formData.photos.push({ id_tour_photo: photo, soft_delete: 1 });
+        })
+
+        console.log('Form data delete', formData);
+
+        try {
+            setIsLoading(true);
+            const { ok, data, error } = await callAPI("/tour-package/photos-store", "POST", formData, true);
+
+            if (ok) {
+                console.log(`success API call for photos store ${id_tour_package}`),
+                    router.reload()
+            } else {
+                console.error("Failed to Store:", error);
+            }
+        } catch (error) {
+            console.error("An error occurred while saving photos:", error);
+        }
+    }
+
 
     const getPhotosData = async () => {
         setIsLoading(true);
 
-        // Get id_tour_package from the router
-        const router = Router;
-        const { id: id_tour_package } = router.query;
-
         try {
-            // Get detail tour package from API
-            const { ok, data, error } = await callAPI("/tour-package/tour-details", "POST", { id_tour_package }, true);
+            if (id_tour_package) {
+                // Get detail tour package from API
+                const { ok, data, error } = await callAPI("/tour-package/tour-details", "POST", { id_tour_package }, true);
 
-            if (ok) {
-                console.log("data", data);
-                // Set data to tourPackagePhotos
-                setTourPackagePhotos(data.tour_photos.map(photo => photo.photo));
-                console.log('photos data :', tourPackagePhotos);
-            } else {
-                console.error("Failed to fetch tour package data:", error);
+                if (ok) {
+                    // Set data to tourPackagePhotos with id_tour_photo
+                    setTourPackagePhotos(data.tour_photos.map(photo => ({
+                        ...photo,
+                        id_tour_photo: photo.id_tour_photo // Assuming there is an id_tour_photo in the API response
+                    })));
+                    console.log('photos data :', tourPackagePhotos);
+                } else {
+                    console.error("Failed to fetch tour package data:", error);
+                }
             }
+
         } catch (error) {
             console.error("An error occurred while getting tour package data:", error);
         } finally {
             setIsLoading(false);
         }
-    }
-
-    const handleSave = async () => {
-        setIsLoading(true);
-
-        try {
-            // After store facilities, store the photos and retrieve id_tour_package from API response\
-            const router = Router;
-            const { id: id_tour_package } = router.query;
-
-            const photosArray = tourPackagePhotos.map((photo) => ({
-                photo: photo,
-            }));
-
-            const payloadPhotos = {
-                id_tour_package: id_tour_package,
-                photos: photosArray,
-            };
-
-            const {
-                ok: photosOk,
-                data: photosData,
-                error: photosError,
-            } = await callAPI(
-                "/tour-package/photos-store",
-                "POST",
-                payloadPhotos,
-                true
-            );
-
-            if (photosOk) {
-                console.log("Photos data stored successfully");
-            } else {
-                console.error("Failed to store photos data:", photosError);
-            }
-
-            setIsLoading(false);
-        } catch (error) {
-            console.error("An error occurred while storing data:", error);
-            setIsLoading(false);
-        }
     };
+
+    // Ref to the file input element
+    const inputfileRef = React.useRef<HTMLInputElement>(null);
+
+    const handleAddPhotosClick = () => {
+        if (inputfileRef && inputfileRef.current) {
+            inputfileRef.current.click()
+        }
+    }
 
     useEffect(() => {
         getPhotosData();
-    }, [])
+    }, [id_tour_package])
 
     return (
         <Layout>
@@ -147,25 +184,41 @@ export default function PackagePhoto() {
                                         handleDeletePhoto={handleDeletePhoto}
                                         tourPackagePhotos={tourPackagePhotos}
                                         isEditing={isEditing}
+                                        inputfileRef={inputfileRef}
+                                        handleAddPhotosClick={handleAddPhotosClick}
                                     />
                                 </Fragment>
                             )}
 
                             <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
-                                <button
-                                    type="button"
-                                    className="btn btn-lg btn-primary ml-2"
-                                    onClick={toggleEditing}
-                                >
-                                    {isEditing ? "Done" : "Edit"}
-                                </button>
-                                <button
-                                    type="button"
-                                    className="btn btn-lg btn-success"
-                                    onClick={handleSave}
-                                >
-                                    Save
-                                </button>
+                                {tourPackagePhotos.length > 0 && (
+                                    <button
+                                        type="button"
+                                        className="btn btn-lg btn-outline-danger"
+                                        onClick={toggleEditing}
+                                    >
+                                        Remove
+                                    </button>
+                                )}
+                                {isEditing && (
+                                    <button
+                                        type="button"
+                                        className="btn btn-lg btn-outline-secondary"
+                                        onClick={toggleCancel}
+                                    >
+                                        Cancel
+                                    </button>
+                                
+                                )}
+                                {photosToDelete.length > 0 && (
+                                    <button
+                                        type="button"
+                                        className="btn btn-lg btn-outline-success "
+                                        onClick={handleSave}
+                                    >
+                                        Save Changes
+                                    </button>
+                                )}
                             </div>
                         </form>
                     </div>
@@ -177,43 +230,46 @@ export default function PackagePhoto() {
 
 // Interface Props
 interface TourPackageProps {
-    tourPackagePhotos: string[];
-    handlePhotoChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-    handleDeletePhoto: (index: number) => void;
-
+    tourPackagePhotos: any[];
+    handlePhotoChange: (
+        e: React.ChangeEvent<HTMLInputElement>
+    ) => void;
+    handleDeletePhoto: (
+        index: number
+    ) => void;
+    handleAddPhotosClick: () => void;
+    isEditing: boolean;
 }
 
 // Tour Package
-const TourPackage = (props: TourPackageProps & { isEditing: boolean }) => {
+const TourPackage = (props: TourPackageProps & { isEditing: boolean, inputfileRef }) => {
     const {
         tourPackagePhotos,
         handleDeletePhoto,
         handlePhotoChange,
-        isEditing
+        isEditing,
+        inputfileRef,
+        handleAddPhotosClick
     } = props;
-
-    // State to track whether an image has been edited
-    const [editedIndexes, setEditedIndexes] = useState<number[]>([]);
-
-    // Function to mark an image as edited
-    const markAsEdited = (index: number) => {
-        if (!editedIndexes.includes(index)) {
-            setEditedIndexes([...editedIndexes, index]);
-        }
-    };
 
     return (
         <div className="admin-partner__fleet-card">
             <div className="admin-partner__fleet-body-block">
-                <label htmlFor="tour-upload-photo">Add Photo</label>
+                <button
+                    type="button"
+                    className="btn btn-outline-success w-25"
+                    onClick={() => handleAddPhotosClick()}
+                >
+                    Upload Photo
+                </button>
                 <input
+                    ref={inputfileRef}
                     type="file"
                     id="tour-upload-photo"
                     name="tour-upload-photo"
-                    className="form-control"
+                    className="form-control d-none"
                     onChange={(e) => {
                         handlePhotoChange(e);
-                        markAsEdited(tourPackagePhotos.length); // Use a unique index for each new image
                     }}
                     multiple
                     accept="image/*"
@@ -221,16 +277,16 @@ const TourPackage = (props: TourPackageProps & { isEditing: boolean }) => {
                 <br />
             </div>
             <div className="admin-partner__photos">
-                <label>Already Uploaded Photos</label>
+                <label>{tourPackagePhotos.length === 0 ? "No Photos Uploaded" : "Already Uploaded Photos"}</label>
                 <div className="admin-partner__photos-list">
-                    {tourPackagePhotos?.map((photo, index) => (
+                    {tourPackagePhotos?.map((photo) => (
                         <div
-                            key={index}
+                            key={photo.id_tour_photo}
                             className="admin-partner__photos-list position-relative"
                         >
                             <img
-                                src={photo || placeholder}
-                                alt={`Preview ${index}`}
+                                src={photo.photo || placeholder}
+                                alt={`Preview ${photo.id_tour_photo}`}
                                 className="admin-partner__detail-hotel__image-src "
                                 width={123}
                                 height={123}
@@ -239,7 +295,7 @@ const TourPackage = (props: TourPackageProps & { isEditing: boolean }) => {
                                 <button
                                     type="button"
                                     className="admin-partner__detail-hotel__image-button show position-absolute"
-                                    onClick={() => handleDeletePhoto(index)}
+                                    onClick={() => handleDeletePhoto(photo.id_tour_photo)}
                                 >
                                     <SVGIcon src={Icons.Cancel} height={24} width={24} />
                                 </button>

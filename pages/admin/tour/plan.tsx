@@ -10,7 +10,7 @@ import SVGIcon from "@/components/elements/icons";
 import { callAPI } from "@/lib/axiosHelper";
 import LoadingOverlay from "@/components/loadingOverlay";
 import { parse } from "path";
-import Router from "next/router";
+import {useRouter} from "next/router";
 import { get } from "http";
 
 export default function PlanLocation() {
@@ -56,12 +56,12 @@ export default function PlanLocation() {
         ]);
     };
 
+    // get id_tour_package from router
+    const router = useRouter();
+    const { id: id_tour_package } = router.query;
+
     const getPlansData = async () => {
         setIsLoading(true); // Set loading to true when starting data fetching
-
-        // get id_tour_package from router
-        const router = Router;
-        const { id: id_tour_package } = router.query;
 
         try {
             // Get detail tour package from api
@@ -86,11 +86,6 @@ export default function PlanLocation() {
         setIsLoading(true);
 
         try {
-            // get id_tour_package from router
-            const router = Router;
-            const { id: id_tour_package } = router.query;
-
-            {/**  */ }
 
             // After store photos, store the plans and retrieve id_tour_package from API response
             const plansArray = tourPackagePlans?.map((plan) => ({
@@ -142,7 +137,7 @@ export default function PlanLocation() {
 
     useEffect(() => {
         getPlansData();
-    }, []);
+    }, [id_tour_package]);
 
     return (
         <Layout>

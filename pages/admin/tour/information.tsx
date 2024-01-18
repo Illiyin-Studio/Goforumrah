@@ -10,7 +10,7 @@ import SVGIcon from "@/components/elements/icons";
 import { callAPI } from "@/lib/axiosHelper";
 import LoadingOverlay from "@/components/loadingOverlay";
 import { parse } from "path";
-import Router from "next/router";
+import { useRouter } from "next/router";
 import { get } from "http";
 
 export default function NewPackageForm() {
@@ -35,11 +35,28 @@ export default function NewPackageForm() {
     ]);
   };
 
-  const handleTourPackageInfoChange = (index, field, value) => {
-    const updatedFields = [...tourPackageInfoFields];
-    updatedFields[index][field] = value;
-    setTourPackageInfoFields(updatedFields);
-  };
+  // ...
+
+  const handleTourPackageInfoChange = (index: number, field: string, value: string) => {
+    setTourPackageInfoFields((prevFields) => {
+      const newFields = [...prevFields];
+      newFields[index][field] = value;
+      return newFields;
+    });
+  }
+
+  const router = useRouter();
+  const { id: id_tour_package } = router.query;
+
+  // ...
+
+  useEffect(() => {
+    // Use useEffect to log the updated state when it changes
+    console.log('info field', tourPackageInfoFields);
+  }, [tourPackageInfoFields]); // Add dependency array
+
+  // ...
+
 
   // Tour Package
   const handleTourPackage = (name, value) => {
@@ -53,40 +70,65 @@ export default function NewPackageForm() {
     setIsLoading(true);
 
     // Get id_tour_package from the router
-    const router = Router;
-    const { id: id_tour_package } = router.query;
+
 
     try {
-      // Get detail tour package from API
-      const { ok, data, error } = await callAPI("/tour-package/tour-details", "POST", { id_tour_package }, true);
+      if (id_tour_package) {
+        // Get detail tour package from API
+        const { ok, data, error } = await callAPI("/tour-package/tour-details", "POST", { id_tour_package }, true);
 
-      if (ok) {
-        console.log("data", data);
-        // Set data to tour package info fields & tour package
-        // setTourPackageInfoFields(data.more_information);
-        console.log('info field', tourPackageInfoFields);
-        setTourPackage({
-          package_name: data.package_name,
-          city: data.city,
-          address: data.address,
-          description: data.description,
-        });
-      } else {
-        console.error("Failed to fetch tour package data:", error);
+        if (ok) {
+          console.log("data", data);
+          // Set data to tour package info fields & tour package
+          // setTourPackageInfoFields(data.more_information);
+          console.log('info field', tourPackageInfoFields);
+          setTourPackage({
+            package_name: data.package_name,
+            city: data.city,
+            address: data.address,
+            description: data.description,
+          });
+        } else {
+          console.error("Failed to fetch tour package data:", error);
+        }
       }
+
     } catch (error) {
       console.error("An error occurred while getting tour package data:", error);
-    } finally {
-      setIsLoading(false);
     }
+
+    // get tour package more info fields from API
+    try {
+      if (id_tour_package) {
+        const { ok, data, error } = await callAPI("/tour-package/more-information-show-all", "POST", { id_tour_package: id_tour_package }, true);
+
+        if (ok) {
+          console.log('data', data);
+          setTourPackageInfoFields(data);
+
+        } else {
+          console.error("Failed to fetch tour package info fields:", error);
+        }
+      }
+    } catch (error) {
+      console.error("An error occurred while getting tour package info fields:", error);
+    }
+
+    setIsLoading(false);
   }
 
   const handleSave = async () => {
-    const router = Router;
-    const { id: id_tour_package } = router.query;
     setIsLoading(true);
 
     try {
+      // Iterate through tourPackageInfoFields and add soft_delete: 1 to empty values
+      const sanitizedTourPackageInfoFields = tourPackageInfoFields.map((infoField) => {
+        if (infoField.title == "" || infoField.description == "") {
+          return { ...infoField, soft_delete: 1 };
+        }
+        return infoField;
+      });
+
       // Store tour package data and retrieve id_tour_package from API response
       const payloadTourPackage = {
         id_tour_package: typeof id_tour_package === "string" ? parseInt(id_tour_package) : id_tour_package,
@@ -94,42 +136,40 @@ export default function NewPackageForm() {
         address: tourPackage.address,
         city: tourPackage.city,
         description: tourPackage.description,
-        // more_information: tourPackageInfoFields.map((infoField) => ({
-        //   title: infoField.title,
-        //   description: infoField.description,
-        // })), // WAITING FOR API
+        more_information: sanitizedTourPackageInfoFields,
       };
 
       console.log('payload :', payloadTourPackage);
 
-      // const {
-      //   ok: tourPackageOk,
-      //   data: tourPackageData,
-      //   error: tourPackageError,
-      // } = await callAPI(
-      //   "/tour-package/store",
-      //   "POST",
-      //   payloadTourPackage,
-      //   true
-      // );
+      const {
+        ok: tourPackageOk,
+        data: tourPackageData,
+        error: tourPackageError,
+      } = await callAPI(
+        "/tour-package/store",
+        "POST",
+        payloadTourPackage,
+        true
+      );
 
-      // if (tourPackageOk) {
-      //   console.log("Tour package data stored successfully");
-      // } else {
-      //   console.error("Failed to store tour package data:", tourPackageError);
-      // }
+      if (tourPackageOk) {
+        console.log("Tour package data stored successfully");
+      } else {
+        console.error("Failed to store tour package data:", tourPackageError);
+      }
 
       setIsLoading(false);
-      // getData();
+      getData();
     } catch (error) {
       console.error("An error occurred while storing data:", error);
       setIsLoading(false);
     }
   };
 
+
   useEffect(() => {
     getData();
-  }, [])
+  }, [id_tour_package])
 
   return (
     <Layout>
@@ -270,7 +310,7 @@ const TourPackageInformation = (props: TourPackegeInformationProps) => {
               id={`title-${index}`}
               type="text"
               className=""
-              value={field.title}
+              value={tourPackageInfoFields[index].title}
               onChange={(e) =>
                 handleTourPackageInfoChange(index, "title", e.target.value)
               }
@@ -281,7 +321,7 @@ const TourPackageInformation = (props: TourPackegeInformationProps) => {
               id={`description-${index}`}
               cols={30}
               rows={5}
-              value={field.description}
+              value={tourPackageInfoFields[index].description}
               onChange={(e) =>
                 handleTourPackageInfoChange(
                   index,
