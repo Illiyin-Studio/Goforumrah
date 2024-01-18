@@ -39,8 +39,6 @@ export default function MyFleet() {
         }
         if (ok) {
           setFleetList(formatFleet(data))
-          console.log(data);
-
         }
       } catch (error) {
         console.log(error);
@@ -63,6 +61,7 @@ export default function MyFleet() {
       quantity: fleet.quantity,
       addedDate: moment(fleet.created_at).format('DD MMM YYYY'),
       idFleet: fleet.id_car_business_fleet,
+      totalCar: fleet.total_car
     }));
   }
 
@@ -97,6 +96,7 @@ export default function MyFleet() {
                           <th>Car Brand</th>
                           <th>Quantity</th>
                           <th>AddedDate</th>
+                          <th>Total Car</th>
                           <th>Action</th>
                         </tr>
                       </thead>
@@ -184,11 +184,12 @@ interface FleetListProps {
   carBrand: string,
   quantity: number,
   addedDate: string,
-  idFleet: number
+  idFleet: number,
+  totalCar: number
 }
 
 const FleetList = (props: FleetListProps) => {
-  const { number, photo, carName, carBrand, quantity, addedDate, idFleet } = props
+  const { number, photo, carName, carBrand, quantity, addedDate, idFleet, totalCar } = props
 
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
@@ -218,6 +219,12 @@ const FleetList = (props: FleetListProps) => {
           {addedDate}
         </div>
       </td>
+
+      <td>
+        <div className="my-fleet__table-list--return">
+          <p>{totalCar}</p>
+        </div>
+      </td>
       <td>
         <div className="custom-dropdown">
           <div onClick={() => setShowActionDropdown(true)} className="custom-dropdown-toggle admin-booking-flight__table-dropdown">
@@ -229,6 +236,12 @@ const FleetList = (props: FleetListProps) => {
                 <div className="admin-booking-flight__dropdown-menu-option-details">
                   <SVGIcon src={Icons.Eye} width={20} height={20} className="" />
                   <p>See Details</p>
+                </div>
+              </Link>
+              <Link href={`/business/car/my-fleet/edit?id_fleet=${idFleet}`} className="admin-booking-flight__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                <div className="admin-booking-flight__dropdown-menu-option-details">
+                  <SVGIcon src={Icons.Pencil} width={20} height={20} className="" />
+                  <p>Edit</p>
                 </div>
               </Link>
               <Link href="#" className="admin-booking-flight__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
