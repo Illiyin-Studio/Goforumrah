@@ -783,7 +783,7 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
   }
 
   const [showPickupTimeDropdown, setShowPickupTimeDropdown] = useState<boolean>(false)
-  const [pickupTime, setPickupTime] = useState<string>('00:00')
+  const [pickupTime, setPickupTime] = useState<string>('')
 
 
   const handleClickPickupTimeOption = (pickupTime: string) => {
@@ -797,7 +797,7 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
       const pickupTimeMoment = moment(pickupTime, 'HH:mm');
       const dropOffTimeMoment = moment(dropOffTime, 'HH:mm');
 
-      if (pickupTimeMoment.isBefore(dropOffTimeMoment) && !pickupTimeMoment.isSame(dropOffTimeMoment)) {
+      if (!dropOffTime || pickupTimeMoment.isBefore(dropOffTimeMoment) && !pickupTimeMoment.isSame(dropOffTimeMoment)) {
 
         setPickupTime(pickupTime);
         setShowPickupTimeDropdown(false);
@@ -824,7 +824,7 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
   }
 
   const [showDropOffTimeDropdown, setShowDropOffTimeDropdown] = useState<boolean>(false)
-  const [dropOffTime, setDropOffTime] = useState<string>('23:30')
+  const [dropOffTime, setDropOffTime] = useState<string>('')
 
   const handleClickDropOffTimeOption = (dropOffTime: string) => {
 
