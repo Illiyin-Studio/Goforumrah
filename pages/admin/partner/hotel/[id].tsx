@@ -33,6 +33,7 @@ interface HotelDataProps {
   hotelData?: any;
   hotel?: any;
   monthly_overview?: any;
+  handleFeaturedStatus?: any;
 }
 
 const PartnerHotelDetail = (props) => {
@@ -67,6 +68,20 @@ const PartnerHotelDetail = (props) => {
     fetchHotelData();
   }, [id_hotel]);
 
+  const handleFeaturedStatus = async (id_hotel: number, featured_status: number) => {
+    try {
+      const response = await callAPI('/hotel/store', 'POST', { id_hotel: id_hotel, featured_status: featured_status }, true);
+      if (response.status === 200) {
+        console.log("Success Message :", response.data);
+        console.log('Updated data', hotelData.data)
+        router.reload();
+      }
+    } catch (error) {
+      setHotelError(error);
+      setHotelLoading(false);
+    }
+  }
+
 
   if (hotelLoading) {
     return <LoadingOverlay />;
@@ -83,7 +98,10 @@ const PartnerHotelDetail = (props) => {
       <AdminLayout pageTitle="Hotel Details" enableBack={true}>
         <div className="admin-partner__detail">
           <div className="container">
-            <PartnerHotelDetailContent hotelData={hotelData} />
+            <PartnerHotelDetailContent
+              hotelData={hotelData}
+              handleFeaturedStatus={handleFeaturedStatus}
+            />
           </div>
         </div>
       </AdminLayout>
@@ -198,6 +216,24 @@ const PartnerHotelDetailContent = (props: HotelDataProps) => {
             Delete
           </Link>
         </div>
+        <div className="admin-partner__detail-hotel__action">
+          {hotel?.featured_status === 0 && (
+            <button className="admin-partner__detail-hotel__action-button btn btn-md btn-outline-success admin-partner__detail-hotel__content-buttons"
+              data-bs-toggle="modal" data-bs-target="#featuredModal"
+            >
+              <SVGIcon src={Icons.CheckRounded} width={20} height={20} />
+              Make Featured
+            </button>
+          )}
+          {hotel?.featured_status === 1 && (
+            <button className="admin-partner__detail-hotel__action-button btn btn-md btn-outline-danger admin-partner__detail-hotel__content-buttons"
+              data-bs-toggle="modal" data-bs-target="#unfeaturedModal"
+            >
+              <SVGIcon src={Icons.Disabled} width={20} height={20} />
+              Make Unfeatured
+            </button>
+          )}
+        </div>
         <div className="admin-partner__detail-hotel__monthly">
           <h5 className="admin-partner__detail-hotel__monthly-title">Monthly Overview</h5>
           <div className="admin-partner__detail-hotel__monthly-grid">
@@ -246,6 +282,51 @@ const PartnerHotelDetailContent = (props: HotelDataProps) => {
           </div>
         </div>
       </div>
+
+      {/* Modal UnFeatured */}
+      <div className="modal fade" id="unfeaturedModal" tabIndex={-1} aria-labelledby="unfeaturedModalLabel" aria-hidden="true">
+        <div className="modal-dialog cancelation__modal">
+          <div className="modal-content cancelation__modal-body">
+            <div className="cancelation__modal-content">
+              <div className="cancelation__modal-image">
+                <SVGIcon src={Icons.Warning} width={48} height={48} />
+              </div>
+              <div className="cancelation__modal-text">
+                <h3>You really want to make this hotel unfeatured ?</h3>
+                <p className="cancelation__modal-desc">Unfeatured Hotel will not display in featured city page</p>
+              </div>
+            </div>
+            <div className="cancelation__modal-footer">
+              <button data-bs-dismiss="modal" className="btn btn-lg btn-outline-secondary cancelation__modal-button">Cancel</button>
+              <button data-bs-dismiss="modal" className="btn btn-lg goform-button--fill-red cancelation__modal-button" onClick={() => {props.handleFeaturedStatus(hotel?.id_hotel, 0)}}>Make Unfeatured</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* End Modal Unfeatured*/}
+
+      {/* Modal UnFeatured */}
+      <div className="modal fade" id="featuredModal" tabIndex={-1} aria-labelledby="featuredModalLabel" aria-hidden="true">
+        <div className="modal-dialog cancelation__modal">
+          <div className="modal-content cancelation__modal-body">
+            <div className="cancelation__modal-content">
+              <div className="cancelation__modal-image--green">
+                <SVGIcon src={Icons.CheckRoundedGreen} width={48} height={48} />
+              </div>
+              <div className="cancelation__modal-text">
+                <h3>This hotel will set to featured</h3>
+                <p className="cancelation__modal-desc">Featured hotel will displayed in featured city pages</p>
+              </div>
+            </div>
+            <div className="cancelation__modal-footer">
+              <button data-bs-dismiss="modal" className="btn btn-lg btn-outline-secondary cancelation__modal-button">Cancel</button>
+              <button data-bs-dismiss="modal" className="btn btn-lg goform-button--fill-green cancelation__modal-button" onClick={() => {props.handleFeaturedStatus(hotel?.id_hotel, 1)}}>Make Featured</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* End Modal Unfeatured*/}
+      
     </div>
   )
 }
@@ -468,12 +549,12 @@ const HotelDetailsRoom = (props: HotelDataProps) => {
               <Slider {...settings} className='hotel-details__slider-wrapper'>
                 {hotel_layout.hotel_layout_photo.length > 0
                   ? hotel_layout?.hotel_layout_photo
-                      .sort(() => Math.random() - 0.5)
-                      .slice(0, 5)
-                      .map((hotel_layout_photo, index) => (
-                        <img key={index} src={hotel_layout_photo?.photo} className="hotel-details__room-item-preview-image" alt="hotel room image" width={265} height={265}/>
-                      ))
-                  : <img src={Images.Placeholder} className="hotel-details__room-item-preview-image" alt="hotel room image" width={265} height={265}/>
+                    .sort(() => Math.random() - 0.5)
+                    .slice(0, 5)
+                    .map((hotel_layout_photo, index) => (
+                      <img key={index} src={hotel_layout_photo?.photo} className="hotel-details__room-item-preview-image" alt="hotel room image" width={265} height={265} />
+                    ))
+                  : <img src={Images.Placeholder} className="hotel-details__room-item-preview-image" alt="hotel room image" width={265} height={265} />
                 }
               </Slider>
               <div className="hotel-details__room-item-preview-title">
@@ -618,8 +699,8 @@ const HotelDetailsGuestReview = (props: HotelDataProps) => {
             {hotel?.hotel_review_star_average >= 4.8
               ? "Excellent"
               : hotel?.hotel_review_star_average >= 3.5
-              ? "Good"
-              : "Normal"
+                ? "Good"
+                : "Normal"
             }
           </p>
           <div className="hotel-details__guest-header-dots"></div>

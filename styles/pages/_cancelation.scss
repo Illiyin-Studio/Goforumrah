@@ -1516,6 +1516,12 @@
     padding: toRem(12);
     background: rgba($danger-main, 0.1);
     border-radius: toRem(120);
+
+    &--green {
+      padding: toRem(12);
+      background: rgba($success-main, 0.1);
+      border-radius: toRem(120);
+    }
   }
 
   &__modal-text {

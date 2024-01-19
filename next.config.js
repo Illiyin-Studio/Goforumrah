@@ -2,7 +2,7 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    domains: ['cf.bstatic.com','cf2.bstatic.com'],
+    domains: ['cf.bstatic.com', 'cf2.bstatic.com'],
     remotePatterns: [
       {
         protocol: 'https',
