@@ -29,6 +29,9 @@ export default function PartnerHotel() {
   const [totalPages, setTotalPages] = useState({});
   const itemsPerPage = 10;
 
+  const startIndex = (currentPage - 1) * itemsPerPage;
+
+
   useEffect(() => {
     fetchData(currentPage);
   }, [currentPage, filter, search]);
@@ -274,7 +277,7 @@ export default function PartnerHotel() {
                         tabs[selectedTab].map((tourItem, index) => (
                           <PartnerList
                             {...tourItem}
-                            no={index + 1}
+                            no={startIndex + index + 1}
                             key={index}
                           />
                         ))}
@@ -442,6 +445,7 @@ interface PartnerListProps {
   start_date: string;
   status: number;
   linkURL: string;
+  no: number;
 }
 const PartnerList = (props: PartnerListProps) => {
   const {
@@ -453,13 +457,14 @@ const PartnerList = (props: PartnerListProps) => {
     type_plan,
     start_date,
     status,
+    no,
     linkURL,
   } = props;
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false);
 
   return (
     <tr className="admin-partner__table-list">
-      <td>{id_tour_booking}</td>
+      <td>{no}</td>
       <td>{fullname}</td>
       <td>{package_name}</td>
       <td>

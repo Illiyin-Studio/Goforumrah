@@ -10,7 +10,7 @@ import SVGIcon from "@/components/elements/icons";
 import { callAPI } from "@/lib/axiosHelper";
 import LoadingOverlay from "@/components/loadingOverlay";
 import { parse } from "path";
-import {useRouter} from "next/router";
+import { useRouter } from "next/router";
 import { get } from "http";
 
 export default function PlanLocation() {
@@ -145,17 +145,6 @@ export default function PlanLocation() {
                 <div className="admin-partner__detail">
                     <div className="container">
                         <form action="" className="admin-partner__car-edit">
-                            <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
-                                <button
-                                    type="button"
-                                    className="btn btn-lg btn-success"
-                                    onClick={handleSave}
-                                    disabled={!isFormDirty}
-                                >
-                                    Save
-                                </button>
-                            </div>
-
                             {isLoading ? (
                                 <LoadingOverlay />
                             ) : (
@@ -168,6 +157,17 @@ export default function PlanLocation() {
                                     />
                                 </Fragment>
                             )}
+
+                            <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
+                                <button
+                                    type="button"
+                                    className="btn btn-lg btn-success"
+                                    onClick={handleSave}
+                                    disabled={!isFormDirty}
+                                >
+                                    Save
+                                </button>
+                            </div>
                         </form>
                     </div>
                 </div>

@@ -9,11 +9,11 @@ import placeholder from "@/public/images/placeholder.svg";
 import SVGIcon from "@/components/elements/icons";
 import { callAPI } from "@/lib/axiosHelper";
 import LoadingOverlay from "@/components/loadingOverlay";
-import {useRouter} from "next/router";
+import { useRouter } from "next/router";
 
 export default function FacilitiesDetails() {
     const [facilities, setFacilities] = useState<any>([
-        { facility_name: "", included: 1},
+        { facility_name: "", included: 1 },
     ]); // Handled
 
     const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -37,9 +37,9 @@ export default function FacilitiesDetails() {
         setFacilities(updatedFacilities);
     };
 
-      // get id_tour_package from router
-      const router = useRouter();
-      const { id: id_tour_package } = router.query;
+    // get id_tour_package from router
+    const router = useRouter();
+    const { id: id_tour_package } = router.query;
 
     const getFacilitiesData = async () => {
         setIsLoading(true); // Set loading to true when starting data fetching
@@ -65,7 +65,7 @@ export default function FacilitiesDetails() {
 
     const handleSave = async () => {
         setIsLoading(true);
-    
+
         try {
             // After storing the tour package, store the facilities and retrieve id_tour_package from API response
             const facilitiesArray = facilities.map((facility) => ({
@@ -73,14 +73,14 @@ export default function FacilitiesDetails() {
                 facility_name: facility.facility_name,
                 include_status: facility.include_status,
             }));
-    
+
             const payloadFacilities = {
                 id_tour_package: id_tour_package,
                 facilities: facilitiesArray,
             };
-    
+
             console.log('facilities array', facilitiesArray);
-    
+
             const {
                 ok: facilitiesOk,
                 data: facilitiesData,
@@ -91,13 +91,13 @@ export default function FacilitiesDetails() {
                 payloadFacilities,
                 true
             );
-    
+
             if (facilitiesOk) {
                 console.log("Facilities data stored successfully");
             } else {
                 console.error("Failed to store facilities data:", facilitiesError);
             }
-    
+
             setIsLoading(false);
             getFacilitiesData();
         } catch (error) {
@@ -105,7 +105,7 @@ export default function FacilitiesDetails() {
             setIsLoading(false);
         }
     };
-    
+
 
     useEffect(() => {
         getFacilitiesData();
@@ -116,16 +116,7 @@ export default function FacilitiesDetails() {
             <AdminLayout pageTitle="Facilities Details" enableBack={true}>
                 <div className="admin-partner__detail">
                     <div className="container">
-                        <form action="" className="admin-partner__car-edit">
-                            <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
-                                <button
-                                    type="button"
-                                    className="btn btn-lg btn-success"
-                                    onClick={handleSave}
-                                >
-                                    Save
-                                </button>
-                            </div>
+                        <form action="" className="admin-partner__car-edit">    
                             {isLoading ? (
                                 <LoadingOverlay />
                             ) : (
@@ -138,6 +129,16 @@ export default function FacilitiesDetails() {
                                     />
                                 </Fragment>
                             )}
+
+                            <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
+                                <button
+                                    type="button"
+                                    className="btn btn-lg btn-success"
+                                    onClick={handleSave}
+                                >
+                                    Save
+                                </button>
+                            </div>
                         </form>
                     </div>
                 </div>
