@@ -67,7 +67,15 @@ export default function CarReservationDetails() {
     const door = details?.car_facilities?.find(item => item.name_facility === 'Doors' && item.status === 1);
 
     const getCountryFlagUrl = (countryCode) => {
-        return `https://flagsapi.com/${countryCode}/flat/64.png`;
+
+        if (countryCode.length >= 3) {
+            const code = countryList.getCode(countryCode || 'SA')
+            return `https://flagsapi.com/${code}/flat/64.png`
+        } else {
+            return `https://flagsapi.com/${countryCode}/flat/64.png`
+        }
+
+        // return country
     };
 
     // for pickup adn dropoff format
@@ -108,6 +116,35 @@ export default function CarReservationDetails() {
         }`
     });
 
+    const handleMarkPickup = async () => {
+        const payload = {
+            "id_car_booking": id_car_booking,
+            "pickup_date_time": moment(new Date()).format('YYYY-MM-DD HH:mm:ss'),
+        }
+
+        const { data, ok, error } = await callAPI(`/car-business-booking/mark-as`, 'POST', payload, true)
+        if (error) {
+            console.log(error);
+        }
+        if (ok) {
+            console.log(data);
+        }
+    }
+
+    const handleMarkDropoff = async () => {
+        const payload = {
+            "id_car_booking": id_car_booking,
+            "dropoff_date_time": moment(new Date()).format('YYYY-MM-DD HH:mm:ss'),
+        }
+
+        const { data, ok, error } = await callAPI(`/car-business-booking/mark-as`, 'POST', payload, true)
+        if (error) {
+            console.log(error);
+        }
+        if (ok) {
+            console.log(data);
+        }
+    }
 
     if (loading) {
         return <LoadingOverlay />
@@ -147,7 +184,7 @@ export default function CarReservationDetails() {
                                                 </div>
                                                 <div className="admin-reservation__profile-region">
                                                     <img src={getCountryFlagUrl(details?.country)} width={20} height={20} />
-                                                    <p className="admin-reservation__caption-content--black">{countryList.getName(details?.country || '')}</p>
+                                                    <p className="admin-reservation__caption-content--black">{countryList.getName(details?.country) || details?.country}</p>
                                                 </div>
                                             </div>
                                         </div>
@@ -157,7 +194,17 @@ export default function CarReservationDetails() {
                                         </div>
                                     </div>
                                     <div className="cancelation__car-summary mb-5">
-                                        <img className="cancelation__car-summary-image" src={details?.photo || Images.Placeholder} alt="Car Preview" width={120} height={100} />
+                                        <img
+                                            className="cancelation__car-summary-image"
+                                            src={details?.photo || Images.Placeholder}
+                                            onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
+                                                const target = e.currentTarget;
+                                                target.src = Images.Placeholder; // Ganti dengan placeholder jika terjadi kesalahan
+                                            }}
+                                            alt="Car Preview"
+                                            width={120}
+                                            height={100}
+                                        />
                                         <div className="cancelation__car-summary-text">
                                             <p className="cancelation__car-summary-name">
                                                 {`${details?.car_brand} ${details?.model}`}
@@ -266,8 +313,8 @@ export default function CarReservationDetails() {
                                     <div className="admin-reservation__form-button">
                                         <div className={`admin-reservation__form-reservation`}>
                                             <p className="admin-reservation__title-bold">Update this reservation</p>
-                                            <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation`} data-bs-toggle="modal" data-bs-target="#CheckInModal"> Mark as Check-in </button>
-                                            <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation`}> Mark as Check-out </button>
+                                            <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation`} data-bs-toggle="modal" data-bs-target="#PickupModal"> Mark as Pickup </button>
+                                            <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation`} data-bs-toggle="modal" data-bs-target="#DropoffModal"> Mark as Dropoff </button>
 
                                             {/* <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Change reservation date & price</button>
                       <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Report guest misconduct</button> */}
@@ -287,7 +334,8 @@ export default function CarReservationDetails() {
                     </div>
                 </div>
             </div>
-            <PopupCheckIn />
+            <PopupPickup handleMarkPickup={handleMarkPickup} />
+            <PopupDropoff handleMarkDropoff={handleMarkDropoff} />
         </Layout>
     )
 }
@@ -307,36 +355,10 @@ const HeaderReservation = () => {
     )
 }
 
-const PopupCheckIn = () => {
-    // console.log("Pop Up Check In : ", idHotelBooking);
+const PopupPickup = ({ handleMarkPickup }) => {
 
-    // //Forms
-    // const [formData, setFormData] = useState({
-    //   id_hotel_booking: idHotelBooking ?? null,
-    // });
-
-    // const handleSubmit = async (event) => {
-    //   event.preventDefault();
-
-    //   try {
-    //     const { status, data, ok, error } = await callAPI('/hotel-business-reservation/mark-as-checkin', 'POST', formData, true);
-
-    //     if (ok) {
-    //       // console.log("Success: Booking marked as checked-in");
-    //       // Update the status
-    //       onStatusUpdate('Check-In');
-    //       // console.log("Current Status:", statusReservation); // Log the current status prop value
-    //     } else {
-    //       console.log("Error: Failed to mark booking as checked-in");
-    //       // Handle the error condition if the API call was not successful
-    //     }
-    //   } catch (error) {
-    //     console.log("API Error: ", error);
-    //     // Handle API error
-    //   }
-    // };
     return (
-        <div className="modal fade" id="CheckInModal" tabIndex={-1} aria-labelledby="CheckInModalLabel" aria-hidden="true">
+        <div className="modal fade" id="PickupModal" tabIndex={-1} aria-labelledby="PickupModalLabel" aria-hidden="true">
             <div className="modal-dialog cancelation__modal admin-reservation__modal">
                 <div className="modal-content admin-reservation__modal-content">
                     <div className="admin-reservation__modal-wrapper">
@@ -344,8 +366,8 @@ const PopupCheckIn = () => {
                             <SVGIcon src={Icons.CheckRoundedGreen} width={48} height={48} />
                         </div>
                         <div className="company-detail__popup-contents">
-                            <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">Mark as Check-In ?</h3>
-                            <p className="company-detail__content-caption--popup">You want to mark this booking that the customer has checked-in</p>
+                            <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">Mark as Pickup ?</h3>
+                            <p className="company-detail__content-caption--popup">You want to mark this booking that the customer has pickup</p>
                         </div>
                     </div>
                     <div className='company-detail__button-list-group row'>
@@ -353,7 +375,35 @@ const PopupCheckIn = () => {
                             <button type='button' data-bs-dismiss="modal" className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Cancel</button>
                         </div>
                         <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
-                            <button type='button' data-bs-dismiss="modal" className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Yes, Mark as Check-In</button>
+                            <button onClick={handleMarkPickup} type='button' data-bs-dismiss="modal" className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Yes, Mark as Pickup</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}
+const PopupDropoff = ({ handleMarkDropoff }) => {
+
+    return (
+        <div className="modal fade" id="DropoffModal" tabIndex={-1} aria-labelledby="DropoffModalLabel" aria-hidden="true">
+            <div className="modal-dialog cancelation__modal admin-reservation__modal">
+                <div className="modal-content admin-reservation__modal-content">
+                    <div className="admin-reservation__modal-wrapper">
+                        <div className="admin-reservation__notification-icon admin-reservation__notification-icon--success">
+                            <SVGIcon src={Icons.CheckRoundedGreen} width={48} height={48} />
+                        </div>
+                        <div className="company-detail__popup-contents">
+                            <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">Mark as Dropoff ?</h3>
+                            <p className="company-detail__content-caption--popup">You want to mark this booking that the customer has dropoff</p>
+                        </div>
+                    </div>
+                    <div className='company-detail__button-list-group row'>
+                        <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+                            <button type='button' data-bs-dismiss="modal" className='button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item'>Cancel</button>
+                        </div>
+                        <div className='col-xl-6 col-lg-6 col-md-6 col-sm-6'>
+                            <button onClick={handleMarkDropoff} type='button' data-bs-dismiss="modal" className='button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form'>Yes, Mark as Dropoff</button>
                         </div>
                     </div>
                 </div>

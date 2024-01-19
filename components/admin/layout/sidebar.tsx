@@ -65,6 +65,14 @@ const Sidebar = () => {
             </Link>
           </div>
         </div>
+        <Link href={'/admin/tour'} className={`admin-sidebar-menu ${pathname.startsWith('/admin/tour') ? 'active' : ''}`}>
+          <SVGIcon src={Icons.SunHorizon} width={20} height={20} />
+          <span>Tour Package</span>
+        </Link>
+        <Link href={'/admin/featured'} className={`admin-sidebar-menu ${pathname.startsWith('/admin/featured') ? 'active' : ''}`}>
+          <SVGIcon src={Icons.Hotel} width={20} height={20} />
+          <span>Featured City</span>
+        </Link>
         <Link href={'/admin/customer'} className={`admin-sidebar-menu ${pathname.startsWith('/admin/customer') ? 'active' : ''}`}>
           <SVGIcon src={Icons.User} width={20} height={20} />
           <span>Customer</span>

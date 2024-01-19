@@ -160,6 +160,27 @@ const HotelBookingDetails = (props) => {
   const timeCheckout = dateCheckoutObj.format("HH:mm");
 
   const duration = moment(checkout).diff(moment(checkin), "days");
+  const formatStayDuration = (checkin, checkout) => {
+    const checkinDate = new Date(checkin);
+    const checkoutDate = new Date(checkout);
+  
+    const nights = Math.ceil((checkoutDate.getTime() - checkinDate.getTime()) / (1000 * 60 * 60 * 24));
+  
+    const isCheckoutAfterNoon = checkoutDate.getHours() >= 12;
+    const isCheckinBeforeNoon = checkinDate.getHours() < 12;
+  
+    const days = nights + (isCheckinBeforeNoon ? 1 : 0);
+  
+    if (days === 1 && isCheckoutAfterNoon) {
+      return '1 day 1 night';
+    } else if (days === 1 && !isCheckoutAfterNoon) {
+      return '1 night';
+    } else if (nights === 1 && isCheckinBeforeNoon) {
+      return '1 day';
+    } else {
+      return `${days} days ${nights} nights`;
+    }
+  };  
   console.log("bookingDetails:", bookingDetails);
 
   return (
@@ -197,7 +218,7 @@ const HotelBookingDetails = (props) => {
                 <div className="admin-booking-hotel-details__content-top-desc-info">
                   <SVGIcon src={Icons.Sun} width={20} height={20} />
                   <p className="admin-booking-hotel-details__content-top-desc-info">
-                    {duration} Day
+                    {formatStayDuration(checkin, checkout)}
                   </p>
                 </div>
               </div>

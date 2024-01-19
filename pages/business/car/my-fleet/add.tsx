@@ -16,15 +16,25 @@ const AddFleet = () => {
    const id_car_business = (status === 'authenticated' || session) ? Number(session.user.id) : null
 
    const [formData, setFormData] = useState<any>({
-      id_car_business: id_car_business,
       fuel_type: '',
       car_brand: '',
       model: '',
       edition: '',
       transmission: '',
       aircon: '',
-      quantity: ''
+      quantity: '',
+      total_car: ''
    })
+
+   useEffect(() => {
+      if (!id_car_business) return
+
+      const addIdCar = {
+         ...formData,
+         id_car_business
+      }
+      setFormData(addIdCar)
+   }, [id_car_business])
 
    const [errors, setErrors] = useState<any>(null);
 
@@ -51,7 +61,8 @@ const AddFleet = () => {
          edition: '',
          transmission: '',
          aircon: '',
-         quantity: ''
+         quantity: '',
+         total_car: ""
       }
 
       if (!formData.fuel_type) {
@@ -78,14 +89,20 @@ const AddFleet = () => {
       if (formData.quantity <= 0) {
          errorMessage.quantity = 'Quantity must be more than 0'
       }
+      if (!formData.total_car) {
+         errorMessage.total_car = 'Total car cannot be empty'
+      }
+      if (formData.total_car <= 0) {
+         errorMessage.total_car = 'Total car must be more than 0'
+      }
 
-      if (errorMessage.full_type || errorMessage.car_brand || errorMessage.model || errorMessage.edition || errorMessage.transmission || errorMessage.aircon || errorMessage.quantity) {
+      if (errorMessage.full_type || errorMessage.car_brand || errorMessage.model || errorMessage.edition || errorMessage.transmission || errorMessage.aircon || errorMessage.quantity || errorMessage.total_car) {
          setErrors(errorMessage);
          return
       }
 
       // Reset error
-      if (!errorMessage.full_type && !errorMessage.car_brand && !errorMessage.model && !errorMessage.edition && !errorMessage.transmission && !errorMessage.aircon && !errorMessage.quantity) {
+      if (!errorMessage.full_type && !errorMessage.car_brand && !errorMessage.model && !errorMessage.edition && !errorMessage.transmission && !errorMessage.aircon && !errorMessage.quantity && !errorMessage.total_car) {
          setErrors(null);
       }
 
@@ -97,7 +114,6 @@ const AddFleet = () => {
             console.log(error);
          }
          if (ok) {
-            console.log(data);
             router.push('/business/car/my-fleet')
          }
       } catch (error) {
@@ -244,7 +260,7 @@ const AddFleet = () => {
                            </div>
 
                            <div className='col-xl-4 col-lg-4 col-md-6 col-sm-12 company-detail__content-label'>
-                              <label htmlFor="quantity" className="form-label goform-label">Quantity</label>
+                              <label htmlFor="quantity" className="form-label goform-label">Quantit (seat)</label>
                               <input type="number"
                                  id="quantity"
                                  name="quantity"
@@ -256,6 +272,22 @@ const AddFleet = () => {
                               />
                               <div className="form-control-message form-control-message--error">
                                  <p>{errors?.quantity}</p>
+                              </div>
+                           </div>
+
+                           <div className='col-xl-4 col-lg-4 col-md-6 col-sm-12 company-detail__content-label'>
+                              <label htmlFor="total_car" className="form-label goform-label">Total Car</label>
+                              <input type="number"
+                                 id="total_car"
+                                 name="total_car"
+                                 onChange={handleChange}
+                                 value={formData.total_car}
+                                 placeholder='Enter your total car'
+                                 className="form-control goform-input goform-input--active"
+                                 aria-describedby="totalCarHelp"
+                              />
+                              <div className="form-control-message form-control-message--error">
+                                 <p>{errors?.total_car}</p>
                               </div>
                            </div>
                         </div>

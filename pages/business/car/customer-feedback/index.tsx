@@ -60,7 +60,7 @@ export default function CustomerFeedbackBusiness({ propertyCar }) {
     setIsLoadingReview(true)
     const payload = {
       id_car_business: id_car_business,
-      star: null,
+      star: star,
       sort: sort,
       filter: filter
     }
@@ -83,7 +83,7 @@ export default function CustomerFeedbackBusiness({ propertyCar }) {
     if (!id_car_business) return
 
     getReviewData()
-  }, [id_car_business, filter, sort])
+  }, [id_car_business, filter, sort, star])
 
   const handleStarFilter = (starValue) => {
     const isStarSelected = star.includes(starValue);
@@ -124,6 +124,13 @@ export default function CustomerFeedbackBusiness({ propertyCar }) {
     return percentage
   }
 
+  const totalStarReview =
+    overallData?.car_review_rating?.one_star +
+    overallData?.car_review_rating?.two_star +
+    overallData?.car_review_rating?.three_star +
+    overallData?.car_review_rating?.four_star +
+    overallData?.car_review_rating?.five_star
+
 
   return (
     <Layout>
@@ -153,7 +160,7 @@ export default function CustomerFeedbackBusiness({ propertyCar }) {
                           ))}
                         </div>
                       </div>
-                      <p className="admin-customerfeedback-business__average-rating--desc">Based on {32} Reviews</p>
+                      <p className="admin-customerfeedback-business__average-rating--desc">Based on {totalStarReview || 0} Reviews</p>
                     </div>
                   </div>
                   <div className="admin-customerfeedback-business__average-rating-chart">
