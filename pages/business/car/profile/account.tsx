@@ -4,7 +4,6 @@ import { useRouter } from "next/router";
 import ReactDOM from "react-dom";
 import { callAPI } from "@/lib/axiosHelper";
 import { useSession } from "next-auth/react";
-import * as yup from "yup";
 import Navbar from "@/components/business/car/navbar";
 import SVGIcon from "@/components/elements/icons";
 import { Icons, Images, Services } from "@/types/enums";
@@ -106,6 +105,7 @@ const ProfileForm = () => {
   });
   const [errorMessage, setErrorMessage] = useState({
     AccountNameValidation: "",
+    AccountPhoneValidation: "",
     AccountDescValidation: "",
   });
 
@@ -178,7 +178,7 @@ const onSubmitAccount = async (e) => {
     formDataAccountCopy.profile_photo = "";
   }
 
-  console.log("PLIS", formDataAccountCopy);
+  console.log("Form data copy", formDataAccountCopy);
 
   if (
     !errorMessage.AccountDescValidation &&
@@ -228,6 +228,21 @@ const onSubmitAccount = async (e) => {
       setIsNewFileSelected(false); // Reset the flag if no file is selected
     }
   };
+
+  const handlePhoneChange = (newPhone) => { 
+    setPhone(newPhone); 
+
+    // Update the formData with the new phone number
+    setFormDataAccount((prevData) => ({
+        ...prevData, 
+        phone: newPhone, 
+    }));
+    if (!newPhone) {
+      errorMessage.AccountPhoneValidation = 'Phone number is required'
+    } else {
+        errorMessage.AccountPhoneValidation = ''
+    }
+};
   
 
   const handleButtonClick = (e) => {
@@ -385,7 +400,7 @@ const onSubmitAccount = async (e) => {
                   international={true}
                   country={(phoneCountry || defaultPhoneCountry) as CountryCode}
                   value={phone}
-                  onChange={setPhone}
+                  onChange={handlePhoneChange}
                   placeholder="(888) 888-8888"
                 />
               </div>
