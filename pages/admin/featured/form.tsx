@@ -1,6 +1,5 @@
 import Layout from "@/components/layout";
 import React, { useState, useRef, useEffect } from "react";
-import { useRouter } from "next/router";
 import ReactDOM from "react-dom";
 import { callAPI } from "@/lib/axiosHelper";
 import { useSession } from "next-auth/react";
@@ -11,6 +10,7 @@ import { BlurPlaceholderImage } from "@/components/elements/images";
 import placeholder from "@/public/images/placeholder.svg";
 import AdminLayout from "@/components/admin/layout";
 import LoadingOverlay from "@/components/loadingOverlay";
+import { useRouter } from "next/router";
 
 export default function FeaturedCity() {
     const [cityData, setCityData] = useState("");
@@ -18,6 +18,8 @@ export default function FeaturedCity() {
     const [isDirty, setIsDirty] = useState(false);
 
     const [isLoading, setIsLoading] = useState(false);
+
+    const router = useRouter();
 
     const onSubmitFeatured = async (e) => {
         try {
@@ -39,7 +41,7 @@ export default function FeaturedCity() {
             console.log('Error Message :', error);
         } finally {
             setIsLoading(false);
-            // router.push("/admin/featured");
+            router.push("/admin/featured");
         }
     };
 

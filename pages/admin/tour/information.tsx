@@ -14,9 +14,16 @@ import { useRouter } from "next/router";
 import { get } from "http";
 
 export default function NewPackageForm() {
+  const router = useRouter();
+  const { id: id_tour_package } = router.query;
+
   const [tourPackageInfoFields, setTourPackageInfoFields] = useState<any>([
     { title: "", description: "" },
   ]); // Handled
+
+  const [moreInfoSetToDelete, setMoreInfoSetToDelete] = useState<any>([]);
+
+  console.log('more info set to delete', moreInfoSetToDelete);
 
   const [tourPackage, setTourPackage] = useState<any>({
     package_name: "",
@@ -45,8 +52,22 @@ export default function NewPackageForm() {
     });
   }
 
-  const router = useRouter();
-  const { id: id_tour_package } = router.query;
+  const handleTourPackageInfoDelete = (index: number) => {
+    setMoreInfoSetToDelete((prevSet) => {
+      const fieldToDelete = tourPackageInfoFields[index];
+      if (fieldToDelete && fieldToDelete.id_tour_information) {
+        // Add the information to the set of fields to delete
+        return new Set([...prevSet, fieldToDelete.id_tour_information]);
+      }
+      return prevSet;
+    });
+
+    setTourPackageInfoFields((prevFields) => {
+      const newFields = [...prevFields];
+      newFields.splice(index, 1);
+      return newFields;
+    });
+  };
 
   // ...
 
@@ -158,6 +179,36 @@ export default function NewPackageForm() {
         console.error("Failed to store tour package data:", tourPackageError);
       }
 
+      // Delete marked information fields
+      if (moreInfoSetToDelete.size > 0) {
+        const deletePayload = {
+          id_tour_package: typeof id_tour_package === "string" ? parseInt(id_tour_package) : id_tour_package,
+          information: Array.from(moreInfoSetToDelete).map((id_tour_information) => ({
+            id_tour_information,
+            soft_delete: 1,
+          })),
+        };
+
+        const {
+          ok: deleteOk,
+          data: deleteData,
+          error: deleteError,
+        } = await callAPI(
+          "/tour-package/information-store",
+          "POST",
+          deletePayload,
+          true
+        );
+
+        if (deleteOk) {
+          console.log("Tour package information fields deleted successfully");
+        } else {
+          console.error("Failed to delete tour package information fields:", deleteError);
+        }
+
+        console.log('Delte Payload', deletePayload);
+      }
+
       setIsLoading(false);
       getData();
     } catch (error) {
@@ -167,25 +218,18 @@ export default function NewPackageForm() {
   };
 
 
+
   useEffect(() => {
     getData();
   }, [id_tour_package])
 
   return (
     <Layout>
-      <AdminLayout pageTitle="Package Form" enableBack={true}>
+      <AdminLayout pageTitle="Tour Information Details" enableBack={true}>
         <div className="admin-partner__detail">
           <div className="container">
             <form action="" className="admin-partner__car-edit">
-              <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
-                <button
-                  type="button"
-                  className="btn btn-lg btn-success"
-                  onClick={handleSave}
-                >
-                  Save
-                </button>
-              </div>
+
               {isLoading ? (
                 <LoadingOverlay />
               ) : (
@@ -198,9 +242,20 @@ export default function NewPackageForm() {
                     handleTourPackageInfoChange={handleTourPackageInfoChange}
                     addMoreTourPackageInfoField={addMoreTourPackageInfoField}
                     tourPackageInfoFields={tourPackageInfoFields}
+                    handleTourPackageInfoDelete={handleTourPackageInfoDelete}
                   />
                 </Fragment>
               )}
+
+              <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
+                <button
+                  type="button"
+                  className="btn btn-lg btn-success"
+                  onClick={handleSave}
+                >
+                  Save
+                </button>
+              </div>
             </form>
           </div>
         </div>
@@ -228,6 +283,7 @@ interface TourPackegeInformationProps {
     value: string
   ) => void;
   addMoreTourPackageInfoField: () => void;
+  handleTourPackageInfoDelete: (index: number) => void;
 }
 
 // Tour Package
@@ -294,6 +350,7 @@ const TourPackageInformation = (props: TourPackegeInformationProps) => {
     tourPackageInfoFields,
     handleTourPackageInfoChange,
     addMoreTourPackageInfoField,
+    handleTourPackageInfoDelete,
   } = props;
 
   return (
@@ -330,7 +387,16 @@ const TourPackageInformation = (props: TourPackegeInformationProps) => {
                 )
               }
             />
+            <button
+              type="button"
+              className="btn btn-sm btn-danger"
+              style={{ width: "1rem" }}
+              onClick={() => handleTourPackageInfoDelete(index)}
+            >
+              Delete
+            </button>
             <br />
+
           </div>
         ))}
 

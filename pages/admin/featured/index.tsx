@@ -25,35 +25,34 @@ export default function FeaturedCity() {
     const itemsPerPage = 10;
     const [currentPage, setCurrentPage] = useState<number>(1);
     const [totalPages, setTotalPages] = useState<number>(1);
-
     const startIndex = (currentPage - 1) * itemsPerPage;
 
-    // Handle for filter
-    const handleFilterChange = (value) => {
-        if (value !== filter) {
-            setFilter(Number(value));
+    // // Handle for filter
+    // const handleFilterChange = (value) => {
+    //     if (value !== filter) {
+    //         setFilter(Number(value));
 
-            if (value === 1) setDisplayFilter("Today");
-            if (value === 2) setDisplayFilter("This Week");
-            if (value === 3) setDisplayFilter("This Month");
-            if (value === 4) setDisplayFilter("This Year");
-        }
-        setLoading(true);
-        setCurrentPage(1);
-        setShowFilterDropdown(false);
-    };
+    //         if (value === 1) setDisplayFilter("Today");
+    //         if (value === 2) setDisplayFilter("This Week");
+    //         if (value === 3) setDisplayFilter("This Month");
+    //         if (value === 4) setDisplayFilter("This Year");
+    //     }
+    //     setLoading(true);
+    //     setCurrentPage(1);
+    //     setShowFilterDropdown(false);
+    // };
 
     const openPopupDelete = (id_featured_city, city) => {
         setCityToDelete({ id_featured_city, city });
     };
 
-    console.log(' city to delete', cityToDelete);
+    console.log(" city to delete", cityToDelete);
 
     const onActionForm = async () => {
+        setLoading(true);
         fetchData(currentPage);
-        window.scrollTo({ top: 0, behavior: "auto" })
-    }
-
+        window.scrollTo({ top: 0, behavior: "auto" });
+    };
 
     useEffect(() => {
         fetchData(currentPage);
@@ -63,13 +62,18 @@ export default function FeaturedCity() {
         try {
             // Fetch data for Show Featured City
             const [dataAll] = await Promise.all([
-                callAPI(`/featured-city/show`, "POST", { id_featured_city: null }, true),
+                callAPI(
+                    `/featured-city/show`,
+                    "POST",
+                    { id_featured_city: null },
+                    true
+                ),
             ]);
 
             const updatedTabs = dataAll.data;
-            console.log('data all', dataAll);
+            console.log("data all", dataAll);
 
-            const totalCount = dataAll.data.length;
+            const totalCount = featuredData.length;
             const totalPagesAll = Math.ceil(totalCount / itemsPerPage);
 
             setTotalPages(totalPagesAll);
@@ -83,40 +87,42 @@ export default function FeaturedCity() {
         setLoading(false);
     };
 
-    const handleSearchChange = (event) => {
-        setSearch(event.target.value);
-        setLoading(false);
-        setCurrentPage(1);
-    };
+    // const handleSearchChange = (event) => {
+    //     setSearch(event.target.value);
+    //     setLoading(false);
+    //     setCurrentPage(1);
+    // };
 
     const handleSubmitDelete = async (event) => {
         event.preventDefault();
+        setLoading(true);
 
         try {
             const formDataDelete = {
                 id_featured_city: cityToDelete.id_featured_city,
-                soft_delete : 1
-            }
+                soft_delete: 1,
+            };
 
-            const {status, data, ok, error} = 
-            await callAPI(
-            '/featured-city/store', 
-            'POST',
-            formDataDelete,
-            true
+            const { status, data, ok, error } = await callAPI(
+                "/featured-city/store",
+                "POST",
+                formDataDelete,
+                true
             );
-            
-            console.log(status, data, ok, error)
+
+            console.log(status, data, ok, error);
             if (ok) {
-                console.log("Success", status, data, ok, error)
+                console.log("Success", status, data, ok, error);
                 onActionForm();
             }
 
-            console.log('delete form data', formDataDelete)
+            console.log("delete form data", formDataDelete);
+
+            setLoading(false);
         } catch (error) {
-            console.log(error)
+            console.log(error);
         }
-    }
+    };
 
     return (
         <Layout>
@@ -126,10 +132,13 @@ export default function FeaturedCity() {
                         <div className="admin-customer__wrapper">
                             <div className="admin-customer__header">
                                 <div className="admin-partner__header">
-                                <Link href={`/admin/featured/form`} className="btn btn-sm btn-outline-success">
-                                    <SVGIcon src={Icons.Plus} width={20} height={20} />
-                                    Add City
-                                </Link>
+                                    <Link
+                                        href={`/admin/featured/form`}
+                                        className="btn btn-sm btn-outline-success"
+                                    >
+                                        <SVGIcon src={Icons.Plus} width={20} height={20} />
+                                        Add City
+                                    </Link>
                                 </div>
                             </div>
                             <div className="admin-customer__content">
@@ -142,7 +151,9 @@ export default function FeaturedCity() {
                                                 <th>Icon</th>
                                                 <th>Published</th>
                                                 <th>Last Updated</th>
-                                                <th className="admin-customer__table-header-center">Action</th>
+                                                <th className="admin-customer__table-header-center">
+                                                    Action
+                                                </th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -172,85 +183,19 @@ export default function FeaturedCity() {
                                         </tbody>
                                     </table>
                                 </div>
-                                <div className="hotel-details__guest-pagination">
-                                    <div className="pagination">
-                                        <button
-                                            type="button"
-                                            className={`pagination__button pagination__button--arrow${currentPage > 1 ? "" : "disabled"
-                                                }`}
-                                            onClick={() => {
-                                                setCurrentPage(currentPage - 1);
-                                                setLoading(true);
-                                            }}
-                                            disabled={currentPage === 1}
-                                        >
-                                            <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
-                                        </button>
 
-                                        {Array.from(
-                                            { length: totalPages || 1 },
-                                            (_, i) => i + 1
-                                        ).map((number) => {
-                                            const isCloseToCurrent =
-                                                number >= currentPage - 2 && number <= currentPage + 2;
-                                            const hasMoreOnLeft =
-                                                number !== 1 && number === currentPage - 3;
-                                            const hasMoreOnRight =
-                                                number !== totalPages && number === currentPage + 3;
-                                            const isFirst = number === 1;
-                                            const isLast = number === totalPages;
-
-                                            const isVisible =
-                                                isCloseToCurrent ||
-                                                hasMoreOnLeft ||
-                                                hasMoreOnRight ||
-                                                isFirst ||
-                                                isLast;
-
-                                            return (
-                                                isVisible && (
-                                                    <button
-                                                        key={number}
-                                                        onClick={() =>
-                                                            !(hasMoreOnLeft || hasMoreOnRight) &&
-                                                            (setLoading(true), setCurrentPage(number))
-                                                        }
-                                                        type="button"
-                                                        className={`pagination__button ${number === currentPage ? "active" : ""
-                                                            }`}
-                                                        style={{
-                                                            cursor:
-                                                                hasMoreOnLeft || hasMoreOnRight
-                                                                    ? "default"
-                                                                    : "pointer",
-                                                        }}
-                                                    >
-                                                        {hasMoreOnLeft || hasMoreOnRight ? "..." : number}
-                                                    </button>
-                                                )
-                                            );
-                                        })}
-
-                                        <button
-                                            type="button"
-                                            className={`pagination__button pagination__button--arrow${currentPage === totalPages ? "disabled" : ""
-                                                }`}
-                                            onClick={() => {
-                                                setCurrentPage(currentPage + 1);
-                                                setLoading(true);
-                                            }}
-                                            disabled={currentPage === totalPages}
-                                        >
-                                            <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
-                                        </button>
-                                    </div>
-                                </div>
                             </div>
                         </div>
                     </div>
-                    
+
                     {/* Modal Delete */}
-                    <div className="modal fade" id="deleteModal" tabIndex={-1} aria-labelledby="deleteModalLabel" aria-hidden="true">
+                    <div
+                        className="modal fade"
+                        id="deleteModal"
+                        tabIndex={-1}
+                        aria-labelledby="deleteModalLabel"
+                        aria-hidden="true"
+                    >
                         <div className="modal-dialog cancelation__modal">
                             <div className="modal-content cancelation__modal-body">
                                 <div className="cancelation__modal-content">
@@ -258,23 +203,36 @@ export default function FeaturedCity() {
                                         <SVGIcon src={Icons.CircleCancel} width={48} height={48} />
                                     </div>
                                     <div className="cancelation__modal-text">
-                                        <h3>Delete <span className="fw-bolder">{
-                                            cityToDelete?.city
-                                        }</span></h3>
-                                        <p className="cancelation__modal-desc">Deleted city cannot be returned, do you really want to delete it ?</p>
+                                        <h3>
+                                            Delete{" "}
+                                            <span className="fw-bolder">{cityToDelete?.city}</span>
+                                        </h3>
+                                        <p className="cancelation__modal-desc">
+                                            Deleted city cannot be returned, do you really want to
+                                            delete it ?
+                                        </p>
                                     </div>
                                 </div>
                                 <div className="cancelation__modal-footer">
-                                    <button data-bs-dismiss="modal" className="btn btn-lg btn-outline-secondary cancelation__modal-button">Cancel</button>
-                                    <button data-bs-dismiss="modal" className="btn btn-lg goform-button--fill-red cancelation__modal-button" onClick={handleSubmitDelete}>Confirm Delete</button>
+                                    <button
+                                        data-bs-dismiss="modal"
+                                        className="btn btn-lg btn-outline-secondary cancelation__modal-button"
+                                    >
+                                        Cancel
+                                    </button>
+                                    <button
+                                        data-bs-dismiss="modal"
+                                        className="btn btn-lg goform-button--fill-red cancelation__modal-button"
+                                        onClick={handleSubmitDelete}
+                                    >
+                                        Confirm Delete
+                                    </button>
                                 </div>
                             </div>
                         </div>
                     </div>
                     {/* End Modal Delete */}
-
                 </div>
-
             </AdminLayout>
         </Layout>
     );
@@ -288,7 +246,9 @@ interface FeaturedListProps {
     updated_at: string;
     created_at: string;
 }
-const CustomerList = (props: FeaturedListProps & { index: number, openPopupDelete }) => {
+const CustomerList = (
+    props: FeaturedListProps & { index: number; openPopupDelete }
+) => {
     const {
         openPopupDelete,
         index,
@@ -297,7 +257,7 @@ const CustomerList = (props: FeaturedListProps & { index: number, openPopupDelet
         updated_at,
         created_at,
         icon,
-        soft_delete
+        soft_delete,
     } = props;
     const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false);
 
@@ -309,7 +269,7 @@ const CustomerList = (props: FeaturedListProps & { index: number, openPopupDelet
         const diffDays = Math.ceil(timeDiff / (1000 * 3600 * 24));
         const diffHours = Math.ceil(timeDiff / (1000 * 3600));
         const diffMinutes = Math.ceil(timeDiff / (1000 * 60));
-        const diffSeconds = Math.ceil(timeDiff / (1000));
+        const diffSeconds = Math.ceil(timeDiff / 1000);
 
         if (diffDays > 365) return `${Math.ceil(diffDays / 365)} years ago`;
         if (diffDays > 30) return `${Math.ceil(diffDays / 30)} months ago`;
@@ -328,9 +288,7 @@ const CustomerList = (props: FeaturedListProps & { index: number, openPopupDelet
         <tr className="admin-customer__table-list">
             <td>{index < 10 ? `0${index}` : index}</td>
             <td>
-                <div className="admin-customer__table-name">
-                    {city || "NULLNAME"}
-                </div>
+                <div className="admin-customer__table-name">{city || "NULLNAME"}</div>
             </td>
             <td>
                 <BlurPlaceholderImage
@@ -404,15 +362,5 @@ const CustomerList = (props: FeaturedListProps & { index: number, openPopupDelet
                 </div>
             </td>
         </tr>
-
     );
 };
-
-// const ModalDelete = (props: { id_featured_city: number, city: string }) => {
-
-//     const { id_featured_city, city } = props;
-
-//     return (
-        
-//     )
-// }

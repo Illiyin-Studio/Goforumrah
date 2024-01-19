@@ -266,7 +266,7 @@ const Pagination = ({ currentPage, setCurrentPage, data, postPerPage }) => {
     const pageCounts = Math.ceil(data.length / postPerPage)
 
     return (
-        <div className="admin-booking-tour__pagination">
+        <div className="hotel-details__guest-pagination">
             <div className="pagination">
                 <button type="button"
                     onClick={() => currentPage > 1 && setCurrentPage(currentPage - 1)}
