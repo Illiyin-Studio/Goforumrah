@@ -11,6 +11,7 @@ import RangeSlider from '@/components/elements/rangeSlider'
 import { TourPackageSearchBar } from '../../home/searchBar'
 import { useRouter } from 'next/router'
 import { callAPI } from '@/lib/axiosHelper'
+import LoadingOverlay from '@/components/loadingOverlay'
 
 const SearchTourPackage = () => {
   const router = useRouter()
@@ -35,6 +36,7 @@ const SearchTourPackage = () => {
   const [recomended, setRecomended] = useState(null);
   const [price, setPrice] = useState(null);
   const [rating, setRating] = useState(null);
+  const [loading, setLoading] = useState<boolean>(false)
 
   const handleSortChange = (e) => {
     setSelectedSort(e.target.id);
@@ -89,6 +91,7 @@ const SearchTourPackage = () => {
 
 
   const loadTourPackage = async () => {
+    setLoading(true)
 
     const payload = {
       search: search,
@@ -102,9 +105,11 @@ const SearchTourPackage = () => {
     const { error, ok, data } = await callAPI('/tour-package/show-all', 'POST', payload, true)
     if (error) {
       console.log(error);
+      setLoading(false)
     }
     if (ok) {
       setData(formatData(data))
+      setLoading(false)
     }
   }
 
@@ -124,6 +129,10 @@ const SearchTourPackage = () => {
       price: tour.price
     }));
   };
+
+  if (loading) {
+    return <LoadingOverlay />
+  }
 
 
   return (
