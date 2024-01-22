@@ -28,7 +28,6 @@ const MyBooking = () => {
   const [selectedSort, setSelectedSort] = useState(1);
   const [showSortDropdown, setShowSortDropdown] = useState<boolean>(false);
 
-
   useEffect(() => {
     if (!mystiflyBookingIDs.length) return;
 
@@ -153,6 +152,15 @@ const MyBooking = () => {
     setShowSortDropdown(false);
   };
 
+  //Function to count hotel duration diff between checkin and checkout fix for 0 day
+  const countHotelDuration = (checkin, checkout) => {
+    const checkinDate = moment(checkin);
+    const checkoutDate = moment(checkout);
+    const duration = checkoutDate.diff(checkinDate, "days");
+    const durationText = `${duration < 1 ? 1 : duration} ${duration === 0 ? ' day' : ' days'}`
+    return durationText;
+  };
+
 
   // Combine all bookings into a unified array
   const allBookings = [
@@ -207,10 +215,7 @@ const MyBooking = () => {
       desc: {
         date: moment(item?.checkin).format("ddd, DD MMM YYYY"),
         people: `${1} Guest`,
-        duration: `${moment(item?.checkout).diff(
-          moment(item?.checkin),
-          "days"
-        )} day`,
+        duration: `${countHotelDuration(item?.checkin, item?.checkout)}`,
       },
       linkURL: `/user/booking/hotel/${item?.id_hotel_booking}`,
     })),
@@ -499,10 +504,7 @@ const MyBooking = () => {
                           "ddd, DD MMM YYYY"
                         ),
                         people: `${1} Guest`,
-                        duration: `${moment(item?.checkout).diff(
-                          moment(item?.checkin),
-                          "days"
-                        )} day`,
+                        duration: `${countHotelDuration(item?.checkin, item?.checkout)}`,
                       }}
                       linkURL="#"
                     />
