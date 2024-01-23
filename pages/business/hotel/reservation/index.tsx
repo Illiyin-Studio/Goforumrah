@@ -16,8 +16,6 @@ import { useReactToPrint } from 'react-to-print';
 
 
 export default function Reservation({ propertyHotel }) {
-
-
   const [propertyHotelData, setPropertyHotelData] = useState(null);
 
   // Handle print
