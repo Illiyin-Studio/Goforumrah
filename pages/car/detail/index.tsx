@@ -532,8 +532,8 @@ const CarDetailsPassengerReview = () => {
       if (ok) {
         setRateData(data.passengers_rate);
         setPassengersReview(data.passengers_reviews);
-        console.log('Passengers Review : ', passengersReview);
-        console.log('Passengers Rate : ', rateData);
+        // console.log('Passengers Review : ', passengersReview);
+        // console.log('Passengers Rate : ', rateData);
       }
 
       setLoading(false);
@@ -563,17 +563,19 @@ const CarDetailsPassengerReview = () => {
                 : "N/A"
             }
           </div>
-          <p className="hotel-details__guest-header-overall">{
-            rateData?.overall >= 4.5 ? "Excellent" :
-              rateData?.overall >= 4.0 ? "Very Good" :
-                rateData?.overall >= 3.5 ? "Good" :
-                  rateData?.overall >= 3.0 ? "Fair" :
-                    rateData?.overall >= 2.5 ? "Poor" :
-                      rateData?.overall >= 2.0 ? "Very Poor" :
-                        rateData?.overall >= 1.5 ? "Terrible" :
-                          rateData?.overall >= 1.0 ? "Horrible" :
-                          rateData?.overall == 0.0 ? "N/A" : "N/A"
-          }</p>
+          <p className="hotel-details__guest-header-overall">
+            {
+              rateData?.overall >= 4.5 ? "Excellent" :
+                rateData?.overall >= 4.0 ? "Very Good" :
+                  rateData?.overall >= 3.5 ? "Good" :
+                    rateData?.overall >= 3.0 ? "Fair" :
+                      rateData?.overall >= 2.5 ? "Poor" :
+                        rateData?.overall >= 2.0 ? "Very Poor" :
+                          rateData?.overall >= 1.5 ? "Terrible" :
+                            rateData?.overall >= 1.0 ? "Horrible" :
+                              rateData?.overall == 0.0 ? "N/A" : "N/A"
+            }
+          </p>
           <div className="hotel-details__guest-header-dots"></div>
           <p>{passengersReview?.length} reviews</p>
         </div>

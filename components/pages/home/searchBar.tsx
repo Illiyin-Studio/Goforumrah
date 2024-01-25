@@ -1328,7 +1328,6 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
                 {times.map((value, index) => (
                   <div key={index} onClick={() => { handleClickPickupTimeOption(value) }} className="custom-dropdown-menu__option"
                     style={{
-                      // disable & darker the background color time options that are later than drop-off time or same as drop-off time in case of same date but dont apply this if dates are different
                       backgroundColor: dropOffTime && moment(value, 'HH:mm').isSameOrAfter(moment(dropOffTime, 'HH:mm')) && moment(dateRange.startDate).isSame(dateRange.endDate, 'day') ? '#eee' : 'white',
                       cursor: dropOffTime && moment(value, 'HH:mm').isSameOrAfter(moment(dropOffTime, 'HH:mm')) && moment(dateRange.startDate).isSame(dateRange.endDate, 'day') ? 'not-allowed' : 'pointer'
                     }}
@@ -1356,11 +1355,10 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
               <div className="custom-dropdown-menu__options">
                 {times.map((value, index) => (
                   <div key={index} onClick={() => { handleClickDropOffTimeOption(value) }} className="custom-dropdown-menu__option"
-                  style={{
-                    // disable & darker the background color time options that are earlier than pickup time or same as pickup time in case of same date but dont apply this if dates are different
-                    backgroundColor: pickupTime && moment(value, 'HH:mm').isSameOrBefore(moment(pickupTime, 'HH:mm')) && moment(dateRange.startDate).isSame(dateRange.endDate, 'day') ? '#eee' : 'white',
-                    cursor: pickupTime && moment(value, 'HH:mm').isSameOrBefore(moment(pickupTime, 'HH:mm')) && moment(dateRange.startDate).isSame(dateRange.endDate, 'day') ? 'not-allowed' : 'pointer'
-                  }}
+                    style={{
+                      backgroundColor: pickupTime && moment(value, 'HH:mm').isSameOrBefore(moment(pickupTime, 'HH:mm')) && moment(dateRange.startDate).isSame(dateRange.endDate, 'day') ? '#eee' : 'white',
+                      cursor: pickupTime && moment(value, 'HH:mm').isSameOrBefore(moment(pickupTime, 'HH:mm')) && moment(dateRange.startDate).isSame(dateRange.endDate, 'day') ? 'not-allowed' : 'pointer'
+                    }}
                   >
                     <div className="custom-dropdown-menu__option-title">{value}</div>
                   </div>
