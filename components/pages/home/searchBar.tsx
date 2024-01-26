@@ -804,7 +804,7 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
       } else {
 
         console.error('Invalid pickup time');
-        alert('Pickup time should not be the same as or later than dropoff')
+        // alert('Pickup time should not be the same as or later than dropoff')
 
       }
     } else {
@@ -837,7 +837,7 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
 
       if (pickupTimeMoment.isSameOrAfter(dropOffTimeMoment)) {
 
-        alert('Drop-off time must be later than pickup time');
+        // alert('Drop-off time must be later than pickup time');
 
       } else {
 
@@ -1326,7 +1326,12 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
             <DropdownMenu show={showPickupTimeDropdown} setShow={setShowPickupTimeDropdown} style={{ marginTop: 36 }}>
               <div className="custom-dropdown-menu__options">
                 {times.map((value, index) => (
-                  <div key={index} onClick={() => { handleClickPickupTimeOption(value) }} className="custom-dropdown-menu__option">
+                  <div key={index} onClick={() => { handleClickPickupTimeOption(value) }} className="custom-dropdown-menu__option"
+                    style={{
+                      backgroundColor: dropOffTime && moment(value, 'HH:mm').isSameOrAfter(moment(dropOffTime, 'HH:mm')) && moment(dateRange.startDate).isSame(dateRange.endDate, 'day') ? '#eee' : 'white',
+                      cursor: dropOffTime && moment(value, 'HH:mm').isSameOrAfter(moment(dropOffTime, 'HH:mm')) && moment(dateRange.startDate).isSame(dateRange.endDate, 'day') ? 'not-allowed' : 'pointer'
+                    }}
+                  >
                     <div className="custom-dropdown-menu__option-title">{value}</div>
                   </div>
                 ))}
@@ -1349,7 +1354,12 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
             <DropdownMenu show={showDropOffTimeDropdown} setShow={setShowDropOffTimeDropdown} style={{ marginTop: 36 }}>
               <div className="custom-dropdown-menu__options">
                 {times.map((value, index) => (
-                  <div key={index} onClick={() => { handleClickDropOffTimeOption(value) }} className="custom-dropdown-menu__option">
+                  <div key={index} onClick={() => { handleClickDropOffTimeOption(value) }} className="custom-dropdown-menu__option"
+                    style={{
+                      backgroundColor: pickupTime && moment(value, 'HH:mm').isSameOrBefore(moment(pickupTime, 'HH:mm')) && moment(dateRange.startDate).isSame(dateRange.endDate, 'day') ? '#eee' : 'white',
+                      cursor: pickupTime && moment(value, 'HH:mm').isSameOrBefore(moment(pickupTime, 'HH:mm')) && moment(dateRange.startDate).isSame(dateRange.endDate, 'day') ? 'not-allowed' : 'pointer'
+                    }}
+                  >
                     <div className="custom-dropdown-menu__option-title">{value}</div>
                   </div>
                 ))}

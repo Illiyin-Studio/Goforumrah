@@ -387,7 +387,7 @@ export default function Page({
                               <div className="tour-details__facility-content-item-wrapper">
                                 {data.tour_facilities.filter(({ include_status }) => include_status === 2).map(({ facility_name }, index) => (
                                   <div key={`not-included-facility-${index}`} className="tour-details__facility-content-item">
-                                    <SVGIcon className="tour-details__facility-content-item-icon" src={Icons.Check} width={20} height={20} />
+                                    <SVGIcon className="tour-details__facility-content-item-icon" src={Icons.Cancel} width={23} height={23} />
                                     <p className="tour-details__facility-content-item-desc">{facility_name}</p>
                                   </div>
                                 ))}

@@ -27,7 +27,7 @@ export default function BookingHotel() {
 
   const [loading, setLoading] = useState<boolean>(true)
   const [data, setData] = useState<any[]>([])
-  const [mystiflyBookingIDs, setMystiflyBookingIDs] = useState<{ name: string, MFRef: string }[]>([])
+  const [mystiflyBookingIDs, setMystiflyBookingIDs] = useState<{ name: string, MFRef: string, idCustomer: number }[]>([])
 
   const [currentPage, setCurrentPage] = useState<number>(1)
 
@@ -40,7 +40,7 @@ export default function BookingHotel() {
       const { ok, data, error } = await callAPI('/flight-booking/show', 'POST', { sort: 1 }, true)
 
       if (ok && data) {
-        setMystiflyBookingIDs(data.map(item => ({ name: item?.fullname, MFRef: item?.mfref })).filter(value => value))
+        setMystiflyBookingIDs(data.map(item => ({ name: item?.fullname, MFRef: item?.mfref, idCustomer: item?.id_customer })).filter(value => value))
       }
     })()
   }, [status])
@@ -64,7 +64,7 @@ export default function BookingHotel() {
 
             const airports = airportsData?.places
 
-            const bookings = await Promise.all(mystiflyBookingIDs.map(async ({ name, MFRef }) => {
+            const bookings = await Promise.all(mystiflyBookingIDs.map(async ({ name, MFRef, idCustomer }) => {
               const { ok, data, status, error } = await callMystiflyAPI({
                 url: 'https://restapidemo.myfarebox.com/api/TripDetails/' + MFRef,
                 method: 'GET'
@@ -97,7 +97,7 @@ export default function BookingHotel() {
 
                 const bookingDate = data?.Data?.TripDetailsResult?.BookingCreatedOn ? moment(data?.Data?.TripDetailsResult?.BookingCreatedOn).format('DD / MM / YY') : null
 
-                return { name, MFRef, origin, originKey: origin?.DepartureAirportLocationCode, originName, originDepartureDate, destination, destinationName, returnOrigin, returnOriginKey: returnOrigin?.DepartureAirportLocationCode, returnOriginName, returnOriginDepartureDate, returnDestination, returnDestinationName, bookingDate, ...data.Data }
+                return { name, idCustomer, MFRef, origin, originKey: origin?.DepartureAirportLocationCode, originName, originDepartureDate, destination, destinationName, returnOrigin, returnOriginKey: returnOrigin?.DepartureAirportLocationCode, returnOriginName, returnOriginDepartureDate, returnDestination, returnDestinationName, bookingDate, ...data.Data }
               } else {
                 return null
               }
@@ -135,6 +135,7 @@ export default function BookingHotel() {
 
 
   const [dataShow, setDataShow] = useState<any[]>([])
+  console.log('dataShow', dataShow);
   const pageCounts = Math.ceil(filteredData.length / itemsPerPage)
 
   useEffect(() => {
@@ -239,7 +240,7 @@ export default function BookingHotel() {
                             date={item?.bookingDate || '-'}
                             total={`${item?.TripDetailsResult?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.Amount} ${item?.TripDetailsResult?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.CurrencyCode}`}
                             status={item?.TripDetailsResult?.TravelItinerary?.BookingStatus}
-                            linkURL={`/admin/booking/flight/${item?.MFRef}`}
+                            linkURL={`/admin/booking/flight/${item?.MFRef}/?idCustomer=${item?.idCustomer}`}
                           />
                         )
                       })}

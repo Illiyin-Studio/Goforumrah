@@ -50,7 +50,7 @@ const TourCard = (props: HotelCardProps) => {
           </div>
           <div className="search-tour-package__hotel-content__facilities-duration">
             {/* <div className="search-tour-package__hotel-content__facilities-duration">{description}</div> */}
-            <h6 className="fw-bold">{price}</h6>
+            <h6 className="fw-bold">$ {price}</h6>
           </div>
         </div>
       </div>

@@ -288,7 +288,7 @@ const ReservationDetails = ({ propertyHotel }) => {
                         <div className="admin-reservation__title-content">Guest</div>
                         <div className="admin-reservation__info-content">
                           <SVGIcon src={Icons.Users} width={20} height={20} />
-                          <p className="admin-reservation__title-semibold">{data?.guest_count} guest</p>
+                          <p className="admin-reservation__title-semibold">{data?.children_count + data?.adult_count} guest</p>
                         </div>
                       </div>
                       <div className="admin-reservation__content-card">
@@ -472,7 +472,7 @@ const PopupCheckOut = ({ idHotelBooking, onStatusUpdate, statusReservation }) =>
     event.preventDefault();
 
     try {
-      const { status, data, ok, error } = await callAPI('/hotel-business-reservation/mark-as-checkout', 'POST', formData, true);
+      const { status, data, ok, error } = await callAPI('/hotel-business-reservation/mark-as-checkout-v2', 'POST', formData, true);
 
       if (ok) {
         // console.log("Success: Booking marked as checked-out");

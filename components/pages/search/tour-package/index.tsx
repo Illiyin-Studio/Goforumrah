@@ -19,6 +19,9 @@ const SearchTourPackage = () => {
   const date = (router.query?.date || '') as string
 
   const [data, setData] = useState(null)
+  const [currentPage, setCurrentPage] = useState<number>(1)
+  const [totalPages, setTotalPages] = useState<number>(1);
+  const [lastPage, setLastPage] = useState<number>(1)
   const [searchValue, setSearchValue] = useState('')
   const [search, setSearch] = useState('')
 
@@ -90,7 +93,7 @@ const SearchTourPackage = () => {
   }, [selectedSort])
 
 
-  const loadTourPackage = async () => {
+  const loadTourPackage = async (page) => {
     setLoading(true)
 
     const payload = {
@@ -100,23 +103,27 @@ const SearchTourPackage = () => {
       price: price,
       rating: rating
     }
+    const calculateTotalPages = (data) => {
+      return Math.ceil((data.length || 0) / 10);
+    };
 
-
-    const { error, ok, data } = await callAPI('/tour-package/show-all', 'POST', payload, true)
+    const { error, ok, data } = await callAPI(`/tour-package/show-all?page=${page}&per_page=10`, 'POST', payload, true);
     if (error) {
       console.log(error);
       setLoading(false)
     }
     if (ok) {
+      console.log(data)
       setData(formatData(data))
+      setTotalPages(calculateTotalPages(data));
       setLoading(false)
-    }
+    } 
   }
 
   useEffect(() => {
     if (location === '') return
-    loadTourPackage()
-  }, [location, search, selectedSort, recomended, price, rating])
+    loadTourPackage(currentPage)
+  }, [location, search, selectedSort, recomended, price, rating,currentPage, totalPages])
 
   const formatData = (tourData) => {
     return tourData.map((tour, index) => ({
@@ -140,7 +147,7 @@ const SearchTourPackage = () => {
       <div className="search-tour-package__header-form">
         <div className="container">
           <TourBreadCrumb />
-          <TourPackageSearchBar useVariant={true} date={date} destination={location} onSearchChange={loadTourPackage} />
+          <TourPackageSearchBar useVariant={true} date={date} destination={location} onSearchChange={() => loadTourPackage(currentPage)} />
         </div>
       </div>
       <div className="container">
@@ -158,9 +165,9 @@ const SearchTourPackage = () => {
           />
           <div className="search-tour-package__content">
             <div className="search-tour-package__content-header">
-              <div className="search-tour-package__content-header-title">
-                Showing {data?.length} tour {search || selectedSort ? 'with' : ''} {search ? (<><span>search</span> <span className="fw-bold">"{search}",</span></>) : ("")} {selectedSort ? (<><span>sort</span> <span className="fw-bold">"{sortName}",</span></>) : ("")} in the city of <span className="fw-bold">{location}</span>
-              </div>
+            <div className="search-tour-package__content-header-title">
+            Showing {Math.min(currentPage * 10, data?.length || 0)} tours {search || selectedSort ? 'with' : ''} {search ? (<><span>search</span> <span className="fw-bold">"{search}",</span></>) : ("")} {selectedSort ? (<><span>sort</span> <span className="fw-bold">"{sortName}",</span></>) : ("")} in the city of <span className="fw-bold">{location}</span>
+          </div>
               {/* <div className="custom-dropdown">
                 <div className="custom-dropdown-toggle">
                   <div>Show : Our top pick</div>
@@ -168,22 +175,39 @@ const SearchTourPackage = () => {
                 </div>
               </div> */}
             </div>
-            <TourList data={data} />
-            <div className="search-tour-package__pagination">
+            <TourList data={data} currentPage={currentPage} itemsPerPage={10} />
+            {!loading && (
+              <div className="search-tour-package__pagination">
               <div className="pagination">
-                <button type="button" className="pagination__button pagination__button--arrow">
+                <button
+                  type="button"
+                  className={`pagination__button pagination__button--arrow ${currentPage === 1 ? 'disabled' : ''}`}
+                  onClick={() => setCurrentPage(currentPage - 1)}
+                  disabled={currentPage === 1}
+                >
                   <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
                 </button>
-                <button type="button" className="pagination__button active">1</button>
-                <button type="button" className="pagination__button">2</button>
-                <button type="button" className="pagination__button">3</button>
-                <button type="button" className="pagination__button">...</button>
-                <button type="button" className="pagination__button">12</button>
-                <button type="button" className="pagination__button pagination__button--arrow">
+                {Array.from({ length: totalPages }, (_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    className={`pagination__button ${i + 1 === currentPage ? 'active' : ''}`}
+                    onClick={() => setCurrentPage(i + 1)}
+                  >
+                    {i + 1}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  className={`pagination__button pagination__button--arrow ${currentPage === totalPages ? 'disabled' : ''}`}
+                  onClick={() => setCurrentPage(currentPage + 1)}
+                  disabled={currentPage === totalPages}
+                >
                   <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
                 </button>
               </div>
             </div>
+            )}
           </div>
         </div>
       </div>
@@ -200,7 +224,7 @@ const Sidebar = ({ searchValue, handleSearchChange, handleSearchSumbit, selected
           <SVGIcon src={Icons.Search} width={20} height={20} />
           <div className="search-tour-package__sidemenu-search-hotel-location-name">
             <input
-              type="text"
+              type="text" 
               value={searchValue}
               onChange={handleSearchChange}
               className="search-bar__input"
@@ -299,15 +323,20 @@ const TourBreadCrumb = () => {
   )
 }
 
-const TourList = ({ data }) => {
+const TourList = ({ data, currentPage, itemsPerPage }) => {
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+
+  const visibleData = data?.slice(startIndex, endIndex);
 
   return (
     <div className="search-tour-package__content-list">
-      {data?.map((tours, index) => (
-        <TourCard {...tours} key={index} />
+      {visibleData && visibleData.map((tour, index) => (
+        <TourCard {...tour} key={index} />
       ))}
     </div>
-  )
-}
+  );
+};
+
 
 export default SearchTourPackage

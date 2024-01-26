@@ -61,15 +61,24 @@ export default function TourPackage() {
         setCurrentPage(1);
     }, [tourData, search])
 
+// Function to sort tours by date in descending order
+const sortToursByDate = (tours) => {
 
+    const sortedTours = (tours || []).slice().sort((a, b) => {
+        const dateA = new Date(b.created_at) as any;
+        const dateB = new Date(a.created_at) as any;
 
-    const filteredTour = tourData?.filter((tour) => {
-        return tour.package_name.toLowerCase().includes(search.toLowerCase())
-    })
+        return dateA - dateB;
+    });
 
+    return sortedTours;
+};
 
+const filteredTour = sortToursByDate(tourData?.filter((tour) => {
+    return tour.package_name.toLowerCase().includes(search.toLowerCase());
+})) || []; 
 
-    const currentFilteredTour = filteredTour?.slice(indexOfFirstPost, indexOfLastPost)
+const currentFilteredTour = filteredTour.slice(indexOfFirstPost, indexOfLastPost);
 
     return (
         <Layout>

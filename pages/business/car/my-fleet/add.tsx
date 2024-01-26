@@ -1,5 +1,7 @@
+/* eslint-disable @next/next/no-img-element */
+
 import Layout from '@/components/layout'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useRef } from 'react'
 import Navbar from '@/components/business/car/navbar'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import Link from 'next/link';
@@ -9,12 +11,18 @@ import { callAPI } from '@/lib/axiosHelper';
 import { useSession } from "next-auth/react"
 import LoadingOverlay from '@/components/loadingOverlay';
 import { useRouter } from 'next/router';
+import SVGIcon from '@/components/elements/icons';
+import { Icons } from '@/types/enums';
+import placeholder from '@/public/images/placeholder.svg';
+
 
 const AddFleet = () => {
    const router = useRouter()
    const { data: session, status } = useSession();
-   const id_car_business = (status === 'authenticated' || session) ? Number(session.user.id) : null
 
+   const [loading, setLoading] = useState<boolean>(false);
+   const [CarPhotos, setCarPhotos] = useState<any>([])
+   const [errors, setErrors] = useState<any>(null);
    const [formData, setFormData] = useState<any>({
       fuel_type: '',
       car_brand: '',
@@ -26,6 +34,52 @@ const AddFleet = () => {
       total_car: ''
    })
 
+   const id_car_business = (status === 'authenticated' || session) ? Number(session.user.id) : null
+   const inputFileRef = useRef(null);
+
+   //Photo Functionality
+
+   const handleAddPhotosClick = () => { // For add photos
+      // Trigger input file click to open file dialog
+      if (inputFileRef && inputFileRef.current) {
+         inputFileRef.current.click();
+      }
+   };
+
+   const handlePhotoChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+      const files = e.target.files;
+
+      const convertToBase64 = (file) => {
+         return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+
+            reader.onload = () => {
+               resolve(reader.result);
+            };
+
+            reader.onerror = reject;
+
+            reader.readAsDataURL(file);
+         });
+      };
+
+      const uploadedPhotos = await Promise.all(
+         Array.from(files).map(async (file) => {
+            const base64String = await convertToBase64(file);
+            return base64String;
+         })
+      );
+
+      setCarPhotos([...CarPhotos, ...uploadedPhotos]);
+   };
+
+   const handleDeletePhoto = (index) => {
+      const updatedPhotos = [...CarPhotos];
+      updatedPhotos.splice(index, 1);
+      setCarPhotos(updatedPhotos);
+   };
+
+
    useEffect(() => {
       if (!id_car_business) return
 
@@ -36,7 +90,6 @@ const AddFleet = () => {
       setFormData(addIdCar)
    }, [id_car_business])
 
-   const [errors, setErrors] = useState<any>(null);
 
    const handleChange = (event) => {
       const { name, value } = event.target;
@@ -109,20 +162,53 @@ const AddFleet = () => {
 
       // Submit form
       try {
-         const { data, error, ok } = await callAPI('/car-business/fleet/store', 'POST', formData, true)
+         setLoading(true)
+
+         const { data: carFleetData, error, ok } = await callAPI('/car-business/fleet/store', 'POST', formData, true)
          if (error) {
             console.log(error);
          }
          if (ok) {
-            router.push('/business/car/my-fleet')
+            console.log("Car fleet added successfully");
+            const idCarBusinessFleet = carFleetData.id_car_business_fleet
+
+            // Upload photos
+
+            const payloadPhoto = {
+               id_car_business_fleet: idCarBusinessFleet,
+               photos: CarPhotos
+            }
+
+            // console.log('payloadPhoto: ', payloadPhoto);
+
+            const { ok, data, error }
+               = await callAPI
+                  (
+                     '/admin-car-business/fleet-photo/store',
+                     'POST',
+                     payloadPhoto,
+                     true
+                  )
+
+            if (error) {
+               console.log(error);
+            }
+
+            if (ok) {
+               console.log("Car fleet photos added successfully");
+
+            }
          }
       } catch (error) {
          console.log('Error: ', error);
+      } finally {
+         setLoading(false)
+         router.push('/business/car/my-fleet')
       }
 
    }
 
-   if (!id_car_business) {
+   if (!id_car_business || loading) {
       return <LoadingOverlay />
    }
 
@@ -294,10 +380,79 @@ const AddFleet = () => {
                      </div>
                   </div>
 
+                  {/** Add photo field */}
+
+                  <div className="add-location__content-form col-xl-12 col-lg-12 col-md-12 col-sm-12">
+                     <p className="add-location__content-title">Add car photo</p>
+                     <div className="admin-partner__photos">
+                        <div>
+                           <div className="admin-partner__photos-header">
+                              <div className="admin-partner__photos-header-title"></div>
+                              <div className="admin-partner__photos-header-buttons">
+                                 <button
+                                    type="button"
+                                    className="btn btn-outline-success"
+                                    onClick={handleAddPhotosClick}
+                                 >
+                                    Add Photos
+                                 </button>
+                              </div>
+                           </div>
+
+                           <div className="admin-partner__photos-list ">
+                              {CarPhotos.map((photo, index) => (
+                                 <div
+                                    key={index}
+                                    className="admin-partner__photos-list position-relative"
+                                 >
+                                    <img
+                                       src={photo}
+                                       alt={`Preview ${index}`}
+                                       className="admin-partner__detail-hotel__image-src"
+                                       width={123}
+                                       height={123}
+                                    />
+                                    <button
+                                       type="button"
+                                       className="admin-partner__detail-hotel__image-button show position-absolute"
+                                       onClick={() => handleDeletePhoto(index)}
+                                    >
+                                       <SVGIcon src={Icons.Cancel} height={24} width={24} />
+                                    </button>
+                                 </div>
+                              ))}
+                              {CarPhotos.length === 0 && (
+                                 <div>
+                                    <div className="position-relative">
+                                       <BlurPlaceholderImage
+                                          src={placeholder}
+                                          className="admin-partner__detail-hotel__image-src"
+                                          alt=""
+                                          width={123}
+                                          height={123}
+                                       />
+                                    </div>
+                                 </div>
+                              )}
+                              <div className="d-none">
+                                 <input
+                                    type="file"
+                                    className="form-control"
+                                    id={`photos`}
+                                    multiple
+                                    accept="image/*"
+                                    onChange={handlePhotoChange}
+                                    ref={inputFileRef}
+                                 />
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
 
                   <div className="admin-blog__modal-footer">
-                     <Link href={'/business/car/my-fleet'} type="button" className="btn btn-outline-success">Cancel</Link>
-                     <button type="button" className="btn btn-success" data-bs-toggle="modal" data-bs-target="#postModal">Save</button>
+                     <Link href={'/business/car/my-fleet'} type="button" className="btn btn-lg btn-outline-success">Cancel</Link>
+                     <button type="button" className="btn btn-lg btn-success" data-bs-toggle="modal" data-bs-target="#postModal">Save</button>
                   </div>
 
                </div>

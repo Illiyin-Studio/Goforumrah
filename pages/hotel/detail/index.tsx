@@ -675,6 +675,9 @@ interface HotelDetailsRoomProps {
 const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
   const [showMoreRooms, setShowMoreRooms] = useState(2);
   const { data: session, status } = useSession();
+  // get adult and children from router query
+  const router = useRouter();
+  const { adult, children } = router.query;
 
   const settings = {
     dots: true,
@@ -798,7 +801,7 @@ const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
                         <div className="hotel-details__room-detail-split__action">
                           {hotel_layout.available_room > 0 ? (
                             <Link
-                              href={`/booking/hotel/${props.id_hotel}?checkin=${props.checkin}&checkout=${props.checkout}&id_hotel_layout=${hotel_layout.id_hotel_layout}`}
+                              href={`/booking/hotel/${props.id_hotel}?checkin=${props.checkin}&checkout=${props.checkout}&id_hotel_layout=${hotel_layout.id_hotel_layout}&adult=${adult}&children=${children}`}
                               className="btn btn-success hotel-details__room-detail-split__action-btn"
                             >
                               Book this Room

@@ -15,6 +15,7 @@ import carImagery1 from '@/assets/images/car_details_image_1.png'
 import carImagery2 from '@/assets/images/car_details_image_2.png'
 import kingAbdulazizAirport from '@/assets/images/king_abdulaziz_international_airport.png'
 import LoadingOverlay from '@/components/loadingOverlay'
+import DropdownMenu from '@/components/elements/dropdownMenu'
 
 
 interface DetailProps {
@@ -23,7 +24,7 @@ interface DetailProps {
 const CarDetails = (props: DetailProps) => {
   const { data: session, status } = useSession();
   const router = useRouter();
-  const { id: id_car_business_fleet, checkin, checkout, status : statusQuery } = router.query;
+  const { id: id_car_business_fleet, checkin, checkout, status: statusQuery } = router.query;
   console.log("id_car_business_fleet : ", id_car_business_fleet);
   console.log("checkin : ", checkin);
   console.log("checkout : ", checkout);
@@ -31,7 +32,7 @@ const CarDetails = (props: DetailProps) => {
 
   console.log("Session : ", session);
   const [buttonReady, setButtonReady] = useState(false);
-  
+
   useEffect(() => {
     // Check if the button is ready
     const button = document.getElementById("auth-login-button");
@@ -51,7 +52,7 @@ const CarDetails = (props: DetailProps) => {
       }, 0); // Delay execution to ensure the button is in the DOM
     }
   }, [statusQuery, buttonReady]);
-  
+
 
   const handleBookClick = () => {
     if (session?.user) {
@@ -79,7 +80,7 @@ const CarDetails = (props: DetailProps) => {
             <div className="hotel-details__content">
               <CarDetailBrand data={data} />
               <CarDetailsImagery data={data} />
-              <CarDetailsSummary data={data} id_car_business_fleet={id_car_business_fleet} checkin={checkin} checkout={checkout} handleBookClick={handleBookClick}/>
+              <CarDetailsSummary data={data} id_car_business_fleet={id_car_business_fleet} checkin={checkin} checkout={checkout} handleBookClick={handleBookClick} />
               <CarDetailsPassengerReview />
               {/* <CarDetailsMoreInformation /> */}
               <CarDetailSimilar data={data} />
@@ -125,7 +126,7 @@ const CarDetailBrand = (props) => {
           <h5>{data?.car_company?.name}</h5>
           <div className="hotel-details__brand-rating">
             <SVGIcon src={Icons.Star} width={20} height={20} color="#EECA32" />
-            <div className="hotel-details__brand-chips">{data?.car_company?.rating}</div>
+            <div className="hotel-details__brand-chips">{data?.car_company?.rating?.toFixed(1)}</div>
           </div>
         </div>
       </div>
@@ -133,7 +134,7 @@ const CarDetailBrand = (props) => {
   )
 }
 
-const CarDetailsImagery = ({data}) => {
+const CarDetailsImagery = ({ data }) => {
   const firstPhoto = data.photos?.[0]?.photo;
   const restPhotos = data.photos.slice(1, 5);
   return (
@@ -487,21 +488,134 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout, han
 }
 
 const CarDetailsPassengerReview = () => {
+  const router = useRouter();
+  const { id: id_car_business_fleet } = router.query;
+
+  const [loading, setLoading] = useState(false);
+  const [rateData, setRateData] = useState<any>({});
+  const [passengersReview, setPassengersReview] = useState<any>([]);
+
+  const [displayFilter, setDisplayFilter] = useState("Highest Rating");
+  const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false);
+  const [filter, setFilter] = useState(1);
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 3;
+
+  function calculateFillWidth(fillValue) {
+    return `${(fillValue / 5) * 100}%`;
+  }
+
+  // Handle for filter
+  const handleFilter = (value) => {
+    if (value !== filter) {
+      setFilter(Number(value));
+
+      if (value === 1) setDisplayFilter("Highest Rating");
+      if (value === 2) setDisplayFilter("Lowest Rating");
+    }
+
+    setShowReviewDropdown(false);
+  };
+
+  const getReviewData = async () => {
+    setLoading(true)
+
+    const payload = {
+      id_car_business_fleet: id_car_business_fleet,
+      filter: filter,
+    }
+
+    try {
+      const { data, ok, error } = await callAPI('/car-business-booking/passengers-reviews', 'POST', payload, true);
+
+      if (ok) {
+        setRateData(data.passengers_rate);
+        setPassengersReview(data.passengers_reviews);
+        // console.log('Passengers Review : ', passengersReview);
+        // console.log('Passengers Rate : ', rateData);
+      }
+
+      setLoading(false);
+    } catch (error) {
+      console.log('error when get data from API : ', error);
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    getReviewData();
+  }, [filter]);
+
+  if (loading) {
+    return <LoadingOverlay />
+  }
+
   return (
     <div id="Reviews" className="hotel-details__guest">
       <h4>Passengers Reviews</h4>
       <div className="hotel-details__guest-header">
         <div className="hotel-details__guest-header-rating">
-          <div className="hotel-details__guest-header-chips">4.9</div>
-          <p className="hotel-details__guest-header-overall">Good</p>
+          <div className="hotel-details__guest-header-chips">
+            {
+              rateData?.overall !== null
+                ? rateData?.overall?.toFixed(1)
+                : "N/A"
+            }
+          </div>
+          <p className="hotel-details__guest-header-overall">
+            {
+              rateData?.overall >= 4.5 ? "Excellent" :
+                rateData?.overall >= 4.0 ? "Very Good" :
+                  rateData?.overall >= 3.5 ? "Good" :
+                    rateData?.overall >= 3.0 ? "Fair" :
+                      rateData?.overall >= 2.5 ? "Poor" :
+                        rateData?.overall >= 2.0 ? "Very Poor" :
+                          rateData?.overall >= 1.5 ? "Terrible" :
+                            rateData?.overall >= 1.0 ? "Horrible" :
+                              rateData?.overall == 0.0 ? "N/A" : "N/A"
+            }
+          </p>
           <div className="hotel-details__guest-header-dots"></div>
-          <p>255 reviews</p>
+          <p>{passengersReview?.length} reviews</p>
         </div>
-        <select className="hotel-details__guest-header-filter" name="filterSort" id="filterSort">
-          <option value="highestRating">Sort : Highest Rating</option>
-          <option value="newestRating">Sort : Newest Rating</option>
-          <option value="popularRating">Sort : Popular Rating</option>
-        </select>
+        <div className="custom-dropdown">
+          <div
+            onClick={() => setShowReviewDropdown(true)}
+            className="custom-dropdown-toggle"
+          >
+            <div style={{ whiteSpace: "nowrap" }}>Sort: {displayFilter}</div>
+            <SVGIcon
+              src={Icons.ArrowDown}
+              width={16}
+              height={16}
+              className="dropdown-toggle-arrow"
+            />
+          </div>
+          <DropdownMenu
+            show={showReviewDropdown}
+            setShow={setShowReviewDropdown}
+            className="admin-partner__header-dropdown-menu"
+            style={{ marginTop: 8, width: 180 }}
+          >
+            <div className="custom-dropdown-menu__options">
+              <Link
+                href={"#Reviews"}
+                className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                onClick={() => handleFilter(1)}
+              >
+                Highest Rating
+              </Link>
+              <Link
+                href={"#Reviews"}
+                className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                onClick={() => handleFilter(2)}
+              >
+                Lowest Rating
+              </Link>
+            </div>
+          </DropdownMenu>
+        </div>
       </div>
       <div className="hotel-details__guest-wrapper">
         <div className="hotel-details__guest-summary">
@@ -509,171 +623,229 @@ const CarDetailsPassengerReview = () => {
             <p>Value for money </p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "92%" }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{
+                  width:
+                    rateData?.money !== null ?
+                      calculateFillWidth(
+                        rateData?.money?.toFixed(1)
+                      )
+                      : "0%"
+                }}></div>
               </div>
-              <p>4,6</p>
+              <p>
+                {rateData?.money !== null
+                  ? rateData?.money?.toFixed(1)
+                  : "N/A"
+                }
+              </p>
             </div>
           </div>
           <div className="hotel-details__guest-summary-item">
             <p>Condition</p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "96%" }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{
+                  width:
+                    rateData?.condition !== null ?
+                      calculateFillWidth(
+                        rateData?.condition?.toFixed(1)
+                      )
+                      : "0%"
+                }}></div>
               </div>
-              <p>4,8</p>
+              <p>
+                {rateData?.condition !== null
+                  ? rateData?.condition?.toFixed(1)
+                  : "N/A"
+                }
+              </p>
             </div>
           </div>
           <div className="hotel-details__guest-summary-item">
             <p>Cleanliness</p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "98%" }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{
+                  width:
+                    rateData?.clean !== null ?
+                      calculateFillWidth(
+                        rateData?.clean?.toFixed(1)
+                      )
+                      : "0%"
+                }}></div>
               </div>
-              <p>4,9</p>
+              <p>
+                {rateData?.clean !== null
+                  ? rateData?.clean?.toFixed(1)
+                  : "N/A"
+                }
+              </p>
             </div>
           </div>
           <div className="hotel-details__guest-summary-item">
             <p>Facilities</p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "90%" }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{
+                  width:
+                    rateData?.facilities !== null ?
+                      calculateFillWidth(
+                        rateData?.facilities?.toFixed(1)
+                      )
+                      : "0%"
+                }}></div>
               </div>
-              <p>4,5</p>
+              <p>
+                {rateData?.facilities !== null
+                  ? rateData?.facilities?.toFixed(1)
+                  : "N/A"
+                }
+              </p>
             </div>
           </div>
           <div className="hotel-details__guest-summary-item">
-            <p>Comfort </p>
+            <p>Comfort</p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "88%" }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{
+                  width:
+                    rateData?.comfortable !== null ?
+                      calculateFillWidth(
+                        rateData?.comfortable?.toFixed(1)
+                      )
+                      : "0%"
+                }}></div>
               </div>
-              <p>4,6</p>
+              <p>
+                {rateData?.comfortable !== null
+                  ? rateData?.comfortable?.toFixed(1)
+                  : "N/A"
+                }
+              </p>
             </div>
           </div>
           <div className="hotel-details__guest-summary-item">
             <p>Staff </p>
             <div className="hotel-details__guest-summary-rate">
               <div className="hotel-details__guest-summary-bar">
-                <div className="hotel-details__guest-summary-bar--filler" style={{ width: "98%" }}></div>
+                <div className="hotel-details__guest-summary-bar--filler" style={{
+                  width:
+                    rateData?.staff !== null ?
+                      calculateFillWidth(
+                        rateData?.staff?.toFixed(1)
+                      )
+                      : "0%"
+                }}></div>
               </div>
-              <p>4,9</p>
+              <p>
+                {rateData?.staff !== null
+                  ? rateData?.staff?.toFixed(1)
+                  : "N/A"
+                }
+              </p>
             </div>
           </div>
         </div>
         <div className="hotel-details__guest-content">
-          <div className="hotel-details__guest-review">
-            <div className="hotel-details__guest-review-guest">
-              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
-              <div className="hotel-details__guest-review-guest--bio">
-                <p className="hotel-details__guest-review-guest--name">Jerome Bell</p>
-                <div className="hotel-details__guest-review-guest--location">
-                  <SVGIcon src={Icons.countryFlagIndonesia} width={16} height={16} />
-                  <p>Jakarta, Indonesia</p>
+          {passengersReview?.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage).map((review, index) => (
+            <div key={index} className="hotel-details__guest-review">
+              <div className="hotel-details__guest-review-guest">
+                <BlurPlaceholderImage src={review.photo} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
+                <div className="hotel-details__guest-review-guest--bio">
+                  <p className="hotel-details__guest-review-guest--name">{review?.name}</p>
+                  <div className="hotel-details__guest-review-guest--location">
+                    <SVGIcon src={Icons.countryFlagIndonesia} width={16} height={16} />
+                    <p>{review?.city}, {review?.country}</p>
+                  </div>
                 </div>
               </div>
-            </div>
-            <div className="hotel-details__guest-review-content">
-              <div className="hotel-details__guest-review-content--chips">4.5/5</div>
-              <p>“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. “</p>
-              <button className="hotel-details__guest-review-content--reaction">
-                <SVGIcon src={Icons.ThumbsUp} width={16} height={16} />
-                Is this review helpful?
-              </button>
-            </div>
-          </div>
-          <div className="hotel-details__guest-review">
-            <div className="hotel-details__guest-review-guest">
-              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
-              <div className="hotel-details__guest-review-guest--bio">
-                <p className="hotel-details__guest-review-guest--name">Marvin McKinney</p>
-                <div className="hotel-details__guest-review-guest--location">
-                  <SVGIcon src={Icons.countryFlagIndonesia} width={16} height={16} />
-                  <p>Jakarta, Indonesia</p>
-                </div>
+              <div className="hotel-details__guest-review-content">
+                <div className="hotel-details__guest-review-content--chips">{review?.star}/5</div>
+                {review?.description !== null
+                  ? <p>“{review?.description}”</p>
+                  : <p>“No description”</p>
+                }
               </div>
             </div>
-            <div className="hotel-details__guest-review-content">
-              <div className="hotel-details__guest-review-content--chips">4.5/5</div>
-              <p>“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. “</p>
-              <button className="hotel-details__guest-review-content--reaction">
-                <SVGIcon src={Icons.ThumbsUp} width={16} height={16} />
-                Is this review helpful?
-              </button>
-            </div>
-          </div>
-          <div className="hotel-details__guest-review">
-            <div className="hotel-details__guest-review-guest">
-              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
-              <div className="hotel-details__guest-review-guest--bio">
-                <p className="hotel-details__guest-review-guest--name">Darlene Robertson</p>
-                <div className="hotel-details__guest-review-guest--location">
-                  <SVGIcon src={Icons.countryFlagIndonesia} width={16} height={16} />
-                  <p>Jakarta, Indonesia</p>
-                </div>
-              </div>
-            </div>
-            <div className="hotel-details__guest-review-content">
-              <div className="hotel-details__guest-review-content--chips">4.5/5</div>
-              <p>“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. “</p>
-              <button className="hotel-details__guest-review-content--reaction">
-                <SVGIcon src={Icons.ThumbsUp} width={16} height={16} />
-                Is this review helpful?
-              </button>
-            </div>
-          </div>
-          <div className="hotel-details__guest-review">
-            <div className="hotel-details__guest-review-guest">
-              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
-              <div className="hotel-details__guest-review-guest--bio">
-                <p className="hotel-details__guest-review-guest--name">Cameron Williamson</p>
-                <div className="hotel-details__guest-review-guest--location">
-                  <SVGIcon src={Icons.countryFlagIndonesia} width={16} height={16} />
-                  <p>Jakarta, Indonesia</p>
-                </div>
-              </div>
-            </div>
-            <div className="hotel-details__guest-review-content">
-              <div className="hotel-details__guest-review-content--chips">4.5/5</div>
-              <p>“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. “</p>
-              <button className="hotel-details__guest-review-content--reaction">
-                <SVGIcon src={Icons.ThumbsUp} width={16} height={16} />
-                Is this review helpful?
-              </button>
-            </div>
-          </div>
-          <div className="hotel-details__guest-review">
-            <div className="hotel-details__guest-review-guest">
-              <BlurPlaceholderImage src={Images.Placeholder} className="hotel-details__guest-review-guest--profile" alt="Guest Profile" width={48} height={48} />
-              <div className="hotel-details__guest-review-guest--bio">
-                <p className="hotel-details__guest-review-guest--name">Arlene McCoy</p>
-                <div className="hotel-details__guest-review-guest--location">
-                  <SVGIcon src={Icons.countryFlagIndonesia} width={16} height={16} />
-                  <p>Jakarta, Indonesia</p>
-                </div>
-              </div>
-            </div>
-            <div className="hotel-details__guest-review-content">
-              <div className="hotel-details__guest-review-content--chips">4.5/5</div>
-              <p>“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. “</p>
-              <button className="hotel-details__guest-review-content--reaction">
-                <SVGIcon src={Icons.ThumbsUp} width={16} height={16} />
-                Is this review helpful?
-              </button>
-            </div>
-          </div>
+          ))}
+
           <div className="hotel-details__guest-pagination">
             <div className="pagination">
-              <button type="button" className="pagination__button pagination__button--arrow">
-                <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
-              </button>
-              <button type="button" className="pagination__button active">1</button>
-              <button type="button" className="pagination__button">2</button>
-              <button type="button" className="pagination__button">3</button>
-              <button type="button" className="pagination__button">...</button>
-              <button type="button" className="pagination__button">12</button>
-              <button type="button" className="pagination__button pagination__button--arrow">
-                <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
-              </button>
+              {passengersReview?.length ? (
+                <>
+                  <button
+                    type='button'
+                    className={`pagination__button pagination__button--arrow ${currentPage === 1 ? "disabled" : ""}`}
+                    onClick={() => setCurrentPage(currentPage > 1 ? currentPage - 1 : 1)}
+                    disabled={currentPage === 1}
+                  >
+                    <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
+                  </button>
+
+                  {Array.from({
+                    length: Math.ceil(passengersReview?.length / itemsPerPage),
+                  }).map((_, index) => {
+
+                    if (index < Math.ceil(passengersReview?.length / itemsPerPage)) {
+                      if (
+                        index === 0 ||
+                        index === currentPage - 1 ||
+                        index === currentPage ||
+                        index === currentPage + 1 ||
+                        index === Math.ceil(passengersReview?.length / itemsPerPage) - 1
+                      ) {
+                        return (
+                          <button
+                            key={index + 1}
+                            type='button'
+                            className={`pagination__button ${currentPage === index + 1 ? "active" : ""
+                              }`}
+                            onClick={() => setCurrentPage(index + 1)}
+                          >
+                            {index + 1}
+                          </button>
+                        )
+                      } else if (
+                        index === currentPage + 2 ||
+                        index === currentPage - 2
+                      ) {
+                        return (
+                          <button
+                            disabled
+                            key={`ellipsis-${index}`}
+                            type='button'
+                            className="pagination__button"
+
+                          >
+                            ...
+                          </button>
+                        )
+                      }
+                    }
+                    return null;
+                  })}
+
+                  <button
+                    type='button'
+                    className={`pagination__button pagination__button--arrow ${currentPage === Math.ceil(passengersReview?.length / itemsPerPage) ? "disabled" : ""}`}
+                    onClick={() =>
+                      setCurrentPage(
+                        currentPage <
+                          Math.ceil(passengersReview?.length / itemsPerPage)
+                          ? currentPage + 1
+                          : Math.ceil(passengersReview?.length / itemsPerPage)
+                      )
+                    }
+                    disabled={currentPage === Math.ceil(passengersReview?.length / itemsPerPage)}
+                  >
+                    <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
+                  </button>
+                </>
+              ) : (
+                <>
+                  <p>There are no reviews on this car</p>
+                </>
+              )}
             </div>
           </div>
         </div>

@@ -11,9 +11,12 @@ import iconSuspended from 'assets/images/icon_suspended_soft.svg'
 import iconCancel from 'assets/images/icon_cancel_soft.svg'
 import airlineEmirates from '@/assets/images/airline_partner_emirates.png'
 import { GetServerSideProps, InferGetServerSidePropsType } from "next"
-import { callMystiflyAPI, callSkyscannerAPI } from "@/lib/axiosHelper"
+import { callAPI, callMystiflyAPI, callSkyscannerAPI } from "@/lib/axiosHelper"
 import moment from "moment"
 import dbAirlines from '@/lib/db/airlines.json'
+import { useRouter } from "next/router"
+import { useEffect } from "react"
+import LoadingOverlay from "@/components/loadingOverlay"
 
 export const getServerSideProps: GetServerSideProps<{
     tripDetails: any
@@ -57,6 +60,7 @@ export default function Page({
     const [isComplete, setIsComplete] = useState<boolean>(false);
     const [isSuspended, setIsSuspended] = useState<boolean>(false);
     const [isCanceled, setIsCanceled] = useState<boolean>(false);
+    const [isLoading, setIsLoading] = useState<boolean>(false);
 
     const [isShow, setIsShow] = useState<boolean>(false);
     const [isReturnShow, setIsReturnShow] = useState<boolean>(false);
@@ -92,9 +96,39 @@ export default function Page({
     const passengers = tripDetails?.TravelItinerary?.PassengerInfos?.length ? tripDetails?.TravelItinerary?.PassengerInfos : []
     const airlines = itineraries.map(itinerary => itinerary?.MarketingAirlineCode || itinerary?.OperatingAirlineCode).filter((value, index, array) => value && array.indexOf(value) === index)
 
+    console.log('tripDetails', tripDetails);
+
     const airline = (dbAirlines as any[]).find(
         (airline: any) => airline.code === airlines[0]
     );
+
+    //get customer data from API
+    const [customerData, setCustomerData] = useState<any>(null)
+
+    const router = useRouter()
+    const { idCustomer: id_customer } = router.query
+
+    const getCustomer = async () => {
+        setIsLoading(true)
+        try {
+            const { ok, data, status, error } = await callAPI('/customer/personal/show', 'POST', { id_customer: id_customer }, true)
+            if (ok) {
+                setCustomerData(data)
+                console.log('customerData', data);
+            }
+            setIsLoading(false)
+        } catch (error) {
+            console.log(error)
+        }
+    }
+
+    useEffect(() => {
+        getCustomer()
+    }, [id_customer])
+
+    if (isLoading) {
+        return <LoadingOverlay />
+    }
 
     return (
         <Layout>
@@ -365,18 +399,36 @@ export default function Page({
                                     {tripDetails?.TravelItinerary?.BookingStatus}
                                 </div>
                             )}
+                             <div className="admin-booking-flight-details__summary-box">
+                                <div className="admin-booking-flight-details__summary-row">
+                                    <h5>Contact Details</h5>
+                                </div>
+                                    <div className="admin-booking-flight-details__summary-content">
+                                        <div className="admin-booking-flight-details__summary-content-rounded">
+                                            <BlurPlaceholderImage alt='image' src={customerData?.profile_photo} width={70} height={70} />
+                                        </div>
+                                        <div className="admin-booking-flight-details__summary-content-wrapper">
+                                            <p className="admin-booking-flight-details__summary-content-desc admin-booking-flight-details__summary-content-desc--bold">{customerData?.fullname}</p>
+                                            <p className="admin-booking-flight-details__summary-content-desc">{customerData?.phone}</p>
+                                            <p className="admin-booking-flight-details__summary-content-desc">{customerData?.email}</p>
+                                            <p className="admin-booking-flight-details__summary-content-desc"></p>
+                                        </div>
+                                    </div>
+                            </div>
                             <div className="admin-booking-flight-details__summary-box">
                                 <div className="admin-booking-flight-details__summary-row">
                                     <h5>Passengers</h5>
                                 </div>
                                 {!!passengers?.length && (passengers.map((passenger, index) => (
                                     <div key={`passenger-${index}`} className="admin-booking-flight-details__summary-content">
-                                        <div className="admin-booking-flight-details__summary-content-rounded"></div>
+                                        <div className="admin-booking-flight-details__summary-content-rounded">
+                                            <SVGIcon src={Icons.User} width={20} height={20} />&nbsp;{index + 1}
+                                        </div>
                                         <div className="admin-booking-flight-details__summary-content-wrapper">
-                                            <p className="admin-booking-flight-details__summary-content-desc admin-booking-flight-details__summary-content-desc--value">{passenger?.Passenger?.PaxName?.PassengerTitle} {passenger?.Passenger?.PaxName?.PassengerFirstName} {passenger?.Passenger?.PaxName?.PassengerLastName}</p>
+                                            <p className="admin-booking-flight-details__summary-content-desc admin-booking-flight-details__summary-content-desc--bold">{passenger?.Passenger?.PaxName?.PassengerTitle} {passenger?.Passenger?.PaxName?.PassengerFirstName} {passenger?.Passenger?.PaxName?.PassengerLastName}</p>
                                             <p className="admin-booking-flight-details__summary-content-desc">{passenger?.Passenger?.EmailAddress}</p>
-                                            <p className="admin-booking-flight-details__summary-content-desc">{passenger?.Passenger?.PhoneNumber}</p>
-
+                                            <p className="admin-booking-flight-details__summary-content-desc">{passenger?.Passenger?.PhoneNumber},&nbsp; <span style={{ fontWeight: '500' }}>{passenger?.Passenger?.PassengerNationality}</span></p>
+                                            
                                         </div>
                                     </div>
                                 )))}

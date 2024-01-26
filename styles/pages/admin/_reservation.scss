@@ -185,6 +185,18 @@
     display: flex;
     gap: toRem(12);
     align-items: center;
+
+    &--information {
+      display: flex;
+      flex-wrap: wrap;
+      gap: toRem(12);
+      align-items: center;
+    }
+
+    &--paragraph {
+      display: flex;
+      gap: toRem(6);
+    }
   }
 
   &__info {

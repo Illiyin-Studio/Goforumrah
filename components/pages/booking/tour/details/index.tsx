@@ -215,6 +215,9 @@ const BannerSection = () => {
 }
 
 const ContactSection = (props: formProps & handleInputChangeProps & handleSelectChangeProps & selectedPhoneCodeProps & handlePhoneCodeChangeProps & handlePhoneSelectAndInputProps) => {
+  const { data, status } = useSession()
+  const isAuthenticated = status !== 'loading' && status === 'authenticated'
+  const isNotAuthenticated = status !== 'loading' && status === 'unauthenticated'
   return (
     <div className="booking-tour__card">
       <p className="booking-tour__card-title">Contact Details</p>
@@ -280,12 +283,16 @@ const ContactSection = (props: formProps & handleInputChangeProps & handleSelect
           <label htmlFor="email_address">Email Address</label>
           <input type="email" name="email_address" id="email_address" placeholder="Enter your email address" onChange={props.handleInputChange} />
         </div>
+        {isNotAuthenticated && (
+            <>
         <div className="booking-tour__contact-banner">
-          <div className="booking-tour__contact-banner-icon">
+          <div className="booking-tour__contact-banner-icon"> 
             <SVGIcon src={Icons.Lamp} width={20} height={20} />
-          </div>
+          </div>  
           <p className="booking-tour__contact-banner-text">Enjoy special discounts & other benefits! <a href="#" className="booking-tour__contact-banner-link">Log in</a> or <a href="#" className="booking-tour__contact-banner-link">register</a> now.</p>
         </div>
+        </>
+        )}
       </div>
     </div>
   )
