@@ -124,7 +124,7 @@ const currentFilteredTour = filteredTour.slice(indexOfFirstPost, indexOfLastPost
                                                     tourId={tour.id_tour_package}
                                                     price={tour.price}
                                                     description={tour.description}
-                                                    thumbnail={tour.thumbnail}
+                                                    thumbnail={tour.tour_photos}
                                                     totalDay={tour.total_day}
                                                     idBlogtoDelete={blogToDelete}
                                                     openPopupDelete={() => openPopupDelete(tour.id_tour_package)}

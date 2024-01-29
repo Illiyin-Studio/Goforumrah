@@ -181,9 +181,9 @@ const BookingDetails = (props: IProps) => {
                 />
                 <AdditionalSection formData={formData} handleInputChange={handleInputChange} />
                 <GuestSection formData={formData} handleInputChange={handleInputChange} />
-                <CancellationPolicySection />
-                <DigitalTicketSection />
-                <PaySection />
+                {/** <CancellationPolicySection /> Temporarily hidden*/} 
+                {/** <DigitalTicketSection />  Temporarily hidden*/}
+                {/** <PaySection /> Temporarily hidden*/}
                 <AggreementSection agreementChecked={agreementChecked} handleAgreementChange={handleAgreementChange} />
                 <FooterSection agreementChecked={agreementChecked} handleSubmit={handleSubmit} {...props} />
               </form>
@@ -191,7 +191,7 @@ const BookingDetails = (props: IProps) => {
             </div>
           </div>
         </main>
-        <Footer />
+        {/** <Footer /> */}
       </Layout>
     </>
   )
