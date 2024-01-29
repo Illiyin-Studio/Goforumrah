@@ -1171,6 +1171,10 @@
         display: flex;
         flex-direction: column;
         gap: toRem(4);
+
+        &--border {
+          border: 1px solid;
+        }
       }
 
       &__summary-content-desc {
@@ -1179,6 +1183,11 @@
 
         &--value {
           font-size: $font-size-xl;
+          font-weight: $font-weight-bold;
+        }
+
+        &--bold {
+          font-size: $font-size-lg;
           font-weight: $font-weight-bold;
         }
       }

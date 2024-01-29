@@ -54,7 +54,7 @@ const BookingHotelDetails = (props) => {
 
   // Define a state to hold the merged data
   const [personalAndHotelData, setPersonalAndHotelData] = useState(null);
-  console.log("PERSONAL HOTEL DATA : ", personalAndHotelData)
+  // console.log("PERSONAL HOTEL DATA : ", personalAndHotelData)
 
   useEffect(() => {
     if (!id_customer || !id_hotel_booking) return
@@ -88,6 +88,7 @@ const BookingHotelDetails = (props) => {
         const { status, data, ok, error } = await callAPI('/hotel-booking/detail', 'POST', { id_hotel_booking: id_hotel_booking }, true);
         setHotelData(data);
         // setHotelPoliciesData(data);
+        console.log('hotel layout : ', data?.hotel_layout);
 
         if (data?.status >= 2) {
           setIsStatusCompleted(true);
@@ -423,7 +424,7 @@ const Payment = (props: personalAndHotelDataProps) => {
         <hr className="cancelation__card-separator" />
         <div className="cancelation__payment-total">
           <p className="cancelation__payment-total-text">Total payment</p>
-          <h5>$ {hotelData?.price_amount}</h5>
+          <h5>$ {hotelData?.hotel_layout.price}</h5>
         </div>
         {/* This content is unavailable For a moment */}
         {/* <Link className="cancelation__payment-link" href="#">Show More</Link> */}
@@ -435,6 +436,29 @@ const Payment = (props: personalAndHotelDataProps) => {
 const HotelDetail = (props: personalAndHotelDataProps) => {
   const personalData = props.personalAndHotelData?.personalData;
   const hotelData = props.personalAndHotelData?.hotelData;
+
+  const formatStayDuration = (checkin, checkout) => {
+    const checkinDate = new Date(checkin);
+    const checkoutDate = new Date(checkout);
+  
+    const nights = Math.ceil((checkoutDate.getTime() - checkinDate.getTime()) / (1000 * 60 * 60 * 24));
+  
+    const isCheckoutAfterNoon = checkoutDate.getHours() >= 12;
+    const isCheckinBeforeNoon = checkinDate.getHours() < 12;
+  
+    const days = nights + (isCheckinBeforeNoon ? 1 : 0);
+  
+    if (days === 1 && isCheckoutAfterNoon) {
+      return '1 day 1 night';
+    } else if (days === 1 && !isCheckoutAfterNoon) {
+      return '1 night';
+    } else if (nights === 1 && isCheckinBeforeNoon) {
+      return '1 day';
+    } else {
+      return `${days} days ${nights} nights`;
+    }
+  };  
+  
   return (
     <div className="cancelation__card">
       <p className="cancelation__card-title">Booking details</p>
@@ -495,7 +519,7 @@ const HotelDetail = (props: personalAndHotelDataProps) => {
             <p className="cancelation__hotel-detail-title">Duration</p>
             <div className="cancelation__hotel-detail-content">
               <SVGIcon src={Icons.Sun} className="" width={20} height={20} />
-              <p>{Math.ceil(Number(new Date(hotelData?.checkout)) - Number(new Date(hotelData?.checkin))) / (1000 * 60 * 60 * 24)} day</p>
+              <p>{formatStayDuration(hotelData?.checkin, hotelData?.checkout)}</p>
             </div>
           </div>
           <div className="cancelation__hotel-detail-item">

@@ -9,14 +9,12 @@ interface HotelCardProps {
   name: string,
   linkURL: string,
   location: string,
-  price: {
-    amount: string
-    description: string
-  },
+  price: string,
+  description: string
 }
 
 const TourCard = (props: HotelCardProps) => {
-  const { image, name, linkURL, location, price } = props
+  const { image, name, linkURL, location, price, description } = props
 
   return (
     <div className="search-tour-package__hotel">
@@ -36,23 +34,23 @@ const TourCard = (props: HotelCardProps) => {
             <h5 className="search-tour-package__hotel-content__header--name">{name}</h5>
           </Link>
           <div className="search-tour-package__hotel-content__header-row">
-            <div className="search-tour-package__hotel-content__header--desc">8 Days 7 Nights Riyadh, Edge of the world, Al Ula, Madain Saleh & Jeddah.</div>
+            <div className="search-tour-package__hotel-content__header--desc">{description}</div>
           </div>
         </div>
-        <div className="search-tour-package__hotel-content__facilities">
+        {/* <div className="search-tour-package__hotel-content__facilities">
           <div className="search-tour-package__hotel-content__facilities-item">
             <SVGIcon src={Icons.CircleTime} width={20} height={20} />
             <div className="search-tour-package__hotel-content__facilities-time">8 Days</div>
           </div>
-        </div>
+        </div> */}
         <div className="search-tour-package__hotel-content__price">
           <div className="search-tour-package__hotel-content__facilities-pricing">
             <SVGIcon src={Icons.Money} width={20} height={20} />
             <div className="search-tour-package__hotel-content__facilities-pricing">Free cancellation available</div>
           </div>
           <div className="search-tour-package__hotel-content__facilities-duration">
-            <div className="search-tour-package__hotel-content__facilities-duration">{price.description}</div>
-            <h6 className="fw-bold">{price.amount}</h6>  
+            {/* <div className="search-tour-package__hotel-content__facilities-duration">{description}</div> */}
+            <h6 className="fw-bold">$ {price}</h6>
           </div>
         </div>
       </div>

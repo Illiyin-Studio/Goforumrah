@@ -84,6 +84,10 @@ const BookingDetails = (props: IProps) => {
   const data = props;
   // console.log("data BookingDetails index : ", data)
 
+  //get adult and child from query
+  const adult = router.query.adult
+  const child = router.query.children
+
   const dateCheckin = data.data?.check_in
   const dateCheckout = data.data?.check_out
   const timeCheckin = data.data?.hotel_policies?.checkin_from
@@ -112,6 +116,8 @@ const BookingDetails = (props: IProps) => {
     id_hotel_layout: data?.data?.hotel_layout?.id_hotel_layout,
     checkin: checkin,
     checkout: checkout,
+    adult_count: typeof adult === 'string' ? Number(adult) : adult,
+    children_count: typeof child === 'string' ? Number(child) : child,
     title: 'Mr',
     fullname: '',
     country: 'GB',
@@ -169,6 +175,8 @@ const BookingDetails = (props: IProps) => {
         router.push(`/hotel/detail?${queryParams}`);
       }
     }
+
+    console.log('form data : ', formData);
   };
 
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {

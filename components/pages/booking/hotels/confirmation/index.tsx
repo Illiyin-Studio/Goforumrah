@@ -74,6 +74,28 @@ const BookingConfirmation = (props: IProps) => {
     stars.push(<SVGIcon key={i} src={Icons.Star} width={24} height={24} color={starColor} />);
   }
 
+  const formatStayDuration = (checkin, checkout) => {
+    const checkinDate = new Date(checkin);
+    const checkoutDate = new Date(checkout);
+  
+    const nights = Math.ceil((checkoutDate.getTime() - checkinDate.getTime()) / (1000 * 60 * 60 * 24));
+  
+    const isCheckoutAfterNoon = checkoutDate.getHours() >= 12;
+    const isCheckinBeforeNoon = checkinDate.getHours() < 12;
+  
+    const days = nights + (isCheckinBeforeNoon ? 1 : 0);
+  
+    if (days === 1 && isCheckoutAfterNoon) {
+      return '1 day 1 night';
+    } else if (days === 1 && !isCheckoutAfterNoon) {
+      return '1 night';
+    } else if (nights === 1 && isCheckinBeforeNoon) {
+      return '1 day';
+    } else {
+      return `${days} days ${nights} nights`;
+    }
+  };  
+
   return (
     <>
       <div className="container" >
@@ -405,7 +427,7 @@ const BookingConfirmation = (props: IProps) => {
           <div className="booking-hotel__confirmation-details">
             <div className="booking-hotel__confirmation-content" id="bookingHotelConfirmation">
               <div className="booking-hotel__confirmation-content__title">
-                <h5>{data?.data.property_name} </h5>
+                <h5>{data?.data?.hotel?.property_name} </h5>
                 <div className="booking-hotel__confirmation-content__title-location">
                   <SVGIcon src={Icons.MapPin} width={24} height={24} />
                   <p className="booking-hotel__confirmation-content__title-location">Hotel in {data?.data?.hotel?.city}, {data?.data?.hotel?.country}</p>
@@ -419,7 +441,7 @@ const BookingConfirmation = (props: IProps) => {
                 <div className="booking-hotel__confirmation-content__details-row">
                   <div className="booking-hotel__confirmation-content__details-row">
                     <SVGIcon src={Icons.Moon} width={20} height={20} />
-                    <p>{Math.ceil(Number(new Date(data?.data.checkout)) - Number(new Date(data?.data.checkin))) / (1000 * 60 * 60 * 24)} nights</p>
+                    <p>{formatStayDuration(data?.data.checkin, data?.data.checkout)}</p>
                   </div>
                   <div className="booking-hotel__confirmation-content__details-dot"></div>
                   <div className="booking-hotel__confirmation-content__details-row">
@@ -432,14 +454,14 @@ const BookingConfirmation = (props: IProps) => {
                     <SVGIcon src={Icons.CircleTime} width={20} height={20} />
                     <p>Check-in Time : </p>
                   </div>
-                  <p>{new Date(data?.data.checkin).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</p>
+                  <p>{`${new Date(data?.data.checkin).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })} ${new Date(data?.data.checkin).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}`}</p>
                 </div>
                 <div className="booking-hotel__confirmation-content__details-schedule">
                   <div className="booking-hotel__confirmation-content__details-schedule-type">
                     <SVGIcon src={Icons.CircleTime} width={20} height={20} />
                     <p>Check-out Time : </p>
                   </div>
-                  <p>{new Date(data?.data.checkout).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</p>
+                  <p>{`${new Date(data?.data.checkout).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })} ${new Date(data?.data.checkout).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}`}</p>
                 </div>
                 <div className="booking-hotel__confirmation-separator"></div>
               </div>

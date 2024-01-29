@@ -297,7 +297,7 @@ export default function NewPackageForm() {
 
       // redirect to /admin/booking/tour-booking
       const router = Router;
-      router.push("/admin/booking/tour-booking");
+      router.push("/admin/tour");
 
     } catch (error) {
       console.error("An error occurred while storing data:", error);

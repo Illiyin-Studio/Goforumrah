@@ -34,16 +34,28 @@ export async function getServerSideProps(context) {
     };
   }
 
-  const { status, data, ok, error } = await callAPI('/car-business-booking/show-booking', 'POST', {id_car_booking: idCarBooking}, true, session.user.accessToken);
+  const resolvedUrl = context?.resolvedUrl || '/'
+
+  const { status, data, ok, error } = await callAPI('/car-business-booking/show-booking', 'POST', { id_car_booking: idCarBooking }, true, session.user.accessToken);
   // console.log(status, data, ok, error);
   
-  if (ok) {
-    return {
-      props: {
-        idCarBooking,
-        data,
-      },
-    };
+  if (ok) {       
+    // if(data.status !== 0){
+    //   return {
+    //     redirect: {
+    //       destination: `/booking/book-transfer/${idCar}/${idCarBooking}/complete`,
+    //       permanent: false,
+    //     },
+    //   };
+    // }else{
+      return {
+        props: {
+          data,
+          idCarBooking,
+          resolvedUrl
+        },
+      };
+    // }
   } else {
     return {
       notFound: true,
@@ -54,6 +66,7 @@ export async function getServerSideProps(context) {
 interface IProps {
   idCarBooking: any
   data: any
+  resolvedUrl: string
 }
 const Booking = (props: IProps) => {
   const router = useRouter();
@@ -61,10 +74,6 @@ const Booking = (props: IProps) => {
   const session = useSession();
 
   const { data, idCarBooking } = props;
-
-  if(data?.[0]?.status !== 0){
-    router.push(`/booking/book-transfer/${data?.[0]?.id_car_business_fleet}/${data?.[0]?.id_car_booking}/complete`);
-  }
 
   if (session.status === "unauthenticated") {
     router.push(`/car/detail?id=${idCarBooking}&checkin=${data?.pickup_date_time}&checkout=${data?.dropoff_date_time}&status=unauthenticated`);
@@ -75,14 +84,14 @@ const Booking = (props: IProps) => {
     window.scrollTo({ top: 0, behavior: 'auto' })
   }
 
-  console.log("data fetched on booking payment car : ", data)
+  // console.log("data fetched on booking payment car : ", data)
 
   return (
     <Layout>
       <Navbar showCurrency={true} selectedServiceTab={service}/>
       <main className="booking-hotel">
         <BookingHeader current={'payment'} handlePreviousStep={handlePreviousStep} />
-        <BookingPayment data={data} />
+        <BookingPayment data={data} resolvedUrl={props.resolvedUrl}/>
       </main>
       <Footer />
     </Layout>

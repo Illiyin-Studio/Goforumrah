@@ -348,6 +348,7 @@
 
   &__detail-content__action{
     display: flex;
+    justify-content: flex-end;
     gap: toRem(16);
     width: 100%;
     
