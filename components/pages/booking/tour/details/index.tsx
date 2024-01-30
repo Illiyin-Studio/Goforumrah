@@ -27,6 +27,7 @@ interface formProps {
   formData: {
     id_tour_package: number;
     id_tour_plan: number;
+    id_customer: number;
     fullname: string;
     firstname: string;
     lastname: string;
@@ -81,13 +82,14 @@ interface selectedPhoneCodeProps {
 const BookingDetails = (props: IProps) => {
   const router = useRouter()
   const data = props
-
+  const { data: session, status } = useSession()
   const { id, id_plan, start_date, tickets } = router.query
 
 
   const [formData, setFormData] = useState({
     id_tour_package: Number(id),
     id_tour_plan: Number(id_plan),
+    id_customer: session ? Number(session.user.id) : null,
     fullname: '',
     firstname: '',
     lastname: '',
