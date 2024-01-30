@@ -18,9 +18,9 @@ import { useSession } from 'next-auth/react'
 import { callAPI } from '@/lib/axiosHelper'
 
 interface IProps {
-  handleNextStep: () => void
-  data: any
-  onDataSubmit: (formData: any) => void; // Add this prop for the callback function
+  handleNextStep?: () => void
+  data?: any
+  onDataSubmit?: (formData: any) => void; // Add this prop for the callback function
 }
 
 interface formProps {
@@ -83,11 +83,11 @@ const BookingDetails = (props: IProps) => {
   const router = useRouter()
   const data = props
   const { data: session, status } = useSession()
-  const { id, id_plan, start_date, tickets } = router.query
+  const { idTour, id_plan, start_date, tickets } = router.query
 
 
   const [formData, setFormData] = useState({
-    id_tour_package: Number(id),
+    id_tour_package: Number(idTour),
     id_tour_plan: Number(id_plan),
     id_customer: session ? Number(session.user.id) : null,
     fullname: '',
@@ -127,12 +127,12 @@ const BookingDetails = (props: IProps) => {
     if (ok) {
       console.log("success api handle submit detail booking store   ", status, data, ok, error);
       // Call the callback function with the formData when the API call is successful
-      props.onDataSubmit(data);
+      router.push(`/booking/tour/${idTour}/${data?.id_tour_booking}`)
     } else {
       console.log("fail to handle submit post api detail booking store   ", status, data, ok, error);
       if (status === 400) {
         // Redirect back to the booking details page with the query parameters
-        router.push(`/tour/${id}`);
+        router.push(`/tour/${idTour}`);
       }
     }
   };

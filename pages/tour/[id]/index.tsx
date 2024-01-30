@@ -567,7 +567,7 @@ const TourDetailBookingSummary = ({ data, onPlanChange }) => {
         <button disabled className="btn btn-success tour-booking-details__summary-button">Book</button>
       ) : (
         <Link
-          href={`/booking/tour?id=${data.id_tour_package}&id_plan=${idTourPlan}&start_date=${date}&tickets=${ticket}`}
+          href={`/booking/tour/${data.id_tour_package}?id_plan=${idTourPlan}&start_date=${date}&tickets=${ticket}`}
           className="btn btn-success tour-booking-details__summary-button"
         >
           Book

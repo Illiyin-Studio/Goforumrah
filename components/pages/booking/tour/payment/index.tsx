@@ -2,64 +2,107 @@ import React, { useEffect, useState } from 'react'
 import { Icons, Images } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
-import HotelBookingSummary from '@/components/pages/booking/hotels/summary'
 import BannerInfo from '@/components/pages/home/bannerInfo'
 import TourBookingSummary from '../summary'
 import { useRouter } from 'next/router'
 import { callAPI } from '@/lib/axiosHelper'
 import { useSession } from 'next-auth/react'
-
+import LoadingOverlay from '@/components/loadingOverlay/index'
+import StripePaymentElements from './stripe'
+import { Stripe, loadStripe } from '@stripe/stripe-js'
 
 interface IProps {
-  handleNextStep: () => void
+  // handleNextStep: () => void
   data: any
+  resolvedUrl: string
 }
 
-const BookingPayment = (props: IProps) => {
-  const { data } = props
+const BookingPayment = ({ data, resolvedUrl }: IProps) => {
+  const objData = data[0] || [];
 
-  const [dataPaymentUser, setDataPaymentUser] = useState(null)
+  const price = typeof objData?.total_price === 'string' ? parseInt(objData?.total_price) : objData?.total_price;
+  const idTourBooking = objData?.id_tour_booking;
 
-  const { data: session, status: sessionStatus } = useSession()
-  console.log(sessionStatus);
-  console.log(session);
+  console.log('price tour: ', price);
+  console.log('idTourBooking tour: ', idTourBooking);
 
-  const id_customer = (sessionStatus === 'authenticated' ? session.user.id : null)
+  console.log('data tour: ', data);
+
+  const router = useRouter()
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(!price ? 'Unknown price' : null);
+
+  // Start::Stripe logic
+  const [stripePromise, setStripePromise] = useState<Stripe | null>(null);
+  const [stripeClientSecret, setStripeClientSecret] = useState<string | null>(null);
+
+  const initializeStripe = async () => {
+    if (!process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY) return;
+
+    const [stripePromise, stripeClientSecret] = await Promise.all([
+      loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY),
+      new Promise(async (resolve, reject) => {
+        try {
+          const response = await fetch('/api/create-payment-intent', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ amount: Math.round(price * 1), currency: 'usd', }), // Adjust amount and currency as needed
+          });
+
+          const data = await response.json();
+          if (data.clientSecret) {
+            resolve(data.clientSecret);
+          } else {
+            resolve(null)
+            // Handle error scenario where client secret is not retrieved
+          }
+        } catch (error) {
+          // Handle fetch error
+          resolve(null)
+          console.error(error);
+        }
+      })
+    ]);
+
+    if (!stripePromise || !stripeClientSecret) return setError('Failed to initialize stripe.')
+
+    setStripePromise(stripePromise)
+    setStripeClientSecret(stripeClientSecret as string)
+  }
+  // End::Stripe logic
 
   useEffect(() => {
-    // get data payment user
-    const getDataPayment = async () => {
-      try {
-        const { data, error, ok } = await callAPI('/customer/payment/show', 'POST', { id_customer: id_customer }, true)
-        if (error) {
-          console.log('Error fetching: ', error);
-        }
-        if (ok && data) {
-          setDataPaymentUser(data)
-        }
-      } catch (error) {
-        console.log(error);
+    (async () => {
+      setLoading(true)
 
-      }
-    }
+      await initializeStripe()
 
-    if (id_customer && !dataPaymentUser) {
-      getDataPayment()
-    }
+      setLoading(false)
+    })()
+  }, []); // Trigger the fetch when the currentPage changes
 
-  }, [dataPaymentUser, id_customer])
 
   return (
     <>
+      {loading && <LoadingOverlay />}
+      {error && <LoadingOverlay title='An Error Occured' subtitle={error || 'Unknown error'} />}
 
       <TimerSection />
+
       <div className="container">
-        <div className="booking-tour__wrapper">
-          <form action="#" className="booking-tour__inner">
+        <div className="booking-hotel__wrapper">
+          <div className="booking-hotel__inner">
             <BannerSection />
-            <PaymentSection dataPaymentUser={dataPaymentUser} setDataPaymentUser={setDataPaymentUser} />
-            <FooterSection {...props} />
-          </form>
+
+            {/* {!!(stripePromise && stripeClientSecret) && (
+              <StripePaymentElements
+                
+              />
+            )} */}
+          </div>
           <TourBookingSummary data={data} />
         </div>
       </div>
@@ -164,28 +207,28 @@ const PaymentSection = ({ dataPaymentUser, setDataPaymentUser }) => {
   )
 }
 
-const FooterSection = (props: IProps) => {
-  const router = useRouter()
-  const { id_plan, tickets } = router.query
+// const FooterSection = (props: IProps) => {
+//   const router = useRouter()
+//   const { id_plan, tickets } = router.query
 
-  const foundPlan = props.data?.tour_plans?.find(plan => plan.id_tour_plan === Number(id_plan));
-  const totalPrice = parseFloat(foundPlan?.price) * Number(tickets);
+//   const foundPlan = props.data?.tour_plans?.find(plan => plan.id_tour_plan === Number(id_plan));
+//   const totalPrice = parseFloat(foundPlan?.price) * Number(tickets);
 
-  return (
-    <div className="booking-tour__card">
-      <div className="booking-tour__footer">
-        <div className="booking-tour__footer-total">
-          <p>Total :</p>
-          <div className="booking-tour__footer-price">
-            <h5>$ {totalPrice}</h5>
-            <a href="#" className="booking-tour__footer-details">See pricing details</a>
-          </div>
-        </div>
-        <button onClick={props.handleNextStep} type="button" className="btn btn-lg btn-success">Complete Booking</button>
-      </div>
-    </div>
-  )
-}
+//   return (
+//     <div className="booking-tour__card">
+//       <div className="booking-tour__footer">
+//         <div className="booking-tour__footer-total">
+//           <p>Total :</p>
+//           <div className="booking-tour__footer-price">
+//             <h5>$ {totalPrice}</h5>
+//             <a href="#" className="booking-tour__footer-details">See pricing details</a>
+//           </div>
+//         </div>
+//         <button onClick={props.handleNextStep} type="button" className="btn btn-lg btn-success">Complete Booking</button>
+//       </div>
+//     </div>
+//   )
+// }
 
 
 export default BookingPayment

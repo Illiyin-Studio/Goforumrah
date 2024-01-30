@@ -71,7 +71,7 @@ const BookingTourPackage = (props: TourProps) => {
     <main className="booking-hotel booking-flight">
       <BookingHeader current={activeStep} handlePreviousStep={handlePreviousStep} />
       {activeStep === 'details' && <BookingDetails handleNextStep={handleNextStep} data={data} onDataSubmit={handleDataSubmit} />}
-      {activeStep === 'payment' && <BookingPayment handleNextStep={handleNextStep} data={data} />}
+      {/* {activeStep === 'payment' && <BookingPayment handleNextStep={handleNextStep} data={data} />} */}
       {activeStep === 'confirmation' && <BookingConfirmation data={data} bookingDetailData={bookingDetailData} />}
     </main>
   )
