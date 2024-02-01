@@ -33,10 +33,16 @@ export async function getServerSideProps(context) {
 
     const { status, data, ok, error } = await callAPI('/tour-package/show-booking', 'POST', { id_tour_booking: id_tour_booking }, true, session.user.accessToken)
 
-    console.log('data tour: ', data);
-    console.log('status tour: ', status);
-    console.log('ok tour: ', ok);
-    console.log('error tour: ', error);
+    const { status: statusSummary, data: summaryData, ok: okSummary, error: errorSummary } = await callAPI('/tour-package/tour-details', 'POST',  { "id_tour_package": id_tour_package }, true, session.user.accessToken)
+
+    // console.log('data summary: ', summaryData)
+    // console.log('status summary: ', statusSummary)
+    // console.log('ok summary: ', okSummary);
+
+    // console.log('data tour: ', data);
+    // console.log('status tour: ', status);
+    // console.log('ok tour: ', ok);
+    // console.log('error tour: ', error);
 
     if (ok) {
         // if (data.status !== 0) {
@@ -59,6 +65,7 @@ export async function getServerSideProps(context) {
         return {
             props: {
                 data,
+                summaryData,
                 id_tour_booking,
                 resolvedUrl
             },
@@ -73,6 +80,7 @@ export async function getServerSideProps(context) {
 
 interface IProps {
     data: any;
+    summaryData: any;
     id_tour_booking: string;
     resolvedUrl: string;
 }
@@ -99,7 +107,7 @@ const Booking = (props: IProps) => {
                 <Navbar showCurrency={true} selectedServiceTab={service} />
                 <main className="booking-hotel booking-flight">
                     <BookingHeader current={'payment'} handlePreviousStep={handlePreviousStep} />
-                    <BookingPayment data={data} resolvedUrl={props.resolvedUrl} />
+                    <BookingPayment data={data} resolvedUrl={props.resolvedUrl} summaryData={props.summaryData} />
                 </main>
                 <Footer />
             </Layout>

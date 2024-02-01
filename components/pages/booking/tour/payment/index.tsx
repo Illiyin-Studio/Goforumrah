@@ -15,20 +15,23 @@ interface IProps {
   // handleNextStep: () => void
   data: any
   resolvedUrl: string
+  summaryData: any
 }
 
-const BookingPayment = ({ data, resolvedUrl }: IProps) => {
+const BookingPayment = ({ data, resolvedUrl, summaryData }: IProps) => {
   const objData = data[0] || [];
 
   const price = typeof objData?.total_price === 'string' ? parseInt(objData?.total_price) : objData?.total_price;
-  const idTourBooking = objData?.id_tour_booking;
-
-  console.log('price tour: ', price);
-  console.log('idTourBooking tour: ', idTourBooking);
-
-  console.log('data tour: ', data);
 
   const router = useRouter()
+  const { idTourBooking } = router.query;
+
+  const idTourBookingNumber = Number(idTourBooking);
+
+  // console.log('price tour: ', price);
+  // console.log('idTourBooking tour: ', idTourBookingNumber);
+
+  // console.log('data tour: ', data);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(!price ? 'Unknown price' : null);
@@ -84,44 +87,107 @@ const BookingPayment = ({ data, resolvedUrl }: IProps) => {
     })()
   }, []); // Trigger the fetch when the currentPage changes
 
+  const calculateRemainingTime = () => {
+    const createdAtTimestamp = new Date(objData.created_at || null).getTime();
+    const currentTime = new Date().getTime();
+    const timeDifferenceInSeconds = Math.floor((currentTime - createdAtTimestamp) / 1000);
+
+    // Set a limit for the countdown (e.g., 24 hours)
+    const maxCountdown = 24 * 60 * 60;
+
+    return Math.max(maxCountdown - timeDifferenceInSeconds, 0);
+  };
+
+  // Create a state variable for the remaining time (in seconds)
+  const [remainingTime, setRemainingTime] = useState(calculateRemainingTime);
+
+  // Update the countdown every second
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setRemainingTime((prevTime) => Math.max(prevTime - 1, 0));
+    }, 1000);
+
+    // Clear the interval when the component unmounts
+    return () => {
+      clearInterval(timer);
+    };
+  }, []);
+
+  function removeQueryParameters(url) {
+    /// Use regex to remove specified query parameters and the leading "?"
+    return url.replace(/(\?|&)id_plan=[^&]*/g, '').replace(/(\?|&)tickets=[^&]*/g, '').replace(/\?$/, '');
+  }
+
 
   return (
     <>
       {loading && <LoadingOverlay />}
       {error && <LoadingOverlay title='An Error Occured' subtitle={error || 'Unknown error'} />}
 
-      <TimerSection />
+      <TimerSection data={objData} />
 
       <div className="container">
         <div className="booking-hotel__wrapper">
           <div className="booking-hotel__inner">
             <BannerSection />
-
-            {/* {!!(stripePromise && stripeClientSecret) && (
+            {!!(stripePromise && stripeClientSecret) && (
               <StripePaymentElements
-                
+                tourBookingID={idTourBookingNumber}
+                price={price}
+                stripe={stripePromise}
+                clientSecret={stripeClientSecret}
+                currentURL={resolvedUrl}
+                onError={(error) => setError(error)}
+                onSuccess={() => router.replace(removeQueryParameters(resolvedUrl) + '/complete')}
               />
-            )} */}
+            )}
           </div>
-          <TourBookingSummary data={data} />
+          <TourBookingSummary data={summaryData} bookingData={objData} />
         </div>
       </div>
     </>
   )
 }
 
-const TimerSection = () => {
+const TimerSection = (props) => {
+  const calculateRemainingTime = () => {
+    const createdAtTimestamp = new Date(props.data.created_at).getTime();
+    const currentTime = new Date().getTime();
+    const timeDifferenceInSeconds = Math.floor((currentTime - createdAtTimestamp) / 1000);
+
+    // Set a limit for the countdown (e.g., 24 hours)
+    const maxCountdown = 24 * 60 * 60;
+
+    return Math.max(maxCountdown - timeDifferenceInSeconds, 0);
+  };
+
+  // Create a state variable for the remaining time (in seconds)
+  const [remainingTime, setRemainingTime] = useState(calculateRemainingTime);
+
+  // Update the countdown every second
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setRemainingTime((prevTime) => Math.max(prevTime - 1, 0));
+    }, 1000);
+
+    // Clear the interval when the component unmounts
+    return () => {
+      clearInterval(timer);
+    };
+  }, []);
+
+
   return (
-    <div className="booking-tour__timer">
+    <div className="booking-hotel__timer">
       <div className="container">
-        <div className="booking-tour__timer-wrapper">
+        <div className="booking-hotel__timer-wrapper">
           <p>Complete our payment in</p>
-          <div className="booking-tour__timer-countdown">
-            <div className="booking-tour__timer-number">00</div>
+          <div className="booking-hotel__timer-countdown">
+            <div className="booking-hotel__timer-number">{Math.floor(remainingTime / 3600).toString().padStart(2, '0')}</div>
             <p>:</p>
-            <div className="booking-tour__timer-number">30</div>
+            <div className="booking-hotel__timer-number">{Math.floor((remainingTime % 3600) / 60).toString().padStart(2, '0')}</div>
             <p>:</p>
-            <div className="booking-tour__timer-number">59</div>
+            <div className="booking-hotel__timer-number">{(remainingTime % 60).toString().padStart(2, '0')}</div>
           </div>
         </div>
       </div>

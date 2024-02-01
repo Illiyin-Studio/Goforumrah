@@ -7,12 +7,16 @@ import moment from 'moment'
 
 interface PropsTourBookingSummary {
   data: any
+  bookingData?: any
 }
 
 const TourBookingSummary = (props: PropsTourBookingSummary) => {
   const router = useRouter()
-  const { data } = props
+  const { data, bookingData } = props
   const { id_plan, start_date, tickets } = router.query
+
+  // console.log('summary data: ', data);
+  // console.log('booking data: ', bookingData);
 
   const formattedDate = moment(start_date).format('ddd, DD MMM YY');
   const foundPlan = data?.tour_plans?.find(plan => plan.id_tour_plan === Number(id_plan));
@@ -22,7 +26,9 @@ const TourBookingSummary = (props: PropsTourBookingSummary) => {
     <div className="booking-tour__summary">
       <div className="booking-tour__summary-title">Booking Details</div>
       <div className="booking-tour__summary-preview">
-        <BlurPlaceholderImage className="booking-tour__summary-preview-image" src='' alt="Choosed Hotel" width={92} height={92} />
+        <BlurPlaceholderImage className="booking-tour__summary-preview-image" src={
+          data?.tour_photos[0]?.photo 
+        } alt="Choosed Hotel" width={92} height={92} />
         <div className="booking-tour__summary-preview-content">
           <div className="booking-tour__summary-preview-content-title">{data?.package_name}</div>
           <div className="booking-tour__summary-preview-content-time">

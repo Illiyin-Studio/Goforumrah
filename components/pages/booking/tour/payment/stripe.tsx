@@ -72,7 +72,7 @@ const CheckoutForm = ({ tourBookingID, price, currentURL, onError, onSuccess }: 
       //`Elements` instance that was used to create the Payment Element
       elements,
       confirmParams: {
-        return_url: origin + '',
+        return_url: origin + '/booking/tour/stripe/callback',
         payment_method_data: {
           billing_details: {
             name: session?.user?.name || '',
@@ -82,46 +82,47 @@ const CheckoutForm = ({ tourBookingID, price, currentURL, onError, onSuccess }: 
       redirect: 'if_required'
     });
 
-    // if (result.error) {
-    //   // Show error to your customer (for example, payment details incomplete)
-    //   onError(result.error.message);
-    // } else {
-    //   // Your customer will be redirected to your `return_url`. For some payment
-    //   // methods like iDEAL, your customer will be redirected to an intermediate
-    //   // site first to authorize the payment, then redirected to the `return_url`.
+    if (result.error) {
+      // Show error to your customer (for example, payment details incomplete)
+      onError(result.error.message);
+    } else {
+      // Your customer will be redirected to your `return_url`. For some payment
+      // methods like iDEAL, your customer will be redirected to an intermediate
+      // site first to authorize the payment, then redirected to the `return_url`.
 
-    //   const { ok } = await callAPI('/hotel-booking/payment', 'POST', { id_hotel_booking: hotelBookingID, payment_intent: result.paymentIntent.id }, true)
+      const { ok } = await callAPI('/tour-package/payment', 'POST', { id_tour_booking: tourBookingID, payment_intent: result.paymentIntent.id }, true)
 
-    //   if (ok) {
-    //     if (result.paymentIntent.status === 'succeeded') {
-    //       const payload = {
-    //         id_hotel_booking: hotelBookingID
-    //       }
+      if (ok) {
+        if (result.paymentIntent.status === 'succeeded') {
+          const payload = {
+            id_tour_booking: tourBookingID
+          }
 
-    //       const { ok } = await callAPI('/hotel-booking/confirm', 'POST', payload, true)
+          const { ok } = await callAPI('/tour-package/mark-as-completed', 'POST', payload, true)
 
-    //       if (!ok) {
-    //         onError('Stripe succeeded but failed to update booking status on our server');
-    //       }
-    //     } else if (result.paymentIntent.status === 'processing') {
-    //       // Processing the order
-    //     } else {
-    //     //   const payload = {
-    //     //     id_hotel_booking: hotelBookingID
-    //     //   }
+          if (!ok) {
+            onError('Stripe succeeded but failed to update booking status on our server');
+          }
+        } else if (result.paymentIntent.status === 'processing') {
+          // Processing the order
+        } else {
+          const payloadCancel = {
+            id_tour_booking: tourBookingID,
+            status: 4
+          }
 
-    //     //   const { ok } = await callAPI('/hotel-booking/cancel', 'POST', payload, true)
+          const { ok } = await callAPI('/tour-package/update-status-booking', 'POST', payloadCancel, true)
 
-    //     //   if (!ok) {
-    //     //     onError('Stripe canceled but failed to update booking status on our server');
-    //     //   }
-    //     }
+          if (!ok) {
+            onError('Stripe canceled but failed to update booking status on our server');
+          }
+        }
 
-    //     onSuccess()
-    //   } else {
-    //     onError('Failed to update booking status on our server');
-    //   }
-    // }
+        onSuccess()
+      } else {
+        onError('Failed to update booking status on our server');
+      }
+    }
 
     setLoading(false)
   };
