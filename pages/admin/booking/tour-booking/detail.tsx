@@ -61,7 +61,7 @@ const BookingTourDetails = (props) => {
     return <div>Error Fetching Data</div>;
   }
 
-  // console.log("data : ", tourData)
+  console.log("data : ", tourData)
 
   return (
     <Layout>
@@ -130,13 +130,13 @@ const MainSection = (props) => {
     <div className="admin-booking-tour-details__content-wrapper">
       <div className="admin-booking-tour-details__content">
         <div className="admin-booking-tour-details__content-top">
-          <img className="admin-booking-tour-details__content-top-image" src={Images.Placeholder} alt="Review Image" width={191} height={160} />
+          <img className="admin-booking-tour-details__content-top-image" src={tourData[0]?.photos[0]?.photo||Images.Placeholder} alt="Review Image" width={191} height={160} />
           <div className="admin-booking-tour-details__content-top-wrapper">
             <div className="admin-booking-tour-details__content-top-header">
               <div className="admin-booking-tour-details__content-top-header-value">
                 <p className="admin-booking-tour-details__content-top-header-value--number"># {tourData[0]?.id_tour_booking}</p>
-                <h5 className="admin-booking-tour-details__content-top-header-value--name">{tourData[0]?.tour_package.package_name}</h5>
-                <p className="admin-booking-tour-details__content-top-header-value--type">{tourData[0]?.tour_plan.type_plan}</p>
+                <h5 className="admin-booking-tour-details__content-top-header-value--name">{tourData[0]?.tour_package?.package_name}</h5>
+                <p className="admin-booking-tour-details__content-top-header-value--type">{tourData[0]?.tour_plan?.type_plan}</p>
               </div>
             </div>
             <div className="admin-booking-tour-details__content-top-desc">
@@ -144,7 +144,7 @@ const MainSection = (props) => {
                 <p className="admin-booking-tour-details__content-top-desc-item">Duration</p>
                 <div className="admin-booking-tour-details__content-top-desc-info">
                   <SVGIcon src={Icons.CircleTime} width={20} height={20} />
-                  <p className="admin-booking-tour-details__content-top-desc-info">{tourData[0]?.tour_plan.total_day} day</p>
+                  <p className="admin-booking-tour-details__content-top-desc-info">{tourData[0]?.tour_plan?.total_day} day</p>
                 </div>
               </div>
               <div className="admin-booking-tour-details__content-top-desc-item">

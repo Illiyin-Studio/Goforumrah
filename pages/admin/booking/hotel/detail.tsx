@@ -13,6 +13,7 @@ import { callAPI } from "@/lib/axiosHelper";
 import { useRouter } from "next/router";
 import moment from "moment";
 import { string } from "yup";
+import LoadingOverlay from "@/components/loadingOverlay";
 
 export default function BookingHotelDetails() {
   const [isComplete, setIsComplete] = useState<boolean>(false);
@@ -26,23 +27,32 @@ export default function BookingHotelDetails() {
     hotel_business: {},
   });
 
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
   const router = useRouter();
   const id_booking = router.query.id;
 
   useEffect(() => {
     const getDataDetail = async () => {
       try {
-        const { ok, error, data } = await callAPI(
-          "/admin-hotel-booking/show",
+        // Call API to get booking details
+        const bookingDetailsResponse = await callAPI(
+          `/admin-hotel-booking/show`,
           "POST",
           { id_hotel_booking: id_booking },
           true
         );
-        if (error) {
-          console.log(error);
+
+        if (bookingDetailsResponse.error) {
+          console.error(bookingDetailsResponse.error);
+          return;
         }
-        if (ok && data) {
+
+        if (bookingDetailsResponse.ok && bookingDetailsResponse.data) {
+          const data = bookingDetailsResponse.data;
           setBookingDetail(data);
+
+          // Update status based on booking details
           if (data.booking_details.status === 6) {
             setIsComplete(true);
           } else if (data.booking_details.status === 5) {
@@ -50,9 +60,27 @@ export default function BookingHotelDetails() {
           } else if (data.booking_details.status === 4) {
             setIsCanceled(true);
           }
+
+          // Call API to get reservation status
+          const reservationStatusResponse = await callAPI(
+            `/hotel-booking/detail`, 
+            "POST",
+            { id_hotel_booking: id_booking },
+            true
+          );
+
+          if (reservationStatusResponse.ok && reservationStatusResponse.data) {
+            const reservationStatus = reservationStatusResponse.data.reservation_status;
+
+            if (reservationStatus === 2) {
+              setIsComplete(true);
+            }
+          }
         }
       } catch (error) {
-        console.log("Error Fetching Data");
+        console.error("Error Fetching Data", error);
+      } finally {
+        setIsLoading(false); 
       }
     };
 
@@ -60,6 +88,7 @@ export default function BookingHotelDetails() {
       getDataDetail();
     }
   }, [id_booking]);
+
 
   const { booking_details, booking_customer, hotel_business } = bookingDetail;
   const { id_hotel_booking } = booking_details;
@@ -125,6 +154,10 @@ export default function BookingHotelDetails() {
         }}
       />
       <PopupNote note={booking_details?.note} />
+      {isLoading && (               
+       <LoadingOverlay />
+                          
+       )}
     </Layout>
   );
 }

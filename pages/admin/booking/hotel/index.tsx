@@ -20,6 +20,7 @@ interface HotelBookingItem {
   street_address: string;
   checkin: string;
   status: number;
+  reservation_status: number;
   total_room: number;
 }
 
@@ -89,6 +90,7 @@ export default function BookingHotel() {
         callAPI(`/admin-hotel-booking/data?page=${page}`, 'POST', payloadComplete, true),
         callAPI(`/admin-hotel-booking/data?page=${page}`, 'POST', payloadCancelled, true)
       ]);
+      console.log(`dataAll: `, dataAll.data.data)
 
       const updatedTabs = {
         'All': formatHotelData(dataAll.data.data),
@@ -120,7 +122,6 @@ export default function BookingHotel() {
     }
 
   };
-
   const formatHotelData = (hotelData) => {
     return hotelData.map((hotel, index) => ({
       number: (currentPage - 1) * itemsPerPage + index + 1,
@@ -132,6 +133,7 @@ export default function BookingHotel() {
       checkin: hotel.checkin,
       total_room: hotel.total_room,
       status: hotel.status,
+      reservation_status: hotel.reservation_status,
     }));
   };
 
@@ -560,6 +562,7 @@ const PartnerList = (props: HotelBookingItem) => {
     checkin,
     total_room,
     status,
+    reservation_status,
   } = props;
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false);
 
@@ -597,17 +600,17 @@ const PartnerList = (props: HotelBookingItem) => {
         </div>
       </td>
       <td>
-        {status === 0 && (
+        {status === 0 && reservation_status !== 2 && (
           <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--waiting">
             Waiting for Payment
           </div>
         )}
-        {status === 1 && (
+        {status === 1 && reservation_status !== 2 && (
           <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--ongoing">
             Ongoing
           </div>
         )}
-        {status === 2 && (
+        {status === 2 && reservation_status !== 2 && (
           <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--ongoing">
             Confirmed
           </div>
@@ -627,8 +630,8 @@ const PartnerList = (props: HotelBookingItem) => {
             Suspended
           </div>
         )}
-        {status === 6 && (
-          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--paid">
+        { (status === 6 || reservation_status === 2) && (
+           <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--paid">
             Complete
           </div>
         )}
