@@ -301,7 +301,7 @@ const ReservationDetails = ({ propertyHotel }) => {
                         <div className="admin-reservation__title-content">Preffered language</div>
                         <div className="admin-reservation__info-content">
                           <SVGIcon src={Icons.Globe} width={20} height={20} />
-                          <p className="admin-reservation__title-semibold">{data?.languages}</p>
+                          <p className="admin-reservation__title-semibold">{data?.languages ?? 'English'}</p>
                         </div>
                       </div>
                       <div className="admin-reservation__content-card">
