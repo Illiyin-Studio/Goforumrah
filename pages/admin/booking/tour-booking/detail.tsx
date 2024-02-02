@@ -28,6 +28,10 @@ const BookingTourDetails = (props) => {
   const [tourLoading, setTourLoading] = useState(true);
   const [tourError, setTourError] = useState(null);
 
+  const [customerData, setCustomerData] = useState(null);
+  const [customerLoading, setCustomerLoading] = useState(true);
+  const [customerError, setCustomerError] = useState(null);
+
   useEffect(() => {
     if (!id_tour_booking) return
 
@@ -52,6 +56,29 @@ const BookingTourDetails = (props) => {
     fetchTourData();
   }, [id_tour_booking]);
 
+  useEffect(() => {
+    // Fetch customerData if tourData is available
+    if (tourData) {
+      const id_customer = tourData[0]?.id_customer; // Assuming id_customer is available in tourData
+
+      // Check if id_customer is available and customerData is not already fetched
+      if (id_customer && !customerData) {
+        const fetchCustomerData = async () => {
+          try {
+            const customerResponse = await callAPI('/customer/personal/show', 'POST', { id_customer }, true);
+            setCustomerData(customerResponse.data);
+            setCustomerLoading(false);
+          } catch (error) {
+            setCustomerError(error);
+            setCustomerLoading(false);
+          }
+        };
+
+        fetchCustomerData();
+      }
+    }
+  }, [tourData]);
+
 
   if (tourLoading) {
     return <LoadingOverlay />;
@@ -61,7 +88,8 @@ const BookingTourDetails = (props) => {
     return <div>Error Fetching Data</div>;
   }
 
-  // console.log("data : ", tourData)
+  console.log("tourData : ", tourData);
+  console.log("customerData : ", customerData);
 
   return (
     <Layout>
@@ -72,7 +100,7 @@ const BookingTourDetails = (props) => {
           {isCanceled && <BannerCanceled />}
           <div className="admin-booking-tour-details">
             <MainSection tourData={tourData} />
-            <TourAdditionalDetailsSummary tourData={tourData} isComplete={isComplete} isSuspended={isSuspended} isCanceled={isCanceled} />
+            <TourAdditionalDetailsSummary tourData={tourData} customerData={customerData} isComplete={isComplete} isSuspended={isSuspended} isCanceled={isCanceled} />
           </div>
         </div>
       </AdminLayout>
@@ -130,13 +158,13 @@ const MainSection = (props) => {
     <div className="admin-booking-tour-details__content-wrapper">
       <div className="admin-booking-tour-details__content">
         <div className="admin-booking-tour-details__content-top">
-          <img className="admin-booking-tour-details__content-top-image" src={Images.Placeholder} alt="Review Image" width={191} height={160} />
+          <img className="admin-booking-tour-details__content-top-image" src={tourData[0]?.photos[0]?.photo||Images.Placeholder} alt="Review Image" width={191} height={160} />
           <div className="admin-booking-tour-details__content-top-wrapper">
             <div className="admin-booking-tour-details__content-top-header">
               <div className="admin-booking-tour-details__content-top-header-value">
                 <p className="admin-booking-tour-details__content-top-header-value--number"># {tourData[0]?.id_tour_booking}</p>
-                <h5 className="admin-booking-tour-details__content-top-header-value--name">{tourData[0]?.tour_package.package_name}</h5>
-                <p className="admin-booking-tour-details__content-top-header-value--type">{tourData[0]?.tour_plan.type_plan}</p>
+                <h5 className="admin-booking-tour-details__content-top-header-value--name">{tourData[0]?.tour_package?.package_name}</h5>
+                <p className="admin-booking-tour-details__content-top-header-value--type">{tourData[0]?.tour_plan?.type_plan}</p>
               </div>
             </div>
             <div className="admin-booking-tour-details__content-top-desc">
@@ -144,7 +172,7 @@ const MainSection = (props) => {
                 <p className="admin-booking-tour-details__content-top-desc-item">Duration</p>
                 <div className="admin-booking-tour-details__content-top-desc-info">
                   <SVGIcon src={Icons.CircleTime} width={20} height={20} />
-                  <p className="admin-booking-tour-details__content-top-desc-info">{tourData[0]?.tour_plan.total_day} day</p>
+                  <p className="admin-booking-tour-details__content-top-desc-info">{tourData[0]?.tour_plan?.total_day} day</p>
                 </div>
               </div>
               <div className="admin-booking-tour-details__content-top-desc-item">
@@ -221,7 +249,7 @@ const MainSection = (props) => {
   )
 }
 
-const TourAdditionalDetailsSummary = ({ tourData, isComplete, isSuspended, isCanceled }: { tourData: any, isComplete: boolean, isSuspended: boolean, isCanceled: boolean }) => {
+const TourAdditionalDetailsSummary = ({ tourData,customerData, isComplete, isSuspended, isCanceled }: { tourData: any, customerData: any, isComplete: boolean, isSuspended: boolean, isCanceled: boolean }) => {
 
   return (
     <div className="admin-booking-tour-details__summary">
@@ -248,12 +276,12 @@ const TourAdditionalDetailsSummary = ({ tourData, isComplete, isSuspended, isCan
         </div>
         <div className="admin-booking-tour-details__summary-content">
           <div className="admin-booking-tour-details__summary-content-rounded">
-            <BlurPlaceholderImage className="img" src={tourData?.customer?.profile_photo ? tourData?.customer?.profile_photo : Images.Placeholder} alt="" width={64} height={64} />
+            <BlurPlaceholderImage className="img" src={customerData?.profile_photo ?? Images.Placeholder} alt="" width={64} height={64} />
           </div>
           <div className="admin-booking-tour-details__summary-content-wrapper">
-            <p className="admin-booking-tour-details__summary-content-desc admin-booking-tour-details__summary-content-desc--value">Solikin</p>
-            <p className="admin-booking-tour-details__summary-content-desc">solikin@test.co</p>
-            <p className="admin-booking-tour-details__summary-content-desc">+6289687058734</p>
+            <p className="admin-booking-tour-details__summary-content-desc admin-booking-tour-details__summary-content-desc--value">{customerData?.fullname ?? 'Customer Name'}</p>
+            <p className="admin-booking-tour-details__summary-content-desc">{customerData?.email ?? 'Customer email'}</p>
+            <p className="admin-booking-tour-details__summary-content-desc">{customerData?.phone ?? 'Customer Phone'}</p>
           </div>
         </div>
       </div>
