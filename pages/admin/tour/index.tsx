@@ -124,7 +124,7 @@ const currentFilteredTour = filteredTour.slice(indexOfFirstPost, indexOfLastPost
                                                     tourId={tour.id_tour_package}
                                                     price={tour.price}
                                                     description={tour.description}
-                                                    thumbnail={tour.thumbnail}
+                                                    thumbnail={tour.tour_photos}
                                                     totalDay={tour.total_day}
                                                     idBlogtoDelete={blogToDelete}
                                                     openPopupDelete={() => openPopupDelete(tour.id_tour_package)}
@@ -234,7 +234,7 @@ const Tour = (
                     <p className="admin-tour__list-item__label">Total Day</p>
                     <div className="admin-tour__list-item__published-date">
                         <SVGIcon src={Icons.Sun} width={16} height={16} className="CalendarIcon" />
-                        <p>{totalDay}</p>
+                        <p>{totalDay ?? 0}</p>
                     </div>
                 </div>
                 <div className="admin-tour__list-item__action">

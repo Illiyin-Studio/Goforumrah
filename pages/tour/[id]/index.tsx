@@ -387,7 +387,7 @@ export default function Page({
                               <div className="tour-details__facility-content-item-wrapper">
                                 {data.tour_facilities.filter(({ include_status }) => include_status === 2).map(({ facility_name }, index) => (
                                   <div key={`not-included-facility-${index}`} className="tour-details__facility-content-item">
-                                    <SVGIcon className="tour-details__facility-content-item-icon" src={Icons.Cancel} width={23} height={23} />
+                                    <SVGIcon className="tour-details__facility-content-item-icon--red" src={Icons.Cancel} width={23} height={23} />
                                     <p className="tour-details__facility-content-item-desc">{facility_name}</p>
                                   </div>
                                 ))}
@@ -567,7 +567,7 @@ const TourDetailBookingSummary = ({ data, onPlanChange }) => {
         <button disabled className="btn btn-success tour-booking-details__summary-button">Book</button>
       ) : (
         <Link
-          href={`/booking/tour?id=${data.id_tour_package}&id_plan=${idTourPlan}&start_date=${date}&tickets=${ticket}`}
+          href={`/booking/tour/${data.id_tour_package}?id_plan=${idTourPlan}&start_date=${date}&tickets=${ticket}`}
           className="btn btn-success tour-booking-details__summary-button"
         >
           Book

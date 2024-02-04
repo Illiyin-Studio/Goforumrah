@@ -95,8 +95,8 @@ export default function PartnerHotel() {
           ),
         ]);
 
-      // console.log(`dataAll: `, dataAll.data.data)
-      // console.log(`dataOnGoing: `, dataOnGoing.data.data)
+      console.log(`dataAll: `, dataAll.data.data)
+      console.log(`dataOnGoing: `, dataOnGoing.data.data)
 
       const updatedTabs = {
         "All": dataAll.data.data,
@@ -509,7 +509,7 @@ const PartnerList = (props: PartnerListProps) => {
           </div>
         )}
         {status === 3 && (
-          <div className="admin-partner__table-status admin-partner__table-status--canceled">
+          <div className="admin-partner__table-status admin-partner__table-status--waiting">
             Rejected
           </div>
         )}
@@ -540,7 +540,7 @@ const PartnerList = (props: PartnerListProps) => {
           >
             <div className="custom-dropdown-menu__options">
               <Link
-                href="#"
+                href={`/admin/booking/tour-booking/detail/?id=${id_tour_booking}`}
                 className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
               >
                 View Details
