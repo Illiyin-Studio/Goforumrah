@@ -77,7 +77,7 @@ const BookingHotelDetails = (props) => {
         // setHotelPoliciesData(data);
         console.log('tour layout : ', data);
 
-        if (data?.status >= 2) {
+        if (data[0]?.status !== 5 && data[0]?.status !== 2 ) {
           setIsStatusCompleted(true);
         }
         setTourLoading(false);
@@ -132,7 +132,7 @@ const BookingHotelDetails = (props) => {
                 <TourDetail personalAndTourData={personalAndTourData} />
               </>
             )}
-            {!isStatusCompleted && <TourManage idTourBooking={id_tour_booking} personalAndTourData={personalAndTourData} />}
+             <TourManage idTourBooking={id_tour_booking} personalAndTourData={personalAndTourData} />
             <TourHelp />
           </div>
         </div>
@@ -521,7 +521,7 @@ const TourManage = (props: idTourBookingProps & personalAndTourDataProps) => {
             <p>Reschedule</p>
             <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
           </Link>
-          <Link href={`/user/booking/hotel/cancellation?id_booking=${props?.idTourBooking}`} className="cancelation__flight-manage cancelation__flight-manage--cancel">
+          <Link href={`/user/booking/tour-package/cancellation?id_booking=${props?.idTourBooking}`} className="cancelation__flight-manage cancelation__flight-manage--cancel">
             <SVGIcon src={Icons.Cancel} width={24} height={24} />
             <p>Cancel booking</p>
             <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
