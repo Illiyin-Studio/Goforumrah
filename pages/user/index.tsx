@@ -23,6 +23,7 @@ const MyBooking = () => {
   const [carBookings, setCarBookings] = useState<any[]>([]);
   const [tourBookings, setTourBookings] = useState<any[]>([]);
   const bookingStatus = ["Payment Needed", "Credit Card Not Verified", "Confirmed", "Rejected", "Cancelled", "Check In", "Check Out"];
+  const tourStatus = ["Payment Needed", "Credit Card Not Verified", "Confirmed", "Rejected", "Cancelled", "Completed", "Check Out"];
 
   const [selectedFilter, setSelectedFilter] = useState("Filter");
   const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false);
@@ -269,7 +270,7 @@ const MyBooking = () => {
       image: item?.photos[0]?.photo || Images.Placeholder,
       orderId: item?.id_tour_booking,
       name: { name: `${item?.tour_package.package_name} `  },
-      status: bookingStatus[item?.status],
+      status: tourStatus[item?.status],
       tenant: item?.car_company?.name,
       tenantImage: item.photo,
       location: `${item?.tour_package?.address}`,
@@ -609,7 +610,7 @@ const MyBooking = () => {
                       image={item?.photos[0]?.photo || Images.Placeholder}
                       orderId={item?.id_tour_booking}
                       name={{ name: `${item?.tour_package.package_name}` }}
-                      status={bookingStatus[item?.status]}
+                      status={tourStatus[item?.status]}
                       location={`${item?.tour_package?.address}`}
                       tenant={item?.car_company?.name}
                       tenantImage={item?.car_company?.profile_icon}
