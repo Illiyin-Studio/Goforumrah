@@ -202,7 +202,7 @@ const SearchBookTransfer = () => {
                 <LoadingOverlay />
               ) : data && data.length ? (
                 data.map(({ id_car_business_fleet, car_brand, edition, address_line, price, quantity, transmission, fuel_type, checkInDate, checkOutDate, pickupTime, dropOffTime, car_photo_thumbnail, spec_name, spec_total }, index) => (
-                  <CarTransferCard key={index} image={car_photo_thumbnail || carListImage.src} name={`${car_brand} ${edition}`} location={address_line} price={`$${price}`} linkURL={`/car/detail?id=${id_car_business_fleet}&checkin=${checkInDate} ${pickupTime}&checkout=${checkOutDate} ${dropOffTime}`}
+                  <CarTransferCard key={index} image={car_photo_thumbnail || carListImage.src} name={`${car_brand} ${edition}`} location={address_line} price={`${price}`} linkURL={`/car/detail?id=${id_car_business_fleet}&checkin=${checkInDate} ${pickupTime}&checkout=${checkOutDate} ${dropOffTime}`}
                     seats={quantity} transmission={transmission} fuelType={fuel_type} />
                 ))
               ) : (

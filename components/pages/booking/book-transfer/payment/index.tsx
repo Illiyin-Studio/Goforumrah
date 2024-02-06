@@ -9,6 +9,7 @@ import { RFHDate, RFHInput, RFHSelect } from '@/components/forms/fields'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/router'
 import LoadingOverlay from '@/components/loadingOverlay/index'
+import { UseCurrencyConverter } from '@/components/convertCurrency'
 
 interface IProps {
   handleNextStep?: () => void
@@ -313,13 +314,14 @@ const FooterSection = (props) => {
   const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'customer'
   const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'customer')
 
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
   return (
     <div className="booking-hotel__card">
       <div className="booking-hotel__footer">
         <div className="booking-hotel__footer-total">
           <p>Total :</p>
           <div className="booking-hotel__footer-price">
-            <h5>$ {objDataCarBooking?.total_price}</h5>
+            <h5>{currencySymbol} {changePrice(String( objDataCarBooking?.total_price))}</h5>
             <a href="#" className="booking-hotel__footer-details">See pricing details</a>
           </div>
         </div>        

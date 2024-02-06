@@ -1,9 +1,10 @@
-import React, { useState } from 'react'
+import React, { useState , useEffect} from 'react'
 import { Icons, Images } from '@/types/enums'
 import SVGIcon from '@/components/elements/icons'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import Link from 'next/link'
 import kingAbdulazizAirport from '@/assets/images/king_abdulaziz_international_airport.png'
+import { UseCurrencyConverter } from "@/components/convertCurrency"
 
 interface IProps {
   data?: any
@@ -52,6 +53,7 @@ const CarBookingSummary = (props : IProps) => {
     return formattedTime;
   }
 
+  const { changePrice, currencySymbol } = UseCurrencyConverter();  
   return (
     <div className="booking-transfer__summary-details">
       <p className="booking-transfer__summary-details-title">Starts from</p>
@@ -84,7 +86,7 @@ const CarBookingSummary = (props : IProps) => {
       <div className="booking-transfer__summary-price">
         <p className="booking-transfer__summary-price-title">Total</p>
         <div className="booking-transfer__summary-price-column">
-          <h5>$ {data?.book_details?.total_price || data?.total_price}</h5>
+          <h5>{currencySymbol} {changePrice(String(data?.book_details?.total_price || data?.total_price))}</h5>
           <Link href="#" className="booking-transfer__summary-price-link">See pricing details</Link>
         </div>
       </div>      
