@@ -33,8 +33,8 @@ const AddFleet = () => {
       total_car: ''
    })
    const [carModel, setCarModel] = useState<any>([])
+   const [filteredCarModel, setFilteredCarModel] = useState<any>([])
    // console.log('carModel: ', carModel);
-
 
    const id_car_business = (status === 'authenticated' || session) ? Number(session.user.id) : null
    const inputFileRef = useRef(null);
@@ -71,6 +71,20 @@ const AddFleet = () => {
          console.log('Error: ', error);
       }
    }, [formData.car_brand])
+
+   //filter same car model name
+   useEffect(() => {
+      if (!carModel) return
+
+      const filteredCarModel = carModel.filter((car, index, self) =>
+         index === self.findIndex((t) => (
+            t.Model === car.Model
+         ))
+      )
+
+      setFilteredCarModel(filteredCarModel)
+   }, [carModel])
+   
 
    //Photo Functionality
 
@@ -383,7 +397,7 @@ const AddFleet = () => {
                               >
                                  {/** value from  car models*/}
                                  <option value="" >-- Select Model --</option>
-                                 {carModel?.map((model, index) => (
+                                 {filteredCarModel?.map((model, index) => (
                                     <option key={index} value={model?.Model}>{model?.Model}</option>
                                  ))}
                               </select>

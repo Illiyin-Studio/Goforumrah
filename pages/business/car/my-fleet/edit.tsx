@@ -25,6 +25,7 @@ const EditFleet = () => {
    const [isEditing, setIsEditing] = useState(false);
    const [photosToDelete, setPhotosToDelete] = useState<any>([]);
    const [carModel, setCarModel] = useState<any>([])
+   const [filteredCarModel, setFilteredCarModel] = useState<any>([])
    const [formData, setFormData] = useState<any>({
       fuel_type: '',
       car_brand: '',
@@ -69,6 +70,19 @@ const EditFleet = () => {
          console.log('Error: ', error);
       }
    }, [formData.car_brand])
+
+   //filter same car model name
+   useEffect(() => {
+      if (!carModel) return
+
+      const filteredCarModel = carModel.filter((car, index, self) =>
+         index === self.findIndex((t) => (
+            t.Model === car.Model
+         ))
+      )
+
+      setFilteredCarModel(filteredCarModel)
+   }, [carModel])
 
 
    //Photo Functionalities
@@ -436,7 +450,7 @@ const EditFleet = () => {
                                  className="form-select goform-select goform-select-white" aria-label="star rating select"
                               >
                                  <option value="" >-- Select Model --</option>
-                                 {carModel?.map((model, index) => (
+                                 {filteredCarModel?.map((model, index) => (
                                     <option key={index} value={model?.Model}>{model?.Model}</option>
                                  ))}
                               </select>
