@@ -3,6 +3,7 @@ import { Icons, Images } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
 import moment from 'moment'
+import Link from "next/link"
 import { useReactToPrint } from 'react-to-print'
 
 
@@ -17,6 +18,7 @@ const BookingConfirmation = (props: IProps) => {
 
   //Convert the array to an object using destructuring
   const objBookingData = bookingDetailData[0] || []; // Default to an empty array if data is falsy
+  console.log(objBookingData)
 
   const date = moment(objBookingData?.start_date).format('ddd, DD MMM YYYY')
   console.log(date);
@@ -71,7 +73,7 @@ const BookingConfirmation = (props: IProps) => {
             </div>
           </div>
           <div className="booking-tour__confirmation-top-buttons">
-            <button className="btn btn-lg btn-outline-success">See detail order</button>
+            <Link className="btn btn-lg btn-outline-success" href={`/user/booking/tour-package/${objBookingData?.id_tour_booking}`}>See detail order</Link>
             <button className="btn btn-lg btn-success" onClick={handlePrint}>
               <SVGIcon src={Icons.Printer} width={20} height={20} />
               Print Confirmation</button>

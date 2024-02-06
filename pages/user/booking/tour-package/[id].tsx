@@ -154,7 +154,7 @@ const Utterance = (props: UtteranceProps & personalAndTourDataProps) => {
   const personalData = props.personalAndTourData?.personalData;
   const tourData = props.personalAndTourData?.tourData;
 
-  const statusReservationValue = ['Need to fill out the payment form', 'Waiting Payment Verification', 'Confirmed', 'Rejected by admin', 'Cancelled', 'Checked In', 'Checked Out', 'Completed'];
+  const statusReservationValue = ['Need to fill out the payment form', 'Waiting Payment Verification', 'Confirmed', 'Rejected by admin', 'Cancelled', 'Completed', 'Checked In', 'Checked Out'];
 
   const statusIndex = tourData[0]?.status || 0; // Default to 0 if status is not available
   const statusMessage = statusReservationValue[statusIndex];
