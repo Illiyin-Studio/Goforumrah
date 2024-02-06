@@ -64,44 +64,44 @@ const ChangeLanguageModal = () => {
     //     };
     // }, []);
 
-    function changeLanguage(languageCode: string) {
-        let selectField = document.querySelector(".goog-te-combo") as HTMLSelectElement;
+    // function changeLanguage(languageCode: string) {
+    //     let selectField = document.querySelector(".goog-te-combo") as HTMLSelectElement;
 
-        // country code references
-        //https://www.nationsonline.org/oneworld/country_code_list.htm 
+    //     // country code references
+    //     //https://www.nationsonline.org/oneworld/country_code_list.htm 
 
-        if (selectField) {
-            selectField.value = languageCode;
-            selectField.dispatchEvent(new Event("change"));
-        }
-    }
+    //     if (selectField) {
+    //         selectField.value = languageCode;
+    //         selectField.dispatchEvent(new Event("change"));
+    //     }
+    // }
 
-    const hideGoogleTranslate = () => {
-        const googleTranslate = document.querySelector("#google_translate_element") as HTMLDivElement;
-        if (googleTranslate) {
-            googleTranslate.style.opacity = "0";
-        } else {
-            console.log("Google translate element not found");
-        }
-    };
+    // const hideGoogleTranslate = () => {
+    //     const googleTranslate = document.querySelector("#google_translate_element") as HTMLDivElement;
+    //     if (googleTranslate) {
+    //         googleTranslate.style.opacity = "0";
+    //     } else {
+    //         console.log("Google translate element not found");
+    //     }
+    // };
 
-    useEffect(() => {
-        loadGoogleTranslateScript();
-        window.googleTranslateElementInit = googleTranslateElementInit;
+    // useEffect(() => {
+    //     loadGoogleTranslateScript();
+    //     window.googleTranslateElementInit = googleTranslateElementInit;
 
-        const handleModalOpen = () => {
-            const scriptElement = document.querySelector("script[src*='//translate.google.com']");
-            if (scriptElement) {
-                scriptElement.remove();
-            }
-        };
+    //     const handleModalOpen = () => {
+    //         const scriptElement = document.querySelector("script[src*='//translate.google.com']");
+    //         if (scriptElement) {
+    //             scriptElement.remove();
+    //         }
+    //     };
 
-        handleModalOpen();
+    //     handleModalOpen();
 
-        return () => {
-            hideGoogleTranslate();
-        };
-    }, []);
+    //     return () => {
+    //         hideGoogleTranslate();
+    //     };
+    // }, []);
 
 
     return (
@@ -116,7 +116,7 @@ const ChangeLanguageModal = () => {
                     <div className="modal-body text-dark">
                         <div className="change-language">
                             <div className="change-language__box">
-                                <div className="change-language__item flex-start" onClick={() => changeLanguage("id")} data-bs-dismiss="modal" aria-label="Close">
+                                <div className="change-language__item flex-start"   data-bs-dismiss="modal" aria-label="Close">
                                     <div className="change-language__item-image">
                                         <SVGIcon src={Icons.IDFlag} height={24} width={24} />
                                     </div>
@@ -124,7 +124,7 @@ const ChangeLanguageModal = () => {
                                         Indonesia
                                     </p>
                                 </div>
-                                <div className="change-language__item flex-start" onClick={() => changeLanguage("en")} data-bs-dismiss="modal" aria-label="Close">
+                                <div className="change-language__item flex-start"   data-bs-dismiss="modal" aria-label="Close">
                                     <div className="change-language__item-image">
                                         <SVGIcon src={Icons.USFlag} height={24} width={24} />
                                     </div>
@@ -132,7 +132,7 @@ const ChangeLanguageModal = () => {
                                         English(US)
                                     </p>
                                 </div>
-                                <div className="change-language__item flex-start" onClick={() => changeLanguage("ar")} data-bs-dismiss="modal" aria-label="Close">
+                                <div className="change-language__item flex-start"   data-bs-dismiss="modal" aria-label="Close">
                                     <div className="change-language__item-image">
                                         <SVGIcon src={Icons.SAFlag} height={24} width={24} />
                                     </div>
@@ -140,7 +140,7 @@ const ChangeLanguageModal = () => {
                                         Arabic
                                     </p>
                                 </div>
-                                <div className="change-language__item flex-start" onClick={() => changeLanguage("ru")} data-bs-dismiss="modal" aria-label="Close">
+                                <div className="change-language__item flex-start"  data-bs-dismiss="modal" aria-label="Close">
                                     <div className="change-language__item-image">
                                         <SVGIcon src={Icons.RUFlag} height={24} width={24} />
                                     </div>
