@@ -29,6 +29,9 @@ export default function PartnerHotel() {
   const [totalPages, setTotalPages] = useState({});
   const itemsPerPage = 10;
 
+  const startIndex = (currentPage - 1) * itemsPerPage;
+
+
   useEffect(() => {
     fetchData(currentPage);
   }, [currentPage, filter, search]);
@@ -92,8 +95,8 @@ export default function PartnerHotel() {
           ),
         ]);
 
-      // console.log(`dataAll: `, dataAll.data.data)
-      // console.log(`dataOnGoing: `, dataOnGoing.data.data)
+      console.log(`dataAll: `, dataAll.data.data)
+      console.log(`dataOnGoing: `, dataOnGoing.data.data)
 
       const updatedTabs = {
         "All": dataAll.data.data,
@@ -274,7 +277,7 @@ export default function PartnerHotel() {
                         tabs[selectedTab].map((tourItem, index) => (
                           <PartnerList
                             {...tourItem}
-                            no={index + 1}
+                            no={startIndex + index + 1}
                             key={index}
                           />
                         ))}
@@ -428,15 +431,6 @@ const PartnerSummary = () => {
           </div>
         </div>
       </div>
-
-      <div className="admin-partner__summary">
-        <Link
-          href="/admin/booking/package-form"
-          className="btn btn-sm btn-outline-success"
-        >
-          Add New Package
-        </Link>
-      </div>
     </div>
   );
 };
@@ -451,6 +445,7 @@ interface PartnerListProps {
   start_date: string;
   status: number;
   linkURL: string;
+  no: number;
 }
 const PartnerList = (props: PartnerListProps) => {
   const {
@@ -462,13 +457,14 @@ const PartnerList = (props: PartnerListProps) => {
     type_plan,
     start_date,
     status,
+    no,
     linkURL,
   } = props;
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false);
 
   return (
     <tr className="admin-partner__table-list">
-      <td>{id_tour_booking}</td>
+      <td>{no}</td>
       <td>{fullname}</td>
       <td>{package_name}</td>
       <td>
@@ -513,7 +509,7 @@ const PartnerList = (props: PartnerListProps) => {
           </div>
         )}
         {status === 3 && (
-          <div className="admin-partner__table-status admin-partner__table-status--canceled">
+          <div className="admin-partner__table-status admin-partner__table-status--waiting">
             Rejected
           </div>
         )}
@@ -544,7 +540,7 @@ const PartnerList = (props: PartnerListProps) => {
           >
             <div className="custom-dropdown-menu__options">
               <Link
-                href="#"
+                href={`/admin/booking/tour-booking/detail/?id=${id_tour_booking}`}
                 className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
               >
                 View Details

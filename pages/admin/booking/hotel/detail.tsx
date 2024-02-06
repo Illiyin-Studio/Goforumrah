@@ -13,6 +13,7 @@ import { callAPI } from "@/lib/axiosHelper";
 import { useRouter } from "next/router";
 import moment from "moment";
 import { string } from "yup";
+import LoadingOverlay from "@/components/loadingOverlay";
 
 export default function BookingHotelDetails() {
   const [isComplete, setIsComplete] = useState<boolean>(false);
@@ -26,23 +27,32 @@ export default function BookingHotelDetails() {
     hotel_business: {},
   });
 
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
   const router = useRouter();
   const id_booking = router.query.id;
 
   useEffect(() => {
     const getDataDetail = async () => {
       try {
-        const { ok, error, data } = await callAPI(
-          "/admin-hotel-booking/show",
+        // Call API to get booking details
+        const bookingDetailsResponse = await callAPI(
+          `/admin-hotel-booking/show`,
           "POST",
           { id_hotel_booking: id_booking },
           true
         );
-        if (error) {
-          console.log(error);
+
+        if (bookingDetailsResponse.error) {
+          console.error(bookingDetailsResponse.error);
+          return;
         }
-        if (ok && data) {
+
+        if (bookingDetailsResponse.ok && bookingDetailsResponse.data) {
+          const data = bookingDetailsResponse.data;
           setBookingDetail(data);
+
+          // Update status based on booking details
           if (data.booking_details.status === 6) {
             setIsComplete(true);
           } else if (data.booking_details.status === 5) {
@@ -50,9 +60,27 @@ export default function BookingHotelDetails() {
           } else if (data.booking_details.status === 4) {
             setIsCanceled(true);
           }
+
+          // Call API to get reservation status
+          const reservationStatusResponse = await callAPI(
+            `/hotel-booking/detail`, 
+            "POST",
+            { id_hotel_booking: id_booking },
+            true
+          );
+
+          if (reservationStatusResponse.ok && reservationStatusResponse.data) {
+            const reservationStatus = reservationStatusResponse.data.reservation_status;
+
+            if (reservationStatus === 2) {
+              setIsComplete(true);
+            }
+          }
         }
       } catch (error) {
-        console.log("Error Fetching Data");
+        console.error("Error Fetching Data", error);
+      } finally {
+        setIsLoading(false); 
       }
     };
 
@@ -60,6 +88,7 @@ export default function BookingHotelDetails() {
       getDataDetail();
     }
   }, [id_booking]);
+
 
   const { booking_details, booking_customer, hotel_business } = bookingDetail;
   const { id_hotel_booking } = booking_details;
@@ -125,6 +154,10 @@ export default function BookingHotelDetails() {
         }}
       />
       <PopupNote note={booking_details?.note} />
+      {isLoading && (               
+       <LoadingOverlay />
+                          
+       )}
     </Layout>
   );
 }
@@ -160,6 +193,27 @@ const HotelBookingDetails = (props) => {
   const timeCheckout = dateCheckoutObj.format("HH:mm");
 
   const duration = moment(checkout).diff(moment(checkin), "days");
+  const formatStayDuration = (checkin, checkout) => {
+    const checkinDate = new Date(checkin);
+    const checkoutDate = new Date(checkout);
+  
+    const nights = Math.ceil((checkoutDate.getTime() - checkinDate.getTime()) / (1000 * 60 * 60 * 24));
+  
+    const isCheckoutAfterNoon = checkoutDate.getHours() >= 12;
+    const isCheckinBeforeNoon = checkinDate.getHours() < 12;
+  
+    const days = nights + (isCheckinBeforeNoon ? 1 : 0);
+  
+    if (days === 1 && isCheckoutAfterNoon) {
+      return '1 day 1 night';
+    } else if (days === 1 && !isCheckoutAfterNoon) {
+      return '1 night';
+    } else if (nights === 1 && isCheckinBeforeNoon) {
+      return '1 day';
+    } else {
+      return `${days} days ${nights} nights`;
+    }
+  };  
   console.log("bookingDetails:", bookingDetails);
 
   return (
@@ -197,7 +251,7 @@ const HotelBookingDetails = (props) => {
                 <div className="admin-booking-hotel-details__content-top-desc-info">
                   <SVGIcon src={Icons.Sun} width={20} height={20} />
                   <p className="admin-booking-hotel-details__content-top-desc-info">
-                    {duration} Day
+                    {formatStayDuration(checkin, checkout)}
                   </p>
                 </div>
               </div>

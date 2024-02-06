@@ -21,13 +21,14 @@ const MyBooking = () => {
   const [mystiflyBookingIDs, setMystiflyBookingIDs] = useState<string[]>([]);
   const [hotelBookings, setHotelBookings] = useState<any[]>([]);
   const [carBookings, setCarBookings] = useState<any[]>([]);
+  const [tourBookings, setTourBookings] = useState<any[]>([]);
   const bookingStatus = ["Payment Needed", "Credit Card Not Verified", "Confirmed", "Rejected", "Cancelled", "Check In", "Check Out"];
 
   const [selectedFilter, setSelectedFilter] = useState("Filter");
   const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false);
   const [selectedSort, setSelectedSort] = useState(1);
+  const [tourSort, setTourSort] = useState("DESC");
   const [showSortDropdown, setShowSortDropdown] = useState<boolean>(false);
-
 
   useEffect(() => {
     if (!mystiflyBookingIDs.length) return;
@@ -137,6 +138,27 @@ const MyBooking = () => {
             reject(error);
           }
         }),
+        new Promise(async (resolve, reject) => {
+          try {
+            const { ok, data, error } = await callAPI(
+              "/tour-package/show-booking",
+              "POST",
+              { id_customer: session.user.id, sort: tourSort },
+              true
+            );
+
+            if (ok && data) {
+              setTourBookings(data);
+            }
+
+            // TODO: Add an error exception when the data isn't retrieved or error occurred
+            console.error(error)
+
+            resolve(true);
+          } catch (error) {
+            reject(error);
+          }
+        }),
       ]);
 
       setLoading(false);
@@ -148,9 +170,19 @@ const MyBooking = () => {
     setShowFilterDropdown(false);
   };
 
-  const handleSelectedSort = (selectedSort) => {
+  const handleSelectedSort = (selectedSort,tourSort) => {
     setSelectedSort(selectedSort);
+    setTourSort(tourSort);
     setShowSortDropdown(false);
+  };
+
+  //Function to count hotel duration diff between checkin and checkout fix for 0 day
+  const countHotelDuration = (checkin, checkout) => {
+    const checkinDate = moment(checkin);
+    const checkoutDate = moment(checkout);
+    const duration = checkoutDate.diff(checkinDate, "days");
+    const durationText = `${duration < 1 ? 1 : duration} ${duration === 0 ? ' day' : ' days'}`
+    return durationText;
   };
 
 
@@ -207,10 +239,7 @@ const MyBooking = () => {
       desc: {
         date: moment(item?.checkin).format("ddd, DD MMM YYYY"),
         people: `${1} Guest`,
-        duration: `${moment(item?.checkout).diff(
-          moment(item?.checkin),
-          "days"
-        )} day`,
+        duration: `${countHotelDuration(item?.checkin, item?.checkout)}`,
       },
       linkURL: `/user/booking/hotel/${item?.id_hotel_booking}`,
     })),
@@ -234,6 +263,26 @@ const MyBooking = () => {
       },
       linkURL: `/user/booking/book-transfer/${item?.id_car_booking}`,
     })),
+    ...tourBookings.map((item) => ({
+      type: Services.TourPackage,
+      created_at: item?.created_at,
+      image: item?.photos[0]?.photo || Images.Placeholder,
+      orderId: item?.id_tour_booking,
+      name: { name: `${item?.tour_package.package_name} `  },
+      status: bookingStatus[item?.status],
+      tenant: item?.car_company?.name,
+      tenantImage: item.photo,
+      location: `${item?.tour_package?.address}`,
+      id_booking: item?.id_tour_booking,
+      desc: {
+        date: moment(item?.pickup_date_time).format(
+          "ddd, DD MMM YYYY"
+        ),
+        ticket: `${item?.number_of_tickets} Ticket`,
+        duration: `${item?.tour_plan?.total_day} day`,
+      },
+      linkURL: `/user/booking/book-transfer/${item?.id_tour_booking}`,
+    })),
   ];
 
   // Sort the combined array by unified created_at and selectedSort
@@ -244,7 +293,6 @@ const MyBooking = () => {
     // Use selectedSort instead of sortOrder
     return (selectedSort === 1 ? 1 : -1) * (dateB.getTime() - dateA.getTime());
   });
-
   return (
     <Layout>
       <Navbar showCurrency={true} />
@@ -255,6 +303,7 @@ const MyBooking = () => {
           </div>
         ) : !mystiflyBookings.length &&
           !hotelBookings.length &&
+          !tourBookings.length &&
           !carBookings.length ? (
           <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">
             You don't have any active booking.
@@ -266,6 +315,7 @@ const MyBooking = () => {
                 {selectedFilter === "Filter" &&
                   `Showing ${(mystiflyBookings?.length || 0) +
                   (hotelBookings?.length || 0) +
+                  (tourBookings?.length || 0) +
                   (carBookings?.length || 0)
                   } data from bookings`
                 }
@@ -276,6 +326,8 @@ const MyBooking = () => {
                   `Showing ${hotelBookings.length} data from hotel bookings`}
                 {selectedFilter === "Car" &&
                   `Showing ${carBookings.length} data from car bookings`}
+                {selectedFilter === "Tour" &&
+                  `Showing ${tourBookings.length} data from tour bookings`}
               </div>
               <div className="d-flex flex-row align-items-center">
                 <div className="pe-2">
@@ -323,6 +375,13 @@ const MyBooking = () => {
                         >
                           Car
                         </Link>
+                        <Link
+                          href={"#"}
+                          onClick={() => handleSelectedFilter("Tour")}
+                          className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                        >
+                          Tour
+                        </Link>
                       </div>
                     </DropdownMenu>
                   </div>
@@ -352,14 +411,14 @@ const MyBooking = () => {
                       <div className="custom-dropdown-menu__options">
                         <Link
                           href={"#"}
-                          onClick={() => handleSelectedSort(1)}
+                          onClick={() => handleSelectedSort(1,"DESC")}
                           className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
                         >
                           Newest
                         </Link>
                         <Link
                           href={"#"}
-                          onClick={() => handleSelectedSort(2)}
+                          onClick={() => handleSelectedSort(2,"ASC")}
                           className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
                         >
                           Oldest
@@ -412,6 +471,23 @@ const MyBooking = () => {
                         name={booking.name}
                         status={booking.status}
                         tenant={booking.tenant}
+                        tenantImage={booking.tenantImage}
+                        desc={booking.desc}
+                        linkURL={booking.linkURL}
+                      />
+                    ))
+                    ||
+                    (booking.type === Services.TourPackage && (
+                      <ManageCard
+                        key={index}
+                        type={Services.TourPackage}
+                        id_booking={booking.id_booking}
+                        image={booking.image}
+                        orderId={booking.orderId}
+                        name={booking.name}
+                        status={booking.status}
+                        tenant={booking.tenant}
+                        location={booking.location}
                         tenantImage={booking.tenantImage}
                         desc={booking.desc}
                         linkURL={booking.linkURL}
@@ -499,10 +575,7 @@ const MyBooking = () => {
                           "ddd, DD MMM YYYY"
                         ),
                         people: `${1} Guest`,
-                        duration: `${moment(item?.checkout).diff(
-                          moment(item?.checkin),
-                          "days"
-                        )} day`,
+                        duration: `${countHotelDuration(item?.checkin, item?.checkout)}`,
                       }}
                       linkURL="#"
                     />
@@ -525,6 +598,28 @@ const MyBooking = () => {
                         ),
                         vehicle: `${1} Car`,
                         duration: `${item?.total_day_for_rent} day`,
+                      }}
+                      linkURL="#"
+                    />
+                  ))}
+                  {selectedFilter === "Tour" && !!tourBookings.length && tourBookings.map((item, index) => (
+                    <ManageCard
+                      key={index}
+                      type={Services.TourPackage}
+                      image={item?.photos[0]?.photo || Images.Placeholder}
+                      orderId={item?.id_tour_booking}
+                      name={{ name: `${item?.tour_package.package_name}` }}
+                      status={bookingStatus[item?.status]}
+                      location={`${item?.tour_package?.address}`}
+                      tenant={item?.car_company?.name}
+                      tenantImage={item?.car_company?.profile_icon}
+                      id_booking={item?.id_tour_booking}
+                      desc={{
+                        date: moment(item?.pickup_date_time).format(
+                          "ddd, DD MMM YYYY"
+                        ),
+                        ticket: `${item?.number_of_tickets} ticket`,
+                        duration: `${item?.tour_plan?.total_day} day`,
                       }}
                       linkURL="#"
                     />

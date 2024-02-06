@@ -43,7 +43,7 @@ export async function getServerSideProps(context) {
     if(data.status !== 0){
       return {
         redirect: {
-          destination: `/booking/hotel/${data?.id_hotel}/${data?.id_hotel_booking}/complete`,
+          destination: `/booking/hotel/${idHotel}/${idHotelBooking}/complete`,
           permanent: false,
         },
       };

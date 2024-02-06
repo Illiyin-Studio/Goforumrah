@@ -15,9 +15,9 @@ import { callAPI } from '@/lib/axiosHelper'
 import LoadingOverlay from "@/components/loadingOverlay"
 
 
-export default function PartnerCarAllocation()  {  
+export default function PartnerCarAllocation() {
   const router = useRouter()
-  const {id : id_car_business } = router.query;
+  const { id: id_car_business } = router.query;
 
   //Retrive Data from API
   const [carAllocationData, setCarAllocationData] = useState(null);
@@ -72,47 +72,47 @@ export default function PartnerCarAllocation()  {
   const handleNextMonth = () => {
     // Increment the month
     const newMonth = month + 1;
-  
+
     // Check if we need to increment the year
     const newYear = newMonth > 11 ? year + 1 : year;
-  
+
     // Calculate the new month index (0-11)
     const newMonthIndex = newMonth % 12;
-  
+
     // Update the state variables
     setDaysAndDates(generateDaysAndDates(newMonthIndex));
     setMonth(newMonthIndex);
     setYear(newYear);
-  
+
     // Update the formatedDay and formattedDate
     const newFormatedDay = days[new Date(newYear, newMonthIndex, 1).getDay()] + ', ' + shortenedMoths[newMonthIndex] + ' ' + newYear;
     const newFormattedDate = `${newYear}-${String(newMonthIndex + 1).padStart(2, '0')}-01`;
     setFormatedDay(newFormatedDay);
     setFormattedDate(newFormattedDate);
   };
-  
+
   const handlePreviousMonth = () => {
     // Decrement the month
     const newMonth = month - 1;
-  
+
     // Check if we need to decrement the year
     const newYear = newMonth < 0 ? year - 1 : year;
-  
+
     // Calculate the new month index (0-11)
     const newMonthIndex = newMonth < 0 ? 11 : newMonth;
-  
+
     // Update the state variables
     setDaysAndDates(generateDaysAndDates(newMonthIndex));
     setMonth(newMonthIndex);
     setYear(newYear);
-  
+
     // Update the formatedDay and formattedDate
     const newFormatedDay = days[new Date(newYear, newMonthIndex, 1).getDay()] + ', ' + shortenedMoths[newMonthIndex] + ' ' + newYear;
     const newFormattedDate = `${newYear}-${String(newMonthIndex + 1).padStart(2, '0')}-01`;
     setFormatedDay(newFormatedDay);
     setFormattedDate(newFormattedDate);
   };
-  
+
   function generateDaysAndDates(month) {
     const daysInMonth = new Date(new Date().getFullYear(), month + 1, 0).getDate();
 
@@ -187,7 +187,7 @@ export default function PartnerCarAllocation()  {
 
   const fetchCarAllocation = async () => {
     try {
-      const { status, data, ok, error } = await callAPI('/car-business-allocation/show', 'POST', { id_car_business: id_car_business, date : formattedDate }, true);
+      const { status, data, ok, error } = await callAPI('/car-business-allocation/show', 'POST', { id_car_business: id_car_business, date: formattedDate }, true);
       setCarAllocationData(data);
       setCarAllocationLoading(false);
     } catch (error) {
@@ -198,7 +198,7 @@ export default function PartnerCarAllocation()  {
 
   const fetchCarAllocationFleet = async () => {
     try {
-      const { status, data, ok, error } = await callAPI('/car-business-allocation/show-for-edit', 'POST', { id_car_business_fleet: carAllocationFleetID, date : formattedDate }, true);
+      const { status, data, ok, error } = await callAPI('/car-business-allocation/show-for-edit', 'POST', { id_car_business_fleet: carAllocationFleetID, date: formattedDate }, true);
       setCarAllocationFleetDetail(data);
       setFormData({
         ...formData,
@@ -263,14 +263,14 @@ export default function PartnerCarAllocation()  {
     return <div>Error Fetching Data</div>;
   }
 
-  console.log("carAllocationData : ",carAllocationData)
-  console.log("formData : ",formData)
+  console.log("carAllocationData : ", carAllocationData)
+  console.log("formData : ", formData)
   return (
-    <Layout>      
+    <Layout>
       <AdminLayout pageTitle="Allocation" enableBack={true}>
-        <div className="admin-partner__detail">      
+        <div className="admin-partner__detail">
           <div className="container">
-            <div className="admin-partner__car-edit">   
+            <div className="admin-partner__car-edit">
               <div className="admin-partner__allocation admin-partner__allocation-option">
                 <div className="admin-partner__allocation-option__left">
                   <div className="admin-partner__allocation-option__left-select">
@@ -280,7 +280,7 @@ export default function PartnerCarAllocation()  {
                       <option value="region1">Region 1</option>
                       <option value="region2">Region 2</option>
                     </select>
-                  </div>        
+                  </div>
                   <div className="admin-partner__allocation-option__left-checkbox form-check">
                     <input type="checkbox" name="hideInactiveVehicle" id="hideInactiveVehicle" className="form-check-input" defaultChecked />
                     <label htmlFor="hideInactiveVehicle">Hide inactive vehicles</label>
@@ -289,18 +289,18 @@ export default function PartnerCarAllocation()  {
                 <div className="admin-partner__allocation-option__calendar">
                   <div className="admin-partner__allocation-option__calendar-navigation">
                     <button className="admin-partner__allocation-option__calendar-button" onClick={handlePreviousMonth}>
-                      <SVGIcon src={Icons.ArrowLeft} className="admin-partner__detail-header-back--icon" width={20} height={20}/>
+                      <SVGIcon src={Icons.ArrowLeft} className="admin-partner__detail-header-back--icon" width={20} height={20} />
                       {months[newMonthBefore]}
                     </button>
                     <p className="admin-partner__allocation-option__calendar-title">{months[month]} {year}</p>
                     <button className="admin-partner__allocation-option__calendar-button" onClick={handleNextMonth}>
                       {months[newMonthAfter]}
-                      <SVGIcon src={Icons.ArrowRight} className="admin-partner__detail-header-back--icon" width={20} height={20}/>
+                      <SVGIcon src={Icons.ArrowRight} className="admin-partner__detail-header-back--icon" width={20} height={20} />
                     </button>
                   </div>
                   <div className="admin-partner__allocation-option__scroll">
                     <div className="admin-partner__allocation-option__list">
-                      {daysAndDates.map((item, index) => (      
+                      {daysAndDates.map((item, index) => (
                         <div className="admin-partner__allocation-option__list-item" key={index}>
                           <p className="admin-partner__allocation-option__list-item--label">{item.day}</p>
                           <p className="admin-partner__allocation-option__list-item--date">{item.date.getDate()}</p>
@@ -312,36 +312,36 @@ export default function PartnerCarAllocation()  {
               </div>
               <div className="admin-partner__allocation admin-partner__allocation-list">
                 {carAllocationData?.map((item, index) => (
-                <div key={index} className="admin-partner__allocation-list__car">
-                  <div className="admin-partner__allocation-list__car-info">
-                    <BlurPlaceholderImage src={carImagery1} className="admin-partner__allocation-list__car-image" alt="Trending City" width={56} height={56} />
-                    <div className="admin-partner__allocation-list__car-detail">
-                      <p className="admin-partner__allocation-list__car-merk">{item?.car_brand} {item?.model} {item?.edition}</p>
-                      <div>
-                        <button type='button' className='allocation-car__button-edit car-dashboard__content-button car-dashboard__content-button--green' data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight" onClick={() => { setCarAllocationFleetID(item?.id_car_business_fleet); console.log("Clicked! Fleet ID:", item?.id_car_business_fleet); }}>
-                          Edit
-                        </button>
+                  <div key={index} className="admin-partner__allocation-list__car">
+                    <div className="admin-partner__allocation-list__car-info">
+                      <BlurPlaceholderImage src={carImagery1} className="admin-partner__allocation-list__car-image" alt="Trending City" width={56} height={56} />
+                      <div className="admin-partner__allocation-list__car-detail">
+                        <p className="admin-partner__allocation-list__car-merk">{item?.car_brand} {item?.model} {item?.edition}</p>
+                        <div>
+                          <button type='button' className='allocation-car__button-edit car-dashboard__content-button car-dashboard__content-button--green' data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight" onClick={() => { setCarAllocationFleetID(item?.id_car_business_fleet); console.log("Clicked! Fleet ID:", item?.id_car_business_fleet); }}>
+                            Edit
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="admin-partner__allocation-list__car-scroll">
+                      <div className="admin-partner__allocation-list__car-operating">
+                        {item?.allocation.map((item, index) => (
+                          <p key={index} className="admin-partner__allocation-list__car-amount">{item?.total_car ? item?.total_car : 0}</p>
+                        ))}
                       </div>
                     </div>
                   </div>
-                  <div className="admin-partner__allocation-list__car-scroll">
-                    <div className="admin-partner__allocation-list__car-operating">
-                      {item?.allocation.map((item, index) => (
-                        <p key={index} className="admin-partner__allocation-list__car-amount">{item?.total_car ? item?.total_car : 0}</p>
-                      ))}
-                    </div>
-                  </div>
-                </div>                  
                 ))}
               </div>
               <div className="admin-partner__basic-card admin-partner__basic-card--buttons">
-                  <Link href={`/admin/partner/car/${id_car_business}`} className="btn btn-lg btn-outline-success">Cancel</Link>
-                  <Link href={`/admin/partner/car/${id_car_business}`} className="btn btn-lg btn-success">Save</Link>
+                <Link href={`/admin/partner/car/${id_car_business}`} className="btn btn-lg btn-outline-success">Cancel</Link>
+                <Link href={`/admin/partner/car/${id_car_business}`} className="btn btn-lg btn-success">Save</Link>
               </div>
             </div>
           </div>
         </div>
-        
+
         {/* Sidebar Edit : Offcanvas */}
         <div className="allocation-car__offcanvas offcanvas offcanvas-end" tabIndex={-1} id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
           <div className="allocation-car__offcanvas offcanvas-header">
@@ -366,7 +366,7 @@ export default function PartnerCarAllocation()  {
                       <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                     </div>
                     <DropdownMenu show={showDateDropdown} setShow={setShowDateDropdown} style={{ marginTop: 16, overflow: 'hidden' }}>
-                      <Calendar months={1} direction="horizontal" date={formData?.start_date} onChange={handleStartDateChange}/>
+                      <Calendar months={1} direction="horizontal" date={new Date(formData?.start_date)} onChange={handleStartDateChange} />
                     </DropdownMenu>
                   </div>
                 </div>
@@ -377,8 +377,8 @@ export default function PartnerCarAllocation()  {
                       <div style={{ whiteSpace: 'nowrap' }}>{formData?.end_date ? moment(formData?.end_date).format('ddd, MMM DD') : formatedDay}</div>
                       <SVGIcon src={Icons.ArrowDown} width={16} height={16} className="dropdown-toggle-arrow" />
                     </div>
-                    <DropdownMenu show={showEndDateDropdown} setShow={setShowEndDateDropdown} style={{ marginTop: 16,marginRight: 64, overflow: 'hidden' }}>
-                      <Calendar months={1} direction="horizontal" date={formData?.end_date} onChange={handleEndDateChange}/>
+                    <DropdownMenu show={showEndDateDropdown} setShow={setShowEndDateDropdown} style={{ marginTop: 16, marginRight: 64, overflow: 'hidden' }}>
+                      <Calendar months={1} direction="horizontal" date={new Date(formData?.end_date)} onChange={handleEndDateChange} />
                     </DropdownMenu>
                   </div>
                   {/* <div className="custom-dropdown">
@@ -407,7 +407,7 @@ export default function PartnerCarAllocation()  {
               </div>
               <div className="allocation-car__sidebar-radio">
                 <p className="allocation-car__sidebar-caption">Set allocation</p>
-                <input type="number" placeholder='0' className="form-control goform-input" id="total_car" aria-describedby="totalCarHelp" value={formData?.total_car || ''} onChange={handleTotalCarChange}/>
+                <input type="number" placeholder='0' className="form-control goform-input" id="total_car" aria-describedby="totalCarHelp" value={formData?.total_car || ''} onChange={handleTotalCarChange} />
 
                 {/* <div className="form-check hotel-registration__amenities-radio">
                   <input className="form-check-input" type="radio" name="acRadioOptions" id="acRadio1" defaultValue="new" />
@@ -434,7 +434,7 @@ export default function PartnerCarAllocation()  {
                 <div className='goform-group allocation-car__sidebar-input'>
                   <div className="input-group goform-dropdown-phone">
                     <div className="goform-dollar" aria-expanded="false">$</div>
-                      <input type="text" placeholder='00.00' className="form-control" aria-label="price" value={formData?.price || ''} onChange={handlePriceChange}/>
+                    <input type="text" placeholder='00.00' className="form-control" aria-label="price" value={formData?.price || ''} onChange={handlePriceChange} />
                   </div>
                 </div>
                 {/* <div className="form-check hotel-registration__amenities-radio">

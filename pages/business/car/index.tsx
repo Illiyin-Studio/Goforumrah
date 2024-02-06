@@ -150,7 +150,39 @@ interface CarDashboardUserProps {
 }
 
 const CarDashboardUser = (props: CarDashboardUserProps) => {
+  const { data: session, status } = useSession()
+  const id_car_business = (status === 'authenticated' || session ? Number(session.user.id) : null)
+  const [feedback, setFeedback] = useState(null)
 
+  const getReviewData = async () => {
+    const payload = {
+      id_car_business: id_car_business,
+    }
+    try {
+      const { ok, error, data } = await callAPI('/car-business-dashboard/customer-feedback', 'POST', payload, true)
+      if (error) {
+        console.log(error);
+      }
+      if (ok) {
+        setFeedback(data)
+      }
+    } catch (error) {
+      console.log('Error Fetch Data');
+    }
+  }
+
+  useEffect(() => {
+    if (!id_car_business || feedback) return
+
+    getReviewData()
+  }, [feedback, id_car_business])
+
+  const totalStarReview =
+    feedback?.car_review_rating?.one_star +
+    feedback?.car_review_rating?.two_star +
+    feedback?.car_review_rating?.three_star +
+    feedback?.car_review_rating?.four_star +
+    feedback?.car_review_rating?.five_star
 
   return (
     <Layout>
@@ -164,10 +196,10 @@ const CarDashboardUser = (props: CarDashboardUserProps) => {
                 <p className="car-dashboard__content-caption">#{props.company?.id_car_business}</p>
               </div>
             </div>
-            <button className="goform-live">
+            {/* <button className="goform-live">
               <p className="car-dashboard__content-button">See Live</p>
               <SVGIcon src={Icons.ArrowCircleRight} width={20} height={20} color="#1CB78D" />
-            </button>
+            </button> */}
           </div>
         </div>
         <div className="car-dashboard__content-form">
@@ -235,11 +267,11 @@ const CarDashboardUser = (props: CarDashboardUserProps) => {
                       <div className="car-dashboard__content-wrapper">
                         <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
                         <div className="car-dashboard__feedback-rating">
-                          <h5 className="car-dashboard__rating-active">4.5</h5>
+                          <h5 className="car-dashboard__rating-active">{feedback?.car_review_rating?.star_average || 0}</h5>
                           <p className='car-dashboard__rating-default'>/5.0</p>
                         </div>
                       </div>
-                      <p className="car-dashboard__user-caption">Base on 10 Customer review</p>
+                      <p className="car-dashboard__user-caption">Base on {totalStarReview || 0} Customer review</p>
                     </div>
                     <Link href={"/business/car/customer-feedback"} className="goform-live goform-live--borderless">
                       <p className="car-dashboard__content-button car-dashboard__content-button--green">See all</p>
@@ -368,7 +400,7 @@ const DashboardTable = () => {
 
   // Filter
   const [filter, setFilter] = useState<string>(null)
-  const [displayFilter, setDisplayFilter] = useState<string>('Filter')
+  const [displayFilter, setDisplayFilter] = useState<string>('All Times')
 
   // Search
   const [search, setSearch] = useState<string>('')
@@ -458,6 +490,16 @@ const DashboardTable = () => {
             {showFilterDropdown && (
               <div className="admin-customer__header-dropdown-menu" style={{ marginTop: 8, position: 'absolute', top: '100%', left: '0', zIndex: '1', backgroundColor: '#ffffff', padding: '0.5rem', border: '1px solid #C2C8ED', borderRadius: '12px' }}>
                 <div className="custom-dropdown-menu__options">
+                  <Link
+                    href={'#'}
+                    onClick={() => {
+                      handleFilter(null)
+                      setDisplayFilter('All Times')
+                    }}
+                    className="admin-customer__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                  >
+                    All Times
+                  </Link>
                   <Link
                     href={'#'}
                     onClick={() => {

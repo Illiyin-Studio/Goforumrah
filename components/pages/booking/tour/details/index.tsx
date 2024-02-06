@@ -18,15 +18,16 @@ import { useSession } from 'next-auth/react'
 import { callAPI } from '@/lib/axiosHelper'
 
 interface IProps {
-  handleNextStep: () => void
-  data: any
-  onDataSubmit: (formData: any) => void; // Add this prop for the callback function
+  handleNextStep?: () => void
+  data?: any
+  onDataSubmit?: (formData: any) => void; // Add this prop for the callback function
 }
 
 interface formProps {
   formData: {
     id_tour_package: number;
     id_tour_plan: number;
+    id_customer: number;
     fullname: string;
     firstname: string;
     lastname: string;
@@ -81,13 +82,14 @@ interface selectedPhoneCodeProps {
 const BookingDetails = (props: IProps) => {
   const router = useRouter()
   const data = props
-
-  const { id, id_plan, start_date, tickets } = router.query
+  const { data: session, status } = useSession()
+  const { idTour, id_plan, start_date, tickets } = router.query
 
 
   const [formData, setFormData] = useState({
-    id_tour_package: Number(id),
+    id_tour_package: Number(idTour),
     id_tour_plan: Number(id_plan),
+    id_customer: session ? Number(session.user.id) : null,
     fullname: '',
     firstname: '',
     lastname: '',
@@ -125,12 +127,12 @@ const BookingDetails = (props: IProps) => {
     if (ok) {
       console.log("success api handle submit detail booking store   ", status, data, ok, error);
       // Call the callback function with the formData when the API call is successful
-      props.onDataSubmit(data);
+      router.push(`/booking/tour/${idTour}/${data?.id_tour_booking}?id_plan=${id_plan}&tickets=${tickets}`)
     } else {
       console.log("fail to handle submit post api detail booking store   ", status, data, ok, error);
       if (status === 400) {
         // Redirect back to the booking details page with the query parameters
-        router.push(`/tour/${id}`);
+        router.push(`/tour/${idTour}`);
       }
     }
   };
@@ -181,9 +183,9 @@ const BookingDetails = (props: IProps) => {
                 />
                 <AdditionalSection formData={formData} handleInputChange={handleInputChange} />
                 <GuestSection formData={formData} handleInputChange={handleInputChange} />
-                <CancellationPolicySection />
-                <DigitalTicketSection />
-                <PaySection />
+                {/** <CancellationPolicySection /> Temporarily hidden*/} 
+                {/** <DigitalTicketSection />  Temporarily hidden*/}
+                {/** <PaySection /> Temporarily hidden*/}
                 <AggreementSection agreementChecked={agreementChecked} handleAgreementChange={handleAgreementChange} />
                 <FooterSection agreementChecked={agreementChecked} handleSubmit={handleSubmit} {...props} />
               </form>
@@ -191,7 +193,7 @@ const BookingDetails = (props: IProps) => {
             </div>
           </div>
         </main>
-        <Footer />
+        {/** <Footer /> */}
       </Layout>
     </>
   )
@@ -215,6 +217,9 @@ const BannerSection = () => {
 }
 
 const ContactSection = (props: formProps & handleInputChangeProps & handleSelectChangeProps & selectedPhoneCodeProps & handlePhoneCodeChangeProps & handlePhoneSelectAndInputProps) => {
+  const { data, status } = useSession()
+  const isAuthenticated = status !== 'loading' && status === 'authenticated'
+  const isNotAuthenticated = status !== 'loading' && status === 'unauthenticated'
   return (
     <div className="booking-tour__card">
       <p className="booking-tour__card-title">Contact Details</p>
@@ -280,12 +285,16 @@ const ContactSection = (props: formProps & handleInputChangeProps & handleSelect
           <label htmlFor="email_address">Email Address</label>
           <input type="email" name="email_address" id="email_address" placeholder="Enter your email address" onChange={props.handleInputChange} />
         </div>
+        {isNotAuthenticated && (
+            <>
         <div className="booking-tour__contact-banner">
-          <div className="booking-tour__contact-banner-icon">
+          <div className="booking-tour__contact-banner-icon"> 
             <SVGIcon src={Icons.Lamp} width={20} height={20} />
-          </div>
+          </div>  
           <p className="booking-tour__contact-banner-text">Enjoy special discounts & other benefits! <a href="#" className="booking-tour__contact-banner-link">Log in</a> or <a href="#" className="booking-tour__contact-banner-link">register</a> now.</p>
         </div>
+        </>
+        )}
       </div>
     </div>
   )

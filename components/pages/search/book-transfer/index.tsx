@@ -32,6 +32,7 @@ const SearchBookTransfer = () => {
   const router = useRouter()
   const pickup = (router.query?.pickup || '') as string
   const dropoff = (router.query?.dropoff || '') as string
+  const search = (router.query?.search || '') as string
 
   const [sortBy, setSortBy] = useState<number>(0)
   const [showSortByDropdown, setShowSortByDropdown] = useState<boolean>(false)
@@ -101,35 +102,28 @@ const SearchBookTransfer = () => {
       check_out: checkOutDate,
       ...updatedFilters,
     }
-
+    const calculateTotalPages = (totalCount) => {
+      return Math.ceil(totalCount / 10);
+    };
+    console.log("data car business show from apis: ", checkInDate)
     const { ok, error, data } = await callAPI(`/car-business-booking/show?page=${page}`, 'POST', payload)
-
-    console.log("data car business show from apis first time: ", data)
-
-    // Calculate the total number of pages based on the total count and items per page
-    const totalCount = data?.total; // You can choose any of the data objects; they should have the same total count.
-    const totalPages = Math.ceil(totalCount / 10);
-    // Set the total pages in the state
-    setTotalPages(totalPages);
-
-    try {
-      if (data) {
-        console.log("data car business show from apis: ", data.data)
-        const modifiedData = data?.data?.map((car) => ({
-          ...car,
-          checkInDate,
-          checkOutDate,
-          pickupTime,
-          dropOffTime,
-          car_photo_thumbnail: car.photo.photo,
-        }))
-        setData(modifiedData)
-      } else {
-        setLoading(true)
-      }
-    } catch (err) {
-      console.log(err)
+    if (ok && data) {
+      console.log("data car business show from apis: ", data.data)
+      const modifiedData = data?.data?.map((car) => ({
+        ...car,
+        checkInDate,
+        checkOutDate,
+        pickupTime,
+        dropOffTime,
+        car_photo_thumbnail: car?.photo?.photo,
+      }))
+      setData(modifiedData)
+      setTotalPages(calculateTotalPages(data?.total || 0));
+      // setLastPage(data?.last_page || 1)
+    } else {
+      // TODO: Handle the error
     }
+
     setLoading(false)
   }
 
@@ -201,8 +195,8 @@ const SearchBookTransfer = () => {
               {loading ? (
                 <LoadingOverlay />
               ) : data && data.length ? (
-                data.map(({ id_car_business_fleet, car_brand, edition, address_line, price, quantity, transmission, fuel_type, checkInDate, checkOutDate, pickupTime, dropOffTime, car_photo_thumbnail, spec_name, spec_total }, index) => (
-                  <CarTransferCard key={index} image={car_photo_thumbnail || carListImage.src} name={`${car_brand} ${edition}`} location={address_line} price={`${price}`} linkURL={`/car/detail?id=${id_car_business_fleet}&checkin=${checkInDate} ${pickupTime}&checkout=${checkOutDate} ${dropOffTime}`}
+                data.map(({ id_car_business_fleet, car_brand, edition, model, address_line, price, quantity, transmission, fuel_type, checkInDate, checkOutDate, pickupTime, dropOffTime, car_photo_thumbnail, spec_name, spec_total }, index) => (
+                  <CarTransferCard key={index} image={car_photo_thumbnail || carListImage.src} name={`${car_brand} ${model} ${edition}`} location={address_line} price={`$${price}`} linkURL={`/car/detail?id=${id_car_business_fleet}&checkin=${checkInDate} ${pickupTime}&checkout=${checkOutDate} ${dropOffTime}`}
                     seats={quantity} transmission={transmission} fuelType={fuel_type} />
                 ))
               ) : (
@@ -306,7 +300,7 @@ const Sidebar = ({ filters, price, dropOff, checkInDate, checkOutDate }: {
   filters: {
     supplier: {
       values: string[]
-      onChange: (values: string[]) => void
+      onChange: (values: string[]) => void 
     }
     passenger: {
       options: { id: number, display: string }[]

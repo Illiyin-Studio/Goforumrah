@@ -22,6 +22,8 @@ import { GetServerSideProps, InferGetServerSidePropsType } from 'next'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/pages/api/auth/[...nextauth]'
 import { callAPI } from '@/lib/axiosHelper'
+import { useRouter } from 'next/router'
+import moment from 'moment'
 
 
 interface TourData {
@@ -99,11 +101,14 @@ export default function Page({
   id,
   data
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
-  const reviewsPerPage = 5
+  const reviewsPerPage = 4
   const sortByOptions = {
     highestRating: 'Highest Rating',
     lowestRating: 'Lowest Rating',
   }
+
+  console.log('data tour review: ', data.tour_review);
+  console.log('data:', data);
 
   const [isShowMorePlanDetails, setIsShowMorePlanDetails] = useState<boolean>(false)
   const [sortBy, setSortBy] = useState<string>(Object.keys(sortByOptions)[0])
@@ -199,7 +204,7 @@ export default function Page({
             </div>
 
             <div className="search-tour-package__sidemenu-separator"></div>
-            <div className="tour-details__content">
+            <div className="tour-details__content mb-5">
               <div className="tour-details__inner">
 
                 {/* Descriptions */}
@@ -218,15 +223,25 @@ export default function Page({
                     <div className="tour-details__reviews-header">
                       <p className="">Reviews</p>
                       <div className="tour-details__reviews-header-overall">
-                        <div className="tour-details__reviews-header-chips">{data.rating}</div>
-                        <p className="">{data.rating_status}</p>
+                        <div className="tour-details__reviews-header-chips">{(data.rating / 1).toFixed(1)}</div>
+                        <p className="fw-semibold">{
+                          data?.rating >= 4.5 ? "Excellent" :
+                            data?.rating >= 4.0 ? "Very Good" :
+                              data?.rating >= 3.5 ? "Good" :
+                                data?.rating >= 3.0 ? "Fair" :
+                                  data?.rating >= 2.5 ? "Poor" :
+                                    data?.rating >= 2.0 ? "Very Poor" :
+                                      data?.rating >= 1.5 ? "Terrible" :
+                                        data?.rating >= 1.0 ? "Horrible" :
+                                          data?.rating == 0.0 ? "N/A" : "N/A"
+                        }</p>
                       </div>
                     </div>
                     <div className="tour-details__reviews-row">
                       {data.tour_review.slice(0, 2).map(({ star, description, profile_photo, fullname, address }, index) => (
                         <div key={`highlight-review-${index}`} className="tour-details__reviews-review">
                           {!!profile_photo && (
-                            <BlurPlaceholderImage src={profile_photo} alt={fullname} width={48} height={48} />
+                            <BlurPlaceholderImage className='tour-details__guest-review-guest--profile' src={profile_photo} alt={fullname} width={48} height={48} />
                           )}
                           <div className="tour-details__reviews-review-column">
                             <div className="tour-details__reviews-review-content">
@@ -252,7 +267,7 @@ export default function Page({
 
                       {data.tour_review.length > 2 && (
                         <div className="tour-details__reviews-review-content--button-wrap">
-                          <a href="#" className="tour-details__reviews-review-content--button">
+                          <a href="#guestReview" className="tour-details__reviews-review-content--button">
                             See More Review
                           </a>
                         </div>
@@ -385,7 +400,7 @@ export default function Page({
                               <div className="tour-details__facility-content-item-wrapper">
                                 {data.tour_facilities.filter(({ include_status }) => include_status === 2).map(({ facility_name }, index) => (
                                   <div key={`not-included-facility-${index}`} className="tour-details__facility-content-item">
-                                    <SVGIcon className="tour-details__facility-content-item-icon" src={Icons.Check} width={20} height={20} />
+                                    <SVGIcon className="tour-details__facility-content-item-icon--red" src={Icons.Cancel} width={23} height={23} />
                                     <p className="tour-details__facility-content-item-desc">{facility_name}</p>
                                   </div>
                                 ))}
@@ -399,86 +414,96 @@ export default function Page({
                     <div className="search-tour-package__sidemenu-separator"></div>
                   </>
                 )}
-
-                {!!data.tour_review.length && (
-                  <div className="tour-details__guest">
-                    <h4>Guest Reviews</h4>
-                    <div className="tour-details__guest-header">
-                      <div className="tour-details__guest-header-rating">
-                        <div className="tour-details__guest-header-chips">{data.rating}</div>
-                        <p className="tour-details__guest-header-overall">{data.rating_status}</p>
-                        <div className="tour-details__guest-header-dots"></div>
-                        <p>{data.tour_review.length} reviews</p>
-                      </div>
-                      <select onChange={(e) => setSortBy(e.target.value)} value={sortBy} className="tour-details__guest-header-filter" name="filterSort" id="filterSort">
-                        {Object.keys(sortByOptions).map((key) => (
-                          <option key={`sort-by-${key}`} value={key}>Sort : {sortByOptions[key]}</option>
-                        ))}
-                      </select>
-                    </div>
-                    <div className="tour-details__guest-wrapper">
-                      <div className="tour-details__guest-content">
-                        {filteredReviews.map(({ star, description, profile_photo, fullname, address }, index) => {
-                          const filteredPaginationItems = (index >= ((currentPage - 1) * reviewsPerPage) && index < (currentPage * reviewsPerPage))
-
-                          const shownItem = filteredPaginationItems
-
-                          return shownItem && (
-                            <div key={`review-${index}`} className="tour-details__guest-review">
-                              <div className="tour-details__guest-review-guest" style={{ flex: '1', width: 'auto' }}>
-                                <BlurPlaceholderImage src={profile_photo} className="tour-details__guest-review-guest--profile" alt={fullname} width={48} height={48} />
-                                <div className="tour-details__guest-review-guest--bio" style={{ whiteSpace: 'normal' }}>
-                                  <p className="tour-details__guest-review-guest--name">{fullname || 'Anonymous'}</p>
-                                  {!!address && (
-                                    <div className="tour-details__guest-review-guest--location">
-                                      <p>{address}</p>
-                                    </div>
-                                  )}
-                                </div>
-                              </div>
-                              <div className="tour-details__guest-review-content" style={{ flex: 'none', width: '72%' }}>
-                                <div className="tour-details__guest-review-content--chips">{star || '-'}/5</div>
-                                {!!description && (
-                                  <p>“{description}“</p>
-                                )}
-
-                              </div>
-                            </div>
-                          )
-                        })}
-
-                        <div className="tour-details__guest-pagination">
-                          <div className="pagination">
-                            <button type="button" onClick={() => currentPage > 1 && setCurrentPage(currentPage - 1)} className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(90deg)', cursor: currentPage === 1 ? 'default' : 'pointer' }}>
-                              <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
-                            </button>
-                            {Array.from({ length: pageCounts }, (_, i) => i + 1).map((number) => {
-                              const isCloseToCurrent = number >= currentPage - 2 && number <= currentPage + 2
-                              const hasMoreOnLeft = number !== 1 && number === currentPage - 3
-                              const hasMoreOnRight = number !== pageCounts && number === currentPage + 3
-                              const isFirst = number === 1
-                              const isLast = number === pageCounts
-
-                              const isVisible = isCloseToCurrent || hasMoreOnLeft || hasMoreOnRight || isFirst || isLast
-
-                              return isVisible && (
-                                <button key={number} onClick={() => !(hasMoreOnLeft || hasMoreOnRight) && setCurrentPage(number)} type="button" className={`pagination__button ${number === currentPage ? 'active' : ''}`} style={{ cursor: hasMoreOnLeft || hasMoreOnRight ? 'default' : 'pointer' }}>{(hasMoreOnLeft || hasMoreOnRight) ? '...' : number}</button>
-                              )
-                            })}
-                            <button type="button" onClick={() => currentPage < pageCounts && setCurrentPage(currentPage + 1)} className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(-90deg)', cursor: currentPage === pageCounts ? 'default' : 'pointer' }}>
-                              <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
               </div>
 
               {/* // TODO: Continue this section for booking flow */}
               <TourDetailBookingSummary data={data} onPlanChange={handlePlanChange} />
             </div>
+
+            {!!data.tour_review.length && (
+              <div className="tour-details__guest" id='guestReview'>
+                <h4>Guest Reviews</h4>
+                <div className="tour-details__guest-header">
+                  <div className="tour-details__guest-header-rating">
+                    <div className="tour-details__guest-header-chips">{(data.rating / 1).toFixed(1)}</div>
+                    <p className="tour-details__guest-header-overall">{
+                      data?.rating >= 4.5 ? "Excellent" :
+                        data?.rating >= 4.0 ? "Very Good" :
+                          data?.rating >= 3.5 ? "Good" :
+                            data?.rating >= 3.0 ? "Fair" :
+                              data?.rating >= 2.5 ? "Poor" :
+                                data?.rating >= 2.0 ? "Very Poor" :
+                                  data?.rating >= 1.5 ? "Terrible" :
+                                    data?.rating >= 1.0 ? "Horrible" :
+                                      data?.rating == 0.0 ? "N/A" : "N/A"
+                    }</p>
+                    <div className="tour-details__guest-header-dots"></div>
+                    <p>{data.tour_review.length} reviews</p>
+                  </div>
+                  <select onChange={(e) => setSortBy(e.target.value)} value={sortBy} className="tour-details__guest-header-filter" name="filterSort" id="filterSort">
+                    {Object.keys(sortByOptions).map((key) => (
+                      <option key={`sort-by-${key}`} value={key}>Sort : {sortByOptions[key]}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="tour-details__guest-wrapper">
+                  <div className="tour-details__guest-content" style={{ width: '100%' }}>
+                    {filteredReviews.map(({ star, description, profile_photo, fullname, address }, index) => {
+                      const filteredPaginationItems = (index >= ((currentPage - 1) * reviewsPerPage) && index < (currentPage * reviewsPerPage))
+
+                      const shownItem = filteredPaginationItems
+
+                      return shownItem && (
+                        <div key={`review-${index}`} className="hotel-details__guest-review">
+                          <div className="tour-details__guest-review-guest" style={{ flex: '1', width: '100%' }}>
+                            <BlurPlaceholderImage src={profile_photo} className="tour-details__guest-review-guest--profile" alt={fullname} width={48} height={48} />
+                            <div className="tour-details__guest-review-guest--bio" style={{ whiteSpace: 'normal' }}>
+                              <p className="tour-details__guest-review-guest--name">{fullname || 'Anonymous'}</p>
+                              {!!address && (
+                                <div className="tour-details__guest-review-guest--location">
+                                  <p>{address}</p>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                          <div className="tour-details__guest-review-content" style={{ flex: 'none', width: '72%' }}>
+                            <div className="tour-details__guest-review-content--chips">{star || '-'}/5</div>
+                            {!!description && (
+                              <p>“{description}“</p>
+                            )}
+
+                          </div>
+                        </div>
+                      )
+                    })}
+
+                  </div>
+                </div>
+                <div className="tour-details__guest-pagination">
+                  <div className="pagination">
+                    <button type="button" onClick={() => currentPage > 1 && setCurrentPage(currentPage - 1)} className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(90deg)', cursor: currentPage === 1 ? 'default' : 'pointer' }}>
+                      <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
+                    </button>
+                    {Array.from({ length: pageCounts }, (_, i) => i + 1).map((number) => {
+                      const isCloseToCurrent = number >= currentPage - 2 && number <= currentPage + 2
+                      const hasMoreOnLeft = number !== 1 && number === currentPage - 3
+                      const hasMoreOnRight = number !== pageCounts && number === currentPage + 3
+                      const isFirst = number === 1
+                      const isLast = number === pageCounts
+
+                      const isVisible = isCloseToCurrent || hasMoreOnLeft || hasMoreOnRight || isFirst || isLast
+
+                      return isVisible && (
+                        <button key={number} onClick={() => !(hasMoreOnLeft || hasMoreOnRight) && setCurrentPage(number)} type="button" className={`pagination__button ${number === currentPage ? 'active' : ''}`} style={{ cursor: hasMoreOnLeft || hasMoreOnRight ? 'default' : 'pointer' }}>{(hasMoreOnLeft || hasMoreOnRight) ? '...' : number}</button>
+                      )
+                    })}
+                    <button type="button" onClick={() => currentPage < pageCounts && setCurrentPage(currentPage + 1)} className="pagination__button pagination__button--arrow" style={{ transform: 'rotate(-90deg)', cursor: currentPage === pageCounts ? 'default' : 'pointer' }}>
+                      <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </main>
@@ -501,8 +526,10 @@ const TourTopNav = () => {
 }
 
 const TourDetailBookingSummary = ({ data, onPlanChange }) => {
-  const [idTourPlan, setIdTourPlan] = useState<number>(data.tour_plans[0].id_tour_plan)
-  const [date, setDate] = useState(null)
+  const router = useRouter()
+  const date = router.query?.date
+  const [idTourPlan, setIdTourPlan] = useState<number>(data.tour_plans[0]?.id_tour_plan)
+  // const [date, setDate] = useState(null)
   const [ticket, setTicket] = useState<number>(1)
   const [totalPrice, setTotalPrice] = useState(data.tour_plans[0]?.price)
 
@@ -533,7 +560,7 @@ const TourDetailBookingSummary = ({ data, onPlanChange }) => {
       <div className="tour-booking-details__ticket-block">
         <label htmlFor="payment-date">Date</label>
         <div className="tour-booking-details__payment-input">
-          <input required type="date" value={date} onChange={(e) => setDate(e.target.value)} name="payment-date" id="payment-date" placeholder="MM / DD / YYYY" />
+          <input disabled required type="text" value={moment(date).format("MM / DD / YYYY")} name="payment-date" id="payment-date" placeholder="MM / DD / YYYY" />
           <SVGIcon className="tour-booking-details__payment-input--icon" src={Icons.Calendar} width={20} height={20} />
         </div>
       </div>
@@ -563,7 +590,7 @@ const TourDetailBookingSummary = ({ data, onPlanChange }) => {
         <button disabled className="btn btn-success tour-booking-details__summary-button">Book</button>
       ) : (
         <Link
-          href={`/booking/tour?id=${data.id_tour_package}&id_plan=${idTourPlan}&start_date=${date}&tickets=${ticket}`}
+          href={`/booking/tour/${data.id_tour_package}?id_plan=${idTourPlan}&start_date=${date}&tickets=${ticket}`}
           className="btn btn-success tour-booking-details__summary-button"
         >
           Book

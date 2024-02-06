@@ -55,11 +55,13 @@ export default function MyFleet() {
   const formatFleet = (fleetData) => {
     return fleetData.map((fleet, index) => ({
       number: (currentPage - 1) * itemsPerPage + index + 1,
+      photo: fleet.photo?.photo,
       carName: `${fleet.car_brand} ${fleet.model}`,
       carBrand: fleet.car_brand,
       quantity: fleet.quantity,
       addedDate: moment(fleet.created_at).format('DD MMM YYYY'),
       idFleet: fleet.id_car_business_fleet,
+      totalCar: fleet.total_car
     }));
   }
 
@@ -93,8 +95,8 @@ export default function MyFleet() {
                           <th>Car Name</th>
                           <th>Car Brand</th>
                           <th>Quantity</th>
-                          <th className="my-fleet__table-list">Allocate</th>
                           <th>AddedDate</th>
+                          <th>Total Car</th>
                           <th>Action</th>
                         </tr>
                       </thead>
@@ -177,15 +179,17 @@ const HeaderMyFleet = () => {
 
 interface FleetListProps {
   number: number,
+  photo: string,
   carName: string,
   carBrand: string,
   quantity: number,
   addedDate: string,
-  idFleet: number
+  idFleet: number,
+  totalCar: number
 }
 
 const FleetList = (props: FleetListProps) => {
-  const { number, carName, carBrand, quantity, addedDate, idFleet } = props
+  const { number, photo, carName, carBrand, quantity, addedDate, idFleet, totalCar } = props
 
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
@@ -194,7 +198,7 @@ const FleetList = (props: FleetListProps) => {
       <td>{number}</td>
       <td>
         <div className="my-fleet__table-list--carname">
-          <BlurPlaceholderImage className="my-fleet__table-list--icon" src={Images.Placeholder} alt="Review Image" width={20} height={20} />
+          <img className="my-fleet__table-list--icon" src={photo || Images.Placeholder} alt="Review Image" width={20} height={20} />
           {carName}
         </div>
       </td>
@@ -210,24 +214,15 @@ const FleetList = (props: FleetListProps) => {
       </td>
 
       <td>
-        {(status === '0') && (
-          <div className="my-fleet__table-status my-fleet__table-status--waiting">Waiting</div>
-        )}
-        {(status === '1') && (
-          <div className="my-fleet__table-status my-fleet__table-status--paid">Yes</div>
-        )}
-        {(status === '2') && (
-          <div className="my-fleet__table-status my-fleet__table-status--canceled">No</div>
-        )}
-        {(status === '3') && (
-          <div className="my-fleet__table-status my-fleet__table-status--ongoing">Ongoing</div>
-        )}
-      </td>
-
-      <td>
         <div className="my-fleet__table-list--icon">
           <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />
           {addedDate}
+        </div>
+      </td>
+
+      <td>
+        <div className="my-fleet__table-list--return">
+          <p>{totalCar}</p>
         </div>
       </td>
       <td>
@@ -241,6 +236,12 @@ const FleetList = (props: FleetListProps) => {
                 <div className="admin-booking-flight__dropdown-menu-option-details">
                   <SVGIcon src={Icons.Eye} width={20} height={20} className="" />
                   <p>See Details</p>
+                </div>
+              </Link>
+              <Link href={`/business/car/my-fleet/edit?id_fleet=${idFleet}`} className="admin-booking-flight__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                <div className="admin-booking-flight__dropdown-menu-option-details">
+                  <SVGIcon src={Icons.Pencil} width={20} height={20} className="" />
+                  <p>Edit</p>
                 </div>
               </Link>
               <Link href="#" className="admin-booking-flight__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">

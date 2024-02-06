@@ -143,9 +143,17 @@ const SearchHotel = ({ }: IProps) => {
     } else {
       // TODO: Handle the error
     }
-
+    
     setLoading(false)
   }
+
+  const [passenger, setPassenger] = useState(null)
+  useEffect(() => {
+    // Load saved passenger
+    const savedPassenger = localStorage.getItem('search-hotel-passenger')
+    let initialPassenger: HotelPassenger = JSON.parse(savedPassenger)
+    setPassenger(initialPassenger)
+  }, [currentPage])
 
   useEffect(() => {
     loadHotels()
@@ -237,7 +245,7 @@ const SearchHotel = ({ }: IProps) => {
                   price={{ amount: `${price}`, description: 'night' }}
                   star={star_rating}
                   starDescription={StarDescription[`Rating${Math.round(star_rating || 0)}`]}
-                  linkURL={`/hotel/detail?id=${id_hotel}&search=${search}&checkin=${checkInDate}&checkout=${checkOutDate}`}
+                  linkURL={`/hotel/detail?id=${id_hotel}&search=${search}&checkin=${checkInDate}&checkout=${checkOutDate}&adult=${passenger?.adult}&children=${passenger?.children}`}
                   key={index}
                 />
               ))}
