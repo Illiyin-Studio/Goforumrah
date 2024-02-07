@@ -242,7 +242,7 @@ const SearchHotel = ({ }: IProps) => {
                   image={hotel_photo_thumbnail}
                   name={property_name}
                   location={street_address}
-                  price={{ amount: `$${price}`, description: 'night' }}
+                  price={{ amount: `${price}`, description: 'night' }}
                   star={star_rating}
                   starDescription={StarDescription[`Rating${Math.round(star_rating || 0)}`]}
                   linkURL={`/hotel/detail?id=${id_hotel}&search=${search}&checkin=${checkInDate}&checkout=${checkOutDate}&adult=${passenger?.adult}&children=${passenger?.children}`}

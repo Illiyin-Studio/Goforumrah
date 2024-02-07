@@ -197,8 +197,6 @@ const PlanTripSection = (props: { service: Services }) => {
 
   const { error, ok, data, loading } = useFetch('/homepage/perfect-trip', 'GET')
 
-  console.log('PlanTripSection : ', data);
-
   return hasPlanTripSection && (
     <>
       {(data && !loading) && (

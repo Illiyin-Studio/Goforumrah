@@ -3,7 +3,8 @@ import { StaticImageData } from "next/image"
 import { Icons } from '@/types/enums'
 import { BlurPlaceholderImage } from "@/components/elements/images"
 import SVGIcon from '@/components/elements/icons'
-
+import { useEffect, useState } from 'react'
+import { UseCurrencyConverter } from '@/components/convertCurrency'
 interface carTransferCardProps {
   image: string
   name: string
@@ -18,6 +19,7 @@ interface carTransferCardProps {
 const carTransferCard = (props: carTransferCardProps) => {
   const { image, name, location, price, linkURL, seats, transmission, fuelType } = props
 
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
   return (
     <div className="search-transfer__car">
       <img className="search-transfer__car-image" src={image} alt={name} width={192} height={152} />
@@ -49,7 +51,7 @@ const carTransferCard = (props: carTransferCardProps) => {
         </div>
         <div className="search-transfer__car-footer">
           <div className="search-transfer__car-price">
-            <h6>{price}</h6>
+            <h6>{currencySymbol} {changePrice(String(price))}</h6>
             <p className="search-transfer__car-price-range">/ day</p>
           </div>
           <Link href={linkURL} className="btn btn-sm btn-success">Select</Link>

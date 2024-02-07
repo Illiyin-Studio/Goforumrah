@@ -15,6 +15,7 @@ import carImagery1 from '@/assets/images/car_details_image_1.png'
 import carImagery2 from '@/assets/images/car_details_image_2.png'
 import kingAbdulazizAirport from '@/assets/images/king_abdulaziz_international_airport.png'
 import LoadingOverlay from '@/components/loadingOverlay'
+import { UseCurrencyConverter } from '@/components/convertCurrency'
 import DropdownMenu from '@/components/elements/dropdownMenu'
 
 
@@ -271,16 +272,7 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout, han
       );
     }
   };
-
-  const [showPriceDetail, setShowPriceDetail] = useState(false);
-
-  const handleSeePricingDetailsClick = (e) => {
-    e.preventDefault(); // Prevent the default behavior of the link
-    setShowPriceDetail(!showPriceDetail); // Toggle showPriceDetail
-  };
-
-  console.log("data : ", data);
-
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
   return (
     <div className="hotel-details__summary">
       <div className="hotel-details__summary-main">
@@ -464,13 +456,13 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout, han
           <div className="hotel-details__sidecontent-price">
             <p>Price</p>
             <div className="hotel-details__sidecontent-price-column">
-              <p>${data?.price} /day</p>
+              <p>{currencySymbol} {changePrice(String( data?.price))} /day</p>
             </div>
           </div>
           <div className="hotel-details__sidecontent-price">
             <p className="hotel-details__sidecontent-price-title">Total Price</p>
             <div className="hotel-details__sidecontent-price-column">
-              <h5>$ {data?.book_details?.total_price}</h5>
+              <h5>{currencySymbol} {changePrice(String( data?.book_details?.total_price))}</h5>
             </div>
           </div>
           <button className="btn btn-success" onClick={handleBookClick}>Book</button>
@@ -934,6 +926,7 @@ const CarDetailsPassengerReview = () => {
 
 const CarDetailSimilar = (data: any) => {
   console.log("CarDetailSimilar ", data);
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
   return (
     <div className="hotel-details__similar">
       <h4>Similar Car</h4>
@@ -949,7 +942,7 @@ const CarDetailSimilar = (data: any) => {
                   <p>{related_car?.address_line}</p>
                 </div>
                 <div className="hotel-details__similar-card-price">
-                  <p className="hotel-details__similar-card-price--total">$ {related_car?.price || 0}</p>
+                  <p className="hotel-details__similar-card-price--total">{currencySymbol} {changePrice(String(related_car?.price || 0))}</p>
                   <p className="hotel-details__similar-card-price--range">/ Day</p>
                 </div>
               </div>
