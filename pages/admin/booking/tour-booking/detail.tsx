@@ -276,7 +276,7 @@ const TourAdditionalDetailsSummary = ({ tourData,customerData, isComplete, isSus
         </div>
         <div className="admin-booking-tour-details__summary-content">
           <div className="admin-booking-tour-details__summary-content-rounded">
-            <BlurPlaceholderImage className="img" src={customerData?.profile_photo ?? Images.Placeholder} alt="" width={64} height={64} />
+            <img className="img" src={customerData?.profile_photo ?? Images.Placeholder} alt="" width={64} height={64} />
           </div>
           <div className="admin-booking-tour-details__summary-content-wrapper">
             <p className="admin-booking-tour-details__summary-content-desc admin-booking-tour-details__summary-content-desc--value">{customerData?.fullname ?? 'Customer Name'}</p>
