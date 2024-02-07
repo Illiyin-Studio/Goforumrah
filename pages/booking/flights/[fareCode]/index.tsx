@@ -28,6 +28,9 @@ import countryLabels from 'react-phone-number-input/locale/en.json'
 import DropdownMenu from '@/components/elements/dropdownMenu'
 import { useSession } from 'next-auth/react'
 
+import Currency from "currencies.json"
+import { UseCurrencyConverter } from "@/components/convertCurrency"
+
 export const getServerSideProps: GetServerSideProps<{
   data: any
 }> = async (context) => {
@@ -83,6 +86,7 @@ export default function Page({
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const router = useRouter()
   const { data: session, status } = useSession()
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
   // console.log(session)
 
   const MYSTIFLY_PASSENGERS = {
@@ -374,7 +378,9 @@ export default function Page({
                   <div className="booking-hotel__footer-total">
                     <p>Total :</p>
                     <div className="booking-hotel__footer-price">
-                      <h5>{data?.flights?.AirItineraryPricingInfo?.ItinTotalFare?.TotalFare?.Amount} {data?.flights?.AirItineraryPricingInfo?.ItinTotalFare?.TotalFare?.CurrencyCode}</h5>
+                      <h5>{currencySymbol} {changePrice(data?.flights?.AirItineraryPricingInfo?.ItinTotalFare?.TotalFare?.Amount)} 
+                        {/* {data?.flights?.AirItineraryPricingInfo?.ItinTotalFare?.TotalFare?.CurrencyCode} */}
+                      </h5>
                     </div>
                   </div>
                   {isAuthenticated && (
@@ -423,7 +429,9 @@ export default function Page({
               <div className="booking-hotel__summary-total">
                 <div className="booking-hotel__summary-total-title">Total</div>
                 <div className="booking-hotel__summary-total-price">
-                  <div className="booking-hotel__summary-total-price--text">{data?.flights?.AirItineraryPricingInfo?.ItinTotalFare?.TotalFare?.Amount} {data?.flights?.AirItineraryPricingInfo?.ItinTotalFare?.TotalFare?.CurrencyCode}</div>
+                  <div className="booking-hotel__summary-total-price--text">{currencySymbol} {changePrice(data?.flights?.AirItineraryPricingInfo?.ItinTotalFare?.TotalFare?.Amount)} 
+                  {/* {data?.flights?.AirItineraryPricingInfo?.ItinTotalFare?.TotalFare?.CurrencyCode} */}
+                  </div>
                 </div>
               </div>
             </div>

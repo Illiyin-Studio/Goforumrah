@@ -17,6 +17,9 @@ import logoTextDark from '@/assets/images/logo_text_dark.svg';
 import Image from 'next/image';
 import LoadingOverlay from '@/components/loadingOverlay'
 
+import Currency from "currencies.json"
+import { UseCurrencyConverter } from "@/components/convertCurrency"
+
 interface personalAndTourDataProps {
   personalAndTourData: any;
 }
@@ -357,6 +360,7 @@ const TicketCombo = () => {
 }
 
 const Payment = (props: personalAndTourDataProps) => {
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
   const personalData = props.personalAndTourData?.personalData;
   const tourData = props.personalAndTourData?.tourData;
   return (
@@ -371,7 +375,7 @@ const Payment = (props: personalAndTourDataProps) => {
         <hr className="cancelation__card-separator" />
         <div className="cancelation__payment-total">
           <p className="cancelation__payment-total-text">Total payment</p>
-          <h5>$ {tourData[0]?.total_price}</h5>
+          <h5>{currencySymbol} {changePrice(tourData[0]?.total_price)}</h5>
         </div>
         {/* This content is unavailable For a moment */}
         {/* <Link className="cancelation__payment-link" href="#">Show More</Link> */}
