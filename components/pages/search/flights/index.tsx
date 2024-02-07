@@ -13,6 +13,9 @@ import airlines from '@/lib/db/airlines.json'
 import LoadingOverlay from '@/components/loadingOverlay/index'
 import SearchFlightsSkyscanner from '../skyscanner'
 
+import Currency from "currencies.json"
+import { UseCurrencyConverter } from "@/components/convertCurrency"
+
 const SearchFlights = () => {
   const MYSTIFLY_PASSENGERS = {
     'ADT': 'Adult',
@@ -695,6 +698,8 @@ const FlightCard = (props: FlightCardProps) => {
 
   const [activeTab, setActiveTab] = useState<'flight-details' | 'price-details' | 'other-information'>('flight-details')
 
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
+
   return (
     <>
       <div className="flight-card">
@@ -790,7 +795,7 @@ const FlightCard = (props: FlightCardProps) => {
               )}
             </div>
             <div className="flight-card__details-price">
-              <div>$ {(price.amount / (priceUnits[price.unit] || 1)).toFixed(2)}</div>
+              <div>{currencySymbol} {changePrice((price.amount / (priceUnits[price.unit] || 1)).toFixed(2))}</div>
               <div>/ pax</div>
             </div>
           </div>
@@ -1025,7 +1030,7 @@ const FlightCard = (props: FlightCardProps) => {
               <div className="price">
                 <div className="price__title">Total Price:</div>
                 <div>
-                  <h5 className="price__value">{price.amount} {price.unit}</h5>
+                  <h5 className="price__value">{price.amount} {price.unit} / {currencySymbol} {changePrice(price.amount)}</h5>
                   <div className="price__description">Includes taxes and charges</div>
                 </div>
               </div>

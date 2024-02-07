@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 
 export const UseCurrencyConverter = () => {
   const [currencySymbol, setCurrencySymbol] = useState(null);
-  const [localRate, setLocalRate] = useState(`{"code":"USD","symbol":"$","rate":"1"}`);
+  const [localRate, setLocalRate] = useState({ code: "USD", symbol: "$", rate: "1" });
 
   const roundAndFormat = (number, decimalPlaces) => {
     let roundedNumber = parseFloat(number.toFixed(decimalPlaces));
@@ -10,24 +10,28 @@ export const UseCurrencyConverter = () => {
   };
 
   const changePrice = (price) => {
-    let jsonLocalRate = JSON.parse(localRate);
-    let newLocalRate = jsonLocalRate.rate;
-    let finalRate = Number(newLocalRate) * Number(price);
-
+    let finalRate = Number(localRate.rate) * Number(price);
     return roundAndFormat(finalRate, 2);
   };
 
   useEffect(() => {
-    window.addEventListener("click", (event) => {
-      let localCurrency = localStorage.getItem("currency");
+    const handleCurrencyChange = (event) => {
+      const localCurrency = JSON.parse(localStorage.getItem("currency"));
       setLocalRate(localCurrency);
-    });
-    setLocalRate(localStorage.getItem("currency"));
+    };
+
+    window.addEventListener("click", handleCurrencyChange);
+    setLocalRate(JSON.parse(localStorage.getItem("currency")));
+
+    return () => {
+      window.removeEventListener("click", handleCurrencyChange);
+    };
   }, []);
 
   useEffect(() => {
-    let localCurrency = JSON.parse(localStorage.getItem("currency"));
-    setCurrencySymbol(localCurrency.symbol);
+    if (localRate) {
+      setCurrencySymbol(localRate.symbol);
+    }
   }, [localRate]);
 
   return { changePrice, currencySymbol };

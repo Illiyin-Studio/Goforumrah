@@ -61,6 +61,10 @@ import { getCsrfToken } from 'next-auth/react'
 import { callAPI } from '@/lib/axiosHelper'
 import useFetch from '@/hooks/useFetch'
 
+import Currency from "currencies.json"
+import { UseCurrencyConverter } from "@/components/convertCurrency"
+
+
 interface IProps {
   query: {
     search?: Services
@@ -357,12 +361,13 @@ const PopularCarBrandsSection = (props: { service: Services }) => {
 }
 
 const PopularDestinationsSection = (props: { service: Services }) => {
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
   const hasPopularDestinationsSection = [Services.BookTransfer].includes(props.service)
   const destinations = [
-    { image: popularDestination1, title: 'Makkah', price: { amount: '$ 50.00', description: 'day' }, linkURL: '/tour-details' },
-    { image: popularDestination2, title: 'Madinah', price: { amount: '$ 56.00', description: 'day' }, linkURL: '/tour-details' },
-    { image: popularDestination3, title: 'Jeddah', price: { amount: '$ 72.00', description: 'day' }, linkURL: '/tour-details' },
-    { image: popularDestination4, title: 'Riyadh', price: { amount: '$ 72.00', description: 'day' }, linkURL: '/tour-details' },
+    { image: popularDestination1, title: 'Makkah', price: { amount: `${currencySymbol}${changePrice(50.00)}`, description: 'day' }, linkURL: '/tour-details' },
+    { image: popularDestination2, title: 'Madinah', price: { amount: `${currencySymbol}${changePrice(56.00)}`, description: 'day' }, linkURL: '/tour-details' },
+    { image: popularDestination3, title: 'Jeddah', price: { amount: `${currencySymbol}${changePrice(72.00)}`, description: 'day' }, linkURL: '/tour-details' },
+    { image: popularDestination4, title: 'Riyadh', price: { amount: `${currencySymbol}${changePrice(72.00)}`, description: 'day' }, linkURL: '/tour-details' },
   ]
 
   return hasPopularDestinationsSection && (
@@ -405,6 +410,8 @@ const PopularTourPackage = (props: { service: Services }) => {
     }
   }, [loading, data, ok])
 
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
+
   return hasPopularTourPackage && (
     <>
       {(items?.length && !loading) && (
@@ -438,7 +445,7 @@ const PopularTourPackage = (props: { service: Services }) => {
                         </div>
                         <div className="tour-card__price">
                           <div>Start from </div>
-                          <div className="fs-xl fw-bold">${item.price}</div>
+                          <div className="fs-xl fw-bold">{currencySymbol} {changePrice(item.price)}</div>
                         </div>
                       </div>
                     </div>
@@ -458,6 +465,8 @@ const HotelRecommendationSection = (props: { service: Services }) => {
   const [tabs, setTabs] = useState<{ [city: string]: [{ id_hotel, property_name, star_rating, street_address, street_address2, hotel_photo, price_per_night }] }>({})
   const [selectedTab, setSelectedTab] = useState<string>()
   const { error, ok, data, loading } = useFetch('/homepage/featured-hotels', 'GET')
+  
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
 
   useEffect(() => {
     if (!loading && data && ok) {
@@ -496,7 +505,7 @@ const HotelRecommendationSection = (props: { service: Services }) => {
               {tabs[selectedTab].length ? tabs[selectedTab].filter((_, index) => index < 4).map(({ id_hotel, property_name, street_address, price_per_night, hotel_photo }) => {
                 return (
                   <div key={`featured-hotel-${id_hotel}`} className="col">
-                    <HotelCard title={property_name} image={hotel_photo} location={street_address} price={{ amount: `$ ${price_per_night}`, description: 'night' }} linkURL={`/hotel/detail?id=${id_hotel}`} />
+                    <HotelCard title={property_name} image={hotel_photo} location={street_address} price={{ amount: `${currencySymbol} ${changePrice(price_per_night)}`, description: 'night' }} linkURL={`/hotel/detail?id=${id_hotel}`} />
                   </div>
                 );
               }) : (

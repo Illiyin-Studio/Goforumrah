@@ -25,6 +25,9 @@ import { callAPI } from '@/lib/axiosHelper'
 import { useRouter } from 'next/router'
 import moment from 'moment'
 
+import Currency from "currencies.json"
+import { UseCurrencyConverter } from "@/components/convertCurrency"
+
 
 interface TourData {
   id_tour_package: number
@@ -535,7 +538,7 @@ const TourDetailBookingSummary = ({ data, onPlanChange }) => {
 
   console.log('idTourPlan: ', idTourPlan);
 
-
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
 
   useEffect(() => {
     const selectedPlan = data.tour_plans.find(plan => plan.id_tour_plan === idTourPlan);
@@ -583,7 +586,7 @@ const TourDetailBookingSummary = ({ data, onPlanChange }) => {
       <div className="tour-booking-details__summary-total">
         <div className="tour-booking-details__summary-total-title">Total</div>
         <div className="tour-booking-details__summary-total-price">
-          <div className="tour-booking-details__summary-total-price--text">$ {totalPrice}</div>
+          <div className="tour-booking-details__summary-total-price--text">{currencySymbol} {changePrice(totalPrice)}</div>
         </div>
       </div>
       {!idTourPlan || !date || !ticket ? (

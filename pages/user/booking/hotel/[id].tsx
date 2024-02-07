@@ -17,6 +17,9 @@ import logoTextDark from '@/assets/images/logo_text_dark.svg';
 import Image from 'next/image';
 import LoadingOverlay from '@/components/loadingOverlay'
 
+import Currency from "currencies.json"
+import { UseCurrencyConverter } from "@/components/convertCurrency"
+
 interface HotelRoomProps {
   data: any;
 }
@@ -412,6 +415,9 @@ const TicketCombo = () => {
 const Payment = (props: personalAndHotelDataProps) => {
   const personalData = props.personalAndHotelData?.personalData;
   const hotelData = props.personalAndHotelData?.hotelData;
+
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
+
   return (
     <div className="cancelation__card">
       <div className="cancelation__payment">
@@ -424,7 +430,7 @@ const Payment = (props: personalAndHotelDataProps) => {
         <hr className="cancelation__card-separator" />
         <div className="cancelation__payment-total">
           <p className="cancelation__payment-total-text">Total payment</p>
-          <h5>$ {hotelData?.hotel_layout.price}</h5>
+          <h5>{currencySymbol} {changePrice(hotelData?.hotel_layout.price)}</h5>
         </div>
         {/* This content is unavailable For a moment */}
         {/* <Link className="cancelation__payment-link" href="#">Show More</Link> */}
