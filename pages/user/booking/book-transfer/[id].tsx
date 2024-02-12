@@ -14,7 +14,11 @@ import locationMapImage from '@/assets/images/sidemenu_maps.png'
 import { useSession } from 'next-auth/react'
 import LoadingOverlay from '@/components/loadingOverlay'
 
+import Currency from "currencies.json"
+import { UseCurrencyConverter } from "@/components/convertCurrency"
+
 const BookingCarDetails = (props) => {
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
   const [isStatusCompleted, setIsStatusCompleted] = useState(true)
   const router = useRouter()
   const { data: session, status } = useSession()
@@ -154,7 +158,7 @@ const BookingCarDetails = (props) => {
                 <hr className="cancelation__card-separator" />
                 <div className="cancelation__payment-total">
                   <p className="cancelation__payment-total-text">Total payment</p>
-                  <h5>$ {personalAndCarData?.carData[0]?.price}</h5>
+                  <h5>{currencySymbol} {changePrice(personalAndCarData?.carData[0]?.price)}</h5>
                 </div>
                 <Link className="cancelation__payment-link" href="#">Show More</Link>
               </div>

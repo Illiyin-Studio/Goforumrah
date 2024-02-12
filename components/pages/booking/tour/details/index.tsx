@@ -17,6 +17,9 @@ import PhoneInput from 'react-phone-number-input/input'
 import { useSession } from 'next-auth/react'
 import { callAPI } from '@/lib/axiosHelper'
 
+import Currency from "currencies.json"
+import { UseCurrencyConverter } from "@/components/convertCurrency"
+
 interface IProps {
   handleNextStep?: () => void
   data?: any
@@ -554,6 +557,8 @@ const FooterSection = (props: IProps & AggreementCheckedProps & handleSubmitProp
 
   const { data, status } = useSession()
 
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
+
   const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'customer'
   const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'customer')
 
@@ -563,7 +568,7 @@ const FooterSection = (props: IProps & AggreementCheckedProps & handleSubmitProp
         <div className="booking-tour__footer-total">
           <p>Total :</p>
           <div className="booking-tour__footer-price">
-            <h5>$ {totalPrice}</h5>
+            <h5>{currencySymbol} {changePrice(totalPrice)}</h5>
             <a href="#" className="booking-tour__footer-details">See pricing details</a>
           </div>
         </div>

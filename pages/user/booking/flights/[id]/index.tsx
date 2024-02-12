@@ -20,6 +20,10 @@ import { jsPDF } from "jspdf";
 import html2canvas from 'html2canvas';
 import airlines from "@/lib/db/airlines.json"
 
+import Currency from "currencies.json"
+import { UseCurrencyConverter } from "@/components/convertCurrency"
+
+
 
 export const getServerSideProps: GetServerSideProps<{
   tripDetails: any
@@ -68,6 +72,7 @@ export default function Page({
 
   const router = useRouter()
   const { data: session, status } = useSession()
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
 
   const [isStatusCompleted, setIsStatusCompleted] = useState(true)
 
@@ -401,7 +406,9 @@ export default function Page({
                 <hr className="cancelation__card-separator" />
                 <div className="cancelation__payment-total">
                   <p className="cancelation__payment-total-text">Total payment</p>
-                  <h5>{tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.Amount} {tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.CurrencyCode}</h5>
+                  <h5>{currencySymbol} {changePrice(tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.Amount)} 
+                  {/* {tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.CurrencyCode} */}
+                  </h5>
                 </div>
               </div>
             </div>

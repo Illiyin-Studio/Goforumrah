@@ -13,6 +13,9 @@ import moment from 'moment'
 import { useRouter } from 'next/router'
 import { useSession } from 'next-auth/react'
 
+import Currency from "currencies.json"
+import { UseCurrencyConverter } from "@/components/convertCurrency"
+
 export const getServerSideProps: GetServerSideProps<{
   tripDetails: any
   airports: any
@@ -65,6 +68,7 @@ export default function Page({
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const router = useRouter()
   const { data: session } = useSession();
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
 
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string>()
@@ -240,7 +244,10 @@ export default function Page({
                     <div className="booking-hotel__footer-total">
                       <p>Total :</p>
                       <div className="booking-hotel__footer-price">
-                        <h5>{tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.Amount} {tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.CurrencyCode}</h5>
+                        <h5>{currencySymbol} {changePrice(tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.Amount)} 
+
+                        {/* {tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.CurrencyCode} */}
+                        </h5>
                       </div>
                     </div>
                     <button disabled={loading} type="submit" className="btn btn-lg btn-success">{loading ? 'Please wait...' : 'Complete Booking'}</button>
@@ -289,7 +296,9 @@ export default function Page({
                 <div className="booking-hotel__summary-total">
                   <div className="booking-hotel__summary-total-title">Total</div>
                   <div className="booking-hotel__summary-total-price">
-                    <div className="booking-hotel__summary-total-price--text">{tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.Amount} {tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.CurrencyCode}</div>
+                    <div className="booking-hotel__summary-total-price--text">{currencySymbol} {changePrice(tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.Amount)} 
+                    {/* {tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.CurrencyCode} */}
+                    </div>
                   </div>
                 </div>
               </div>

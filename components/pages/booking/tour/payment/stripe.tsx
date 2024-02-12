@@ -6,6 +6,9 @@ import { Icons, Images } from '@/types/enums'
 import { useSession } from 'next-auth/react';
 import { callAPI } from '@/lib/axiosHelper';
 
+import Currency from "currencies.json"
+import { UseCurrencyConverter } from "@/components/convertCurrency"
+
 interface Props {
   tourBookingID: string | number
   stripe: Stripe
@@ -46,6 +49,7 @@ const CheckoutForm = ({ tourBookingID, price, currentURL, onError, onSuccess }: 
   }
 
   const { data: session } = useSession()
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
   const stripe = useStripe();
   const elements = useElements();
   const [origin, setOrigin] = useState('');
@@ -142,8 +146,7 @@ const CheckoutForm = ({ tourBookingID, price, currentURL, onError, onSuccess }: 
           <div className="booking-hotel__footer-total">
             <p>Total :</p>
             <div className="booking-hotel__footer-price">
-              <h5>$
-                {price}</h5>
+              <h5>{currencySymbol} {changePrice(price)}</h5>
               <a href="#" className="booking-hotel__footer-details">See pricing details</a>
             </div>
           </div>

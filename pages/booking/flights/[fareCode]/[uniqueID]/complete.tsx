@@ -18,6 +18,9 @@ import Link from 'next/link'
 import { useReactToPrint } from 'react-to-print';
 import { Data } from '@react-google-maps/api'
 
+import Currency from "currencies.json"
+import { UseCurrencyConverter } from "@/components/convertCurrency"
+
 
 export const getServerSideProps: GetServerSideProps<{
   tripDetails: any
@@ -59,6 +62,7 @@ export default function Page({
   uniqueID
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const { data: session, status } = useSession()
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
 
   useEffect(() => {
 
@@ -246,7 +250,9 @@ export default function Page({
                           ))}
                         </div>
                         <div className="booking-hotel__confirmation-separator"></div>
-                        <p className='d-flex justify-content-end booking-hotel__invoice-booking-important fs-6'>Total : {tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.Amount} {tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.CurrencyCode}</p>
+                        <p className='d-flex justify-content-end booking-hotel__invoice-booking-important fs-6'>Total : {currencySymbol} {changePrice(tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.Amount)} 
+                        {/* {tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.CurrencyCode} */}
+                        </p>
                       </Fragment>
                     )}
 
