@@ -443,6 +443,10 @@ const HotelDetail = (props: personalAndHotelDataProps) => {
   const personalData = props.personalAndHotelData?.personalData;
   const hotelData = props.personalAndHotelData?.hotelData;
 
+  const totalGuestCount = (adultCount, childrenCount) => {
+    return adultCount + childrenCount;
+  }
+
   const formatStayDuration = (checkin, checkout) => {
     const checkinDate = new Date(checkin);
     const checkoutDate = new Date(checkout);
@@ -539,7 +543,9 @@ const HotelDetail = (props: personalAndHotelDataProps) => {
             <p className="cancelation__hotel-detail-title">Guest</p>
             <div className="cancelation__hotel-detail-content">
               <SVGIcon src={Icons.Users} className="" width={20} height={20} />
-              <p>{hotelData?.hotel_layout?.guest_count} guest</p>
+              <p>{totalGuestCount(hotelData?.adult_count, hotelData?.children_count)} guest ({hotelData?.adult_count} Adult {
+                hotelData?.children_count > 0 ? `, ${hotelData?.children_count} Children` : ''
+              })</p>
             </div>
           </div>
         </div>

@@ -130,7 +130,7 @@ const BookingDetails = (props: IProps) => {
     if (ok) {
       console.log("success api handle submit detail booking store   ", status, data, ok, error);
       // Call the callback function with the formData when the API call is successful
-      router.push(`/booking/tour/${idTour}/${data?.id_tour_booking}?id_plan=${id_plan}&tickets=${tickets}`)
+      router.push(`/booking/tour/${idTour}/${data?.id_tour_booking}?id_plan=${id_plan}&start_date=${start_date}&tickets=${tickets}`)
     } else {
       console.log("fail to handle submit post api detail booking store   ", status, data, ok, error);
       if (status === 400) {

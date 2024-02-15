@@ -46,9 +46,9 @@ const BookingPayment = (props: IProps) => {
   const { data, bookingDetailData, resolvedUrl } = props  
   // Convert the array to an object using destructuring
   const objData = data[0] || []; // Default to an empty array if data is falsy
-  const price = objData?.price;
+  const price = objData?.total_price;
   const idCarBooking = objData?.id_car_booking;
-  console.log("data BookingPayment index : ", objData)
+  // console.log("data BookingPayment index : ", objData)
 
   const [dataPaymentUser, setDataPaymentUser] = useState(null);
   const [loading, setLoading] = useState(true);

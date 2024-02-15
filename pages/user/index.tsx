@@ -239,7 +239,7 @@ const MyBooking = () => {
       id_booking: item?.id_hotel_booking,
       desc: {
         date: moment(item?.checkin).format("ddd, DD MMM YYYY"),
-        people: `${1} Guest`,
+        people: `${item?.hotel_booking_details?.adult_count !== null || item?.hotel_booking_details?.children_count !== null ? item?.hotel_booking_details?.adult_count + item?.hotel_booking_details?.children_count : 1} Guest`,
         duration: `${countHotelDuration(item?.checkin, item?.checkout)}`,
       },
       linkURL: `/user/booking/hotel/${item?.id_hotel_booking}`,
@@ -575,7 +575,7 @@ const MyBooking = () => {
                         date: moment(item?.checkin).format(
                           "ddd, DD MMM YYYY"
                         ),
-                        people: `${1} Guest`,
+                        people: `${item?.hotel_booking_details?.adult_count !== null || item?.hotel_booking_details?.children_count !== null ? item?.hotel_booking_details?.adult_count + item?.hotel_booking_details?.children_count : 1} Guest`,
                         duration: `${countHotelDuration(item?.checkin, item?.checkout)}`,
                       }}
                       linkURL="#"
