@@ -138,12 +138,12 @@ const Login = () => {
                   </button>
                 </form>
                 {activeStep === 'email' && (
-                  <Link href='/business/hotel/signup' className='btn goform-button goform-button--outline-green signup-business__form-button'>Create your partner account</Link>
+                  <Link href='/business/car/signup' className='btn goform-button goform-button--outline-green signup-business__form-button'>Create your partner account</Link>
                 )}
                 <p className='signup-business__left-info'>By signing in or creating an account, you agree with our <a>Terms & conditions</a> and <a>Privacy statement</a></p>
               </div>
               <div className='signup-business__left-footer'>
-                <p>All rights reserved. Copyright 2022 – GoForUmrah.com™</p>
+                <p>All rights reserved. Copyright 2024 – GoForUmrah.com™</p>
               </div>
             </div>
           </div>

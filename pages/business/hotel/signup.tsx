@@ -236,8 +236,14 @@ const Signup = () => {
                       )}
 
                       {error && (
-                        <div className="d-flex flex-column align-items-stretch text-danger-main text-center" style={{ marginTop: 24 }}>
-                          {error}
+                        <div className="d-flex flex-column align-items-stretch text-center" style={{ marginTop: 24 }}>
+                          <p className='text-danger-main'>
+                            {error && error === 'Email or Username is already in use.'
+                              ?
+                              <>Email or Username is already in use, If you already have an account, <span className='d-block'>please proceed to the <Link href="/business/hotel/login" className='booking-hotel__aggreement-link'>login page</Link>.</span>
+                              </>
+                              : error}
+                          </p>
                         </div>
                       )}
 
@@ -254,7 +260,7 @@ const Signup = () => {
                     <p className='signup-business__left-info'>By signing in or creating an account, you agree with our <a>Terms & conditions</a> and <a>Privacy statement</a></p>
                   </div>
                   <div className='signup-business__left-footer'>
-                    <p>All rights reserved. Copyright 2022 – GoForUmrah.com™</p>
+                    <p>All rights reserved. Copyright 2024 – GoForUmrah.com™</p>
                   </div>
                 </div>
               </div>
