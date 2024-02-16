@@ -150,9 +150,8 @@ const Signup = () => {
                   <h3 className='signup-business__verify-title'>Verify your email address</h3>
                   <p className='signup-business__verify-caption'>
                     We sent you an email with a verification link to <strong>{email}</strong>.
-                    To confirm your account please follow the link in the email we just sent.
+                    Please open your email and follow the link in the email we just sent.
                   </p>
-                  <a href="#" className="btn goform-button goform-button--fill-green signup-business__form-submit">Open your email</a>
                 </div>
               </div>
             </div>
@@ -260,7 +259,7 @@ const Signup = () => {
                     <p className='signup-business__left-info'>By signing in or creating an account, you agree with our <a>Terms & conditions</a> and <a>Privacy statement</a></p>
                   </div>
                   <div className='signup-business__left-footer'>
-                    <p>All rights reserved. Copyright 2022 – GoForUmrah.com™</p>
+                    <p>All rights reserved. Copyright 2024 – GoForUmrah.com™</p>
                   </div>
                 </div>
               </div>
