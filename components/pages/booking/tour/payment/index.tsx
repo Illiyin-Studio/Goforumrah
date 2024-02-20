@@ -115,7 +115,7 @@ const BookingPayment = ({ data, resolvedUrl, summaryData }: IProps) => {
 
   function removeQueryParameters(url) {
     /// Use regex to remove specified query parameters and the leading "?"
-    return url.replace(/(\?|&)id_plan=[^&]*/g, '').replace(/(\?|&)tickets=[^&]*/g, '').replace(/\?$/, '');
+    return url.replace(/(\?|&)id_plan=[^&]*/g, '').replace(/(\?|&)start_date=[^&]*/g, '').replace(/(\?|&)tickets=[^&]*/g, '').replace(/\?$/, '');
   }
 
 
