@@ -9,12 +9,16 @@ import { RFHDate, RFHInput, RFHSelect } from '@/components/forms/fields'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/router'
 import LoadingOverlay from '@/components/loadingOverlay/index'
+import { UseCurrencyConverter } from '@/components/convertCurrency'
+import StripePaymentElements from './stripe'
+import { Stripe, loadStripe } from '@stripe/stripe-js'
 
 interface IProps {
-  handleNextStep: () => void
+  handleNextStep?: () => void
   data?: any
   bookingDetailData?: any
-  onDataPaymentSubmit: (formData: any) => void;
+  resolvedUrl?: string
+  onDataPaymentSubmit?: (formData: any) => void;
 }
 interface formProps{
   formData: {
@@ -39,15 +43,72 @@ interface handleSubmitProps{
 const BookingPayment = (props: IProps) => {
   const { data: session, status } = useSession();
   const router = useRouter();
-  const { data, bookingDetailData } = props
+  const { data, bookingDetailData, resolvedUrl } = props  
+  // Convert the array to an object using destructuring
+  const objData = data[0] || []; // Default to an empty array if data is falsy
+  const price = objData?.total_price;
+  const idCarBooking = objData?.id_car_booking;
+  // console.log("data BookingPayment index : ", objData)
+
   const [dataPaymentUser, setDataPaymentUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  console.log('Booking Detail Data :', bookingDetailData);
+  // console.log('Booking Detail Data :', bookingDetailData);
 
-  const { id : id_car_business_fleet, checkin, checkout} = router.query;
-  const queryParams = `id=${id_car_business_fleet}&checkin=${checkin}&checkout=${checkout}`;
+  const { checkin, checkout} = router.query;
+  const queryParams = `id=${objData?.id_car_business_fleet}&checkin=${checkin}&checkout=${checkout}`;
   // console.log(queryParams)
+
+  // Start::Stripe logic
+  const [stripePromise, setStripePromise] = useState<Stripe | null>(null);
+  const [stripeClientSecret, setStripeClientSecret] = useState<string | null>(null);
+
+  const initializeStripe = async () => {
+    if (!process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY) return;
+
+    const [stripePromise, stripeClientSecret] = await Promise.all([
+      loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY),
+      new Promise(async (resolve, reject) => {
+        try {
+          const response = await fetch('/api/create-payment-intent', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ amount: Math.round(price * 100), currency: 'usd', }), // Adjust amount and currency as needed
+          });
+
+          const data = await response.json();
+          if (data.clientSecret) {
+            resolve(data.clientSecret);
+          } else {
+            resolve(null)
+            // Handle error scenario where client secret is not retrieved
+          }
+        } catch (error) {
+          // Handle fetch error
+          resolve(null)
+          console.error(error);
+        }
+      })
+    ]);
+
+    if (!stripePromise || !stripeClientSecret) return setError('Failed to initialize stripe.')
+
+    setStripePromise(stripePromise)
+    setStripeClientSecret(stripeClientSecret as string)
+  }
+  // End::Stripe logic
+
+  useEffect(() => {
+    (async () => {
+      setLoading(true)
+
+      await initializeStripe()
+
+      setLoading(false)
+    })()
+  }, []); // Trigger the fetch when the currentPage changes
 
   //Forms
   const [formData, setFormData] = useState({
@@ -61,10 +122,6 @@ const BookingPayment = (props: IProps) => {
 
   const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     event.preventDefault();
-    const { status, data, ok, error } = await callAPI('/car-business-booking/add-booking', 'POST', bookingDetailData, true)
-    console.log(status, data, ok, error);
-    if (ok) {
-      console.log("success api handle submit detail booking car store   ", status, data, ok, error);
       setFormData((prevFormData) => ({
         ...prevFormData,
         id_car_booking: Number(data.id_car_booking),
@@ -72,22 +129,14 @@ const BookingPayment = (props: IProps) => {
       console.log("formData Car Payment : ", formData);
       // Call the callback function with the formData when the API call is successful
       if(data){        
-        const { status : statusPayment, data : dataPayment, ok : okPayment, error : errorPayment } = await callAPI('/car-business-booking/add-payment', 'POST', {id_car_booking: Number(data.id_car_booking), card_name: formData.card_name, card_number: formData.card_number, card_type: formData.card_type, expired_date: formData.expired_date, cvv: formData.cvv }, true)
-        if (ok) {
-          console.log("success api handle submit BOOKING car PAYMENT store   ", statusPayment, dataPayment, okPayment, errorPayment);
-          // Call the callback function with the formData when the API call is successful
-          props.onDataPaymentSubmit(dataPayment);
+        const { status : statusPayment, data : dataPayment, ok : okPayment, error : errorPayment } = await callAPI('/car-business-booking/add-payment', 'POST', {id_car_booking: Number(objData.id_car_booking), card_name: formData.card_name, card_number: formData.card_number, card_type: formData.card_type, expired_date: formData.expired_date, cvv: formData.cvv }, true)
+        if (okPayment) {
+          // console.log("success api handle submit BOOKING car PAYMENT store   ", statusPayment, dataPayment, okPayment, errorPayment);
+          router.push(`/booking/book-transfer/${Number(objData?.id_car_business_fleet)}/${Number(objData.id_car_booking)}/complete`);
         } else {
           console.log("fail to handle submit post api BOOKING car PAYMENT store   ", statusPayment, dataPayment, okPayment, errorPayment);
         }
       }
-    } else {
-      console.log("fail to handle submit post api detail booking store   ", status, data, ok, error);
-      if (status === 400) {
-        // Redirect back to the booking details page with the query parameters
-        router.push(`/car/detail?${queryParams}`);
-      }
-    }
   };
 
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -97,7 +146,7 @@ const BookingPayment = (props: IProps) => {
       [name]: value,
     }));
 
-    console.log('Booking Payment Form Data Update : ', formData);
+    // console.log('Booking Payment Form Data Update : ', formData);
   };
 
   const handleInputCardNumberChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -120,7 +169,7 @@ const BookingPayment = (props: IProps) => {
       card_number: formattedValue,
     }));
 
-    console.log('Booking Payment Form Data Update : ', formData);
+    // console.log('Booking Payment Form Data Update : ', formData);
   };
 
   
@@ -147,7 +196,7 @@ const BookingPayment = (props: IProps) => {
       }));
     }
 
-    console.log('Booking Payment Form Data Update : ', formData);
+    // console.log('Booking Payment Form Data Update : ', formData);
   };
   
   const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
@@ -157,7 +206,7 @@ const BookingPayment = (props: IProps) => {
       [name]: value,
     }));
 
-    console.log('Booking Payment Form Data Update : ', formData);
+    // console.log('Booking Payment Form Data Update : ', formData);
   };
   
   // Add a state for the checkbox
@@ -166,24 +215,28 @@ const BookingPayment = (props: IProps) => {
   // Handle the checkbox change event
   const handleAgreementChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setAgreementChecked(event.target.checked);
-    console.log('Update FormData : ', formData);
+    // console.log('Update FormData : ', formData);
   };  
 
-  // Create a state variable for the remaining time (in seconds)
-  const [remainingTime, setRemainingTime] = useState(24 * 60 * 60);
+  
+  const calculateRemainingTime = () => {
+    const createdAtTimestamp = new Date(objData.created_at || null).getTime();
+    const currentTime = new Date().getTime();
+    const timeDifferenceInSeconds = Math.floor((currentTime - createdAtTimestamp) / 1000);
 
-  // Create a function to format the remaining time as HH:mm:ss
-  const formatTime = (time) => {
-    const hours = Math.floor(time / 3600);
-    const minutes = Math.floor((time % 3600) / 60);
-    const seconds = time % 60;
-    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    // Set a limit for the countdown (e.g., 24 hours)
+    const maxCountdown = 24 * 60 * 60;
+
+    return Math.max(maxCountdown - timeDifferenceInSeconds, 0);
   };
+
+  // Create a state variable for the remaining time (in seconds)
+  const [remainingTime, setRemainingTime] = useState(calculateRemainingTime);
 
   // Update the countdown every second
   useEffect(() => {
     const timer = setInterval(() => {
-      setRemainingTime((prevTime) => prevTime - 1);
+      setRemainingTime((prevTime) => Math.max(prevTime - 1, 0));
     }, 1000);
 
     // Clear the interval when the component unmounts
@@ -191,8 +244,6 @@ const BookingPayment = (props: IProps) => {
       clearInterval(timer);
     };
   }, []);
-
-
 
   const fetchData = async () => {
     if(status !== 'authenticated') return
@@ -219,34 +270,97 @@ const BookingPayment = (props: IProps) => {
     if (dataPaymentUser) return
     fetchData();
   }, []); // Trigger the fetch when the currentPage changes
-  console.log('Booking Payment Form Data Update : ', formData);
+  // console.log('Booking Payment Form Data Update : ', formData);
   return (
     <>
-      <div className="booking-hotel__timer">
-        <div className="container">
-          <div className="booking-hotel__timer-wrapper">
-            <p>Complete our payment in</p>
-            <div className="booking-hotel__timer-countdown">
+      {loading && <LoadingOverlay />}
+      {error && <LoadingOverlay title='An Error Occured' subtitle={error || 'Unknown error'} />}
+
+      <Countdown data={objData} />
+
+      <div className="container">
+        <div className="booking-hotel__wrapper">
+          <div className="booking-hotel__inner">
+            <BannerSection />
+            {!!(stripePromise && stripeClientSecret) && (
+              <StripePaymentElements
+                idCarBooking={idCarBooking}
+                stripe={stripePromise}
+                clientSecret={stripeClientSecret}
+                price={price}
+                currentURL={resolvedUrl}
+                onError={(error) => setError(error)}
+                onSuccess={() => router.replace(resolvedUrl + '/complete')}
+              />
+            )}
+          </div>
+          <BookingSummary data={objData}/>
+        </div>
+      </div>
+    </>
+  )
+}
+
+const Countdown = (props) => {
+  // console.log('Countdown : ', props.data);
+
+  const calculateRemainingTime = () => {
+    const createdAtTimestamp = new Date(props.data.created_at).getTime();
+    const currentTime = new Date().getTime();
+    const timeDifferenceInSeconds = Math.floor((currentTime - createdAtTimestamp) / 1000);
+
+    // Set a limit for the countdown (e.g., 24 hours)
+    const maxCountdown = 24 * 60 * 60;
+
+    return Math.max(maxCountdown - timeDifferenceInSeconds, 0);
+  };
+
+  // Create a state variable for the remaining time (in seconds)
+  const [remainingTime, setRemainingTime] = useState(calculateRemainingTime);
+
+  // Update the countdown every second
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setRemainingTime((prevTime) => Math.max(prevTime - 1, 0));
+    }, 1000);
+
+    // Clear the interval when the component unmounts
+    return () => {
+      clearInterval(timer);
+    };
+  }, []);
+  return (
+    <div className="booking-hotel__timer">
+      <div className="container">
+        <div className="booking-hotel__timer-wrapper">
+          <p>Complete our payment in</p>
+          <div className="booking-hotel__timer-countdown">
             <div className="booking-hotel__timer-number">{Math.floor(remainingTime / 3600).toString().padStart(2, '0')}</div>
             <p>:</p>
             <div className="booking-hotel__timer-number">{Math.floor((remainingTime % 3600) / 60).toString().padStart(2, '0')}</div>
             <p>:</p>
             <div className="booking-hotel__timer-number">{(remainingTime % 60).toString().padStart(2, '0')}</div>
-            </div>
           </div>
         </div>
       </div>
-      <div className="container">
-        <div className="booking-hotel__wrapper">
-          <form action="#" className="booking-hotel__inner">
-            <PaymentSection handleInputChange={handleInputChange} handleSelectChange={handleSelectChange} formData={formData} handleInputCardNumberChange={handleInputCardNumberChange} handleInputExpiredDate={handleInputExpiredDate}/>
-            <AggreementSection agreementChecked={agreementChecked} handleAgreementChange={handleAgreementChange} />
-            <FooterSection agreementChecked={agreementChecked} handleSubmit={handleSubmit} {...props} />
-          </form>
-          <BookingSummary data={data}/>
-        </div>
-      </div>
-    </>
+    </div>
+  )
+}
+
+const BannerSection = () => {
+  const bannerInfo =
+  {
+    title: '',
+    description: 'In response to Coronavirus (COVID-19), additional safety and sanitation measures are in effect at this property.',
+    icon: Icons.FaceMask,
+    linkText: 'Learn More',
+    linkURL: '#'
+  }
+
+  return (
+    <div className="">
+      <BannerInfo {...bannerInfo} />
+    </div>
   )
 }
 
@@ -314,17 +428,20 @@ const AggreementSection = (props) => {
 const FooterSection = (props) => {
   const {data : dataCarBooking} = props
   const { data, status } = useSession()
+  const objDataCarBooking = dataCarBooking[0] || []; // Default to an empty array if data is falsy
+  // console.log('objDataCarBooking footer', objDataCarBooking)
 
   const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'customer'
   const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'customer')
 
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
   return (
     <div className="booking-hotel__card">
       <div className="booking-hotel__footer">
         <div className="booking-hotel__footer-total">
           <p>Total :</p>
           <div className="booking-hotel__footer-price">
-            <h5>$ {props.data?.book_details?.total_price}</h5>
+            <h5>{currencySymbol} {changePrice(String( objDataCarBooking?.total_price))}</h5>
             <a href="#" className="booking-hotel__footer-details">See pricing details</a>
           </div>
         </div>        

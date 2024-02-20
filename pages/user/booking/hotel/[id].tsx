@@ -17,6 +17,9 @@ import logoTextDark from '@/assets/images/logo_text_dark.svg';
 import Image from 'next/image';
 import LoadingOverlay from '@/components/loadingOverlay'
 
+import Currency from "currencies.json"
+import { UseCurrencyConverter } from "@/components/convertCurrency"
+
 interface HotelRoomProps {
   data: any;
 }
@@ -39,7 +42,7 @@ const BookingHotelDetails = (props) => {
   const id_hotel_booking = props.id ?? id;
   const idHotelBooking = id_hotel_booking;
   const id_customer = session?.user.id;
-  const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled']
+  const bookingStatus = ["Payment Needed", "Credit Card Not Verified", "Confirmed", "Rejected", "Cancelled", "Check In", "Check Out"];
   console.log("id_hotel_booking : ", id_hotel_booking)
   console.log("id_customer : ", id_customer)
 
@@ -54,7 +57,7 @@ const BookingHotelDetails = (props) => {
 
   // Define a state to hold the merged data
   const [personalAndHotelData, setPersonalAndHotelData] = useState(null);
-  console.log("PERSONAL HOTEL DATA : ", personalAndHotelData)
+  // console.log("PERSONAL HOTEL DATA : ", personalAndHotelData)
 
   useEffect(() => {
     if (!id_customer || !id_hotel_booking) return
@@ -88,6 +91,7 @@ const BookingHotelDetails = (props) => {
         const { status, data, ok, error } = await callAPI('/hotel-booking/detail', 'POST', { id_hotel_booking: id_hotel_booking }, true);
         setHotelData(data);
         // setHotelPoliciesData(data);
+        console.log('hotel layout : ', data?.hotel_layout);
 
         if (data?.status >= 2) {
           setIsStatusCompleted(true);
@@ -163,11 +167,12 @@ const Utterance = (props: UtteranceProps & personalAndHotelDataProps) => {
 
   console.log(props);
 
-  const statusReservationValue = ['Need to fill out the payment form', 'Waiting Payment Verification', 'Confirmed', 'Rejected', 'Cancelled'];
   const personalData = props.personalAndHotelData?.personalData;
   const hotelData = props.personalAndHotelData?.hotelData;
 
-  const statusIndex = hotelData?.status || 0; // Default to 0 if status is not available
+  const statusReservationValue = ['Need to fill out the payment form', 'Waiting Payment Verification', 'Confirmed', 'Rejected by admin', 'Cancelled', 'Checked In', 'Checked Out', 'Completed'];
+
+  const statusIndex = hotelData?.reservation_status == 1 ? 5 : hotelData?.reservation_status == 2 ? 6 : hotelData?.status || 0; // Default to 0 if status is not available
   const statusMessage = statusReservationValue[statusIndex];
 
   const componentRef = useRef();
@@ -410,6 +415,9 @@ const TicketCombo = () => {
 const Payment = (props: personalAndHotelDataProps) => {
   const personalData = props.personalAndHotelData?.personalData;
   const hotelData = props.personalAndHotelData?.hotelData;
+
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
+
   return (
     <div className="cancelation__card">
       <div className="cancelation__payment">
@@ -422,7 +430,7 @@ const Payment = (props: personalAndHotelDataProps) => {
         <hr className="cancelation__card-separator" />
         <div className="cancelation__payment-total">
           <p className="cancelation__payment-total-text">Total payment</p>
-          <h5>$ {hotelData?.price_amount}</h5>
+          <h5>{currencySymbol} {changePrice(hotelData?.hotel_layout.price)}</h5>
         </div>
         {/* This content is unavailable For a moment */}
         {/* <Link className="cancelation__payment-link" href="#">Show More</Link> */}
@@ -434,6 +442,33 @@ const Payment = (props: personalAndHotelDataProps) => {
 const HotelDetail = (props: personalAndHotelDataProps) => {
   const personalData = props.personalAndHotelData?.personalData;
   const hotelData = props.personalAndHotelData?.hotelData;
+
+  const totalGuestCount = (adultCount, childrenCount) => {
+    return adultCount + childrenCount;
+  }
+
+  const formatStayDuration = (checkin, checkout) => {
+    const checkinDate = new Date(checkin);
+    const checkoutDate = new Date(checkout);
+  
+    const nights = Math.ceil((checkoutDate.getTime() - checkinDate.getTime()) / (1000 * 60 * 60 * 24));
+  
+    const isCheckoutAfterNoon = checkoutDate.getHours() >= 12;
+    const isCheckinBeforeNoon = checkinDate.getHours() < 12;
+  
+    const days = nights + (isCheckinBeforeNoon ? 1 : 0);
+  
+    if (days === 1 && isCheckoutAfterNoon) {
+      return '1 day 1 night';
+    } else if (days === 1 && !isCheckoutAfterNoon) {
+      return '1 night';
+    } else if (nights === 1 && isCheckinBeforeNoon) {
+      return '1 day';
+    } else {
+      return `${days} days ${nights} nights`;
+    }
+  };  
+  
   return (
     <div className="cancelation__card">
       <p className="cancelation__card-title">Booking details</p>
@@ -494,7 +529,7 @@ const HotelDetail = (props: personalAndHotelDataProps) => {
             <p className="cancelation__hotel-detail-title">Duration</p>
             <div className="cancelation__hotel-detail-content">
               <SVGIcon src={Icons.Sun} className="" width={20} height={20} />
-              <p>{Math.ceil(Number(new Date(hotelData?.checkout)) - Number(new Date(hotelData?.checkin))) / (1000 * 60 * 60 * 24)} day</p>
+              <p>{formatStayDuration(hotelData?.checkin, hotelData?.checkout)}</p>
             </div>
           </div>
           <div className="cancelation__hotel-detail-item">
@@ -508,7 +543,9 @@ const HotelDetail = (props: personalAndHotelDataProps) => {
             <p className="cancelation__hotel-detail-title">Guest</p>
             <div className="cancelation__hotel-detail-content">
               <SVGIcon src={Icons.Users} className="" width={20} height={20} />
-              <p>{hotelData?.hotel_layout?.guest_count} guest</p>
+              <p>{totalGuestCount(hotelData?.adult_count, hotelData?.children_count)} guest ({hotelData?.adult_count} Adult {
+                hotelData?.children_count > 0 ? `, ${hotelData?.children_count} Children` : ''
+              })</p>
             </div>
           </div>
         </div>
@@ -572,26 +609,25 @@ const HotelManage = (props: idHotelBookingProps & personalAndHotelDataProps) => 
           <p>Edit guest details</p>
           <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
         </Link>
-        <Link href="#" className="cancelation__flight-manage">
-          <SVGIcon src={Icons.Pencil} className="cancelation__flight-manage-icon" width={24} height={24} />
-          <p>Change your room</p>
-          <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
-        </Link>
-        <Link href="#" className="cancelation__flight-manage">
-          <SVGIcon src={Icons.SandClock} className="cancelation__flight-manage-icon" width={24} height={24} />
-          <p>Reschedule</p>
-          <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
-        </Link>
-        <Link href="#" className="cancelation__flight-manage">
-          <SVGIcon src={Icons.Door} className="cancelation__flight-manage-icon" width={24} height={24} />
-          <p>Change your room</p>
-          <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
-        </Link>
-        <Link href={`/user/booking/hotel/cancellation?id_booking=${props?.idHotelBooking}`} className="cancelation__flight-manage cancelation__flight-manage--cancel">
-          <SVGIcon src={Icons.Cancel} width={24} height={24} />
-          <p>Cancel booking</p>
-          <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
-        </Link>
+        {hotelData?.reservation_status !== 1 && hotelData?.reservation_status !== 2 && (
+          <>
+          <Link href="#" className="cancelation__flight-manage">
+            <SVGIcon src={Icons.Pencil} className="cancelation__flight-manage-icon" width={24} height={24} />
+            <p>Change your room</p>
+            <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
+          </Link>
+          <Link href="#" className="cancelation__flight-manage">
+            <SVGIcon src={Icons.SandClock} className="cancelation__flight-manage-icon" width={24} height={24} />
+            <p>Reschedule</p>
+            <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
+          </Link>
+          <Link href={`/user/booking/hotel/cancellation?id_booking=${props?.idHotelBooking}`} className="cancelation__flight-manage cancelation__flight-manage--cancel">
+            <SVGIcon src={Icons.Cancel} width={24} height={24} />
+            <p>Cancel booking</p>
+            <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
+          </Link>
+          </>          
+        )}
       </div>
     </div>
   )

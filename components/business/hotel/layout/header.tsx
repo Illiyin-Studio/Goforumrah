@@ -19,61 +19,89 @@ const Header = (props: HeaderProps) => {
   const [propertyHotelData, setPropertyHotelData] = useState(null);
   const [userData, setUserData] = useState(null);
   // console.log("Session : ", session)
+  // console.log(propertyHotelData);
 
-  
+
+
   const fetchData = async () => {
-    if(!propertyHotelData){
+    if (!propertyHotelData && session?.data?.user?.id) {
       try {
         // Requires a user_id reference for the endpoint below
-        const { status, data, ok, error } =  await callAPI('/hotel/list-property', 'POST', { id_hotel_business: session?.data?.user?.id }, true)
+        const { status, data, ok, error } = await callAPI('/hotel/list-property', 'POST', { id_hotel_business: session?.data?.user?.id }, true)
         // Assuming propertyHotel is an array
         const lastIndex = data.length - 1;
-        console.log(lastIndex)
+        // console.log(lastIndex)
         if (lastIndex >= 0) {
-          setPropertyHotelData(data[lastIndex]);
+          setPropertyHotelData(data[0]);
         }
       } catch (error) {
         console.log(error);
-      }      
+      }
     }
 
-    if(!userData){
+    if (!userData && session?.data?.user?.id) {
       try {
         // Requires a user_id reference for the endpoint below
-        const { status : statusUser, data : dataUser, ok : okUser, error : errorUser } =  await callAPI('/hotel-business/show', 'POST', { id_hotel_business: session?.data?.user?.id }, true)
+        const { status: statusUser, data: dataUser, ok: okUser, error: errorUser } = await callAPI('/hotel-business/show', 'POST', { id_hotel_business: session?.data?.user?.id }, true)
         // Assuming propertyHotel is an array
         setUserData(dataUser);
       } catch (error) {
         console.log(error);
-      }        
+      }
     }
 
     return
   };
 
   useEffect(() => {
-    if(propertyHotelData && userData) return
+    if (propertyHotelData && userData) return
     fetchData();
-  }, []);
+  }, [session]);
 
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
 
   // console.log("propertyHotelData fetched : ", propertyHotelData)
   // console.log("userData fetched : ", userData)
+  // console.log("session User : ", session)
+
+  const [profilePhoto, setProfilePhoto] = useState(null)
+
+  const getPropertyProfile = async () => {
+    try {
+      const { data: profile, ok: profileOk, error: profileError } = await callAPI(`/hotel-account-menu/business-setting-property/show`, 'POST', { id_hotel_business: session?.data?.user?.id }, true)
+      if (profileError) {
+        console.error('Fetching error: ', profileError)
+      }
+      if (profileOk && profile) {
+        setProfilePhoto(profile?.profile_icon || profile?.hotel_photos?.[0]?.photo)
+      }
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+  useEffect(() => {
+    if (!session?.data?.user?.id) return
+    if (!profilePhoto) {
+      getPropertyProfile()
+    }
+  }, [session?.data?.user?.id])
+
+  // console.log("profilePhoto : ", profilePhoto)
 
   return (
-    <div className="admin-header">
+    <div className="admin-header admin-business-header">
       <div className="admin-business-header__left">
         <button className="admin-header__sidemenu-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasLeft" aria-controls="offcanvasLeft">
           <SVGIcon src={Icons.Sort} width={24} height={24} />
         </button>
         <div className="admin-business-header__left-content">
           <div className="admin-business-header__left-content-img">
-            <img className="manage-review__modal-desc-image" src={!!propertyHotelData?.hotel_photo.length ? propertyHotelData?.hotel_photo[0].photo : Images.Placeholder} alt="Review Image" width={48} height={48} />
+            <img src={profilePhoto || Images.Placeholder} alt="" width={48} height={48} />
           </div>
           <div className="admin-business-header__left-content-wrapper">
-            <div className="admin-business-header__left-content-location">{propertyHotelData ? propertyHotelData?.property_name : "Big Makkah Hotel"}</div>
-            <div className="admin-business-header__left-content-desc">{propertyHotelData ? "#" + propertyHotelData?.id_hotel : "#10292827"}</div>
+            <div className="admin-business-header__left-content-location">{propertyHotelData && propertyHotelData?.property_name}</div>
+            <div className="admin-business-header__left-content-desc">{propertyHotelData && "#" + propertyHotelData?.id_hotel}</div>
           </div>
         </div>
         <div className="admin-business-header__left-content-link">
@@ -81,16 +109,16 @@ const Header = (props: HeaderProps) => {
         </div>
       </div>
       <div className="admin-header__right-content">
-        <div className="admin-header__search">
-          <input type="text" className="form-control" placeholder="Search" />
+        {/* <div className="admin-header__search">
+          <input type="text" className="form-control" placeholder="Search" /> // TEMPORARILY HIDDEN SEARCH BAR
           <SVGIcon src={Icons.Search} width={20} height={20} />
-        </div>
+        </div> */}
         <div className="admin-header__notification">
           <SVGIcon src={Icons.Bell} width={24} height={24} className="admin-header__notification-toggle admin-business-header__notification-toggle--has-dot" />
         </div>
         <div className="admin-header__user">
           <div className="admin-header__user-toggle " onClick={() => setShowReviewDropdown(true)}>
-            <BlurPlaceholderImage src={defaultProfileImage} alt="Administrator" width={64} height={64} className="admin-header__user-image" />
+            <img src={profilePhoto || Images.Placeholder} alt="Administrator" width={64} height={64} className="admin-header__user-image" />
             <div className="admin-header__user-group">
               <div className="admin-header__user-name">{userData ? userData?.firstname + " " + userData?.lastname : ""}</div>
               <div className="admin-header__user-title">Administrator</div>
@@ -99,10 +127,10 @@ const Header = (props: HeaderProps) => {
             <DropdownMenu show={showReviewDropdown} setShow={setShowReviewDropdown} className="admin-business__header-dropdown-menu admin-business-header__dropdown-menu" style={{ marginTop: 16, width: 273 }}>
               <div className="admin-business-header__shape-triangle"></div>
               <div className="custom-dropdown-menu__options">
-                <Link href={"/business/hotel/account/change-password"} className="admin-business-header__list-menu">
+                <Link href={"/business/hotel/account"} className="admin-business-header__list-menu">
                   <div className="admin-business-header__list-menu-wrapper">
-                    <SVGIcon src={Icons.Lock} width={20} height={20} className="admin-header__user-arrow" color='#616161' />
-                    <p className='admin-business-header__list-menu-caption'>Change Password</p>
+                    <SVGIcon src={Icons.Setting} width={20} height={20} className="admin-header__user-arrow" color='#616161' />
+                    <p className='admin-business-header__list-menu-caption'>Account setting</p>
                   </div>
                   <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="admin-header__user-arrow" color='#D9E0E4' />
                 </Link>

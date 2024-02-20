@@ -8,7 +8,6 @@ import SearchHotel from '@/components/pages/search/hotel'
 import SearchFlights from '@/components/pages/search/flights'
 import SearchBookTransfer from '@/components/pages/search/book-transfer'
 import SearchTourPackage from '@/components/pages/search/tour-package'
-import SearchSkyscanner from '@/components/pages/search/skyscanner'
 
 interface IProps {
   service: Services
@@ -21,7 +20,6 @@ const Search = (props: IProps) => {
     [Services.Flights]: <SearchFlights />,
     [Services.BookTransfer]: <SearchBookTransfer />,
     [Services.TourPackage]: <SearchTourPackage />,
-    [Services.Skyscanner]: <SearchSkyscanner />,
   }
 
   return (

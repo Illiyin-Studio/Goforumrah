@@ -11,6 +11,7 @@ import { useSession } from "next-auth/react"
 import { callAPI, callMystiflyAPI, callSkyscannerAPI } from "@/lib/axiosHelper"
 import moment from "moment"
 import LoadingOverlay from "@/components/loadingOverlay"
+import airlines from '@/lib/db/airlines.json'
 
 
 export default function BookingHotel() {
@@ -26,7 +27,7 @@ export default function BookingHotel() {
 
   const [loading, setLoading] = useState<boolean>(true)
   const [data, setData] = useState<any[]>([])
-  const [mystiflyBookingIDs, setMystiflyBookingIDs] = useState<{ name: string, MFRef: string }[]>([])
+  const [mystiflyBookingIDs, setMystiflyBookingIDs] = useState<{ name: string, MFRef: string, idCustomer: number }[]>([])
 
   const [currentPage, setCurrentPage] = useState<number>(1)
 
@@ -39,7 +40,7 @@ export default function BookingHotel() {
       const { ok, data, error } = await callAPI('/flight-booking/show', 'POST', { sort: 1 }, true)
 
       if (ok && data) {
-        setMystiflyBookingIDs(data.map(item => ({ name: item?.fullname, MFRef: item?.mfref })).filter(value => value))
+        setMystiflyBookingIDs(data.map(item => ({ name: item?.fullname, MFRef: item?.mfref, idCustomer: item?.id_customer })).filter(value => value))
       }
     })()
   }, [status])
@@ -63,7 +64,7 @@ export default function BookingHotel() {
 
             const airports = airportsData?.places
 
-            const bookings = await Promise.all(mystiflyBookingIDs.map(async ({ name, MFRef }) => {
+            const bookings = await Promise.all(mystiflyBookingIDs.map(async ({ name, MFRef, idCustomer }) => {
               const { ok, data, status, error } = await callMystiflyAPI({
                 url: 'https://restapidemo.myfarebox.com/api/TripDetails/' + MFRef,
                 method: 'GET'
@@ -96,13 +97,14 @@ export default function BookingHotel() {
 
                 const bookingDate = data?.Data?.TripDetailsResult?.BookingCreatedOn ? moment(data?.Data?.TripDetailsResult?.BookingCreatedOn).format('DD / MM / YY') : null
 
-                return { name, MFRef, origin, originKey: origin?.DepartureAirportLocationCode, originName, originDepartureDate, destination, destinationName, returnOrigin, returnOriginKey: returnOrigin?.DepartureAirportLocationCode, returnOriginName, returnOriginDepartureDate, returnDestination, returnDestinationName, bookingDate, ...data.Data }
+                return { name, idCustomer, MFRef, origin, originKey: origin?.DepartureAirportLocationCode, originName, originDepartureDate, destination, destinationName, returnOrigin, returnOriginKey: returnOrigin?.DepartureAirportLocationCode, returnOriginName, returnOriginDepartureDate, returnDestination, returnDestinationName, bookingDate, ...data.Data }
               } else {
                 return null
               }
             }).filter((value) => value))
 
             setData(bookings)
+            setDataShow(bookings.slice(0, 10))
 
             resolve(true)
           } catch (error) {
@@ -117,11 +119,13 @@ export default function BookingHotel() {
 
   useEffect(() => {
     if (!data.length) return
+    console.log(data);
 
-    setStatusOptions(data.map(item => item?.TripDetailsResult?.TravelItinerary?.BookingStatus).filter((value, index, array) => array.indexOf(value) === index))
+
+    setStatusOptions(data.map(item => item?.TripDetailsResult?.TravelItinerary?.BookingStatus).filter((value) => value !== undefined).filter((value, index, array) => array.indexOf(value) === index))
   }, [data])
 
-  const filteredData = data.filter(item => {
+  const filteredData = data.filter((item) => item !== null).filter(item => {
     const isFilteredTabs = !!(selectedTab === 'All' ? true : (item?.TripDetailsResult?.TravelItinerary?.BookingStatus === selectedTab))
 
     const isSearch = search ? (item?.name?.toLowerCase().includes(search.toLowerCase()) || item?.originName?.toLowerCase().includes(search.toLowerCase()) || item?.originKey?.toLowerCase().includes(search.toLowerCase()) || item?.returnOriginName?.toLowerCase().includes(search.toLowerCase()) || item?.returnOriginKey?.toLowerCase().includes(search.toLowerCase())) : true
@@ -129,7 +133,19 @@ export default function BookingHotel() {
     return isFilteredTabs && isSearch
   })
 
+
+  const [dataShow, setDataShow] = useState<any[]>([])
+  console.log('dataShow', dataShow);
   const pageCounts = Math.ceil(filteredData.length / itemsPerPage)
+
+  useEffect(() => {
+    const data = filteredData.slice(0, 10)
+
+    setDataShow(data)
+  }, [search])
+
+  console.log("show", dataShow);
+
 
 
   return (
@@ -186,7 +202,7 @@ export default function BookingHotel() {
               <div className="admin-booking-flight__content">
                 {loading ? (
                   <LoadingOverlay />
-                ) : (!filteredData.length ? (
+                ) : (!dataShow.length ? (
                   <div className="text-center">Sorry, there aren't any flights data.</div>
                 ) : (
                   <table className="admin-booking-flight__table">
@@ -203,13 +219,20 @@ export default function BookingHotel() {
                       </tr>
                     </thead>
                     <tbody>
-                      {filteredData.map((item, index) => {
+                      {dataShow.map((item, index) => {
+                        const foundAirline = (airlines as any[]).find(
+                          (airline: any) =>
+                            airline.code ===
+                            item?.TripDetailsResult?.TravelItinerary?.Itineraries?.[0]?.ItineraryInfo
+                              ?.ReservationItems?.[0]?.MarketingAirlineCode
+                        );
+
                         return (
                           <PartnerList
                             key={index}
                             id={(index + 1).toString()}
                             customerName={item?.name}
-                            airline={item?.TripDetailsResult?.TravelItinerary?.Itineraries?.[0]?.ItineraryInfo?.ReservationItems?.MarketingAirlineCode}
+                            airline={foundAirline}
                             departure={`${item?.originName} ${item?.originKey ? `(${item?.originKey})` : ''}`}
                             departureDate={item?.originDepartureDate}
                             returnFrom={item?.returnOrigin ? `${item?.returnOriginName} ${item?.returnOriginKey ? `(${item?.returnOriginKey})` : ''}` : '-'}
@@ -217,7 +240,7 @@ export default function BookingHotel() {
                             date={item?.bookingDate || '-'}
                             total={`${item?.TripDetailsResult?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.Amount} ${item?.TripDetailsResult?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.CurrencyCode}`}
                             status={item?.TripDetailsResult?.TravelItinerary?.BookingStatus}
-                            linkURL={`/admin/booking/flight/${item?.MFRef}`}
+                            linkURL={`/admin/booking/flight/${item?.MFRef}/?idCustomer=${item?.idCustomer}`}
                           />
                         )
                       })}
@@ -320,7 +343,10 @@ const BookingSummary = () => {
 interface PartnerListProps {
   id: string,
   customerName: string,
-  airline: string,
+  airline: {
+    image: string,
+    name: string
+  },
   departure: string,
   departureDate: string,
   returnFrom: string,
@@ -344,8 +370,8 @@ const PartnerList = (props: PartnerListProps) => {
       </td>
       <td>
         <div className="admin-booking-flight__table-list--airline">
-          <BlurPlaceholderImage className="admin-booking-flight__table-list--icon" src={Images.Placeholder} alt="Review Image" width={20} height={20} />
-          {airline}
+          <img className="admin-booking-flight__table-list--icon" src={airline?.image || Images.Placeholder} alt="Review Image" width={20} height={20} />
+          {airline?.name}
         </div>
       </td>
       <td>

@@ -19,6 +19,7 @@ interface ManageCardProps {
     date?: string,
     time?: string,
     people?: string,
+    ticket?: string,
     vehicle?: string,
     duration?: string,
   },
@@ -33,7 +34,7 @@ const ManageCard = (props: ManageCardProps) => {
   console.log(props)
   return (
     <div className="manage__card">
-      <BlurPlaceholderImage className="manage__card-image" src={image} alt="Booking Image" width={220} height={240} />
+      <img className="manage__card-image" src={image as string} alt="Booking Image" width={220} height={240} />
       <div className="manage__card-content">
         <div className="manage__card-header">
           <div className="manage__card-header-type">
@@ -59,6 +60,14 @@ const ManageCard = (props: ManageCardProps) => {
                   <SVGIcon src={Icons.Car} width={20} height={20} />
                 </div>
                 <p>Book Transfer</p>
+              </>
+            )}
+            {type === Services.TourPackage && (
+              <>
+                <div className="manage__card-header-type--icon">
+                  <SVGIcon src={Icons.SunHorizon} width={20} height={20} />
+                </div>
+                <p>Tour Package</p>
               </>
             )}
           </div>
@@ -88,14 +97,22 @@ const ManageCard = (props: ManageCardProps) => {
               <h5 className="manage__card-title-name">{name.name}</h5>
             </>
           )}
+          {type === Services.TourPackage && (
+            <>
+              <h5 className="manage__card-title-name">{name.name}</h5>
+            </>
 
-          {status === 'check-in' && (
+          )}
+          {status === 'check-in' || status === 'Check In' && (
             <div className="manage__card-status manage__card-status--checkin">Check-in</div>
           )}
-          {status === 'confirm' && (
-            <div className="manage__card-status manage__card-status--confirm">Confirm</div>
+          {status === 'check-out' || status === 'Check Out' && (
+            <div className="manage__card-status manage__card-status--checkin">Check-out</div>
           )}
-          {status === 'completed' && (
+          {status === 'confirm' || status === 'Confirmed' && (
+            <div className="manage__card-status manage__card-status--confirm">Confirmed</div>
+          )}
+          {status === 'completed'  || status === 'Completed' && (
             <div className="manage__card-status manage__card-status--checkin">Completed</div>
           )}
           {status === 'Cancelled' && (
@@ -104,7 +121,7 @@ const ManageCard = (props: ManageCardProps) => {
           {status === 'Payment Needed' && (
             <div className="manage__card-status manage__card-status--confirm">Payment Needed</div>
           )}
-          {!['check-in', 'confirm', 'completed', 'Cancelled', 'Payment Needed'].includes(status) && (
+          {!['Completed','check-in', 'Check In', 'check-out', 'Check Out', 'confirm', 'Confirmed', 'completed', 'Cancelled', 'Payment Needed'].includes(status) && (
             <div className="manage__card-status manage__card-status--warning">{status}</div>
           )}
         </div>
@@ -113,7 +130,7 @@ const ManageCard = (props: ManageCardProps) => {
             {type === Services.Flights && (
               <>
                 <div className="manage__card-desc-tenant">
-                  <BlurPlaceholderImage alt="Tenant Logo" className="manage__card-desc-tenant--icon" src={Images.Placeholder} width={24} height={24} />
+                  <BlurPlaceholderImage alt="Tenant Logo" className="manage__card-desc-tenant--icon" src={image || Images.Placeholder} width={24} height={24} />
                   <p>{tenant}</p>
                 </div>
                 <div className="manage__card-desc-detail">
@@ -157,7 +174,7 @@ const ManageCard = (props: ManageCardProps) => {
             {type === Services.BookTransfer && (
               <>
                 <div className="manage__card-desc-tenant">
-                  <BlurPlaceholderImage alt="Tenant Logo" className="manage__card-desc-tenant--icon" src={tenantImage || Images.Placeholder} width={24} height={24} />
+                  <img alt="Tenant Logo" className="manage__card-desc-tenant--icon" src={tenantImage || Images.Placeholder} width={24} height={24} />
                   <p>{tenant}</p>
                 </div>
                 <div className="manage__card-desc-detail">
@@ -168,6 +185,28 @@ const ManageCard = (props: ManageCardProps) => {
                   <div className="manage__card-desc-item">
                     <SVGIcon src={Icons.Car} width={20} height={20} />
                     <p>{desc.vehicle}</p>
+                  </div>
+                  <div className="manage__card-desc-item">
+                    <SVGIcon src={Icons.Sun} width={20} height={20} />
+                    <p>{desc.duration}</p>
+                  </div>
+                </div>
+              </>
+            )}
+            {type === Services.TourPackage && (
+              <>
+                <div className="manage__card-desc-location">
+                <SVGIcon className="manage__card-desc-location--icon" src={Icons.MapPinOutline} width={24} height={24} />
+                  <p>{location}</p>
+                </div>
+                <div className="manage__card-desc-detail">
+                  <div className="manage__card-desc-item">
+                    <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                    <p>{desc.date}</p>
+                  </div>
+                  <div className="manage__card-desc-item">
+                    <SVGIcon src={Icons.User} width={20} height={20} />
+                    <p>{desc.ticket}</p>
                   </div>
                   <div className="manage__card-desc-item">
                     <SVGIcon src={Icons.Sun} width={20} height={20} />

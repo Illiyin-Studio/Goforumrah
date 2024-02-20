@@ -12,11 +12,11 @@ import DropdownMenu from '@/components/elements/dropdownMenu'
 import LoadingOverlay from '@/components/loadingOverlay'
 
 interface IProps {
-
+  origin, destination, dyear, dmonth, dday, ryear, rmonth, rday, adults, childrens, cabinClass
 }
 
 
-const SearchFlights = (props: IProps) => {
+const SearchFlightsSkyscanner = (props: IProps) => {
   const itemsPerPage = 10
   const sortByOptions = {
     best: 'Best',
@@ -30,8 +30,8 @@ const SearchFlights = (props: IProps) => {
     twoPlusStops: '2+ stops'
   }
 
-  const router = useRouter()
-  const { origin, destination, dyear, dmonth, dday, ryear, rmonth, rday, adults, childrens, cabinclass: cabinClass } = router.query || {}
+  // const router = useRouter()
+  const { origin, destination, dyear, dmonth, dday, ryear, rmonth, rday, adults, childrens, cabinClass } = props || {}
 
   const [loading, setLoading] = useState<boolean>(true)
   const [loadingPoll, setLoadingPoll] = useState<boolean>(false)
@@ -169,7 +169,7 @@ const SearchFlights = (props: IProps) => {
 
   useEffect(() => {
     loadFlights()
-  }, [router.query])
+  }, [props])
 
   useEffect(() => {
     window.scrollTo({ top: 0 })
@@ -683,4 +683,4 @@ const FlightCard = (props: FlightCardProps) => {
   )
 }
 
-export default SearchFlights
+export default SearchFlightsSkyscanner

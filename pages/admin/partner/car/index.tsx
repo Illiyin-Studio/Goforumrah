@@ -38,7 +38,7 @@ export default function PartnerCar() {
   const [totalPages, setTotalPages] = useState({});
   const itemsPerPage = 10
 
-  useEffect(()=> {
+  useEffect(() => {
     fetchData(currentPage)
   }, [currentPage, filter, search])
 
@@ -48,6 +48,7 @@ export default function PartnerCar() {
       filter: filter,
       search: search,
       soft_delete: null,
+      sort: 'DESC',
       show_per_page: itemsPerPage
     };
 
@@ -56,6 +57,7 @@ export default function PartnerCar() {
       filter: filter,
       search: search,
       soft_delete: null,
+      sort: 'DESC',
       show_per_page: itemsPerPage
     }
 
@@ -64,6 +66,7 @@ export default function PartnerCar() {
       filter: filter,
       search: search,
       soft_delete: null,
+      sort: 'DESC',
       show_per_page: itemsPerPage
     }
 
@@ -72,6 +75,7 @@ export default function PartnerCar() {
       filter: filter,
       search: search,
       soft_delete: 0,
+      sort: 'DESC',
       show_per_page: itemsPerPage
     }
 
@@ -80,6 +84,7 @@ export default function PartnerCar() {
       filter: filter,
       search: search,
       soft_delete: 1,
+      sort: 'DESC',
       show_per_page: itemsPerPage
     }
 
@@ -94,11 +99,11 @@ export default function PartnerCar() {
       ]);
 
       const updatedTabs = {
-        'All': dataAll.data.data,
-        "Need Review": dataNeedReview.data.data,
-        "Verified": dataVerified.data.data,
-        "Active": dataActive.data.data,
-        "Not Active": dataNotActive.data.data
+        'All': formatCarData(dataAll.data.data),
+        "Need Review": formatCarData(dataNeedReview.data.data),
+        "Verified": formatCarData(dataVerified.data.data),
+        "Active": formatCarData(dataActive.data.data),
+        "Not Active": formatCarData(dataNotActive.data.data)
       }
 
       // Calculate total pages for each tab and set them in state
@@ -126,7 +131,21 @@ export default function PartnerCar() {
     }
 
   };
-  
+
+  const formatCarData = (carData) => {
+    return carData.map((car, index) => ({
+      number: (currentPage - 1) * itemsPerPage + index + 1,
+      id_car_business: car.id_car_business,
+      company_detail: car.company_detail,
+      firstname: car.firstname,
+      car_location: car.car_location,
+      car_fleet: car.car_fleet,
+      status: car.status,
+      soft_delete: car.soft_delete,
+      last_active: car.last_active,
+    }));
+  };
+
 
 
   // Progress Bar
@@ -143,7 +162,7 @@ export default function PartnerCar() {
     const formdata = new FormData();
     formdata.append('file', selectedFile);
 
-    axios.post('/admin/partner/hotel', formdata, {
+    axios.post('/admin/partner/car', formdata, {
       headers: {
         "Content-Type": "multipart/form-data"
       },
@@ -226,7 +245,7 @@ export default function PartnerCar() {
                       <button
                         key={index}
                         className={`btn ${tab === selectedTab ? "active" : ""}`}
-                        onClick={() => {setSelectedTab(tab), setCurrentPage(1)}}
+                        onClick={() => { setSelectedTab(tab), setCurrentPage(1) }}
                       >
                         {tab}
                       </button>
@@ -332,47 +351,47 @@ export default function PartnerCar() {
                       {!loading &&
                         tabs[selectedTab].length > 0 &&
                         tabs[selectedTab].map((car, index) => (
-                          <PartnerList {...car} no={index + 1} key={index} />
+                          <PartnerList {...car} key={index} />
                         ))}
                     </tbody>
                   </table>
                 </div>
                 <div className="admin-booking-car__pagination">
-                {!loading && 
-                  tabs[selectedTab].length > 0 &&
-                  <div className="pagination">
-                  <button
-                    type="button"
-                    className="pagination__button pagination__button--arrow"
-                    onClick={() => {setCurrentPage(currentPage - 1), setLoading(true)}}
-                    disabled={currentPage === 1}
-                  >
-                    <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
-                  </button>
-                  {Array.from({ length: totalPages[selectedTab] || 1 }, (_, i) => i + 1).map((number) => {
-                    const isCloseToCurrent = number >= currentPage - 2 && number <= currentPage + 2
-                    const hasMoreOnLeft = number !== 1 && number === currentPage - 3
-                    const hasMoreOnRight = number !== totalPages && number === currentPage + 3
-                    const isFirst = number === 1
-                    const isLast = number === totalPages
+                  {!loading &&
+                    tabs[selectedTab].length > 0 &&
+                    <div className="pagination">
+                      <button
+                        type="button"
+                        className="pagination__button pagination__button--arrow"
+                        onClick={() => { setCurrentPage(currentPage - 1), setLoading(true) }}
+                        disabled={currentPage === 1}
+                      >
+                        <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
+                      </button>
+                      {Array.from({ length: totalPages[selectedTab] || 1 }, (_, i) => i + 1).map((number) => {
+                        const isCloseToCurrent = number >= currentPage - 2 && number <= currentPage + 2
+                        const hasMoreOnLeft = number !== 1 && number === currentPage - 3
+                        const hasMoreOnRight = number !== totalPages && number === currentPage + 3
+                        const isFirst = number === 1
+                        const isLast = number === totalPages
 
-                    const isVisible = isCloseToCurrent || hasMoreOnLeft || hasMoreOnRight || isFirst || isLast
+                        const isVisible = isCloseToCurrent || hasMoreOnLeft || hasMoreOnRight || isFirst || isLast
 
-                    return isVisible && (
-                      <button key={number} onClick={() => !(hasMoreOnLeft || hasMoreOnRight) && (setLoading(true), setCurrentPage(number))} type="button" className={`pagination__button ${number === currentPage ? 'active' : ''}`} style={{ cursor: hasMoreOnLeft || hasMoreOnRight ? 'default' : 'pointer' }}>{(hasMoreOnLeft || hasMoreOnRight) ? '...' : number}</button>
-                    )
-                  })}
-                  <button
-                    type="button"
-                    className="pagination__button pagination__button--arrow"
-                    onClick={() => {setCurrentPage(currentPage + 1), setLoading(true)}}
-                    disabled={currentPage === totalPages[selectedTab]}
-                  >
-                    <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
-                  </button>
-                </div>
-                }
-                
+                        return isVisible && (
+                          <button key={number} onClick={() => !(hasMoreOnLeft || hasMoreOnRight) && (setLoading(true), setCurrentPage(number))} type="button" className={`pagination__button ${number === currentPage ? 'active' : ''}`} style={{ cursor: hasMoreOnLeft || hasMoreOnRight ? 'default' : 'pointer' }}>{(hasMoreOnLeft || hasMoreOnRight) ? '...' : number}</button>
+                        )
+                      })}
+                      <button
+                        type="button"
+                        className="pagination__button pagination__button--arrow"
+                        onClick={() => { setCurrentPage(currentPage + 1), setLoading(true) }}
+                        disabled={currentPage === totalPages[selectedTab]}
+                      >
+                        <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
+                      </button>
+                    </div>
+                  }
+
                 </div>
               </div>
             </div>
@@ -387,7 +406,7 @@ export default function PartnerCar() {
 const ExportModal = () => {
   const modalRef = useRef<HTMLDivElement>(null)
   const formRef = useRef<HTMLFormElement>(null)
-  
+
   const [proggresBar, setProggresBar] = useState<number>(0);
   const [file, setFile] = useState<File | null>(null);
   const [fileUrl, setFileUrl] = useState<string | null>(null);
@@ -406,7 +425,7 @@ const ExportModal = () => {
   };
 
   // Modal event listener
-  useEffect(()=> {
+  useEffect(() => {
     const modal = modalRef.current
 
     const onModalShow = () => {
@@ -474,7 +493,7 @@ const ExportModal = () => {
           <div className="admin-partner__modal-block-wrapper">
             <div className="admin-partner__modal-block-content">
               <div className="admin-partner__modal-block-image">
-              {error ? (
+                {error ? (
                   <p>{error || 'Failed, Try Again'}</p>
                 ) : (
                   <div>
@@ -488,7 +507,7 @@ const ExportModal = () => {
               </div>
               <div className="admin-partner__modal-block-caption text-center">
                 <h3>
-                {(loading) ? "Uploading your file..." : (proggresBar > 99 ? (!error ? "Upload Successfully" : "Upload Error") : "Upload your file here")}
+                  {(loading) ? "Uploading your file..." : (proggresBar > 99 ? (!error ? "Upload Successfully" : "Upload Error") : "Upload your file here")}
                 </h3>
               </div>
               <div className="admin-partner__modal-progress">
@@ -606,8 +625,8 @@ const PartnerSummary = () => {
           </p>
           <div
             className={`admin-partner__summary-content-recap admin-partner__summary-content-recap${dataSummary?.listed_partner_percentage >= 0
-                ? "--success"
-                : "--unsuccessfull"
+              ? "--success"
+              : "--unsuccessfull"
               }`}
           >
             <p className="admin-partner__summary-content-recap--text">
@@ -622,8 +641,8 @@ const PartnerSummary = () => {
               width={20}
               height={20}
               className={`${dataSummary?.listed_partner_percentage >= 0
-                  ? "admin-booking-car__summary-header-icon"
-                  : "summary-header-icon--unsuccessfull"
+                ? "admin-booking-car__summary-header-icon"
+                : "summary-header-icon--unsuccessfull"
                 }`}
             />
           </div>
@@ -645,8 +664,8 @@ const PartnerSummary = () => {
           </p>
           <div
             className={`admin-partner__summary-content-recap admin-partner__summary-content-recap${dataSummary?.new_partner_percentage >= 0
-                ? "--success"
-                : "--unsuccessfull"
+              ? "--success"
+              : "--unsuccessfull"
               }`}
           >
             <p className="admin-partner__summary-content-recap--text">
@@ -661,8 +680,8 @@ const PartnerSummary = () => {
               width={20}
               height={20}
               className={`${dataSummary?.new_partner_percentage >= 0
-                  ? "admin-booking-car__summary-header-icon"
-                  : "summary-header-icon--unsuccessfull"
+                ? "admin-booking-car__summary-header-icon"
+                : "summary-header-icon--unsuccessfull"
                 }`}
             />
           </div>
@@ -684,8 +703,8 @@ const PartnerSummary = () => {
           </p>
           <div
             className={`admin-partner__summary-content-recap admin-partner__summary-content-recap${dataSummary?.active_partner_percentage >= 0
-                ? "--success"
-                : "--unsuccessfull"
+              ? "--success"
+              : "--unsuccessfull"
               }`}
           >
             <p className="admin-partner__summary-content-recap--text">
@@ -700,8 +719,8 @@ const PartnerSummary = () => {
               width={20}
               height={20}
               className={`${dataSummary?.active_partner_percentage >= 0
-                  ? "admin-booking-car__summary-header-icon"
-                  : "summary-header-icon--unsuccessfull"
+                ? "admin-booking-car__summary-header-icon"
+                : "summary-header-icon--unsuccessfull"
                 }`}
             />
           </div>
@@ -712,6 +731,7 @@ const PartnerSummary = () => {
 };
 
 interface PartnerListProps {
+  number: number;
   id_car_business: number;
   company_detail: any;
   firstname: string;
@@ -721,10 +741,10 @@ interface PartnerListProps {
   status: number;
   soft_delete: number;
   linkURL: string;
-  no: number;
 }
 const PartnerList = (props: PartnerListProps) => {
   const {
+    number,
     id_car_business,
     company_detail,
     firstname,
@@ -733,8 +753,6 @@ const PartnerList = (props: PartnerListProps) => {
     status,
     soft_delete,
     last_active,
-    linkURL,
-    no,
   } = props;
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false);
 
@@ -743,7 +761,7 @@ const PartnerList = (props: PartnerListProps) => {
   const fleet = car_fleet?.length;
   return (
     <tr className="admin-partner__table-list">
-      <td>{no}</td>
+      <td>{number}</td>
       <td>{businessName}</td>
       <td>{firstname}</td>
       <td>

@@ -1,6 +1,6 @@
 import Layout from "@/components/layout";
 import AdminLayout from "@/components/admin/layout";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import DropdownMenu from "@/components/elements/dropdownMenu";
 import SVGIcon from "@/components/elements/icons";
 import { Icons } from "@/types/enums";
@@ -8,8 +8,10 @@ import Link from "next/link";
 import useFetch from "@/hooks/useFetch";
 import moment from "moment";
 import LoadingOverlay from "@/components/loadingOverlay";
+import { callAPI } from "@/lib/axiosHelper";
 
 interface HotelBookingItem {
+  number: number;
   id_hotel_booking: number;
   id_hotel: number;
   customer_name: string;
@@ -18,524 +20,135 @@ interface HotelBookingItem {
   street_address: string;
   checkin: string;
   status: number;
+  reservation_status: number;
   total_room: number;
 }
 
-const BOOKING_STATUSES = [
-  "Waiting for Payment",
-  "Ongoing",
-  "Confirmed",
-  "Rejected",
-  "Cancelled",
-];
 
 export default function BookingHotel() {
-  const tabs = {
-    All: [
-      {
-        id: "01",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "12 / 06 / 22",
-        total: "2 Room",
-        status: "2",
-        linkURL: "#",
-      },
-      {
-        id: "02",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "13 / 06 / 22",
-        total: "4 Room",
-        status: "2",
-        linkURL: "#",
-      },
-      {
-        id: "03",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "14 / 06 / 22",
-        total: "1 Room",
-        status: "1",
-        linkURL: "#",
-      },
-      {
-        id: "04",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "14 / 06 / 22",
-        total: "2 Room",
-        status: "0",
-        linkURL: "#",
-      },
-      {
-        id: "05",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "15 / 06 / 22",
-        total: "1 Room",
-        status: "1",
-        linkURL: "#",
-      },
-      {
-        id: "06",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "16 / 06 / 22",
-        total: "1 Room",
-        status: "0",
-        linkURL: "#",
-      },
-      {
-        id: "07",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "17 / 06 / 22",
-        total: "2 Room",
-        status: "2",
-        linkURL: "#",
-      },
-      {
-        id: "08",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "19 / 06 / 22",
-        total: "3 Room",
-        status: "1",
-        linkURL: "#",
-      },
-    ],
-    Ongoing: [
-      {
-        id: "01",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "12 / 06 / 22",
-        total: "2 Room",
-        status: "3",
-        linkURL: "#",
-      },
-      {
-        id: "02",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "13 / 06 / 22",
-        total: "4 Room",
-        status: "3",
-        linkURL: "#",
-      },
-      {
-        id: "03",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "14 / 06 / 22",
-        total: "1 Room",
-        status: "3",
-        linkURL: "#",
-      },
-      {
-        id: "04",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "14 / 06 / 22",
-        total: "2 Room",
-        status: "3",
-        linkURL: "#",
-      },
-      {
-        id: "05",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "15 / 06 / 22",
-        total: "1 Room",
-        status: "3",
-        linkURL: "#",
-      },
-      {
-        id: "06",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "16 / 06 / 22",
-        total: "1 Room",
-        status: "3",
-        linkURL: "#",
-      },
-      {
-        id: "07",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "17 / 06 / 22",
-        total: "2 Room",
-        status: "3",
-        linkURL: "#",
-      },
-      {
-        id: "08",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "19 / 06 / 22",
-        total: "3 Room",
-        status: "3",
-        linkURL: "#",
-      },
-    ],
-    Pending: [
-      {
-        id: "01",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "12 / 06 / 22",
-        total: "2 Room",
-        status: "0",
-        linkURL: "#",
-      },
-      {
-        id: "02",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "13 / 06 / 22",
-        total: "4 Room",
-        status: "0",
-        linkURL: "#",
-      },
-      {
-        id: "03",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "14 / 06 / 22",
-        total: "1 Room",
-        status: "0",
-        linkURL: "#",
-      },
-      {
-        id: "04",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "14 / 06 / 22",
-        total: "2 Room",
-        status: "0",
-        linkURL: "#",
-      },
-      {
-        id: "05",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "15 / 06 / 22",
-        total: "1 Room",
-        status: "0",
-        linkURL: "#",
-      },
-      {
-        id: "06",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "16 / 06 / 22",
-        total: "1 Room",
-        status: "0",
-        linkURL: "#",
-      },
-      {
-        id: "07",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "17 / 06 / 22",
-        total: "2 Room",
-        status: "0",
-        linkURL: "#",
-      },
-      {
-        id: "08",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "19 / 06 / 22",
-        total: "3 Room",
-        status: "0",
-        linkURL: "#",
-      },
-    ],
-    Complete: [
-      {
-        id: "01",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "12 / 06 / 22",
-        total: "2 Room",
-        status: "1",
-        linkURL: "#",
-      },
-      {
-        id: "02",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "13 / 06 / 22",
-        total: "4 Room",
-        status: "1",
-        linkURL: "#",
-      },
-      {
-        id: "03",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "14 / 06 / 22",
-        total: "1 Room",
-        status: "1",
-        linkURL: "#",
-      },
-      {
-        id: "04",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "14 / 06 / 22",
-        total: "2 Room",
-        status: "1",
-        linkURL: "#",
-      },
-      {
-        id: "05",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "15 / 06 / 22",
-        total: "1 Room",
-        status: "1",
-        linkURL: "#",
-      },
-      {
-        id: "06",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "16 / 06 / 22",
-        total: "1 Room",
-        status: "1",
-        linkURL: "#",
-      },
-      {
-        id: "07",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "17 / 06 / 22",
-        total: "2 Room",
-        status: "1",
-        linkURL: "#",
-      },
-      {
-        id: "08",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "19 / 06 / 22",
-        total: "3 Room",
-        status: "1",
-        linkURL: "#",
-      },
-    ],
-    Canceled: [
-      {
-        id: "01",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "12 / 06 / 22",
-        total: "2 Room",
-        status: "2",
-        linkURL: "#",
-      },
-      {
-        id: "02",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "13 / 06 / 22",
-        total: "4 Room",
-        status: "2",
-        linkURL: "#",
-      },
-      {
-        id: "03",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "14 / 06 / 22",
-        total: "1 Room",
-        status: "2",
-        linkURL: "#",
-      },
-      {
-        id: "04",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "14 / 06 / 22",
-        total: "2 Room",
-        status: "2",
-        linkURL: "#",
-      },
-      {
-        id: "05",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "15 / 06 / 22",
-        total: "1 Room",
-        status: "2",
-        linkURL: "#",
-      },
-      {
-        id: "06",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "16 / 06 / 22",
-        total: "1 Room",
-        status: "2",
-        linkURL: "#",
-      },
-      {
-        id: "07",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "17 / 06 / 22",
-        total: "2 Room",
-        status: "2",
-        linkURL: "#",
-      },
-      {
-        id: "08",
-        customerName: "John Doe",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        location: "Makkah, Saudi Arab",
-        date: "19 / 06 / 22",
-        total: "3 Room",
-        status: "2",
-        linkURL: "#",
-      },
-    ],
-  };
-  const [selectedTab, setSelectedTab] = useState<number>(-1);
-  const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false);
-  const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false);
+  const [tabs, setTabs] = useState({
+    'All': [],
+    "Ongoing": [],
+    "Complete": [],
+    "Cancelled": []
+  })
 
-  const {
-    ok,
-    loading,
-    data,
-    error,
-  }: {
-    ok: boolean;
-    loading: boolean;
-    data: HotelBookingItem[];
-    error: string;
-  } = useFetch("/admin-hotel-booking/show-all", "GET", null, true);
+  const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0]);
+  const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false);
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState(4);
+  const [displayFilter, setDisplayFilter] = useState("This Year");
 
-  const itemsPerPage = 10;
-  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [loading, setLoading] = useState(true);
 
-  const [search, setSearch] = useState<string>("");
-  const [filter, setFilter] = useState<number>(-1);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState({});
+  const itemsPerPage = 10
 
-  const filteredData = (data || []).filter(
-    ({
-      customer_name,
-      hotel_name,
-      room_type,
-      street_address,
-      checkin,
-      status,
-      total_room,
-    }) => {
-      const isFilteredTabs = selectedTab > -1 ? status === selectedTab : true;
+  useEffect(() => {
+    fetchData(currentPage)
+  }, [currentPage, filter, search])
 
-      const isSearch = search
-        ? (customer_name || "").toLowerCase().includes(search.toLowerCase()) ||
-          (hotel_name || "").toLowerCase().includes(search.toLowerCase()) ||
-          (room_type || "").toLowerCase().includes(search.toLowerCase()) ||
-          (street_address || "").toLowerCase().includes(search.toLowerCase())
-        : true;
+  const fetchData = async (page) => {
+    const payloadAll = {
+      status: null,
+      search: search,
+      filter: filter,
+      sort: 'DESC',
+      show_per_page: itemsPerPage
+    };
 
-      const isDateFiltered =
-        filter > -1
-          ? (filter === 0 && moment(checkin).isSame(new Date(), "day")) ||
-            (filter === 1 && moment(checkin).isSame(new Date(), "week")) ||
-            (filter === 2 && moment(checkin).isSame(new Date(), "month")) ||
-            (filter === 3 && moment(checkin).isSame(new Date(), "year"))
-          : true;
-
-      return isFilteredTabs && isSearch && isDateFiltered;
+    const payloadOngoing = {
+      status: 1,
+      search: search,
+      filter: filter,
+      sort: 'DESC',
+      show_per_page: itemsPerPage
     }
-  );
 
-  const pageCounts = Math.ceil(filteredData.length / itemsPerPage);
+    const payloadComplete = {
+      status: 6,
+      search: search,
+      filter: filter,
+      sort: 'DESC',
+      show_per_page: itemsPerPage
+    }
+
+    const payloadCancelled = {
+      status: 4,
+      search: search,
+      filter: filter,
+      sort: 'DESC',
+      show_per_page: itemsPerPage
+    }
+
+    try {
+      // Fetch data for all tabs using Promise.all
+      const [dataAll, dataOngoing, dataComplete, dataCancelled] = await Promise.all([
+        callAPI(`/admin-hotel-booking/data?page=${page}`, 'POST', payloadAll, true),
+        callAPI(`/admin-hotel-booking/data?page=${page}`, 'POST', payloadOngoing, true),
+        callAPI(`/admin-hotel-booking/data?page=${page}`, 'POST', payloadComplete, true),
+        callAPI(`/admin-hotel-booking/data?page=${page}`, 'POST', payloadCancelled, true)
+      ]);
+      console.log(`dataAll: `, dataAll.data.data)
+
+      const updatedTabs = {
+        'All': formatHotelData(dataAll.data.data),
+        "Ongoing": formatHotelData(dataOngoing.data.data),
+        "Complete": formatHotelData(dataComplete.data.data),
+        "Cancelled": formatHotelData(dataCancelled.data.data)
+      }
+
+      // Calculate total pages for each tab and set them in state
+      const totalCount = dataAll.data.total;
+      const totalPagesAll = Math.ceil(totalCount / itemsPerPage);
+      const totalPagesOngoing = Math.ceil(dataOngoing.data.total / itemsPerPage);
+      const totalPagesComplete = Math.ceil(dataComplete.data.total / itemsPerPage);
+      const totalPagesCancelled = Math.ceil(dataCancelled.data.total / itemsPerPage);
+
+      // Set total pages in the state for each tab
+      setTotalPages({
+        'All': totalPagesAll,
+        "Ongoing": totalPagesOngoing,
+        "Complete": totalPagesComplete,
+        "Cancelled": totalPagesCancelled
+      });
+
+      setTabs(updatedTabs);
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+      console.log(error);
+    }
+
+  };
+  const formatHotelData = (hotelData) => {
+    return hotelData.map((hotel, index) => ({
+      number: (currentPage - 1) * itemsPerPage + index + 1,
+      id_hotel_booking: hotel.id_hotel_booking,
+      customer_name: hotel.customer_name,
+      hotel_name: hotel.hotel_name,
+      room_type: hotel.room_type,
+      street_address: hotel.street_address,
+      checkin: hotel.checkin,
+      total_room: hotel.total_room,
+      status: hotel.status,
+      reservation_status: hotel.reservation_status,
+    }));
+  };
+
+  const handleFilter = (value) => {
+    if (value !== filter) {
+      setFilter(Number(value));
+
+      if (value === 1) setDisplayFilter("Today");
+      if (value === 2) setDisplayFilter("This Week");
+      if (value === 3) setDisplayFilter("This Month");
+      if (value === 4) setDisplayFilter("This Year");
+    }
+
+    setShowFilterDropdown(false);
+  };
 
   return (
     <Layout>
@@ -547,19 +160,11 @@ export default function BookingHotel() {
               <div className="admin-booking-hotel__header">
                 <div className="admin-booking-hotel__header-split">
                   <div className="admin-booking-hotel__header-tab-menu">
-                    <button
-                      className={`btn ${selectedTab === -1 ? "active" : ""}`}
-                      onClick={() => setSelectedTab(-1)}
-                    >
-                      All
-                    </button>
-                    {BOOKING_STATUSES.map((tab, index) => (
+                    {Object.keys(tabs).map((tab, index) => (
                       <button
                         key={index}
-                        className={`btn ${
-                          selectedTab === index ? "active" : ""
-                        }`}
-                        onClick={() => setSelectedTab(index)}
+                        className={`btn ${tab === selectedTab ? "active" : ""}`}
+                        onClick={() => { setSelectedTab(tab), setCurrentPage(1) }}
                       >
                         {tab}
                       </button>
@@ -580,11 +185,11 @@ export default function BookingHotel() {
                   </div>
                   <div className="custom-dropdown">
                     <div
-                      onClick={() => setShowReviewDropdown(true)}
+                      onClick={() => setShowFilterDropdown(true)}
                       className="custom-dropdown-toggle"
                     >
                       <SVGIcon src={Icons.Filter} width={20} height={20} />
-                      <div style={{ whiteSpace: "nowrap" }}>This Month</div>
+                      <div style={{ whiteSpace: "nowrap" }}>{displayFilter}</div>
                       <SVGIcon
                         src={Icons.ArrowDown}
                         width={16}
@@ -593,62 +198,40 @@ export default function BookingHotel() {
                       />
                     </div>
                     <DropdownMenu
-                      show={showReviewDropdown}
-                      setShow={setShowReviewDropdown}
-                      className="admin-booking-hotel__header-dropdown-menu"
+                      show={showFilterDropdown}
+                      setShow={setShowFilterDropdown}
+                      className="admin-booking-car__header-dropdown-menu"
                       style={{ marginTop: 8, width: 180 }}
                     >
                       <div className="custom-dropdown-menu__options">
-                        <a
-                          type="button"
-                          onClick={() => {
-                            setFilter(-1);
-                            setShowReviewDropdown(false);
-                          }}
-                          className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
-                        >
-                          All
-                        </a>
-                        <a
-                          type="button"
-                          onClick={() => {
-                            setFilter(0);
-                            setShowReviewDropdown(false);
-                          }}
-                          className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                        <Link
+                          href={"#"}
+                          onClick={() => handleFilter(1)}
+                          className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
                         >
                           Today
-                        </a>
-                        <a
-                          type="button"
-                          onClick={() => {
-                            setFilter(1);
-                            setShowReviewDropdown(false);
-                          }}
-                          className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                        </Link>
+                        <Link
+                          href={"#"}
+                          onClick={() => handleFilter(2)}
+                          className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
                         >
                           This Week
-                        </a>
-                        <a
-                          type="button"
-                          onClick={() => {
-                            setFilter(2);
-                            setShowReviewDropdown(false);
-                          }}
-                          className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                        </Link>
+                        <Link
+                          href={"#"}
+                          onClick={() => handleFilter(3)}
+                          className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
                         >
                           This Month
-                        </a>
-                        <a
-                          type="button"
-                          onClick={() => {
-                            setFilter(3);
-                            setShowReviewDropdown(false);
-                          }}
-                          className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                        </Link>
+                        <Link
+                          href={"#"}
+                          onClick={() => handleFilter(4)}
+                          className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
                         >
                           This Year
-                        </a>
+                        </Link>
                       </div>
                     </DropdownMenu>
                   </div>
@@ -675,117 +258,69 @@ export default function BookingHotel() {
                       </tr>
                     </thead>
                     <tbody>
-                      {error ? (
-                        <tr className="admin-booking-hotel__table-list">
-                          <td colSpan={9} style={{ textAlign: "center" }}>
-                            {error || "Unknown error"}
-                          </td>
-                        </tr>
-                      ) : loading ? (
-                        <tr className="admin-booking-hotel__table-list">
-                          <LoadingOverlay />
-                        </tr>
-                      ) : filteredData.length ? (
-                        filteredData.map(
-                          (item, index) =>
-                            index >= (currentPage - 1) * itemsPerPage &&
-                            index < currentPage * itemsPerPage && (
-                              <PartnerList
-                                {...item}
-                                index={index}
-                                key={`table-row-index-${index}`}
-                              />
-                            )
-                        )
-                      ) : (
-                        <tr className="admin-booking-hotel__table-list">
-                          <td colSpan={9} style={{ textAlign: "center" }}>
-                            There's no data found.
+                      {loading && (
+                        <tr>
+                          <td>
+                            <LoadingOverlay />
                           </td>
                         </tr>
                       )}
+                      {!loading &&
+                        tabs[selectedTab].length === 0 && (
+                          <tr>
+                            <td colSpan={9} className="text-center">
+                              Data not found
+                            </td>
+                          </tr>
+                        )}
+                      {!loading &&
+                        tabs[selectedTab].length > 0 &&
+                        tabs[selectedTab].map((hotel, index) => (
+                          <PartnerList {...hotel} index={index}
+                            key={`table-row-index-${index}`} />
+                        ))}
                     </tbody>
+
                   </table>
                 </div>
               </div>
-              {!loading && !!filteredData.length && (
-                <div className="admin-booking-hotel__pagination">
+              <div className="admin-booking-hotel__pagination">
+                {!loading &&
+                  tabs[selectedTab].length > 0 &&
                   <div className="pagination">
                     <button
                       type="button"
-                      onClick={() =>
-                        currentPage > 1 && setCurrentPage(currentPage - 1)
-                      }
                       className="pagination__button pagination__button--arrow"
-                      style={{
-                        transform: "rotate(90deg)",
-                        cursor: currentPage === 1 ? "default" : "pointer",
-                      }}
+                      onClick={() => { setCurrentPage(currentPage - 1), setLoading(true) }}
+                      disabled={currentPage === 1}
                     >
-                      <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
+                      <SVGIcon src={Icons.ArrowLeft} width={24} height={24} />
                     </button>
-                    {Array.from({ length: pageCounts }, (_, i) => i + 1).map(
-                      (number) => {
-                        const isCloseToCurrent =
-                          number >= currentPage - 2 &&
-                          number <= currentPage + 2;
-                        const hasMoreOnLeft =
-                          number !== 1 && number === currentPage - 3;
-                        const hasMoreOnRight =
-                          number !== pageCounts && number === currentPage + 3;
-                        const isFirst = number === 1;
-                        const isLast = number === pageCounts;
+                    {Array.from({ length: totalPages[selectedTab] || 1 }, (_, i) => i + 1).map((number) => {
+                      const isCloseToCurrent = number >= currentPage - 2 && number <= currentPage + 2
+                      const hasMoreOnLeft = number !== 1 && number === currentPage - 3
+                      const hasMoreOnRight = number !== totalPages && number === currentPage + 3
+                      const isFirst = number === 1
+                      const isLast = number === totalPages
 
-                        const isVisible =
-                          isCloseToCurrent ||
-                          hasMoreOnLeft ||
-                          hasMoreOnRight ||
-                          isFirst ||
-                          isLast;
+                      const isVisible = isCloseToCurrent || hasMoreOnLeft || hasMoreOnRight || isFirst || isLast
 
-                        return (
-                          isVisible && (
-                            <button
-                              key={number}
-                              onClick={() =>
-                                !(hasMoreOnLeft || hasMoreOnRight) &&
-                                setCurrentPage(number)
-                              }
-                              type="button"
-                              className={`pagination__button ${
-                                number === currentPage ? "active" : ""
-                              }`}
-                              style={{
-                                cursor:
-                                  hasMoreOnLeft || hasMoreOnRight
-                                    ? "default"
-                                    : "pointer",
-                              }}
-                            >
-                              {hasMoreOnLeft || hasMoreOnRight ? "..." : number}
-                            </button>
-                          )
-                        );
-                      }
-                    )}
+                      return isVisible && (
+                        <button key={number} onClick={() => !(hasMoreOnLeft || hasMoreOnRight) && (setLoading(true), setCurrentPage(number))} type="button" className={`pagination__button ${number === currentPage ? 'active' : ''}`} style={{ cursor: hasMoreOnLeft || hasMoreOnRight ? 'default' : 'pointer' }}>{(hasMoreOnLeft || hasMoreOnRight) ? '...' : number}</button>
+                      )
+                    })}
                     <button
                       type="button"
-                      onClick={() =>
-                        currentPage < pageCounts &&
-                        setCurrentPage(currentPage + 1)
-                      }
                       className="pagination__button pagination__button--arrow"
-                      style={{
-                        transform: "rotate(-90deg)",
-                        cursor:
-                          currentPage === pageCounts ? "default" : "pointer",
-                      }}
+                      onClick={() => { setCurrentPage(currentPage + 1), setLoading(true) }}
+                      disabled={currentPage === totalPages[selectedTab]}
                     >
-                      <SVGIcon src={Icons.ArrowDown} width={24} height={24} />
+                      <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
                     </button>
                   </div>
-                </div>
-              )}
+                }
+              </div>
+
             </div>
           </div>
         </div>
@@ -822,13 +357,12 @@ const BookingSummary = () => {
           </p>
           {!loading && (
             <div
-              className={`admin-booking-hotel__summary-content-recap ${
-                data?.percentage_total_revenue > 0
-                  ? "admin-booking-hotel__summary-content-recap--success"
-                  : data?.percentage_total_revenue < 0
+              className={`admin-booking-hotel__summary-content-recap ${data?.percentage_total_revenue > 0
+                ? "admin-booking-hotel__summary-content-recap--success"
+                : data?.percentage_total_revenue < 0
                   ? "admin-booking-hotel__summary-content-recap--unsuccessfull"
                   : ""
-              }`}
+                }`}
             >
               <p className="admin-booking-hotel__summary-content-recap--text">
                 {data?.percentage_total_revenue
@@ -874,13 +408,12 @@ const BookingSummary = () => {
           </p>
           {!loading && (
             <div
-              className={`admin-booking-hotel__summary-content-recap ${
-                data?.percentage_total_booking > 0
-                  ? "admin-booking-hotel__summary-content-recap--success"
-                  : data?.percentage_total_booking < 0
+              className={`admin-booking-hotel__summary-content-recap ${data?.percentage_total_booking > 0
+                ? "admin-booking-hotel__summary-content-recap--success"
+                : data?.percentage_total_booking < 0
                   ? "admin-booking-hotel__summary-content-recap--unsuccessfull"
                   : ""
-              }`}
+                }`}
             >
               <p className="admin-booking-hotel__summary-content-recap--text">
                 {data?.percentage_total_booking
@@ -926,19 +459,18 @@ const BookingSummary = () => {
           </p>
           {!loading && (
             <div
-              className={`admin-booking-hotel__summary-content-recap ${
-                data?.percentage_booking_canceled > 0
-                  ? "admin-booking-hotel__summary-content-recap--success"
-                  : data?.percentage_booking_canceled < 0
+              className={`admin-booking-hotel__summary-content-recap ${data?.percentage_booking_canceled > 0
+                ? "admin-booking-hotel__summary-content-recap--success"
+                : data?.percentage_booking_canceled < 0
                   ? "admin-booking-hotel__summary-content-recap--unsuccessfull"
                   : ""
-              }`}
+                }`}
             >
               <p className="admin-booking-hotel__summary-content-recap--text">
                 {data?.percentage_booking_canceled
                   ? (
-                      parseFloat(data?.percentage_booking_canceled) || 0
-                    ).toFixed(2)
+                    parseFloat(data?.percentage_booking_canceled) || 0
+                  ).toFixed(2)
                   : 0}
                 %
               </p>
@@ -980,19 +512,18 @@ const BookingSummary = () => {
           </p>
           {!loading && (
             <div
-              className={`admin-booking-hotel__summary-content-recap ${
-                data?.percentage_booking_complete > 0
-                  ? "admin-booking-hotel__summary-content-recap--success"
-                  : data?.percentage_booking_complete < 0
+              className={`admin-booking-hotel__summary-content-recap ${data?.percentage_booking_complete > 0
+                ? "admin-booking-hotel__summary-content-recap--success"
+                : data?.percentage_booking_complete < 0
                   ? "admin-booking-hotel__summary-content-recap--unsuccessfull"
                   : ""
-              }`}
+                }`}
             >
               <p className="admin-booking-hotel__summary-content-recap--text">
                 {data?.percentage_booking_complete
                   ? (
-                      parseFloat(data?.percentage_booking_complete) || 0
-                    ).toFixed(2)
+                    parseFloat(data?.percentage_booking_complete) || 0
+                  ).toFixed(2)
                   : 0}
                 %
               </p>
@@ -1020,8 +551,9 @@ const BookingSummary = () => {
   );
 };
 
-const PartnerList = (props: HotelBookingItem & { index: number }) => {
+const PartnerList = (props: HotelBookingItem) => {
   const {
+    number,
     id_hotel_booking,
     customer_name,
     hotel_name,
@@ -1030,16 +562,15 @@ const PartnerList = (props: HotelBookingItem & { index: number }) => {
     checkin,
     total_room,
     status,
-    index,
+    reservation_status,
   } = props;
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false);
 
   return (
     <tr
-      key={`table-row-index-${index}`}
       className="admin-booking-hotel__table-list"
     >
-      <td>{index + 1}</td>
+      <td>{number}</td>
       <td>{customer_name}</td>
       <td>{hotel_name}</td>
       <td>{room_type}</td>
@@ -1069,29 +600,39 @@ const PartnerList = (props: HotelBookingItem & { index: number }) => {
         </div>
       </td>
       <td>
-        {status === 0 && (
+        {status === 0 && reservation_status !== 2 && (
           <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--waiting">
-            {BOOKING_STATUSES[status]}
+            Waiting for Payment
           </div>
         )}
-        {status === 1 && (
+        {status === 1 && reservation_status !== 2 && (
           <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--ongoing">
-            {BOOKING_STATUSES[status]}
+            Ongoing
           </div>
         )}
-        {status === 2 && (
-          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--paid">
-            {BOOKING_STATUSES[status]}
+        {status === 2 && reservation_status !== 2 && (
+          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--ongoing">
+            Confirmed
           </div>
         )}
         {status === 3 && (
           <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--canceled">
-            {BOOKING_STATUSES[status]}
+            Rejected
           </div>
         )}
         {status === 4 && (
           <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--canceled">
-            {BOOKING_STATUSES[status]}
+            Canceled
+          </div>
+        )}
+        {status === 5 && (
+          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--waiting">
+            Suspended
+          </div>
+        )}
+        { (status === 6 || reservation_status === 2) && (
+           <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--paid">
+            Complete
           </div>
         )}
       </td>

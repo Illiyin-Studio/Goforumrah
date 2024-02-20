@@ -25,9 +25,9 @@ const Footer = (props: IProps) => {
                 <Link href="/search/hotel">Hotels</Link>
                 <Link href="/search/flights">Flights</Link>
                 <Link href="/search/book-transfer">Transfers</Link>
-                <Link href="#">Packages</Link>
+                <Link href="/search/tour-package">Packages</Link>
                 <Link href="#">Shopping</Link>
-                <Link href="#">Loyalty</Link>
+                <Link href="/loyalty">Loyalty</Link>
               </div>
             </div>
           </div>
@@ -36,7 +36,7 @@ const Footer = (props: IProps) => {
               <h5 className="footer-menu__title">About Us</h5>
               <div className="footer-menu__links">
                 <Link href="#">About Us</Link>
-                <Link href="#">B2B Travel Platform</Link>
+                <Link href="/partnership">B2B Travel Platform</Link>
                 <Link href="https://goforumrah.com/business/hotel/login">Register Hotel</Link>
                 <Link href="#">Travel Agent</Link>
                 <Link href="/blog">Blogs</Link>
@@ -47,7 +47,7 @@ const Footer = (props: IProps) => {
             <div className="footer-menu">
               <h5 className="footer-menu__title">Helps</h5>
               <div className="footer-menu__links">
-                <Link href="#">Help</Link>
+                <Link href="/contact-us">Help</Link>
                 <Link href="#">Privacy Settings</Link>
                 <Link href="#">Security</Link>
               </div>
@@ -93,8 +93,8 @@ const Footer = (props: IProps) => {
           <Link href="#">How the site works</Link>
           <Link href="#">Cookie consent</Link>
           <Link href="#">Site Map</Link>
-          <Link href="#">Terms of Use</Link>
-          <Link href="#">Privacy and Cookies Statement</Link>
+          <Link href="/terms">Terms of Use</Link>
+          <Link href="/privacy">Privacy and Cookies Statement</Link>
         </div>
       </div>
     </footer>

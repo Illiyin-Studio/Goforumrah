@@ -16,11 +16,7 @@ import { useReactToPrint } from 'react-to-print';
 
 
 export default function Reservation({ propertyHotel }) {
-
-
   const [propertyHotelData, setPropertyHotelData] = useState(null);
-
-  console.log(propertyHotelData?.property_name)
 
   // Handle print
   const componentRef = useRef();
@@ -59,13 +55,6 @@ export default function Reservation({ propertyHotel }) {
   const [error, setError] = useState(null);
   // const [hotelBusinessID, sethotelBusinessID] = useState(null);
 
-  const bookingStatus = [
-    "Payment Needed",
-    "Credit Card Not Verified",
-    "Confirmed",
-    "Rejected",
-    "Cancelled",
-  ];
 
   const [showDateInDropdown, setShowDateInDropdown] = useState<boolean>(false);
   const [showDateOutDropdown, setShowDateOutDropdown] =
@@ -79,108 +68,7 @@ export default function Reservation({ propertyHotel }) {
   const [dateOutPayload, setDateOutPayload] = useState(null);
   const [search, setSearch] = useState("");
 
-  const [tabs, setTabs] = useState({
-    Reservation: [
-      {
-        Guest: "Cody Fisher",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        bookingNumber: "130",
-        booked: "3/4/16",
-        checkIn: "2/11/22",
-        checkOut: "2/12/22",
-        price: "$ 120.00",
-        status: "1",
-        idBooking: null,
-      },
-      {
-        Guest: "Kristin Watson",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        bookingNumber: "453",
-        booked: "1/31/14",
-        checkIn: "8/2/22",
-        checkOut: "8/3/22",
-        price: "$ 120.00",
-        status: "1",
-        idBooking: null,
-      },
-      {
-        Guest: "Theresa Webb",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        bookingNumber: "583",
-        booked: "4/4/18",
-        checkIn: "9/4/22",
-        checkOut: "9/5/22",
-        price: "$ 120.00",
-        status: "1",
-        idBooking: null,
-      },
-      {
-        Guest: "Devon Lane",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        bookingNumber: "357",
-        booked: "8/2/19",
-        checkIn: "3/4/22",
-        checkOut: "3/6/22",
-        price: "$ 120.00",
-        status: "1",
-        idBooking: null,
-      },
-      {
-        Guest: "Esther Howard",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        bookingNumber: "647",
-        booked: "5/19/12",
-        checkIn: "8/15/22",
-        checkOut: "8/17/22",
-        price: "$ 120.00",
-        status: "1",
-        idBooking: null,
-      },
-      {
-        Guest: "Darlene Robertson",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        bookingNumber: "740",
-        booked: "7/18/17",
-        checkIn: "4/21/12",
-        checkOut: "4/22/22",
-        price: "$ 120.00",
-        status: "1",
-        idBooking: null,
-      },
-      {
-        Guest: "Bessie Cooper",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        bookingNumber: "826",
-        booked: "4/21/12",
-        checkIn: "8/21/22",
-        checkOut: "8/22/22",
-        price: "$ 120.00",
-        status: "1",
-        idBooking: null,
-      },
-      {
-        Guest: "Dianne Russell",
-        type: "Double or Twin Room",
-        hotelName: "Sheraton Hotel",
-        bookingNumber: "738",
-        booked: "1/15/12",
-        checkIn: "4/5/22",
-        checkOut: "4/6/22",
-        price: "$ 120.00",
-        status: "1",
-        idBooking: null,
-      },
-    ],
-  });
-  const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0]);
-  const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false);
+  const [dataReservation, setDataReservation] = useState(null);
 
   //For Function Formating Data
   // Helper function to format date to 'dd Month'
@@ -193,17 +81,8 @@ export default function Reservation({ propertyHotel }) {
     return `${month}/${day}/${year}`;
   }
 
-  const { data: session, status } = useSession();
-  const id_user =
-    status === "authenticated" || session ? Number(session.user.id) : null;
-
-  // Get last index of hotel
-  const lastIndex = propertyHotel.length - 1;
-  const id_hotel = propertyHotel[lastIndex];
-  // console.log(id_hotel);
-  // console.log(propertyHotel)
-
-  // Fetch Data Hotel Business
+  const firstData = propertyHotel[0];
+  const id_hotel = firstData?.id_hotel;
 
   useEffect(() => {
     if (propertyHotel) {
@@ -217,40 +96,6 @@ export default function Reservation({ propertyHotel }) {
     }
   }, [propertyHotel]);
 
-  // useEffect(() => {
-
-  //   const fetchDataHotelBusiness = async () => {
-  //     const payload = {
-  //       id_hotel_business: id_user
-  //     }
-
-  //     try {
-  //       const { status, data, ok, error } = await callAPI('/hotel/list-property', 'POST', payload, true)
-  //       console.log('Hotel List property : ', data)
-  //       console.log('User Id : ', id_user)
-  //       console.log('Id Hotel Business : ', id_hotel)
-  //       // console.log(data[0].id_hotel) // Error Causes
-  //       if (data) {
-  //         // data.map(hotel => (
-  //         //   console.log(hotel.id_hotel)
-  //         //   // sethotelBusinessID(hotel.id_hotel)
-  //         // ))
-  //         console.log(data)
-  //       };
-  //       setLoading(false);
-  //     } catch (error) {
-  //       setError(error);
-  //       console.log('Error : ', error);
-  //       setLoading(false);
-  //     }
-  //   };
-  //   fetchDataHotelBusiness();
-  //   console.log('Updated Id Hotel Business : ', hotelBusinessID);
-
-  // }, []);
-
-  // Fetch Data Departure
-
   useEffect(() => {
     const fetchDataDeparture = async () => {
       const payload = {
@@ -259,6 +104,7 @@ export default function Reservation({ propertyHotel }) {
         date_from: dateInPayload,
         date_to: dateOutPayload,
         search: search,
+        sort: 'desc'
       };
 
       try {
@@ -269,12 +115,12 @@ export default function Reservation({ propertyHotel }) {
           payload,
           true
         );
-        // console.log(status, data, ok, error);
         if (data) {
           // Update the tabs object with the fetched data
-          const updatedTabs = {
-            Reservation: data.map((item) => ({
+          const updatedData = {
+            reservation: data.map((item) => ({
               idBooking: item?.id_hotel_booking,
+              photo: item?.profile_photo,
               Guest: item?.guest_fullname,
               type: item?.room_type,
               hotelName: "Sheraton Hotel",
@@ -286,8 +132,7 @@ export default function Reservation({ propertyHotel }) {
               status: item?.status,
             })),
           };
-          console.log(updatedTabs);
-          setTabs(updatedTabs); // Set the updated tabs object
+          setDataReservation(updatedData.reservation);
         }
         setLoading(false);
       } catch (error) {
@@ -324,9 +169,6 @@ export default function Reservation({ propertyHotel }) {
     setDateInPayload(dateIn);
     setDateOutPayload(dateOut);
   };
-
-  console.log("propertyHotel : ", propertyHotel[0]?.id_hotel)
-  console.log("propertyHotelData : ", propertyHotelData)
 
 
   return (
@@ -494,13 +336,14 @@ export default function Reservation({ propertyHotel }) {
                       </tr>
                     </thead>
                     <tbody>
-                      {tabs[selectedTab].map((hotel, index) => (
+                      {!dataReservation || !dataReservation?.length && <tr><td className="text-center" colSpan={7}>Data not found</td></tr>}
+                      {dataReservation && dataReservation.map((hotel, index) => (
                         <tr key={index} className="admin-booking__table-list">
                           <td>
                             <div className="admin-reservation__guest-profile">
                               <BlurPlaceholderImage
                                 className="admin-reservation__blur-image"
-                                src={Images.Placeholder}
+                                src={hotel.photo || Images.Placeholder}
                                 alt="Review Image"
                                 width={20}
                                 height={20}
@@ -598,10 +441,11 @@ export default function Reservation({ propertyHotel }) {
 export const getServerSideProps = async (ctx) => {
   const session = await getSession(ctx);
 
+  const id_hotel_business = session?.user?.id
   const { ok, data } = await callAPI(
     "/hotel/list-property",
     "POST",
-    { id_hotel_business: session?.user?.id },
+    { id_hotel_business },
     true
   );
 

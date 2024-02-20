@@ -14,7 +14,9 @@ import { signOut, useSession } from 'next-auth/react';
 import AuthModal from '../modals/auth';
 import useFetch from '@/hooks/useFetch';
 import { callAPI } from '@/lib/axiosHelper';
-
+import ChangeLanguageModal from '../modals/changeLanguage';
+import CurrenciesModal from '../modals/currenciesModal';
+import { loadGoogleTranslateScript } from '@/components/googleTranslateUtils'
 interface IProps {
   children?: React.ReactNode
   selectedServiceTab?: Services
@@ -33,13 +35,23 @@ const Navbar = (props: IProps) => {
   const { data, status } = useSession()
   const { asPath } = useRouter();
 
+
   const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'customer'
   const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'customer')
+
   const { selectedServiceTab, showCurrency, showHelp, showSearch, showNotification, hideAuthButtons, loggedIn, lightMode } = props
   // const [loggedIn, setLoggedIn] = useState(false)
   const [showRatingDropdown, setShowRatingDropdown] = useState<boolean>(false)
 
   const [profile, setProfile] = useState<any>(null)
+
+  const [currency, setCurrency] = useState({ code: '', symbol: '', rate: '' });
+
+  const convertCurrency = (countryCode: string, countrySymbol: string, rate: string) => {
+    setCurrency({ code: countryCode, symbol: countrySymbol, rate: rate });
+    localStorage.setItem('currency', JSON.stringify({ code: countryCode, symbol: countrySymbol, rate: rate }));
+  };
+
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -49,6 +61,17 @@ const Navbar = (props: IProps) => {
       })()
     }
   }, [isAuthenticated])
+
+  useEffect(() => {
+    if (localStorage.getItem('currency') === null) {
+      localStorage.setItem('currency', JSON.stringify({ code: 'USD', symbol: '$', rate: '1' }));
+      setCurrency({ code: 'USD', symbol: '$', rate: '1' });
+    } else {
+      setCurrency(JSON.parse(localStorage.getItem('currency')));
+    }
+
+    loadGoogleTranslateScript()
+  }, []);
 
 
   return (
@@ -61,7 +84,7 @@ const Navbar = (props: IProps) => {
             ) : asPath.startsWith('/business/hotel') ? (
               '/business/hotel'
             ) : (
-              '/' 
+              '/'
             )}>
           {lightMode && (
             <Image src={logoTextDark} alt="GoForUmrah" height={26} />
@@ -77,7 +100,7 @@ const Navbar = (props: IProps) => {
           </div>
         )}
         {selectedServiceTab && (
-          <div className="navbar-services navbar-services-tab">
+          <div className="navbar-services navbar-services-tab" style={{ margin: 'auto' }}>
             <ServiceTabs selected={selectedServiceTab} onChange={(selected) => router.push('/search/' + selected)} />
           </div>
         )}
@@ -86,20 +109,27 @@ const Navbar = (props: IProps) => {
           <SVGIcon src={Icons.Sort} height={24} width={24} />
         </button>
 
-        <div className="collapse navbar-collapse" id="navbarSupportedContent">
+        <div className="collapse navbar-collapse" id="navbarSupportedContent" style={{ flex: 'none' }}>
           <div className="ms-auto d-flex gap-5 align-items-center">
             {(showCurrency && isAuthenticated) && (
               <>
                 <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark' : ''}`}>
-                  <div>USD</div>
+                  <div className="button text-dark" data-bs-toggle="modal" data-bs-target="#currencies-modal" id='currencies-button'>
+                    <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark' : ''}`}   >
+
+                      <div>{currency.code}</div>
+                    </div>
+                  </div>
                 </div>
                 <div className={`navbar__separator ${lightMode ? 'navbar__separator--dark' : ''}`}></div>
               </>
             )}
 
-            <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark' : ''}`}>
-              <SVGIcon src={Icons.Globe} height={24} width={24} />
-              <div>En</div>
+            <div className="button text-dark" data-bs-toggle="modal" data-bs-target="#change-language-modal" id='change-language-button'>
+              <div className={`navbar__selected-option ${lightMode ? 'navbar__selected-option--dark' : ''}`}   >
+                <SVGIcon src={Icons.Globe} height={24} width={24} />
+                <div>En</div>
+              </div>
             </div>
 
             {(showNotification && isNotAuthenticated) && (
@@ -145,7 +175,11 @@ const Navbar = (props: IProps) => {
                   <DropdownMenu show={showRatingDropdown} setShow={setShowRatingDropdown} className="navbar__dropdown" style={{ marginTop: 28, width: 396 }}>
                     <div className="navbar__dropdown-profile">
                       <div className="navbar__dropdown-avatar">
-                        <SVGIcon src={Icons.User} width={20} height={20} />
+                        {profile?.profile_photo ? (
+                          <img src={profile?.profile_photo} alt="Profile" className="navbar__dropdown-avatar__img" height={20} width={20} />
+                        ) : (
+                          <SVGIcon src={Icons.User} height={20} width={20} />
+                        )}
                       </div>
                       <div className="navbar__dropdown-text">
                         <p className="navbar__dropdown-text-name">{profile?.fullname || ''}</p>
@@ -180,7 +214,13 @@ const Navbar = (props: IProps) => {
               </>
             )}
 
+            {(status !== 'loading' && status === 'authenticated' && data.user.role === 'admin-hotel' && asPath.startsWith('/business/hotel') && !['/business/hotel/login', '/business/hotel/signup', '/business/hotel/forgot-password'].filter((excluded) => asPath.startsWith(excluded)).length) && (
+              <button onClick={() => signOut({ redirect: true, callbackUrl: '/business/hotel/login' })} type="button" className="btn btn-sm btn-outline-success text-white">Logout</button>
+            )}
+
             <AuthModal />
+            <ChangeLanguageModal />
+            <CurrenciesModal currency={currency} convertCurrency={convertCurrency} />
           </div>
         </div>
       </div>

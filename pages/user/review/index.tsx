@@ -17,15 +17,13 @@ import CheckCircle from '@/assets/images/icon_check_circle.svg'
 import { fetchData } from 'next-auth/client/_utils'
 import LoadingOverlay from '@/components/loadingOverlay'
 
-
-
-
 const Pages = () => {
   const { data: session, status } = useSession()
 
   const [loading, setLoading] = useState<boolean>(true)
   const [hotelBookings, setHotelBookings] = useState<any[]>([])
   const [carBookings, setCarBookings] = useState<any[]>([])
+  const [tourBookings, setTourBookings] = useState<any[]>([])
   const bookingStatus = ['Payment Needed', 'Credit Card Not Verified', 'Confirmed', 'Rejected', 'Cancelled']
   const [review, setReview] = useState(null)
 
@@ -68,6 +66,21 @@ const Pages = () => {
           reject(error)
         }
       }),
+      new Promise(async (resolve, reject) => {
+        try {
+          const { ok, data, error } = await callAPI('/tour-package/show-booking', 'POST', { id_customer: session.user.id, sort: 'DESC' }, true)
+
+          if (ok && data) {
+            //get only data with status 5 / completed using filter
+            const updatedData = data.filter((item) => item.status === 5)
+            setTourBookings(updatedData)
+          }
+
+          resolve(true)
+        } catch (error) {
+          reject(error)
+        }
+      })
     ])
     setLoading(false)
   }
@@ -91,9 +104,6 @@ const Pages = () => {
     setImageBooking(imageBooking);
   };
 
-  console.log("hotelBookings : ", hotelBookings)
-  console.log("carBookings : ", carBookings)
-
   return (
     <Layout>
       <Navbar showCurrency={true} />
@@ -108,12 +118,32 @@ const Pages = () => {
               <h5 className="manage-review__content-header-title">Rate your trips</h5>
               <div className="manage-review__content-header-subtitle">Share with other travelers what you liked most about the places.</div>
             </div>
-            <ManageReview hotelData={hotelBookings} carData={carBookings} onReviewButtonClick={handleReviewButtonClick} />
+            <ManageReview
+              hotelData={hotelBookings}
+              carData={carBookings}
+              tourData={tourBookings}
+              onReviewButtonClick={handleReviewButtonClick}
+            />
           </div>
         ))}
       </UserLayout>
       <ReviewModal1 />
-      <ReviewModal2 typeBooking={typeBooking} idBooking={idBooking} idCustomer={idCustomer} nameBooking={nameBooking} imageBooking={imageBooking} onActionForm={fetchReviewData} />
+      <ReviewModal2
+        typeBooking={typeBooking}
+        idBooking={idBooking}
+        idCustomer={idCustomer}
+        nameBooking={nameBooking}
+        imageBooking={imageBooking}
+        onActionForm={fetchReviewData}
+      />
+      <ReviewModal3
+        typeBooking={typeBooking}
+        idBooking={idBooking}
+        idCustomer={idCustomer}
+        nameBooking={nameBooking}
+        imageBooking={imageBooking}
+        onActionForm={fetchReviewData}
+      />
       <ReviewModalConfirmation />
       <Footer />
     </Layout>
@@ -123,6 +153,7 @@ const Pages = () => {
 interface ManageReviewProps {
   hotelData?: any;
   carData?: any;
+  tourData?: any;
   onReviewButtonClick: (typeBooking: any, idBooking: any, idCustomer: any, nameBooking: any, imageBooking: any) => void; // Callback function
 }
 const ManageReview = (props: ManageReviewProps) => {
@@ -168,6 +199,15 @@ const ManageReview = (props: ManageReviewProps) => {
     return formattedTime;
   }
 
+  function calculateDuration(pickupDate, dropoffDate) {
+    const durationInMillis = Number(new Date(dropoffDate)) - Number(new Date(pickupDate));
+    const days = Math.floor(durationInMillis / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((durationInMillis % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = durationInMillis < (1000 * 60) ? Math.ceil(durationInMillis / (1000 * 60)) : 0;
+
+    return (days ? `${days} day${days > 1 ? 's' : ''}` : (hours ? `${hours} hour${hours > 1 ? 's' : ''}` : `${minutes} minute`));
+  }
+
   const managesHotel = props.hotelData.map(data => ({
     type: Services.Hotel,
     image: data.hotel?.hotel_photo[0]?.photo || Images.Placeholder,
@@ -186,8 +226,8 @@ const ManageReview = (props: ManageReviewProps) => {
 
   const managesCar = props.carData.map(data => ({
     type: Services.BookTransfer,
-    image: data?.photo || Images.Placeholder,
-    name: data?.car_brand + ' ' + data?.model,
+    image: data.photo,
+    name: data.car_brand + ' ' + data.model,
     status: bookingStatus[data?.status],
     location: data?.pickup + ' to ' + data?.dropoff,
     desc: {
@@ -200,168 +240,299 @@ const ManageReview = (props: ManageReviewProps) => {
     hotel_review: data?.car_review
   }));
 
-  console.log("ManageReview : ", props.hotelData)
-  console.log("managesHotel ManageReview : ", managesHotel)
-  console.log("managesCar ManageReview : ", managesCar)
+  const managesTour = props.tourData.map(data => ({
+    type: Services.TourPackage,
+    image: data?.photos[0]?.photo,
+    name: data?.tour_package?.package_name,
+    status: bookingStatus[data?.status],
+    location: data?.tour_package?.address,
+    desc: {
+      date: formatDate(data?.start_date), people: data?.number_of_tickets,
+      duration: `${Math.ceil(Number(new Date(data?.end_date)) - Number(new Date(data?.start_date))) / (1000 * 60 * 60 * 24)} Day`
+    },
+    linkURL: '#',
+    id_booking: data?.id_tour_booking,
+    id_customer: session.user.id,
+    hotel_review: data?.tour_review
+  }));
+
+
+
+  // Combine all bookings into a unified array
+  const allBookings = [
+    ...props.hotelData.map((item) => ({
+      created_at: item?.created_at,
+      type: Services.Hotel,
+      image: item?.hotel?.hotel_photo[0]?.photo || Images.Placeholder,
+      name: item?.hotel.property_name,
+      status: bookingStatus[item?.status],
+      location: item?.hotel.street_address,
+      desc: {
+        date: formatDate(item?.checkin),
+        people: item?.hotel_layout.guest_count,
+        duration: calculateDuration(item?.checkin, item?.checkout)
+      },
+      linkURL: '#',
+      id_booking: item?.id_hotel_booking,
+      id_customer: session.user.id,
+      hotel_review: item?.hotel_review
+    })),
+    ...props.carData.map((item) => ({
+      created_at: item?.created_at,
+      type: Services.BookTransfer,
+      image: item?.photo,
+      name: item?.car_brand + ' ' + item?.model,
+      status: bookingStatus[item?.status],
+      location: item?.pickup + ' to ' + item?.dropoff,
+      desc: {
+        date: formatDate(item?.pickup_date_time),
+        people: item?.quantity,
+        duration: calculateDuration(item?.pickup_date_time, item?.dropoff_date_time)
+      },
+      linkURL: '#',
+      id_booking: item?.id_car_booking,
+      id_customer: session.user.id,
+      car_review: item?.car_review
+    })),
+    ...props.tourData.map((item) => ({
+      created_at: item?.created_at,
+      type: Services.TourPackage,
+      image: item?.photos[0]?.photo,
+      name: item?.tour_package?.package_name,
+      status: bookingStatus[item?.status],
+      location: item?.tour_package?.address,
+      desc: {
+        date: formatDate(item?.start_date),
+        people: item?.number_of_tickets,
+        duration: calculateDuration(item?.start_date, item?.end_date)
+      },
+      linkURL: '#',
+      id_booking: item?.id_tour_booking,
+      id_customer: session.user.id,
+      tour_review: item?.tour_review
+    }))
+  ];
+
+  // Sort the combined array by unified created_at and selectedSort
+  allBookings.sort((a, b) => {
+    const dateA = new Date(a.created_at || 0);
+    const dateB = new Date(b.created_at || 0);
+
+    // Use selectedSort instead of sortOrder
+    return (1) * (dateB.getTime() - dateA.getTime());
+  });
+
+  // console.log("ManageReview : ", props.hotelData)
+  // console.log("managesHotel ManageReview : ", managesHotel)
+  // console.log("managesCar ManageReview : ", managesCar)
+
+  // console.log("props.hotelData ManageReview : ", props.hotelData)
+  // console.log("props.carData ManageReview : ", props.carData)
+  // console.log("props.tourData ManageReview : ", props.tourData)
+  // console.log("allBookings ManageReview : ", allBookings)
+
 
   const [idHotelBooking, setIdHotelBooking] = useState<any | null>(null); // State to store selected booking
   const [idCustomer, setIdCustomer] = useState<any | null>(null); // State to store selected booking
 
 
-  const starRating = managesHotel?.hotel_review?.star;
-  let stars = [];
-  if (starRating >= 1) {
-    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
-  } else {
-    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
-  }
-  if (starRating >= 2) {
-    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
-  } else {
-    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
-  }
-  if (starRating >= 3) {
-    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
-  } else {
-    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
-  }
-  if (starRating >= 4) {
-    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
-  } else {
-    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
-  }
-  if (starRating >= 5) {
-    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />);
-  } else {
-    stars.push(<SVGIcon src={Icons.Star} width={24} height={24} color="#D9E0E4" />);
+  const starRating = managesHotel?.hotel_review?.star || managesCar?.car_review?.star || managesTour?.tour_review?.star || 0;
+
+  const stars = [];
+  for (let i = 0; i < 5; i++) {
+    const starColor = i < starRating ? "#EECA32" : "#D9E0E4";
+    stars.push(<SVGIcon key={i} src={Icons.Star} width={24} height={24} color={starColor} />);
   }
 
   return (
     <div className="manage-review__content-list">
-      {managesHotel.map((data, index) => (
-        <div key={index} className="manage-review__card">
-          <img className="manage-review__card-image" src={data.image} alt="Booking Image" width={220} height={220} />
-          <div className="manage-review__card-content">
-            <div className="manage-review__card-title">
-              <h5 className="manage-review__card-title-name">{data.name}</h5>
-            </div>
-            <div className="manage-review__card-desc">
-              <div className="manage-review__card-desc-content">
-                <div className="manage-review__card-desc-description">
-                  <div className="manage-review__card-desc-location">
-                    <SVGIcon className="manage-review__card-desc-location--icon" src={Icons.MapPinOutline} width={24} height={24} />
-                    <p>{data.location}</p>
-                  </div>
-                  <div className="manage-review__card-desc-detail">
-                    <div className="manage-review__card-desc-item">
-                      <SVGIcon src={Icons.Calendar} width={20} height={20} />
-                      <p>{data.desc.date}</p>
-                    </div>
-                    <div className="manage-review__card-desc-item">
-                      <SVGIcon src={Icons.User} width={20} height={20} />
-                      <p>{data.desc.people}</p>
-                    </div>
-                    <div className="manage-review__card-desc-item">
-                      <SVGIcon src={Icons.Sun} width={20} height={20} />
-                      <p>{data.desc.duration}</p>
-                    </div>
-                  </div>
+      <>
+        {allBookings.map((booking, index) => (
+          (booking.type === Services.Hotel && (
+            <div key={index} className="manage-review__card">
+              <img className="manage-review__card-image" src={booking.image} alt="Booking Image" width={220} height={220} />
+              <div className="manage-review__card-content">
+                <div className="manage-review__card-title">
+                  <h5 className="manage-review__card-title-name">{booking.name}</h5>
                 </div>
-                <div className="manage-review__buttons-wrapper">
-                  <div className="manage-review__buttons">
-                    {data.hotel_review == null
-                      ? <button
-                        type="button"
-                        className="manage-review__buttons btn btn-lg btn-outline-success"
-                        data-bs-toggle="modal"
-                        data-bs-target="#reviewModal2"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          props.onReviewButtonClick(
-                            data.type,
-                            data.id_booking,
-                            data.id_customer,
-                            data.name,
-                            data.image
-                          );
-                        }}
-                      >Write Review</button>
-                      : <div style={{ display: 'flex' }}>
-                        {Array.from({ length: data.hotel_review.star }, (_, index) => (
-                          <SVGIcon key={index} src={Icons.Star} width={24} height={24} color="#EECA32" />
-                          // <SVGIcon key={index} src={Icons.StarOutline} width={24} height={24} />
-                        ))}
+                <div className="manage-review__card-desc">
+                  <div className="manage-review__card-desc-content">
+                    <div className="manage-review__card-desc-description">
+                      <div className="manage-review__card-desc-location">
+                        <SVGIcon className="manage-review__card-desc-location--icon" src={Icons.MapPinOutline} width={24} height={24} />
+                        <p>{booking.location}</p>
                       </div>
-                    }
+                      <div className="manage-review__card-desc-detail">
+                        <div className="manage-review__card-desc-item">
+                          <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                          <p>{booking.desc.date}</p>
+                        </div>
+                        <div className="manage-review__card-desc-item">
+                          <SVGIcon src={Icons.User} width={20} height={20} />
+                          <p>{booking.desc.people}</p>
+                        </div>
+                        <div className="manage-review__card-desc-item">
+                          <SVGIcon src={Icons.Sun} width={20} height={20} />
+                          <p>{booking.desc.duration}</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="manage-review__buttons-wrapper">
+                      <div className="manage-review__buttons">
+                        {booking.hotel_review == null
+                          ? <button
+                            type="button"
+                            className="manage-review__buttons btn btn-lg btn-outline-success"
+                            data-bs-toggle="modal"
+                            data-bs-target="#reviewModal2"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              props.onReviewButtonClick(
+                                booking.type,
+                                booking.id_booking,
+                                booking.id_customer,
+                                booking.name,
+                                booking.image
+                              );
+                            }}
+                          >Write Review</button>
+                          : <div style={{ display: 'flex' }}>
+                            {Array.from({ length: Math.max(booking.hotel_review.star, 5) }, (_, index) => (
+                              <SVGIcon key={index} src={Icons.Star} width={24} height={24} color={index < booking.hotel_review.star ? "#EECA32" : "#D9E0E4"} />
+                            ))}
+                          </div>
+                        }
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      ))}
-      {managesCar.map((data, index) => (
-        <div key={index} className="manage-review__card">
-          <img className="manage-review__card-image" src={data.image} alt="Booking Image" width={220} height={220} />
-          <div className="manage-review__card-content">
-            <div className="manage-review__card-title">
-              <h5 className="manage-review__card-title-name">{data.name}</h5>
-            </div>
-            <div className="manage-review__card-desc">
-              <div className="manage-review__card-desc-content">
-                <div className="manage-review__card-desc-description">
-                  <div className="manage-review__card-desc-location">
-                    <SVGIcon className="manage-review__card-desc-location--icon" src={Icons.MapPinOutline} width={24} height={24} />
-                    <p>{data.location}</p>
-                  </div>
-                  <div className="manage-review__card-desc-detail">
-                    <div className="manage-review__card-desc-item">
-                      <SVGIcon src={Icons.Calendar} width={20} height={20} />
-                      <p>{data.desc.date}</p>
-                    </div>
-                    <div className="manage-review__card-desc-item">
-                      <SVGIcon src={Icons.User} width={20} height={20} />
-                      <p>{data.desc.people}</p>
-                    </div>
-                    <div className="manage-review__card-desc-item">
-                      <SVGIcon src={Icons.Sun} width={20} height={20} />
-                      <p>{data.desc.duration}</p>
-                    </div>
-                  </div>
+          )) ||
+          (booking.type === Services.BookTransfer && (
+            <div key={index} className="manage-review__card">
+              <img className="manage-review__card-image" src={booking.image} alt="Booking Image" width={220} height={220} />
+              <div className="manage-review__card-content">
+                <div className="manage-review__card-title">
+                  <h5 className="manage-review__card-title-name">{booking.name}</h5>
                 </div>
-                <div className="manage-review__buttons-wrapper">
-                  <div className="manage-review__buttons">
-                    {data?.hotel_review == null
-                      ? <button
-                        type="button"
-                        className="manage-review__buttons btn btn-lg btn-outline-success"
-                        data-bs-toggle="modal"
-                        data-bs-target="#reviewModal2"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          props.onReviewButtonClick(
-                            data.type,
-                            data.id_booking,
-                            data.id_customer,
-                            data.name,
-                            data.image
-                          );
-                        }}
-                      >Write Review</button>
-                      : <div style={{ display: 'flex' }}>
-                        {Array.from({ length: data?.hotel_review?.star }, (_, index) => (
-                          <SVGIcon key={index} src={Icons.Star} width={24} height={24} color="#EECA32" />
-                          // <SVGIcon key={index} src={Icons.StarOutline} width={24} height={24} />
-                        ))}
+                <div className="manage-review__card-desc">
+                  <div className="manage-review__card-desc-content">
+                    <div className="manage-review__card-desc-description">
+                      <div className="manage-review__card-desc-location">
+                        <SVGIcon className="manage-review__card-desc-location--icon" src={Icons.MapPinOutline} width={24} height={24} />
+                        <p>{booking.location}</p>
                       </div>
-                    }
+                      <div className="manage-review__card-desc-detail">
+                        <div className="manage-review__card-desc-item">
+                          <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                          <p>{booking.desc.date}</p>
+                        </div>
+                        <div className="manage-review__card-desc-item">
+                          <SVGIcon src={Icons.User} width={20} height={20} />
+                          <p>{booking.desc.people}</p>
+                        </div>
+                        <div className="manage-review__card-desc-item">
+                          <SVGIcon src={Icons.Sun} width={20} height={20} />
+                          <p>{booking.desc.duration}</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="manage-review__buttons-wrapper">
+                      <div className="manage-review__buttons">
+                        {booking?.car_review == null
+                          ? <button
+                            type="button"
+                            className="manage-review__buttons btn btn-lg btn-outline-success"
+                            data-bs-toggle="modal"
+                            data-bs-target="#reviewModal2"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              props.onReviewButtonClick(
+                                booking?.type,
+                                booking?.id_booking,
+                                booking?.id_customer,
+                                booking?.name,
+                                booking?.image
+                              );
+                            }}
+                          >Write Review</button>
+                          : <div style={{ display: 'flex' }}>
+                            {Array.from({ length: Math.max(booking?.car_review.star, 5) }, (_, index) => (
+                              <SVGIcon key={index} src={Icons.Star} width={24} height={24} color={index < booking?.car_review.star ? "#EECA32" : "#D9E0E4"} />
+                            ))}
+                          </div>
+                        }
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      ))}
+          )) ||
+          (booking.type === Services.TourPackage && (
+            <div key={index} className="manage-review__card">
+              <img className="manage-review__card-image" src={booking.image} alt="Booking Image" width={220} height={220} />
+              <div className="manage-review__card-content">
+                <div className="manage-review__card-title">
+                  <h5 className="manage-review__card-title-name">{booking.name}</h5>
+                </div>
+                <div className="manage-review__card-desc">
+                  <div className="manage-review__card-desc-content">
+                    <div className="manage-review__card-desc-description">
+                      <div className="manage-review__card-desc-location">
+                        <SVGIcon className="manage-review__card-desc-location--icon" src={Icons.MapPinOutline} width={24} height={24} />
+                        <p>{booking.location}</p>
+                      </div>
+                      <div className="manage-review__card-desc-detail">
+                        <div className="manage-review__card-desc-item">
+                          <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                          <p>{booking.desc.date}</p>
+                        </div>
+                        <div className="manage-review__card-desc-item">
+                          {booking.desc.people > 1 ? <SVGIcon src={Icons.Users} width={20} height={20} /> : <SVGIcon src={Icons.User} width={20} height={20} />}
+                          <p>{booking.desc.people}</p>
+                        </div>
+                        <div className="manage-review__card-desc-item">
+                          <SVGIcon src={Icons.Sun} width={20} height={20} />
+                          <p>{booking.desc.duration}</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="manage-review__buttons-wrapper">
+                      <div className="manage-review__buttons">
+                        {booking?.tour_review == null
+                          ? <button
+                            type="button"
+                            className="manage-review__buttons btn btn-lg btn-outline-success"
+                            data-bs-toggle="modal"
+                            data-bs-target="#reviewModal3"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              props.onReviewButtonClick(
+                                booking?.type,
+                                booking?.id_booking,
+                                booking?.id_customer,
+                                booking?.name,
+                                booking?.image
+                              );
+                            }}
+                          >Write Review</button>
+                          : <div style={{ display: 'flex' }}>
+                            {Array.from({ length: Math.max(booking?.tour_review?.star, 5) }, (_, index) => (
+                              <SVGIcon key={index} src={Icons.Star} width={24} height={24} color={index < booking?.tour_review?.star ? " #EECA32" : "#D9E0E4"} />
+                            ))}
+                          </div>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))
+        ))}
+      </>
     </div>
   )
 }
@@ -681,7 +852,7 @@ const ReviewModal2 = (props: ReviewModal2Props) => {
               <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close" />
             </div>
             <div className="manage-review__modal-desc-question">
-              <BlurPlaceholderImage className="manage-review__modal-desc-question-image" src={props.imageBooking ? props.imageBooking : Images.Placeholder} alt="Review Image" width={120} height={120} />
+              <img className="manage-review__modal-desc-question-image" src={props.imageBooking || Images.Placeholder} alt="Review Image" width={120} height={120} />
               <div className="manage-review__modal-review-detail">
                 <div className="manage-review__modal-review-title">
                   <h4>{props.nameBooking}</h4>
@@ -971,6 +1142,192 @@ const ReviewModal2 = (props: ReviewModal2Props) => {
       </div>
     </>
   )
+}
+
+interface ReviewModal3Props {
+  typeBooking?: any;
+  idBooking?: number;
+  idCustomer?: number;
+  nameBooking?: string;
+  imageBooking?: string;
+  onActionForm?: any;
+}
+
+const ReviewModal3 = (props: ReviewModal3Props) => {
+  console.log('ReviewModal3 : ', props);
+
+  //For Text Description
+  const [reviewDescription, setReviewDescription] = useState<string | null>(null);
+
+  //For Review Star
+  const [hoverStarOverall, setHoverStarOverall] = useState<number | null>(null);
+  const [activeStarOverall, setActiveStarOverall] = useState<number | null>(null);
+
+
+  const handleStarHover = (starNumber: number | null, category: string) => {
+    if (starNumber !== null) {
+      switch (category) {
+        case 'ReviewStarOverall':
+          setHoverStarOverall(starNumber);
+          break;
+        default:
+          break;
+      }
+    } else {
+      switch (category) {
+        case 'ReviewStarOverall':
+          setHoverStarOverall(null);
+          break;
+        default:
+          break;
+      }
+    }
+  };
+
+  const handleStarClick = (starNumber: number, category: string) => {
+    switch (category) {
+      case 'ReviewStarOverall':
+        setActiveStarOverall(starNumber);
+        break;
+      default:
+        break;
+    }
+  };
+
+  //for Handle Submit to Submit to Apis Review
+  //Forms
+  const [formDataTour, setFormDataTour] = useState({
+    "id_tour_booking": props.idBooking,
+    "id_customer": props.idCustomer,
+    "star": activeStarOverall,
+    "description": reviewDescription
+  });
+
+  useEffect(() => {
+    if (props.typeBooking === "tour-package") {
+      setFormDataTour({
+        "id_tour_booking": props.idBooking,
+        "id_customer": props.idCustomer,
+        "star": activeStarOverall,
+        "description": reviewDescription
+      })
+    }
+
+    console.log('Updated Form Data Tour : ', formDataTour);
+  }, [props.idCustomer, props.idBooking, activeStarOverall, reviewDescription]);
+
+  const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+
+    if (props.typeBooking === "tour-package") {
+      console.log("formdata  : ", formDataTour);
+      event.preventDefault();
+
+      const { status, data, ok, error } = await callAPI('/tour-package/customer-review', 'POST', formDataTour, true)
+      if (ok) {
+        console.log("success api handle submit review tour store   ", status, data, ok, error);
+        props.onActionForm()
+      } else {
+        console.log("fail to handle submit post api review tour store   ", status, data, ok, error);
+      }
+    } else {
+      return
+    }
+
+  }
+
+  // Reset activeStar and hoverStar states to null when the modal is closed and reopened
+  useEffect(() => {
+    const resetStars = () => {
+      setActiveStarOverall(null);
+      setHoverStarOverall(null);
+      setReviewDescription('');
+    };
+
+    const modalElement = document.getElementById('reviewModal3');
+    if (modalElement) {
+      modalElement.addEventListener('show.bs.modal', resetStars);
+    }
+
+    return () => {
+      if (modalElement) {
+        modalElement.removeEventListener('show.bs.modal', resetStars);
+      }
+    };
+  }, []);
+
+  return (
+    <>
+      <div className="modal fade" id="reviewModal3" tabIndex={-1} aria-labelledby="reviewLabel" aria-hidden="true">
+        <div className="modal-dialog manage-review__modal">
+          <div className="modal-content manage-review__modal-body">
+            <div className="manage-review__modal-header">
+              <div>
+                <h5 className="">Rate your reviews</h5>
+              </div>
+              <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close" />
+            </div>
+            <div className="manage-review__modal-desc-question">
+              <img className="manage-review__modal-desc-question-image" src={props.imageBooking || Images.Placeholder} alt="Review Image" width={120} height={120} />
+              <div className="manage-review__modal-review-detail">
+                <div className="manage-review__modal-review-title">
+                  <h4>{props.nameBooking}</h4>
+                </div>
+                <div className="manage-review__modal-review-star">
+                  {[1, 2, 3, 4, 5].map((starNumber) => (
+                    <div
+                      className={`modalContentReviewRatingItem
+                        ${hoverStarOverall !== null && starNumber <= hoverStarOverall && 'activeHovered'}
+                        ${activeStarOverall !== null && starNumber <= activeStarOverall && 'activeChecked'}`}
+                      key={starNumber}
+                    >
+                      <input
+                        type="checkbox"
+                        id={`ReviewStarOverall${starNumber}`}
+                        name="ReviewStarOverall"
+                        value={`ReviewStarOverall${starNumber}`}
+                        className="modalContentReviewRatingItemCheck"
+                      />
+                      <label
+                        htmlFor={`ReviewStarOverall${starNumber}`}
+                        className="modalContentReviewRatingItemCheckLabel"
+                        onMouseEnter={() => handleStarHover(starNumber, 'ReviewStarOverall')}
+                        onMouseLeave={() => handleStarHover(null, 'ReviewStarOverall')}
+                        onClick={() => handleStarClick(starNumber, 'ReviewStarOverall')}
+                      >
+                        <SVGIcon className="modalContentReviewRatingItemCheckLabelIcon" src={Icons.StarOutline} width={24} height={24} />
+                      </label>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="manage-review__modal-review-question-wrapper">
+              <div className="manage-review__modal-review-question">
+                <span className="manage-review__modal-review-question-title">
+                  Tell us about your experience
+                </span>
+                <div className="manage-review__modal-review-form">
+                  <textarea className="manage-review__modal-review-form-desc" name="ReviewDescription" placeholder="Type your taglines here.." rows={6} onChange={(e) => setReviewDescription(e.target.value)} value={reviewDescription}></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div className="manage-review__modal-footer">
+              <div className="manage-review__buttons">
+                <button type="button" className="manage-review__buttons btn btn-lg btn-outline-success" data-bs-toggle="modal" data-bs-target="#reviewModal3" > Cancel</button>
+              </div>
+              <div className="manage-review__buttons">
+                <button type="button" className="manage-review__buttons btn btn-lg btn-success" data-bs-toggle="modal" data-bs-target="#reviewModalConfirmation"
+                  onClick={handleSubmit} // Attach the onClick event handler here
+                > Save </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  )
+
 }
 
 const ReviewModalConfirmation = () => {

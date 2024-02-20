@@ -6,24 +6,27 @@ import SVGIcon from "@/components/elements/icons";
 import { BlurPlaceholderImage } from "@/components/elements/images";
 import { Icons, Images } from "@/types/enums";
 import Link from "next/link";
-import { getSession } from "next-auth/react";
+import { getSession, useSession } from "next-auth/react";
 import { callAPI } from "@/lib/axiosHelper";
+import LoadingOverlay from "@/components/loadingOverlay";
 
 export default function Property({ propertyHotel }) {
+  const firstData = propertyHotel[0];
+  const id_hotel = firstData?.id_hotel;
+
+
   const [hotelData, setHotelData] = useState({});
+  const [loading, setLoading] = useState(true)
 
-  const id_hotel = 1;
-
+  // Get data hotel
   useEffect(() => {
-    if (!id_hotel) {
-      return;
-    }
+    if (!id_hotel) return;
 
     const getDataHotel = async () => {
       const { ok, error, data } = await callAPI(
         `/hotel-layout/show-v2`,
         "POST",
-        { id_hotel: id_hotel },
+        { id_hotel },
         true
       );
       if (ok) {
@@ -32,9 +35,9 @@ export default function Property({ propertyHotel }) {
     };
 
     getDataHotel();
+    setLoading(false)
   }, [id_hotel]);
 
-  console.log(hotelData);
 
   const [propertyHotelData, setPropertyHotelData] = useState(null);
 
@@ -42,13 +45,18 @@ export default function Property({ propertyHotel }) {
     if (propertyHotel) {
       // Assuming propertyHotel is an array
       const lastIndex = propertyHotel.length - 1;
-      console.log(lastIndex);
       if (lastIndex >= 0) {
         setPropertyHotelData(propertyHotel[lastIndex]);
         // sethotelBusinessID(propertyHotel[lastIndex]?.id_hotel)
       }
     }
   }, [propertyHotel]);
+
+  if (loading) {
+    return <LoadingOverlay />
+  }
+
+
 
   return (
     <Layout>
@@ -92,7 +100,7 @@ export default function Property({ propertyHotel }) {
                         {room.room_type}
                       </p>
                       <p className="admin-property-business__card-item__content-status">
-                        2 Ongoing Reservation
+                        Number of room: {room?.number_of_room || ''}
                       </p>
                     </div>
                     <div className="admin-property-business__card-item__action">

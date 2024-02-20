@@ -55,9 +55,15 @@ import popularTour1 from '@/assets/images/popular_tour_package_1.png'
 import popularTour2 from '@/assets/images/popular_tour_package_2.png'
 import popularTour3 from '@/assets/images/popular_tour_package_3.png'
 import popularTour4 from '@/assets/images/popular_tour_package_4.png'
+import placeholder from '@/assets/images/placeholder.svg'
+import bannerHeroHomepage from '@/assets/images/Banner Image - goforumrah.com.jpg'
 import { getCsrfToken } from 'next-auth/react'
 import { callAPI } from '@/lib/axiosHelper'
 import useFetch from '@/hooks/useFetch'
+
+import Currency from "currencies.json"
+import { UseCurrencyConverter } from "@/components/convertCurrency"
+
 
 interface IProps {
   query: {
@@ -120,7 +126,7 @@ const Home = (props: IProps) => {
         <Header
           title={header[service].title}
           description={header[service]?.description}
-          coverImage={(<BlurPlaceholderImage src={header[service].cover} alt={header[service].title} />)}
+          coverImage={(<BlurPlaceholderImage src={bannerHeroHomepage} alt={header[service].title} />)}
           service={service}
           onServiceChange={handleServiceChange} />
 
@@ -194,8 +200,6 @@ const PlanTripSection = (props: { service: Services }) => {
   const hasPlanTripSection = [Services.Hotel, Services.TourPackage].includes(props.service)
 
   const { error, ok, data, loading } = useFetch('/homepage/perfect-trip', 'GET')
-
-  console.log('PlanTripSection : ', data);
 
   return hasPlanTripSection && (
     <>
@@ -357,12 +361,13 @@ const PopularCarBrandsSection = (props: { service: Services }) => {
 }
 
 const PopularDestinationsSection = (props: { service: Services }) => {
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
   const hasPopularDestinationsSection = [Services.BookTransfer].includes(props.service)
   const destinations = [
-    { image: popularDestination1, title: 'Makkah', price: { amount: '$ 50.00', description: 'day' }, linkURL: '/tour-details' },
-    { image: popularDestination2, title: 'Madinah', price: { amount: '$ 56.00', description: 'day' }, linkURL: '/tour-details' },
-    { image: popularDestination3, title: 'Jeddah', price: { amount: '$ 72.00', description: 'day' }, linkURL: '/tour-details' },
-    { image: popularDestination4, title: 'Riyadh', price: { amount: '$ 72.00', description: 'day' }, linkURL: '/tour-details' },
+    { image: popularDestination1, title: 'Makkah', price: { amount: `${currencySymbol}${changePrice(50.00)}`, description: 'day' }, linkURL: '/tour-details' },
+    { image: popularDestination2, title: 'Madinah', price: { amount: `${currencySymbol}${changePrice(56.00)}`, description: 'day' }, linkURL: '/tour-details' },
+    { image: popularDestination3, title: 'Jeddah', price: { amount: `${currencySymbol}${changePrice(72.00)}`, description: 'day' }, linkURL: '/tour-details' },
+    { image: popularDestination4, title: 'Riyadh', price: { amount: `${currencySymbol}${changePrice(72.00)}`, description: 'day' }, linkURL: '/tour-details' },
   ]
 
   return hasPopularDestinationsSection && (
@@ -405,6 +410,8 @@ const PopularTourPackage = (props: { service: Services }) => {
     }
   }, [loading, data, ok])
 
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
+
   return hasPopularTourPackage && (
     <>
       {(items?.length && !loading) && (
@@ -419,7 +426,7 @@ const PopularTourPackage = (props: { service: Services }) => {
                 <div key={index} className="col">
                   <div className="tour-card">
                     <div className="tour-card__image">
-                      <BlurPlaceholderImage src={item.tour_photos} alt={item.package_name} width={512} height={512} />
+                      <BlurPlaceholderImage src={item.tour_photos || placeholder} alt={item.package_name} width={512} height={512} />
                     </div>
                     <div className="tour-card__details">
                       <div>
@@ -438,7 +445,7 @@ const PopularTourPackage = (props: { service: Services }) => {
                         </div>
                         <div className="tour-card__price">
                           <div>Start from </div>
-                          <div className="fs-xl fw-bold">${item.price}</div>
+                          <div className="fs-xl fw-bold">{currencySymbol} {changePrice(item.price)}</div>
                         </div>
                       </div>
                     </div>
@@ -455,9 +462,11 @@ const PopularTourPackage = (props: { service: Services }) => {
 
 const HotelRecommendationSection = (props: { service: Services }) => {
   const hasHotelRecommendationSection = [Services.Hotel, Services.Flights].includes(props.service)
-  const [tabs, setTabs] = useState<{ [city: string]: [{ id_hotel, property_name, star_rating, street_address, street_address2, photo, price_per_night }] }>({})
+  const [tabs, setTabs] = useState<{ [city: string]: [{ id_hotel, property_name, star_rating, street_address, street_address2, hotel_photo, price_per_night }] }>({})
   const [selectedTab, setSelectedTab] = useState<string>()
   const { error, ok, data, loading } = useFetch('/homepage/featured-hotels', 'GET')
+  
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
 
   useEffect(() => {
     if (!loading && data && ok) {
@@ -471,15 +480,6 @@ const HotelRecommendationSection = (props: { service: Services }) => {
       setSelectedTab(Object.keys(tabs)[0])
     }
   }, [loading, data, ok])
-
-  // static ImageUrls, menunggu dinamis fix dari apis
-  const imageUrls = [
-    "https://api.goforumrah.com/storage/hotel_photos/1678507013-NagK7SrYEB.png",
-    "https://api.goforumrah.com/storage/hotel_photos/1686108251-8lkI5LiZuG.png",
-    "https://api.goforumrah.com/storage/hotel_photos/1678507013-NagK7SrYEB.png",
-    "https://api.goforumrah.com/storage/hotel_photos/1686108251-8lkI5LiZuG.png",
-  ];
-
 
   return hasHotelRecommendationSection && (
     <>
@@ -502,11 +502,10 @@ const HotelRecommendationSection = (props: { service: Services }) => {
               </div>
             </div>
             <div className="homepage__hotels row row-cols-2 row-cols-md-4 g-4">
-              {tabs[selectedTab].length ? tabs[selectedTab].filter((_, index) => index < 4).map(({ id_hotel, property_name, street_address, price_per_night }) => {
-                const randomImageUrl = imageUrls[Math.floor(Math.random() * imageUrls.length)];
+              {tabs[selectedTab].length ? tabs[selectedTab].filter((_, index) => index < 4).map(({ id_hotel, property_name, street_address, price_per_night, hotel_photo }) => {
                 return (
                   <div key={`featured-hotel-${id_hotel}`} className="col">
-                    <HotelCard title={property_name} image={randomImageUrl} location={street_address} price={{ amount: `$ ${price_per_night}`, description: 'night' }} linkURL={`/hotel/detail?id=${id_hotel}`} />
+                    <HotelCard title={property_name} image={hotel_photo} location={street_address} price={{ amount: `${currencySymbol} ${changePrice(price_per_night)}`, description: 'night' }} linkURL={`/hotel/detail?id=${id_hotel}`} />
                   </div>
                 );
               }) : (

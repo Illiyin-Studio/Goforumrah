@@ -14,7 +14,11 @@ import locationMapImage from '@/assets/images/sidemenu_maps.png'
 import { useSession } from 'next-auth/react'
 import LoadingOverlay from '@/components/loadingOverlay'
 
+import Currency from "currencies.json"
+import { UseCurrencyConverter } from "@/components/convertCurrency"
+
 const BookingCarDetails = (props) => {
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
   const [isStatusCompleted, setIsStatusCompleted] = useState(true)
   const router = useRouter()
   const { data: session, status } = useSession()
@@ -154,7 +158,7 @@ const BookingCarDetails = (props) => {
                 <hr className="cancelation__card-separator" />
                 <div className="cancelation__payment-total">
                   <p className="cancelation__payment-total-text">Total payment</p>
-                  <h5>$ {personalAndCarData?.carData[0]?.price}</h5>
+                  <h5>{currencySymbol} {changePrice(personalAndCarData?.carData[0]?.total_price)}</h5>
                 </div>
                 <Link className="cancelation__payment-link" href="#">Show More</Link>
               </div>
@@ -164,14 +168,14 @@ const BookingCarDetails = (props) => {
               <p className="cancelation__card-title">Booking details</p>
               <div className="cancelation__car">
                 <div className="cancelation__car-summary">
-                  <BlurPlaceholderImage className="cancelation__car-summary-image" src={Images.Placeholder} alt="Hotel Preview" width={120} height={100} />
+                  <img className="cancelation__car-summary-image" src={ personalAndCarData?.carData[0]?.photo || Images.Placeholder } alt="" width={120} height={100} />
                   <div className="cancelation__car-summary-text">
                     <p className="cancelation__car-summary-name">
                       {personalAndCarData?.carData[0]?.car_brand} {personalAndCarData?.carData[0]?.edition}
                     </p>
                     <div className="cancelation__car-summary-brand">
-                      <BlurPlaceholderImage className="cancelation__car-summary-brand--image" src={Images.Placeholder} alt="Hotel Preview" width={24} height={24} />
-                      <p>Green Motion Rental</p>
+                      <img className="cancelation__car-summary-brand--image" src={ personalAndCarData?.carData[0]?.car_company?.profile_icon || Images.Placeholder} alt="" width={24} height={24} />
+                      <p>{personalAndCarData?.carData[0]?.car_company?.name}</p>
                     </div>
                   </div>
                   <div className="cancelation__car-summary-confirmation">
@@ -335,6 +339,14 @@ interface UtteranceProps {
 }
 
 const Utterance = (props) => {
+
+  const carData = props?.personalAndCarData?.carData[0];
+  
+  const statusReservationValue = ['Need to fill out the payment form', 'Waiting Payment Verification', 'Confirmed', 'Rejected by admin', 'Cancelled', 'Checked In', 'Checked Out', 'Completed'];
+
+  const statusIndex = carData?.reservation_status == 1 ? 5 : carData?.reservation_status == 2 ? 6 : carData?.status || 0; // Default to 0 if status is not available
+  const statusMessage = statusReservationValue[statusIndex];
+
   return (
     <div className="cancelation__card cancelation__card--row">
       <div className="cancelation__utterance ">
@@ -343,7 +355,7 @@ const Utterance = (props) => {
         </div>
         <div className="cancelation__utterance-subtitile">
           <p className="cancelation__utterance-subtitile">Thanks {props?.personalAndCarData?.carData[0]?.fullname}</p>
-          <h4>Your booking in {props?.personalAndCarData?.carData[0]?.pickup} to {props?.personalAndCarData?.carData[0]?.dropoff}  is confirmed </h4>
+          <h4>Your booking in {props?.personalAndCarData?.carData[0]?.pickup} to {props?.personalAndCarData?.carData[0]?.dropoff}  is {statusMessage}  </h4>
         </div>
       </div>
       {!props.isStatusCompleted && (

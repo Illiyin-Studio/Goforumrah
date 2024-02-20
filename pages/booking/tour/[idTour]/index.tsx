@@ -15,63 +15,60 @@ import BookingTourPackage from '@/components/pages/booking/tour'
 import { getSession, useSession } from "next-auth/react"
 import LoadingOverlay from '@/components/loadingOverlay/index'
 
+import BookingDetails from '@/components/pages/booking/tour/details'
+import BookingHeader from '@/components/pages/booking/header'
+
+
 interface IProps {
+  data: any;
 }
 
 const Booking = (props: IProps) => {
   const router = useRouter();
-  const service = Services.Hotel
+  const service = Services.TourPackage
   const session = useSession();
 
   //Retrive Data from API
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const { id, checkin, checkout } = router.query;
-  console.log("Router Query : ", id, checkin, checkout);
 
-  if (session.status === "unauthenticated") {
-    router.push(`/hotel/detail?id=${id}&checkin=${checkin}&checkout=${checkout}&status=unauthenticated`);
-  }
+
+
+  const { idTour, id_plan, start_date, tickets } = router.query;
+
+  // if (session.status === "unauthenticated") {
+  //   router.push(`/booking/tour?id=${id}&id_plan=${id_plan}&start_date=${start_date}&tickets=${tickets}&status=unauthenticated`);
+  // }
 
   useEffect(() => {
-    const fetchDataHotel = async () => {
+    const fetchDataTour = async () => {
+      const isStartDateValid = moment(start_date, 'YYYY-MM-DD', true).isValid()
 
-      const isCheckinValid = moment(checkin, 'YYYY-MM-DD', true).isValid();
-      const isCheckoutValid = moment(checkout, 'YYYY-MM-DD', true).isValid();
-
-      if (!isCheckinValid || !isCheckoutValid) {
+      if (!isStartDateValid) {
         return {
           notFound: true,
         };
       }
 
-      const payload = {
-        id_hotel: id,
-        check_in: checkin.toString(),
-        check_out: checkout.toString()
-      }
-
       try {
-        const { status, data, ok, error } = await callAPI('/hotel/detail', 'POST', payload)
-        const updatedData = {
-          ...data,
-          checkin,
-          checkout
-        };
-        setData(updatedData);
-        setLoading(false);
+        const { status, data, ok, error } = await callAPI(`/tour-package/tour-details`, 'POST', { "id_tour_package": idTour })
+        if (ok && data) {
+          setData(data)
+        }
+        setLoading(false)
       } catch (error) {
-        setError(error);
-        setLoading(false);
+        setError(error)
+        setLoading(false)
       }
-    };
-    if (service === Services.Hotel) {
-      fetchDataHotel();
+    }
+
+    if (service === Services.TourPackage) {
+      fetchDataTour();
     } else {
       setLoading(false);
     }
-  }, [router.query]);
+  }, [router.query])
 
   if (loading) {
     return <LoadingOverlay />
@@ -83,10 +80,18 @@ const Booking = (props: IProps) => {
     }
   }
 
+  const handlePreviousStep = () => {
+    router.push(`/tour/${idTour}?date=${start_date}`)
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }
+
   return (
     <Layout>
       <Navbar showCurrency={true} selectedServiceTab={service} />
-      <BookingHotel data={data} />
+      <main className="booking-hotel booking-flight">
+        <BookingHeader current={'details'} handlePreviousStep={handlePreviousStep} />
+        <BookingDetails data={data} />
+      </main>
       <Footer />
     </Layout>
   )

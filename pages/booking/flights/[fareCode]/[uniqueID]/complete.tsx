@@ -1,5 +1,6 @@
 import React, { Fragment, useState, useRef, useEffect } from 'react'
 import { Icons, Images, Services } from '@/types/enums'
+import Image from 'next/image';
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
 import BookingSummary from '@/components/pages/booking/flights/summary'
@@ -8,6 +9,7 @@ import Layout from '@/components/layout'
 import Navbar from '@/components/layout/navbar'
 import BookingHeader from '@/components/pages/booking/header'
 import airlineQatarAirways from '@/assets/images/airline_partner_qatar_airways.png'
+import logoTextDark from '@/assets/images/logo_text_dark.svg';
 import { callAPI, callMystiflyAPI, callSkyscannerAPI } from '@/lib/axiosHelper'
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next'
 import { useSession } from 'next-auth/react'
@@ -15,6 +17,9 @@ import moment from 'moment'
 import Link from 'next/link'
 import { useReactToPrint } from 'react-to-print';
 import { Data } from '@react-google-maps/api'
+
+import Currency from "currencies.json"
+import { UseCurrencyConverter } from "@/components/convertCurrency"
 
 
 export const getServerSideProps: GetServerSideProps<{
@@ -57,6 +62,7 @@ export default function Page({
   uniqueID
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const { data: session, status } = useSession()
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
 
   useEffect(() => {
 
@@ -154,7 +160,7 @@ export default function Page({
               {/* E TICKET */}
               <div className='booking-hotel__invoice-container' id='bookingHotelPaymentInvoice' ref={ETicketRef}>
                 <main className='booking-hotel__invoice'>
-                  {/* <Image className='d-flex justify-content-center w-100 booking-hotel__invoice-image--keep-visible' src={logoTextDark} alt="Logo" width={300} /> */}
+                  <Image className='d-flex justify-content-center w-100 booking-hotel__invoice-image--keep-visible' src={logoTextDark} alt="Logo" width={300} />
                   <div className="booking-hotel__invoice-wrapper--top">
                     <div className='booking-hotel__invoice-top-header'>
                       <div className='booking-hotel__invoice-top-header booking-hotel__invoice-top-header--booking'>
@@ -244,7 +250,9 @@ export default function Page({
                           ))}
                         </div>
                         <div className="booking-hotel__confirmation-separator"></div>
-                        <p className='d-flex justify-content-end booking-hotel__invoice-booking-important fs-6'>Total : {tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.Amount} {tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.CurrencyCode}</p>
+                        <p className='d-flex justify-content-end booking-hotel__invoice-booking-important fs-6'>Total : {currencySymbol} {changePrice(tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.Amount)} 
+                        {/* {tripDetails?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.CurrencyCode} */}
+                        </p>
                       </Fragment>
                     )}
 

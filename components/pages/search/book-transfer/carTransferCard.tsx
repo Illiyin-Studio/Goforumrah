@@ -5,7 +5,7 @@ import { BlurPlaceholderImage } from "@/components/elements/images"
 import SVGIcon from '@/components/elements/icons'
 
 interface carTransferCardProps {
-  image: StaticImageData | string
+  image: string
   name: string
   location: string
   price: string
@@ -17,10 +17,9 @@ interface carTransferCardProps {
 
 const carTransferCard = (props: carTransferCardProps) => {
   const { image, name, location, price, linkURL, seats, transmission, fuelType } = props
-
   return (
     <div className="search-transfer__car">
-      <BlurPlaceholderImage className="search-transfer__car-image" src={image} alt={name} width={192} height={152} />
+      <img className="search-transfer__car-image" src={image} alt={name} width={192} height={152} />
       <div className="search-transfer__car-wrapper">
         <div className="search-transfer__car-content">
           <h5>{name}</h5>

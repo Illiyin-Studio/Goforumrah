@@ -10,7 +10,6 @@ import { Icons, Images } from "@/types/enums"
 import Link from "next/link"
 import { getSession } from "next-auth/react"
 import { callAPI } from "@/lib/axiosHelper"
-import { log } from "console"
 import moment from "moment"
 import LoadingOverlay from "@/components/loadingOverlay"
 
@@ -27,18 +26,18 @@ export default function Dashboard({ propertyHotel }) {
   //For Tabs
   const [tabs, setTabs] = useState({
     'Departure': [
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: 'Payment Needed', statusNumber:'0', customerPhoto: Images.Placeholder},
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', date: '31 October', arrivalDate: '7 Des 2021 - 8 Des 2021', arrivalDesc: 'Arrival : 1:00 PM - 1:00 PM', price: '$100.00', status: 'Payment Needed', statusNumber: '0', customerPhoto: Images.Placeholder },
     ],
     'Arrival': [
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', buttonCheck: "Check-in", price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super', statusNumber : '0', customerPhoto: Images.Placeholder},
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', buttonCheck: "Check-in", price: '$100.00', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super', statusNumber: '0', customerPhoto: Images.Placeholder },
     ],
     'StayOver': [
-      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', buttonCheck: "Check-out", date: '31 October', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super', price: '$100.00', status: 'Confirmed', statusNumber : '0', customerPhoto: Images.Placeholder},
+      { CustomerId: '#12029283', night: '1 Nights', CustomerName: 'Guy Hawkins', room: '5 Bedroom', buttonCheck: "Check-out", date: '31 October', roomNumber: 'Room : 302', roomType: 'Deluxe Room Super', price: '$100.00', status: 'Confirmed', statusNumber: '0', customerPhoto: Images.Placeholder },
     ],
   });
   const [latestBooking, setLatestBooking] = useState({
     'data': [
-      { CustomerId: '#12029283', CustomerName: 'Guy Hawkins', night: '1 Nights', room: '5 Bedroom', checkin: '8 Dec 2021', checkout: '9 Dec 2021', status: 'Confirmed', statusNumber : '0', customerPhoto: Images.Placeholder},
+      { CustomerId: '#12029283', CustomerName: 'Guy Hawkins', night: '1 Nights', room: '5 Bedroom', checkin: '8 Dec 2021', checkout: '9 Dec 2021', status: 'Confirmed', statusNumber: '0', customerPhoto: Images.Placeholder },
     ]
   });
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
@@ -78,14 +77,12 @@ export default function Dashboard({ propertyHotel }) {
   const [departureDataLength, setDepartureDataLength] = useState()
   const [arrivalDataLength, setArrivalDataLength] = useState()
   const [stayoverDataLength, setStayoverDataLength] = useState()
-  const [filteredData, setFilteredData] = useState('This Month')
+  const [filteredData, setFilteredData] = useState('All Times')
 
-  // console.log(propertyHotel)
   const lastIndex = propertyHotel.length - 1;
   const dataHotel = propertyHotel[lastIndex];
   const id_hotel = dataHotel?.id_hotel;
-  // console.log('last index  : ', id_hotel)
-  console.log('Id Hotel : ', id_hotel)
+
   const [currentPage, setCurrentPage] = useState(1)
   const [postPerPage] = useState(10)
   const indexOfLastPost = currentPage * postPerPage
@@ -113,7 +110,6 @@ export default function Dashboard({ propertyHotel }) {
 
       try {
         const fetchData = async () => {
-          console.log("id_hotel ", id_hotel);
           try {
             let filterStartDate, filterEndDate;
 
@@ -126,6 +122,10 @@ export default function Dashboard({ propertyHotel }) {
             } else if (filteredData === "This Year") {
               filterStartDate = moment().startOf('year').format('YYYY-MM-DD');
               filterEndDate = moment().endOf('year').format('YYYY-MM-DD');
+            } else if (filteredData === "All Times") {
+              // Set the date range for "All Times" from January 1, 1970, to the end of next year
+              filterStartDate = moment('1970-01-01').format('YYYY-MM-DD');
+              filterEndDate = moment().endOf('year').add(1, 'year').format('YYYY-MM-DD');
             } else {
               filterStartDate = moment().format('YYYY-MM-DD')
               filterEndDate = moment().format('YYYY-MM-DD')
@@ -229,9 +229,6 @@ export default function Dashboard({ propertyHotel }) {
 
   const currentFilteredBlogs = tabs[selectedTab].slice(indexOfFirstPost, indexOfLastPost)
 
-  console.log('Data Tabs : ', tabs);
-  console.log('Data Latest Booking : ', latestBooking);
-
   if (loading) {
     return <LoadingOverlay />
   }
@@ -268,6 +265,9 @@ export default function Dashboard({ propertyHotel }) {
                       </Link>
                       <Link onClick={() => setFilteredData('This Year')} href="#" className="admin-business__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                         This Year
+                      </Link>
+                      <Link onClick={() => setFilteredData('All Times')} href="#" className="admin-business__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                        All Times
                       </Link>
                     </div>
                   </DropdownMenu>
@@ -493,7 +493,7 @@ export default function Dashboard({ propertyHotel }) {
                   </div>
                 </div>
                 <div className="admin-latest-business__content-link">
-                  <Link href={`/business/hotel/reservation/details?idBooking=${data.CustomerId}`}  className="admin-latest-business__content-link">See Reservation</Link>
+                  <Link href={`/business/hotel/reservation/details?idBooking=${data.CustomerId}`} className="admin-latest-business__content-link">See Reservation</Link>
                 </div>
               </div>
             ))}
