@@ -1,18 +1,15 @@
 import Layout from "@/components/layout"
 import InnerLayout from "@/components/business/hotel/layout"
-import { useEffect, useState } from "react"
-import DropdownMenu from "@/components/elements/dropdownMenu"
+import { use, useEffect, useState } from "react"
 import SVGIcon from "@/components/elements/icons"
-import { BlurPlaceholderImage } from '@/components/elements/images'
 import { Icons, Images } from "@/types/enums"
-import Link from "next/link"
 import { GetServerSideProps, InferGetServerSidePropsType } from "next"
 import { callAPI } from "@/lib/axiosHelper"
 import { authOptions } from "@/pages/api/auth/[...nextauth]"
 import { getServerSession } from "next-auth"
-import useFetch from "@/hooks/useFetch"
 import { getSession } from "next-auth/react"
-import Property from "../room"
+import LoadingOverlay from "@/components/loadingOverlay"
+import moment from "moment"
 
 export const getServerSideProps: GetServerSideProps<{
     id_hotel: number
@@ -44,8 +41,9 @@ export default function Withdraw({
     id_hotel,
     propertyHotel
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
-    const { ok, data: groupedLayouts, error } = useFetch('/hotel-layout/show-v2', 'POST', { id_hotel, propertyHotel }, true)
     const [propertyHotelData, setPropertyHotelData] = useState(null);
+    const [withdrawData, setWithdrawData] = useState<any>(null)
+    const [loading, setLoading] = useState(true)
 
     useEffect(() => {
         if (propertyHotel) {
@@ -54,53 +52,26 @@ export default function Withdraw({
             console.log(lastIndex)
             if (lastIndex >= 0) {
                 setPropertyHotelData(propertyHotel[lastIndex]);
-                // sethotelBusinessID(propertyHotel[lastIndex]?.id_hotel)
             }
         }
     }, [propertyHotel]);
 
-    const withdrawData = [
-        {
-            date: '10/12/24',
-            withdrawValue: 300,
-            status: 1
-        },
-        {
-            date: '10/12/24',
-            withdrawValue: 100,
-            status: 0
-        },
-        {
-            date: '10/12/24',
-            withdrawValue: 100,
-            status: 0
-        },
-        {
-            date: '10/12/24',
-            withdrawValue: 100,
-            status: 1
-        },
-        {
-            date: '10/12/24',
-            withdrawValue: 100,
-            status: 0
-        },
-        {
-            date: '10/12/24',
-            withdrawValue: 100,
-            status: 0
-        },
-        {
-            date: '10/12/24',
-            withdrawValue: 100,
-            status: 1
-        },
-        {
-            date: '10/12/24',
-            withdrawValue: 100,
-            status: 0
-        },
-    ]
+    useEffect(() => {
+        const fetchData = async () => {
+            const session = await getSession()
+            const { ok, data, status, error } = await callAPI('/withdraw/show', 'POST', { business_type: 2, id_business: session?.user?.id }, true)
+            if (ok) {
+                setWithdrawData(data)
+                setLoading(false)
+            }
+        }
+
+        fetchData()
+    }, [])
+
+    if (loading) {
+        return <LoadingOverlay />
+    }
 
     return (
         <Layout>
@@ -109,7 +80,7 @@ export default function Withdraw({
                     <div className="admin-latest-business__top-header">
                         <div className="admin-latest-business__top-header-wrapper">
                             <h4 className="admin-latest-business__top-header-title">
-                                Withdraw
+                                Withdraw History
                             </h4>
                         </div>
                     </div>
@@ -127,35 +98,43 @@ export default function Withdraw({
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {withdrawData.map((withdraw, index) => (
-                                            <tr key={index} className="admin-booking__table-list">
-                                                <td className="admin-booking__table-list--center">{index + 1}</td>
-                                                <td className="admin-booking__table-list--icon justify-content-center">
-                                                    <SVGIcon
-                                                        src={Icons.Calendar}
-                                                        width={20}
-                                                        height={20}
-                                                        className=""
-                                                    />
-                                                    {withdraw.date}
-                                                </td>
-                                                <td className="admin-booking__table-list--center">
-                                                    $ {withdraw.withdrawValue}
-                                                </td>
-                                                <td className="admin-booking__table-list--center">
-                                                    {withdraw.status.toString() === "0" && (
-                                                        <div className="admin-booking__table-status admin-booking__table-status--waiting">
-                                                            Not Transferred
-                                                        </div>
-                                                    )}
-                                                    {withdraw.status.toString() === "1" && (
-                                                        <div className="admin-booking__table-status admin-booking__table-status--paid">
-                                                            Transferred
-                                                        </div>
-                                                    )}
+                                        {withdrawData?.length > 0 ? (
+                                            withdrawData.map((withdraw, index) => (
+                                                <tr key={index} className="admin-booking__table-list">
+                                                    <td className="admin-booking__table-list--center">{index + 1}</td>
+                                                    <td className="admin-booking__table-list--icon justify-content-center">
+                                                        <SVGIcon
+                                                            src={Icons.Calendar}
+                                                            width={20}
+                                                            height={20}
+                                                            className=""
+                                                        />
+                                                        {moment(withdraw.createdAt).format('DD MMM YYYY')}
+                                                    </td>
+                                                    <td className="admin-booking__table-list--center">
+                                                        $ {withdraw.total_value}
+                                                    </td>
+                                                    <td className="admin-booking__table-list--center">
+                                                        {withdraw.status.toString() === "1" && (
+                                                            <div className="admin-booking__table-status admin-booking__table-status--waiting">
+                                                                Not Transferred
+                                                            </div>
+                                                        )}
+                                                        {withdraw.status.toString() === "2" && (
+                                                            <div className="admin-booking__table-status admin-booking__table-status--paid">
+                                                                Transferred
+                                                            </div>
+                                                        )}
+                                                    </td>
+                                                </tr>
+                                            ))
+                                        ) : (
+                                            <tr className="admin-booking__table-list">
+                                                <td colSpan={4} className="admin-booking__table-list--center">
+                                                    No withdraw data found
                                                 </td>
                                             </tr>
-                                        ))}
+                                        )}
                                     </tbody>
                                 </table>
                             </div>

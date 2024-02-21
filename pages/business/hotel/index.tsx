@@ -65,7 +65,7 @@ export const options = {
   plugins: {
     legend: { display: false },
     title: { display: false },
-    tooltip: { enabled: false },
+    tooltip: { enabled: true },
   },
 };
 
@@ -84,27 +84,15 @@ const labels = [
   "December",
 ];
 
-export const dataPage = {
-  labels,
-  datasets: [
-    {
-      label: "Page View",
-      data: [350, 150, 320, 240, 100, 250, 50, 290, 310, 190, 110, 290],
-      backgroundColor: "#1CB78D",
-      barThickness: 10,
-    },
-  ],
-};
-
 const getDataOverview = (labels, data) => {
   return {
     labels: labels,
     datasets: [
       {
-        label: "Booking",
+        label: "Revenue",
         data: data,
         backgroundColor: "#1CB78D",
-        barThickness: 6,
+        barThickness: 30,
       },
     ],
   };
@@ -144,6 +132,7 @@ export default function Dashboard({ propertyHotel }) {
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
   const [bookingBarOverview, setBookingBarOverview] = useState(null);
+  const [withdrawAmount, setWithdrawAmount] = useState(0);
 
   {/** withdraw func */ }
 
@@ -174,12 +163,77 @@ export default function Dashboard({ propertyHotel }) {
     setBookingBarOverview(barDataOverview)
   }, []);
 
+  // useEffect(() => {
+  //   const fetchDataBookingOverview = async () => {
+  //     const { data, error, ok } = await callAPI(
+  //       "/admin-dashboard/booking-overview",
+  //       "POST",
+  //       { filter: filter, type: 1 },
+  //       true
+  //     );
+  //     if (error) {
+  //       console.log(error);
+  //     }
+  //     if (ok && data) {
+  //       console.log('data from booking overview', data);
+  //       setBookingBarOverview(data);
+
+  //       // for booking overview bar
+  //       const bookingBarChart = data.earning_overview
+  //       let labelOverview
+  //       let dataBarChart
+  //       if (filter === 4) {
+  //         labelOverview = Object.keys(bookingBarChart)
+  //         dataBarChart = Object.values(bookingBarChart)
+  //       }
+  //       if (filter === 3 || filter === 2) {
+  //         labelOverview = bookingBarChart.map(item => Object.keys(item)[0]);
+  //         dataBarChart = bookingBarChart.map(item => Object.values(item)[0]);
+  //       }
+
+  //       const barDataOverview = getDataOverview(labelOverview, dataBarChart);
+  //       setBookingBarOverview(barDataOverview)
+  //     }
+  //   };
+
+  //   fetchDataBookingOverview();
+  // }, [filter]);
+  // console.log('booking bar overview', bookingBarOverview);
+
+  const handleSubmitWithdraw = async () => {
+    const session = await getSession();
+
+    if (!session) {
+      return;
+    }
+
+    setLoading(true);
+    const { data, error, ok } = await callAPI(
+      "/withdraw/store",
+      "POST",
+      {
+        total_value: withdrawAmount,
+        business_type: 2,
+        id_business: session?.user?.id,
+        status: 1
+      },
+      true
+    );
+    if (error) {
+      setLoading(false);
+      console.log(error);
+    }
+    if (ok && data) {
+      setWithdrawAmount(0);
+      setLoading(false);
+      router.push('/business/hotel/withdraw');
+    }
+  }
 
   const handleFilter = (value) => {
     if (value !== filter) {
       setFilter(value);
 
-      if (value === 1) setDisplayFilter("Today");
       if (value === 2) setDisplayFilter("This Week");
       if (value === 3) setDisplayFilter("This Month");
       if (value === 4) setDisplayFilter("This Year");
@@ -392,8 +446,53 @@ export default function Dashboard({ propertyHotel }) {
         <div className="container container-dashboard">
           <div className="admin-business__top-header">
             <div className="admin-business__top-header-wrapper">
-              <h4 className="admin-business__top-header-title">Statistic</h4>
-              <div className="admin-business__top-header-toggle justify-content-end">
+              <h4 className="admin-business__top-header-title">Revenue Statistic</h4>
+              <div className="admin-business__top-header-toggle">
+                <div className="custom-dropdown">
+                  <div
+                    onClick={() => setShowFilterDropdown(true)}
+                    className="custom-dropdown-toggle"
+                  >
+                    <SVGIcon src={Icons.Filter} width={20} height={20} />
+                    <div style={{ whiteSpace: "nowrap" }}>{displayFilter}</div>
+                    <SVGIcon
+                      src={Icons.ArrowDown}
+                      width={16}
+                      height={16}
+                      className="dropdown-toggle-arrow"
+                    />
+                  </div>
+                  <DropdownMenu
+                    show={showFilterDropdown}
+                    setShow={setShowFilterDropdown}
+                    className="admin-booking-car__header-dropdown-menu"
+                    style={{ marginTop: 8, width: 180 }}
+                  >
+                    <div className="custom-dropdown-menu__options">
+                      <Link
+                        href={"#"}
+                        onClick={() => handleFilter(2)}
+                        className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                      >
+                        This Week
+                      </Link>
+                      <Link
+                        href={"#"}
+                        onClick={() => handleFilter(3)}
+                        className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                      >
+                        This Month
+                      </Link>
+                      <Link
+                        href={"#"}
+                        onClick={() => handleFilter(4)}
+                        className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                      >
+                        This Year
+                      </Link>
+                    </div>
+                  </DropdownMenu>
+                </div>
                 <button className="btn btn-md btn-outline-success" data-bs-toggle="modal" data-bs-target="#withdrawModal">
                   Withdraw
                 </button>
@@ -414,12 +513,25 @@ export default function Dashboard({ propertyHotel }) {
               </div>
               <div className="dashboard__summary-box-content">
                 <p className="dashboard__summary-box-data">
-                  $ 200
+                  $ {bookingBarOverview?.earning_summary || 0}
                 </p>
-                {/* <div className="dashboard__summary-box-recap dashboard__summary-box-recap--up">
-              <p>20%</p>
-              <SVGIcon src={Icons.TrendUp} width={16} height={16} />
-            </div> */}
+                {/* <div
+                  className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingBarOverview?.earning_summary_percentage >= 0
+                    ? "--up"
+                    : "--down"
+                    }`}
+                >
+                  <p>{bookingBarOverview?.earning_summary_percentage}%</p>
+                  <SVGIcon
+                    src={
+                      bookingBarOverview?.earning_summary_percentage >= 0
+                        ? Icons.TrendUp
+                        : Icons.TrendDown
+                    }
+                    width={16}
+                    height={16}
+                  />
+                </div> */}
               </div>
             </div>
             <div className="dashboard__summary-box">
@@ -434,8 +546,25 @@ export default function Dashboard({ propertyHotel }) {
               </div>
               <div className="dashboard__summary-box-content">
                 <p className="dashboard__summary-box-data">
-                  20
+                  {bookingBarOverview?.partner_active || 0}
                 </p>
+                {/* <div
+                  className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingBarOverview?.partner_active_percentage >= 0
+                    ? "--up"
+                    : "--down"
+                    }`}
+                >
+                  <p>{bookingBarOverview?.partner_active_percentage}%</p>
+                  <SVGIcon
+                    src={
+                      bookingBarOverview?.partner_active_percentage >= 0
+                        ? Icons.TrendUp
+                        : Icons.TrendDown
+                    }
+                    width={16}
+                    height={16}
+                  />
+                </div> */}
               </div>
             </div>
 
@@ -451,75 +580,33 @@ export default function Dashboard({ propertyHotel }) {
               </div>
               <div className="dashboard__summary-box-content">
                 <p className="dashboard__summary-box-data">
-                  30
+                  {bookingBarOverview?.total_booking || 0}
                 </p>
+                {/* <div
+                  className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingBarOverview?.total_booking_percentage >= 0
+                    ? "--up"
+                    : "--down"
+                    }`}
+                >
+                  <p>{bookingBarOverview?.total_booking_percentage}%</p>
+                  <SVGIcon
+                    src={
+                      bookingBarOverview?.total_booking_percentage >= 0
+                        ? Icons.TrendUp
+                        : Icons.TrendDown
+                    }
+                    width={16}
+                    height={16}
+                  />
+                </div> */}
               </div>
             </div>
           </div>
 
-          <div className="dashboard__overview mb-5">
-            <div className="dashboard__overview-header">
-              <h5 className="dashboard__overview-header-title">
-                Revenue Overview
-              </h5>
-              <div className="custom-dropdown">
-                <div
-                  onClick={() => setShowFilterDropdown(true)}
-                  className="custom-dropdown-toggle"
-                >
-                  <SVGIcon src={Icons.Filter} width={20} height={20} />
-                  <div style={{ whiteSpace: "nowrap" }}>{displayFilter}</div>
-                  <SVGIcon
-                    src={Icons.ArrowDown}
-                    width={16}
-                    height={16}
-                    className="dropdown-toggle-arrow"
-                  />
-                </div>
-                <DropdownMenu
-                  show={showFilterDropdown}
-                  setShow={setShowFilterDropdown}
-                  className="admin-booking-car__header-dropdown-menu"
-                  style={{ marginTop: 8, width: 180 }}
-                >
-                  <div className="custom-dropdown-menu__options">
-                    <Link
-                      href={"#"}
-                      onClick={() => handleFilter(1)}
-                      className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
-                    >
-                      Today
-                    </Link>
-                    <Link
-                      href={"#"}
-                      onClick={() => handleFilter(2)}
-                      className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
-                    >
-                      This Week
-                    </Link>
-                    <Link
-                      href={"#"}
-                      onClick={() => handleFilter(3)}
-                      className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
-                    >
-                      This Month
-                    </Link>
-                    <Link
-                      href={"#"}
-                      onClick={() => handleFilter(4)}
-                      className="admin-booking-car__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
-                    >
-                      This Year
-                    </Link>
-                  </div>
-                </DropdownMenu>
-              </div>
-            </div>
-
+          <div className="dashboard__overview mb-5" style={{ padding: "2.5rem" }}>
             <div className="dashboard__overview-inner">
               {bookingBarOverview && <Bar options={options} data={bookingBarOverview} />}
             </div>
-
           </div>
 
           <div className="admin-business__top-header">
@@ -795,13 +882,20 @@ export default function Dashboard({ propertyHotel }) {
                   <div className='goform-group allocation-car__sidebar-input' style={{ width: '100%' }}>
                     <div className="input-group goform-dropdown-phone">
                       <div className="goform-dollar" aria-expanded="false">$</div>
-                      <input type="number" placeholder='00.00' className="form-control" aria-label="withdraWaMOUNT" />
+                      <input
+                        type="number"
+                        placeholder='00.00'
+                        className="form-control"
+                        aria-label="withdrawAmount"
+                        value={withdrawAmount}
+                        onChange={(e) => setWithdrawAmount(parseFloat(e.target.value))}
+                      />
                     </div>
                   </div>
                 </div>
                 <div className="cancelation__modal-footer">
-                  <button data-bs-dismiss="modal" className="btn btn-lg btn-outline-secondary cancelation__modal-button">Cancel</button>
-                  <button data-bs-dismiss="modal" className="btn btn-lg goform-button--fill-green cancelation__modal-button">Submit</button>
+                  <button data-bs-dismiss="modal" className="btn btn-lg btn-outline-secondary cancelation__modal-button" onClick={() => setWithdrawAmount(0)}>Cancel</button>
+                  <button data-bs-dismiss="modal" className="btn btn-lg goform-button--fill-green cancelation__modal-button" onClick={handleSubmitWithdraw}>Submit</button>
                 </div>
               </div>
             </div>
