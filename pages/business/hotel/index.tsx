@@ -44,7 +44,7 @@ ChartJS.register(
 export const options = {
   elements: {
     bar: {
-      borderRadius: 30,
+      borderRadius: 3,
       borderSkipped: false,
       barPercentage: 0.1,
     },
@@ -65,7 +65,7 @@ export const options = {
   plugins: {
     legend: { display: false },
     title: { display: false },
-    tooltip: { enabled: true },
+    tooltip: { enabled: false },
   },
 };
 
@@ -92,7 +92,7 @@ const getDataOverview = (labels, data) => {
         label: "Revenue",
         data: data,
         backgroundColor: "#1CB78D",
-        barThickness: 30,
+        barThickness: 20,
       },
     ],
   };
@@ -132,73 +132,58 @@ export default function Dashboard({ propertyHotel }) {
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
   const [bookingBarOverview, setBookingBarOverview] = useState(null);
+  const [bookingSummary, setBookingSummary] = useState(null);
   const [withdrawAmount, setWithdrawAmount] = useState(0);
 
   {/** withdraw func */ }
 
-  //withdraw dummy data for bar chart
   useEffect(() => {
-    const bookingBarChart = {
-      January: 50,
-      February: 150,
-      March: 0,
-      April: 0,
-      May: 0,
-      June: 0,
-      July: 0,
-      August: 0,
-      September: 0,
-      October: 0,
-      November: 0,
-      December: 0
-    }
+    const fetchDataBookingOverview = async () => {
+      const session = await getSession();
 
-    let labelOverview
-    let dataBarChart
+      if (!session) {
+        return;
+      }
 
-    labelOverview = Object.keys(bookingBarChart)
-    dataBarChart = Object.values(bookingBarChart)
+      const { data, error, ok } = await callAPI(
+        "/admin-withdraw/overview",
+        "POST",
+        {
+          filter: filter,
+          type: 1,
+          id_business: session?.user?.id,
+        },
+        true
+      );
+      if (error) {
+        console.log(error);
+      }
+      if (ok && data) {
+        setBookingBarOverview(data);
+        setBookingSummary(data);
 
-    const barDataOverview = getDataOverview(labelOverview, dataBarChart)
-    setBookingBarOverview(barDataOverview)
-  }, []);
+        // for booking overview bar
+        const bookingBarChart = data.earning_overview
+        let labelOverview
+        let dataBarChart
 
-  // useEffect(() => {
-  //   const fetchDataBookingOverview = async () => {
-  //     const { data, error, ok } = await callAPI(
-  //       "/admin-dashboard/booking-overview",
-  //       "POST",
-  //       { filter: filter, type: 1 },
-  //       true
-  //     );
-  //     if (error) {
-  //       console.log(error);
-  //     }
-  //     if (ok && data) {
-  //       console.log('data from booking overview', data);
-  //       setBookingBarOverview(data);
+        if (filter === 4) {
+          labelOverview = Object.keys(bookingBarChart)
+          dataBarChart = Object.values(bookingBarChart)
+        }
 
-  //       // for booking overview bar
-  //       const bookingBarChart = data.earning_overview
-  //       let labelOverview
-  //       let dataBarChart
-  //       if (filter === 4) {
-  //         labelOverview = Object.keys(bookingBarChart)
-  //         dataBarChart = Object.values(bookingBarChart)
-  //       }
-  //       if (filter === 3 || filter === 2) {
-  //         labelOverview = bookingBarChart.map(item => Object.keys(item)[0]);
-  //         dataBarChart = bookingBarChart.map(item => Object.values(item)[0]);
-  //       }
+        if (filter === 3 || filter === 2) {
+          labelOverview = bookingBarChart.map(item => Object.keys(item)[0]);
+          dataBarChart = bookingBarChart.map(item => Object.values(item)[0]);
+        }
 
-  //       const barDataOverview = getDataOverview(labelOverview, dataBarChart);
-  //       setBookingBarOverview(barDataOverview)
-  //     }
-  //   };
+        const barDataOverview = getDataOverview(labelOverview, dataBarChart);
+        setBookingBarOverview(barDataOverview)
+      }
+    };
 
-  //   fetchDataBookingOverview();
-  // }, [filter]);
-  // console.log('booking bar overview', bookingBarOverview);
+    fetchDataBookingOverview();
+  }, [filter]);
 
   const handleSubmitWithdraw = async () => {
     const session = await getSession();
@@ -513,25 +498,8 @@ export default function Dashboard({ propertyHotel }) {
               </div>
               <div className="dashboard__summary-box-content">
                 <p className="dashboard__summary-box-data">
-                  $ {bookingBarOverview?.earning_summary || 0}
+                  $ {bookingSummary?.earning_summary || 0}
                 </p>
-                {/* <div
-                  className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingBarOverview?.earning_summary_percentage >= 0
-                    ? "--up"
-                    : "--down"
-                    }`}
-                >
-                  <p>{bookingBarOverview?.earning_summary_percentage}%</p>
-                  <SVGIcon
-                    src={
-                      bookingBarOverview?.earning_summary_percentage >= 0
-                        ? Icons.TrendUp
-                        : Icons.TrendDown
-                    }
-                    width={16}
-                    height={16}
-                  />
-                </div> */}
               </div>
             </div>
             <div className="dashboard__summary-box">
@@ -546,25 +514,8 @@ export default function Dashboard({ propertyHotel }) {
               </div>
               <div className="dashboard__summary-box-content">
                 <p className="dashboard__summary-box-data">
-                  {bookingBarOverview?.partner_active || 0}
+                  {bookingSummary?.total_customer || 0}
                 </p>
-                {/* <div
-                  className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingBarOverview?.partner_active_percentage >= 0
-                    ? "--up"
-                    : "--down"
-                    }`}
-                >
-                  <p>{bookingBarOverview?.partner_active_percentage}%</p>
-                  <SVGIcon
-                    src={
-                      bookingBarOverview?.partner_active_percentage >= 0
-                        ? Icons.TrendUp
-                        : Icons.TrendDown
-                    }
-                    width={16}
-                    height={16}
-                  />
-                </div> */}
               </div>
             </div>
 
@@ -580,25 +531,8 @@ export default function Dashboard({ propertyHotel }) {
               </div>
               <div className="dashboard__summary-box-content">
                 <p className="dashboard__summary-box-data">
-                  {bookingBarOverview?.total_booking || 0}
+                  {bookingSummary?.total_booking || 0}
                 </p>
-                {/* <div
-                  className={`dashboard__summary-box-recap dashboard__summary-box-recap${bookingBarOverview?.total_booking_percentage >= 0
-                    ? "--up"
-                    : "--down"
-                    }`}
-                >
-                  <p>{bookingBarOverview?.total_booking_percentage}%</p>
-                  <SVGIcon
-                    src={
-                      bookingBarOverview?.total_booking_percentage >= 0
-                        ? Icons.TrendUp
-                        : Icons.TrendDown
-                    }
-                    width={16}
-                    height={16}
-                  />
-                </div> */}
               </div>
             </div>
           </div>
