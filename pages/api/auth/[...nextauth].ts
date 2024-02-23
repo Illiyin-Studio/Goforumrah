@@ -136,7 +136,7 @@ export const authOptions: NextAuthOptions = {
           if (errors) throw errors
 
           if (res.ok && data) {
-            token.id = data.id
+            token.id = data?.id_customer;
             token.accessToken = data?.token
             token.role = ['googleForCustomer', 'facebookForCustomer'].includes(account?.provider) ? 'customer' : 'agent'
           }
