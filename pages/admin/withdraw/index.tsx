@@ -1,72 +1,75 @@
 import Layout from "@/components/layout";
 import { useEffect, useState } from "react";
 import AdminLayout from "@/components/admin/layout";
-import DropdownMenu from "@/components/elements/dropdownMenu";
 import SVGIcon from "@/components/elements/icons";
-import Link from "next/link";
 import { callAPI } from "@/lib/axiosHelper";
-import useFetch from "@/hooks/useFetch";
-import { BlurPlaceholderImage } from "@/components/elements/images";
 import { Icons, Images } from "@/types/enums";
 import LoadingOverlay from "@/components/loadingOverlay";
+import moment from "moment";
 
 export default function Withdraw() {
     const [search, setSearch] = useState<string>("");
-    const [showFilterDropdown, setShowFilterDropdown] = useState<boolean>(false);
-    const [displayFilter, setDisplayFilter] = useState("This Year");
-    const [loading, setLoading] = useState(true);
-    const [filter, setFilter] = useState(4);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [withdrawData, setWithdrawData] = useState<any>([]);
 
-    // // Pagination Settings
-    // const itemsPerPage = 10;
-    // const [currentPage, setCurrentPage] = useState<number>(1);
-    // const [totalPages, setTotalPages] = useState<number>(1);
+    // Pagination Settings
+    const itemsPerPage = 10;
+    const [currentPage, setCurrentPage] = useState<number>(1);
+    const [totalPages, setTotalPages] = useState<number>(1);
 
-    // const startIndex = (currentPage - 1) * itemsPerPage;
-    // // const endIndex = Math.min(startIndex + itemsPerPage, filteredCustomer.length);
+    const startIndex = (currentPage - 1) * itemsPerPage;
 
-    const [withdrawData, setWithdrawData] = useState<any>([
-        {
-            propertyName: "Swishotel The Stamford",
-            username: "Khidir Karawita",
-            status: 0,
-            value: 500,
-            date: "2024-12-10"
-        },
-        {
-            propertyName: "Sheraton Makkah Jabal Al Kaaba Hotel",
-            username: "Abdlu somad",
-            status: 1,
-            value: 500,
-            date: "2024-10-10"
-        },
-        {
-            propertyName: "SC Company",
-            username: "Solikin Silikon",
-            status: 0,
-            value: 500,
-            date: "2024-10-10"
-        },
-        {
-            propertyName: "Chalep Motor",
-            username: "Mashrafi Bin Mortaza",
-            status: 1,
-            value: 500,
-            date: "2024-10-10"
-        },
-        {
-            propertyName: "Chalep Motor",
-            username: "Mashrafi Bin Mortaza",
-            status: 1,
-            value: 500,
-            date: "2024-10-10"
-        },
-    ]);
+    // get withdraw data from API
+    const getDataWithdraw = async () => {
+        setLoading(true)
+        try {
+            const { data, error, ok } = await callAPI('/withdraw/show', 'POST', {}, true)
 
-    const validateInputCheck = (index: number) => {
-        const updatedWithdrawData = [...withdrawData];
-        updatedWithdrawData[index].status = updatedWithdrawData[index].status === 1 ? 0 : 1;
-        setWithdrawData(updatedWithdrawData);
+            if (ok && data) {
+                setWithdrawData(data)
+
+                const totalCount = data.length;
+                const totalPagesAll = Math.ceil(totalCount / itemsPerPage);
+                setTotalPages(totalPagesAll);
+            }
+
+            // console.log('data withdraw', data);
+
+            setLoading(false)
+        } catch (error) {
+            console.log(error)
+            setLoading(false)
+        }
+    }
+
+    useEffect(() => {
+        getDataWithdraw()
+    }, [])
+
+    const validateInputCheck = async (index: number) => {
+        // get id_withdraw from selected withdraw index to change status
+        const id_withdraw = withdrawData[index].id_withdraw
+
+        try {
+            setLoading(true)
+            const { data, error, ok } = await callAPI(
+                '/withdraw/update-status',
+                'POST',
+                {
+                    id_withdraw: id_withdraw,
+                    status: withdrawData[index].status === 1 ? 2 : 1
+                },
+                true
+            )
+
+            if (ok && data) {
+                getDataWithdraw()
+            }
+
+        } catch (error) {
+            console.log(error)
+            setLoading(false)
+        }
     }
 
     return (
@@ -90,61 +93,64 @@ export default function Withdraw() {
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            {/* {loading && (
+                                            {loading && (
                                                 <tr>
                                                     <td>
                                                         <LoadingOverlay />
                                                     </td>
                                                 </tr>
-                                            )} */}
-                                            {withdrawData?.length ? (
-                                                withdrawData?.map((withdraw, index) => (
-                                                    <>
-                                                        <tr className="admin-customer__table-list">
-                                                            <td>{index + 1}</td>
-                                                            <td className="admin-customer__table-list--icon">
-                                                                <SVGIcon src={Icons.Calendar} width={20} height={20} />
-                                                                {withdraw.date}
-                                                            </td>
-                                                            <td>{withdraw.propertyName}</td>
-                                                            <td>{withdraw.username}</td>
-                                                            <td>$ {withdraw.value}</td>
-                                                            <td>
-                                                                {withdraw.status === 0 && (
-                                                                    <div className="admin-partner__table-status admin-partner__table-status--waiting justify-content-center">
-                                                                        Not transferred
-                                                                    </div>
-                                                                )}
-                                                                {withdraw.status === 1 && (
-                                                                    <div className="admin-partner__table-status admin-partner__table-status--paid justify-content-center">
-                                                                        Transferred
-                                                                    </div>
-                                                                )}
-                                                            </td>
-                                                            <td>
-                                                                <div className="position-relative d-flex justify-content-center">
-                                                                    <input
-                                                                        type="checkbox"
-                                                                        checked={withdraw.status === 1}
-                                                                        className="form-check-input"
-                                                                        onChange={() => validateInputCheck(index)}
-                                                                    />
-                                                                </div>
-                                                            </td>
-                                                        </tr>
-                                                    </>
-                                                ))
-                                            ) : (
-                                                <tr className="admin-customer__table-list">
-                                                    <td colSpan={9} className="text-center">
-                                                        No data found
-                                                    </td>
-                                                </tr>
                                             )}
+                                            {withdrawData
+                                                ?.slice(startIndex, startIndex + itemsPerPage)
+                                                .map((withdraw, index) => (
+                                                    <tr key={index} className="admin-customer__table-list">
+                                                        <td>{startIndex + index + 1}</td>
+                                                        <td className="admin-customer__table-list--icon">
+                                                            <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                                                            {moment(withdraw.created_at).format("DD MMM YYYY")}
+                                                        </td>
+                                                        <td>
+                                                            {withdraw?.business_type === 1
+                                                                ? withdraw?.business?.company_detail?.company_name
+                                                                : withdraw?.business?.firstname + ` ${withdraw?.business?.lastname}`
+                                                            }
+                                                        </td>
+                                                        <td>
+                                                            {withdraw?.business_type === 1
+                                                                ? withdraw?.business?.firstname + ` ${withdraw?.business?.lastname}`
+                                                                : withdraw?.business?.username
+                                                            }
+                                                        </td>
+                                                        <td>$ {withdraw.total_value}</td>
+                                                        <td>
+                                                            {withdraw.status === 1 && (
+                                                                <div className="admin-partner__table-status admin-partner__table-status--waiting justify-content-center">
+                                                                    Not transferred
+                                                                </div>
+                                                            )}
+                                                            {withdraw.status === 2 && (
+                                                                <div className="admin-partner__table-status admin-partner__table-status--paid justify-content-center">
+                                                                    Transferred
+                                                                </div>
+                                                            )}
+                                                        </td>
+                                                        <td>
+                                                            <div className="position-relative d-flex justify-content-center">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    checked={withdraw.status === 2}
+                                                                    className="form-check-input"
+                                                                    style={{ cursor: "pointer" }}
+                                                                    onChange={() => validateInputCheck(startIndex + index)}
+                                                                />
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                ))}
                                         </tbody>
                                     </table>
                                 </div>
-                                {/* <div className="hotel-details__guest-pagination">
+                                <div className="hotel-details__guest-pagination">
                                     <div className="pagination">
                                         <button
                                             type="button"
@@ -152,7 +158,6 @@ export default function Withdraw() {
                                                 }`}
                                             onClick={() => {
                                                 setCurrentPage(currentPage - 1);
-                                                setLoading(true);
                                             }}
                                             disabled={currentPage === 1}
                                         >
@@ -185,17 +190,11 @@ export default function Withdraw() {
                                                         key={number}
                                                         onClick={() =>
                                                             !(hasMoreOnLeft || hasMoreOnRight) &&
-                                                            (setLoading(true), setCurrentPage(number))
+                                                            setCurrentPage(number)
                                                         }
                                                         type="button"
                                                         className={`pagination__button ${number === currentPage ? "active" : ""
                                                             }`}
-                                                        style={{
-                                                            cursor:
-                                                                hasMoreOnLeft || hasMoreOnRight
-                                                                    ? "default"
-                                                                    : "pointer",
-                                                        }}
                                                     >
                                                         {hasMoreOnLeft || hasMoreOnRight ? "..." : number}
                                                     </button>
@@ -209,14 +208,14 @@ export default function Withdraw() {
                                                 }`}
                                             onClick={() => {
                                                 setCurrentPage(currentPage + 1);
-                                                setLoading(true);
                                             }}
                                             disabled={currentPage === totalPages}
                                         >
                                             <SVGIcon src={Icons.ArrowRight} width={24} height={24} />
                                         </button>
                                     </div>
-                                </div> */}
+
+                                </div>
                             </div>
                         </div>
                     </div>

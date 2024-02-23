@@ -109,7 +109,7 @@ export default function Withdraw({
                                                             height={20}
                                                             className=""
                                                         />
-                                                        {moment(withdraw.createdAt).format('DD MMM YYYY')}
+                                                        {moment(withdraw.created_at).format('DD MMM YYYY')}
                                                     </td>
                                                     <td className="admin-booking__table-list--center">
                                                         $ {withdraw.total_value}
