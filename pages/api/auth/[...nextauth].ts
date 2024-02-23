@@ -136,7 +136,7 @@ export const authOptions: NextAuthOptions = {
           if (errors) throw errors
 
           if (res.ok && data) {
-            token.id = data.id
+            token.id = data?.id_customer;
             token.accessToken = data?.token
             token.role = ['googleForCustomer', 'facebookForCustomer'].includes(account?.provider) ? 'customer' : 'agent'
           }
@@ -150,12 +150,12 @@ export const authOptions: NextAuthOptions = {
     async session({ session, token }) {
       return { user: { ...session.user, accessToken: token.accessToken, id: token.id, role: token.role }, expires: session.expires }
     },
-    // async redirect({ url, baseUrl }) {
-    //   if (url === '/user') {
-    //     return Promise.resolve('/')
-    //   }
-    //   return Promise.resolve('/')
-    // }
+    async redirect({ url, baseUrl }) {
+      if (url === '/') {
+        return Promise.resolve('/?refresh=true');
+      }
+      return Promise.resolve(url);
+    }
   },
   pages: {
     signIn: '/', // /signin
