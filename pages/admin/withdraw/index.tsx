@@ -33,7 +33,7 @@ export default function Withdraw() {
                 setTotalPages(totalPagesAll);
             }
 
-            console.log('data withdraw', data);
+            // console.log('data withdraw', data);
 
             setLoading(false)
         } catch (error) {
