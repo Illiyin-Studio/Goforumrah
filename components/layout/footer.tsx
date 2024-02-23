@@ -35,10 +35,10 @@ const Footer = (props: IProps) => {
             <div className="footer-menu">
               <h5 className="footer-menu__title">About Us</h5>
               <div className="footer-menu__links">
-                <Link href="#">About Us</Link>
+                <Link href="/about-us">About Us</Link>
                 <Link href="/partnership">B2B Travel Platform</Link>
                 <Link href="https://goforumrah.com/business/hotel/login">Register Hotel</Link>
-                <Link href="#">Travel Agent</Link>
+                {/* <Link href="#">Travel Agent</Link> */}
                 <Link href="/blog">Blogs</Link>
               </div>
             </div>
@@ -90,8 +90,8 @@ const Footer = (props: IProps) => {
           </div>
         </div>
         <div className="footer-content-bottom">
-          <Link href="#">How the site works</Link>
-          <Link href="#">Cookie consent</Link>
+          <Link href="/site-work">How the site works</Link>
+          <Link href="/cookie-consent">Cookie consent</Link>
           <Link href="/site-map">Site Map</Link>
           <Link href="/terms">Terms of Use</Link>
           <Link href="/privacy">Privacy and Cookies Statement</Link>
