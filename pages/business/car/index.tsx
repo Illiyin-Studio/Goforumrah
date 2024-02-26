@@ -328,6 +328,18 @@ const CarDashboardUser = (props: CarDashboardUserProps) => {
                     </Link>
                   </div>
                 </div>
+                <div className="car-dashboard__card-menu">
+                  <div className="car-dashboard__card-content">
+                    <div className="car-dashboard__card-menu--left">
+                      <SVGIcon src={Icons.Money} width={20} height={20} color="#1CB78D" />
+                      <p className="car-dashboard__card-menu-title">Withdraw</p>
+                    </div>
+                    <Link href={"/business/car/withdraw"} className="goform-live goform-live--borderless">
+                      <p className="car-dashboard__content-button car-dashboard__content-button--green">See all</p>
+                      <SVGIcon src={Icons.ArrowCircleRight} width={20} height={20} color="#1CB78D" className='car-dashboard__svg-button' />
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
