@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import Link from 'next/link'
 import { Icons, Images, Services } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
@@ -9,7 +9,9 @@ import Navbar from '@/components/layout/navbar'
 import Footer from '@/components/layout/footer'
 import ArticleCard from '@/components/cards/articleCard'
 import headerCoverCareer from '@/assets/images/hero_career_cover.png'
-
+import { jsPDF } from "jspdf";
+import html2canvas from 'html2canvas';
+import { useRouter } from 'next/router'
 
 const Cookie = () => {
   return (
@@ -29,30 +31,59 @@ const Cookie = () => {
 }
 
 const CookieConsent = () => {
+  const CookieConsent = useRef(null);
+  const router = useRouter();
+
+  const handleSavePrint = async () => {
+    const componentRef = CookieConsent.current;
+
+    if (!componentRef) {
+      console.error('Cannot find the component reference');
+      return;
+    }
+
+    componentRef.style.display = 'block';
+    componentRef.style.opacity = '1';
+    componentRef.style.pointerEvents = 'visible';
+    componentRef.querySelector('.btn-success').style.display = 'none';
+    componentRef.style.padding = '50px 50px 50px 50px';
+    componentRef.querySelector('.privacy__box').style.padding = '16px 0px';
+
+    try {
+      await new Promise(resolve => setTimeout(resolve, 100));
+
+      const canvas = await html2canvas(componentRef);
+      const imgData = canvas.toDataURL('image/png');
+
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const imgProps = pdf.getImageProperties(imgData);
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+      pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+      pdf.save('CookieConsent - goforumrah.com.pdf');
+
+      router.reload();
+    } catch (error) {
+      console.error('Error generating PDF:', error.message);
+    }
+  };
+
   return (
-    <div className='privacy'>
+    <div className='privacy' ref={CookieConsent}>
       <div className='privacy__header'>
         <div className='privacy__header-text'>
           <h1>Cookie Consent</h1>
           <span>December 18, 2022 06:00 AM</span>
         </div>
-        <button type='button' className='btn btn-success'>Print / Save</button>
+        <button type='button' className='btn btn-success' onClick={handleSavePrint}>Print / Save</button>
       </div>
       <p className='privacy__explanation'>
-        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Recusandae fugiat accusantium veniam nulla id quam, eligendi error illo ipsum deserunt consequuntur expedita corporis quod cum laborum ex deleniti enim maxime, totam eum? Saepe, fuga similique quae quidem perspiciatis dignissimos officia quibusdam ipsum repudiandae, earum nulla at natus numquam corrupti, et fugit pariatur animi. Quaerat, sit veritatis dolores facilis qui consequuntur nostrum blanditiis obcaecati, aliquid, velit ipsa expedita sapiente rerum dolorum! Tenetur in fugiat veritatis sequi nihil autem maiores ratione et, labore ex sunt cum vel ipsa consectetur similique obcaecati deserunt.
-
-        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sed tenetur quae labore unde ad modi totam, hic beatae alias ex soluta ipsum saepe cumque nesciunt? At voluptatum voluptas dolor minima, illo quia itaque, labore, sequi enim provident non ratione dignissimos molestias rerum. Inventore, odit delectus. Cum quo minus beatae eveniet ducimus eos iusto, fugit modi quisquam nihil. Praesentium quibusdam ipsa aspernatur aliquid ullam deleniti in voluptas dicta sapiente aperiam tempore ratione sit sequi deserunt laudantium fuga, hic laborum. Incidunt, earum!
-
-        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Recusandae fugiat accusantium veniam nulla id quam, eligendi error illo ipsum deserunt consequuntur expedita corporis quod cum laborum ex deleniti enim maxime, totam eum? Saepe, fuga similique quae quidem perspiciatis dignissimos officia quibusdam ipsum repudiandae, earum nulla at natus numquam corrupti, et fugit pariatur animi. Quaerat, sit veritatis dolores facilis qui consequuntur nostrum blanditiis obcaecati, aliquid, velit ipsa expedita sapiente rerum dolorum! Tenetur in fugiat veritatis sequi nihil autem maiores ratione et, labore ex sunt cum vel ipsa consectetur similique obcaecati deserunt.
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Recusandae fugiat accusantium veniam nulla id quam, eligendi error illo ipsum deserunt consequuntur expedita corporis quod cum laborum ex deleniti enim maxime, totam eum? Saepe, fuga similique quae quidem perspiciatis dignissimos officia quibusdam ipsum repudiandae, earum nulla at natus numquam corrupti.
       </p>
       <div className='privacy__box'>
         <h4>Terms we use in this Cookie Consent</h4>
         <p>
           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Architecto laboriosam vero quo quasi soluta, sapiente maiores cum ad incidunt ipsa. Delectus voluptatibus dolorem alias repellendus quod temporibus consequuntur rerum facere doloribus repellat, at dolor sint? Quisquam quam non laudantium id!
-
-          Lorem ipsum dolor sit amet consectetur, adipisicing elit. Repellat vitae fuga consectetur corporis perspiciatis optio aperiam, incidunt, quas illo animi odit ducimus nihil. Quibusdam repellendus nobis harum, illum odio sint quos eum minima magnam rerum iusto numquam quia voluptatibus adipisci accusamus atque, ipsa corrupti rem dicta commodi non eos! Quibusdam!
-
-          Lorem ipsum dolor, sit amet consectetur adipisicing elit. Praesentium esse sapiente voluptate facere, labore atque officiis minus, possimus perspiciatis exercitationem iste deserunt, quibusdam vel commodi consectetur quidem fuga dolores at?
         </p>
       </div>
       <div className='privacy__box'>
@@ -64,7 +95,7 @@ const CookieConsent = () => {
       <div className='privacy__box'>
         <h4>Why does Goforumrah.com collect and use your personal data?</h4>
         <p>
-          Lorem ipsum dolor sit, amet consectetur adipisicing elit. A, nostrum! Natus odit perspiciatis quam modi ad, soluta qui, dolore doloremque dolores culpa fugit voluptatibus quaerat quasi architecto repudiandae unde a similique aliquam facere obcaecati. Molestiae, dolorum eos a necessitatibus vitae ducimus voluptatum fugit modi in eius ipsum autem. Quidem inventore soluta eveniet ea corporis, enim delectus, id, voluptates accusantium repudiandae sed error laudantium ratione doloremque iusto modi deleniti deserunt. Nisi iste repudiandae molestias pariatur laborum commodi delectus eaque animi esse?
+          Lorem ipsum dolor sit, amet consectetur adipisicing elit. A, nostrum! Natus odit perspiciatis quam modi ad, soluta qui, dolore doloremque dolores culpa fugit voluptatibus quaerat quasi architecto repudiandae unde a similique aliquam facere obcaecati.
         </p>
       </div>
     </div>
