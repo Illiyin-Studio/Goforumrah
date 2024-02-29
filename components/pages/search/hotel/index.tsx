@@ -71,6 +71,7 @@ const SearchHotel = ({ }: IProps) => {
   const [currentPage, setCurrentPage] = useState<number>(1)
   const [lastPage, setLastPage] = useState<number>(1)
   const [loading, setLoading] = useState<boolean>(false)
+  const [passenger, setPassenger] = useState(null)
 
   const sortBy: string[] = [
     'Recommended',
@@ -138,6 +139,7 @@ const SearchHotel = ({ }: IProps) => {
         hotel_photo_thumbnail: hotel?.hotel_photo?.[0]?.photo || Images.Placeholder,
       }))
       setData(modifiedData)
+      setPassenger(initialPassenger)
       setTotalData(data?.total || 0)
       setLastPage(data?.last_page || 1)
     } else {
@@ -147,13 +149,12 @@ const SearchHotel = ({ }: IProps) => {
     setLoading(false)
   }
 
-  const [passenger, setPassenger] = useState(null)
-  useEffect(() => {
-    // Load saved passenger
-    const savedPassenger = localStorage.getItem('search-hotel-passenger')
-    let initialPassenger: HotelPassenger = JSON.parse(savedPassenger)
-    setPassenger(initialPassenger)
-  }, [currentPage])
+  // useEffect(() => {
+  //   // Load saved passenger
+  //   const savedPassenger = localStorage.getItem('search-hotel-passenger')
+  //   let initialPassenger: HotelPassenger = JSON.parse(savedPassenger)
+  //   setPassenger(initialPassenger)
+  // }, [currentPage, search])
 
   useEffect(() => {
     loadHotels()
