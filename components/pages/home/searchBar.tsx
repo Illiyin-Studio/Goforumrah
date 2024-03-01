@@ -57,6 +57,7 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
   const isDateRangeHasChanged = dateRange.startDate.getTime() !== dateRange.endDate.getTime()
 
   const [showPassengerDropdown, setShowPassengerDropdown] = useState<boolean>(false)
+  const [dateHasChanged, setDateHasChanged] = useState<boolean>(false);
   const [passengerHasChanged, setPassengerHasChanged] = useState<boolean>(false)
   const [passenger, setPassenger] = useState<HotelPassenger>({ adult: 1, children: 0, room: 1 })
   const handleUpdatePassenger = (passenger: HotelPassenger) => {
@@ -74,11 +75,17 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
       const today = new Date()
       if (startDateInLocal.getTime() < today.getTime()) {
         initialDateRange.startDate = moment(today).startOf('day').toDate()
+        initialDateRange.endDate = moment(today).add(1, 'day').startOf('day').toDate() // Add 1 day from start date
       } else {
         initialDateRange.startDate = moment(initialDateRange.startDate).startOf('day').toDate()
+        initialDateRange.endDate = moment(initialDateRange.endDate).startOf('day').toDate()
       }
-      initialDateRange.endDate = new Date(initialDateRange.endDate)
+      // Check if the end date is less than the start date, if yes, add 1 day to the end date
+      if (initialDateRange.endDate.getTime() <= initialDateRange.startDate.getTime()) {
+        initialDateRange.endDate = moment(initialDateRange.startDate).add(1, 'day').startOf('day').toDate()
+      }
       setDateRange(initialDateRange)
+      setDateHasChanged(true);
     }
 
     // Load saved passenger
@@ -96,12 +103,17 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
 
   }, [])
 
-  useEffect(() => {
-    if (dateRange.startDate.getTime() !== dateRange.endDate.getTime()) {
-      localStorage.setItem('search-hotel-date', JSON.stringify(dateRange))
-    }
-  }, [dateRange])
 
+  // useEffect(() => {
+  //   if (dateRange.startDate.getTime() !== dateRange.endDate.getTime()) {
+  //     localStorage.setItem('search-hotel-date', JSON.stringify(dateRange))
+  //   }
+  // }, [dateRange])
+  useEffect(() => {
+    if (dateHasChanged && dateRange.startDate.getTime() !== dateRange.endDate.getTime()) {
+      localStorage.setItem('search-hotel-date', JSON.stringify(dateRange));
+    }
+  }, [dateHasChanged, dateRange]);
   useEffect(() => {
     if (passengerHasChanged) {
       localStorage.setItem('search-hotel-passenger', JSON.stringify(passenger))
