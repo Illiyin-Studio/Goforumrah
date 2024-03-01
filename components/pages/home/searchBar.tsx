@@ -764,6 +764,7 @@ interface BookTransferSearchBarProps {
   pickupSearch?: string
   dropOffSearch?: string
   onSearchChange?: () => void
+  onDateChange?: (date: Range) => void
 }
 
 export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
@@ -865,6 +866,7 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
       // If the date has changed, set pickup and drop-off times to default values
       setPickupTime('00:00');
       setDropOffTime('23:30');
+      props.onDateChange && props.onDateChange(newDateRange);
     }
     console.log('New Date Range:', newDateRange);
     // Update the date range
