@@ -135,7 +135,7 @@ const MainSection = (props) => {
               <div className="admin-booking-car-details__content-top-header-value">
                 <p className="admin-booking-car-details__content-top-header-value--number">#{carData?.booking_details?.id_car_booking}</p>
                 <h5 className="admin-booking-car-details__content-top-header-value--name">{carData?.booking_details?.car_brand} {carData?.booking_details?.model} {carData?.booking_details?.edition}</h5>
-                <p className="admin-booking-car-details__content-top-header-value--type">Twin Room (Standard)</p>
+                <p className="admin-booking-car-details__content-top-header-value--type">{carData?.booking_details?.car_brand}</p>
               </div>
             </div>
             <div className="admin-booking-car-details__content-top-desc">
