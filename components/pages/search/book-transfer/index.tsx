@@ -130,6 +130,11 @@ const SearchBookTransfer = () => {
     setLoading(false)
   }
 
+  const handleDateChange = (date) => {
+    setCheckInDate(moment(date.startDate).format('YYYY-MM-DD'))
+    setCheckOutDate(moment(date.endDate).format('YYYY-MM-DD'))
+  };
+
   useEffect(() => {
     loadBookTransfer(currentPage)
   }, [pickup, dropoff, filters, sortBy, currentPage, totalPages])
@@ -143,7 +148,13 @@ const SearchBookTransfer = () => {
       <div className="search-transfer__header-form">
         <div className="container">
           <BookTransferBreadCrumb />
-          <BookTransferSearchBar useVariant={true} pickupSearch={pickup} dropOffSearch={dropoff} onSearchChange={() => loadBookTransfer(currentPage)} />
+          <BookTransferSearchBar
+            useVariant={true}
+            pickupSearch={pickup}
+            dropOffSearch={dropoff}
+            onSearchChange={() => loadBookTransfer(currentPage)}
+            onDateChange={handleDateChange}
+          />
           {/* <CarSearchBar /> */}
         </div>
       </div>
@@ -305,7 +316,7 @@ const Sidebar = ({ filters, price, dropOff, checkInDate, checkOutDate }: {
   filters: {
     supplier: {
       values: string[]
-      onChange: (values: string[]) => void 
+      onChange: (values: string[]) => void
     }
     passenger: {
       options: { id: number, display: string }[]

@@ -174,7 +174,7 @@ const BannerSection = (props: { service: Services }) => {
       description: 'Get the advice you need. Check the latest COVID-19 restrictions before you travel.',
       icon: Icons.FaceMask,
       linkText: 'Learn More',
-      linkURL: '#'
+      linkURL: 'https://www.who.int/health-topics/coronavirus#tab=tab_1'
     },
     [Services.BookTransfer]: {
       title: 'Clean cars. Flexible bookings. Socially distant rental counters.',
@@ -361,13 +361,12 @@ const PopularCarBrandsSection = (props: { service: Services }) => {
 }
 
 const PopularDestinationsSection = (props: { service: Services }) => {
-  const { changePrice, currencySymbol } = UseCurrencyConverter();
   const hasPopularDestinationsSection = [Services.BookTransfer].includes(props.service)
   const destinations = [
-    { image: popularDestination1, title: 'Makkah', price: { amount: `${currencySymbol}${changePrice(50.00)}`, description: 'day' }, linkURL: '/tour-details' },
-    { image: popularDestination2, title: 'Madinah', price: { amount: `${currencySymbol}${changePrice(56.00)}`, description: 'day' }, linkURL: '/tour-details' },
-    { image: popularDestination3, title: 'Jeddah', price: { amount: `${currencySymbol}${changePrice(72.00)}`, description: 'day' }, linkURL: '/tour-details' },
-    { image: popularDestination4, title: 'Riyadh', price: { amount: `${currencySymbol}${changePrice(72.00)}`, description: 'day' }, linkURL: '/tour-details' },
+    { image: popularDestination1, title: 'Makkah', price: { amount: `$ 50.00`, description: 'day' }, linkURL: '/tour-details' },
+    { image: popularDestination2, title: 'Madinah', price: { amount: `$ 56.00`, description: 'day' }, linkURL: '/tour-details' },
+    { image: popularDestination3, title: 'Jeddah', price: { amount: `$ 72.00`, description: 'day' }, linkURL: '/tour-details' },
+    { image: popularDestination4, title: 'Riyadh', price: { amount: `$ 72.00`, description: 'day' }, linkURL: '/tour-details' },
   ]
 
   return hasPopularDestinationsSection && (

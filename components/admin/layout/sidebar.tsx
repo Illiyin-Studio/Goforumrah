@@ -85,6 +85,10 @@ const Sidebar = () => {
           <SVGIcon src={Icons.Money} width={20} height={20} />
           <span>Withdraw</span>
         </Link>
+        <Link href={'/admin/price'} className={`admin-sidebar-menu ${pathname.startsWith('/admin/price') ? 'active' : ''}`}>
+          <SVGIcon src={Icons.PriceTag} width={20} height={20} />
+          <span>Price</span>
+        </Link>
         <Link href={'/admin/emails'} className={`admin-sidebar-menu ${pathname.startsWith('/admin/emails') ? 'active' : ''}`}>
           <SVGIcon src={Icons.Mail} width={20} height={20} />
           <span>Emails</span>
