@@ -55,10 +55,9 @@ const CarBookingSummary = (props : IProps) => {
 
   const { changePrice, currencySymbol } = UseCurrencyConverter();  
   return (
-    <div className="booking-transfer__summary-details">
+    <div className="booking-transfer__summary-details" style={{ minWidth: '15.5rem' }}>
       <p className="booking-transfer__summary-details-title">Starts from</p>
       <div className="booking-transfer__summary-booking">
-        <BlurPlaceholderImage className="booking-transfer__summary-booking-image" src={kingAbdulazizAirport} alt="Booking Details Preview" width={71} height={38} />
         <div className="booking-transfer__summary-booking-desc">
           <p className="booking-transfer__summary-booking-tag">Pick-up</p>
           <p className="booking-transfer__summary-booking-name">{data?.book_details?.pickup || data?.pickup}</p>
@@ -71,7 +70,6 @@ const CarBookingSummary = (props : IProps) => {
       </div>
       <div className="booking-transfer__summary-details-separator"></div>
       <div className="booking-transfer__summary-booking">
-        <BlurPlaceholderImage className="booking-transfer__summary-booking-image" src={kingAbdulazizAirport} alt="Booking Details Preview" width={71} height={38} />
         <div className="booking-transfer__summary-booking-desc">
           <p className="booking-transfer__summary-booking-tag">Drop - off</p>
           <p className="booking-transfer__summary-booking-name">{data?.book_details?.dropoff || data?.dropoff}</p>

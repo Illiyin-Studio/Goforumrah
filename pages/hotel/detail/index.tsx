@@ -414,7 +414,7 @@ const HotelDetailsDescription = (props: HotelDetailsDescriptionProps) => {
   const [showMore, setShowMore] = useState(false);
 
   const { hotel_facilities } = props;
-  const facilitiesArray = hotel_facilities?.facilities.split(",").slice(0, 3);
+  const facilitiesArray = hotel_facilities?.facilities?.split(",").slice(0, 3);
   // console.log(facilitiesArray);
   const { description } = props;
 
