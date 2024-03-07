@@ -36,12 +36,20 @@ export async function getServerSideProps(context) {
 
   const { status, data, ok, error } = await callAPI('/car-business-booking/show-booking', 'POST', {id_car_booking: idCarBooking}, true, session.user.accessToken);
   // console.log(status, data, ok, error);
+
+  const {
+    status: statusFleet,
+    data: dataFleet,
+    ok: okFleet,
+    error: errorFleet,
+  } = await callAPI('/car-business/fleet/show', 'POST', {id_car_business_fleet: idCar}, true, session.user.accessToken)
   
-  if (ok) {
+  if (ok && okFleet) {
     return {
       props: {
         idCarBooking,
         data,
+        dataFleet,
       },
     };
   } else {
@@ -54,13 +62,14 @@ export async function getServerSideProps(context) {
 interface IProps {
   idCarBooking: any
   data: any
+  dataFleet: any
 }
 const Booking = (props: IProps) => {
   const router = useRouter();
   const service = Services.BookTransfer
   const session = useSession();
 
-  const { idCarBooking, data } = props;
+  const { idCarBooking, data, dataFleet } = props;
 
   // if(data?.[0]?.status === 0){
   //   router.push(`/booking/book-transfer/${data?.[0]?.id_car_business_fleet}/${data?.[0]?.id_car_booking}`);
@@ -82,7 +91,7 @@ const Booking = (props: IProps) => {
       <Navbar showCurrency={true} selectedServiceTab={service}/>
       <main className="booking-hotel">
         <BookingHeader current={'confirmation'} handlePreviousStep={handlePreviousStep} />
-        <BookingConfirmation data={data} />
+        <BookingConfirmation data={data} dataFleet={dataFleet} />
       </main>
       <Footer />
     </Layout>

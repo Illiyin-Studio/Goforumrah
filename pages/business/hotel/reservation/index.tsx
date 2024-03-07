@@ -130,6 +130,7 @@ export default function Reservation({ propertyHotel }) {
               checkOut: formatDate(item?.checkout),
               price: `$ ${item?.price_amount}`,
               status: item?.status,
+              reservationStatus: item?.reservation_status,
             })),
           };
           setDataReservation(updatedData.reservation);
@@ -327,7 +328,10 @@ export default function Reservation({ propertyHotel }) {
                         <th>Check-in</th>
                         <th>Check-out</th>
                         <th className="admin-booking__table-list--center">
-                          Status
+                          Payment Status
+                        </th>
+                        <th className="admin-booking__table-list--center">
+                          Reservation Status
                         </th>
                         <th>Price </th>
                         <th className="admin-booking__table-list--center">
@@ -408,6 +412,28 @@ export default function Reservation({ propertyHotel }) {
                             {hotel.status.toString() === "4" && (
                               <div className="admin-booking__table-status admin-booking__table-status--canceled">
                                 Canceled
+                              </div>
+                            )}
+                          </td>
+                          <td>
+                            {hotel.reservationStatus.toString() === "0" && (
+                              <div className="admin-booking__table-status admin-booking__table-status--waiting">
+                                Need Confirmation
+                              </div>
+                            )}
+                            {hotel.reservationStatus.toString() === "1" && (
+                              <div className="admin-booking__table-status admin-booking__table-status--paid">
+                                Checked In
+                              </div>
+                            )}
+                            {hotel.reservationStatus.toString() === "2" && (
+                              <div className="admin-booking__table-status admin-booking__table-status--paid">
+                                Checked Out
+                              </div>
+                            )}
+                            {hotel.reservationStatus.toString() === "3" && (
+                              <div className="admin-booking__table-status admin-booking__table-status--paid">
+                                Rejected
                               </div>
                             )}
                           </td>
