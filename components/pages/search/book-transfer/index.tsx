@@ -139,6 +139,15 @@ const SearchBookTransfer = () => {
     loadBookTransfer(currentPage)
   }, [pickup, dropoff, filters, sortBy, currentPage, totalPages])
 
+  //if checkin date and checkout date inside modified data become null then call loadBookTransfer
+  useEffect(() => {
+    if (data.length > 0) {
+      if (data[0].checkInDate === null || data[0].checkOutDate === null) {
+        loadBookTransfer(currentPage)
+      }
+    }
+  }, [data])
+
   console.log("setData fetched Car : ", data)
 
   const { changePrice, currencySymbol } = UseCurrencyConverter();
