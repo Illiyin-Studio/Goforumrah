@@ -238,8 +238,7 @@ export default function PartnerHotel() {
                 </div>
               </div>
               <div className="admin-partner__content">
-                <div className="table-responsive w-100">
-                  <table className="admin-partner__table w-100">
+                  <table className="admin-partner__table">
                     <thead>
                       <tr className="admin-partner__table-list">
                         <th>No.</th>
@@ -283,7 +282,7 @@ export default function PartnerHotel() {
                         ))}
                     </tbody>
                   </table>
-                </div>
+                
 
                 <div className="admin-booking-tour__pagination">
                   {!loading &&
@@ -525,7 +524,7 @@ const PartnerList = (props: PartnerListProps) => {
         )}
       </td>
       <td>
-        <div className="custom-dropdown">
+      <div className="custom-dropdown">
           <div
             onClick={() => setShowActionDropdown(true)}
             className="custom-dropdown-toggle admin-partner__table-dropdown"
@@ -536,26 +535,36 @@ const PartnerList = (props: PartnerListProps) => {
             show={showActionDropdown}
             setShow={setShowActionDropdown}
             className="admin-partner__header-dropdown-menu"
-            style={{ marginTop: 8, marginLeft: -80, width: 180 }}
+            style={{ marginTop: 8, marginLeft: -110, width: 155 }}
           >
             <div className="custom-dropdown-menu__options">
               <Link
                 href={`/admin/booking/tour-booking/detail/?id=${id_tour_booking}`}
                 className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
               >
-                View Details
+                <div className="admin-partner__dropdown-menu-option-details">
+                  <SVGIcon
+                    src={Icons.Eye}
+                    width={20}
+                    height={20}
+                    className=""
+                  />
+                  <p>See Details</p>
+                </div>
               </Link>
               <Link
                 href="#"
                 className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
               >
-                Edit
-              </Link>
-              <Link
-                href="#"
-                className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
-              >
-                Delete
+                <div className="admin-partner__dropdown-menu-option-delete">
+                  <SVGIcon
+                    src={Icons.Trash}
+                    width={20}
+                    height={20}
+                    className=""
+                  />
+                  <p>Delete</p>
+                </div>
               </Link>
             </div>
           </DropdownMenu>
