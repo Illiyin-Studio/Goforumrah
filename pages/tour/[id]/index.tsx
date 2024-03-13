@@ -24,6 +24,7 @@ import { authOptions } from '@/pages/api/auth/[...nextauth]'
 import { callAPI } from '@/lib/axiosHelper'
 import { useRouter } from 'next/router'
 import moment from 'moment'
+import { useSession } from 'next-auth/react'
 
 import Currency from "currencies.json"
 import { UseCurrencyConverter } from "@/components/convertCurrency"
@@ -242,9 +243,16 @@ export default function Page({
                     </div>
                     <div className="tour-details__reviews-row">
                       {data.tour_review.slice(0, 2).map(({ star, description, profile_photo, fullname, address }, index) => (
-                        <div key={`highlight-review-${index}`} className="tour-details__reviews-review">
+                        <div key={`highlight-review-${index}`} className="tour-details__reviews-review" style={{ minWidth: '20rem', minHeight: '10.5rem' }}>
                           {!!profile_photo && (
-                            <BlurPlaceholderImage className='tour-details__guest-review-guest--profile' src={profile_photo} alt={fullname} width={48} height={48} />
+                            <BlurPlaceholderImage
+                              className='tour-details__guest-review-guest--profile'
+                              src={profile_photo}
+                              alt={fullname}
+                              width={98}
+                              height={98}
+                              style={{ objectFit: 'cover' }}
+                            />
                           )}
                           <div className="tour-details__reviews-review-column">
                             <div className="tour-details__reviews-review-content">
@@ -420,7 +428,7 @@ export default function Page({
               </div>
 
               {/* // TODO: Continue this section for booking flow */}
-              <TourDetailBookingSummary data={data} onPlanChange={handlePlanChange} />
+              <TourDetailBookingSummary dataSummary={data} onPlanChange={handlePlanChange} />
             </div>
 
             {!!data.tour_review.length && (
@@ -459,7 +467,7 @@ export default function Page({
                       return shownItem && (
                         <div key={`review-${index}`} className="hotel-details__guest-review">
                           <div className="tour-details__guest-review-guest" style={{ flex: '1', width: '100%' }}>
-                            <BlurPlaceholderImage src={profile_photo} className="tour-details__guest-review-guest--profile" alt={fullname} width={48} height={48} />
+                            <BlurPlaceholderImage src={profile_photo} className="tour-details__guest-review-guest--profile" alt={fullname} width={98} height={98} style={{ objectFit: 'cover' }} />
                             <div className="tour-details__guest-review-guest--bio" style={{ whiteSpace: 'normal' }}>
                               <p className="tour-details__guest-review-guest--name">{fullname || 'Anonymous'}</p>
                               {!!address && (
@@ -528,24 +536,30 @@ const TourTopNav = () => {
   )
 }
 
-const TourDetailBookingSummary = ({ data, onPlanChange }) => {
+const TourDetailBookingSummary = ({ dataSummary, onPlanChange }) => {
+  // get user session
+  const { data, status } = useSession()
+
+  const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'customer'
+  const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'customer')
+
   const router = useRouter()
   const date = router.query?.date
-  const [idTourPlan, setIdTourPlan] = useState<number>(data.tour_plans[0]?.id_tour_plan)
+  const [idTourPlan, setIdTourPlan] = useState<number>(dataSummary.tour_plans[0]?.id_tour_plan)
   // const [date, setDate] = useState(null)
   const [ticket, setTicket] = useState<number>(1)
-  const [totalPrice, setTotalPrice] = useState(data.tour_plans[0]?.price)
+  const [totalPrice, setTotalPrice] = useState(dataSummary.tour_plans[0]?.price)
 
   console.log('idTourPlan: ', idTourPlan);
 
   const { changePrice, currencySymbol } = UseCurrencyConverter();
 
   useEffect(() => {
-    const selectedPlan = data.tour_plans.find(plan => plan.id_tour_plan === idTourPlan);
+    const selectedPlan = dataSummary.tour_plans.find(plan => plan.id_tour_plan === idTourPlan);
     if (selectedPlan) {
       setTotalPrice(parseFloat(selectedPlan.price) * ticket);
     }
-  }, [ticket, idTourPlan, data.tour_plans]);
+  }, [ticket, idTourPlan, dataSummary.tour_plans]);
 
 
   return (
@@ -555,7 +569,7 @@ const TourDetailBookingSummary = ({ data, onPlanChange }) => {
       <div className="tour-booking-details__ticket-block">
         <label className="tour-booking-details__ticket-block" htmlFor="tour-package">Choose Package</label>
         <select required value={idTourPlan} onChange={(e) => { setIdTourPlan(Number(e.target.value)), onPlanChange(Number(e.target.value)) }} name="tour-plan" id="tour-plan" placeholder="Select your plan">
-          {data.tour_plans.map(({ type_plan, id_tour_plan }, index) => (
+          {dataSummary.tour_plans.map(({ type_plan, id_tour_plan }, index) => (
             <option value={id_tour_plan} key={index}>Plan {type_plan}</option>
           ))}
         </select>
@@ -591,14 +605,17 @@ const TourDetailBookingSummary = ({ data, onPlanChange }) => {
       </div>
       {!idTourPlan || !date || !ticket ? (
         <button disabled className="btn btn-success tour-booking-details__summary-button">Book</button>
-      ) : (
+      ) : (isAuthenticated ? (
         <Link
-          href={`/booking/tour/${data.id_tour_package}?id_plan=${idTourPlan}&start_date=${date}&tickets=${ticket}`}
+          href={`/booking/tour/${dataSummary.id_tour_package}?id_plan=${idTourPlan}&start_date=${date}&tickets=${ticket}`}
           className="btn btn-success tour-booking-details__summary-button"
         >
           Book
         </Link>
-      )}
+      ) : (
+        <button className="btn btn-success tour-booking-details__summary-button" data-bs-toggle="modal" data-bs-target="#auth-modal">Book</button>
+      ))}
+
     </div>
 
   )

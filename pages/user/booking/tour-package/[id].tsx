@@ -135,7 +135,7 @@ const BookingHotelDetails = (props) => {
                 <TourDetail personalAndTourData={personalAndTourData} />
               </>
             )}
-             <TourManage idTourBooking={id_tour_booking} personalAndTourData={personalAndTourData} />
+            <TourManage idTourBooking={id_tour_booking} personalAndTourData={personalAndTourData} />
             <TourHelp />
           </div>
         </div>
@@ -237,7 +237,7 @@ const Utterance = (props: UtteranceProps & personalAndTourDataProps) => {
                   <span>Check-out</span>
                   <div className="booking-hotel__invoice-top-header-checkin booking-hotel__invoice-top-header-checkin--date">
                     {new Date(tourData[0]?.end_date).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}
-                  </div>
+                  </div>  
                 </div>
               </div>
             </div>
@@ -391,14 +391,14 @@ const TourDetail = (props: personalAndTourDataProps) => {
   const formatStayDuration = (checkin, checkout) => {
     const checkinDate = new Date(checkin);
     const checkoutDate = new Date(checkout);
-  
+
     const nights = Math.ceil((checkoutDate.getTime() - checkinDate.getTime()) / (1000 * 60 * 60 * 24));
-  
+
     const isCheckoutAfterNoon = checkoutDate.getHours() >= 12;
     const isCheckinBeforeNoon = checkinDate.getHours() < 12;
-  
+
     const days = nights + (isCheckinBeforeNoon ? 1 : 0);
-  
+
     if (days === 1 && isCheckoutAfterNoon) {
       return '1 day 1 night';
     } else if (days === 1 && !isCheckoutAfterNoon) {
@@ -408,8 +408,8 @@ const TourDetail = (props: personalAndTourDataProps) => {
     } else {
       return `${days} days ${nights} nights`;
     }
-  };  
-  
+  };
+
   return (
     <div className="cancelation__card">
       <p className="cancelation__card-title">Booking details</p>
@@ -476,18 +476,24 @@ const TourDetail = (props: personalAndTourDataProps) => {
           </div>
         </div>
         <div className="cancelation__car-location">
-                  <p className="cancelation__car-location-title">Location</p>
-                  <div className="cancelation__car-location-detail">
-                    <div className="cancelation__car-location-text">
-                      <p className="cancelation__car-location-name">{tourData[0]?.tour_package?.city}</p>
-                      <div className="cancelation__car-location-pin">
-                        <SVGIcon src={Icons.MapPinOutline} width={20} height={20} />
-                        <p>{tourData[0]?.tour_package?.address}</p>
-                      </div>
-                    </div>
-                    <button className="btn btn-lg btn-outline-success text-neutral-primary">Show in maps</button>
-                  </div>
-                </div>
+          <p className="cancelation__car-location-title">Location</p>
+          <div className="cancelation__car-location-detail">
+            <div className="cancelation__car-location-text">
+              <p className="cancelation__car-location-name">{tourData[0]?.tour_package?.city}</p>
+              <div className="cancelation__car-location-pin">
+                <SVGIcon src={Icons.MapPinOutline} width={20} height={20} />
+                <p>{tourData[0]?.tour_package?.address}</p>
+              </div>
+            </div>
+            <Link
+              href={`https://www.google.com/maps?q=${tourData[0]?.tour_package?.address}`}
+              className="btn btn-lg btn-outline-success"
+              target='_blank'
+            >
+              Show in maps
+            </Link>
+          </div>
+        </div>
       </div>
       <div className="cancelation__flight">
         <div className="cancelation__flight-information">
@@ -505,35 +511,35 @@ const TourManage = (props: idTourBookingProps & personalAndTourDataProps) => {
 
   return (
     <>
-   {tourData?.[0]?.status !== 1 && tourData?.[0]?.status !== 2 && tourData?.[0]?.status !== 3 && tourData?.[0]?.status !== 4 && tourData?.[0]?.status !== 5 && (
-    <div className="cancelation__flight border-0">
-      <p className="cancelation__card-title">Manage your Booking</p>
-      <div>
-        <Link href="#" className="cancelation__flight-manage">
-          <SVGIcon src={Icons.User} className="cancelation__flight-manage-icon" width={24} height={24} />
-          <p>Edit guest details</p>
-          <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
-        </Link>
-          <>
-          <Link href="#" className="cancelation__flight-manage">
-            <SVGIcon src={Icons.Pencil} className="cancelation__flight-manage-icon" width={24} height={24} />
-            <p>Change your plan</p>
-            <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
-          </Link>
-          <Link href="#" className="cancelation__flight-manage">
-            <SVGIcon src={Icons.SandClock} className="cancelation__flight-manage-icon" width={24} height={24} />
-            <p>Reschedule</p>
-            <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
-          </Link>
-          <Link href={`/user/booking/tour-package/cancellation?id_booking=${props?.idTourBooking}`} className="cancelation__flight-manage cancelation__flight-manage--cancel">
-            <SVGIcon src={Icons.Cancel} width={24} height={24} />
-            <p>Cancel booking</p>
-            <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
-          </Link>
-          </>          
-      </div>
-    </div>
-    )}
+      {tourData?.[0]?.status !== 1 && tourData?.[0]?.status !== 2 && tourData?.[0]?.status !== 3 && tourData?.[0]?.status !== 4 && tourData?.[0]?.status !== 5 && (
+        <div className="cancelation__flight border-0">
+          <p className="cancelation__card-title">Manage your Booking</p>
+          <div>
+            <Link href="#" className="cancelation__flight-manage">
+              <SVGIcon src={Icons.User} className="cancelation__flight-manage-icon" width={24} height={24} />
+              <p>Edit guest details</p>
+              <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
+            </Link>
+            <>
+              <Link href="#" className="cancelation__flight-manage">
+                <SVGIcon src={Icons.Pencil} className="cancelation__flight-manage-icon" width={24} height={24} />
+                <p>Change your plan</p>
+                <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
+              </Link>
+              <Link href="#" className="cancelation__flight-manage">
+                <SVGIcon src={Icons.SandClock} className="cancelation__flight-manage-icon" width={24} height={24} />
+                <p>Reschedule</p>
+                <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
+              </Link>
+              <Link href={`/user/booking/tour-package/cancellation?id_booking=${props?.idTourBooking}`} className="cancelation__flight-manage cancelation__flight-manage--cancel">
+                <SVGIcon src={Icons.Cancel} width={24} height={24} />
+                <p>Cancel booking</p>
+                <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
+              </Link>
+            </>
+          </div>
+        </div>
+      )}
     </>
   )
 }

@@ -22,13 +22,17 @@ export default function CarReservationDetails() {
 
     const id_car_business = (status === 'authenticated' || session ? Number(session.user.id) : null)
     const id_car_booking = router.query.id_car_booking
+    const id_car_business_fleet = router.query.id_car_business_fleet
     const id_customer = router.query.id_customer
 
     const [details, setDetails] = useState<any>(null)
+    const [customer, setCustomer] = useState<any>(null)
+    const [carData, setCarData] = useState<any>(null)
     const [loading, setLoading] = useState<boolean>(true)
+    
 
     useEffect(() => {
-        if (!id_car_business || !id_car_booking || !id_customer) {
+        if (!id_car_business || !id_car_booking || !id_customer || !id_car_business_fleet) {
             return
         }
         if (details) {
@@ -46,22 +50,40 @@ export default function CarReservationDetails() {
 
         const getDetails = async () => {
             try {
-                const { data, ok, error } = await callAPI(`/car-business-booking/show-booking`, 'POST', payload, true)
-                if (error) {
-                    console.log(error);
+                const { data: detailsData, ok: detailsOk, error: detailsError } = await callAPI(`/car-business-booking/show-booking`, 'POST', payload, true)
+                if (detailsError) {
+                    console.log(detailsError);
                 }
-                if (ok) {
-                    setDetails(data?.[0])
+                if (detailsOk) {
+                    setDetails(detailsData?.[0])
+                    // After setting details, make the call to fetch customer data
+                    const { data: customerData, ok: customerOk, error: customerError } = await callAPI(`/customer/personal/show`, 'POST',{"id_customer": id_customer} , true)
+                    if (customerError) {
+                        console.log(customerError);
+                    }
+                    if (customerOk) {
+                        setCustomer(customerData)
+                        const { data: carData, ok: carOk, error: carError } = await callAPI(`/car-business/fleet/show`, 'POST',{"id_car_business_fleet": id_car_business_fleet} , true)
+                        if (carError) {
+                            console.log(carError);
+                        }
+                        if (detailsOk) {
+                            setCarData(carData)
+                        console.log(carData)
+                        }
+                    }
                 }
             } catch (error) {
                 console.log(error);
             } finally {
                 setLoading(false)
             }
-        }
+        }        
 
         getDetails()
-    }, [id_car_business, details])
+    }, [id_car_business,id_car_business_fleet,id_customer, details, customer,carData])
+    console.log(carData)
+
 
     const seat = details?.car_facilities?.find(item => item.name_facility === 'Seat' && item.status === 1);
     const door = details?.car_facilities?.find(item => item.name_facility === 'Doors' && item.status === 1);
@@ -179,7 +201,7 @@ export default function CarReservationDetails() {
                                             <p className="admin-reservation__title-content">Customer Name</p>
                                             <div className="admin-reservation__profile-content">
                                                 <div className="admin-reservation__profile-person">
-                                                    <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={40} height={40} />
+                                                    <img className="manage-review__modal-desc-image" src={customer?.profile_photo || Images.Placeholder } alt="Review Image" width={40} height={40} />
                                                     <h4 className="admin-reservation__title-content--bold text-capitalize">{details?.fullname}</h4>
                                                 </div>
                                                 <div className="admin-reservation__profile-region">
@@ -196,7 +218,7 @@ export default function CarReservationDetails() {
                                     <div className="cancelation__car-summary mb-5">
                                         <img
                                             className="cancelation__car-summary-image"
-                                            src={details?.photo || Images.Placeholder}
+                                            src={carData?.photo.photo || Images.Placeholder}
                                             onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
                                                 const target = e.currentTarget;
                                                 target.src = Images.Placeholder; // Ganti dengan placeholder jika terjadi kesalahan
@@ -323,8 +345,15 @@ export default function CarReservationDetails() {
                                         {/* {statusReservation === 'Check-In' ? null : <div className="separator"></div>} */}
                                         <div className={`admin-reservation__form-reservation`}>
                                             <p className="admin-reservation__title-bold">Payment</p>
-                                            <button type="button" className={`btn btn-md btn-outline-success admin-reservation__button-reservation`}>Mark credit card as invalid</button>
-                                            <button type="button" className={`btn btn-md btn-outline-success admin-reservation__button-reservation`}>View credit card details</button>
+                                            <div className='goform-tips--mini goform-tips__properties admin-reservation__form-right justify-content-start' style={{ height: '5rem' }}>
+                        <div className='goform-tips__icon goform-tips__icon-property'>
+                          <SVGIcon src={Icons.CheckRoundedGreen} width={24} height={24} />
+                        </div>
+                        <div className="goform-tips__text">
+                          <p className='admin-reservation__caption-title fw-semibold'>Payed by <span className='fw-bold'>stripe</span></p>
+                        </div>
+                      </div>
+
                                         </div>
                                     </div>
                                 </div>
