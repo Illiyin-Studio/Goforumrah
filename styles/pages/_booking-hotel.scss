@@ -1279,6 +1279,9 @@
 
     &--date {
       font-size: $h4-font-size !important;
+      &-small {
+        font-size: 1.2rem;
+      }
     }
   }
 
