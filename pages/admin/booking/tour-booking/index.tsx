@@ -24,6 +24,7 @@ export default function PartnerHotel() {
   const [displayFilter, setDisplayFilter] = useState("This Year");
 
   const [loading, setLoading] = useState(true);
+  const [TourToDelete, setTourToDelete] = useState(null);
 
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState({});
@@ -136,6 +137,14 @@ export default function PartnerHotel() {
   };
 
 
+  //Handle for delete
+  const openPopupDelete = (idBooking) => {
+    setTourToDelete(idBooking);
+  };
+
+  const onActionDelete = () => {
+    fetchData(currentPage)
+  }
 
   // Handle for filter
   const handleFilter = (value) => {
@@ -278,6 +287,10 @@ export default function PartnerHotel() {
                             {...tourItem}
                             no={startIndex + index + 1}
                             key={index}
+                            idBookingTodelete={TourToDelete}
+                            openPopupDelete={openPopupDelete}
+                            fetchDataAgain={fetchData}
+                            onActionDelete={onActionDelete}
                           />
                         ))}
                     </tbody>
@@ -445,6 +458,9 @@ interface PartnerListProps {
   status: number;
   linkURL: string;
   no: number;
+  idBookingTodelete: number;
+  openPopupDelete: (id: string) => void;
+  onActionDelete: () => void
 }
 const PartnerList = (props: PartnerListProps) => {
   const {
@@ -458,8 +474,32 @@ const PartnerList = (props: PartnerListProps) => {
     status,
     no,
     linkURL,
+    idBookingTodelete,
+    openPopupDelete,
+    onActionDelete
   } = props;
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false);
+
+  const handleSubmitDelete = async () => {
+      try {
+        const payloadDelete = {
+          id_tour_booking: idBookingTodelete,
+          soft_delete: 1
+        }
+
+        console.log('payload delete', payloadDelete);
+
+        const {status, data, ok, error} = await callAPI('/tour-package/booking', 'POST', payloadDelete, true)
+
+        if (ok) {
+          console.log('Succes delete', data);
+          onActionDelete()
+        }
+
+      } catch (error) {
+        console.log('Error delete', error);
+      }
+  }
 
   return (
     <tr className="admin-partner__table-list">
@@ -555,6 +595,9 @@ const PartnerList = (props: PartnerListProps) => {
               <Link
                 href="#"
                 className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                data-bs-toggle="modal"
+                data-bs-target="#deleteModal"
+                onClick={() => openPopupDelete(id_tour_booking)}
               >
                 <div className="admin-partner__dropdown-menu-option-delete">
                   <SVGIcon
@@ -570,6 +613,28 @@ const PartnerList = (props: PartnerListProps) => {
           </DropdownMenu>
         </div>
       </td>
+      
+       {/* Modal PopupDelete */}
+       <div className="modal fade" id="deleteModal" tabIndex={-1} aria-labelledby="deleteModalLabel" aria-hidden="true">
+          <div className="modal-dialog cancelation__modal">
+            <div className="modal-content cancelation__modal-body">
+              <div className="cancelation__modal-content">
+                <div className="cancelation__modal-image">
+                  <SVGIcon src={Icons.CircleCancel} width={48} height={48} />
+                </div>
+                <div className="cancelation__modal-text">
+                  <h3>Delete Tour Booking</h3>
+                  <p className="cancelation__modal-desc">Deleted booking cannot be returned, do you really want to delete it ?</p>
+                </div>
+              </div>
+              <div className="cancelation__modal-footer">
+                <button data-bs-dismiss="modal" className="btn btn-lg btn-outline-secondary cancelation__modal-button">Cancel</button>
+                <button data-bs-dismiss="modal" className="btn btn-lg goform-button--fill-red cancelation__modal-button" onClick={handleSubmitDelete}>Confirm Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        {/* End Modal PopupDelete */}
     </tr>
   );
 };

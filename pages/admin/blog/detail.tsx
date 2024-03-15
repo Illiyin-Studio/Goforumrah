@@ -325,6 +325,7 @@ export default function PartnerHotel() {
                       }))
                     }}
                     initialValue={blogData.content}
+                    apiKey={`${process.env.NEXT_PUBLIC_TINYMCE_API_KEY}`}
                     init={{
                       height: 200,
                       menubar: false,
