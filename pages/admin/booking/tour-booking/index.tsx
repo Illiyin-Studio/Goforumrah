@@ -455,6 +455,7 @@ interface PartnerListProps {
   total_day: string;
   type_plan: string;
   start_date: string;
+  created_at:string;
   status: number;
   linkURL: string;
   no: number;
@@ -471,6 +472,7 @@ const PartnerList = (props: PartnerListProps) => {
     total_day,
     type_plan,
     start_date,
+    created_at,
     status,
     no,
     linkURL,
@@ -526,8 +528,8 @@ const PartnerList = (props: PartnerListProps) => {
       <td>
         <div className="admin-partner__table-list--icon">
           <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />
-          {moment(start_date).isValid()
-            ? moment(start_date).format("DD/MM/YY")
+          {moment(created_at).isValid()
+            ? moment(created_at).format("DD/MM/YY")
             : "-"}
         </div>
       </td>
