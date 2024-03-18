@@ -881,6 +881,7 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
       props.onDateChange && props.onDateChange(newDateRange);
     }
     console.log('New Date Range:', newDateRange);
+    props.onDateChange && props.onDateChange(newDateRange)
     // Update the date range
     setDateRange(newDateRange);
   };

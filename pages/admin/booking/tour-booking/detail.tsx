@@ -247,7 +247,7 @@ const MainSection = (props) => {
           <p className="admin-booking-tour-details__content-bottom-total-desc">Total Payment</p>
           <h5>$ {tourData[0]?.total_price}</h5>
         </div>
-        <a className="admin-booking-tour-details__content-bottom-link">Show More</a>
+        {/* <a className="admin-booking-tour-details__content-bottom-link">Show More</a> */}
       </div>
     </div>
   )
