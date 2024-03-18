@@ -83,6 +83,7 @@ export default function CarReservationDetails() {
         getDetails()
     }, [id_car_business,id_car_business_fleet,id_customer, details, customer,carData])
     console.log(carData)
+    console.log(details)
 
 
     const seat = details?.car_facilities?.find(item => item.name_facility === 'Seat' && item.status === 1);
@@ -142,32 +143,38 @@ export default function CarReservationDetails() {
         const payload = {
             "id_car_booking": id_car_booking,
             "pickup_date_time": moment(new Date()).format('YYYY-MM-DD HH:mm:ss'),
+            "status": 2,
+            "reservation_status": 1 // Adding reservation_status to the payload
         }
-
+    
         const { data, ok, error } = await callAPI(`/car-business-booking/mark-as`, 'POST', payload, true)
         if (error) {
             console.log(error);
         }
         if (ok) {
             console.log(data);
+            window.location.reload();
         }
     }
+    
 
     const handleMarkDropoff = async () => {
         const payload = {
             "id_car_booking": id_car_booking,
             "dropoff_date_time": moment(new Date()).format('YYYY-MM-DD HH:mm:ss'),
+            "status": 6,
+            "reservation_status": 2 // Adding reservation_status to the payload
         }
-
+    
         const { data, ok, error } = await callAPI(`/car-business-booking/mark-as`, 'POST', payload, true)
         if (error) {
             console.log(error);
         }
         if (ok) {
             console.log(data);
+            window.location.reload();
         }
     }
-
     if (loading) {
         return <LoadingOverlay />
     }
@@ -190,11 +197,27 @@ export default function CarReservationDetails() {
                             </div>
                             <button type="button" onClick={handlePrint} className="btn btn-md btn-outline-success"> Export <SVGIcon src={Icons.Download} width={18} height={18} /> </button>
                         </div>
+                        {details?.reservation_status === 1 || details?.reservation_status === 2 ? (
+    <div className={`admin-reservation__notification ${details?.reservation_status === 1 || details?.reservation_status === 2 ? 'admin-reservation__notification--success' : ''}`}>
+        <div className="admin-reservation__notification-wrapper">
+            <div className="admin-reservation__notification-icon admin-reservation__notification-icon--success">
+                {details?.reservation_status === 1 || details?.reservation_status === 2 ? (
+                    <SVGIcon src={Icons.CheckRoundedGreen} width={24} height={24} />
+                ) : null}
+            </div>
+            <p className="admin-reservation__notification-caption">
+                {details?.reservation_status === 1 ? (
+                    <p className='admin-reservation__notification-caption'>The guest has picked up</p>
+                ) : details?.reservation_status === 2 ? (
+                    <p className='admin-reservation__notification-caption'>The guest has dropped off</p>
+                ) : null}
+            </p>
+        </div>
+    </div>
+) : null}
+
                         <div className='admin-reservation__content-container'>
                             <div className="admin-reservation__form row">
-
-
-
                                 <div className="company-detail__content-form admin-reservation__content-form" ref={componentRef}>
                                     <div className="admin-reservation__guest">
                                         <div className="admin-reservation__profile">
@@ -335,8 +358,22 @@ export default function CarReservationDetails() {
                                     <div className="admin-reservation__form-button">
                                         <div className={`admin-reservation__form-reservation`}>
                                             <p className="admin-reservation__title-bold">Update this reservation</p>
-                                            <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation`} data-bs-toggle="modal" data-bs-target="#PickupModal"> Mark as Pickup </button>
+                                            {details?.reservation_status === 0 && (
+                                             <button 
+                                                type="button" 
+                                                className={`btn btn-md btn-outline-success admin-reservation__button-reservation`} 
+                                                data-bs-toggle="modal" 
+                                                data-bs-target="#PickupModal"
+                                              >
+                                                Mark as Pickup
+                                             </button>
+                                            )}
+                                            {details?.reservation_status === 1   && (
                                             <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation`} data-bs-toggle="modal" data-bs-target="#DropoffModal"> Mark as Dropoff </button>
+                                            )}
+                                            {details?.reservation_status === 2   && (
+                                            <button type="button" className={` btn btn-md admin-reservation__button-reservation--out`} data-bs-toggle="modal" data-bs-target="#DropoffModal" disabled> Mark as Dropoff </button>
+                                            )}
 
                                             {/* <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Change reservation date & price</button>
                       <button type="button" className={` btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Report guest misconduct</button> */}
