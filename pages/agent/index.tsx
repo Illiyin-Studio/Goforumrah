@@ -163,6 +163,7 @@ export default function Dashboard() {
       const modalBackdrop = document.querySelector('.modal-backdrop')
       if (modalBackdrop) {
         modalBackdrop.remove()
+        window.location.reload()
       }
     }
   }, [])
@@ -433,6 +434,9 @@ const DashboardTable = ({ bookingData }) => {
   data.sort((a, b) => {
     return new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
   })
+
+  //filter data by 5 recent booking
+  data.splice(5)
 
   // console.log('booking list', data);
 
