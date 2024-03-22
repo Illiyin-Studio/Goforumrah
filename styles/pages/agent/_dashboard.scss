@@ -260,6 +260,7 @@
     &--complete{background: $success-main;}
     &--unpaid{background: $warning-main;}
     &--canceled{background: $danger-main;}
+    &--ongoing{background: $info-main;}
   }
   &__data-link{
     color: $green-01;
