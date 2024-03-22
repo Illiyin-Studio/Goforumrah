@@ -163,6 +163,7 @@ export default function Dashboard() {
       const modalBackdrop = document.querySelector('.modal-backdrop')
       if (modalBackdrop) {
         modalBackdrop.remove()
+        window.location.reload()
       }
     }
   }, [])
