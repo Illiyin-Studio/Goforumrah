@@ -434,6 +434,9 @@ const DashboardTable = ({ bookingData }) => {
     return new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
   })
 
+  //filter data by 5 recent booking
+  data.splice(5)
+
   // console.log('booking list', data);
 
   return (
