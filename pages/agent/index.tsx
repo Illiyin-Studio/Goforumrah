@@ -157,16 +157,14 @@ export default function Dashboard() {
 
   //Function to remove class modal-backdrop fade show when component is mounted
   useEffect(() => {
-    return () => {
-      const body = document.querySelector('body')
-      body.classList.remove('modal-open')
-      const modalBackdrop = document.querySelector('.modal-backdrop')
-      if (modalBackdrop) {
-        modalBackdrop.remove()
-        window.location.reload()
-      }
-    }
-  }, [])
+    const modalBackdrop = document.querySelector('.modal-backdrop');
+    
+    const timer = setTimeout(() => {
+      if (modalBackdrop) modalBackdrop.classList.remove('modal-backdrop');
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <Layout>
