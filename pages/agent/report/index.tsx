@@ -14,7 +14,7 @@ import { Images } from "@/types/enums"
 import airlines from '@/lib/db/airlines.json'
 import { jsPDF } from "jspdf";
 import html2canvas from 'html2canvas';
-
+import Footer from "@/components/layout/footer"
 
 export default function PartnerHotel() {
   //get id_agent from session
@@ -744,6 +744,7 @@ export default function PartnerHotel() {
           </div>
         </div>
       </div>
+      <Footer />
     </Layout>
   )
 }
@@ -814,6 +815,12 @@ const PartnerListHotel = (props: PartnerListHotelProps) => {
         )}
         {(status === 4) && (
           <div className="agent-report__table-status agent-report__table-status--cancelled">Cancelled</div>
+        )}
+        {(status === 5) && (
+          <div className="agent-report__table-status agent-report__table-status--cancelled">Suspended</div>
+        )}
+        {(status === 6) && (
+          <div className="agent-report__table-status agent-report__table-status--cancelled">Completed</div>
         )}
       </td>
       <td>
@@ -1018,8 +1025,8 @@ const PartnerListTour = (props: PartnerListProps) => {
           </div>
           <DropdownMenu show={showActionDropdown} setShow={setShowActionDropdown} className="admin-booking-flight__header-dropdown-menu" style={{ marginTop: 8, marginLeft: -110, width: 155 }}>
             <div className="custom-dropdown-menu__options">
-              <Link href={'#'}className="admin-booking-flight__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
-              onClick={() => handleRowClick(id_tour_booking)}
+              <Link href={'#'} className="admin-booking-flight__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                onClick={() => handleRowClick(id_tour_booking)}
               >
                 <div className="admin-booking-flight__dropdown-menu-option-details">
                   <SVGIcon src={Icons.Eye} width={20} height={20} className="" />

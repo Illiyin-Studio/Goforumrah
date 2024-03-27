@@ -12,12 +12,92 @@ import hotelMapLocation from '@/assets/images/sidemenu_maps.png'
 import iconCheck from "assets/images/icon_check_soft.svg";
 import iconSuspended from "assets/images/icon_suspended_soft.svg";
 import iconCancel from "assets/images/icon_cancel_soft.svg";
+import { callAPI } from "@/lib/axiosHelper"
+import LoadingOverlay from "@/components/loadingOverlay"
+import moment from "moment"
 
 
-const PartnerHotel = (props) => {
-  const [isComplete, setIsComplete] = useState<boolean>();
+const PartnerHotel = () => {
+  const [isComplete, setIsComplete] = useState<boolean>(false);
   const [isSuspended, setIsSuspended] = useState<boolean>(false);
   const [isCanceled, setIsCanceled] = useState<boolean>(false);
+
+  const [bookingDetailData, setBookingDetailData] = useState<any>([])
+  const [businessData, setBusinessData] = useState<any>([])
+  const [loading, setLoading] = useState<boolean>(true)
+
+  console.log('bookingDetailData', bookingDetailData);
+  console.log('business hotel data', businessData);
+
+  const router = useRouter()
+  const id_booking = router.query?.id
+
+  useEffect(() => {
+    const getDataDetail = async () => {
+      try {
+        const bookingDetailsResponse = await callAPI(
+          '/agent-report/detail',
+          'POST',
+          { id_booking: id_booking, booking_type: 1 },
+          true
+        )
+
+        if (bookingDetailsResponse.ok && bookingDetailsResponse.data) {
+          const data = bookingDetailsResponse.data
+          setBookingDetailData(data)
+
+          // Update status based on booking details
+          if (data.status === 6) {
+            setIsComplete(true);
+          } else if (data.status === 5) {
+            setIsSuspended(true); 
+          } else if (data.status === 4) {
+            setIsCanceled(true);
+          }
+        }
+
+      } catch (error) {
+        console.error('Error Fetching Data', error)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    if (id_booking) {
+      getDataDetail()
+    }
+  }, [id_booking])
+
+  //get Hotel business data
+  useEffect(() => {
+    const getHotelBusinessData = async () => {
+      try {
+        const { ok, data, error } = await callAPI(
+          '/hotel-business/show',
+          'POST',
+          { id_hotel_business: bookingDetailData?.hotel?.id_hotel_business },
+          true
+        )
+
+        if (ok && data) {
+          setBusinessData(data)
+        }
+
+      } catch (error) {
+        console.log('Error fetch data business', error);
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    if (bookingDetailData?.hotel?.id_hotel_business) {
+      getHotelBusinessData()
+    }
+  }, [bookingDetailData?.hotel?.id_hotel_business, id_booking])
+
+  if (loading) {
+    return <LoadingOverlay />
+  }
 
   return (
     <Layout>
@@ -25,34 +105,24 @@ const PartnerHotel = (props) => {
       <div className="agent-booking">
         <div className="container">
           <Breadcrumb />
-          <BookingHeader />
+          <BookingHeader headerData={bookingDetailData} businessData={businessData} />
           {isComplete && <BannerComplete />}
           {isSuspended && <BannerSuspended />}
           {isCanceled && <BannerCanceled />}
-          <BookingContent />
+          <BookingContent
+            dataContent={bookingDetailData}
+            isComplete={isComplete}
+            isCancelled={isCanceled}
+          />
         </div>
       </div>
       <BookingOffCanvas />
       <ConfirmModal />
-      <PopupComplete
-        handleComplete={() => {
-          setIsComplete(true)
-          setIsSuspended(false);
-          setIsCanceled(false);
-        }}
-      />
       <PopupCancel
         handleCanceled={() => {
           setIsCanceled(true);
           setIsSuspended(false);
           setIsComplete(false);
-        }}
-      />
-      <PopupSuspend
-        handleSuspended={() => {
-          setIsSuspended(true);
-          setIsComplete(false);
-          setIsCanceled(false);
         }}
       />
     </Layout>
@@ -74,7 +144,7 @@ const Breadcrumb = () => {
   )
 }
 
-const BookingHeader = (props: BookingCancelledProps) => {
+const BookingHeader = ({ headerData, businessData }) => {
   return (
     <div className="agent-booking__summary">
       <div className="agent-booking__summary-header">
@@ -82,19 +152,19 @@ const BookingHeader = (props: BookingCancelledProps) => {
       </div>
       <div className="agent-booking__summary-list">
         <div className="admin-booking-car-details__summary-content-rounded me-5">
-          <BlurPlaceholderImage className="img" src={Images.Placeholder} alt="" width={64} height={64} />
+          <BlurPlaceholderImage className="img" src={headerData?.customer?.detail?.profile_photo || Images.Placeholder} alt="" width={64} height={64} />
         </div>
         <div className="agent-booking__summary-list-item">
           <p className="agent-booking__summary-list-label">Guest name</p>
-          <p className="agent-booking__summary-list-text">Eleanor Pena</p>
+          <p className="agent-booking__summary-list-text">{headerData?.customer?.detail?.fullname}</p>
         </div>
         <div className="agent-booking__summary-list-item">
           <p className="agent-booking__summary-list-label">Email</p>
-          <p className="agent-booking__summary-list-text">Devomelane@gmail.com</p>
+          <p className="agent-booking__summary-list-text">{headerData?.customer?.detail?.email}</p>
         </div>
         <div className="agent-booking__summary-list-item">
           <p className="agent-booking__summary-list-label">Phone Number</p>
-          <p className="agent-booking__summary-list-text">+966 11123 4567</p>
+          <p className="agent-booking__summary-list-text">{headerData?.customer?.detail?.phone}</p>
         </div>
       </div>
       <div className="admin-booking-car-details__separator"></div>
@@ -103,34 +173,40 @@ const BookingHeader = (props: BookingCancelledProps) => {
       </div>
       <div className="agent-booking__summary-list">
         <div className="admin-booking-car-details__summary-content-rounded me-5">
-          <BlurPlaceholderImage className="img" src={Images.Placeholder} alt="" width={64} height={64} />
+          <SVGIcon src={Icons.User} height={40} width={40} />
         </div>
         <div className="agent-booking__summary-list-item">
           <p className="agent-booking__summary-list-label">Business Name</p>
-          <p className="agent-booking__summary-list-text">partnertesthotel86</p>
+          <p className="agent-booking__summary-list-text">{businessData?.username}</p>
         </div>
         <div className="agent-booking__summary-list-item">
           <p className="agent-booking__summary-list-label">Email</p>
-          <p className="agent-booking__summary-list-text">partnertesthotel86@gmail.com</p>
+          <p className="agent-booking__summary-list-text">{businessData?.email}</p>
         </div>
         <div className="agent-booking__summary-list-item">
           <p className="agent-booking__summary-list-label">Phone</p>
-          <p className="agent-booking__summary-list-text">+6289876543228</p>
+          <p className="agent-booking__summary-list-text">{businessData?.phone}</p>
         </div>
       </div>
     </div>
   )
 }
-const BookingContent = (props: BookingCancelledProps) => {
+const BookingContent = ({ dataContent, isComplete, isCancelled }) => {
+  const router = useRouter()
+
+  const handleCancel = () => {
+    router.push(`/agent/report/hotel/cancellation?id_booking=${dataContent?.id_hotel_booking}`)
+  }
+
   return (
     <div className="agent-booking__content">
       <div className="agent-booking__wrapper">
         <div className="agent-booking__hotel">
           <div className="agent-booking__hotel-detail">
-            <BlurPlaceholderImage alt="" src={Images.Placeholder} width={120} height={100} />
+            <BlurPlaceholderImage alt="Hotel Photo" src={dataContent?.hotel_layout_photo[0]?.photo || Images.Placeholder} width={120} height={100} style={{ borderRadius: '.5rem' }} />
             <div className="agent-booking__hotel-detail__text">
-              <p className="agent-booking__hotel-detail__name">Sheraton Makkah Jabal Al Kaaba Hotel</p>
-              <p className="agent-booking__hotel-detail__desc">Twin Room (Standard)</p>
+              <p className="agent-booking__hotel-detail__name">{dataContent?.hotel?.property_name}</p>
+              <p className="agent-booking__hotel-detail__desc">{dataContent?.hotel_layout?.room_type} ({dataContent?.hotel_layout?.room_name})</p>
             </div>
           </div>
           <div className="agent-booking__hotel-checkin">
@@ -141,12 +217,7 @@ const BookingContent = (props: BookingCancelledProps) => {
               <div className="agent-booking__hotel-checkin__text">
                 <p>Check-in</p>
                 <div className="agent-booking__hotel-checkin__text-date">
-                  <p>Sept 28, 2022</p>
-                  <div className="agent-booking__hotel-checkin__text-time">
-                    <p>(06:00)</p>
-                    <p>-</p>
-                    <p>(21:00)</p>
-                  </div>
+                  <p>{new Date(dataContent?.checkin).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</p>
                 </div>
               </div>
             </div>
@@ -157,12 +228,7 @@ const BookingContent = (props: BookingCancelledProps) => {
               <div className="agent-booking__hotel-checkin__text">
                 <p>Check-out</p>
                 <div className="agent-booking__hotel-checkin__text-date">
-                  <p>Sept 29, 2022</p>
-                  <div className="agent-booking__hotel-checkin__text-time">
-                    <p>(06:00)</p>
-                    <p>-</p>
-                    <p>(21:00)</p>
-                  </div>
+                  <p>{new Date(dataContent?.checkout).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</p>
                 </div>
               </div>
             </div>
@@ -173,15 +239,15 @@ const BookingContent = (props: BookingCancelledProps) => {
               <div className="agent-booking__location-map">
                 <BlurPlaceholderImage src={hotelMapLocation} alt="Trending City" width={240} height={117} />
                 <div className="agent-booking__location-map-overlay"></div>
-                <button className="agent-booking__location-map-button btn btn-sm btn-success">
+                <Link href={`https://www.google.com/maps?q=${dataContent?.hotel?.street_address}`} className="agent-booking__location-map-button btn btn-sm btn-success">
                   Open in Google Map
-                </button>
+                </Link>
               </div>
               <div className="agent-booking__location-text">
-                <p>King Abdulaziz International Airport - Jeddah</p>
+                <p>{dataContent?.hotel?.city}, {dataContent?.hotel?.country}</p>
                 <div className="agent-booking__location-address">
                   <SVGIcon src={Icons.MapPinOutline} width={20} height={20} />
-                  <p>318, Federal circle, JFK Airport, USA 11432</p>
+                  <p>{dataContent?.hotel?.street_address}</p>
                 </div>
               </div>
             </div>
@@ -189,7 +255,7 @@ const BookingContent = (props: BookingCancelledProps) => {
         </div>
         <div className="agent-booking__additional">
           <p className="agent-booking__additional-title">Additional information</p>
-          <p className="agent-booking__additional-desc">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>
+          <p className="agent-booking__additional-desc">{dataContent?.note !== null ? dataContent?.note : 'No additional information'}</p>
         </div>
         <div className="admin-booking-hotel-details__content-bottom" style={{ border: '0.0625rem solid #f1f3f5' }}>
           <h5>Detail Payment</h5>
@@ -198,42 +264,25 @@ const BookingContent = (props: BookingCancelledProps) => {
             <p className="admin-booking-hotel-details__content-bottom-total-desc">
               Total Payment
             </p>
-            <h5>$ 1800</h5>
+            <h5>$ {dataContent?.price_amount}</h5>
           </div>
         </div>
       </div>
-      <div className="agent-booking__manage">
-        <p className="agent-booking__manage-title">Manage your Booking</p>
-        <div>
-          <div
-            className="agent-booking__manage-list agent-booking__manage-list--complete"
-            data-bs-toggle="modal"
-            data-bs-target="#popUpComplete"
-          >
-            <SVGIcon src={Icons.CheckRounded} width={24} height={24} />
-            <p>Complete</p>
-            <SVGIcon src={Icons.ArrowRight} className="agent-booking__manage-list-arrow" width={24} height={24} />
-          </div>
-          <div
-            className="agent-booking__manage-list agent-booking__manage-list--pending"
-            data-bs-toggle="modal"
-            data-bs-target="#popUpSuspend"
-          >
-            <SVGIcon src={Icons.Block} width={24} height={24} />
-            <p>Pending</p>
-            <SVGIcon src={Icons.ArrowRight} className="agent-booking__manage-list-arrow" width={24} height={24} />
-          </div>
-          <div
-            className="agent-booking__manage-list agent-booking__manage-list--cancel"
-            data-bs-toggle="modal"
-            data-bs-target="#popUpCancel"
-          >
-            <SVGIcon src={Icons.Cancel} width={24} height={24} />
-            <p>Cancel booking</p>
-            <SVGIcon src={Icons.ArrowRight} className="agent-booking__manage-list-arrow" width={24} height={24} />
+      {!isComplete && !isCancelled && (
+        <div className="agent-booking__manage">
+          <p className="agent-booking__manage-title">Manage your Booking</p>
+          <div>
+            <b
+              className="agent-booking__manage-list agent-booking__manage-list--cancel"
+              onClick={handleCancel}
+            >
+              <SVGIcon src={Icons.Cancel} width={24} height={24} />
+              <p>Cancel booking</p>
+              <SVGIcon src={Icons.ArrowRight} className="agent-booking__manage-list-arrow" width={24} height={24} />
+            </b>
           </div>
         </div>
-      </div>
+      )}
     </div>
   )
 }
@@ -565,10 +614,11 @@ const PopupCancel = ({ handleCanceled }: { handleCanceled: () => void }) => {
 
 export async function getStaticPaths() {
   return {
-    paths: [{ params: { id: 'details' } }],
-    fallback: false
-  }
+    paths: [],
+    fallback: true
+  };
 }
+
 
 export async function getStaticProps(context) {
   return {

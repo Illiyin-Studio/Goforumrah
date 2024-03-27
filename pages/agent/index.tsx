@@ -10,6 +10,7 @@ import { callAPI } from "@/lib/axiosHelper"
 import { useSession } from "next-auth/react"
 import LoadingOverlay from "@/components/loadingOverlay"
 import moment from "moment"
+import Footer from "@/components/layout/footer"
 
 const labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -188,6 +189,7 @@ export default function Dashboard() {
           )}
         </div>
       </div>
+      <Footer />
     </Layout>
   )
 }
