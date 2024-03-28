@@ -12,6 +12,9 @@ import hotelMapLocation from '@/assets/images/sidemenu_maps.png'
 import iconCheck from "assets/images/icon_check_soft.svg";
 import iconSuspended from "assets/images/icon_suspended_soft.svg";
 import iconCancel from "assets/images/icon_cancel_soft.svg";
+import { callAPI } from "@/lib/axiosHelper"
+import LoadingOverlay from "@/components/loadingOverlay"
+import moment from "moment"
 
 
 const AgentCarDetail = (props) => {
@@ -19,40 +22,77 @@ const AgentCarDetail = (props) => {
     const [isSuspended, setIsSuspended] = useState<boolean>(false);
     const [isCanceled, setIsCanceled] = useState<boolean>(false);
 
+    const [bookingDetailData, setBookingDetailData] = useState<any>(null);
+    const [loading, setLoading] = useState<boolean>(true);
+
+    console.log('bookingDetailData:', bookingDetailData);
+
+    const router = useRouter()
+    const idCarBooking = router.query?.id
+
+    useEffect(() => {
+        const getBookingDetail = async () => {
+            try {
+                const bookingDetailsResponse = await callAPI(
+                    '/agent-report/detail',
+                    'POST',
+                    { id_booking: idCarBooking, booking_type: 3 },
+                    true
+                )
+
+                if (bookingDetailsResponse.ok && bookingDetailsResponse.data) {
+                    setBookingDetailData(bookingDetailsResponse.data)
+                    const data = bookingDetailsResponse.data
+
+                    if (data.status === 6) {
+                        setIsComplete(true);
+                    } else if (data.status === 5) {
+                        setIsSuspended(true);
+                    } else if (data.status === 4) {
+                        setIsCanceled(true);
+                    }
+                }
+            } catch (error) {
+                console.error('Error fetching booking details:', error)
+            } finally {
+                setLoading(false)
+            }
+        }
+
+        if (idCarBooking) {
+            getBookingDetail()
+        }
+
+    }, [idCarBooking])
+
+    if (loading) {
+        return <LoadingOverlay />
+    }
+
     return (
         <Layout>
             <AgentNavbar />
             <div className="agent-booking">
                 <div className="container">
                     <Breadcrumb />
-                    <BookingHeader />
+                    <BookingHeader headerData={bookingDetailData} />
                     {isComplete && <BannerComplete />}
                     {isSuspended && <BannerSuspended />}
                     {isCanceled && <BannerCanceled />}
-                    <BookingContent />
+                    <BookingContent
+                        contentData={bookingDetailData}
+                        isCompleted={isComplete}
+                        isCancelled={isCanceled}
+                    />
                 </div>
             </div>
             <BookingOffCanvas />
             <ConfirmModal />
-            <PopupComplete
-                handleComplete={() => {
-                    setIsComplete(true)
-                    setIsSuspended(false);
-                    setIsCanceled(false);
-                }}
-            />
             <PopupCancel
                 handleCanceled={() => {
                     setIsCanceled(true);
                     setIsSuspended(false);
                     setIsComplete(false);
-                }}
-            />
-            <PopupSuspend
-                handleSuspended={() => {
-                    setIsSuspended(true);
-                    setIsComplete(false);
-                    setIsCanceled(false);
                 }}
             />
         </Layout>
@@ -74,34 +114,27 @@ const Breadcrumb = () => {
     )
 }
 
-const BookingHeader = (props: BookingCancelledProps) => {
+const BookingHeader = ({ headerData }) => {
     return (
         <div className="agent-booking__summary">
             <div className="agent-booking__summary-header">
                 <h4>Customer</h4>
-                {/* {!props.isStatusCancelled && (
-          <button className="btn btn-lg btn-success"><SVGIcon src={Icons.Printer} width={20} height={20} />Print Invoice</button>
-        )} */}
             </div>
             <div className="agent-booking__summary-list">
                 <div className="admin-booking-car-details__summary-content-rounded me-5">
-                    <BlurPlaceholderImage className="img" src={Images.Placeholder} alt="" width={64} height={64} />
+                    <BlurPlaceholderImage className="img" src={headerData?.customer?.profile_photo || Images.Placeholder} alt="Profile Photo" width={64} height={64} />
                 </div>
                 <div className="agent-booking__summary-list-item">
                     <p className="agent-booking__summary-list-label">Guest name</p>
-                    <p className="agent-booking__summary-list-text">Eleanor Pena</p>
+                    <p className="agent-booking__summary-list-text">{headerData?.customer?.fullname}</p>
                 </div>
                 <div className="agent-booking__summary-list-item">
                     <p className="agent-booking__summary-list-label">Email</p>
-                    <p className="agent-booking__summary-list-text">Devomelane@gmail.com</p>
+                    <p className="agent-booking__summary-list-text">{headerData?.customer?.email}</p>
                 </div>
                 <div className="agent-booking__summary-list-item">
                     <p className="agent-booking__summary-list-label">Phone Number</p>
-                    <p className="agent-booking__summary-list-text">+966 11123 4567</p>
-                </div>
-                <div className="agent-booking__summary-list-item">
-                    <p className="agent-booking__summary-list-label">Paid on</p>
-                    <p className="agent-booking__summary-list-text">20/02/23</p>
+                    <p className="agent-booking__summary-list-text">{headerData?.customer?.phone}</p>
                 </div>
             </div>
             <div className="admin-booking-car-details__separator"></div>
@@ -110,37 +143,44 @@ const BookingHeader = (props: BookingCancelledProps) => {
             </div>
             <div className="agent-booking__summary-list">
                 <div className="admin-booking-car-details__summary-content-rounded me-5">
-                    <BlurPlaceholderImage className="img" src={Images.Placeholder} alt="" width={64} height={64} />
+                    <BlurPlaceholderImage className="img" src={headerData?.car_business?.profile_icon || Images.Placeholder} alt="business profile" width={64} height={64} />
                 </div>
                 <div className="agent-booking__summary-list-item">
                     <p className="agent-booking__summary-list-label">Company Name</p>
-                    <p className="agent-booking__summary-list-text">SC Company</p>
+                    <p className="agent-booking__summary-list-text">{headerData?.car_business?.company_name}</p>
                 </div>
                 <div className="agent-booking__summary-list-item">
                     <p className="agent-booking__summary-list-label">Email</p>
-                    <p className="agent-booking__summary-list-text">Eleanor Pena</p>
+                    <p className="agent-booking__summary-list-text">{headerData?.car_business?.email}</p>
                 </div>
                 <div className="agent-booking__summary-list-item">
                     <p className="agent-booking__summary-list-label">Phone Number</p>
-                    <p className="agent-booking__summary-list-text">+966 11123 4567</p>
+                    <p className="agent-booking__summary-list-text">{headerData?.car_business?.phone}</p>
                 </div>
             </div>
         </div>
     )
 }
-const BookingContent = () => {
+const BookingContent = ({ contentData, isCompleted, isCancelled }) => {
+
+    const router = useRouter()
+
+    const handleCancel = () => {
+        router.push(`/agent/report/car/cancellation/${contentData?.id_car_booking}`)
+    }
+
     return (
         <div className="agent-booking__content">
             <div className="agent-booking__wrapper">
                 <div className="admin-booking-car-details__content">
                     <div className="admin-booking-car-details__content-top">
-                        <img className="admin-booking-car-details__content-top-image" src={Images.Placeholder} alt="Review Image" width={191} height={160} />
+                        <img className="admin-booking-car-details__content-top-image" src={contentData?.photo || Images.Placeholder} alt="Review Image" width={191} height={160} />
                         <div className="admin-booking-car-details__content-top-wrapper">
                             <div className="admin-booking-car-details__content-top-header">
                                 <div className="admin-booking-car-details__content-top-header-value">
-                                    <p className="admin-booking-car-details__content-top-header-value--number">#50</p>
-                                    <h5 className="admin-booking-car-details__content-top-header-value--name">Lamborghini Gallardo</h5>
-                                    <p className="admin-booking-car-details__content-top-header-value--type">Lamborghini</p>
+                                    <p className="admin-booking-car-details__content-top-header-value--number">#{contentData?.id_car_booking}</p>
+                                    <h5 className="admin-booking-car-details__content-top-header-value--name">{contentData?.car_brand} {contentData?.model} {contentData?.edition}</h5>
+                                    <p className="admin-booking-car-details__content-top-header-value--type">{contentData?.car_brand}</p>
                                 </div>
                             </div>
                             <div className="admin-booking-car-details__content-top-desc">
@@ -148,14 +188,14 @@ const BookingContent = () => {
                                     <p className="admin-booking-car-details__content-top-desc-item">Duration</p>
                                     <div className="admin-booking-car-details__content-top-desc-info">
                                         <SVGIcon src={Icons.CircleTime} width={20} height={20} />
-                                        <p className="admin-booking-car-details__content-top-desc-info">1 day</p>
+                                        <p className="admin-booking-car-details__content-top-desc-info">{contentData?.total_day_for_rent} day</p>
                                     </div>
                                 </div>
                                 <div className="admin-booking-car-details__content-top-desc-item">
                                     <p className="admin-booking-car-details__content-top-desc-item">Car Specs</p>
                                     <div className="admin-booking-car-details__content-top-desc-info">
                                         <SVGIcon src={Icons.Users} width={20} height={20} />
-                                        <p className="admin-booking-car-details__content-top-desc-info">4 Passenger</p>
+                                        <p className="admin-booking-car-details__content-top-desc-info">{contentData?.quantity} Passenger</p>
                                     </div>
                                 </div>
                             </div>
@@ -171,11 +211,14 @@ const BookingContent = () => {
                                 <p>Pickup</p>
                                 <div className="admin-booking-car-details__content-date-value-wrapper">
                                     <div className="admin-booking-car-details__content-date-value-detail">
-                                        <p className="admin-booking-car-details__content-date-value-detail--date">Mon, 18 Mar 24
+                                        <p className="admin-booking-car-details__content-date-value-detail--date">
+                                            {new Date(contentData?.pickup_date_time).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}
                                         </p>
-                                        <p className="admin-booking-car-details__content-date-value-detail--time">(00:30)</p>
+                                        <p className="admin-booking-car-details__content-date-value-detail--time">
+                                            ({moment(contentData?.pickup_date_time).format('hh:mm')})
+                                        </p>
                                     </div>
-                                    <p className="admin-booking-car-details__content-date-value-detail--location">Abraj Al Bait Complex</p>
+                                    <p className="admin-booking-car-details__content-date-value-detail--location">{contentData?.pickup}</p>
                                 </div>
                             </div>
                         </div>
@@ -186,10 +229,12 @@ const BookingContent = () => {
                             <div className="admin-booking-car-details__content-date-value">
                                 <p>Dropoff</p>
                                 <div className="admin-booking-car-details__content-date-value-detail">
-                                    <p className="admin-booking-car-details__content-date-value-detail--date">Mon, 18 Mar 24</p>
-                                    <p className="admin-booking-car-details__content-date-value-detail--time">(01:00)</p>
+                                    <p className="admin-booking-car-details__content-date-value-detail--date"> {new Date(contentData?.dropoff_date_time).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</p>
+                                    <p className="admin-booking-car-details__content-date-value-detail--time">
+                                        ({moment(contentData?.dropoff_date_time).format('hh:mm')})
+                                    </p>
                                 </div>
-                                <p className="admin-booking-car-details__content-date-value-detail--location">Abraj Al Bait Complex</p>
+                                <p className="admin-booking-car-details__content-date-value-detail--location">{contentData?.dropoff}</p>
                             </div>
                         </div>
                     </div>
@@ -198,13 +243,13 @@ const BookingContent = () => {
                         <p className="admin-booking-car-details__content-top-desc-item">Location</p>
                         <div className="admin-booking-car-details__content-location-wrap">
                             <div className="admin-booking-car-details__content-location-item">
-                                <p className="admin-booking-car-details__content-date-value-detail--date">Jeddah</p>
+                                <p className="admin-booking-car-details__content-date-value-detail--date">{contentData?.location_name}</p>
                                 <div className="admin-booking-car-details__content-location-desc">
                                     <SVGIcon src={Icons.MapPinOutline} width={20} height={20} />
-                                    <p>Abraj Al Bait Complex</p>
+                                    <p>{contentData?.address_line}</p>
                                 </div>
                             </div>
-                            <a href={`https://maps.google.com/?q=Makkah`} className="admin-booking-car-details__content-location-action-btn btn btn-sm btn-outline-success" target="_blank" rel="noreferrer">
+                            <a href={`https://maps.google.com/?q=${contentData?.address_line}`} className="admin-booking-car-details__content-location-action-btn btn btn-sm btn-outline-success" target="_blank" rel="noreferrer">
                                 <SVGIcon src={Icons.MapPin} width={18} height={18} />
                                 Show Map
                             </a>
@@ -212,7 +257,7 @@ const BookingContent = () => {
                     </div>
                     <div className="admin-booking-car-details__content-information">
                         <p className="admin-booking-car-details__content-information-value">Additional Information</p>
-                        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Iure, hic.</p>
+                        <p>{contentData?.note || 'No additional information'}</p>
                     </div>
                 </div>
                 <div className="admin-booking-hotel-details__content-bottom" style={{ border: '0.0625rem solid #f1f3f5' }}>
@@ -222,42 +267,25 @@ const BookingContent = () => {
                         <p className="admin-booking-hotel-details__content-bottom-total-desc">
                             Total Payment
                         </p>
-                        <h5>$ 1800</h5>
+                        <h5>$ {contentData?.total_price}</h5>
                     </div>
                 </div>
             </div>
-            <div className="agent-booking__manage">
-                <p className="agent-booking__manage-title">Manage your Booking</p>
-                <div>
-                    <div
-                        className="agent-booking__manage-list agent-booking__manage-list--complete"
-                        data-bs-toggle="modal"
-                        data-bs-target="#popUpComplete"
-                    >
-                        <SVGIcon src={Icons.CheckRounded} width={24} height={24} />
-                        <p>Complete</p>
-                        <SVGIcon src={Icons.ArrowRight} className="agent-booking__manage-list-arrow" width={24} height={24} />
-                    </div>
-                    <div
-                        className="agent-booking__manage-list agent-booking__manage-list--pending"
-                        data-bs-toggle="modal"
-                        data-bs-target="#popUpSuspend"
-                    >
-                        <SVGIcon src={Icons.Block} width={24} height={24} />
-                        <p>Pending</p>
-                        <SVGIcon src={Icons.ArrowRight} className="agent-booking__manage-list-arrow" width={24} height={24} />
-                    </div>
-                    <div
-                        className="agent-booking__manage-list agent-booking__manage-list--cancel"
-                        data-bs-toggle="modal"
-                        data-bs-target="#popUpCancel"
-                    >
-                        <SVGIcon src={Icons.Cancel} width={24} height={24} />
-                        <p>Cancel booking</p>
-                        <SVGIcon src={Icons.ArrowRight} className="agent-booking__manage-list-arrow" width={24} height={24} />
+            {!isCompleted && !isCancelled && (
+                <div className="agent-booking__manage">
+                    <p className="agent-booking__manage-title">Manage your Booking</p>
+                    <div>
+                        <div
+                            className="agent-booking__manage-list agent-booking__manage-list--cancel"
+                            onClick={handleCancel}
+                        >
+                            <SVGIcon src={Icons.Cancel} width={24} height={24} />
+                            <p>Cancel booking</p>
+                            <SVGIcon src={Icons.ArrowRight} className="agent-booking__manage-list-arrow" width={24} height={24} />
+                        </div>
                     </div>
                 </div>
-            </div>
+            )}
         </div>
     )
 }
@@ -589,8 +617,8 @@ const PopupCancel = ({ handleCanceled }: { handleCanceled: () => void }) => {
 
 export async function getStaticPaths() {
     return {
-        paths: [{ params: { id: 'details' } }],
-        fallback: false
+        paths: [],
+        fallback: true,
     }
 }
 
