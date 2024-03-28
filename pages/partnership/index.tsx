@@ -43,7 +43,7 @@ const PartnershipHero = () => {
                 <h1 className='partnership__left-heading'>List your hotel and accommodations at <span className='partnership__left-heading--green'>GoForUmrah.com</span></h1>
                 <p className='partnership__left-subheading'>GoForUmrah.com provides all the features without charging you anything, and your business can operate it on a small or large scale.</p>
               </div>
-              <button className="partnership__left-btn btn btn-success btn-lg">Sign up for free</button>
+              <Link href="/business/hotel/signup" className="partnership__left-btn btn btn-success btn-lg">Sign up for free</Link>
             </div>
           </div>
         </div>
@@ -428,7 +428,8 @@ const PartnershipAudiences = () => {
                   <p>Reach high quality audience</p>
                 </div>
               </div>
-              <button className="partnership-audiences__left-btn btn btn-success btn-md">Join us now</button>
+              <Link href="/business/hotel/signup" className="partnership-audiences__left-btn btn btn-success btn-md">Join us now
+              </Link>
             </div>
           </div>
           <div className="partnership-audiences__image-wrapper">
@@ -607,7 +608,7 @@ const PartnershipFooter = () => {
                 <h1>Join Us Now!</h1>
                 <p>Connect your properties with millions of GoForUmrah.com loyal customers across the globe. With all the features that we provide, you can grow together with us and elevate your business.</p>
               </div>
-              <button className="partnership__left-btn btn btn-success btn-lg">Sign up for free</button>
+              <Link href="/business/hotel/signup" className="partnership__left-btn btn btn-success btn-lg">Sign up for free</Link>
             </div>
             <div className="partnership-footer__card-right">
               <div className="partnership-footer__image">

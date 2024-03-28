@@ -64,7 +64,7 @@ const AgentNavbar = (props: IProps) => {
               <span>Report</span>
               <div className="navbar__agent-link--dots"></div>
             </Link>
-            <Link href={'#'} className={`navbar__agent-link ${pathname === '/help' ? 'active' : ''}`}>
+            <Link href={'/agent/help'} className={`navbar__agent-link ${pathname === '/help' ? 'active' : ''}`}>
               <span>Help</span>
               <div className="navbar__agent-link--dots"></div>
             </Link>
