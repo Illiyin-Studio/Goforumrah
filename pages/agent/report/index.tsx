@@ -14,7 +14,7 @@ import { Images } from "@/types/enums"
 import airlines from '@/lib/db/airlines.json'
 import { jsPDF } from "jspdf";
 import html2canvas from 'html2canvas';
-
+import Footer from "@/components/layout/footer"
 
 export default function PartnerHotel() {
   //get id_agent from session
@@ -603,6 +603,7 @@ export default function PartnerHotel() {
                             <th>Check-in</th>
                             <th>Check-out</th>
                             <th className="agent-report__table-list--center">Status</th>
+                            <th className="agent-report__table-list--center">Action</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -615,7 +616,7 @@ export default function PartnerHotel() {
                               </tr>
                             )}
                           {tabs[selectedTab].map((hotel, index) => (
-                            <PartnerList {...hotel} key={index} />
+                            <PartnerListHotel {...hotel} key={index} />
                           ))}
                         </tbody>
                       </table>
@@ -632,6 +633,7 @@ export default function PartnerHotel() {
                             <th>Pickup</th>
                             <th>Dropoff</th>
                             <th className="agent-report__table-list--center">Status</th>
+                            <th className="agent-report__table-list--center">Action</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -662,6 +664,7 @@ export default function PartnerHotel() {
                             <th>Start Date</th>
                             <th>End Date</th>
                             <th className="agent-report__table-list--center">Status</th>
+                            <th className="agent-report__table-list--center">Action</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -698,7 +701,7 @@ export default function PartnerHotel() {
                                   <th>Return</th>
                                   <th>Date </th>
                                   <th className="admin-booking-flight__table-list--center">Status</th>
-                                  <th>Action</th>
+                                  <th className="agent-report__table-list--center">Action</th>
                                 </tr>
                               </thead>
                               <tbody>
@@ -723,7 +726,7 @@ export default function PartnerHotel() {
                                       date={item?.bookingDate || '-'}
                                       total={`${item?.TripDetailsResult?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.Amount} ${item?.TripDetailsResult?.TravelItinerary?.TripDetailsPTC_FareBreakdowns[0]?.TripDetailsPassengerFare?.TotalFare?.CurrencyCode}`}
                                       status={item?.TripDetailsResult?.TravelItinerary?.BookingStatus}
-                                      linkURL={`#`}
+                                      linkURL={`/agent/report/flight/${item?.MFRef}/?idCustomer=${item?.idCustomer}`}
                                     />
                                   )
                                 })}
@@ -741,11 +744,12 @@ export default function PartnerHotel() {
           </div>
         </div>
       </div>
+      <Footer />
     </Layout>
   )
 }
 
-interface PartnerListProps {
+interface PartnerListHotelProps {
   id_hotel_booking: string,
   fullname: string,
   property_name: string,
@@ -756,16 +760,16 @@ interface PartnerListProps {
   padiOn: string,
   linkURL: string,
 }
-const PartnerList = (props: PartnerListProps) => {
+const PartnerListHotel = (props: PartnerListHotelProps) => {
   const { id_hotel_booking, fullname, property_name, price_amount, checkin, checkout, status, padiOn, linkURL } = props
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
   const router = useRouter()
-  const handleRowClick = (link) => {
-    router.push(`/agent/report/${link}${status}`);
+  const handleRowClick = (id_hotel_booking) => {
+    router.push(`/agent/report/hotel/${id_hotel_booking}`);
   }
 
   return (
-    <tr className="agent-report__table-list" onClick={() => handleRowClick(linkURL)} >
+    <tr className="agent-report__table-list">
       <td>#{id_hotel_booking}</td>
       <td>{fullname || `-`}</td>
       <td>{property_name}</td>
@@ -812,6 +816,37 @@ const PartnerList = (props: PartnerListProps) => {
         {(status === 4) && (
           <div className="agent-report__table-status agent-report__table-status--cancelled">Cancelled</div>
         )}
+        {(status === 5) && (
+          <div className="agent-report__table-status agent-report__table-status--cancelled">Suspended</div>
+        )}
+        {(status === 6) && (
+          <div className="agent-report__table-status agent-report__table-status--cancelled">Completed</div>
+        )}
+      </td>
+      <td>
+        <div className="custom-dropdown">
+          <div onClick={() => setShowActionDropdown(true)} className="custom-dropdown-toggle admin-booking-flight__table-dropdown">
+            <SVGIcon src={Icons.More} width={20} height={20} className="" />
+          </div>
+          <DropdownMenu show={showActionDropdown} setShow={setShowActionDropdown} className="admin-booking-flight__header-dropdown-menu" style={{ marginTop: 8, marginLeft: -110, width: 155 }}>
+            <div className="custom-dropdown-menu__options">
+              <Link href={'#'} className="admin-booking-flight__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                onClick={() => handleRowClick(id_hotel_booking)}
+              >
+                <div className="admin-booking-flight__dropdown-menu-option-details">
+                  <SVGIcon src={Icons.Eye} width={20} height={20} className="" />
+                  <p>See Details</p>
+                </div>
+              </Link>
+              <Link href="#" className="admin-booking-flight__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                <div className="admin-booking-flight__dropdown-menu-option-delete">
+                  <SVGIcon src={Icons.Trash} width={20} height={20} className="" />
+                  <p>Delete</p>
+                </div>
+              </Link>
+            </div>
+          </DropdownMenu>
+        </div>
       </td>
     </tr>
   )
@@ -835,12 +870,12 @@ const PartnerListCar = (props: PartnerListProps) => {
   const { id_car_booking, fullname, total_price, pickup, dropoff, status, linkURL, pickup_date_time, dropoff_date_time, car_brand, model, edition } = props
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
   const router = useRouter()
-  const handleRowClick = (link) => {
-    router.push(`/agent/report/${link}${status}`);
+  const handleRowClick = (id_car_booking) => {
+    router.push(`/agent/report/car/${id_car_booking}`);
   }
 
   return (
-    <tr className="agent-report__table-list" onClick={() => handleRowClick(linkURL)} >
+    <tr className="agent-report__table-list">
       <td>#{id_car_booking}</td>
       <td>{fullname || `-`}</td>
       <td>{car_brand} {model} {edition}</td>
@@ -882,6 +917,31 @@ const PartnerListCar = (props: PartnerListProps) => {
           <div className="agent-report__table-status agent-report__table-status--cancelled">Cancelled</div>
         )}
       </td>
+      <td>
+        <div className="custom-dropdown">
+          <div onClick={() => setShowActionDropdown(true)} className="custom-dropdown-toggle admin-booking-flight__table-dropdown">
+            <SVGIcon src={Icons.More} width={20} height={20} className="" />
+          </div>
+          <DropdownMenu show={showActionDropdown} setShow={setShowActionDropdown} className="admin-booking-flight__header-dropdown-menu" style={{ marginTop: 8, marginLeft: -110, width: 155 }}>
+            <div className="custom-dropdown-menu__options">
+              <Link href={'#'} className="admin-booking-flight__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                onClick={() => handleRowClick(id_car_booking)}
+              >
+                <div className="admin-booking-flight__dropdown-menu-option-details">
+                  <SVGIcon src={Icons.Eye} width={20} height={20} className="" />
+                  <p>See Details</p>
+                </div>
+              </Link>
+              <Link href="#" className="admin-booking-flight__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                <div className="admin-booking-flight__dropdown-menu-option-delete">
+                  <SVGIcon src={Icons.Trash} width={20} height={20} className="" />
+                  <p>Delete</p>
+                </div>
+              </Link>
+            </div>
+          </DropdownMenu>
+        </div>
+      </td>
     </tr>
   )
 }
@@ -901,12 +961,12 @@ const PartnerListTour = (props: PartnerListProps) => {
   const { id_tour_booking, fullname, total_price, start_date, end_date, status, linkURL, package_name, city } = props
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
   const router = useRouter()
-  const handleRowClick = (link) => {
-    router.push(`/agent/report/${link}${status}`);
+  const handleRowClick = (id_tour_booking) => {
+    router.push(`/agent/report/tour/${id_tour_booking}`);
   }
 
   return (
-    <tr className="agent-report__table-list" onClick={() => handleRowClick(linkURL)} >
+    <tr className="agent-report__table-list">
       <td>#{id_tour_booking}</td>
       <td>{fullname || `-`}</td>
       <td>{package_name}</td>
@@ -957,6 +1017,31 @@ const PartnerListTour = (props: PartnerListProps) => {
         {(status === 5) && (
           <div className="agent-report__table-status agent-report__table-status--completed">Completed</div>
         )}
+      </td>
+      <td>
+        <div className="custom-dropdown">
+          <div onClick={() => setShowActionDropdown(true)} className="custom-dropdown-toggle admin-booking-flight__table-dropdown">
+            <SVGIcon src={Icons.More} width={20} height={20} className="" />
+          </div>
+          <DropdownMenu show={showActionDropdown} setShow={setShowActionDropdown} className="admin-booking-flight__header-dropdown-menu" style={{ marginTop: 8, marginLeft: -110, width: 155 }}>
+            <div className="custom-dropdown-menu__options">
+              <Link href={'#'} className="admin-booking-flight__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                onClick={() => handleRowClick(id_tour_booking)}
+              >
+                <div className="admin-booking-flight__dropdown-menu-option-details">
+                  <SVGIcon src={Icons.Eye} width={20} height={20} className="" />
+                  <p>See Details</p>
+                </div>
+              </Link>
+              <Link href="#" className="admin-booking-flight__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+                <div className="admin-booking-flight__dropdown-menu-option-delete">
+                  <SVGIcon src={Icons.Trash} width={20} height={20} className="" />
+                  <p>Delete</p>
+                </div>
+              </Link>
+            </div>
+          </DropdownMenu>
+        </div>
       </td>
     </tr>
   )

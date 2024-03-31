@@ -4,14 +4,46 @@ import { Icons } from '@/types/enums';
 import SVGIcon from '@/components/elements/icons';
 import logoText from '@/assets/images/logo_text.svg';
 import Link from 'next/link';
+import { callAPI } from '@/lib/axiosHelper';
 
 interface IProps {
   children?: React.ReactNode
 }
 
-const handleSubscribe = (e: React.FormEvent<HTMLFormElement>) => {
-  e.preventDefault()
-}
+const handleSubscribe = async (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+
+  const formData = new FormData(e.currentTarget);
+  const email = formData.get('email') as string; // Assuming the input field has name="email"
+  
+// Extracting first name and last name from email address
+const atIndex = email.indexOf('@');
+const firstName = email.substring(0, atIndex);
+const lastName = email.substring(0, atIndex); // Default last name, change as needed
+
+const dataToSend = {
+  email: email,
+  firstname: firstName,
+  lastname: lastName
+};
+
+  try {
+    const { status, data, ok, error } = await callAPI('/mailchimp/create-contact', 'POST', dataToSend, true);
+
+    if (ok) {
+      // Handle success, maybe show a success message to the user
+      window.location.reload()
+      console.log('Subscription successful', data);
+    } else {
+      // Handle error, maybe show an error message to the user
+      console.error('Subscription failed', error);
+    }
+  } catch (error) {
+    console.error('There was a problem subscribing:', error);
+    e.preventDefault();  // Prevent page refresh on error
+  }
+};
+
 
 const Footer = (props: IProps) => {
   return (
@@ -60,7 +92,7 @@ const Footer = (props: IProps) => {
               <div>
                 <div>Sign up and we'll send the best deals to you</div>
                 <form onSubmit={handleSubscribe} className="subscribe-form">
-                  <input className="form-control" type="email" placeholder="Enter your email here" />
+                  <input className="form-control" name="email" type="email" placeholder="Enter your email here" />
                   <button className="btn btn-success" type="submit">Subscribe</button>
                 </form>
               </div>
