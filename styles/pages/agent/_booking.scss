@@ -335,9 +335,16 @@
     font-size: $font-size-base;
     font-weight: $font-weight-semibold;
     color: $neutral-primary;
+    cursor: pointer;
 
     &--cancel {
       color: $danger-main;
+    }
+    &--pending {
+      color: $warning-main; 
+    }
+    &--complete {
+      color: $success-main;
     }
     &--disable {
       opacity: 50%;

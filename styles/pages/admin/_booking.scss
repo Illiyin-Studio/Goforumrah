@@ -78,10 +78,32 @@
     }
   }
 
-  &__dropdown-menu-option {
+&__dropdown-menu-option {
     padding: toRem(12) toRem(16);
-    color: $green-01;
-    cursor: pointer !important;
+
+    &-details {
+      @include flex(row, center);
+      color: $neutral-primary;
+      font-weight: $font-weight-semibold;
+      gap: toRem(12);
+
+      p {
+        width: 100%;
+        max-width: toRem(91);
+      }
+    }
+
+    &-delete {
+      @include flex(row, center);
+      color: $danger-main;
+      font-weight: $font-weight-semibold;
+      gap: toRem(12);
+
+      p {
+        width: 100%;
+        max-width: toRem(91);
+      }
+    }
   }
 
   &__content {

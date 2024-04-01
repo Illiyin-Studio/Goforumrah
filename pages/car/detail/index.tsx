@@ -428,7 +428,7 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout, han
         <div className="hotel-details__sidecontent-details">
           <p className="hotel-details__sidecontent-details-title">Starts from</p>
           <div className="hotel-details__sidecontent-booking">
-            <BlurPlaceholderImage className="hotel-details__sidecontent-booking-image" src={kingAbdulazizAirport} alt="Booking Details Preview" width={71} height={38} />
+            {/* <BlurPlaceholderImage className="hotel-details__sidecontent-booking-image" src={kingAbdulazizAirport} alt="Booking Details Preview" width={71} height={38} /> */}
             <div className="hotel-details__sidecontent-booking-desc">
               <p className="hotel-details__sidecontent-booking-tag">Pick-up</p>
               <p className="hotel-details__sidecontent-booking-name">{data?.book_details?.pickup}</p>
@@ -439,9 +439,9 @@ const CarDetailsSummary = ({ data, id_car_business_fleet, checkin, checkout, han
               </div>
             </div>
           </div>
-          <div className="hotel-details__sidecontent-details-separator"></div>
+          <div className="booking-transfer__summary-details-separator"></div>
           <div className="hotel-details__sidecontent-booking">
-            <BlurPlaceholderImage className="hotel-details__sidecontent-booking-image" src={kingAbdulazizAirport} alt="Booking Details Preview" width={71} height={38} />
+            {/* <BlurPlaceholderImage className="hotel-details__sidecontent-booking-image" src={kingAbdulazizAirport} alt="Booking Details Preview" width={71} height={38} /> */}
             <div className="hotel-details__sidecontent-booking-desc">
               <p className="hotel-details__sidecontent-booking-tag">Drop - off</p>
               <p className="hotel-details__sidecontent-booking-name">{data?.book_details?.dropoff}</p>

@@ -4,14 +4,46 @@ import { Icons } from '@/types/enums';
 import SVGIcon from '@/components/elements/icons';
 import logoText from '@/assets/images/logo_text.svg';
 import Link from 'next/link';
+import { callAPI } from '@/lib/axiosHelper';
 
 interface IProps {
   children?: React.ReactNode
 }
 
-const handleSubscribe = (e: React.FormEvent<HTMLFormElement>) => {
-  e.preventDefault()
-}
+const handleSubscribe = async (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+
+  const formData = new FormData(e.currentTarget);
+  const email = formData.get('email') as string; // Assuming the input field has name="email"
+  
+// Extracting first name and last name from email address
+const atIndex = email.indexOf('@');
+const firstName = email.substring(0, atIndex);
+const lastName = email.substring(0, atIndex); // Default last name, change as needed
+
+const dataToSend = {
+  email: email,
+  firstname: firstName,
+  lastname: lastName
+};
+
+  try {
+    const { status, data, ok, error } = await callAPI('/mailchimp/create-contact', 'POST', dataToSend, true);
+
+    if (ok) {
+      // Handle success, maybe show a success message to the user
+      window.location.reload()
+      console.log('Subscription successful', data);
+    } else {
+      // Handle error, maybe show an error message to the user
+      console.error('Subscription failed', error);
+    }
+  } catch (error) {
+    console.error('There was a problem subscribing:', error);
+    e.preventDefault();  // Prevent page refresh on error
+  }
+};
+
 
 const Footer = (props: IProps) => {
   return (
@@ -35,10 +67,10 @@ const Footer = (props: IProps) => {
             <div className="footer-menu">
               <h5 className="footer-menu__title">About Us</h5>
               <div className="footer-menu__links">
-                <Link href="#">About Us</Link>
+                <Link href="/about-us">About Us</Link>
                 <Link href="/partnership">B2B Travel Platform</Link>
                 <Link href="https://goforumrah.com/business/hotel/login">Register Hotel</Link>
-                <Link href="#">Travel Agent</Link>
+                {/* <Link href="#">Travel Agent</Link> */}
                 <Link href="/blog">Blogs</Link>
               </div>
             </div>
@@ -48,8 +80,8 @@ const Footer = (props: IProps) => {
               <h5 className="footer-menu__title">Helps</h5>
               <div className="footer-menu__links">
                 <Link href="/contact-us">Help</Link>
-                <Link href="#">Privacy Settings</Link>
-                <Link href="#">Security</Link>
+                <Link href="/privacy-settings">Privacy Settings</Link>
+                <Link href="/security">Security</Link>
               </div>
             </div>
           </div>
@@ -60,7 +92,7 @@ const Footer = (props: IProps) => {
               <div>
                 <div>Sign up and we'll send the best deals to you</div>
                 <form onSubmit={handleSubscribe} className="subscribe-form">
-                  <input className="form-control" type="email" placeholder="Enter your email here" />
+                  <input className="form-control" name="email" type="email" placeholder="Enter your email here" />
                   <button className="btn btn-success" type="submit">Subscribe</button>
                 </form>
               </div>
@@ -90,9 +122,9 @@ const Footer = (props: IProps) => {
           </div>
         </div>
         <div className="footer-content-bottom">
-          <Link href="#">How the site works</Link>
-          <Link href="#">Cookie consent</Link>
-          <Link href="#">Site Map</Link>
+          <Link href="/site-work">How the site works</Link>
+          <Link href="/cookie-consent">Cookie consent</Link>
+          <Link href="/site-map">Site Map</Link>
           <Link href="/terms">Terms of Use</Link>
           <Link href="/privacy">Privacy and Cookies Statement</Link>
         </div>

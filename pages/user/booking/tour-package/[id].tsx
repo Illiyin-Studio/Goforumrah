@@ -80,7 +80,7 @@ const BookingHotelDetails = (props) => {
         // setHotelPoliciesData(data);
         console.log('tour layout : ', data);
 
-        if (data[0]?.status !== 5 && data[0]?.status !== 2 ) {
+        if (data[0]?.status !== 5 && data[0]?.status !== 2) {
           setIsStatusCompleted(true);
         }
         setTourLoading(false);
@@ -135,7 +135,7 @@ const BookingHotelDetails = (props) => {
                 <TourDetail personalAndTourData={personalAndTourData} />
               </>
             )}
-             <TourManage idTourBooking={id_tour_booking} personalAndTourData={personalAndTourData} />
+            <TourManage idTourBooking={id_tour_booking} personalAndTourData={personalAndTourData} />
             <TourHelp />
           </div>
         </div>
@@ -211,7 +211,6 @@ const Utterance = (props: UtteranceProps & personalAndTourDataProps) => {
                 <div className="booking-hotel__invoice-top-header-value">{tourData[0]?.id_tour_booking}</div>
               </div>
               <div className="booking-hotel__confirmation-separator"></div>
-
             </div>
             <div className="booking-hotel__invoice-top-header">
               <div className="booking-hotel__invoice-top-header">
@@ -222,21 +221,33 @@ const Utterance = (props: UtteranceProps & personalAndTourDataProps) => {
                   {stars}
                 </div> */}
               </div>
-              <span className='booking-hotel__invoice-top-header-address'>
-                <SVGIcon src={Icons.MapPin} width={24} height={24} />
+              <span className='booking-hotel__invoice-top-header-address gap-2'>
+                <div className="cancelation__tour-regis-imagery">
+                  <SVGIcon src={Icons.MapPin} width={24} height={24} />
+                </div>
                 {tourData[0]?.tour_package?.address}
               </span>
               <div className="booking-hotel__invoice-top-header-checkin">
-                <div className='booking-hotel__invoice-top-header-checkin--wrap'>
-                  <span className='booking-hotel__invoice-top-header-checkin'>Check-in</span>
-                  <div className="booking-hotel__invoice-top-header-checkin booking-hotel__invoice-top-header-checkin--date">
-                    {new Date(tourData[0]?.start_date).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}
+                <div className="cancelation__tour-regis">
+                  <div className="cancelation__tour-regis-imagery">
+                    <SVGIcon src={Icons.Calendar} className="" width={24} height={24} color='#1CB78D' />
+                  </div>
+                  <div>
+                    <p className="cancelation__tour-regis-title">Check-in</p>
+                    <div className="cancelation__tour-regis-content">
+                      <p className="cancelation__tour-regis-date">{new Date(tourData[0]?.start_date).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</p>
+                    </div>
                   </div>
                 </div>
-                <div className='booking-hotel__invoice-top-header-checkin--wrap'>
-                  <span>Check-out</span>
-                  <div className="booking-hotel__invoice-top-header-checkin booking-hotel__invoice-top-header-checkin--date">
-                    {new Date(tourData[0]?.end_date).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}
+                <div className="cancelation__tour-regis">
+                  <div className="cancelation__tour-regis-imagery">
+                    <SVGIcon src={Icons.Calendar} className="" width={24} height={24} color='#1CB78D' />
+                  </div>
+                  <div>
+                    <p className="cancelation__tour-regis-title">Check-out</p>
+                    <div className="cancelation__tour-regis-content">
+                      <p className="cancelation__tour-regis-date">{new Date(tourData[0]?.end_date).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -265,7 +276,7 @@ const Utterance = (props: UtteranceProps & personalAndTourDataProps) => {
                     <td>{personalData?.email}</td>
                     <td>{tourData[0]?.tour_plan?.plan_name}</td>
                     <td>{tourData[0]?.number_of_tickets}</td>
-                    <td>{tourData[0]?.total_price}</td>
+                    <td>${tourData[0]?.total_price}</td>
                   </tr>
                 </tbody>
               </table>
@@ -278,8 +289,8 @@ const Utterance = (props: UtteranceProps & personalAndTourDataProps) => {
               <span className='booking-hotel__invoice-footer-title'> FOR ANY QUESTIONS, VISIT GOFORUMARAH HELP CENTER :</span>
               <div className="booking-hotel__invoice-footer-link">
                 <SVGIcon src={Icons.Help} width={24} height={24} />
-                <Link href={'https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us'}>
-                  https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us
+                <Link href={'https://goforumrah.com/contact-us'}>
+                  https://goforumrah.com/contact-us
                 </Link>
               </div>
             </div>
@@ -294,15 +305,15 @@ const Utterance = (props: UtteranceProps & personalAndTourDataProps) => {
               <span className='booking-hotel__invoice-footer-title'>  BOOKING ID </span>
               <div className="booking-hotel__invoice-footer-link">
                 <SVGIcon src={Icons.BookingComplete} width={24} height={24} />
-                {tourData?.id_tour_booking}
+                {tourData[0]?.id_tour_booking}
               </div>
             </div>
           </div>
           <div className="booking-hotel__invoice-footer-bottom">
             <p>
               Terms and Conditions apply. Please refer to &nbsp;
-              <Link href={'https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us'}>
-                https://goforumara-git-dev-illiyinstudio.vercel.app/contact-us
+              <Link href={'https://goforumrah.com/contact-us'}>
+                https://goforumrah.com/contact-us
               </Link>
             </p>
           </div>
@@ -315,7 +326,7 @@ const Utterance = (props: UtteranceProps & personalAndTourDataProps) => {
           <SVGIcon src={Icons.CheckRounded} width={48} height={48} />
         </div>
         <div className="cancelation__utterance-subtitile">
-          <p className="cancelation__utterance-subtitile">Thanks {personalData?.fullname}</p>
+          <p className="cancelation__utterance-subtitile">Thanks {personalData?.fullname} !</p>
           <h4>Your booking tour in {tourData[0]?.tour_package?.package_name} is {statusMessage}</h4>
         </div>
       </div>
@@ -391,14 +402,14 @@ const TourDetail = (props: personalAndTourDataProps) => {
   const formatStayDuration = (checkin, checkout) => {
     const checkinDate = new Date(checkin);
     const checkoutDate = new Date(checkout);
-  
+
     const nights = Math.ceil((checkoutDate.getTime() - checkinDate.getTime()) / (1000 * 60 * 60 * 24));
-  
+
     const isCheckoutAfterNoon = checkoutDate.getHours() >= 12;
     const isCheckinBeforeNoon = checkinDate.getHours() < 12;
-  
+
     const days = nights + (isCheckinBeforeNoon ? 1 : 0);
-  
+
     if (days === 1 && isCheckoutAfterNoon) {
       return '1 day 1 night';
     } else if (days === 1 && !isCheckoutAfterNoon) {
@@ -408,14 +419,14 @@ const TourDetail = (props: personalAndTourDataProps) => {
     } else {
       return `${days} days ${nights} nights`;
     }
-  };  
-  
+  };
+
   return (
     <div className="cancelation__card">
       <p className="cancelation__card-title">Booking details</p>
       <div className="cancelation__tour">
         <div className="cancelation__tour-summary">
-          <BlurPlaceholderImage src={tourData[0]?.photos[0]?.photo ?? Images.Placeholder} className="cancelation__tour-summary-image" alt="tour Preview" width={120} height={100} />
+          <BlurPlaceholderImage src={tourData[0]?.photos[0]?.photo ?? Images.Placeholder} className="cancelation__tour-summary-image" alt="tour Preview" width={130} height={100} />
           <div className="cancelation__tour-summary-text">
             <p className="cancelation__tour-summary-name">{tourData[0]?.tour_package?.package_name}</p>
             <p className="cancelation__tour-summary-desc">{tourData[0]?.tour_plan?.plan_name}</p>
@@ -476,18 +487,24 @@ const TourDetail = (props: personalAndTourDataProps) => {
           </div>
         </div>
         <div className="cancelation__car-location">
-                  <p className="cancelation__car-location-title">Location</p>
-                  <div className="cancelation__car-location-detail">
-                    <div className="cancelation__car-location-text">
-                      <p className="cancelation__car-location-name">{tourData[0]?.tour_package?.city}</p>
-                      <div className="cancelation__car-location-pin">
-                        <SVGIcon src={Icons.MapPinOutline} width={20} height={20} />
-                        <p>{tourData[0]?.tour_package?.address}</p>
-                      </div>
-                    </div>
-                    <button className="btn btn-lg btn-outline-success text-neutral-primary">Show in maps</button>
-                  </div>
-                </div>
+          <p className="cancelation__car-location-title">Location</p>
+          <div className="cancelation__car-location-detail">
+            <div className="cancelation__car-location-text">
+              <p className="cancelation__car-location-name">{tourData[0]?.tour_package?.city}</p>
+              <div className="cancelation__car-location-pin">
+                <SVGIcon src={Icons.MapPinOutline} width={20} height={20} />
+                <p>{tourData[0]?.tour_package?.address}</p>
+              </div>
+            </div>
+            <Link
+              href={`https://www.google.com/maps?q=${tourData[0]?.tour_package?.address}`}
+              className="btn btn-lg btn-outline-success"
+              target='_blank'
+            >
+              Show in maps
+            </Link>
+          </div>
+        </div>
       </div>
       <div className="cancelation__flight">
         <div className="cancelation__flight-information">
@@ -505,35 +522,35 @@ const TourManage = (props: idTourBookingProps & personalAndTourDataProps) => {
 
   return (
     <>
-   {tourData?.[0]?.status !== 1 && tourData?.[0]?.status !== 2 && tourData?.[0]?.status !== 3 && tourData?.[0]?.status !== 4 && tourData?.[0]?.status !== 5 && (
-    <div className="cancelation__flight border-0">
-      <p className="cancelation__card-title">Manage your Booking</p>
-      <div>
-        <Link href="#" className="cancelation__flight-manage">
-          <SVGIcon src={Icons.User} className="cancelation__flight-manage-icon" width={24} height={24} />
-          <p>Edit guest details</p>
-          <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
-        </Link>
-          <>
-          <Link href="#" className="cancelation__flight-manage">
-            <SVGIcon src={Icons.Pencil} className="cancelation__flight-manage-icon" width={24} height={24} />
-            <p>Change your plan</p>
-            <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
-          </Link>
-          <Link href="#" className="cancelation__flight-manage">
-            <SVGIcon src={Icons.SandClock} className="cancelation__flight-manage-icon" width={24} height={24} />
-            <p>Reschedule</p>
-            <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
-          </Link>
-          <Link href={`/user/booking/tour-package/cancellation?id_booking=${props?.idTourBooking}`} className="cancelation__flight-manage cancelation__flight-manage--cancel">
-            <SVGIcon src={Icons.Cancel} width={24} height={24} />
-            <p>Cancel booking</p>
-            <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
-          </Link>
-          </>          
-      </div>
-    </div>
-    )}
+      {tourData?.[0]?.status !== 1 && tourData?.[0]?.status !== 2 && tourData?.[0]?.status !== 3 && tourData?.[0]?.status !== 4 && tourData?.[0]?.status !== 5 && (
+        <div className="cancelation__flight border-0">
+          <p className="cancelation__card-title">Manage your Booking</p>
+          <div>
+            <Link href="#" className="cancelation__flight-manage">
+              <SVGIcon src={Icons.User} className="cancelation__flight-manage-icon" width={24} height={24} />
+              <p>Edit guest details</p>
+              <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
+            </Link>
+            <>
+              <Link href="#" className="cancelation__flight-manage">
+                <SVGIcon src={Icons.Pencil} className="cancelation__flight-manage-icon" width={24} height={24} />
+                <p>Change your plan</p>
+                <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
+              </Link>
+              <Link href="#" className="cancelation__flight-manage">
+                <SVGIcon src={Icons.SandClock} className="cancelation__flight-manage-icon" width={24} height={24} />
+                <p>Reschedule</p>
+                <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
+              </Link>
+              <Link href={`/user/booking/tour-package/cancellation?id_booking=${props?.idTourBooking}`} className="cancelation__flight-manage cancelation__flight-manage--cancel">
+                <SVGIcon src={Icons.Cancel} width={24} height={24} />
+                <p>Cancel booking</p>
+                <SVGIcon src={Icons.ArrowRight} className="cancelation__flight-manage-arrow" width={24} height={24} />
+              </Link>
+            </>
+          </div>
+        </div>
+      )}
     </>
   )
 }

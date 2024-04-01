@@ -359,7 +359,7 @@ const BannerSection = () => {
     description: 'In response to Coronavirus (COVID-19), additional safety and sanitation measures are in effect at this property.',
     icon: Icons.FaceMask,
     linkText: 'Learn More',
-    linkURL: '#'
+    linkURL: 'https://www.who.int/health-topics/coronavirus#tab=tab_1'
   }
 
   return (

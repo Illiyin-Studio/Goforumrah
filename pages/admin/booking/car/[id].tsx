@@ -135,7 +135,7 @@ const MainSection = (props) => {
               <div className="admin-booking-car-details__content-top-header-value">
                 <p className="admin-booking-car-details__content-top-header-value--number">#{carData?.booking_details?.id_car_booking}</p>
                 <h5 className="admin-booking-car-details__content-top-header-value--name">{carData?.booking_details?.car_brand} {carData?.booking_details?.model} {carData?.booking_details?.edition}</h5>
-                <p className="admin-booking-car-details__content-top-header-value--type">Twin Room (Standard)</p>
+                <p className="admin-booking-car-details__content-top-header-value--type">{carData?.booking_details?.car_brand}</p>
               </div>
             </div>
             <div className="admin-booking-car-details__content-top-desc">
@@ -150,7 +150,7 @@ const MainSection = (props) => {
                 <p className="admin-booking-car-details__content-top-desc-item">Car Specs</p>
                 <div className="admin-booking-car-details__content-top-desc-info">
                   <SVGIcon src={Icons.Users} width={20} height={20} />
-                  <p className="admin-booking-car-details__content-top-desc-info">{carData?.booking_details?.quantity} Guest</p>
+                  <p className="admin-booking-car-details__content-top-desc-info">{carData?.booking_details?.quantity} Passenger</p>
                 </div>
               </div>
             </div>
@@ -198,7 +198,7 @@ const MainSection = (props) => {
                 <p>{carData?.booking_details?.address_line}</p>
               </div>
             </div>
-            <a className="admin-booking-car-details__content-location-action-btn btn btn-sm btn-outline-success">
+            <a href={`https://maps.google.com/?q=${carData?.booking_details?.address_line} `} className="admin-booking-car-details__content-location-action-btn btn btn-sm btn-outline-success" target="_blank" rel="noreferrer">
               <SVGIcon src={Icons.MapPin} width={18} height={18} />
               Show Map
             </a>

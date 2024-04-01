@@ -108,15 +108,15 @@ const Booking = (props: IProps) => {
   const session = useSession();
 
   const { data } = props
-  const { id, checkin, checkout } = router.query;
+  const { id, checkin, checkout, adult, children } = router.query;
   // console.log("Router Query : ", id, checkin, checkout);
 
   if (session.status === "unauthenticated") {
-    router.push(`/hotel/detail?id=${id}&checkin=${checkin}&checkout=${checkout}&status=unauthenticated`);
+    router.push(`/hotel/detail?id=${id}&checkin=${checkin}&checkout=${checkout}&adult=${adult}&children=${children}&status=unauthenticated`);
   }
 
   const handlePreviousStep = () => {
-    router.push(`/hotel/detail?id=${data.id_hotel}`)
+    router.back()
     window.scrollTo({ top: 0, behavior: 'auto' })
   }
 

@@ -269,6 +269,7 @@ export default function PartnerHotel() {
                         content: editor.getContent({ format: 'text' })
                       }))
                     }}
+                    apiKey={`${process.env.NEXT_PUBLIC_TINYMCE_API_KEY}`}
                     initialValue=""
                     init={{
                       height: 200,

@@ -43,6 +43,12 @@ const Sidebar = () => {
             <span>Guest Review</span>
           </Link>
         </div>
+        <div>
+          <Link href={'/business/hotel/withdraw'} className={`admin-sidebar-menu ${pathname.startsWith('/business/hotel/withdraw') ? 'active' : ''}`}>
+            <SVGIcon className="admin-sidebar-menu-svg" src={Icons.Money} width={20} height={20} />
+            <span>Withdraw</span>
+          </Link>
+        </div>
       </div>
     </div>
   )

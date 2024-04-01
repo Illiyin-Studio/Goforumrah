@@ -328,6 +328,18 @@ const CarDashboardUser = (props: CarDashboardUserProps) => {
                     </Link>
                   </div>
                 </div>
+                <div className="car-dashboard__card-menu">
+                  <div className="car-dashboard__card-content">
+                    <div className="car-dashboard__card-menu--left">
+                      <SVGIcon src={Icons.Money} width={20} height={20} color="#1CB78D" />
+                      <p className="car-dashboard__card-menu-title">Withdraw</p>
+                    </div>
+                    <Link href={"/business/car/withdraw"} className="goform-live goform-live--borderless">
+                      <p className="car-dashboard__content-button car-dashboard__content-button--green">See all</p>
+                      <SVGIcon src={Icons.ArrowCircleRight} width={20} height={20} color="#1CB78D" className='car-dashboard__svg-button' />
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -592,6 +604,7 @@ const DashboardTable = () => {
 
 interface PropsDataList {
   id_car_booking: number;
+  id_car_business_fleet: number;
   id_customer: number;
   created_at: string;
   fullname: string;
@@ -601,7 +614,7 @@ interface PropsDataList {
 }
 
 const DataList = (props: PropsDataList) => {
-  const { id_car_booking, id_customer, created_at, fullname, car_brand, pickup_date_time, dropoff_date_time } = props
+  const { id_car_booking, id_car_business_fleet, id_customer, created_at, fullname, car_brand, pickup_date_time, dropoff_date_time } = props
 
   return (
     <tr className="dashboard__data-list">
@@ -619,7 +632,7 @@ const DataList = (props: PropsDataList) => {
         <br />
         {moment(dropoff_date_time).format("LT")}
       </td>
-      <td><Link href={`/business/car/reservation/details?id_car_booking=${id_car_booking}&id_customer=${id_customer}`} className="dashboard__data-link">See Details</Link></td>
+      <td><Link href={`/business/car/reservation/details?id_car_booking=${id_car_booking}&id_customer=${id_customer}&id_car_business_fleet=${id_car_business_fleet}`} className="dashboard__data-link">See Details</Link></td>
     </tr>
   )
 

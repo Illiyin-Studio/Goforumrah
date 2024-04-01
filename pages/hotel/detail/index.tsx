@@ -414,7 +414,7 @@ const HotelDetailsDescription = (props: HotelDetailsDescriptionProps) => {
   const [showMore, setShowMore] = useState(false);
 
   const { hotel_facilities } = props;
-  const facilitiesArray = hotel_facilities?.facilities.split(",").slice(0, 3);
+  const facilitiesArray = hotel_facilities?.facilities?.split(",").slice(0, 3);
   // console.log(facilitiesArray);
   const { description } = props;
 
@@ -875,47 +875,61 @@ const HotelDetailsFacility = (props: HotelDetailsFacilityProps) => {
       <h4>Amenities and Facilities</h4>
       <div className="hotel-details__facility-wrapper">
         <div className="hotel-details__facility-content">
-          <p className="hotel-details__facility-content-title">Amenities</p>
+        <p className="hotel-details__facility-content-title">Amenities</p>
           <div className="hotel-details__facility-content-list hotel-details__facility-content-list--row hotel-details__facility-content-list--border">
-            {props.hotel_amenities.map((hotel_amenities, index) => (
-              <div key={index} className="hotel-details__facility-content-item">
-                <div className="hotel-details__facility-content-item--dots"></div>
-                <p>{hotel_amenities.amenities_name}</p>
+            {props.hotel_amenities.length > 0 ? (
+              props.hotel_amenities.map((amenity, index) => (
+                <div key={index} className="hotel-details__facility-content-item">
+                  <div className="hotel-details__facility-content-item--dots"></div>
+                  <p>{amenity.amenities_name}</p>
+                </div>
+              ))
+            ) : (
+              <div className="hotel-details__facility-content-item">
+                <p>No amenities data yet for this hotel</p>
               </div>
-            ))}
+            )}
           </div>
         </div>
         <div className="hotel-details__facility-content">
-          <p className="hotel-details__facility-content-title">Facilities</p>
+        <p className="hotel-details__facility-content-title">Facilities</p>
           <div className="hotel-details__facility-content-list hotel-details__facility-content-list--row hotel-details__facility-content-list--border">
-            {props?.hotel_facilities?.facilities
-              ?.split(",")
-              .map((facility, index) => (
-                <div
-                  key={index}
-                  className="hotel-details__facility-content-item"
-                >
-                  <div className="hotel-details__facility-content-item--dots"></div>
-                  <p>{facility}</p>
-                </div>
-              ))}
+            {props?.hotel_facilities?.facilities.length > 0 ? (
+              props.hotel_facilities.facilities
+                .split(",")
+                .map((facility, index) => (
+                  <div key={index} className="hotel-details__facility-content-item">
+                    <div className="hotel-details__facility-content-item--dots"></div>
+                    <p>{facility}</p>
+                  </div>
+                ))
+            ) : (
+              <div className="hotel-details__facility-content-item">
+                <p>No facilities data yet for this hotel</p>
+              </div>
+            )}
           </div>
+
         </div>
         <div className="hotel-details__facility-content">
-          <p className="hotel-details__facility-content-title">Languages</p>
-          <div className="hotel-details__facility-content-list hotel-details__facility-content-list--row hotel-details__facility-content-list--border">
-            {props?.hotel_facilities?.languages
-              ?.split(",")
-              .map((languages, index) => (
-                <div
-                  key={index}
-                  className="hotel-details__facility-content-item"
-                >
+        <p className="hotel-details__facility-content-title">Languages</p>
+        <div className="hotel-details__facility-content-list hotel-details__facility-content-list--row hotel-details__facility-content-list--border">
+          {props?.hotel_facilities?.languages.length > 0 ? (
+            props.hotel_facilities.languages
+              .split(",")
+              .map((language, index) => (
+                <div key={index} className="hotel-details__facility-content-item">
                   <div className="hotel-details__facility-content-item--dots"></div>
-                  <p>{languages}</p>
+                  <p>{language}</p>
                 </div>
-              ))}
-          </div>
+              ))
+          ) : (
+            <div className="hotel-details__facility-content-item">
+              <p>No languages data yet for this hotel</p>
+            </div>
+          )}
+        </div>
+
         </div>
         {/* <Link href="#" className="hotel-details__facility-link">Show more facilities</Link> */}
       </div>
@@ -1313,14 +1327,14 @@ const HotelDetailsMoreInformation = (
                   <SVGIcon src={Icons.CircleTime} width={20} height={20} />
                   <p>Check-in Time : </p>
                   <p className="hotel-details__information-content-item--time">
-                    {props?.hotel_policies?.checkin_from}
+                    {props?.hotel_policies?.checkin_from || "No data checkin yet"}
                   </p>
                 </div>
                 <div className="hotel-details__information-content-item">
                   <SVGIcon src={Icons.CircleTime} width={20} height={20} />
                   <p>Check-out Time : </p>
                   <p className="hotel-details__information-content-item--time">
-                    {props?.hotel_policies?.checkout_to}
+                    {props?.hotel_policies?.checkout_to || "No data checkout yet"}
                   </p>
                 </div>
               </div>
@@ -1339,7 +1353,7 @@ const HotelDetailsMoreInformation = (
             </p>
             <div className="hotel-details__information-content-details">
               <div className="hotel-details__information-content-desc">
-                <p>{props?.hotel_policies?.cancellation_day} Day</p>
+                <p>{props?.hotel_policies?.cancellation_day || "0"} Day</p>
               </div>
             </div>
           </div>

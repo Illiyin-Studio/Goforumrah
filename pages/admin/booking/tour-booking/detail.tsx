@@ -158,7 +158,7 @@ const MainSection = (props) => {
     <div className="admin-booking-tour-details__content-wrapper">
       <div className="admin-booking-tour-details__content">
         <div className="admin-booking-tour-details__content-top">
-          <img className="admin-booking-tour-details__content-top-image" src={tourData[0]?.photos[0]?.photo||Images.Placeholder} alt="Review Image" width={191} height={160} />
+          <img className="admin-booking-tour-details__content-top-image" src={tourData[0]?.photos[0]?.photo || Images.Placeholder} alt="Review Image" width={191} height={160} />
           <div className="admin-booking-tour-details__content-top-wrapper">
             <div className="admin-booking-tour-details__content-top-header">
               <div className="admin-booking-tour-details__content-top-header-value">
@@ -225,10 +225,14 @@ const MainSection = (props) => {
                 <p>{tourData[0]?.tour_package.address}</p>
               </div>
             </div>
-            <a className="admin-booking-tour-details__content-location-action-btn btn btn-sm btn-outline-success">
+            <Link
+              href={`https://www.google.com/maps?q=${tourData[0]?.tour_package?.address}`}
+              className="admin-booking-tour-details__content-location-action-btn btn btn-sm btn-outline-success"
+              target='_blank'
+            >
               <SVGIcon src={Icons.MapPin} width={18} height={18} />
               Show Map
-            </a>
+            </Link>
           </div>
         </div>
         <div className="admin-booking-tour-details__content-information">
@@ -243,13 +247,13 @@ const MainSection = (props) => {
           <p className="admin-booking-tour-details__content-bottom-total-desc">Total Payment</p>
           <h5>$ {tourData[0]?.total_price}</h5>
         </div>
-        <a className="admin-booking-tour-details__content-bottom-link">Show More</a>
+        {/* <a className="admin-booking-tour-details__content-bottom-link">Show More</a> */}
       </div>
     </div>
   )
 }
 
-const TourAdditionalDetailsSummary = ({ tourData,customerData, isComplete, isSuspended, isCanceled }: { tourData: any, customerData: any, isComplete: boolean, isSuspended: boolean, isCanceled: boolean }) => {
+const TourAdditionalDetailsSummary = ({ tourData, customerData, isComplete, isSuspended, isCanceled }: { tourData: any, customerData: any, isComplete: boolean, isSuspended: boolean, isCanceled: boolean }) => {
 
   return (
     <div className="admin-booking-tour-details__summary">

@@ -368,8 +368,17 @@ const ReservationDetails = ({ propertyHotel }) => {
                     {statusReservation === 'Check-In' ? null : <div className="separator"></div>}
                     <div className={`admin-reservation__form-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null}`}>
                       <p className="admin-reservation__title-bold">Payment</p>
-                      <button type="button" className={`btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Mark credit card as invalid</button>
-                      <button type="button" className={`btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>View credit card details</button>
+                      {/* <button type="button" className={`btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Mark credit card as invalid</button>
+                      <button type="button" className={`btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>View credit card details</button> */}
+
+                      <div className='goform-tips--mini goform-tips__properties admin-reservation__form-right justify-content-start' style={{ height: '5rem' }}>
+                        <div className='goform-tips__icon goform-tips__icon-property'>
+                          <SVGIcon src={Icons.CheckRoundedGreen} width={24} height={24} />
+                        </div>
+                        <div className="goform-tips__text">
+                          <p className='admin-reservation__caption-title fw-semibold'>Payed by <span className='fw-bold'>stripe</span></p>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
