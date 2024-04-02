@@ -820,7 +820,7 @@ const PartnerListHotel = (props: PartnerListHotelProps) => {
           <div className="agent-report__table-status agent-report__table-status--cancelled">Suspended</div>
         )}
         {(status === 6) && (
-          <div className="agent-report__table-status agent-report__table-status--cancelled">Completed</div>
+          <div className="agent-report__table-status agent-report__table-status--completed">Completed</div>
         )}
       </td>
       <td>

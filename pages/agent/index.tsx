@@ -159,7 +159,7 @@ export default function Dashboard() {
   //Function to remove class modal-backdrop fade show when component is mounted
   useEffect(() => {
     const modalBackdrop = document.querySelector('.modal-backdrop');
-    
+
     const timer = setTimeout(() => {
       if (modalBackdrop) modalBackdrop.classList.remove('modal-backdrop');
     }, 1000);
@@ -481,6 +481,12 @@ const DashboardTable = ({ bookingData }) => {
                         )}
                         {(d?.status === 4) && (
                           <div className="agent-dashboard__data-status agent-dashboard__data-status--canceled">Cancelled</div>
+                        )}
+                        {(d?.status === 5) && (
+                          <div className="agent-dashboard__data-status agent-dashboard__data-status--canceled">Suspended</div>
+                        )}
+                        {(d?.status === 6) && (
+                          <div className="agent-dashboard__data-status agent-dashboard__data-status--complete">Completed</div>
                         )}
                       </>
                     )}

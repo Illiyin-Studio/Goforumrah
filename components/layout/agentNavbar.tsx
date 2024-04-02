@@ -35,7 +35,7 @@ const AgentNavbar = (props: IProps) => {
   return (
     <nav className={`navbar navbar-expand-lg`}>
       <div className="container container--navbar">
-        <Link className="navbar-brand" href="/">
+        <Link className="navbar-brand" href="/agent">
           <Image src={logoText} alt="GoForUmrah" height={26} />
         </Link>
 
