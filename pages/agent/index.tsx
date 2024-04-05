@@ -507,6 +507,12 @@ const DashboardTable = ({ bookingData }) => {
                         {(d?.status === 4) && (
                           <div className="agent-dashboard__data-status agent-dashboard__data-status--canceled">Cancelled</div>
                         )}
+                        {(d?.status === 5) && (
+                          <div className="agent-report__table-status agent-report__table-status--canceled">Suspended</div>
+                        )}
+                        {(d?.status === 6) && (
+                          <div className="agent-report__table-status agent-report__table-status--completed">Completed</div>
+                        )}
                       </>
                     )}
                     {d?.booking_type === 'Tour Package' && (

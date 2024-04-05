@@ -5,11 +5,11 @@ import Layout from '@/components/layout'
 import AgentNavbar from '@/components/layout/agentNavbar'
 import Footer from '@/components/layout/footer'
 import SearchHotel from '@/components/pages/agent/searchAgent/hotel'
-import SearchFlights from '@/components/pages/search/flights' /** zidane */
-import SearchBookTransfer from '@/components/pages/search/book-transfer' /** zidane */
+import SearchFlights from '@/components/pages/agent/searchAgent/flights'
+import SearchBookTransfer from '@/components/pages/agent/searchAgent/book-transfer'
 import SearchTourPackage from '@/components/pages/agent/searchAgent/tour-package'
 
-interface IProps {
+  interface IProps {
   service: Services
 }
 

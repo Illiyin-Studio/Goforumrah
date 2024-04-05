@@ -905,7 +905,7 @@ const PartnerListCar = (props: PartnerListProps) => {
           <div className="agent-report__table-status agent-report__table-status--upcoming">NeedPayment</div>
         )}
         {(status === 1) && (
-          <div className="agent-report__table-status agent-report__table-status--active">Waiting Payment</div>
+          <div className="agent-report__table-status agent-report__table-status--active">WaitingPayment</div>
         )}
         {(status === 2) && (
           <div className="agent-report__table-status agent-report__table-status--completed">Confirmed</div>
@@ -915,6 +915,12 @@ const PartnerListCar = (props: PartnerListProps) => {
         )}
         {(status === 4) && (
           <div className="agent-report__table-status agent-report__table-status--cancelled">Cancelled</div>
+        )}
+        {(status === 5) && (
+          <div className="agent-report__table-status agent-report__table-status--unpaid">Suspended</div>
+        )}
+        {(status === 6) && (
+          <div className="agent-report__table-status agent-report__table-status--completed">Completed</div>
         )}
       </td>
       <td>

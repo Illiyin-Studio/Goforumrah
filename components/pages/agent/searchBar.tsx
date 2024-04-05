@@ -505,7 +505,7 @@ export const FlightSearchBarAgent = (props: FlightSearchBarProps) => {
     if (!(((isOneWay && departureDate) || (!isOneWay && isDateRangeHasChanged)) && flightFrom && flightTo)) return
 
     router.push({
-      pathname: '/search/flights',
+      pathname: '/searchAgent/flights',
       query: {
         origin: flightFrom.iataCode || flightFrom?.airportInformation?.iataCode,
         destination: flightTo.iataCode || flightTo?.airportInformation?.iataCode,
@@ -1387,7 +1387,7 @@ export const BookTransferSearchBarAgent = (props: BookTransferSearchBarProps) =>
         <button onClick={() => {
           onSearchChange && onSearchChange()
             ; (pickupSearch && dateRange && pickupTime && dropOffTime && ((isDifferentLocation && dropOffSearch) || (!isDifferentLocation))) && router.push({
-              pathname: '/search/book-transfer',
+              pathname: '/searchAgent/book-transfer',
               query: { pickup: pickupSearch, dropoff: useVariant ? dropOffSearch : (isDifferentLocation ? dropOffSearch : pickupSearch) }
             })
         }} className="btn btn-success rounded-pill search-bar__search-button">{useVariant ? 'Change Search' : 'Search Car'}</button>

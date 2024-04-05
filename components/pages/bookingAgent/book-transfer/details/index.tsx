@@ -159,12 +159,12 @@ const BookingDetails = (props: IProps) => {
     if (ok) {
       // console.log("success api handle submit detail booking store   ", status, data, ok, error);
       // Redirect back to the booking details page with the query parameters
-      router.push(`/booking/book-transfer/${data?.id_car_business_fleet}/${data?.id_car_booking}`);
+      router.push(`/bookingAgent/book-transfer/${data?.id_car_business_fleet}/${data?.id_car_booking}`);
     } else {
       // console.log("fail to handle submit post api detail booking store : ", status, data, ok, error);
       if (status === 400) {
         // Redirect back to the booking details page with the query parameters
-        router.push(`/car/detail?${queryParams}`);
+        router.push(`/carAgent/detail?${queryParams}`);
       }
     }
   };
@@ -731,8 +731,8 @@ const FooterSection = (props) => {
   const { data: dataCarBooking } = props
   const { data, status } = useSession()
 
-  const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'customer'
-  const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'customer')
+  const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'agent'
+  const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'agent')
  const {currencySymbol, changePrice} = UseCurrencyConverter();
   return (
     <div className="booking-hotel__card">
@@ -749,6 +749,12 @@ const FooterSection = (props) => {
             onClick={(event) => {
               // Call the handleSubmit function from props
               props.handleSubmit(event);
+
+              // Check if the agreement checkbox is checked before proceeding to the next step
+              // if (props.agreementChecked) {
+              //   // Call the handleNextStep function to proceed to the next step
+              //   props.handleNextStep();
+              // }
             }} type="button" className={`btn btn-lg btn-success ${!props.agreementChecked ? 'disabled' : ''}`}
             disabled={!props.agreementChecked}>Continue to Payment</button>
         )}
