@@ -12,6 +12,7 @@ const icons = {
   [Services.Flights]: Icons.Flight,
   [Services.BookTransfer]: Icons.Car,
   [Services.TourPackage]: Icons.SunHorizon,
+  [Services.Shopping]: Icons.Store,
 }
 
 const ServiceTabs = (props: IProps) => {
