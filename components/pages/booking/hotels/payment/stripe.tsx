@@ -73,7 +73,7 @@ const CheckoutForm = ({ hotelBookingID, price, currentURL, onError, onSuccess }:
       //`Elements` instance that was used to create the Payment Element
       elements,
       confirmParams: {
-        return_url: origin + '/booking/hotel/stripe/callback',
+        return_url: origin + '/bookingAgent/hotel/stripe/callback',
         payment_method_data: {
           billing_details: {
             name: session?.user?.name || '',

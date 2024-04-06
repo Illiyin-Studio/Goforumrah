@@ -1,7 +1,7 @@
 import React from 'react'
 import AgentServiceTabs from '@/components/agentServiceTabs'
 import { AgentServices } from '@/types/enums'
-import { HotelSearchBar, FlightSearchBar, BookTransferSearchBar, TourPackageSearchBar } from './searchBar'
+import { HotelSearchBarAgent, FlightSearchBarAgent, BookTransferSearchBarAgent, TourPackageSearchBarAgent } from './searchBar'
 
 interface IProps {
   title: string
@@ -39,10 +39,10 @@ const Header = (props: IProps) => {
 
 const SearchBar = (props: { service: AgentServices }) => {
   const searchBars = {
-    [AgentServices.Hotel]: <HotelSearchBar />,
-    [AgentServices.Flights]: <FlightSearchBar />,
-    [AgentServices.BookTransfer]: <BookTransferSearchBar />,
-    [AgentServices.TourPackage]: <TourPackageSearchBar />    
+    [AgentServices.Hotel]: <HotelSearchBarAgent />,
+    [AgentServices.Flights]: <FlightSearchBarAgent />,
+    [AgentServices.BookTransfer]: <BookTransferSearchBarAgent />,
+    [AgentServices.TourPackage]: <TourPackageSearchBarAgent />    
   }
 
   return searchBars[props.service]
