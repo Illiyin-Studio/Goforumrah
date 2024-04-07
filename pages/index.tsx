@@ -82,7 +82,6 @@ const header: {
     title: 'Find your next stay',
     description: 'Search low prices on hotels, homes and much more...',
     cover: headerCoverHotel,
-
   },
   [Services.Flights]: {
     title: 'Find the best flight',
@@ -103,6 +102,16 @@ const header: {
     title: 'Find the best flight',
     description: 'Search low prices on hotels, homes and much more...',
     cover: headerCoverFlights
+  },
+  [Services.Shopping]: {
+    title: 'Find your best shopping place',
+    description: 'Find low prices on hotels, homes and much more...',
+    cover: headerCoverHotel,
+  },
+  [Services.Loyalty]: {
+    title: 'Get your best services',
+    description: 'Find low prices on hotels, homes and much more...',
+    cover: headerCoverHotel,
   },
 }
 
@@ -199,7 +208,14 @@ const BannerSection = (props: { service: Services }) => {
       icon: Icons.Car,
       linkText: 'Learn More',
       linkURL: '#'
-    }
+    },
+    [Services.Shopping]: {
+      title: 'Keep calm with health protocol',
+      description: 'Get the advice you need. Check the latest COVID-19 restrictions before you shopping.',
+      icon: Icons.FaceMask,
+      linkText: 'Learn More',
+      linkURL: 'https://www.who.int/health-topics/coronavirus#tab=tab_1'
+    },
   }
 
   const hasBannerInfoSection = Object.keys(bannerInfo).includes(props.service)
