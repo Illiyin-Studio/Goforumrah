@@ -118,6 +118,23 @@ const Home = (props: IProps) => {
     router.push({ pathname: '/', query: (service !== Services.Hotel && { search: service }) })
   }, [service])
 
+  useEffect(() => {
+    const getIpAddress = async () => {
+      try {
+        const response  = await fetch(`/api/getIpAddress`);
+        if (response.ok) {
+          const data = await response.json();
+          console.log('Current getIpAddress data:', data);
+        } else {
+          console.error('Failed to fetch current location:', response.statusText);
+        }
+      } catch (error) {
+        console.error('Error fetching current location:', error);
+      }
+    };
+    getIpAddress();
+  }, []);
+
   return (
     <Layout>
       <Navbar showCurrency={true} />
