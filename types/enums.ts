@@ -171,7 +171,9 @@ export enum Services {
   Flights = 'flights',
   BookTransfer = 'book-transfer',
   TourPackage = 'tour-package',
-  Skyscanner = 'skyscanner'
+  Skyscanner = 'skyscanner',
+  Shopping = 'shopping',
+  Loyalty = 'loyalty',
 }
 
 export enum AgentServices {

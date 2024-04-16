@@ -935,6 +935,10 @@
         color: $success-main;
       }
 
+      &-icon--red {
+        color: $danger-main;
+      }
+
       &-desc {
         min-width: toRem(324);
         color: $neutral-primary;

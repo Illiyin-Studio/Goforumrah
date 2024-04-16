@@ -3,6 +3,9 @@ import Link from "next/link"
 import { Icons } from '@/types/enums'
 import { BlurPlaceholderImage } from "@/components/elements/images"
 import SVGIcon from '@/components/elements/icons'
+import { useEffect, useState } from "react"
+import Currency from "currencies.json"
+import { UseCurrencyConverter } from "@/components/convertCurrency"
 
 interface HotelCardProps {
   image: string,
@@ -19,6 +22,8 @@ interface HotelCardProps {
 
 const HotelCard = ({ image, name, linkURL, location, price, star, starDescription }: HotelCardProps) => {
 
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
+  
   return (
     <div className="search-hotel__hotel">
       <div className="search-hotel__hotel-image">
@@ -62,7 +67,7 @@ const HotelCard = ({ image, name, linkURL, location, price, star, starDescriptio
           <div className="search-hotel__hotel-content__facilities-item">3+</div>
         </div>
         <div className="search-hotel__hotel-content__price">
-          <h6 className="fw-bold">{price.amount}</h6>
+          <h6 className="fw-bold">{currencySymbol} {changePrice(price.amount)}</h6>
           <div className="search-hotel__hotel-content__price-duration">/ {price.description}</div>
         </div>
       </div>

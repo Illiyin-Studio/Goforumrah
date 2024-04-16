@@ -555,11 +555,11 @@ const AuthModal = () => {
 
                   {(currentStep === 'email' || currentStep === 'signinPhone') && (
                     <div className="login-modal__login-options">
-                      <button type="button" onClick={() => signIn(isTravelAgent ? 'googleForAgent' : 'googleForCustomer', { callbackUrl: isTravelAgent ? '/agent' : '' })} className="btn btn-outline-neutral-primary">
+                      <button type="button" onClick={() => signIn(isTravelAgent ? 'googleForAgent' : 'googleForCustomer', { callbackUrl: isTravelAgent ? '/agent' : '/' })} className="btn btn-outline-neutral-primary">
                         <SVGIcon src={Icons.GoogleColored} width={20} height={20} />
                         <span>Continue with Google</span>
                       </button>
-                      <button type="button" onClick={() => signIn(isTravelAgent ? 'facebookForAgent' : 'facebookForCustomer', { callbackUrl: isTravelAgent ? '/agent' : '' })} className="btn btn-outline-neutral-primary">
+                      <button type="button" onClick={() => signIn(isTravelAgent ? 'facebookForAgent' : 'facebookForCustomer', { callbackUrl: isTravelAgent ? '/agent' : '/' })} className="btn btn-outline-neutral-primary">
                         <SVGIcon src={Icons.FacebookColored} width={20} height={20} />
                         <span>Continue with Facebook</span>
                       </button>

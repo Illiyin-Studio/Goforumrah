@@ -35,7 +35,16 @@ const Layout = (props: IProps) => {
 
         <link rel="icon" href="/IconLogo.png" />
       </Head>
+      <Script type="text/javascript" src="https://cdn.weglot.com/weglot.min.js"></Script>
+      <Script id='weglot-script' strategy="lazyOnload">
+             {`
+                Weglot.initialize({
+                  api_key: 'wg_633fd0fa9d3eacda55d36cb6bbd7351c1'
+                });
 
+                console.log(Weglot);
+            `}
+      </Script>
       {children}
     </>
   )

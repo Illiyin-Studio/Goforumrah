@@ -5,6 +5,7 @@ import SVGIcon from '@/components/elements/icons'
 import { Icons, Images } from '@/types/enums'
 import { useSession } from 'next-auth/react';
 import { callAPI } from '@/lib/axiosHelper';
+import { UseCurrencyConverter } from '@/components/convertCurrency';
 
 interface Props {
   hotelBookingID: string | number
@@ -72,7 +73,7 @@ const CheckoutForm = ({ hotelBookingID, price, currentURL, onError, onSuccess }:
       //`Elements` instance that was used to create the Payment Element
       elements,
       confirmParams: {
-        return_url: origin + '/booking/hotel/stripe/callback',
+        return_url: origin + '/bookingAgent/hotel/stripe/callback',
         payment_method_data: {
           billing_details: {
             name: session?.user?.name || '',
@@ -126,6 +127,8 @@ const CheckoutForm = ({ hotelBookingID, price, currentURL, onError, onSuccess }:
     setLoading(false)
   };
 
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
+
   return (
     <form onSubmit={handleSubmit} style={{ width: '100%' }}>
       <div className="booking-hotel__card">
@@ -141,8 +144,8 @@ const CheckoutForm = ({ hotelBookingID, price, currentURL, onError, onSuccess }:
           <div className="booking-hotel__footer-total">
             <p>Total :</p>
             <div className="booking-hotel__footer-price">
-              <h5>$
-                {price}</h5>
+              <h5>{currencySymbol}
+                {changePrice(String(price))}</h5>
               <a href="#" className="booking-hotel__footer-details">See pricing details</a>
             </div>
           </div>

@@ -3,6 +3,7 @@ import { Icons, Images } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
 import moment from 'moment'
+import Link from "next/link"
 import { useReactToPrint } from 'react-to-print'
 
 
@@ -14,13 +15,16 @@ interface IProps {
 const BookingConfirmation = (props: IProps) => {
 
   const { data, bookingDetailData } = props
-  console.log('confirm data: ', data);
-  console.log('confirm booking data: ', bookingDetailData);
 
-  const date = moment(bookingDetailData?.start_date).format('ddd, DD MMM YYYY')
+  //Convert the array to an object using destructuring
+  const objBookingData = bookingDetailData[0] || []; // Default to an empty array if data is falsy
+  console.log(objBookingData)
+
+  const date = moment(objBookingData?.start_date).format('ddd, DD MMM YYYY')
   console.log(date);
 
-  const foundPlan = data?.tour_plans?.find(plan => plan.id_tour_plan === bookingDetailData?.id_tour_plan);
+  const foundPlan = data?.tour_plans?.find(plan => plan.id_tour_plan === objBookingData?.id_tour_plan);
+  
   const typePlan = foundPlan?.type_plan
 
 
@@ -64,12 +68,12 @@ const BookingConfirmation = (props: IProps) => {
               <SVGIcon src={Icons.CheckRounded} width={48} height={48} />
             </div>
             <div className="booking-tour__confirmation-top-title">
-              <p className="booking-tour__confirmation-top-title--name">Thanks, {bookingDetailData?.fullname}!</p>
+              <p className="booking-tour__confirmation-top-title--name">Thanks, {objBookingData?.fullname}!</p>
               <h4>Your booking is confirmed.</h4>
             </div>
           </div>
           <div className="booking-tour__confirmation-top-buttons">
-            <button className="btn btn-lg btn-outline-success">See detail order</button>
+            <Link className="btn btn-lg btn-outline-success" href={`/user/booking/tour-package/${objBookingData?.id_tour_booking}`}>See detail order</Link>
             <button className="btn btn-lg btn-success" onClick={handlePrint}>
               <SVGIcon src={Icons.Printer} width={20} height={20} />
               Print Confirmation</button>
@@ -93,13 +97,13 @@ const BookingConfirmation = (props: IProps) => {
               </div>
             </div>
             <div className="booking-tour__confirmation-content__details">
-              <p>{bookingDetailData?.number_of_tickets} X Plan {typePlan}</p>
+              <p>{objBookingData?.number_of_tickets} X Plan {typePlan}</p>
               <div className="booking-tour__confirmation-content__details-schedule">
                 <div className="booking-tour__confirmation-content__details-schedule-type">
                   <SVGIcon src={Icons.Users} width={20} height={20} />
                   <p>Adult (1-80) </p>
                 </div>
-                <p>{bookingDetailData?.number_of_tickets}X Adult </p>
+                <p>{objBookingData?.number_of_tickets}X Adult </p>
               </div>
               <div className="booking-tour__confirmation-content__details-schedule">
                 <div className="booking-tour__confirmation-content__details-schedule-type">

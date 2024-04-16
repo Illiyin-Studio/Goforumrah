@@ -1,9 +1,10 @@
-import React, { useState } from 'react'
+import React, { useState , useEffect} from 'react'
 import { Icons, Images } from '@/types/enums'
 import SVGIcon from '@/components/elements/icons'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import Link from 'next/link'
 import kingAbdulazizAirport from '@/assets/images/king_abdulaziz_international_airport.png'
+import { UseCurrencyConverter } from "@/components/convertCurrency"
 
 interface IProps {
   data?: any
@@ -52,11 +53,11 @@ const CarBookingSummary = (props : IProps) => {
     return formattedTime;
   }
 
+  const { changePrice, currencySymbol } = UseCurrencyConverter();  
   return (
-    <div className="booking-transfer__summary-details">
+    <div className="booking-transfer__summary-details" style={{ minWidth: '15.5rem' }}>
       <p className="booking-transfer__summary-details-title">Starts from</p>
       <div className="booking-transfer__summary-booking">
-        <BlurPlaceholderImage className="booking-transfer__summary-booking-image" src={kingAbdulazizAirport} alt="Booking Details Preview" width={71} height={38} />
         <div className="booking-transfer__summary-booking-desc">
           <p className="booking-transfer__summary-booking-tag">Pick-up</p>
           <p className="booking-transfer__summary-booking-name">{data?.book_details?.pickup || data?.pickup}</p>
@@ -69,7 +70,6 @@ const CarBookingSummary = (props : IProps) => {
       </div>
       <div className="booking-transfer__summary-details-separator"></div>
       <div className="booking-transfer__summary-booking">
-        <BlurPlaceholderImage className="booking-transfer__summary-booking-image" src={kingAbdulazizAirport} alt="Booking Details Preview" width={71} height={38} />
         <div className="booking-transfer__summary-booking-desc">
           <p className="booking-transfer__summary-booking-tag">Drop - off</p>
           <p className="booking-transfer__summary-booking-name">{data?.book_details?.dropoff || data?.dropoff}</p>
@@ -84,7 +84,7 @@ const CarBookingSummary = (props : IProps) => {
       <div className="booking-transfer__summary-price">
         <p className="booking-transfer__summary-price-title">Total</p>
         <div className="booking-transfer__summary-price-column">
-          <h5>$ {data?.book_details?.total_price || data?.total_price}</h5>
+          <h5>{currencySymbol} {changePrice(String(data?.book_details?.total_price || data?.total_price))}</h5>
           <Link href="#" className="booking-transfer__summary-price-link">See pricing details</Link>
         </div>
       </div>      

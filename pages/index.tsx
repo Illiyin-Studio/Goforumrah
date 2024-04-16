@@ -61,6 +61,10 @@ import { getCsrfToken } from 'next-auth/react'
 import { callAPI } from '@/lib/axiosHelper'
 import useFetch from '@/hooks/useFetch'
 
+import Currency from "currencies.json"
+import { UseCurrencyConverter } from "@/components/convertCurrency"
+
+
 interface IProps {
   query: {
     search?: Services
@@ -78,7 +82,6 @@ const header: {
     title: 'Find your next stay',
     description: 'Search low prices on hotels, homes and much more...',
     cover: headerCoverHotel,
-
   },
   [Services.Flights]: {
     title: 'Find the best flight',
@@ -100,6 +103,16 @@ const header: {
     description: 'Search low prices on hotels, homes and much more...',
     cover: headerCoverFlights
   },
+  [Services.Shopping]: {
+    title: 'Find your best shopping place',
+    description: 'Find low prices on hotels, homes and much more...',
+    cover: headerCoverHotel,
+  },
+  [Services.Loyalty]: {
+    title: 'Get your best services',
+    description: 'Find low prices on hotels, homes and much more...',
+    cover: headerCoverHotel,
+  },
 }
 
 const Home = (props: IProps) => {
@@ -113,6 +126,23 @@ const Home = (props: IProps) => {
   useEffect(() => {
     router.push({ pathname: '/', query: (service !== Services.Hotel && { search: service }) })
   }, [service])
+
+  useEffect(() => {
+    const getIpAddress = async () => {
+      try {
+        const response  = await fetch(`/api/getIpAddress`);
+        if (response.ok) {
+          const data = await response.json();
+          console.log('Current getIpAddress data:', data);
+        } else {
+          console.error('Failed to fetch current location:', response.statusText);
+        }
+      } catch (error) {
+        console.error('Error fetching current location:', error);
+      }
+    };
+    getIpAddress();
+  }, []);
 
   return (
     <Layout>
@@ -170,7 +200,7 @@ const BannerSection = (props: { service: Services }) => {
       description: 'Get the advice you need. Check the latest COVID-19 restrictions before you travel.',
       icon: Icons.FaceMask,
       linkText: 'Learn More',
-      linkURL: '#'
+      linkURL: 'https://www.who.int/health-topics/coronavirus#tab=tab_1'
     },
     [Services.BookTransfer]: {
       title: 'Clean cars. Flexible bookings. Socially distant rental counters.',
@@ -178,7 +208,14 @@ const BannerSection = (props: { service: Services }) => {
       icon: Icons.Car,
       linkText: 'Learn More',
       linkURL: '#'
-    }
+    },
+    [Services.Shopping]: {
+      title: 'Keep calm with health protocol',
+      description: 'Get the advice you need. Check the latest COVID-19 restrictions before you shopping.',
+      icon: Icons.FaceMask,
+      linkText: 'Learn More',
+      linkURL: 'https://www.who.int/health-topics/coronavirus#tab=tab_1'
+    },
   }
 
   const hasBannerInfoSection = Object.keys(bannerInfo).includes(props.service)
@@ -196,8 +233,6 @@ const PlanTripSection = (props: { service: Services }) => {
   const hasPlanTripSection = [Services.Hotel, Services.TourPackage].includes(props.service)
 
   const { error, ok, data, loading } = useFetch('/homepage/perfect-trip', 'GET')
-
-  console.log('PlanTripSection : ', data);
 
   return hasPlanTripSection && (
     <>
@@ -361,10 +396,10 @@ const PopularCarBrandsSection = (props: { service: Services }) => {
 const PopularDestinationsSection = (props: { service: Services }) => {
   const hasPopularDestinationsSection = [Services.BookTransfer].includes(props.service)
   const destinations = [
-    { image: popularDestination1, title: 'Makkah', price: { amount: '$ 50.00', description: 'day' }, linkURL: '/tour-details' },
-    { image: popularDestination2, title: 'Madinah', price: { amount: '$ 56.00', description: 'day' }, linkURL: '/tour-details' },
-    { image: popularDestination3, title: 'Jeddah', price: { amount: '$ 72.00', description: 'day' }, linkURL: '/tour-details' },
-    { image: popularDestination4, title: 'Riyadh', price: { amount: '$ 72.00', description: 'day' }, linkURL: '/tour-details' },
+    { image: popularDestination1, title: 'Makkah', price: { amount: `$ 50.00`, description: 'day' }, linkURL: '/tour-details' },
+    { image: popularDestination2, title: 'Madinah', price: { amount: `$ 56.00`, description: 'day' }, linkURL: '/tour-details' },
+    { image: popularDestination3, title: 'Jeddah', price: { amount: `$ 72.00`, description: 'day' }, linkURL: '/tour-details' },
+    { image: popularDestination4, title: 'Riyadh', price: { amount: `$ 72.00`, description: 'day' }, linkURL: '/tour-details' },
   ]
 
   return hasPopularDestinationsSection && (
@@ -407,6 +442,8 @@ const PopularTourPackage = (props: { service: Services }) => {
     }
   }, [loading, data, ok])
 
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
+
   return hasPopularTourPackage && (
     <>
       {(items?.length && !loading) && (
@@ -440,7 +477,7 @@ const PopularTourPackage = (props: { service: Services }) => {
                         </div>
                         <div className="tour-card__price">
                           <div>Start from </div>
-                          <div className="fs-xl fw-bold">${item.price}</div>
+                          <div className="fs-xl fw-bold">{currencySymbol} {changePrice(item.price)}</div>
                         </div>
                       </div>
                     </div>
@@ -460,6 +497,8 @@ const HotelRecommendationSection = (props: { service: Services }) => {
   const [tabs, setTabs] = useState<{ [city: string]: [{ id_hotel, property_name, star_rating, street_address, street_address2, hotel_photo, price_per_night }] }>({})
   const [selectedTab, setSelectedTab] = useState<string>()
   const { error, ok, data, loading } = useFetch('/homepage/featured-hotels', 'GET')
+  
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
 
   useEffect(() => {
     if (!loading && data && ok) {
@@ -498,7 +537,7 @@ const HotelRecommendationSection = (props: { service: Services }) => {
               {tabs[selectedTab].length ? tabs[selectedTab].filter((_, index) => index < 4).map(({ id_hotel, property_name, street_address, price_per_night, hotel_photo }) => {
                 return (
                   <div key={`featured-hotel-${id_hotel}`} className="col">
-                    <HotelCard title={property_name} image={hotel_photo} location={street_address} price={{ amount: `$ ${price_per_night}`, description: 'night' }} linkURL={`/hotel/detail?id=${id_hotel}`} />
+                    <HotelCard title={property_name} image={hotel_photo} location={street_address} price={{ amount: `${currencySymbol} ${changePrice(price_per_night)}`, description: 'night' }} linkURL={`/hotel/detail?id=${id_hotel}`} />
                   </div>
                 );
               }) : (

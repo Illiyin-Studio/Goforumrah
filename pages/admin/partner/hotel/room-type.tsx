@@ -856,7 +856,7 @@ const PopupDelete = ({ hotelLayout, onActionForm }) => {
 
     //Forms Data for Delete Room Layout
     const formDataDelete = {
-      id_hotel_layout: hotelLayout?.id_hotel_layout,
+      id_hotel_layout: hotelLayout[0]?.id_hotel_layout,
       soft_delete: 1,
     };
 

@@ -1,20 +1,22 @@
-import React, { useState } from 'react'
+import React, { useState, useRef } from 'react'
 import { Icons, Images } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
 import carConfirmationPreview from '@/assets/images/car_details_image_1.png'
 import kingAbdulazizAirport from '@/assets/images/king_abdulaziz_international_airport.png'
+import { useReactToPrint } from 'react-to-print'
 
 interface IProps {
   data: any;
   bookingDetailData?: any;
   bookingPaymentData?: any;
+  dataFleet?: any
 }
 const BookingConfirmation = (props) => {
-  const { data, bookingDetailData, bookingPaymentData } = props
+  const { data, bookingDetailData, bookingPaymentData, dataFleet } = props
   // Convert the array to an object using destructuring
   const objData = data[0] || []; // Default to an empty array if data is falsy
-  console.log('Booking Confrimation Page - Data : ', objData);
+  // console.log('Booking Confrimation Page - Data : ', objData);
   // console.log('Booking Confrimation Page - Detail : ', bookingDetailData);
   // console.log('Booking Confrimation Page - Payment : ', bookingPaymentData);
   
@@ -57,6 +59,36 @@ const BookingConfirmation = (props) => {
     return formattedTime;
   }
 
+  // Handle print
+  const componentRef = useRef();
+  const handlePrint = useReactToPrint({
+    content: () => componentRef.current,
+    documentTitle: `${objData?.car_brand + objData?.model + objData?.edition}-[${objData?.id_car_booking}-${objData?.fullname}]-Booking Detail`,
+    pageStyle: `
+    @page {
+        size: A3;
+    }
+
+    @media all {
+        .pagebreak {
+          display: none;
+        }
+      }
+
+    @media print {
+
+    .pagebreak {
+      page-break-before: always;
+    }
+
+    @supports (-webkit-print-color-adjust: exact) {
+      body {
+        -webkit-print-color-adjust: exact;
+      }
+    }
+  }`
+  });
+
   return (
     <div className="container">
       <div className="booking-hotel__confirmation">
@@ -72,15 +104,15 @@ const BookingConfirmation = (props) => {
           </div>
           <div className="booking-hotel__confirmation-top-buttons">
             <button className="btn btn-lg btn-outline-success">Contact Book Transfer</button>
-            <button className="btn btn-lg btn-success">
+            <button className="btn btn-lg btn-success" onClick={handlePrint}>
               <SVGIcon src={Icons.Printer} width={20} height={20} />
               Print Confirmation  
             </button>
           </div>
         </div>
         <div className="booking-hotel__confirmation-separator"></div>
-        <div className="booking-hotel__confirmation-details">
-          <img className="booking-hotel__confirmation-image" src={objData?.photo || carConfirmationPreview} alt="Hotel Preview" width={600} height={465} />
+        <div className="booking-hotel__confirmation-details" ref={componentRef}>
+          <img className="booking-hotel__confirmation-image rounded-2" src={dataFleet?.photo?.photo} alt="Car Preview" width={600} height={465} />
           <div className="booking-hotel__confirmation-content">
             <div className="booking-hotel__confirmation-content__title">
               <h5>{data?.car_brand || objData?.car_brand} {data?.edition || objData?.edition}</h5>
@@ -103,22 +135,23 @@ const BookingConfirmation = (props) => {
             <div className="booking-hotel__confirmation-separator"></div>
             <div className="booking-hotel__confirmation-preview">
               <div className="booking-hotel__confirmation-preview__booking">
-                <BlurPlaceholderImage className="booking-hotel__confirmation-preview__booking-image" src={kingAbdulazizAirport} alt="Booking Details Preview" width={71} height={38} />
+                {/* <BlurPlaceholderImage className="booking-hotel__confirmation-preview__booking-image" src={kingAbdulazizAirport} alt="Booking Details Preview" width={71} height={38} /> */}
                 <div className="booking-hotel__confirmation-preview__booking-desc">
                   <p className="booking-hotel__confirmation-preview__booking-tag">Pick-up</p>
-                  <p className="booking-hotel__confirmation-preview__booking-name">{data?.book_details?.pickup || objData?.pickup}</p>
+                  <p className="booking-hotel__confirmation-preview__booking-name w-75">{data?.book_details?.pickup || objData?.pickup}</p>
                   <div className="booking-hotel__confirmation-preview__booking-date">                    
                     <p>{formatDate(data?.book_details?.pickup_date_time || objData?.pickup_date_time)}</p>
                     <div className="booking-hotel__confirmation-preview__booking-date--dots"></div>
                     <p>{formatTime(data?.book_details?.pickup_date_time || objData?.pickup_date_time)}</p>
                   </div>
                 </div>
-              </div>              
+              </div>     
+              <div className="booking-transfer__summary-details-separator"></div>         
               <div className="booking-hotel__confirmation-preview__booking">
-                <BlurPlaceholderImage className="booking-hotel__confirmation-preview__booking-image" src={kingAbdulazizAirport} alt="Booking Details Preview" width={71} height={38} />
+                {/* <BlurPlaceholderImage className="booking-hotel__confirmation-preview__booking-image" src={kingAbdulazizAirport} alt="Booking Details Preview" width={71} height={38} /> */}
                 <div className="booking-hotel__confirmation-preview__booking-desc">
                   <p className="booking-hotel__confirmation-preview__booking-tag">Drop - off</p>
-                  <p className="booking-hotel__confirmation-preview__booking-name">{data?.book_details?.dropoff || objData?.dropoff}</p>
+                  <p className="booking-hotel__confirmation-preview__booking-name w-75">{data?.book_details?.dropoff || objData?.dropoff}</p>
                   <div className="booking-hotel__confirmation-preview__booking-date">       
                     <p>{formatDate(data?.book_details?.dropoff_date_time || objData?.dropoff_date_time)}</p>
                     <div className="booking-hotel__confirmation-preview__booking-date--dots"></div>

@@ -15,7 +15,6 @@ import SVGIcon from '@/components/elements/icons';
 import { Icons } from '@/types/enums';
 import placeholder from '@/public/images/placeholder.svg';
 
-
 const AddFleet = () => {
    const router = useRouter()
    const { data: session, status } = useSession();
@@ -33,9 +32,59 @@ const AddFleet = () => {
       quantity: '',
       total_car: ''
    })
+   const [carModel, setCarModel] = useState<any>([])
+   const [filteredCarModel, setFilteredCarModel] = useState<any>([])
+   // console.log('carModel: ', carModel);
 
    const id_car_business = (status === 'authenticated' || session) ? Number(session.user.id) : null
    const inputFileRef = useRef(null);
+
+   // Fetch car dropdown data 
+
+   useEffect(() => {
+      if (formData.car_brand === '') return
+
+      try {
+         (async () => {
+            const where = encodeURIComponent(JSON.stringify({
+               "Make": {
+                  "$exists": true
+               }
+            }));
+            const response = await fetch(
+               `https://parseapi.back4app.com/classes/Carmodels_Car_Model_List_${formData.car_brand}?count=1&limit=500&order=Model,Category,Year&excludeKeys=Make&where=${where}`,
+               {
+                  headers: {
+                     'X-Parse-Application-Id': process.env.NEXT_PUBLIC_CAR_MODELS_ID, // This is your app's application id
+                     'X-Parse-REST-API-Key': process.env.NEXT_PUBLIC_CAR_MODELS_KEY // This is your app's REST API key
+                  }
+               }
+            );
+            const data = await response.json(); // Here you have the data that you need
+            // console.log(`Car brand ${formData.car_brand} data: `, data);
+
+            if (data.results) {
+               setCarModel(data.results)
+            }
+         })();
+      } catch (error) {
+         console.log('Error: ', error);
+      }
+   }, [formData.car_brand])
+
+   //filter same car model name
+   useEffect(() => {
+      if (!carModel) return
+
+      const filteredCarModel = carModel.filter((car, index, self) =>
+         index === self.findIndex((t) => (
+            t.Model === car.Model
+         ))
+      )
+
+      setFilteredCarModel(filteredCarModel)
+   }, [carModel])
+   
 
    //Photo Functionality
 
@@ -115,7 +164,8 @@ const AddFleet = () => {
          transmission: '',
          aircon: '',
          quantity: '',
-         total_car: ""
+         total_car: "",
+         car_photos: ""
       }
 
       if (!formData.fuel_type) {
@@ -149,13 +199,17 @@ const AddFleet = () => {
          errorMessage.total_car = 'Total car must be more than 0'
       }
 
-      if (errorMessage.full_type || errorMessage.car_brand || errorMessage.model || errorMessage.edition || errorMessage.transmission || errorMessage.aircon || errorMessage.quantity || errorMessage.total_car) {
+      if (CarPhotos.length === 0) {
+         errorMessage.car_photos = 'Please add at least one photo'
+      }
+
+      if (errorMessage.full_type || errorMessage.car_brand || errorMessage.model || errorMessage.edition || errorMessage.transmission || errorMessage.aircon || errorMessage.quantity || errorMessage.total_car || errorMessage.car_photos) {
          setErrors(errorMessage);
          return
       }
 
       // Reset error
-      if (!errorMessage.full_type && !errorMessage.car_brand && !errorMessage.model && !errorMessage.edition && !errorMessage.transmission && !errorMessage.aircon && !errorMessage.quantity && !errorMessage.total_car) {
+      if (!errorMessage.full_type && !errorMessage.car_brand && !errorMessage.model && !errorMessage.edition && !errorMessage.transmission && !errorMessage.aircon && !errorMessage.quantity && !errorMessage.total_car && !errorMessage.car_photos) {
          setErrors(null);
       }
 
@@ -234,7 +288,7 @@ const AddFleet = () => {
                         <p className="add-location__content-title">Add car</p>
                         <div className='goform-group row'>
                            <div className='col-xl-4 col-lg-4 col-md-6 col-sm-12 company-detail__content-label'>
-                              <label htmlFor="fuel_type" className="form-label goform-label">Fuel type : </label>
+                              <label htmlFor="fuel_type" className="form-label goform-label">Fuel type </label>
                               <select
                                  id="fuel_type"
                                  name="fuel_type"
@@ -244,8 +298,9 @@ const AddFleet = () => {
                                  aria-label="star rating select"
                               >
                                  <option value="" >-- Select Fuel Type --</option>
-                                 <option value='Hydrogen'>Hydrogen</option>
+                                 <option value='Gasoline'>Gasoline</option>
                                  <option value='Diesel'>Diesel</option>
+                                 <option value='Hydrogen'>Hydrogen</option>
                               </select>
                               <div className="form-control-message form-control-message--error">
                                  <p>{errors?.full_type}</p>
@@ -262,11 +317,66 @@ const AddFleet = () => {
                                  className="form-select goform-select goform-select-white" aria-label="star rating select"
                               >
                                  <option value="" >-- Select Car Brand --</option>
+                                 <option value='Acura'>Acura</option>
+                                 <option value='Alfa_Romeo'>Alfa Romeo</option>
+                                 <option value='Aston_Martin'>Aston Martin</option>
+                                 <option value='Audi'>Audi</option>
                                  <option value='BMW'>BMW</option>
-                                 <option value='Mercy'>Mercy</option>
-                                 <option value='Land Rover'>Land Rover</option>
+                                 <option value='Bentley'>Bentley</option>
+                                 <option value='Buick'>Buick</option>
+                                 <option value='Cadillac'>Cadillac</option>
+                                 <option value='Chevrolet'>Chevrolet</option>
+                                 <option value='Chrysler'>Chrysler</option>
+                                 <option value='Daewoo'>Daewoo</option>
+                                 <option value='Daihatsu'>Daihatsu</option>
+                                 <option value='Dodge'>Dodge</option>
+                                 <option value='Eagle'>Eagle</option>
+                                 <option value='Ferrari'>Ferrari</option>
+                                 <option value='Fiat'>Fiat</option>
+                                 <option value='Fisker'>Fisker</option>
+                                 <option value='Ford'>Ford</option>
+                                 <option value='Freightliner'>Freightliner</option>
+                                 <option value='GMC'>GMC</option>
+                                 <option value='Genesis'>Genesis</option>
+                                 <option value='Geo'>Geo</option>
+                                 <option value='Honda'>Honda</option>
+                                 <option value='Hummer'>Hummer</option>
+                                 <option value='Hyundai'>Hyundai</option>
+                                 <option value='Infinity'>Infinity</option>
+                                 <option value='Isuzu'>Isuzu</option>
+                                 <option value='Jaguar'>Jaguar</option>
+                                 <option value='Jeep'>Jeep</option>
+                                 <option value='Kla'>Kia</option>
+                                 <option value='Lamborghini'>Lamborghini</option>
+                                 <option value='Land_Rover'>Land Rover</option>
+                                 <option value='Lexus'>Lexus</option>
+                                 <option value='Lincoln'>Lincoln</option>
+                                 <option value='Lotus'>Lotus</option>
+                                 <option value='MAZDA'>Mazda</option>
+                                 <option value='Maserati'>Maserati</option>
+                                 <option value='Maybach'>Maybach</option>
+                                 <option value='McLaren'>McLaren</option>
+                                 <option value='Mercedes_Benz'>Mercedes Benz</option>
+                                 <option value='Mercury'>Mercury</option>
+                                 <option value='Mini'>Mini</option>
+                                 <option value='Mitsubishi'>Mitsubishi</option>
+                                 <option value='Nissan'>Nissan</option>
+                                 <option value='Oldsmobile'>Oldsmobile</option>
+                                 <option value='Panoz'>Panoz</option>
+                                 <option value='Plymouth'>Plymouth</option>
+                                 <option value='Pontiac'>Pontiac</option>
                                  <option value='Porsche'>Porsche</option>
-                                 <option value='Rolls Royce'>Rolls Royce</option>
+                                 <option value='Ram'>Ram</option>
+                                 <option value='Rolls_Royce'>Rolls Royce</option>
+                                 <option value='Saab'>Saab</option>
+                                 <option value='Saturn'>Saturn</option>
+                                 <option value='Smart'>Smart</option>
+                                 <option value='Subaru'>Subaru</option>
+                                 <option value='Susuki'>Suzuki</option>
+                                 <option value='Tesla'>Tesla</option>
+                                 <option value='Toyota'>Toyota</option>
+                                 <option value='Volkswagen'>Volkswagen</option>
+                                 <option value='Volvo'>Volvo</option>
                               </select>
                               <div className="form-control-message form-control-message--error">
                                  <p>{errors?.car_brand}</p>
@@ -280,11 +390,16 @@ const AddFleet = () => {
                                  name="model"
                                  onChange={handleChange}
                                  value={formData.model}
+                                 disabled={!formData.car_brand}
                                  className="form-select goform-select goform-select-white" aria-label="star rating select"
+                                 // change color to gray if car brand is empty and cursor to not-allowed
+                                 style={{ cursor: formData.car_brand ? 'pointer' : 'not-allowed', color: formData.car_brand ? 'black' : 'gray' }}
                               >
+                                 {/** value from  car models*/}
                                  <option value="" >-- Select Model --</option>
-                                 <option value='1 Series'>1 Series</option>
-                                 <option value='2 Series'>2 Series</option>
+                                 {filteredCarModel?.map((model, index) => (
+                                    <option key={index} value={model?.Model}>{model?.Model}</option>
+                                 ))}
                               </select>
                               <div className="form-control-message form-control-message--error">
                                  <p>{errors?.model}</p>
@@ -298,11 +413,14 @@ const AddFleet = () => {
                                  name="edition"
                                  onChange={handleChange}
                                  value={formData.edition}
+                                 disabled={!formData.car_brand}
                                  className="form-select goform-select goform-select-white" aria-label="star rating select"
+                                 style={{ cursor: formData.car_brand ? 'pointer' : 'not-allowed', color: formData.car_brand ? 'black' : 'gray' }}
                               >
                                  <option value="" >-- Select Edition --</option>
-                                 <option value='1 1 6i 5dr'>1 1 6i 5dr</option>
-                                 <option value='1 1 5i 5dr'>1 1 5i 5dr</option>
+                                 {carModel?.map((model, index) => (
+                                    <option key={index} value={model?.Year}>{model?.Year}</option>
+                                 ))}
                               </select>
                               <div className="form-control-message form-control-message--error">
                                  <p>{errors?.edition}</p>
@@ -387,7 +505,11 @@ const AddFleet = () => {
                      <div className="admin-partner__photos">
                         <div>
                            <div className="admin-partner__photos-header">
-                              <div className="admin-partner__photos-header-title"></div>
+                              <div className="admin-partner__photos-header-title">
+                                 <div className="form-control-message form-control-message--error">
+                                    <p>{errors?.car_photos}</p>
+                                 </div>
+                              </div>
                               <div className="admin-partner__photos-header-buttons">
                                  <button
                                     type="button"

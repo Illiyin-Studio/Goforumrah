@@ -9,6 +9,7 @@ import { RFHDate, RFHInput, RFHSelect } from '@/components/forms/fields'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/router'
 import LoadingOverlay from '@/components/loadingOverlay/index'
+import { UseCurrencyConverter } from '@/components/convertCurrency'
 import StripePaymentElements from './stripe'
 import { Stripe, loadStripe } from '@stripe/stripe-js'
 
@@ -45,9 +46,9 @@ const BookingPayment = (props: IProps) => {
   const { data, bookingDetailData, resolvedUrl } = props  
   // Convert the array to an object using destructuring
   const objData = data[0] || []; // Default to an empty array if data is falsy
-  const price = objData?.price;
+  const price = objData?.total_price;
   const idCarBooking = objData?.id_car_booking;
-  console.log("data BookingPayment index : ", objData)
+  // console.log("data BookingPayment index : ", objData)
 
   const [dataPaymentUser, setDataPaymentUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -433,13 +434,14 @@ const FooterSection = (props) => {
   const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'customer'
   const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'customer')
 
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
   return (
     <div className="booking-hotel__card">
       <div className="booking-hotel__footer">
         <div className="booking-hotel__footer-total">
           <p>Total :</p>
           <div className="booking-hotel__footer-price">
-            <h5>$ {objDataCarBooking?.total_price}</h5>
+            <h5>{currencySymbol} {changePrice(String( objDataCarBooking?.total_price))}</h5>
             <a href="#" className="booking-hotel__footer-details">See pricing details</a>
           </div>
         </div>        

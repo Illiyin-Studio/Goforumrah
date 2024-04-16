@@ -14,6 +14,7 @@ import countryLabels from 'react-phone-number-input/locale/en.json'
 import PhoneInput from 'react-phone-number-input/input'
 import { getSession, useSession } from "next-auth/react"
 import moment from 'moment'
+import { UseCurrencyConverter } from '@/components/convertCurrency'
 
 interface IProps {
   handleNextStep?: () => void
@@ -358,7 +359,7 @@ const BannerSection = () => {
     description: 'In response to Coronavirus (COVID-19), additional safety and sanitation measures are in effect at this property.',
     icon: Icons.FaceMask,
     linkText: 'Learn More',
-    linkURL: '#'
+    linkURL: 'https://www.who.int/health-topics/coronavirus#tab=tab_1'
   }
 
   return (
@@ -680,13 +681,14 @@ const FooterSection = (props: IProps & AggreementCheckedProps & handleSubmitProp
 
   const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'customer'
   const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'customer')
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
   return (
     <div className="booking-hotel__card">
       <div className="booking-hotel__footer">
         <div className="booking-hotel__footer-total">
           <p>Total :</p>
           <div className="booking-hotel__footer-price">
-            <h5>$ {props.data.hotel_layout.price}</h5>
+            <h5>{currencySymbol} {changePrice(props.data.hotel_layout.price)}</h5>
             <a href="#" className="booking-hotel__footer-details">See pricing details</a>
           </div>
         </div>

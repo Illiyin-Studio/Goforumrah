@@ -66,10 +66,12 @@ export default function Property({ propertyHotel }) {
             <div className="admin-latest-business__top-header-wrapper">
               <h4 className="admin-latest-business__top-header-title">Room</h4>
             </div>
-            <button type="button" className="btn btn-sm btn-outline-success">
-              <SVGIcon src={Icons.Plus} width={20} height={20} />
-              Add new room
-            </button>
+            <Link href={'/business/hotel/room/add'}>
+              <button type="button" className="btn btn-sm btn-outline-success">
+               <SVGIcon src={Icons.Plus} width={20} height={20} />
+               Add new room
+             </button>
+            </Link>
           </div>
           <div className="admin-property-business__wrapper">
             {Object.keys(hotelData).map((roomType, index) => (

@@ -17,7 +17,6 @@ interface carTransferCardProps {
 
 const carTransferCard = (props: carTransferCardProps) => {
   const { image, name, location, price, linkURL, seats, transmission, fuelType } = props
-
   return (
     <div className="search-transfer__car">
       <img className="search-transfer__car-image" src={image} alt={name} width={192} height={152} />

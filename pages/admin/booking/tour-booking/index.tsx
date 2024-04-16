@@ -24,6 +24,7 @@ export default function PartnerHotel() {
   const [displayFilter, setDisplayFilter] = useState("This Year");
 
   const [loading, setLoading] = useState(true);
+  const [TourToDelete, setTourToDelete] = useState(null);
 
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState({});
@@ -95,8 +96,8 @@ export default function PartnerHotel() {
           ),
         ]);
 
-      // console.log(`dataAll: `, dataAll.data.data)
-      // console.log(`dataOnGoing: `, dataOnGoing.data.data)
+      console.log(`dataAll: `, dataAll.data.data)
+      console.log(`dataOnGoing: `, dataOnGoing.data.data)
 
       const updatedTabs = {
         "All": dataAll.data.data,
@@ -136,6 +137,14 @@ export default function PartnerHotel() {
   };
 
 
+  //Handle for delete
+  const openPopupDelete = (idBooking) => {
+    setTourToDelete(idBooking);
+  };
+
+  const onActionDelete = () => {
+    fetchData(currentPage)
+  }
 
   // Handle for filter
   const handleFilter = (value) => {
@@ -238,8 +247,7 @@ export default function PartnerHotel() {
                 </div>
               </div>
               <div className="admin-partner__content">
-                <div className="table-responsive w-100">
-                  <table className="admin-partner__table w-100">
+                  <table className="admin-partner__table">
                     <thead>
                       <tr className="admin-partner__table-list">
                         <th>No.</th>
@@ -279,11 +287,15 @@ export default function PartnerHotel() {
                             {...tourItem}
                             no={startIndex + index + 1}
                             key={index}
+                            idBookingTodelete={TourToDelete}
+                            openPopupDelete={openPopupDelete}
+                            fetchDataAgain={fetchData}
+                            onActionDelete={onActionDelete}
                           />
                         ))}
                     </tbody>
                   </table>
-                </div>
+                
 
                 <div className="admin-booking-tour__pagination">
                   {!loading &&
@@ -443,9 +455,13 @@ interface PartnerListProps {
   total_day: string;
   type_plan: string;
   start_date: string;
+  created_at:string;
   status: number;
   linkURL: string;
   no: number;
+  idBookingTodelete: number;
+  openPopupDelete: (id: string) => void;
+  onActionDelete: () => void
 }
 const PartnerList = (props: PartnerListProps) => {
   const {
@@ -456,11 +472,36 @@ const PartnerList = (props: PartnerListProps) => {
     total_day,
     type_plan,
     start_date,
+    created_at,
     status,
     no,
     linkURL,
+    idBookingTodelete,
+    openPopupDelete,
+    onActionDelete
   } = props;
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false);
+
+  const handleSubmitDelete = async () => {
+      try {
+        const payloadDelete = {
+          id_tour_booking: idBookingTodelete,
+          soft_delete: 1
+        }
+
+        console.log('payload delete', payloadDelete);
+
+        const {status, data, ok, error} = await callAPI('/tour-package/booking', 'POST', payloadDelete, true)
+
+        if (ok) {
+          console.log('Succes delete', data);
+          onActionDelete()
+        }
+
+      } catch (error) {
+        console.log('Error delete', error);
+      }
+  }
 
   return (
     <tr className="admin-partner__table-list">
@@ -487,8 +528,8 @@ const PartnerList = (props: PartnerListProps) => {
       <td>
         <div className="admin-partner__table-list--icon">
           <SVGIcon src={Icons.Calendar} width={20} height={20} className="" />
-          {moment(start_date).isValid()
-            ? moment(start_date).format("DD/MM/YY")
+          {moment(created_at).isValid()
+            ? moment(created_at).format("DD/MM/YY")
             : "-"}
         </div>
       </td>
@@ -509,7 +550,7 @@ const PartnerList = (props: PartnerListProps) => {
           </div>
         )}
         {status === 3 && (
-          <div className="admin-partner__table-status admin-partner__table-status--canceled">
+          <div className="admin-partner__table-status admin-partner__table-status--waiting">
             Rejected
           </div>
         )}
@@ -525,7 +566,7 @@ const PartnerList = (props: PartnerListProps) => {
         )}
       </td>
       <td>
-        <div className="custom-dropdown">
+      <div className="custom-dropdown">
           <div
             onClick={() => setShowActionDropdown(true)}
             className="custom-dropdown-toggle admin-partner__table-dropdown"
@@ -536,31 +577,66 @@ const PartnerList = (props: PartnerListProps) => {
             show={showActionDropdown}
             setShow={setShowActionDropdown}
             className="admin-partner__header-dropdown-menu"
-            style={{ marginTop: 8, marginLeft: -80, width: 180 }}
+            style={{ marginTop: 8, marginLeft: -110, width: 155 }}
           >
             <div className="custom-dropdown-menu__options">
               <Link
-                href="#"
+                href={`/admin/booking/tour-booking/detail/?id=${id_tour_booking}`}
                 className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
               >
-                View Details
+                <div className="admin-partner__dropdown-menu-option-details">
+                  <SVGIcon
+                    src={Icons.Eye}
+                    width={20}
+                    height={20}
+                    className=""
+                  />
+                  <p>See Details</p>
+                </div>
               </Link>
               <Link
                 href="#"
                 className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+                data-bs-toggle="modal"
+                data-bs-target="#deleteModal"
+                onClick={() => openPopupDelete(id_tour_booking)}
               >
-                Edit
-              </Link>
-              <Link
-                href="#"
-                className="admin-partner__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
-              >
-                Delete
+                <div className="admin-partner__dropdown-menu-option-delete">
+                  <SVGIcon
+                    src={Icons.Trash}
+                    width={20}
+                    height={20}
+                    className=""
+                  />
+                  <p>Delete</p>
+                </div>
               </Link>
             </div>
           </DropdownMenu>
         </div>
       </td>
+      
+       {/* Modal PopupDelete */}
+       <div className="modal fade" id="deleteModal" tabIndex={-1} aria-labelledby="deleteModalLabel" aria-hidden="true">
+          <div className="modal-dialog cancelation__modal">
+            <div className="modal-content cancelation__modal-body">
+              <div className="cancelation__modal-content">
+                <div className="cancelation__modal-image">
+                  <SVGIcon src={Icons.CircleCancel} width={48} height={48} />
+                </div>
+                <div className="cancelation__modal-text">
+                  <h3>Delete Tour Booking</h3>
+                  <p className="cancelation__modal-desc">Deleted booking cannot be returned, do you really want to delete it ?</p>
+                </div>
+              </div>
+              <div className="cancelation__modal-footer">
+                <button data-bs-dismiss="modal" className="btn btn-lg btn-outline-secondary cancelation__modal-button">Cancel</button>
+                <button data-bs-dismiss="modal" className="btn btn-lg goform-button--fill-red cancelation__modal-button" onClick={handleSubmitDelete}>Confirm Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        {/* End Modal PopupDelete */}
     </tr>
   );
 };

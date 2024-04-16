@@ -107,7 +107,7 @@ const BannerSection = (props: { service: AgentServices }) => {
       description: 'Get the advice you need. Check the latest COVID-19 restrictions before you travel.',
       icon: Icons.FaceMask,
       linkText: 'Learn More',
-      linkURL: '#'
+      linkURL: 'https://www.who.int/health-topics/coronavirus#tab=tab_1'
     },
     [AgentServices.Flights]: {
       title: 'Select your preferred seat.',

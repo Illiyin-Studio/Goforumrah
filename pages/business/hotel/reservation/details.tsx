@@ -43,7 +43,7 @@ const ReservationDetails = ({ propertyHotel }) => {
   // Check if idBooking is available
   useEffect(() => {
     if (!idBooking) {
-      router.back(); 
+      router.back();
     }
   }, [idBooking]);
 
@@ -152,14 +152,14 @@ const ReservationDetails = ({ propertyHotel }) => {
   const formatStayDuration = (checkin, checkout) => {
     const checkinDate = new Date(checkin);
     const checkoutDate = new Date(checkout);
-  
+
     const nights = Math.ceil((checkoutDate.getTime() - checkinDate.getTime()) / (1000 * 60 * 60 * 24));
-  
+
     const isCheckoutAfterNoon = checkoutDate.getHours() >= 12;
     const isCheckinBeforeNoon = checkinDate.getHours() < 12;
-  
+
     const days = nights + (isCheckinBeforeNoon ? 1 : 0);
-  
+
     if (days === 1 && isCheckoutAfterNoon) {
       return '1 day 1 night';
     } else if (days === 1 && !isCheckoutAfterNoon) {
@@ -169,7 +169,7 @@ const ReservationDetails = ({ propertyHotel }) => {
     } else {
       return `${days} days ${nights} nights`;
     }
-  };  
+  };
 
   // console.log("statusReservation : ", statusReservation);
 
@@ -222,11 +222,11 @@ const ReservationDetails = ({ propertyHotel }) => {
                       <p className="admin-reservation__title-content">Guest name</p>
                       <div className="admin-reservation__profile-content">
                         <div className="admin-reservation__profile-person">
-                          <BlurPlaceholderImage className="manage-review__modal-desc-image" src={Images.Placeholder} alt="Review Image" width={40} height={40} />
+                          <BlurPlaceholderImage className="manage-review__modal-desc-image" src={data?.profile_photo || Images.Placeholder} alt="Review Image" width={40} height={40} />
                           <h4 className="admin-reservation__title-content--bold">{data?.guest_fullname}</h4>
                         </div>
                         <div className="admin-reservation__profile-region">
-                          <SVGIcon src={Icons.countryFlagIndonesia} width={20} height={20} />
+                          {/* <SVGIcon src={Icons.countryFlagIndonesia} width={20} height={20} /> */}
                           <p className="admin-reservation__caption-content--black">{data?.country}</p>
                         </div>
                       </div>
@@ -301,7 +301,7 @@ const ReservationDetails = ({ propertyHotel }) => {
                         <div className="admin-reservation__title-content">Preffered language</div>
                         <div className="admin-reservation__info-content">
                           <SVGIcon src={Icons.Globe} width={20} height={20} />
-                          <p className="admin-reservation__title-semibold">{data?.languages}</p>
+                          <p className="admin-reservation__title-semibold">{data?.languages ?? 'English'}</p>
                         </div>
                       </div>
                       <div className="admin-reservation__content-card">
@@ -338,12 +338,17 @@ const ReservationDetails = ({ propertyHotel }) => {
                     <div className="admin-reservation__info-title">
                       <p className="admin-reservation__title-semibold">Additional information</p>
                     </div>
-                    <div className="admin-reservation__info-content">
+                    <div className="admin-reservation__info-content--information">
                       {data?.special_request?.length === 0 ? (
                         <span>There are no special requests from customer</span>
                       ) : (
                         <>
-                          {data?.special_request.map((item, index) => (<span key={index}>{item.name}, </span>))}
+                          {data?.special_request.map((item, index) => (
+                            <p key={index} className='admin-reservation__info-content--paragraph'>
+                              <SVGIcon src={Icons.CheckRoundedGreen} width={20} height={20} />
+                              {item.guest_request},
+                            </p>
+                          ))}
                         </>
                       )}
                     </div>
@@ -363,8 +368,17 @@ const ReservationDetails = ({ propertyHotel }) => {
                     {statusReservation === 'Check-In' ? null : <div className="separator"></div>}
                     <div className={`admin-reservation__form-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null}`}>
                       <p className="admin-reservation__title-bold">Payment</p>
-                      <button type="button" className={`btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Mark credit card as invalid</button>
-                      <button type="button" className={`btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>View credit card details</button>
+                      {/* <button type="button" className={`btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>Mark credit card as invalid</button>
+                      <button type="button" className={`btn btn-md btn-outline-success admin-reservation__button-reservation ${statusReservation === 'Check-In' || statusReservation === 'Check-Out' ? 'd-none' : null} ${statusReservation === 'No-Show' ? 'admin-reservation__button-reservation--disabled' : null}`} disabled={statusReservation === 'No-Show'}>View credit card details</button> */}
+
+                      <div className='goform-tips--mini goform-tips__properties admin-reservation__form-right justify-content-start' style={{ height: '5rem' }}>
+                        <div className='goform-tips__icon goform-tips__icon-property'>
+                          <SVGIcon src={Icons.CheckRoundedGreen} width={24} height={24} />
+                        </div>
+                        <div className="goform-tips__text">
+                          <p className='admin-reservation__caption-title fw-semibold'>Payed by <span className='fw-bold'>stripe</span></p>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>

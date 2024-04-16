@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useRef } from 'react'
 import Link from 'next/link'
 import { Icons, Images, Services } from '@/types/enums'
 import { BlurPlaceholderImage } from '@/components/elements/images'
@@ -9,6 +9,9 @@ import Navbar from '@/components/layout/navbar'
 import Footer from '@/components/layout/footer'
 import ArticleCard from '@/components/cards/articleCard'
 import headerCoverCareer from '@/assets/images/hero_career_cover.png'
+import { jsPDF } from "jspdf";
+import html2canvas from 'html2canvas';
+import { useRouter } from 'next/router'
 
 
 const Career = () => {
@@ -29,14 +32,57 @@ const Career = () => {
 }
 
 const PrivacyPolicy = () => {
+  const PrivacyPolicyRef = useRef(null);
+  const router = useRouter();
+
+  const handleSavePrint = async () => {
+    const componentRef = PrivacyPolicyRef.current;
+
+    if (!componentRef) {
+      console.error('Cannot find the component reference');
+      return;
+    }
+
+    componentRef.style.display = 'block';
+    componentRef.style.opacity = '1';
+    componentRef.style.pointerEvents = 'visible';
+    componentRef.querySelector('.btn-success').style.display = 'none';
+    componentRef.style.padding = '50px 50px 50px 50px';
+    // change the font size of privacy__explanation to 0.8rem
+    componentRef.querySelector('.privacy__explanation').style.fontSize = '0.8rem';
+    // change the font size of privacy__box paragraph and h4 to 0.9rem
+    componentRef.querySelectorAll('.privacy__box p').forEach(p => p.style.fontSize = '0.6rem');
+    componentRef.querySelectorAll('.privacy__box h4').forEach(h4 => h4.style.fontSize = '1rem');
+    // change padding of privacy__box to 0.8rem 0
+    componentRef.querySelectorAll('.privacy__box').forEach(box => box.style.padding = '0.8rem 0');
+
+    try {
+      await new Promise(resolve => setTimeout(resolve, 100));
+
+      const canvas = await html2canvas(componentRef);
+      const imgData = canvas.toDataURL('image/png');
+
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const imgProps = pdf.getImageProperties(imgData);
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+      pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+      pdf.save('CookieConsent - goforumrah.com.pdf');
+
+      router.reload();
+    } catch (error) {
+      console.error('Error generating PDF:', error.message);
+    }
+  };
+
   return (
-    <div className='privacy'>
+    <div className='privacy' ref={PrivacyPolicyRef}>
       <div className='privacy__header'>
         <div className='privacy__header-text'>
           <h1>Privacy Statement</h1>
           <span>December 18, 2022 06:00 AM</span>
         </div>
-        <button type='button' className='btn btn-success'>Print / Save</button>
+        <button type='button' className='btn btn-success' onClick={handleSavePrint}>Print / Save</button>
       </div>
       <p className='privacy__explanation'>
         First things first – your privacy is important to us. That might be the kind of thing all these notices say, but we mean it. You place your trust in us by using Goforumrah.com services and we value that trust. That means we’re committed to protecting and safeguarding your personal data. We act in our customers’ best interest and we are transparent about the processing of your personal data.

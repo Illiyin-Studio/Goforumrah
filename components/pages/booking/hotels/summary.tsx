@@ -3,6 +3,7 @@ import { Icons, Images } from '@/types/enums'
 import SVGIcon from '@/components/elements/icons'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import { HotelPassenger } from '@/types/types';
+import { UseCurrencyConverter } from "@/components/convertCurrency"
 
 interface HotelBookingSummaryProps {
   data: any;
@@ -10,7 +11,7 @@ interface HotelBookingSummaryProps {
 
 const HotelBookingSummary = (props: HotelBookingSummaryProps) => {
   const { data } = props;
-  console.log("HotelBookingSummary : ",data);
+  console.log("HotelBookingSummary : ", data);
   const [passenger, setPassenger] = useState(null)
   useEffect(() => {
     if (passenger) return
@@ -20,7 +21,7 @@ const HotelBookingSummary = (props: HotelBookingSummaryProps) => {
     setPassenger(initialPassenger)
   }, [])
 
-  // console.log("passenger : ", passenger);
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
 
   return (
     <div className="booking-hotel__summary">
@@ -88,7 +89,7 @@ const HotelBookingSummary = (props: HotelBookingSummaryProps) => {
       <div className="booking-hotel__summary-total">
         <div className="booking-hotel__summary-total-title">Total</div>
         <div className="booking-hotel__summary-total-price">
-          <div className="booking-hotel__summary-total-price--text">$ {data?.hotel_layout?.price}</div>
+          <div className="booking-hotel__summary-total-price--text">{currencySymbol} {changePrice(data?.hotel_layout?.price)}</div>
           <a href="#" className="booking-hotel__summary-total-price--link">See pricing details</a>
         </div>
       </div>

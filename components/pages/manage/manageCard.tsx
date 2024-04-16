@@ -19,6 +19,7 @@ interface ManageCardProps {
     date?: string,
     time?: string,
     people?: string,
+    ticket?: string,
     vehicle?: string,
     duration?: string,
   },
@@ -61,6 +62,14 @@ const ManageCard = (props: ManageCardProps) => {
                 <p>Book Transfer</p>
               </>
             )}
+            {type === Services.TourPackage && (
+              <>
+                <div className="manage__card-header-type--icon">
+                  <SVGIcon src={Icons.SunHorizon} width={20} height={20} />
+                </div>
+                <p>Tour Package</p>
+              </>
+            )}
           </div>
           <p className="manage__card-header-order">Order ID : {orderId}</p>
         </div>
@@ -88,7 +97,12 @@ const ManageCard = (props: ManageCardProps) => {
               <h5 className="manage__card-title-name">{name.name}</h5>
             </>
           )}
+          {type === Services.TourPackage && (
+            <>
+              <h5 className="manage__card-title-name">{name.name}</h5>
+            </>
 
+          )}
           {status === 'check-in' || status === 'Check In' && (
             <div className="manage__card-status manage__card-status--checkin">Check-in</div>
           )}
@@ -98,7 +112,7 @@ const ManageCard = (props: ManageCardProps) => {
           {status === 'confirm' || status === 'Confirmed' && (
             <div className="manage__card-status manage__card-status--confirm">Confirmed</div>
           )}
-          {status === 'completed' && (
+          {status === 'completed'  || status === 'Completed' && (
             <div className="manage__card-status manage__card-status--checkin">Completed</div>
           )}
           {status === 'Cancelled' && (
@@ -107,7 +121,7 @@ const ManageCard = (props: ManageCardProps) => {
           {status === 'Payment Needed' && (
             <div className="manage__card-status manage__card-status--confirm">Payment Needed</div>
           )}
-          {!['check-in', 'Check In', 'check-out', 'Check Out', 'confirm', 'Confirmed', 'completed', 'Cancelled', 'Payment Needed'].includes(status) && (
+          {!['Completed','check-in', 'Check In', 'check-out', 'Check Out', 'confirm', 'Confirmed', 'completed', 'Cancelled', 'Payment Needed'].includes(status) && (
             <div className="manage__card-status manage__card-status--warning">{status}</div>
           )}
         </div>
@@ -171,6 +185,28 @@ const ManageCard = (props: ManageCardProps) => {
                   <div className="manage__card-desc-item">
                     <SVGIcon src={Icons.Car} width={20} height={20} />
                     <p>{desc.vehicle}</p>
+                  </div>
+                  <div className="manage__card-desc-item">
+                    <SVGIcon src={Icons.Sun} width={20} height={20} />
+                    <p>{desc.duration}</p>
+                  </div>
+                </div>
+              </>
+            )}
+            {type === Services.TourPackage && (
+              <>
+                <div className="manage__card-desc-location">
+                <SVGIcon className="manage__card-desc-location--icon" src={Icons.MapPinOutline} width={24} height={24} />
+                  <p>{location}</p>
+                </div>
+                <div className="manage__card-desc-detail">
+                  <div className="manage__card-desc-item">
+                    <SVGIcon src={Icons.Calendar} width={20} height={20} />
+                    <p>{desc.date}</p>
+                  </div>
+                  <div className="manage__card-desc-item">
+                    <SVGIcon src={Icons.User} width={20} height={20} />
+                    <p>{desc.ticket}</p>
                   </div>
                   <div className="manage__card-desc-item">
                     <SVGIcon src={Icons.Sun} width={20} height={20} />

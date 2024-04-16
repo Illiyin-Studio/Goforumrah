@@ -371,15 +371,25 @@ const SidebarOffcanvas = ({ carAllocationFleetID, formattedDate, fetchCarAllocat
     event.preventDefault();
     try {
       console.log("formData : ", formData);
-      const { status, data, ok, error } = await callAPI('/car-business-allocation/store', 'POST', formData, true);
-      console.log(status, data, ok, error);
-      if (ok) {
-        console.log("Success API handle submit admin partner car allocation store ", status, data, ok, error);
-        // Call onActionForm to refetch carFleetData data and scroll to the top
+      const { status: allocationStatus, data: allocationData, ok: allocationOk, error: allocationError } = await callAPI('/car-business-allocation/store', 'POST', formData, true);
+      console.log(allocationStatus, allocationData, allocationOk, allocationError);
+      
+      if (allocationOk) {
+        console.log("Success API handle submit admin partner car allocation store ", allocationStatus, allocationData, allocationOk, allocationError);
+
         fetchCarAllocation();
+        
+        const { status: pricingStatus, data: pricingData, ok: pricingOk, error: pricingError } = await callAPI('/car-business/set-pricing', 'POST', formData, true);
+        
+        if (pricingOk) {
+          console.log("Success API handle submit set pricing", pricingStatus, pricingData, pricingOk, pricingError);
+        } else {
+          console.log("Fail to handle submit post API set pricing", pricingStatus, pricingData, pricingOk, pricingError);
+        }
       } else {
-        console.log("Fail to handle submit post API admin partner car allocation store   ", status, data, ok, error);
+        console.log("Fail to handle submit post API admin partner car allocation store", allocationStatus, allocationData, allocationOk, allocationError);
       }
+      
       // Reset formData
       setFormData({
         "id_car_business_fleet": null,

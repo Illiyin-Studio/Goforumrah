@@ -35,7 +35,7 @@ const AgentNavbar = (props: IProps) => {
   return (
     <nav className={`navbar navbar-expand-lg`}>
       <div className="container container--navbar">
-        <Link className="navbar-brand" href="/">
+        <Link className="navbar-brand" href="/agent">
           <Image src={logoText} alt="GoForUmrah" height={26} />
         </Link>
 
@@ -64,7 +64,7 @@ const AgentNavbar = (props: IProps) => {
               <span>Report</span>
               <div className="navbar__agent-link--dots"></div>
             </Link>
-            <Link href={'#'} className={`navbar__agent-link ${pathname === '/help' ? 'active' : ''}`}>
+            <Link href={'/agent/help'} className={`navbar__agent-link ${pathname === '/help' ? 'active' : ''}`}>
               <span>Help</span>
               <div className="navbar__agent-link--dots"></div>
             </Link>
@@ -78,12 +78,12 @@ const AgentNavbar = (props: IProps) => {
                 <SVGIcon src={Icons.User} className="navbar__user-icon" height={20} width={20} />
               </div>
               <DropdownMenu show={showRatingDropdown} setShow={setShowRatingDropdown} className="navbar__dropdown agent" style={{ marginTop: 32, width: 396 }}>
-                <Link href="/user" className="navbar__dropdown-menu-link">
+                <Link href="/agent/account-setting" className="navbar__dropdown-menu-link">
                   <SVGIcon src={Icons.Globe} width={20} height={20} />
                   <p>General</p>
                   <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="navbar__dropdown-menu-link--arrow" />
                 </Link>
-                <Link href="/user/review" className="navbar__dropdown-menu-link">
+                <Link href="/agent/account-setting" className="navbar__dropdown-menu-link">
                   <SVGIcon src={Icons.Bell} width={20} height={20} />
                   <p>Notification</p>
                   <SVGIcon src={Icons.ArrowRight} width={16} height={16} className="navbar__dropdown-menu-link--arrow" />

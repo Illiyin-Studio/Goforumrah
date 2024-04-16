@@ -74,6 +74,10 @@ const BookingConfirmation = (props: IProps) => {
     stars.push(<SVGIcon key={i} src={Icons.Star} width={24} height={24} color={starColor} />);
   }
 
+  const countGuest = (adultCount, childrenCount) => {
+    return adultCount + childrenCount;
+  }
+
   const formatStayDuration = (checkin, checkout) => {
     const checkinDate = new Date(checkin);
     const checkoutDate = new Date(checkout);
@@ -446,7 +450,11 @@ const BookingConfirmation = (props: IProps) => {
                   <div className="booking-hotel__confirmation-content__details-dot"></div>
                   <div className="booking-hotel__confirmation-content__details-row">
                     <SVGIcon src={Icons.Users} width={20} height={20} />
-                    <p>{data?.data?.hotel_layout?.guest_count} people</p>
+                    <p>
+                      {countGuest(data?.data?.adult_count, data?.data?.children_count)} people ( {data?.data?.adult_count} Adult {data?.data?.children_count > 0 && (
+                        <span>& {data?.data?.children_count} Children</span>
+                      )})
+                      </p>
                   </div>
                 </div>
                 <div className="booking-hotel__confirmation-content__details-schedule">

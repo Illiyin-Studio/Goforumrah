@@ -19,6 +19,9 @@ import { callAPI } from '@/lib/axiosHelper'
 import { Range } from 'react-date-range'
 import LoadingOverlay from '@/components/loadingOverlay'
 
+import Currency from "currencies.json"
+import { UseCurrencyConverter } from "@/components/convertCurrency"
+
 interface Filters {
   price_range?: [number, number]
   sort_by?: number
@@ -127,18 +130,40 @@ const SearchBookTransfer = () => {
     setLoading(false)
   }
 
+  const handleDateChange = (date) => {
+    setCheckInDate(moment(date.startDate).format('YYYY-MM-DD'))
+    setCheckOutDate(moment(date.endDate).format('YYYY-MM-DD'))
+  };
+
   useEffect(() => {
     loadBookTransfer(currentPage)
   }, [pickup, dropoff, filters, sortBy, currentPage, totalPages])
 
+  //if checkin date and checkout date inside modified data become null then call loadBookTransfer
+  useEffect(() => {
+    if (data.length > 0) {
+      if (data[0].checkInDate === null || data[0].checkOutDate === null) {
+        loadBookTransfer(currentPage)
+      }
+    }
+  }, [data])
+
   console.log("setData fetched Car : ", data)
+
+  const { changePrice, currencySymbol } = UseCurrencyConverter();
 
   return (
     <main className="search-transfer">
       <div className="search-transfer__header-form">
         <div className="container">
           <BookTransferBreadCrumb />
-          <BookTransferSearchBar useVariant={true} pickupSearch={pickup} dropOffSearch={dropoff} onSearchChange={() => loadBookTransfer(currentPage)} />
+          <BookTransferSearchBar
+            useVariant={true}
+            pickupSearch={pickup}
+            dropOffSearch={dropoff}
+            onSearchChange={() => loadBookTransfer(currentPage)}
+            onDateChange={handleDateChange}
+          />
           {/* <CarSearchBar /> */}
         </div>
       </div>
@@ -195,8 +220,8 @@ const SearchBookTransfer = () => {
               {loading ? (
                 <LoadingOverlay />
               ) : data && data.length ? (
-                data.map(({ id_car_business_fleet, car_brand, edition, address_line, price, quantity, transmission, fuel_type, checkInDate, checkOutDate, pickupTime, dropOffTime, car_photo_thumbnail, spec_name, spec_total }, index) => (
-                  <CarTransferCard key={index} image={car_photo_thumbnail || carListImage.src} name={`${car_brand} ${edition}`} location={address_line} price={`$${price}`} linkURL={`/car/detail?id=${id_car_business_fleet}&checkin=${checkInDate} ${pickupTime}&checkout=${checkOutDate} ${dropOffTime}`}
+                data.map(({ id_car_business_fleet, car_brand, edition, model, address_line, price, quantity, transmission, fuel_type, checkInDate, checkOutDate, pickupTime, dropOffTime, car_photo_thumbnail, spec_name, spec_total }, index) => (
+                  <CarTransferCard key={index} image={car_photo_thumbnail || carListImage.src} name={`${car_brand} ${model} ${edition}`} location={address_line} price={`${currencySymbol}${changePrice(price)}`} linkURL={`/car/detail?id=${id_car_business_fleet}&checkin=${checkInDate} ${pickupTime}&checkout=${checkOutDate} ${dropOffTime}`}
                     seats={quantity} transmission={transmission} fuelType={fuel_type} />
                 ))
               ) : (
@@ -300,7 +325,7 @@ const Sidebar = ({ filters, price, dropOff, checkInDate, checkOutDate }: {
   filters: {
     supplier: {
       values: string[]
-      onChange: (values: string[]) => void 
+      onChange: (values: string[]) => void
     }
     passenger: {
       options: { id: number, display: string }[]

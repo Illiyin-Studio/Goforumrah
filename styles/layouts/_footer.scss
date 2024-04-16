@@ -56,9 +56,9 @@
   }
 
   .footer-content-middle {
-    @include flex(row, flex-end, space-between);
+    @include flex(row, flex-start, space-between);
     gap: toRem(48);
-    margin-top: toRem(72);
+    margin-top: toRem(32);
 
     @include media-breakpoint-down(md){
       order: 1;
@@ -82,6 +82,7 @@
   .socials {
     @include flex(row, center);
     gap: toRem(24);
+    margin-top: 1.5rem;
 
     & > a {
       @include flex(row, center, center);
@@ -100,9 +101,9 @@
   }
 
   .footer-content-bottom {
-    @include flex(row, center);
+    @include flex(row, center, center);
     gap: toRem(48);
-    margin-top: toRem(40);
+    margin-top: toRem(72);
 
     > a {
       font-weight: $font-weight-base;

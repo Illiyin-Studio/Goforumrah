@@ -2,13 +2,13 @@
   background: $neutral-light;
   padding-top: toRem(30);
 
-  &__wrapper{
+  .agent-dashboard__wrapper{
     display: flex;
     flex-direction: column;
     gap: toRem(24);
   }
 
-  &__summary{
+  .agent-dashboard__summary{
     display: grid;
     gap: toRem(16);
     grid-template-columns: repeat(3, 1fr);
@@ -19,7 +19,7 @@
           grid-template-columns: repeat(1, 1fr);
       }
   }
-  &__summary-box{
+  .agent-dashboard__summary-box{
     display: flex;
     flex-direction: column;
     padding: toRem(16);
@@ -27,26 +27,26 @@
     background: $white;
     border-radius: toRem(12);
   }
-  &__summary-row{
+  .agent-dashboard__summary-row{
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: toRem(20);
   }
-  &__summary-header-text{
+  .agent-dashboard__summary-header-text{
     font-size: $font-size-base;
     font-weight: $font-weight-base;
     color: $neutral-subtle;
   }
-  &__summary-header-icon{
+  .agent-dashboard__summary-header-icon{
     color: $green-01;
   }
-  &__summary-content-value{
+  .agent-dashboard__summary-content-value{
     font-size: $font-size-xl;
     font-weight: $font-weight-bold;
     color: $neutral-primary;
   }
-  &__summary-content-recap{
+  .agent-dashboard__summary-content-recap{
     display: flex;
     align-items: center;
     gap: toRem(4);
@@ -60,8 +60,9 @@
     }
   }
 
-  &__content{
-    display: flex;
+  .agent-dashboard__content{
+    display: grid;
+    grid-template-columns: 1fr toRem(376);
     gap: toRem(24);
     margin-bottom: toRem(24);
 
@@ -72,13 +73,13 @@
     }
   }
 
-  &__content-split{
+  .agent-dashboard__content-split{
     display: flex;
     flex-direction: column;
     gap: toRem(24);
   }
 
-  &__overview{
+  .agent-dashboard__overview{
     display: flex;
     flex-direction: column;
     gap: toRem(24);
@@ -86,21 +87,25 @@
     background: $white;
     border-radius: toRem(12);  
     flex:  1 1 0;  
+    .agent-dashboard__overview-chartbox,
+    .agent-dashboard__overview-chart{
+      width: 100% !important;
+    }
   }
-  &__overview-header{
+  .agent-dashboard__overview-header{
     display: flex;
     justify-content: space-between;
     align-items: center;    
   }
-  &__overview-header-title{
+  .agent-dashboard__overview-header-title{
     color: $neutral-primary;
   }
 
-  &__overview-summary{
+  .agent-dashboard__overview-summary{
     display: flex;
     gap: toRem(16);    
   }
-  &__overview-summary__box{
+  .agent-dashboard__overview-summary__box{
     display: flex;
     flex-direction: column;
     padding: toRem(16);
@@ -109,26 +114,26 @@
     border: toRem(1) solid $neutral-separator;
     border-radius: toRem(12);
   }
-  &__overview-summary__box-content{
+  .agent-dashboard__overview-summary__box-content{
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: toRem(20);
   }
-  &__overview-summary__box-title{
+  .agent-dashboard__overview-summary__box-title{
     font-size: $font-size-base;
     font-weight: $font-weight-base;
     color: $neutral-subtle;
   }
-  &__overview-summary__box-icon{    
+  .agent-dashboard__overview-summary__box-icon{    
     color: $green-01;
   }
-  &__overview-summary__box-data{    
+  .agent-dashboard__overview-summary__box-data{    
     font-size: $font-size-xl;
     font-weight: $font-weight-bold;
     color: $neutral-primary;
   }
-  &__overview-summary__box-recap{
+  .agent-dashboard__overview-summary__box-recap{
     display: flex;
     gap: toRem(4);
     align-items: center;
@@ -141,20 +146,20 @@
       color: $danger-main;
     }
   }
-  &__overview-page__number{
+  .agent-dashboard__overview-page__number{
     display: flex;
     gap: toRem(12);
   }
-  &__overview-page__number-icon{
+  .agent-dashboard__overview-page__number-icon{
     color: $green-01;
   }
-  &__overview-page__number-text{
+  .agent-dashboard__overview-page__number-text{
     font-size: $font-size-xl;
     font-weight: $font-weight-bold;
     color: $neutral-primary;
   }
 
-  &__customer{
+  .agent-dashboard__customer{
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -163,7 +168,7 @@
     background: $white;
     border-radius: toRem(12);
   }
-  &__customer-header{
+  .agent-dashboard__customer-header{
     display: flex;    
     justify-content: space-between;
     align-items: center;
@@ -171,7 +176,7 @@
   width: 100%;
   }
 
-  &__book{
+  .agent-dashboard__book{
     display: flex;
     align-items: center;
     gap: toRem(32);
@@ -183,13 +188,13 @@
         gap: toRem(32);
       }
   }
-  &__book-legend{
+  .agent-dashboard__book-legend{
     display: flex;
     align-items: center;
     padding: toRem(12) 0;
     gap: toRem(12);
   }
-  &__book-legend-point{
+  .agent-dashboard__book-legend-point{
     width: toRem(12);
     height: toRem(12);
 
@@ -198,12 +203,12 @@
     &--tour{background-color: $raw-sienna;}
     &--flight{background-color: $carnelian;}
   }
-  &__book-legend-title{
+  .agent-dashboard__book-legend-title{
     font-size: $font-size-base;
     font-weight: $font-weight-semibold;
     color: $neutral-primary;
   }
-  &__book-legend-value{
+  .agent-dashboard__book-legend-value{
     display: flex;
     gap: toRem(12);
     font-size: $font-size-sm;
@@ -211,7 +216,7 @@
     color: $neutral-secondary;
   }
 
-  &__data{
+  .agent-dashboard__data{
     display: flex;
     flex-direction: column;
     padding: toRem(20);
@@ -222,11 +227,11 @@
         overflow: auto;
       }
   }
-  &__data-table{
+  .agent-dashboard__data-table{
     border: none;
     background: transparent;
   }
-  &__data-list{
+  .agent-dashboard__data-list{
     border-bottom: toRem(1) solid $neutral-separator;
 
     &>th{
@@ -242,10 +247,10 @@
       color: $neutral-primary;
     }
   }
-  &__data-list--center{
+  .agent-dashboard__data-list--center{
     text-align: center;
   }  
-  &__data-status{
+  .agent-dashboard__data-status{
     display: flex;
     align-items: center;
     justify-content: center;
@@ -260,8 +265,9 @@
     &--complete{background: $success-main;}
     &--unpaid{background: $warning-main;}
     &--canceled{background: $danger-main;}
+    &--ongoing{background: $info-main;}
   }
-  &__data-link{
+  .agent-dashboard__data-link{
     color: $green-01;
   }
 }
