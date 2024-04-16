@@ -689,6 +689,7 @@ const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
     speed: 500,
     slidesToShow: 1,
     slidesToScroll: 1,
+    autoplay: false,
   };
 
   const { changePrice, currencySymbol } = UseCurrencyConverter();
@@ -705,7 +706,7 @@ const HotelDetailsRoom = (props: HotelDetailsRoomProps) => {
                 {!!hotel_layout.hotel_layout_photo.length ? (
                   <Slider
                     {...settings}
-                    className="hotel-details__slider-wrapper"
+                    className={`hotel-details__slider-wrapper hotel-details__slider-${index}`}
                   >
                     {hotel_layout.hotel_layout_photo
                       .sort(() => Math.random() - 0.5)

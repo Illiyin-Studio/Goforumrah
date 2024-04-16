@@ -133,10 +133,23 @@ const Footer = (props: IProps) => {
         </div>
         <div className="footer-content-middle">
           <div style={{ flex: '5.9' }}>
-            <div className="footer-brand">
+            <Link href="/" className="footer-brand">
               <Image src={logoText} alt="GoForUmrah" height={40} />
+            </Link>
+            <div className="socials">
+              <Link href="#">
+                <SVGIcon src={Icons.Instagram} width={24} height={24} />
+              </Link>
+              <Link href="#">
+                <SVGIcon src={Icons.Facebook} width={24} height={24} />
+              </Link>
+              <Link href="#">
+                <SVGIcon src={Icons.Twitter} width={24} height={24} />
+              </Link>
+              <Link href="#">
+                <SVGIcon src={Icons.Youtube} width={24} height={24} />
+              </Link>
             </div>
-            <div>© 2024 Powered by alfursaangroup.com - All rights reserved.</div>
           </div>
           <div style={{ flex: '4.1' }}>
             <div className="footer-content-top--separator"></div>
@@ -154,20 +167,6 @@ const Footer = (props: IProps) => {
                 </div>
               </div>
             </div>
-            <div className="socials">
-              <Link href="#">
-                <SVGIcon src={Icons.Instagram} width={24} height={24} />
-              </Link>
-              <Link href="#">
-                <SVGIcon src={Icons.Facebook} width={24} height={24} />
-              </Link>
-              <Link href="#">
-                <SVGIcon src={Icons.Twitter} width={24} height={24} />
-              </Link>
-              <Link href="#">
-                <SVGIcon src={Icons.Youtube} width={24} height={24} />
-              </Link>
-            </div>
           </div>
         </div>
         <div className="footer-content-bottom">
@@ -177,6 +176,7 @@ const Footer = (props: IProps) => {
           <Link href="/terms">Terms of Use</Link>
           <Link href="/privacy">Privacy and Cookies Statement</Link>
         </div>
+        <div className='text-center mt-6'>© 2024 Powered by alfursaangroup.com - All rights reserved.</div>
       </div>
     </footer>
   );

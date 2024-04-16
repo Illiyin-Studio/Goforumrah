@@ -18,14 +18,14 @@
 //       ip = forwardedFor.split(',')[0].trim(); // Extract the first IP address from x-forwarded-for
 //     }
 //   }
-  
+
 //   // If both x-real-ip and x-forwarded-for are not present or are localhost, use remote address
 //   if (!ip || ip === '127.0.0.1' || ip === '::1') {
 //     ip = req.connection.remoteAddress || ''; // Fallback to connection's remote address
 //   }
 
 //   // You may need additional validation or formatting for the IP address
-  
+
 //   res.status(200).json({ ip });
 // }
 
@@ -64,17 +64,19 @@
 //   return detectedIp;
 // }
 
-import { NextApiRequest, NextApiResponse } from "next";
+import { NextApiRequest, NextApiResponse } from "next"
 
 const handler = async (req: NextApiRequest, res: NextApiResponse) => {
-  let ipAddress = req.headers["x-real-ip"] as string;
+  // let ipAddress = req.headers["x-real-ip"] as string;
 
-  const forwardedFor = req.headers["x-forwarded-for"] as string || req.socket.remoteAddress;
-  if (!ipAddress && forwardedFor) {
-    ipAddress = forwardedFor?.split(",").at(0) ?? "Unknown";
-  }
+  // const forwardedFor = req.headers["x-forwarded-for"] as string || req.socket.remoteAddress;
+  // if (!ipAddress && forwardedFor) {
+  //   ipAddress = forwardedFor?.split(",").at(0) ?? "Unknown";
+  // }
+  let ipAddress = req.headers
 
-  res.status(200).json(ipAddress);
-};
 
-export default handler;
+  res.status(200).json(ipAddress)
+}
+
+export default handler

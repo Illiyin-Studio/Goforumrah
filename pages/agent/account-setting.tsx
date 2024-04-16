@@ -5,11 +5,13 @@ import { BlurPlaceholderImage } from '@/components/elements/images'
 import SVGIcon from '@/components/elements/icons'
 import Layout from '@/components/layout'
 import Navbar from '@/components/layout/navbar'
+import AgentNavbar from "@/components/layout/agentNavbar"
+import Footer from "@/components/layout/footer"
 
 const AccountSetting = () => {
   return (
     <Layout>
-      <Navbar showCurrency={true} />
+      <AgentNavbar />
       <div className="account-setting">
         <HotelTopNav />
         <div className="container">
@@ -20,6 +22,7 @@ const AccountSetting = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </Layout>
   )
 }
