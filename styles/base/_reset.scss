@@ -44,11 +44,12 @@
 }
 
 body {
+  padding: 0 !important;
+  overflow: unset !important;
+
   div#__next {
   scroll-behavior: smooth;
   }
-
-  overflow: unset !important;
 }
 
 section {
