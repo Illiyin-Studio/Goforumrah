@@ -35,7 +35,7 @@ const Layout = (props: IProps) => {
 
         <link rel="icon" href="/IconLogo.png" />
       </Head>
-      <Script type="text/javascript" src="https://cdn.weglot.com/weglot.min.js"></Script>\
+      <Script type="text/javascript" src="https://cdn.weglot.com/weglot.min.js"></Script>
       <Script id='weglot-script' strategy="lazyOnload">
              {`
                 Weglot.initialize({
