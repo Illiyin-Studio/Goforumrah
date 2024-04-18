@@ -2277,3 +2277,49 @@ export const CareerPageSearchBar = () => {
     </div>
   )
 }
+
+export const ShoppingSearchBar = () => {
+  return (
+    <div className={`search-bar`}>
+      <div className={`search-bar__item search-bar__item--grow `}>
+        <div className={`search-bar__field--text`}>
+          <div className={`search-bar__field`}>
+            <SVGIcon src={Icons.Store} width={20} height={20} />
+            <input
+              type="text"
+              className="search-bar__input"
+              placeholder="What are you looking for?" />
+          </div>
+        </div>
+      </div>
+      <div className="search-bar__separator"></div>
+
+      <div className="search-bar__item">
+        <button className="btn btn-success rounded-pill search-bar__search-button">Search Item</button>
+      </div>
+    </div >
+  )
+}
+
+export const LoyaltySearchBar = () => {
+  return (
+    <div className={`search-bar`}>
+      <div className={`search-bar__item search-bar__item--grow `}>
+        <div className={`search-bar__field--text`}>
+          <div className={`search-bar__field`}>
+            <SVGIcon src={Icons.Money} width={20} height={20} />
+            <input
+              type="text"
+              className="search-bar__input"
+              placeholder="What are you looking for?" />
+          </div>
+        </div>
+      </div>
+      <div className="search-bar__separator"></div>
+
+      <div className="search-bar__item">
+        <button className="btn btn-success rounded-pill search-bar__search-button">Search Item</button>
+      </div>
+    </div >
+  )
+}
