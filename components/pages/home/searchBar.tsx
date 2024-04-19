@@ -2311,14 +2311,14 @@ export const LoyaltySearchBar = () => {
             <input
               type="text"
               className="search-bar__input"
-              placeholder="What are you looking for?" />
+              placeholder="What service you need?" />
           </div>
         </div>
       </div>
       <div className="search-bar__separator"></div>
 
       <div className="search-bar__item">
-        <button className="btn btn-success rounded-pill search-bar__search-button">Search Item</button>
+        <button className="btn btn-success rounded-pill search-bar__search-button">Search Service</button>
       </div>
     </div >
   )

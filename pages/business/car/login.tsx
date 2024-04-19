@@ -12,6 +12,7 @@ import businessImage from '@/assets/images/business_login_img.jpg'
 import { BlurPlaceholderImage } from '@/components/elements/images'
 import passIcon from '@/assets/images/icon_eye_pass.svg'
 import platform from 'platform'
+import Footer from '@/components/layout/footer'
 
 type wizardStep = 'email' | 'password'
 
@@ -150,6 +151,7 @@ const Login = () => {
         </div>
         <BlurPlaceholderImage className='signup-business__image' alt='image' src={businessImage} width={2100} height={2460} />
       </div>
+      <Footer />
     </Layout>
   )
 }
