@@ -214,10 +214,10 @@ const Signup = () => {
                               )}
                             </div>
                           </div>
-                          <div className='goform-alert signup-business__form-alert' style={{ marginTop: 24 }}>
+                          {/* <div className='goform-alert signup-business__form-alert' style={{ marginTop: 24 }}>
                             <BlurPlaceholderImage className='goform-alert-image signup-business__form-alert-image' alt='image' src={businessInfo} width={28} height={28} />
                             <p>We'll text a two-factor authentication code to this number when you sign in.</p>
-                          </div>
+                          </div> */}
                         </>
                       )}
 
