@@ -58,9 +58,10 @@ const MyReview = () => {
         {loading ? (
           <LoadingOverlay />
         ) : (!data.length ? (
-          <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">
+          <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center flex-column">
             {/* 404 Not Found {'<'}Waiting Design{'>'} */}
             <Image src={illustration} alt="404 Illustration" width={360} />
+            <h6 className="mt-6">Our Help Center page is currently under development.<br/>We appreciate your patience!</h6>
           </div>
         ) : (
           <div>
