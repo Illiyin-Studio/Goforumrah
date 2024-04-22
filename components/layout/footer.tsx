@@ -137,16 +137,16 @@ const Footer = (props: IProps) => {
               <Image src={logoText} alt="GoForUmrah" height={40} />
             </Link>
             <div className="socials">
-              <Link href="#">
+              <Link href="instagram.com/goforumrah">
                 <SVGIcon src={Icons.Instagram} width={24} height={24} />
               </Link>
-              <Link href="#">
+              <Link href="facebook.com/goforumrah">
                 <SVGIcon src={Icons.Facebook} width={24} height={24} />
               </Link>
-              <Link href="#">
+              <Link href="twitter.com/goforumrah">
                 <SVGIcon src={Icons.Twitter} width={24} height={24} />
               </Link>
-              <Link href="#">
+              <Link href="youtube.com/goforumrah">
                 <SVGIcon src={Icons.Youtube} width={24} height={24} />
               </Link>
             </div>
