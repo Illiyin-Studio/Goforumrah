@@ -292,6 +292,11 @@
 
     &-image {
       position: relative;
+      width: toRem(264);
+
+      @include media-breakpoint-down(md){
+        width: 100%;
+      }
 
       &-src {
         border-top-left-radius: toRem(16);

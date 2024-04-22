@@ -3,11 +3,13 @@ import Navbar from '@/components/layout/navbar'
 import Footer from '@/components/layout/footer'
 import UserLayout from '@/components/user/layout'
 import React, { useEffect, useState } from 'react'
+import Image from 'next/image'
 import SVGIcon from '@/components/elements/icons'
 import { Icons, Images, Services } from '@/types/enums'
 import { useSession } from 'next-auth/react'
 import { callAPI } from '@/lib/axiosHelper'
 import LoadingOverlay from '@/components/loadingOverlay'
+import illustration from '@/assets/images/404_illustration.svg'
 
 const MyReview = () => {
   const { data: session, status } = useSession()
@@ -56,7 +58,10 @@ const MyReview = () => {
         {loading ? (
           <LoadingOverlay />
         ) : (!data.length ? (
-          <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">404 Not Found {'<'}Waiting Design{'>'}</div>
+          <div className="w-100 h-100 d-flex align-items-center justify-content-center text-center">
+            {/* 404 Not Found {'<'}Waiting Design{'>'} */}
+            <Image src={illustration} alt="404 Illustration" width={360} />
+          </div>
         ) : (
           <div>
           </div>

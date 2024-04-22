@@ -55,7 +55,7 @@ const PartnershipHero = () => {
 
 const PartnershipBenefits = () => {
   return (
-    <div className="partnership-benefits__content-wrapper">
+    <div className="partnership-benefits__content-wrapper" id={'Why GoForUmrah ?'}>
       <div className="partnership-benefits__content-tabs">
         <div className="container">
           <div className="partnership-benefits__about">
@@ -159,7 +159,8 @@ const PartnershipTabs = () => {
                 href={`#${tab}`}
                 key={index}
                 className={`btn partnership__btn ${tab === selectedTab ? 'active' : ''}`}
-                onClick={() => setSelectedTab(tab)}>
+                // onClick={() => setSelectedTab(tab)}
+                >
                 {tab}
               </a>
             ))}
@@ -407,7 +408,7 @@ const PartnershipTabs = () => {
 
 const PartnershipAudiences = () => {
   return (
-    <div className="partnership-audiences">
+    <div className="partnership-audiences" id={'Attract Audience'}>
       <div className='container partnership-audiences__container'>
         <div className='row h-100'>
           <div className='col-lg-6 col-lg-offset-6 col-md-12 partnership-audiences__left'>
@@ -443,7 +444,7 @@ const PartnershipAudiences = () => {
 
 const PartnershipSteps = () => {
   return (
-    <div className="partnership-steps">
+    <div className="partnership-steps" id={'Start partnership'}>
       <div className="container partnership-steps__container">
         <div className="partnership-steps__content">
           <h3 className='partnership-steps__content-title'>Start a Partnership in easy steps</h3>
@@ -518,7 +519,7 @@ const PartnershipSteps = () => {
 
 const PartnershipFAQ = () => {
   return (
-    <div className="partnership-faq">
+    <div className="partnership-faq" id={'FAQ'}>
       <div className="container partnership-faq__container">
         <div className="partnership-faq__content">
           <h3 className='partnership-faq__content-title'>Frequently Asked Question</h3>

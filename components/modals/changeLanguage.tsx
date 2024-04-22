@@ -7,6 +7,7 @@ import { loadGoogleTranslateScript, googleTranslateElementInit } from '@/compone
 
 
 const ChangeLanguageModal = () => {
+    
     const modalRef = useRef<HTMLDivElement>(null)
 
     // const googleTranslateElementInit = () => {
@@ -19,14 +20,14 @@ const ChangeLanguageModal = () => {
     //     );
     // };
 
-    // const hideGoogleTranslate = () => {
-    //     const googleTranslate = document.querySelector("#google_translate_element") as HTMLDivElement;
-    //     if (googleTranslate) {
-    //         googleTranslate.style.opacity = "0";
-    //     } else {
-    //         console.log("Google translate element not found");
-    //     }
-    // };
+    // // const hideGoogleTranslate = () => {
+    // //     const googleTranslate = document.querySelector("#google_translate_element") as HTMLDivElement;
+    // //     if (googleTranslate) {
+    // //         googleTranslate.style.opacity = "0";
+    // //     } else {
+    // //         console.log("Google translate element not found");
+    // //     }
+    // // };
 
     // useEffect(() => {
     //     var addScript = document.createElement("script");

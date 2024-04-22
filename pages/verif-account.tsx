@@ -16,12 +16,12 @@ interface IProps {
   email: string,
   code: string,
   type: string,
-  success: boolean
+  success: boolean,
+  data: string
 }
 
 const ResetPassword = (props: IProps) => {
-  const { email, code, type, success } = props
-
+  const { email, code, type, success, data } = props
   return (
     <Layout>
       <div className="reset-password-page">
@@ -39,7 +39,16 @@ const ResetPassword = (props: IProps) => {
                 <SVGIcon src={success ? Icons.CircleCheckLarge : Icons.CircleErrorLarge} width={92} height={92} />
               </div>
               <h2 className="content-title">{success ? 'Email Verified' : 'Email Verification Failed'}</h2>
-              <div className="content-subtitle">{success ? 'Your email has been verified. Click below to continue login' : 'We\'re sorry, but we couldn\'t verify your email address. It seems that the verification process has failed.'}</div>
+              <div className="content-subtitle">
+                {
+                  success && data === 'Account successfully activate.' ?
+                    'Your email has been verified. Click below to continue login'
+                  : success && data === 'Account already activated' ?
+                    'Your email already verified. Click below to continue login'
+                  :
+                    'We\'re sorry, but we couldn\'t verify your email address. It seems that the verification process has failed.'
+                }
+              </div>
               {success && (
                 <div className="content-cta d-flex flex-column align-items-stretch">
                   <Link href="/" className="btn btn-outline-success">Back to Login</Link>
@@ -70,11 +79,11 @@ export const getServerSideProps = async ({ query }) => {
     }
   }
 
-  const { ok } = await callAPI(`/${type === 'agent' ? 'agent' : 'customer'}/email-verification/verify`, 'POST', { email, code })
+  const { ok, data } = await callAPI(`/${type === 'agent' ? 'agent' : 'customer'}/email-verification/verify`, 'POST', { email, code })
 
   return {
     props: {
-      email, code, type, success: ok
+      email, code, type, success: ok, data
     }
   }
 }

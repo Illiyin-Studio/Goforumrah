@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import Layout from "@/components/layout"
 import AgentNavbar from "@/components/layout/agentNavbar"
+import Footer from "@/components/layout/footer"
 import SVGIcon from "@/components/elements/icons"
 import { Icons } from "@/types/enums"
 import { Chart as ChartJS, ArcElement, CategoryScale, Filler, Legend, LinearScale, LineElement, PointElement, Title, Tooltip, ScriptableContext } from "chart.js";
@@ -10,7 +11,6 @@ import { callAPI } from "@/lib/axiosHelper"
 import { useSession } from "next-auth/react"
 import LoadingOverlay from "@/components/loadingOverlay"
 import moment from "moment"
-import Footer from "@/components/layout/footer"
 
 const labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -254,8 +254,9 @@ const DashboardContent = ({ dataChart, dataDoughnut, sideDoughnut }) => {
           </button> */}
         </div>
         {dataChart && (
-          <div style={{ height: 278 }}>
+          <div style={{ height: 278 }} className="agent-dashboard__overview-chartbox">
             <Line
+              className="agent-dashboard__overview-chart"
               options={options}
               data={dataChart}
               height={200}
@@ -438,7 +439,7 @@ const DashboardTable = ({ bookingData }) => {
   //filter data by 5 recent booking
   data.splice(5)
 
-  // console.log('booking list', data);
+  console.log('booking list', data);
 
   return (
     <div className="agent-dashboard__data" style={{ marginBottom: '2rem' }}>
@@ -538,7 +539,7 @@ const DashboardTable = ({ bookingData }) => {
                       </>
                     )}
                   </td>
-                  <td><Link href="#" className="agent-dashboard__data-link">See Details</Link></td>
+                  <td><Link href={`/agent/report/${d?.booking_type === 'Hotel' ? 'hotel' : d?.booking_type === 'car' ? 'car' : 'tour'}/${d?.id}`} className="agent-dashboard__data-link">See Details</Link></td>
                 </tr>
               ))}
             </>

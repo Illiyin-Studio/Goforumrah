@@ -35,7 +35,6 @@ const Layout = (props: IProps) => {
 
         <link rel="icon" href="/IconLogo.png" />
       </Head>
-
       {children}
     </>
   )

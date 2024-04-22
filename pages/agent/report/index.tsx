@@ -830,7 +830,7 @@ const PartnerListHotel = (props: PartnerListHotelProps) => {
           </div>
           <DropdownMenu show={showActionDropdown} setShow={setShowActionDropdown} className="admin-booking-flight__header-dropdown-menu" style={{ marginTop: 8, marginLeft: -110, width: 155 }}>
             <div className="custom-dropdown-menu__options">
-              <Link href={'#'} className="admin-booking-flight__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
+              <Link href={`/agent/report/hotel/${id_hotel_booking}`} className="admin-booking-flight__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
                 onClick={() => handleRowClick(id_hotel_booking)}
               >
                 <div className="admin-booking-flight__dropdown-menu-option-details">
