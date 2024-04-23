@@ -1,7 +1,7 @@
 .partnership {
     @include flex(row, center);
     position: relative;
-    max-width: 1600px;
+    // max-width: 1600px;
     margin-left: auto;
     margin-right: auto;
     min-height: calc(100vh - 80px);
@@ -209,25 +209,32 @@
     }
 
     &__image {
-        width: 100%;
-        max-width: 633px;
-        height: 100%;
-        background: lightgray 50%;
-        object-fit: cover;
-        object-position: center left;
         position: absolute;
-        -moz-transform: scaleX(-1);
-        -o-transform: scaleX(-1);
-        -webkit-transform: scaleX(-1);
-        transform: scaleX(-1);
         top: 0;
         right: 0;
-        z-index: 3;
-
-     
+        width: 46.875%;
+        height: 100%;
+        overflow: hidden;
 
         @include media-breakpoint-down(lg) {
             display: none;
+        }
+        &-src{
+            width: 100%;
+            // max-width: 633px;
+            height: 100%;
+            background: lightgray 50%;
+            object-fit: cover;
+            object-position: center left;
+            position: absolute;
+            -moz-transform: scaleX(-1);
+            -o-transform: scaleX(-1);
+            -webkit-transform: scaleX(-1);
+            transform: scaleX(-1);
+            top: 0;
+            right: 0;
+            z-index: 3;
+    
         }
     }
 

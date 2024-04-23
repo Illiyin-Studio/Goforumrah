@@ -48,7 +48,9 @@ const PartnershipHero = () => {
           </div>
         </div>
       </div>
-      <BlurPlaceholderImage className='partnership__image' alt='image' src={businessPartnershipImage} width={660} height={675} />
+      <div className='partnership__image'>
+        <BlurPlaceholderImage className='partnership__image-src' alt='image' src={businessPartnershipImage} width={660} height={675} />
+      </div>
     </div>
   )
 }
