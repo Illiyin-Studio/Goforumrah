@@ -147,7 +147,9 @@ const Login = () => {
             </div>
           </div>
         </div>
-        <BlurPlaceholderImage className='signup-business__image' alt='image' src={businessImage} width={2100} height={2460} />
+        <div className='signup-business__image'>
+          <BlurPlaceholderImage className='signup-business__image-src' alt='image' src={businessImage} width={2100} height={2460} />
+        </div>
       </div>
     </Layout>
   )
