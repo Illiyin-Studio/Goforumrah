@@ -60,7 +60,7 @@
 
   &__left {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: toRem(20);
 
     &-content-link {
