@@ -39,6 +39,41 @@ const Sidebar = ({ activeMenu, data }: IProps) => {
           <span>My review</span>
           <SVGIcon className="menu__link-arrow-icon" src={Icons.ArrowRight} width={16} height={16} />
         </Link>
+        <Link href={'#'} className={`menu__link ${activeMenu === 'wallet' ? 'active' : ''}`}>
+          <SVGIcon className="menu__link-icon" src={Icons.Money} width={20} height={20} />
+          <span>Wallet</span>
+          <SVGIcon className="menu__link-arrow-icon" src={Icons.ArrowRight} width={16} height={16} />
+        </Link>
+        <Link href={'#'} className={`menu__link ${activeMenu === 'loyalty' ? 'active' : ''}`}>
+          <SVGIcon className="menu__link-icon" src={Icons.GiftTop} width={20} height={20} />
+          <span>Loyalty</span>
+          <SVGIcon className="menu__link-arrow-icon" src={Icons.ArrowRight} width={16} height={16} />
+        </Link>
+        <Link href={'#'} className={`menu__link ${activeMenu === 'loyalty' ? 'active' : ''}`}>
+          <SVGIcon className="menu__link-icon" src={Icons.ShoppingBag} width={20} height={20} />
+          <span>Shopping</span>
+          <SVGIcon className="menu__link-arrow-icon" src={Icons.ArrowRight} width={16} height={16} />
+        </Link>
+        <Link href={'#'} className={`menu__link ${activeMenu === 'loyalty' ? 'active' : ''}`}>
+          <SVGIcon className="menu__link-icon" src={Icons.ForkKnife} width={20} height={20} />
+          <span>Dinning Deals</span>
+          <SVGIcon className="menu__link-arrow-icon" src={Icons.ArrowRight} width={16} height={16} />
+        </Link>
+        <Link href={'#'} className={`menu__link ${activeMenu === 'loyalty' ? 'active' : ''}`}>
+          <SVGIcon className="menu__link-icon" src={Icons.Ticket} width={20} height={20} />
+          <span>Discount And Offers</span>
+          <SVGIcon className="menu__link-arrow-icon" src={Icons.ArrowRight} width={16} height={16} />
+        </Link>
+        <Link href={'#'} className={`menu__link ${activeMenu === 'loyalty' ? 'active' : ''}`}>
+          <SVGIcon className="menu__link-icon" src={Icons.WrenchScrewdriver} width={20} height={20} />
+          <span>Other Services</span>
+          <SVGIcon className="menu__link-arrow-icon" src={Icons.ArrowRight} width={16} height={16} />
+        </Link>
+        <Link href={'#'} className={`menu__link ${activeMenu === 'loyalty' ? 'active' : ''}`}>
+          <SVGIcon className="menu__link-icon" src={Icons.GlobeAsiaAus} width={20} height={20} />
+          <span>Worldwide Hotel Search</span>
+          <SVGIcon className="menu__link-arrow-icon" src={Icons.ArrowRight} width={16} height={16} />
+        </Link>
         <Link href={'/user/account'} className={`menu__link ${activeMenu === 'account' ? 'active' : ''}`}>
           <SVGIcon className="menu__link-icon" src={Icons.Setting} width={20} height={20} />
           <span>Account Setting</span>

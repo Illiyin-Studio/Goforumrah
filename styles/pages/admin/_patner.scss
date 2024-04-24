@@ -303,6 +303,7 @@
     color: $white;
     width: fit-content;
     margin: 0 auto;
+    white-space: nowrap;
 
     &--paid{background: $success-main;}
     &--waiting{background: $warning-main;}
