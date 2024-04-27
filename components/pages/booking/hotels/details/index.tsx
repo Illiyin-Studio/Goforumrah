@@ -381,7 +381,7 @@ const ContactSection = (props: formProps & handleInputChangeProps & handleSelect
           <div className="booking-hotel__contact-block">
             <label htmlFor="contact-title">Title</label>
             <select name="title" id="contact-title" onChange={props.handleSelectChange} defaultValue={"-"}>
-              <option value="-" disabled>Your Title</option>
+              <option value="-" disabled>-</option>
               <option value="Mr">Mr</option>
               <option value="Mrs">Mrs</option>
             </select>
@@ -482,7 +482,7 @@ const GuestSection = (props: formProps & handleInputChangeProps & handleCheckbox
             <div className="booking-hotel__guest-block">
               <label htmlFor="guest_title">Title</label>
               <select name="guest_title" id="guest_title" value={guestTitle} onChange={props.handleSelectChange} defaultValue={"-"}>
-              <option value="-" disabled>Your Title</option>
+              <option value="-" disabled>-</option>
                 <option value="Mr">Mr</option>
                 <option value="Mrs">Mrs</option>
               </select>
@@ -504,7 +504,7 @@ const GuestSection = (props: formProps & handleInputChangeProps & handleCheckbox
             <div className="booking-hotel__guest-block">
               <label htmlFor="guest_title">Title</label>
               <select name="guest_title" id="guest_title" onChange={props.handleSelectChange} defaultValue={"-"}>
-                <option value="-" disabled>Your Title</option>
+                <option value="-" disabled>-</option>
                 <option value="Mr">Mr</option>
                 <option value="Mrs">Mrs</option>
               </select>
