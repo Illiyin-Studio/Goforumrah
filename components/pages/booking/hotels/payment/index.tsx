@@ -44,7 +44,7 @@ const BookingPayment = ({ data, resolvedUrl }: IProps) => {
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(!price ? 'Unknown price' : null);  
-  setError("Unknown Error")
+  // setError("Unknown Error")
 
   // Start::Stripe logic
   const [stripePromise, setStripePromise] = useState<Stripe | null>(null);
