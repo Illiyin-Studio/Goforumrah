@@ -8,6 +8,7 @@ declare module "next-auth" {
     token?: any
     id_customer?: string | number
     role?: string
+    username?: string
   }
 
   /**

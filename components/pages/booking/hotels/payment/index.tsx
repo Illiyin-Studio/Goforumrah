@@ -43,7 +43,8 @@ const BookingPayment = ({ data, resolvedUrl }: IProps) => {
   const router = useRouter()
 
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(!price ? 'Unknown price' : null);
+  const [error, setError] = useState(!price ? 'Unknown price' : null);  
+  setError("Unknown Error")
 
   // Start::Stripe logic
   const [stripePromise, setStripePromise] = useState<Stripe | null>(null);
@@ -96,10 +97,14 @@ const BookingPayment = ({ data, resolvedUrl }: IProps) => {
     })()
   }, []); // Trigger the fetch when the currentPage changes
 
+  const onCloseErrorOverlay = () => {
+    setError(null)
+  }
+
   return (
     <>
       {loading && <LoadingOverlay />}
-      {error && <LoadingOverlay title='An Error Occured' subtitle={error || 'Unknown error'} />}
+      {error && <LoadingOverlay title='An Error Occured' subtitle={error || 'Unknown error'} onClick={onCloseErrorOverlay}/>}
 
       <Countdown data={data} />
 

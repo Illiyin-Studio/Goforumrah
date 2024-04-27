@@ -79,7 +79,7 @@ export const getServerSideProps = async ({ query }) => {
     }
   }
 
-  const { ok, data } = await callAPI(`/${type === 'agent' ? 'agent' : 'customer'}/email-verification/verify`, 'POST', { email, code })
+  const { ok, data } = await callAPI(`/${type === 'agent' ? 'agent' : type === 'hotel-business' ? 'hotel-business' : type === 'car-business' ? 'car-business' :'customer'}/email-verification/verify`, 'POST', { email, code })
 
   return {
     props: {
