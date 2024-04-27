@@ -71,7 +71,8 @@ const PaymentSection = () => {
         </div>
         <div className="booking-hotel__payment-block w-100">
           <label htmlFor="payment-cardType">Country/Region</label>
-          <select name="payment-cardType" id="payment-cardType" placeholder="Select your card type">
+          <select name="payment-cardType" id="payment-cardType">
+            <option value="" disabled>Select your card type</option>
             <option value="asia">Credit Card</option>
             <option value="europe">Debit Card</option>
             <option value="rusia">Regular Bank</option>
