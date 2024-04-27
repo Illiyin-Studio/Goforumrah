@@ -91,8 +91,8 @@ const BookingDetails = (props: IProps) => {
 
   const dateCheckin = data.data?.check_in
   const dateCheckout = data.data?.check_out
-  const timeCheckin = data.data?.hotel_policies?.checkin_from
-  const timeCheckout = data.data?.hotel_policies?.checkout_to
+  const timeCheckin = data.data?.hotel_policies?.checkin_from || '00:00:00'
+  const timeCheckout = data.data?.hotel_policies?.checkout_to || '23:59:59'
 
   const id_hotel = data.data?.id_hotel
   const checkin = `${dateCheckin} ${timeCheckin}`
@@ -380,10 +380,10 @@ const ContactSection = (props: formProps & handleInputChangeProps & handleSelect
         <div className="booking-hotel__contact-row">
           <div className="booking-hotel__contact-block">
             <label htmlFor="contact-title">Title</label>
-            <select name="title" id="contact-title" placeholder="Your title" onChange={props.handleSelectChange}>
+            <select name="title" id="contact-title" onChange={props.handleSelectChange} defaultValue={"-"}>
+              <option value="-" disabled>Your Title</option>
               <option value="Mr">Mr</option>
               <option value="Mrs">Mrs</option>
-              <option value="-">-</option>
             </select>
           </div>
           <div className="booking-hotel__contact-block w-100">
@@ -393,7 +393,8 @@ const ContactSection = (props: formProps & handleInputChangeProps & handleSelect
         </div>
         <div className="booking-hotel__contact-block">
           <label htmlFor="countryBooking">Country/Region</label>
-          <select name="country" id="countryBooking" placeholder="Select your country" onChange={props.handleSelectChange} defaultValue={"GB"}>
+          <select name="country" id="countryBooking" onChange={props.handleSelectChange} defaultValue={"GB"}>
+            <option value="-" disabled>Select your country</option>
             {getCountries().map((country) => (
               <option key={country} value={country}>
                 {countryLabels[country]}
@@ -480,10 +481,10 @@ const GuestSection = (props: formProps & handleInputChangeProps & handleCheckbox
           <div className="booking-hotel__guest-row">
             <div className="booking-hotel__guest-block">
               <label htmlFor="guest_title">Title</label>
-              <select name="guest_title" id="guest_title" placeholder="Your title" value={guestTitle} onChange={props.handleSelectChange}>
+              <select name="guest_title" id="guest_title" value={guestTitle} onChange={props.handleSelectChange} defaultValue={"-"}>
+              <option value="-" disabled>Your Title</option>
                 <option value="Mr">Mr</option>
                 <option value="Mrs">Mrs</option>
-                <option value="-">-</option>
               </select>
             </div>
             <div className="booking-hotel__guest-block w-100">
@@ -502,10 +503,10 @@ const GuestSection = (props: formProps & handleInputChangeProps & handleCheckbox
           <div className="booking-hotel__guest-row">
             <div className="booking-hotel__guest-block">
               <label htmlFor="guest_title">Title</label>
-              <select name="guest_title" id="guest_title" placeholder="Your title" onChange={props.handleSelectChange} >
+              <select name="guest_title" id="guest_title" onChange={props.handleSelectChange} defaultValue={"-"}>
+                <option value="-" disabled>Your Title</option>
                 <option value="Mr">Mr</option>
                 <option value="Mrs">Mrs</option>
-                <option value="-">-</option>
               </select>
             </div>
             <div className="booking-hotel__guest-block w-100">
