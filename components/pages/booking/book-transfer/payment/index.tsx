@@ -271,10 +271,15 @@ const BookingPayment = (props: IProps) => {
     fetchData();
   }, []); // Trigger the fetch when the currentPage changes
   // console.log('Booking Payment Form Data Update : ', formData);
+
+  const onCloseErrorOverlay = () => {
+    setError(null)
+  }
+
   return (
     <>
       {loading && <LoadingOverlay />}
-      {error && <LoadingOverlay title='An Error Occured' subtitle={error || 'Unknown error'} />}
+      {error && <LoadingOverlay title='An Error Occured' subtitle={error || 'Unknown error'} onClick={onCloseErrorOverlay}/>}
 
       <Countdown data={objData} />
 
@@ -389,7 +394,7 @@ const PaymentSection = (props) => {
         </div>
         <div className="booking-hotel__payment-block w-100">
           <label htmlFor="card_type_Payment">Card Type</label>
-          <select name="card_type" id="card_type_Payment" placeholder="Select your card type" onChange={props.handleSelectChange} value={props?.formData?.card_type}>
+          <select name="card_type" id="card_type_Payment" onChange={props.handleSelectChange} value={props?.formData?.card_type}>
             <option value="" disabled selected>Select your card type</option>
             <option value="Credit Card">Credit Card</option>
             <option value="Debit Card">Debit Card</option>
