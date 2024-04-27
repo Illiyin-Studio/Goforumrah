@@ -267,7 +267,7 @@ const CarDashboardUser = (props: CarDashboardUserProps) => {
                       <div className="car-dashboard__content-wrapper">
                         <SVGIcon src={Icons.Star} width={24} height={24} color="#EECA32" />
                         <div className="car-dashboard__feedback-rating">
-                          <h5 className="car-dashboard__rating-active">{feedback?.car_review_rating?.star_average || 0}</h5>
+                          <h5 className="car-dashboard__rating-active">{feedback?.car_review_rating?.star_average.toFixed(1) || 0}</h5>
                           <p className='car-dashboard__rating-default'>/5.0</p>
                         </div>
                       </div>

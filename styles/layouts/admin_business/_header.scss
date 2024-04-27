@@ -10,6 +10,10 @@
   @include flex(row, center, space-between);
   padding: toRem(8) toRem(24) 0;
 
+  @include media-breakpoint-down(lg){
+    left: 0;
+  }
+
   &__title {
     color: $neutral-primary;
   }
@@ -60,7 +64,7 @@
 
   &__left {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: toRem(20);
 
     &-content-link {

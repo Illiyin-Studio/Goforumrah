@@ -11,12 +11,15 @@ import logoText from "@/assets/images/logo_text_dark.svg";
 import { signOut } from "next-auth/react";
 import { callAPI } from "@/lib/axiosHelper";
 import moment from "moment";
+import { useSession } from "next-auth/react"
 
 interface HeaderProps {
   pageTitle?: string;
   enableBack?: Boolean;
 }
 const Header = (props: HeaderProps) => {
+  const session = useSession()
+  console.log("Session : ", session)
   const [showNotificationDropdown, setShowNotificationDropdown] =
     useState<boolean>(false);
   const [showUserDropdown, setShowUserDropdown] = useState<boolean>(false);

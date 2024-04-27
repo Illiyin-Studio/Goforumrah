@@ -646,7 +646,8 @@
       &--wrapper {
         display: flex;
         flex-direction: column;
-        min-width: toRem(340);
+        max-width: toRem(340);
+        flex: 1 1;
         gap: toRem(8);
       }
     }
@@ -928,7 +929,7 @@
 .admin-latest-business {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   overflow: auto;
   padding: toRem(24);
   gap: toRem(24);
@@ -1052,7 +1053,9 @@
       flex-direction: column;
       font-size: $font-size-base;
       font-weight: $font-weight-normal;
-      min-width: toRem(190);
+      min-width: toRem(124);
+      width: 100%;
+      max-width: toRem(170);
       gap: toRem(2);
 
       &-wrapper {
@@ -1138,14 +1141,16 @@
     }
 
     &-link {
-      width: 100%;
-      min-width: toRem(130);
+      // width: 100%;
+      max-width: toRem(130);
+      flex: 1 1 0;
       display: flex;
       justify-content: center;
       line-height: toRem(24);
       font-size: $font-size-lg;
       font-weight: $font-weight-bold;
       color: $green-01;
+      white-space: nowrap;
     }
 
     &-status-wrapper {

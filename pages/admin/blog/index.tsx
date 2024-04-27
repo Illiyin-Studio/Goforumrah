@@ -126,7 +126,7 @@ export default function PartnerHotel() {
                       display: 'flex',
                       flexDirection: 'column',
                       gap: '1rem',
-                      height: `calc(100vh - 100px)`
+                      // height: `calc(100vh - 100px)`
                     }}>
                     {blogLoading ? (
                       <LoadingOverlay />

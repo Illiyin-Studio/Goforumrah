@@ -27,6 +27,7 @@ interface IProps {
   hideAuthButtons?: Boolean
   loggedIn?: Boolean
   lightMode?: Boolean
+  showLogo?: Boolean
 }
 
 
@@ -39,7 +40,7 @@ const Navbar = (props: IProps) => {
   const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'customer'
   const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'customer')
 
-  const { selectedServiceTab, showCurrency, showHelp, showSearch, showNotification, hideAuthButtons, loggedIn, lightMode } = props
+  const { selectedServiceTab, showCurrency, showHelp, showSearch, showNotification, hideAuthButtons, loggedIn, lightMode, showLogo } = props
   // const [loggedIn, setLoggedIn] = useState(false)
   const [showRatingDropdown, setShowRatingDropdown] = useState<boolean>(false)
 
@@ -77,22 +78,27 @@ const Navbar = (props: IProps) => {
   return (
     <nav className={`navbar navbar-expand-lg ${lightMode ? 'navbar--light' : ''}`}>
       <div className="container container--navbar">
-        <Link className="navbar-brand" href={
-          asPath.startsWith('/business/car')
-            ? (
-              '/business/car'
-            ) : asPath.startsWith('/business/hotel') ? (
-              '/business/hotel'
-            ) : (
-              '/'
-            )}>
-          {lightMode && (
-            <Image src={logoTextDark} alt="GoForUmrah" height={26} />
-          )}
-          {!lightMode && (
-            <Image src={logoText} alt="GoForUmrah" height={26} />
-          )}
-        </Link>
+        {showLogo == false ? (
+          <div></div>
+        ) : (
+          <Link className="navbar-brand" href={
+            asPath.startsWith('/business/car')
+              ? (
+                '/business/car'
+              ) : asPath.startsWith('/business/hotel') ? (
+                '/business/hotel'
+              ) : (
+                '/'
+              )}>
+            {lightMode && (
+              <Image src={logoTextDark} alt="GoForUmrah" height={26} />
+            )}
+            {!lightMode && (
+              <Image src={logoText} alt="GoForUmrah" height={26} />
+            )}
+          </Link>
+          // <></>
+        )}
 
         {showSearch && (
           <div className="navbar-services">

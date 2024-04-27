@@ -436,6 +436,10 @@
     display: flex;
     flex-direction: column;
     gap: toRem(16);
+
+    & h5{
+      font-size: toRem(18);
+    }
   }
 
   &__progress-wrapper{

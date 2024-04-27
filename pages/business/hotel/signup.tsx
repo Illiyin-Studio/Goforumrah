@@ -110,11 +110,23 @@ const Signup = () => {
     // Password Step Handler
     if (activeStep === 'password' && ((!isValid && !errors.password && !values.password && !errors.confirmPassword && !values.confirmPassword) || (isValid))) {
       clearErrors(Object.keys(fieldShapes).filter(field => !['password', 'confirmPassword'].includes(field)))
-
+      
       const { email, firstName: firstname, lastName: lastname, password } = getValues()
+
+      const currentDate = new Date();
+      const day = currentDate.getDate().toString().padStart(2, '0');
+      const month = (currentDate.getMonth() + 1).toString().padStart(2, '0');
+      const year = currentDate.getFullYear().toString();
+      const hours = currentDate.getHours().toString().padStart(2, '0');
+      const minutes = currentDate.getMinutes().toString().padStart(2, '0');
+      const seconds = currentDate.getSeconds().toString().padStart(2, '0');
+      
+      const timestamp = `${day}${month}${year}${hours}${minutes}${seconds}`;
+      const username = `${firstname.toLowerCase()}${timestamp}`;
+
       const payload = {
         email,
-        username: firstname,
+        username: username,
         firstname,
         lastname,
         password,

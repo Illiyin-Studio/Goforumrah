@@ -100,7 +100,7 @@ const Login = () => {
 
   return (
     <Layout>
-      <Navbar showHelp={true} hideAuthButtons={true} />
+      <Navbar showHelp={true} hideAuthButtons={true} showLogo={false} />
       <div className="signup-business">
         <div className='container signup-business__container'>
           <div className='row h-100'>
