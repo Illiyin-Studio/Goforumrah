@@ -163,6 +163,60 @@
     height: 20px;
   }
 
+  // Notif Dropdown
+  &__notif{
+    max-height: toRem(480);
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    &-item{
+      padding: toRem(16);
+      border-bottom: toRem(1) solid $neutral-input;
+      display: flex;
+      align-items: flex-start;
+      cursor: pointer;
+
+      &:last-child{
+        border: none;
+      }
+    }
+    &-content{
+      flex-grow: 1;
+    }
+    &-title{
+      font-size: $font-size-base;
+      color: $neutral-primary;
+      font-weight: $font-weight-semibold;
+      margin-bottom: toRem(4);
+    }
+    &-desc{
+      font-size: $font-size-sm;
+      color: $neutral-secondary;
+      margin-bottom: toRem(8);
+    }
+    &-date{
+      font-size: $font-size-xs;
+      color: $neutral-subtle;
+    }
+    &-dot{
+      display: inline-block;
+      width: toRem(9);
+      height: toRem(9);
+      border-radius: toRem(100);
+      background-color: $green-02;
+    }
+    &-header{
+      padding: toRem(16);
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $neutral-primary;
+      border-bottom: 1px solid $neutral-input;
+    }
+    &-footer{
+      border-top: 1px solid $neutral-input;
+      padding: toRem(16);
+    }
+  }
   // user dropdown
 
   &__dropdown-menu{

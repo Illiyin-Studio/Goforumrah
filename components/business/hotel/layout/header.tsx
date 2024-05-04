@@ -22,7 +22,6 @@ const Header = (props: HeaderProps) => {
   // console.log(propertyHotelData);
 
 
-
   const fetchData = async () => {
     if (!propertyHotelData && session?.data?.user?.id) {
       try {
@@ -59,6 +58,7 @@ const Header = (props: HeaderProps) => {
   }, [session]);
 
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
+  const [showNotifDropdown, setShowNotifDropdown] = useState<boolean>(false)
 
   // console.log("propertyHotelData fetched : ", propertyHotelData)
   // console.log("userData fetched : ", userData)
@@ -114,7 +114,81 @@ const Header = (props: HeaderProps) => {
           <SVGIcon src={Icons.Search} width={20} height={20} />
         </div> */}
         <div className="admin-header__notification">
-          <SVGIcon src={Icons.Bell} width={24} height={24} className="admin-header__notification-toggle admin-business-header__notification-toggle--has-dot" />
+          <div onClick={() => setShowNotifDropdown(true)}>
+            <SVGIcon src={Icons.Bell} width={24} height={24} className="admin-header__notification-toggle admin-business-header__notification-toggle--has-dot"  />
+            <DropdownMenu show={showNotifDropdown} setShow={setShowNotifDropdown} className="admin-business__header-dropdown-menu admin-business-header__dropdown-menu" style={{ marginTop: 16, width: 273 }}>
+              <div className="custom-dropdown-menu__notif">
+                <div className="admin-business-header__notif-header">
+                  <p>Notifications</p>
+                </div>
+                <div className="admin-business-header__notif">
+                  <div className="admin-business-header__notif-item">
+                    <div className="admin-business-header__notif-content">
+                      <p className="admin-business-header__notif-title">Customer Order #GF321224</p>
+                      <p className="admin-business-header__notif-desc">Customer Has Successfully Booked a Hotel</p>
+                      <span className="admin-business-header__notif-date">2 Hour ago</span>
+                    </div>
+                    <div>
+                      <span className="admin-business-header__notif-dot"></span>
+                    </div>
+                  </div>
+                  <div className="admin-business-header__notif-item">
+                    <div className="admin-business-header__notif-content">
+                      <p className="admin-business-header__notif-title">Customer Order #GF321224</p>
+                      <p className="admin-business-header__notif-desc">Customer Has Successfully Booked a Hotel</p>
+                      <span className="admin-business-header__notif-date">2 Hour ago</span>
+                    </div>
+                    <div>
+                      <span className="admin-business-header__notif-dot"></span>
+                    </div>
+                  </div>
+                  <div className="admin-business-header__notif-item">
+                    <div className="admin-business-header__notif-content">
+                      <p className="admin-business-header__notif-title">Customer Order #GF321224</p>
+                      <p className="admin-business-header__notif-desc">Customer Has Successfully Booked a Hotel</p>
+                      <span className="admin-business-header__notif-date">2 Hour ago</span>
+                    </div>
+                    <div>
+                      <span className="admin-business-header__notif-dot"></span>
+                    </div>
+                  </div>
+                  <div className="admin-business-header__notif-item">
+                    <div className="admin-business-header__notif-content">
+                      <p className="admin-business-header__notif-title">Customer Order #GF321224</p>
+                      <p className="admin-business-header__notif-desc">Customer Has Successfully Booked a Hotel</p>
+                      <span className="admin-business-header__notif-date">2 Hour ago</span>
+                    </div>
+                    <div>
+                      <span className="admin-business-header__notif-dot"></span>
+                    </div>
+                  </div>
+                  <div className="admin-business-header__notif-item">
+                    <div className="admin-business-header__notif-content">
+                      <p className="admin-business-header__notif-title">Customer Order #GF321224</p>
+                      <p className="admin-business-header__notif-desc">Customer Has Successfully Booked a Hotel</p>
+                      <span className="admin-business-header__notif-date">2 Hour ago</span>
+                    </div>
+                    <div>
+                      <span className="admin-business-header__notif-dot"></span>
+                    </div>
+                  </div>
+                  <div className="admin-business-header__notif-item">
+                    <div className="admin-business-header__notif-content">
+                      <p className="admin-business-header__notif-title">Customer Order #GF321224</p>
+                      <p className="admin-business-header__notif-desc">Customer Has Successfully Booked a Hotel</p>
+                      <span className="admin-business-header__notif-date">2 Hour ago</span>
+                    </div>
+                    <div>
+                      <span className="admin-business-header__notif-dot"></span>
+                    </div>
+                  </div>
+                </div>
+                <div className="admin-business-header__notif-footer">
+                  <button className='btn btn-success w-100'>View All Notification</button>
+                </div>
+              </div>
+            </DropdownMenu>
+          </div>
         </div>
         <div className="admin-header__user">
           <div className="admin-header__user-toggle " onClick={() => setShowReviewDropdown(true)}>

@@ -32,6 +32,11 @@
     color: $neutral-primary;
   }
 
+  &__notif {
+    @include flex(column, stretch);
+    max-height: 613px;
+    overflow-y: auto;
+  }
   &__options {
     @include flex(column, stretch);
     max-height: 356px;
