@@ -936,7 +936,7 @@
   background: $white;
   border-radius: toRem(12);
 
-  &__top-header {
+  .admin-latest-business__top-header {
     display: flex;
     justify-content: space-between;
     margin-bottom: toRem(24);
@@ -975,14 +975,14 @@
     }
   }
 
-  &__content-header {
+  .admin-latest-business__content-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     border-bottom: toRem(1) solid $neutral-separator;
   }
 
-  &__content-header-split {
+  .admin-latest-business__content-header-split {
     display: flex;
     align-items: center;
     gap: toRem(24);
@@ -992,12 +992,12 @@
     }
   }
 
-  &__content-header-separator {
+  .admin-latest-business__content-header-separator {
     height: toRem(53);
     border-left: toRem(1) solid $neutral-separator;
   }
 
-  &__content-header-tab-menu {
+  .admin-latest-business__content-header-tab-menu {
     @include flex(row, stretch, center);
     position: relative;
     z-index: 1;
@@ -1037,13 +1037,14 @@
     }
   }
  
-  &__dropdown-menu-option {
+  .admin-latest-business__dropdown-menu-option {
     padding: toRem(12) toRem(16);
     color: $green-01;
   }
 
-  &__content {
-    display: flex;
+  .admin-latest-business__content {
+    display: grid;
+    grid-template-columns: max-content 30% 1fr 1fr 1fr min-content;
     gap: toRem(16);
     padding: toRem(24);
     border-bottom: toRem(1) solid $neutral-separator;

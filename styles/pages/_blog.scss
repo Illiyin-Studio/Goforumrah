@@ -336,13 +336,13 @@
 
 .blog-detail{
 
-  &__wrapper{
+  .blog-detail__wrapper{
     display: flex;
     flex-direction: column;
     max-width: toRem(794);
     margin: 0 auto;
   }
-  &__breadcrumb{
+  .blog-detail__breadcrumb{
     display: flex;
     gap: toRem(16);    
     font-size: $font-size-base;
@@ -357,7 +357,7 @@
       color: $neutral-subtle;
     }
   }
-  &__thumbnail{
+  .blog-detail__thumbnail{
     border-radius: toRem(12);
     object-fit: cover;
     width: toRem(794);
@@ -369,32 +369,32 @@
 
     // width={794} height={412}
   }
-  &__header{
+  .blog-detail__header{
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: toRem(24);
     padding: toRem(40) 0;
   }
-  &__header-text{
+  .blog-detail__header-text{
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: toRem(8);
   }
-  &__header-title{
+  .blog-detail__header-title{
     color: $neutral-primary;
   }
-  &__header-date{
+  .blog-detail__header-date{
     font-size: $font-size-sm;
     font-weight: $font-size-base;
     color: $neutral-primary;
   }
-  &__header-social{
+  .blog-detail__header-social{
     display: flex;
     gap: toRem(16);
   }
-  &__header-social-item{
+  .blog-detail__header-social-item{
     display: flex;
     align-items: center;
     padding: toRem(11);
@@ -410,14 +410,17 @@
       border-color: $green-01;
     }
   }
-  &__paragraph{
+  .blog-detail__paragraph{
     font-size: $font-size-lg;
     font-weight: $font-weight-base;
     color: $neutral-primary;
     padding-bottom: toRem(40);
     border-bottom: toRem(1) solid $neutral-separator;
+    display: flex;
+    flex-direction: column;
+    gap: toRem(8);
   }
-  &__box{
+  .blog-detail__box{
     display: flex;
     align-items: flex-start;
     flex-direction: column;
@@ -428,25 +431,25 @@
       flex-direction: row;
     }
   }
-  &__box-image{
+  .blog-detail__box-image{
     border-radius: toRem(12);
     object-fit: cover;
   }
-  &__box-content{
+  .blog-detail__box-content{
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: toRem(12);
   }
-  &__box-title{
+  .blog-detail__box-title{
     color: $neutral-primary;
   }
-  &__box-desc{
+  .blog-detail__box-desc{
     font-size: $font-size-lg;
     font-weight: $font-weight-base;    
     color: $neutral-primary;
   }
-  &__box-quote{
+  .blog-detail__box-quote{
     font-size: $font-size-lg;
     font-weight: $font-weight-base;
     font-style: italic;

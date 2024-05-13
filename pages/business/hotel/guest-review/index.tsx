@@ -344,7 +344,7 @@ export default function GuestReviewBusiness({ propertyHotel }) {
                     </div>
                   </div>
                   <div className="col-auto">
-                    <Link href="#" className="link-green-01 fs-lg">See Tips</Link>
+                    <Link href="/blog/detail?id=101" className="link-green-01 fs-lg">See Tips</Link>
                   </div>
                 </div>
               </div>
