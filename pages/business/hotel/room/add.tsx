@@ -245,7 +245,7 @@ const Photos = () => {
                             {isRemoveShow ? 'Cancel' : 'Remove'}
                           </button>
                         ) : (
-                          <button type="button" className="btn btn-outline-danger btn-sm disabled" style={{ opacity: '0.5 !important' }}>
+                          <button type="button" className="btn btn-outline-danger btn-sm disabled" style={{ opacity: '0 !important' }}>
                             Remove
                           </button>
                         )}
@@ -261,7 +261,7 @@ const Photos = () => {
                             </div>
                           ) : (
                             <>
-                              <label className="btn btn-outline-success btn-sm disabled" htmlFor="addPhotosLabel" style={{ opacity: '0.5 !important' }}>
+                              <label className="btn btn-outline-success btn-sm disabled" htmlFor="addPhotosLabel" style={{ opacity: '0 !important' }}>
                                 Add Photos
                               </label>
                               <input type="file" id="addPhotosLabel" hidden />

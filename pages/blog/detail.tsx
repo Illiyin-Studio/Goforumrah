@@ -49,6 +49,8 @@ const BlogDetail = ({blogData}) => {
 
     window.open(facebookShareUrl, '_blank');
   }
+
+  console.log(blogData)
   
   return(
     <section className="">
@@ -71,8 +73,13 @@ const BlogDetail = ({blogData}) => {
               <Link onClick={shareToFacebook} href="#" className="blog-detail__header-social-item"><SVGIcon src={Icons.Facebook} width={18} height={18} /></Link>
             </div>
           </div>
-          <p className="blog-detail__paragraph">{blogData.content}</p>
-          
+          <div className="blog-detail__paragraph">
+            {blogData.content.split('\n\n').map((paragraph, index) => (
+              <p key={index}>
+                {paragraph}
+              </p>
+            ))}
+          </div>
         </div>
       </div>
     </section>
