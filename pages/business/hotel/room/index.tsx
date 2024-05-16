@@ -78,9 +78,7 @@ export default function Property({ propertyHotel }) {
               <div className="admin-property-business__card" key={index}>
                 <div className="admin-property-business__card-header">
                   <h5>{roomType}</h5>
-                  <button type="button" className="btn btn-outline-success">
-                    Edit
-                  </button>
+                  
                 </div>
 
                 {hotelData[roomType].map((room, roomIndex) => (

@@ -308,6 +308,7 @@
     &-wrapper {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       width: 100%;
       gap: toRem(24);
       margin-bottom: toRem(24) !important;
@@ -332,7 +333,7 @@
       display: flex;
       flex-direction: row;
       justify-content: space-between;
-      width: 100%;
+      gap: toRem(16);
     }
 
     &-btn {
@@ -935,8 +936,48 @@
   gap: toRem(24);
   background: $white;
   border-radius: toRem(12);
+  
 
   .admin-latest-business__top-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: toRem(24);
+
+    &-wrapper {
+      display: flex;
+      align-items: center;
+      gap: toRem(24);
+      
+    }
+
+    &-btn {
+      &.btn {
+        padding: toRem(12) toRem(20) !important;
+        font-size: $font-size-sm !important;
+        font-weight: $font-weight-bold !important;
+        background: $white;
+
+        @include media-breakpoint-down(xs-2) {
+          border: none;
+          color: $green-01;
+          padding-left: 0 !important;
+          padding-right: 0 !important;
+
+          &:hover {
+            color: $white;
+          }
+        }
+      }
+    }
+
+    @include media-breakpoint-down(xs-3) {
+      @include flex(column);
+      align-items: unset !important;
+      gap: toRem(16);
+    }
+  }
+
+  &__top-header {
     display: flex;
     justify-content: space-between;
     margin-bottom: toRem(24);
@@ -1043,6 +1084,168 @@
   }
 
   .admin-latest-business__content {
+    display: grid;
+    grid-template-columns: max-content 30% 1fr 1fr 1fr min-content;
+    gap: toRem(16);
+    padding: toRem(24);
+    border-bottom: toRem(1) solid $neutral-separator;
+
+    &-arrival {
+      display: flex;
+      flex-direction: column;
+      font-size: $font-size-base;
+      font-weight: $font-weight-normal;
+      min-width: toRem(124);
+      width: 100%;
+      max-width: toRem(170);
+      gap: toRem(2);
+
+      &-wrapper {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: toRem(12);
+
+        .react-svg {
+          color: $neutral-primary;
+        }
+
+      }
+
+      &-date {
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+        font-size: $font-size-base;
+        font-weight: $font-weight-semibold;
+        color: $neutral-primary;
+      }
+
+      &-desc {
+        font-size: $font-size-base;
+        font-weight: $font-weight-semibold;
+        color: $neutral-secondary;
+      }
+    }
+
+    &-price {
+      display: flex;
+      justify-content: center;
+      font-weight: $font-weight-bold;
+      font-size: $font-size-xl;
+      color: $neutral-primary;
+      min-width: toRem(190);
+    }
+
+    &-img {
+      height: toRem(48);
+    }
+
+    &-customer-wrapper {
+      display: flex;
+      flex-direction: column;
+      min-width: toRem(300);
+      gap: toRem(8);
+    }
+
+    &-desc {
+      &-wrapper {
+        display: flex;
+        gap: toRem(16);
+      }
+
+      &-night {
+        display: flex;
+        align-items: center;
+        color: $neutral-secondary;
+        font-weight: $font-weight-normal;
+        gap: toRem(12);
+      }
+
+      &-room {
+        display: flex;
+        align-items: center;
+        color: $neutral-secondary;
+        font-weight: $font-weight-normal;
+        gap: toRem(12);
+      }
+
+    }
+
+    &-date {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $neutral-primary;
+      min-width: toRem(110);
+    }
+
+    &-link {
+      // width: 100%;
+      max-width: toRem(130);
+      flex: 1 1 0;
+      display: flex;
+      justify-content: center;
+      line-height: toRem(24);
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      color: $green-01;
+      white-space: nowrap;
+    }
+
+    &-status-wrapper {
+      display: flex;
+      flex-direction: column;
+      font-size: $font-size-base;
+      color: $neutral-secondary;
+      font-weight: $font-weight-semibold;
+      gap: toRem(4);
+      min-width: toRem(165);
+
+
+    }
+
+    &-status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: toRem(3) toRem(16);
+      border-radius: toRem(32);
+      font-size: $font-size-base;
+      font-weight: $font-weight-semibold;
+      color: $white;
+      width: fit-content;
+
+      &--confirmed {
+        background: $success-main;
+      }
+
+      &--canceled {
+        background: $danger-main;
+      }
+
+      &--waiting {
+        background: $warning-main;
+      }
+
+      &--info {
+        background: $blue-whale-01;
+      }
+
+      &--rejected {
+        background: $neutral-secondary;
+      }
+    }
+
+    @include media-breakpoint-down(sm) {
+      display: none;
+
+    }
+
+  }
+  &__content {
     display: grid;
     grid-template-columns: max-content 30% 1fr 1fr 1fr min-content;
     gap: toRem(16);
