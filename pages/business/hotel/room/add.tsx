@@ -40,16 +40,21 @@ const Photos = () => {
   const [removePhoto, setRemovePhoto] = useState([]);
   const [idHotel, setIdHotel] = useState(null);
   const [roomType, setRoomType] = useState('');
+  const [numberOfRoom, setNumberOfRoom] = useState(null);
+  const [roomPrice, setRoomPrice] = useState<number>(0);
+  const [roomSize, setRoomSize] = useState('');
   const [hotelBed, setHotelBed] = useState([]);
   const [guestCount, setGuestCount] = useState(1);
   const [loading, setLoading] = useState(false);
 
   // For Add Bed
   const [showAddBed, setShowAddBed] = useState(false);
+  const { data: session, status } = useSession();
 
   const amenityNames = ['Air conditioning', 'Bathub', 'Spa tub', 'Flat-screen TV', 'Electric kattle', 'Balcony', 'View', 'Terrace'];
   const router = useRouter();
-  const id_hotel_layout = router.query.id_hotel_layout;
+  const [id_hotel_business, setIdHotelBusiness] = useState(session?.user?.id);
+  const [id_hotel_layout, setIdHotelLayout] = useState();
 
   const handleRemoveShow = () => {
     setIsRemoveShow(!isRemoveShow);
@@ -79,34 +84,27 @@ const Photos = () => {
   const { getRootProps: getRootPropsImages2, getInputProps: getInputPropsImages2 } = useDropzone(dropzoneOptions);
 
   useEffect(() => {
-    if (!id_hotel_layout) {
+    if (id_hotel_business) return
+    setIdHotelBusiness(session?.user?.id)
+  }, [session, session?.user?.id])
+  useEffect(() => {
+    if (!id_hotel_business) {
       return;
     }
-
-    const getDataHotel = async () => {
-      const { ok, error, data } = await callAPI(`/hotel-layout/show-v3`, 'POST', { id_hotel_layout: id_hotel_layout }, true);
+    const fetchHotelOwner = async () => {
+      const payload = {
+        'id_hotel_business': id_hotel_business
+      }
+      const { status, data, ok, error } = await callAPI('/hotel-business/show', 'POST', payload, true);
       if (error) {
         console.log('Error get data hotel: ', error);
-      }
+      } 
       if (ok) {
-        setIdHotel(data.id_hotel);
-        setRoomType(data.room_type);
-        setHotelBed(data.hotel_bed);
-        setGuestCount(data.guest_count);
-        const initialSelectedAmenities = data.amenities.map((amenity) => amenity.amenities_name);
-        setSelectedAmenities(initialSelectedAmenities);
-
-        // Extracting photo URLs from data.hotel_layout_photo
-        const initialImages = data.hotel_layout_photo.map((photo) => ({
-          id: photo.id_hotel_layout_photo,
-          url: photo.photo,
-        }));
-        setImages(initialImages);
+          setIdHotel(data.hotel.id_hotel)
       }
-    };
-
-    getDataHotel();
-  }, [id_hotel_layout]);
+    }
+    fetchHotelOwner();
+  }, [id_hotel_business])
 
   const handleGuestCountChange = (e) => {
     setGuestCount(e.target.value);
@@ -151,7 +149,6 @@ const Photos = () => {
     setHotelBed([
       ...hotelBed,
       {
-        id_hotel_layout: id_hotel_layout,
         bed_type: 'Single bed',
         amount: '1',
       },
@@ -161,6 +158,23 @@ const Photos = () => {
   if (loading) {
     return <LoadingOverlay />;
   }
+
+  const fetchHotelOwner = async (payload,new_id) => {
+      const { ok: photoOk, error: photoError } = await callAPI(
+        '/hotel-layout-photo/store',
+        'POST',
+        {
+          id_hotel_layout: new_id,
+          photos: payload.photos,
+        },
+        true
+      );
+      if (photoOk) {
+        setLoading(false);
+        router.push('/business/hotel/room');
+        alert(`Success add for ${payload.roomType}`);
+      }
+    }
 
   const onFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     if (!idHotel) {
@@ -176,6 +190,9 @@ const Photos = () => {
     const payload = {
       photos,
       roomType,
+      numberOfRoom,
+      roomSize,
+      roomPrice,
       hotelBed,
       guestCount,
       selectedAmenities,
@@ -185,24 +202,16 @@ const Photos = () => {
     console.log(payload)
 
     // const { ok: photoRemoveOk, error: photoRemoveError } = await callAPI('/hotel-layout-photo/delete-v2', 'POST', { id_hotel_layout_photo: payload.removePhoto }, true);
-
-    const { ok: photoOk, error: photoError } = await callAPI(
-      '/hotel-layout-photo/store',
-      'POST',
-      {
-        id_hotel_layout: id_hotel_layout,
-        photos: payload.photos,
-      },
-      true
-    );
-
+    
     const { ok, error, data } = await callAPI(
       `/hotel-layout/store-v3`,
       'POST',
       {
-        id_hotel_layout: id_hotel_layout,
         id_hotel: idHotel,
         room_type: payload.roomType,
+        room_size: payload.roomSize,
+        price: payload.roomPrice,
+        number_of_room: payload.numberOfRoom,
         guest_count: payload.guestCount,
         bed_layout: payload.hotelBed,
         amenities: payload.selectedAmenities,
@@ -216,9 +225,23 @@ const Photos = () => {
       console.log(error);
     }
     if (ok) {
-      setLoading(false);
-      router.push('/business/hotel/room');
-      alert(`Success add for ${payload.roomType}`);
+      console.log('data.id_hotel_layout', data.id_hotel_layout)
+      setIdHotelLayout(data.id_hotel_layout);
+      fetchHotelOwner(payload, data.id_hotel_layout);
+      // const { ok: photoOk, error: photoError } = await callAPI(
+      //   '/hotel-layout-photo/store',
+      //   'POST',
+      //   {
+      //     id_hotel_layout: id_hotel_layout,
+      //     photos: payload.photos,
+      //   },
+      //   true
+      // );
+      // if (photoOk) {
+      //   setLoading(false);
+      //   router.push('/business/hotel/room');
+      //   alert(`Success add for ${payload.roomType}`);
+      // }
     }
   };
 
@@ -240,17 +263,13 @@ const Photos = () => {
                     <div className="admin-property-business__form-header">
                       <p className="admin-property-business__content-form-title admin-property-business__content-form-title--image">Image</p>
                       <div className="admin-property-business__content-btn">
-                        {images.length > 0 ? (
+                        {images.length > 0 && (
                           <button type="button" className="btn btn-outline-danger btn-sm" onClick={handleRemoveShow}>
                             {isRemoveShow ? 'Cancel' : 'Remove'}
                           </button>
-                        ) : (
-                          <button type="button" className="btn btn-outline-danger btn-sm disabled" style={{ opacity: '0 !important' }}>
-                            Remove
-                          </button>
                         )}
                         <div>
-                          {images.length > 0 ? (
+                          {images.length > 0 && (
                             <div {...getRootPropsImages2()} className="dropzone-edit-room">
                               <div>
                                 <button type="button" className="btn btn-outline-success btn-sm">
@@ -259,13 +278,6 @@ const Photos = () => {
                               </div>
                               <input {...getInputPropsImages2()} />
                             </div>
-                          ) : (
-                            <>
-                              <label className="btn btn-outline-success btn-sm disabled" htmlFor="addPhotosLabel" style={{ opacity: '0 !important' }}>
-                                Add Photos
-                              </label>
-                              <input type="file" id="addPhotosLabel" hidden />
-                            </>
                           )}
                         </div>
                       </div>
@@ -319,18 +331,64 @@ const Photos = () => {
                       </select>
                     </div>  */}
                     <div className="admin-property-business__form-content-wrapper">
-                      <label htmlFor="streetAddress" className="form-label goform-label">
+                      <label htmlFor="roomName" className="form-label goform-label">
                         Room Name
                       </label>
                       <input
                         type="text"
                         name="roomName"
                         className="form-control"
+                        placeholder='Your room name'
+                        required
+                        id="roomName"
                         value={roomType}
                         onChange={(e) => {
                           setRoomType(e.target.value);
                         }}
                       />
+                    </div>
+                    <div className='admin-property-business__content-form-wrapper'>
+                      <div className="admin-property-business__form-content-wrapper w-100">
+                        <label htmlFor="numberOfRoom" className="form-label goform-label">
+                          Room Size
+                        </label>
+                        <input
+                          type="text"
+                          name="numberOfRoom"
+                          className="form-control"
+                          placeholder='6 meters'
+                          id='numberOfRoom'
+                          required
+                          value={roomSize}
+                          onChange={(e) => {
+                            setRoomSize(e.target.value);
+                          }}
+                        />
+                      </div>
+                      <div className="admin-property-business__form-content-wrapper w-100">
+                        <label htmlFor="payment-expiryDate" className="form-label goform-label">
+                          Room Price
+                        </label>
+                        <div className="admin-rate-availability__summary-status-price">
+                          <div className="admin-rate-availability__summary-status-price--form">
+                            <div className="admin-rate-availability__summary-status-price--icon-wrap">
+                              <div className="admin-rate-availability__summary-status-price--icon">
+                                <p className="admin-rate-availability__summary-status-price--icon">$</p>
+                              </div>
+                              <div className="search-bar__separator"></div>
+                            </div>
+                            <div className="admin-rate-availability__summary-status-price--input w-100">
+                              <input
+                                value={roomPrice || ''}
+                                onChange={(e) => {
+                                  setRoomPrice(parseFloat(e.target.value))
+                                  console.log('first', parseFloat(e.target.value))
+                                }}
+                                type="number" name="roomPrice" id="payment-expiryDate" placeholder="0" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                     <div className="admin-property-business__content-separator"></div>
                     <div className="admin-property-business__form-wrapper row d-flex align-items-center">
@@ -376,15 +434,34 @@ const Photos = () => {
                     </div>
 
                     <div className="admin-property-business__content-separator"></div>
-                    <div className="admin-property-business__form-content-wrapper">
-                      <label htmlFor="guestCount" className="form-label goform-label">
-                        Guest Number
-                      </label>
-                      <select value={guestCount} onChange={handleGuestCountChange} name="guestCount" id="guestCount" className="w-100 admin-property-business__content-form-select">
-                        <option value="1">1</option>
-                        <option value="2">2</option>
-                        <option value="3">3</option>
-                      </select>
+                    <div className='admin-property-business__content-form-wrapper'>
+                      <div className="admin-property-business__form-content-wrapper w-100">
+                        <label htmlFor="numberOfRoom" className="form-label goform-label">
+                          Number of room
+                        </label>
+                        <input
+                          type="number"
+                          name="numberOfRoom"
+                          className="form-control"
+                          placeholder='Numbers of room'
+                          id='numberOfRoom'
+                          required
+                          value={numberOfRoom}
+                          onChange={(e) => {
+                            setNumberOfRoom(e.target.value);
+                          }}
+                        />
+                      </div>
+                      <div className="admin-property-business__form-content-wrapper w-100">
+                        <label htmlFor="guestCount" className="form-label goform-label">
+                          Guest Number
+                        </label>
+                        <select value={guestCount} onChange={handleGuestCountChange} name="guestCount" id="guestCount" className="w-100 admin-property-business__content-form-select">
+                          <option value="1">1</option>
+                          <option value="2">2</option>
+                          <option value="3">3</option>
+                        </select>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -394,14 +471,14 @@ const Photos = () => {
                   <div className="hotel-registration__content-inner">
                     <p className="hotel-registration__content-inner-title">Most requested by Guest</p>
                     {amenityNames.map((amenity, index) => (
-                      <div key={`amenity-${index}`} className="hotel-registration__content-inside">
+                      <label htmlFor={`amenity-${index}`} key={`amenity-${index}`} className="hotel-registration__content-inside">
                         <div className="form-check form-check-inline">
                           <input className="form-check-input" type="checkbox" name={`amenity-${index}`} id={`amenity-${index}`} checked={selectedAmenities.includes(amenity)} onChange={() => handleAmenityChange(amenity)} />
-                          <label className="form-check-label" htmlFor={`amenity-${index}`}>
+                          <p className="form-check-label" >
                             {amenity}
-                          </label>
+                          </p>
                         </div>
-                      </div>
+                      </label>
                     ))}
                   </div>
                 </div>

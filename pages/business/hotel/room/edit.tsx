@@ -40,6 +40,9 @@ const Photos = () => {
   const [removePhoto, setRemovePhoto] = useState([]);
   const [idHotel, setIdHotel] = useState(null);
   const [roomType, setRoomType] = useState('');
+  const [numberOfRoom, setNumberOfRoom] = useState(null);
+  const [roomPrice, setRoomPrice] = useState<number>(0);
+  const [roomSize, setRoomSize] = useState('');
   const [hotelBed, setHotelBed] = useState([]);
   const [guestCount, setGuestCount] = useState(1);
   const [loading, setLoading] = useState(false);
@@ -93,6 +96,9 @@ const Photos = () => {
         setRoomType(data.room_type);
         setHotelBed(data.hotel_bed);
         setGuestCount(data.guest_count);
+        setNumberOfRoom(data.number_of_room);
+        setRoomPrice(data.price);
+        setRoomSize(data.room_size);
         const initialSelectedAmenities = data.amenities.map((amenity) => amenity.amenities_name);
         setSelectedAmenities(initialSelectedAmenities);
 
@@ -173,6 +179,9 @@ const Photos = () => {
     const payload = {
       photos,
       roomType,
+      numberOfRoom,
+      roomSize,
+      roomPrice,
       hotelBed,
       guestCount,
       selectedAmenities,
@@ -198,6 +207,9 @@ const Photos = () => {
         id_hotel_layout: id_hotel_layout,
         id_hotel: idHotel,
         room_type: payload.roomType,
+        room_size: payload.roomSize,
+        price: payload.roomPrice,
+        number_of_room: payload.numberOfRoom,
         guest_count: payload.guestCount,
         bed_layout: payload.hotelBed,
         amenities: payload.selectedAmenities,
@@ -327,6 +339,49 @@ const Photos = () => {
                         }}
                       />
                     </div>
+                    <div className='admin-property-business__content-form-wrapper'>
+                      <div className="admin-property-business__form-content-wrapper w-100">
+                        <label htmlFor="numberOfRoom" className="form-label goform-label">
+                          Room Size
+                        </label>
+                        <input
+                          type="text"
+                          name="numberOfRoom"
+                          className="form-control"
+                          placeholder='6 meters'
+                          id='numberOfRoom'
+                          required
+                          value={roomSize}
+                          onChange={(e) => {
+                            setRoomSize(e.target.value);
+                          }}
+                        />
+                      </div>
+                      <div className="admin-property-business__form-content-wrapper w-100">
+                        <label htmlFor="payment-expiryDate" className="form-label goform-label">
+                          Room Price
+                        </label>
+                        <div className="admin-rate-availability__summary-status-price">
+                          <div className="admin-rate-availability__summary-status-price--form">
+                            <div className="admin-rate-availability__summary-status-price--icon-wrap">
+                              <div className="admin-rate-availability__summary-status-price--icon">
+                                <p className="admin-rate-availability__summary-status-price--icon">$</p>
+                              </div>
+                              <div className="search-bar__separator"></div>
+                            </div>
+                            <div className="admin-rate-availability__summary-status-price--input w-100">
+                              <input
+                                value={roomPrice || ''}
+                                onChange={(e) => {
+                                  setRoomPrice(parseFloat(e.target.value))
+                                  console.log('first', parseFloat(e.target.value))
+                                }}
+                                type="number" name="roomPrice" id="payment-expiryDate" placeholder="0" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                     <div className="admin-property-business__content-separator"></div>
                     <div className="admin-property-business__form-wrapper row d-flex align-items-center">
                       <div className="admin-property-business__content-form-wrapper">
@@ -371,15 +426,34 @@ const Photos = () => {
                     </div>
 
                     <div className="admin-property-business__content-separator"></div>
-                    <div className="admin-property-business__form-content-wrapper">
-                      <label htmlFor="guestCount" className="form-label goform-label">
-                        Guest Number
-                      </label>
-                      <select value={guestCount} onChange={handleGuestCountChange} name="guestCount" id="guestCount" className="w-100 admin-property-business__content-form-select">
-                        <option value="1">1</option>
-                        <option value="2">2</option>
-                        <option value="3">3</option>
-                      </select>
+                    <div className='admin-property-business__content-form-wrapper'>
+                      <div className="admin-property-business__form-content-wrapper w-100">
+                        <label htmlFor="numberOfRoom" className="form-label goform-label">
+                          Number of room
+                        </label>
+                        <input
+                          type="number"
+                          name="numberOfRoom"
+                          className="form-control"
+                          placeholder='Numbers of room'
+                          id='numberOfRoom'
+                          required
+                          value={numberOfRoom}
+                          onChange={(e) => {
+                            setNumberOfRoom(e.target.value);
+                          }}
+                        />
+                      </div>
+                      <div className="admin-property-business__form-content-wrapper w-100">
+                        <label htmlFor="guestCount" className="form-label goform-label">
+                          Guest Number
+                        </label>
+                        <select value={guestCount} onChange={handleGuestCountChange} name="guestCount" id="guestCount" className="w-100 admin-property-business__content-form-select">
+                          <option value="1">1</option>
+                          <option value="2">2</option>
+                          <option value="3">3</option>
+                        </select>
+                      </div>
                     </div>
                   </div>
                 </div>
