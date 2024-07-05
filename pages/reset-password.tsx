@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Router from 'next/router'
 import Layout from '@/components/layout'
 import Image from 'next/image'
@@ -34,6 +34,10 @@ const ResetPassword = (props: IProps) => {
   const [error, setError] = useState<string>()
 
   const { register, handleSubmit, reset, formState: { errors, isValid }, getValues, setValue, clearErrors, setError: setFieldError } = useForm({ resolver: yupResolver(schema) })
+
+  useEffect(()=>{
+    console.log(props.code)
+  },[])
 
   const onSubmit = async (values) => {
     setError('')

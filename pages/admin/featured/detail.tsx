@@ -55,8 +55,6 @@ export default function FeaturedCity() {
             if (ok) {
                 const featuredCityDatas = data;
 
-                console.log("Business Settings Account Show : ", featuredCityDatas);
-
                 setFormDataFeatured({
                     id_featured_city: featuredCityDatas.id_featured_city,
                     city: featuredCityDatas.city,
