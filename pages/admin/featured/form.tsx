@@ -14,6 +14,7 @@ import { useRouter } from "next/router";
 
 export default function FeaturedCity() {
     const [cityData, setCityData] = useState("");
+    const [availableCities, setAvailableCities] = useState([])
     const [photo, setPhoto] = useState("");
     const [isDirty, setIsDirty] = useState(false);
 
@@ -68,7 +69,32 @@ export default function FeaturedCity() {
         e.preventDefault();
         setCityData(e.target.value);
         setIsDirty(true);
+        console.log(e.target.value)
     }
+
+
+    const getAvailableCities = async () => {
+        try {
+            const [data] = await Promise.all([
+                callAPI(
+                    `/featured-city/available-city`,
+                    "GET",
+                    {},
+                    true
+                ),
+            ]);
+            setAvailableCities(data.data);
+        } catch (error) {
+            console.log(error);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+
+    useEffect(() => {
+        getAvailableCities()
+    }, []);
 
     if (isLoading) {
         return <LoadingOverlay />;
@@ -106,7 +132,7 @@ export default function FeaturedCity() {
                                         >
                                             {photo == "" ? "Add Icon" : "Change Icon"}
                                         </button>
-                                       <p>{photo !== "" ? "Don't forget to Save & fill the City Name to store data!" : "Choose your images for Icon"}</p>
+                                        <p>{photo !== "" ? "Don't forget to Save & fill the City Name to store data!" : "Choose your images for Icon"}</p>
                                         <input
                                             type="file"
                                             name="file"
@@ -120,14 +146,19 @@ export default function FeaturedCity() {
                                 <div className="account__row">
                                     <div className="account__block">
                                         <label htmlFor="businessCarFirstName">City Name</label>
-                                        <input
-                                            type="text"
+                                        <select
                                             name="businessCarFirstName"
                                             id="businessCarFirstName"
-                                            placeholder="City"
                                             className="form-control"
                                             onChange={handleCityChange}
-                                        />
+                                            defaultValue={''}
+                                        >
+                                            {(availableCities.length) &&
+                                                availableCities.map((item, index) => (
+                                                    <option key={`available-city-item-${index}`} value={item.city}>{item.city}</option>
+                                                ))
+                                            }
+                                        </select>
                                     </div>
                                 </div>
                             </div>
@@ -146,7 +177,7 @@ export default function FeaturedCity() {
                         </form>
                     </div>
                 </div>
-            </AdminLayout>
-        </Layout>
+            </AdminLayout >
+        </Layout >
     );
 }

@@ -19,7 +19,7 @@ interface HeaderProps {
 }
 const Header = (props: HeaderProps) => {
   const session = useSession()
-  console.log("Session : ", session)
+  
   const [showNotificationDropdown, setShowNotificationDropdown] =
     useState<boolean>(false);
   const [showUserDropdown, setShowUserDropdown] = useState<boolean>(false);

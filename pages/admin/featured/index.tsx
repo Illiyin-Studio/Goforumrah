@@ -71,7 +71,6 @@ export default function FeaturedCity() {
             ]);
 
             const updatedTabs = dataAll.data;
-            console.log("data all", dataAll);
 
             const totalCount = featuredData.length;
             const totalPagesAll = Math.ceil(totalCount / itemsPerPage);
