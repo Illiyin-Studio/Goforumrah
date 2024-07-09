@@ -28,6 +28,18 @@
 
   &__title {
     color: $neutral-primary;
+
+    @include media-breakpoint-down(lg) {
+      font-size: x-large;
+    }
+
+    &--form {
+      
+    
+      @include media-breakpoint-down(md) {
+        font-size: medium;
+      }
+    }
   }
 
   &__title-back {
@@ -67,6 +79,14 @@
       height: 40px;
       width: 320px;
       padding-left: toRem(46);
+
+      @include media-breakpoint-down(xl) {
+        width: 320px;
+      }
+      @include media-breakpoint-down(lg) {
+        width: 240px;
+      }
+     
     }
 
     .react-svg {
@@ -83,9 +103,9 @@
   &__notification {
     position: relative;
 
-    @include media-breakpoint-down(md) {
-      display: none;
-    }
+    // @include media-breakpoint-down(md) {
+    //   display: none;
+    // }
   }
 
   &__notification-toggle {
@@ -114,6 +134,18 @@
     border-radius: toRem(20);
     max-width: toRem(336);
     left: toRem(-180) !important;
+
+    @include media-breakpoint-down(xl) {
+      width: toRem(300) !important;
+    }
+
+
+    @include media-breakpoint-down(md) {
+      width: toRem(230) !important;
+    }
+
+    
+
   }
 
   &__notification-dropdown__header {
@@ -146,7 +178,18 @@
     font-size: $font-size-base;
     font-weight: $font-weight-semibold;
     color: $neutral-primary;
+    @include text-shorten(2);
 
+    @include media-breakpoint-down(xl) {
+      font-size: $font-size-sm;
+      width: toRem(200);
+     
+    }
+    @include media-breakpoint-down(md) {
+      font-size: $font-size-sm;
+      width: toRem(100);
+     
+    }
     b {
       font-weight: $font-weight-bold;
     }

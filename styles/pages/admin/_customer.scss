@@ -72,8 +72,34 @@
 
     @include media-breakpoint-down(md){
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
       gap: toRem(24);
+    }
+  }
+
+  &__search {
+    position: relative;
+    display: none;
+    width: 100%;
+    @include media-breakpoint-down(md) {
+     display: block;
+    }
+
+    input {
+      height: toRem(40);
+      width: 100%;
+      padding-left: toRem(46);
+     
+    }
+
+    .react-svg {
+      width: toRem(20);
+      height: toRem(20);
+      color: $neutral-subtle;
+      position: absolute;
+      left: toRem(16);
+      top: 50%;
+      transform: translateY(-50%);
     }
   }
   &__header-split{
@@ -85,14 +111,14 @@
     position: relative;
 
     input {
-      height: 40px;
-      width: 320px;
+      height: toRem(40);
+      width: toRem(320);
       padding-left: toRem(46);
     }
 
     .react-svg {
-      width: 20px;
-      height: 20px;
+      width: toRem(20);
+      height: toRem(20);
       color: $neutral-subtle;
       position: absolute;
       left: toRem(16);

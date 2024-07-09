@@ -34,9 +34,8 @@
   overflow-y: auto;
   @include flex(column, stretch);
 
-  @include media-breakpoint-down(xl){
-    padding: unset;
-  }
+
+
 }
 
 .admin-sidebar-menu {
@@ -47,6 +46,9 @@
   gap: toRem(12);
   @extend .fs-base;
   @extend .fw-normal;
+  @include media-breakpoint-down(sm) {
+    font-size: $font-size-lg;
+  }
   color: $neutral-primary;
   white-space: nowrap;
 
@@ -54,7 +56,7 @@
   &.active {
     color: $green-01;
 
-    @include media-breakpoint-down(xl){
+    @include media-breakpoint-down(xl) {
       background: $neutral-light;
     }
   }
@@ -77,7 +79,7 @@
     transform: translateY(-50%);
     transition: transform 0.3s ease;
 
-    @include media-breakpoint-down(xl){
+    @include media-breakpoint-down(xl) {
       right: toRem(20);
     }
   }
@@ -112,16 +114,17 @@
   }
 }
 
-.admin-sidebar-offcanvas{
+.admin-sidebar-offcanvas {
   overflow: visible;
 
-  &__header{
+  &__header {
     padding: toRem(32) toRem(24) toRem(20) toRem(40);
     @include flex(row, center);
+    
     gap: toRem(28);
-    position: relative;    
+    position: relative;
   }
-  &__header-button{
+  &__header-button {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -132,9 +135,15 @@
     background: $white;
     border: toRem(1) solid $neutral-input;
     border-radius: toRem(100);
-    @include flex(row,center,center);
+    @include flex(row, center, center);
+
+    @include media-breakpoint-down(md) {
+      transform: translateY(-40%);
+    }
+
+   
   }
-  &__body{
+  &__body {
     padding: unset;
   }
 
@@ -143,7 +152,7 @@
     display: none;
     @include media-breakpoint-down(md) {
       display: block;
-    }  
+    }
   }
 
   &__notification-toggle {
@@ -166,5 +175,11 @@
         border: 2px solid $white;
       }
     }
+  }
+}
+
+.offcanvas-start {
+  @include media-breakpoint-down(md) {
+    width: 75% !important;
   }
 }

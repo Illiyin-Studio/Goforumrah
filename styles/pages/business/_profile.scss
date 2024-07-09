@@ -1,4 +1,18 @@
 .business-profile{
+
+  @include media-breakpoint-down(lg){
+    width: 100% !important;
+  }
+
+  .container {
+    @include media-breakpoint-down(lg){
+      width: 70% !important;
+    }
+    @include media-breakpoint-down(md){
+      width: 100% !important;
+    }
+  }
+
   background: $neutral-light;
   padding-bottom: toRem(80);
   min-height: 100vh;
@@ -56,10 +70,19 @@
       font-weight: $font-weight-semibold;
       line-height: $line-height-font-base;
     }
+
+    @include media-breakpoint-down(xs){
+      padding: toRem(0);
+    }
+
     &__block{
       @include flex(column, stretch);
       gap: toRem(8);
       flex: 1 1 0;
+      @include media-breakpoint-down(lg){
+        @include flex(column, start, center);
+        gap: toRem(20);
+      }
     }
     &__row{
       @include flex(row, stretch);      
@@ -75,6 +98,18 @@
     }
     &__profile{
       @include flex(row, center);
+
+      @include media-breakpoint-down(lg) {
+        @include grid(
+          $grid_template_columns: repeat(2, 1fr),
+          $grid_template_rows: repeat(2, 1fr),
+          $align-items: center,
+        );
+      }
+
+      img {
+        grid-row: span 2;
+      }
       gap: toRem(24);
       object-fit: cover;
     }
