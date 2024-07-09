@@ -164,7 +164,7 @@
 
   &__notification-dropdown__list-item {
     padding: toRem(16) 0;
-    @include flex(row, flex-start);
+    @include flex(row, flex-start, space-between);
     gap: toRem(8);
     border-bottom: toRem(1) solid $neutral-separator;
   }

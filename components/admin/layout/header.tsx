@@ -147,7 +147,7 @@ const Header = (props: HeaderProps) => {
             <div className="admin-header__notification-dropdown__list">
               {/* Looping data notifications */}
               {dataNotifications.length !== 0 &&
-                dataNotifications.map((data, index) => (
+                dataNotifications.slice(-3).map((data, index) => (
                   <Link
                     key={index}
                     href="#"
