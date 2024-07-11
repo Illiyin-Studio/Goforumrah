@@ -1,14 +1,15 @@
-.business-profile{
+.business-profile {
+  width: 100%;
+  padding: toRem(0) toRem(56);
 
-  @include media-breakpoint-down(lg){
-    width: 100% !important;
+
+  @media (max-width: 320px) {
+    padding: toRem(0);
   }
+  
 
   .container {
-    @include media-breakpoint-down(lg){
-      width: 70% !important;
-    }
-    @include media-breakpoint-down(md){
+    @include media-breakpoint-down(lg) {
       width: 100% !important;
     }
   }
@@ -17,14 +18,14 @@
   padding-bottom: toRem(80);
   min-height: 100vh;
 
-  &__header{
+  &__header {
     padding: toRem(16) 0;
-    background: $white; 
+    background: $white;
   }
-  &__header-inner{
+  &__header-inner {
     @include flex(row, center, space-between);
   }
-  &__header-back{
+  &__header-back {
     @include flex(row, center);
     gap: toRem(24);
     color: $neutral-primary;
@@ -32,16 +33,16 @@
     border: none;
     outline: none;
 
-    svg{
+    svg {
       color: $green-01;
     }
-    h4{
-      @include media-breakpoint-down(sm){
+    h4 {
+      @include media-breakpoint-down(sm) {
         display: none;
       }
     }
   }
-  .account{
+  .account {
     @include flex(column, stretch);
     gap: toRem(24);
     padding: toRem(24);
@@ -50,84 +51,102 @@
     border-radius: toRem(16);
     background: $white;
 
-    label{
-     font-size: $font-size-base;
-     font-weight: $font-weight-semibold;
-     color: $neutral-secondary; 
+    label {
+      font-size: $font-size-base;
+      font-weight: $font-weight-semibold;
+      color: $neutral-secondary;
     }
-    input[type="text"],input[type="email"]{
+    input[type="text"],
+    input[type="email"] {
       padding: toRem(13) toRem(16);
       background: $white;
       border-radius: toRem(10);
       font-weight: $font-weight-semibold;
       color: $neutral-primary;
 
-      &::placeholder{
+      &::placeholder {
         color: $neutral-input;
       }
     }
-    input[type="tel"]{
+    input[type="tel"] {
       font-weight: $font-weight-semibold;
       line-height: $line-height-font-base;
     }
 
-    @include media-breakpoint-down(xs){
+    @include media-breakpoint-down(xs) {
       padding: toRem(0);
     }
 
-    &__block{
+    &__block {
       @include flex(column, stretch);
       gap: toRem(8);
       flex: 1 1 0;
-      @include media-breakpoint-down(lg){
+      @include media-breakpoint-down(lg) {
         @include flex(column, start, center);
         gap: toRem(20);
       }
     }
-    &__row{
-      @include flex(row, stretch);      
+    &__row {
+      width: 50%;
+
+      @include flex(row, stretch);
       gap: toRem(24);
 
-      @include media-breakpoint-down(md){
+      @include media-breakpoint-down(md) {
         gap: toRem(16);
       }
-      @include media-breakpoint-down(sm){
+      @include media-breakpoint-down(sm) {
+        width: 100%;
         flex-direction: column;
         gap: toRem(24);
       }
     }
-    &__profile{
+    &__profile {
       @include flex(row, center);
 
       @include media-breakpoint-down(lg) {
         @include grid(
           $grid_template_columns: repeat(2, 1fr),
           $grid_template_rows: repeat(2, 1fr),
+          $align-items: center
+        );
+      }
+
+      @include media-breakpoint-down(sm) {
+        width: 100%;
+        @include grid(
+          $grid_template_columns: repeat(1, 1fr),
           $align-items: center,
+          $justify-content: center,
+          $grid-gap: toRem(16)
         );
       }
 
       img {
+        @include media-breakpoint-down(sm) {
+          width: 100%;
+          height: 100%;
+        }
         grid-row: span 2;
       }
       gap: toRem(24);
       object-fit: cover;
     }
-    &__profile-preview{
+    &__profile-preview {
       width: toRem(104);
       height: toRem(104);
       border-radius: toRem(16);
     }
   }
-  .company{
+  .company {
     @include flex(column, stretch);
     gap: toRem(24);
     padding: toRem(24);
-    margin-top: toRem(24);    
+    margin-top: toRem(24);
     border-radius: toRem(16);
     background: $white;
 
-    &__tab{
+    &__tab {
       display: flex;
       flex-direction: column;
       gap: toRem(20);
@@ -138,7 +157,7 @@
       position: relative;
       z-index: 1;
       width: 100%;
-  
+
       &::before {
         content: "";
         position: absolute;
@@ -149,7 +168,7 @@
         left: 0;
         bottom: 0;
       }
-  
+
       & > * {
         border-radius: 0;
         border: none;
@@ -158,16 +177,19 @@
         padding: toRem(16) toRem(32);
         font-size: $font-size-base;
         font-weight: $font-weight-base;
-        color: $blue-whale-01;        
-  
-        @include media-breakpoint-down(sm){
+        color: $blue-whale-01;
+
+        @include media-breakpoint-down(sm) {
           padding: toRem(12) toRem(16);
         }
-  
+
         &:not(.active):hover {
-          background-color: shade-color(transparent, $btn-hover-bg-shade-amount);
+          background-color: shade-color(
+            transparent,
+            $btn-hover-bg-shade-amount
+          );
         }
-  
+
         &.active {
           font-weight: $font-weight-bold;
           color: $neutral-primary;
@@ -175,86 +197,96 @@
         }
       }
     }
-    &__tab-content{
+    &__tab-content {
       @include flex(column, stretch);
       gap: toRem(16);
     }
 
-    label{
-     font-size: $font-size-base;
-     font-weight: $font-weight-semibold;
-     color: $neutral-secondary; 
+    label {
+      font-size: $font-size-base;
+      font-weight: $font-weight-semibold;
+      color: $neutral-secondary;
     }
-    input[type="text"],input[type="number"],select,textarea{
-      padding: toRem(13) toRem(16);      
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      padding: toRem(13) toRem(16);
       border-radius: toRem(10);
       font-weight: $font-weight-semibold;
       color: $neutral-primary;
 
-      &::placeholder{
+      &::placeholder {
         color: $neutral-input;
       }
     }
-    input[type="tel"]{
+    input[type="tel"] {
       font-weight: $font-weight-semibold;
       line-height: $line-height-font-base;
     }
-    &__block{
+    &__block {
       @include flex(column, stretch);
       gap: toRem(8);
       flex: 1 1 0;
+
+    
+
+
     }
-    &__row{
-      @include flex(row, stretch);      
+    &__row {
+
+  
+
+      @include flex(row, stretch);
       gap: toRem(24);
 
-      @include media-breakpoint-down(md){
+      @include media-breakpoint-down(md) {
         gap: toRem(16);
       }
-      @include media-breakpoint-down(sm){
+      @include media-breakpoint-down(sm) {
         flex-direction: column;
         gap: toRem(24);
       }
     }
-    &__profile{
+    &__profile {
       @include flex(row, center);
       gap: toRem(24);
       object-fit: cover;
     }
-    &__profile-preview{
+    &__profile-preview {
       width: toRem(104);
       height: toRem(104);
       border-radius: toRem(16);
     }
-    &__document{
+    &__document {
       @include flex(row, center);
       gap: toRem(12);
       padding: toRem(24);
       background: $white;
       border: toRem(1) solid $neutral-input;
-      border-radius: toRem(16);      
+      border-radius: toRem(16);
 
-      svg{
-        color: $green-01
+      svg {
+        color: $green-01;
       }
     }
-    &__document-icon{
+    &__document-icon {
       @include flex(row, center, center);
       padding: toRem(8);
       background: $neutral-light;
       border-radius: toRem(50);
-      @include media-breakpoint-down(sm){
+      @include media-breakpoint-down(sm) {
         display: none;
-      }      
+      }
     }
-    &__document-text{
+    &__document-text {
       font-size: $font-size-xl;
       font-weight: $font-weight-bold;
       color: $neutral-primary;
       flex-grow: 1;
     }
 
-    .file-upload{
+    .file-upload {
       @include flex(column, center, center);
       gap: toRem(16);
       padding: toRem(32);
@@ -262,42 +294,42 @@
       border: toRem(1) dashed $green-01;
       background: $white;
       min-height: toRem(252);
-  
-      &__inner{
+
+      &__inner {
         @include flex(column, center);
         gap: toRem(16);
       }
-      &__text{
+      &__text {
         @include flex(column, center);
         gap: toRem(8);
         text-align: center;
       }
-      &__text-title{
+      &__text-title {
         font-size: $font-size-lg;
         font-weight: $font-weight-bold;
         color: $neutral-primary;
       }
-      &__text-subtitle{
+      &__text-subtitle {
         font-size: $font-size-base;
         font-weight: $font-weight-base;
         color: $neutral-secondary;
       }
-  
-      &__button{
+
+      &__button {
         font-size: $font-size-base;
         font-weight: $font-weight-bold;
         color: $neutral-primary;
 
-        &:hover{
+        &:hover {
           color: $white;
         }
       }
-      &__list{
+      &__list {
         appearance: none;
         padding: 0;
         margin: 0;
       }
-      &__list-item{
+      &__list-item {
         appearance: none;
         font-size: $font-size-lg;
         font-weight: $font-weight-base;
@@ -306,7 +338,7 @@
         gap: toRem(8);
         margin-bottom: toRem(16);
 
-        button{
+        button {
           @include flex(row, center, center);
           padding: toRem(8);
           border-radius: toRem(50);
@@ -316,7 +348,7 @@
           color: $danger;
         }
 
-        &:last-child{
+        &:last-child {
           margin: 0;
         }
       }

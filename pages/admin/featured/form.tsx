@@ -99,19 +99,13 @@ export default function FeaturedCity() {
     if (isLoading) {
         return <LoadingOverlay />;
     }
-    const availableCitiess = [
-        { city: 'New York' },
-        { city: 'Los Angeles' },
-        { city: 'Chicago' },
-        { city: 'Houston' },
-        { city: 'Philadelphia' }
-      ];
+
       
     return (
         <Layout>
             <AdminLayout pageTitle="Featured City Form" enableBack={true}>
-                <div className="business-profile w-50">
-                    <div className="container">
+                <div className="business-profile">
+                    <div>
                         <form id="myForm" onSubmit={onSubmitFeatured}>
                             <div className="account mb-0">
                                 <div className="account__block">
@@ -160,8 +154,8 @@ export default function FeaturedCity() {
                                             onChange={handleCityChange}
                                             defaultValue={''}
                                         >
-                                            {(availableCitiess.length) &&
-                                                availableCitiess.map((item, index) => (
+                                            {(availableCities.length) &&
+                                                availableCities.map((item, index) => (
                                                     <option key={`available-city-item-${index}`} value={item.city}>{item.city}</option>
                                                 ))
                                             }
