@@ -9,6 +9,14 @@
   box-shadow: 0px 12px 44px rgba(5, 44, 71, 0.05);
   height: 86px;
 
+  @include media-breakpoint-down(lg){
+    @include flex(column, stretch, center);
+    border-radius: $border-radius-lg;
+    padding: toRem(20) toRem(20);
+    height: fit-content;
+    gap: toRem(18);
+  }
+
   &--homepage{
     @include media-breakpoint-down(lg){
       flex-direction: column;

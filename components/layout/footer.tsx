@@ -48,8 +48,8 @@ const Footer = (props: IProps) => {
   return (
     <footer className="footer">
       <div className="container footer-container">
-        <div className="row gx-4 footer-content-top ">
-          <div className="col-4 col-md" style={{marginBottom: '1.5rem'}}>
+        <div className="row gx-4 gy-8 footer-content-top mb-8">
+          <div className="col-md-4 col-6 row-2" style={{marginBottom: '1.5rem'}}>
             <div className="footer-menu">
               <h5 className="footer-menu__title">Explore</h5>
               <div className="footer-menu__links">
@@ -68,7 +68,7 @@ const Footer = (props: IProps) => {
               </div>
             </div>
           </div>
-          <div className="col-4 col-md">
+          <div className="col-md-4 col-6 row-1 ">
             <div className="footer-menu">
               <h5 className="footer-menu__title">Groups</h5>
               <div className="footer-menu__links">
@@ -79,7 +79,7 @@ const Footer = (props: IProps) => {
               </div>
             </div>
           </div>
-          <div className="col-4 col-md">
+          <div className="col-md-4 col-12 ">
             <div className="footer-menu">
               <h5 className="footer-menu__title">Join goforumrah.com</h5>
               <div className="footer-menu__links">
@@ -92,7 +92,7 @@ const Footer = (props: IProps) => {
               </div>
             </div>
           </div>
-          <div className="col-4 col-md">
+          <div className="col-md-4 col-6 row-1 ">
             <div className="footer-menu">
               <h5 className="footer-menu__title">Tools/ Login</h5>
               <div className="footer-menu__links">
@@ -105,7 +105,7 @@ const Footer = (props: IProps) => {
               </div>
             </div>
           </div>
-          <div className="col-4 col-md">
+          <div className="col-md-4 col-6 row-2 ">
             <div className="footer-menu">
               <h5 className="footer-menu__title">Support</h5>
               <div className="footer-menu__links">
@@ -117,7 +117,7 @@ const Footer = (props: IProps) => {
               </div>
             </div>
           </div>
-          <div className="col-4 col-md">
+          <div className="col-md-4 col-6 row-2 ">
             <div className="footer-menu">
               <h5 className="footer-menu__title">About Us</h5>
               <div className="footer-menu__links">
@@ -151,7 +151,7 @@ const Footer = (props: IProps) => {
               </Link>
             </div>
           </div>
-          <div style={{ flex: '4.1' }}>
+          <div style={{ flex: '4.1' }} className='w-100 w-md-auto'>
             <div className="footer-content-top--separator"></div>
             <div className="col">
               <div className="footer-menu subscribe-wrap">
