@@ -73,10 +73,6 @@
       line-height: $line-height-font-base;
     }
 
-    @include media-breakpoint-down(xs) {
-      padding: toRem(0);
-    }
-
     &__block {
       @include flex(column, stretch);
       gap: toRem(8);
