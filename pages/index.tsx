@@ -535,6 +535,8 @@ const HotelRecommendationSection = (props: { service: Services }) => {
 }
 
 const InspirationTripSection = () => {
+  const router = useRouter();
+  const { search } = router.query;
   const [blogs, setBlogs] = useState<{ id_blog, id_blog_category, title, title_icon, datetime, content, featured, soft_delete, created_at, updated_at }[]>([])
   const { error, ok, data, loading } = useFetch('/homepage/blogs', 'GET')
 
@@ -549,7 +551,7 @@ const InspirationTripSection = () => {
       {(blogs?.length && !loading) && (
         <section>
           <div className="container">
-            <div className="section-heading">
+            <div className={`section-heading ${search === 'loyalty' ? 'mt-8 mt-lg-0 ' : 'mt-0'}`}>
               <h3 className="section-heading__title">Get inspiration for your next trip</h3>
               <div className="section-heading__description">Know your destination like your own city.</div>
             </div>

@@ -1,4 +1,5 @@
 .navbar{
+
   .custom-dropdown{
     .navbar__user{
       @include flex(row, center, center);
@@ -47,7 +48,12 @@
       }
     }
   }
+
   .navbar__selected-option{
     cursor: pointer;
+
+    &__icon{
+      width: 40px !important;
+    }
   }
 }

@@ -8,13 +8,14 @@
     border: none;
     padding-bottom: 0;
 
-    &>*:first-child:not(:last-child) {
+    & > *:first-child:not(:last-child) {
       padding-left: toRem(36);
     }
   }
 
   .btn-close {
-    background: transparent $btn-close-bg-neutral-primary center/1.25rem auto no-repeat;
+    background: transparent $btn-close-bg-neutral-primary center/1.25rem auto
+      no-repeat;
   }
 
   .form-control-wrapper {
@@ -30,7 +31,7 @@
     transform: translateY(-50%);
     cursor: pointer;
 
-    &~.form-control {
+    & ~ .form-control {
       padding-right: toRem(52);
     }
   }
@@ -46,7 +47,7 @@
   &__form {
     margin-top: toRem(32);
 
-    &>*:not(:last-child) {
+    & > *:not(:last-child) {
       margin-bottom: toRem(24);
     }
 
@@ -110,6 +111,43 @@
 
     .react-svg {
       color: $success-main;
+    }
+  }
+}
+
+.navbar__modal {
+
+
+  @include media-breakpoint-down(md) {
+    position: absolute;
+    top: 100%;
+    z-index: 4000;
+    background-color: white;
+    padding: toRem(18) toRem(0);
+    width: 100%;
+    left: 0;
+    display: flex;
+  }
+
+  &__header {
+    &-title {
+      display: none;
+
+      @include media-breakpoint-down(lg) {
+        font-size: toRem(20);
+        display: block;
+      }
+    }
+    &-btn {
+      display: none;
+
+      @include media-breakpoint-down(lg) {
+        display: block;
+        position: absolute;
+        right: 20px;
+        top: 35px;
+        box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.08)
+      }
     }
   }
 }
