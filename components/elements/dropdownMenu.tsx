@@ -1,30 +1,35 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef } from 'react';
 
 interface IProps {
-  children?: React.ReactNode
-  show: boolean,
-  setShow: React.Dispatch<React.SetStateAction<boolean>>
+  children?: React.ReactNode;
+  show: boolean;
+  setShow: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const DropdownMenu = ({ children, show, setShow, className, ...props }: IProps & React.HTMLAttributes<HTMLDivElement>) => {
-  const wrapperRef = useRef<HTMLDivElement>(null)
+  const wrapperRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    function handleClickOutside(event) {
-      if (wrapperRef.current && !wrapperRef.current.contains(event.target)) setShow(false)
+    const handleClickOutside = (event: MouseEvent) => {
+      if (wrapperRef.current && !wrapperRef.current.contains(event.target as Node)) {
+        setShow(false);
+      }
+    };
+
+    if (show) {
+      document.addEventListener('mousedown', handleClickOutside);
     }
 
-    document.addEventListener('mousedown', handleClickOutside)
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside)
-    }
-  }, [wrapperRef])
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [show, setShow]);
 
-  return show && (
+  return show ? (
     <div ref={wrapperRef} {...{ ...props, className: (className || '') + ' custom-dropdown-menu' }}>
       {children}
     </div>
-  )
-}
+  ) : null;
+};
 
-export default DropdownMenu
+export default DropdownMenu;

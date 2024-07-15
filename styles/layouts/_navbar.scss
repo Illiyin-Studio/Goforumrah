@@ -47,6 +47,7 @@
     left: auto !important;
     right: 0;
     max-width: toRem(289);
+    z-index: 40;
     padding: toRem(8);
 
     &.agent {

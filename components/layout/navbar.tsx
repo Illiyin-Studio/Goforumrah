@@ -152,9 +152,20 @@ const Navbar = (props: IProps) => {
               />
             </div>
           )}
-          <div className="d-flex  align-items-center gap-4">
+          <div className="d-flex flex-row-reverse  align-items-center gap-md-0 gap-4">
+          <button
+              className="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarSupportedContent"
+              aria-controls="navbarSupportedContent"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <SVGIcon src={Icons.Sort} height={24} width={24} />
+            </button>
             {isAuthenticated && !hideAuthButtons && (
-              <div className="custom-dropdown d-block d-md-none ">
+              <div className="custom-dropdown ">
                 <div
                   onClick={() => setShowRatingDropdown(true)}
                   className="navbar__user"
@@ -265,18 +276,8 @@ const Navbar = (props: IProps) => {
               </div>
             )}
 
-            <button
-              className="navbar-toggler"
-              type="button"
-              data-bs-toggle="collapse"
-              data-bs-target="#navbarSupportedContent"
-              aria-controls="navbarSupportedContent"
-              aria-expanded="false"
-              aria-label="Toggle navigation"
-            >
-              <SVGIcon src={Icons.Sort} height={24} width={24} />
-            </button>
-          </div>
+        
+         
 
           <div
             className="collapse navbar-collapse navbar__modal"
@@ -439,7 +440,7 @@ const Navbar = (props: IProps) => {
                     />
                     <span className="d-block d-md-none text-neutral-subtle">Notifications</span>
                   </Link>
-                  <div className="custom-dropdown d-none d-md-block">
+                  {/* <div className="custom-dropdown d-none d-md-block">
                     <div
                       onClick={() => setShowRatingDropdown(true)}
                       className="navbar__user"
@@ -551,7 +552,7 @@ const Navbar = (props: IProps) => {
                         />
                       </a>
                     </DropdownMenu>
-                  </div>
+                  </div> */}
                 </>
               )}
 
@@ -578,6 +579,7 @@ const Navbar = (props: IProps) => {
                   </button>
                 )}
             </div>
+          </div>
           </div>
         </div>
       </nav>
