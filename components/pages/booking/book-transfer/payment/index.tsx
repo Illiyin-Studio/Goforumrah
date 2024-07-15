@@ -312,28 +312,32 @@ const Countdown = (props) => {
   const calculateRemainingTime = () => {
     const createdAtTimestamp = new Date(props.data.created_at).getTime();
     const currentTime = new Date().getTime();
-    const timeDifferenceInSeconds = Math.floor((currentTime - createdAtTimestamp) / 1000);
+    const timeDifferenceInSeconds = Math.floor(
+      (currentTime - createdAtTimestamp) / 1000
+    );
 
-    // Set a limit for the countdown (e.g., 24 hours)
     const maxCountdown = 24 * 60 * 60;
 
     return Math.max(maxCountdown - timeDifferenceInSeconds, 0);
   };
+  const [remainingTime, setRemainingTime] = useState(null);
 
-  // Create a state variable for the remaining time (in seconds)
-  const [remainingTime, setRemainingTime] = useState(calculateRemainingTime);
-
-  // Update the countdown every second
+  // Initialize the remaining time on the client side
   useEffect(() => {
+    setRemainingTime(calculateRemainingTime());
+
     const timer = setInterval(() => {
       setRemainingTime((prevTime) => Math.max(prevTime - 1, 0));
     }, 1000);
-
-    // Clear the interval when the component unmounts
     return () => {
       clearInterval(timer);
     };
-  }, []);
+  }, [props.data.created_at]);
+
+  // If remainingTime is null, don't render the countdown
+  if (remainingTime === null) {
+    return null;
+  }
   return (
     <div className="booking-hotel__timer">
       <div className="container">
