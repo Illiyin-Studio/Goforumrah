@@ -1,4 +1,5 @@
 import React from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import { Icons } from '@/types/enums';
 import SVGIcon from '@/components/elements/icons';
@@ -10,41 +11,42 @@ interface IProps {
   children?: React.ReactNode;
 }
 
-const handleSubscribe = async (e: React.FormEvent<HTMLFormElement>) => {
-  e.preventDefault();
-
-  const formData = new FormData(e.currentTarget);
-  const email = formData.get('email') as string; // Assuming the input field has name="email"
-
-  // Extracting first name and last name from email address
-  const atIndex = email.indexOf('@');
-  const firstName = email.substring(0, atIndex);
-  const lastName = email.substring(0, atIndex); // Default last name, change as needed
-
-  const dataToSend = {
-    email: email,
-    firstname: firstName,
-    lastname: lastName,
-  };
-
-  try {
-    const { status, data, ok, error } = await callAPI('/mailchimp/create-contact', 'POST', dataToSend, true);
-
-    if (ok) {
-      // Handle success, maybe show a success message to the user
-      window.location.reload();
-      console.log('Subscription successful', data);
-    } else {
-      // Handle error, maybe show an error message to the user
-      console.error('Subscription failed', error);
-    }
-  } catch (error) {
-    console.error('There was a problem subscribing:', error);
-    e.preventDefault(); // Prevent page refresh on error
-  }
-};
-
 const Footer = (props: IProps) => {
+  const [isSubscribe, setIsSubscribe] = useState<boolean>()
+  const handleSubscribe = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+    const email = formData.get('email') as string; // Assuming the input field has name="email"
+
+    // Extracting first name and last name from email address
+    const atIndex = email.indexOf('@');
+    const firstName = email.substring(0, atIndex);
+    const lastName = email.substring(0, atIndex); // Default last name, change as needed
+
+    const dataToSend = {
+      email: email,
+      firstname: firstName,
+      lastname: lastName,
+    };
+
+    try {
+      const { status, data, ok, error } = await callAPI('/mailchimp/create-contact', 'POST', dataToSend, true);
+
+      if (ok) {
+        // Handle success, maybe show a success message to the user
+        // window.location.reload();
+        setIsSubscribe(true);
+        console.log('Subscription successful', data);
+      } else {
+        // Handle error, maybe show an error message to the user
+        console.error('Subscription failed', error);
+      }
+    } catch (error) {
+      console.error('There was a problem subscribing:', error);
+      e.preventDefault(); // Prevent page refresh on error
+    }
+  };
   return (
     <footer className="footer">
       <div className="container footer-container">
@@ -158,12 +160,18 @@ const Footer = (props: IProps) => {
                 <h5 className="footer-menu__title">Join Our Newsletter</h5>
                 <div>
                   <div>Sign up and we'll send the best deals to you</div>
-                  <form onSubmit={handleSubscribe} className="subscribe-form">
-                    <input className="form-control" style={{ width: '100%' }} name="email" type="email" placeholder="Enter your email here" />
-                    <button className="btn btn-success" type="submit">
-                      Subscribe
-                    </button>
-                  </form>
+                  {!isSubscribe ? (
+                    <form onSubmit={handleSubscribe} className="subscribe-form">
+                      <input className="form-control" style={{ width: '100%' }} name="email" type="email" placeholder="Enter your email here" required />
+                      <button className="btn btn-success" type="submit">
+                        Subscribe
+                      </button>
+                    </form>
+                  ) : (
+                    <div className='subscribe-banner'>
+                      <p>Thank you for subscribing!</p>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

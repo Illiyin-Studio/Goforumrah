@@ -110,10 +110,11 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
   //   }
   // }, [dateRange])
   useEffect(() => {
-    if (dateHasChanged && dateRange.startDate.getTime() !== dateRange.endDate.getTime()) {
+    if (isDateRangeHasChanged && dateRange.startDate.getTime() !== dateRange.endDate.getTime()) {
       localStorage.setItem('search-hotel-date', JSON.stringify(dateRange));
     }
-  }, [dateHasChanged, dateRange]);
+    
+  }, [isDateRangeHasChanged, dateRange]);
   useEffect(() => {
     if (passengerHasChanged) {
       localStorage.setItem('search-hotel-passenger', JSON.stringify(passenger))
