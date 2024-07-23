@@ -184,7 +184,7 @@ const Footer = (props: IProps) => {
           <Link href="/terms">Terms of Use</Link>
           <Link href="/privacy">Privacy and Cookies Statement</Link>
         </div>
-        <div className='text-center mt-6'>© 2024 Powered by alfursaangroup.com - All rights reserved.</div>
+        <div className='text-center mt-6'>© 2024 Powered by riyadhtourism.co - All rights reserved.</div>
       </div>
     </footer>
   );
