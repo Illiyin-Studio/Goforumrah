@@ -84,12 +84,15 @@ const SearchHotel = ({ }: IProps) => {
   const [selectedSortBy, setSelectedSortBy] = useState<number>(0)
 
   const loadHotels = async () => {
+    console.log('load hotels')
     const savedDateRange = localStorage.getItem('search-hotel-date')
     let initialDateRange: Range = JSON.parse(savedDateRange)
 
     const savedPassenger = localStorage.getItem('search-hotel-passenger')
     let initialPassenger: HotelPassenger = JSON.parse(savedPassenger)
 
+    console.log('search', search)
+    console.log('initialDateRange', initialDateRange)
     if (!search || !initialDateRange) return
 
     setLoading(true)
@@ -138,12 +141,14 @@ const SearchHotel = ({ }: IProps) => {
         checkOutDate,
         hotel_photo_thumbnail: hotel?.hotel_photo?.[0]?.photo || Images.Placeholder,
       }))
+      console.log('modifiedData', modifiedData)
       setData(modifiedData)
       setPassenger(initialPassenger)
       setTotalData(data?.total || 0)
       setLastPage(data?.last_page || 1)
     } else {
       // TODO: Handle the error
+      console.error('Error fetching hotels:', error)
     }
     
     setLoading(false)
@@ -158,15 +163,15 @@ const SearchHotel = ({ }: IProps) => {
 
   useEffect(() => {
     loadHotels()
+    window.scrollTo(0, 0)
   }, [search, filters, selectedSortBy, currentPage])
-
 
   return (
     <main className="search-hotel">
       <div className="search-hotel__header-form">
         <div className="container">
           <HotelBreadCrumb />
-          <HotelSearchBar useVariant={true} search={search} onSearchChange={() => loadHotels()} />
+          <HotelSearchBar useVariant={true} search={search} onSearchChange={() => {loadHotels(); console.log('changes head')}} />
         </div>
       </div>
       <HeaderFilters

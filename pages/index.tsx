@@ -665,12 +665,10 @@ const HotelRecommendationSection = (props: { service: Services }) => {
 
   useEffect(() => {
     if (!loading && data && ok) {
-      const tabs = {};
-
-      data.length &&
-        data.map(({ city, hotels }) => {
-          tabs[city] = hotels;
-        });
+      const tabs = {}
+      data.length && data.map(({ city, hotels }) => {
+        tabs[city] = hotels
+      })
 
       setTabs(tabs);
       setSelectedTab(Object.keys(tabs)[0]);

@@ -55,6 +55,18 @@
     }
   }
 
+  .subscribe-banner{
+    @include flex(row, stretch);
+    padding: toRem(10);
+    margin-top: toRem(16);
+    background-color: $green-05;
+    border: 1px solid $green-01;
+    border-radius: toRem(8);
+    font-size: toRem(16);
+    color: $green-01;
+    font-weight: $font-weight-bold;
+  }
+
   .footer-content-middle {
     @include flex(row, flex-start, space-between);
     gap: toRem(48);
