@@ -100,11 +100,12 @@ export default function FeaturedCity() {
         return <LoadingOverlay />;
     }
 
+      
     return (
         <Layout>
             <AdminLayout pageTitle="Featured City Form" enableBack={true}>
-                <div className="business-profile w-50">
-                    <div className="container">
+                <div className="business-profile">
+                    <div>
                         <form id="myForm" onSubmit={onSubmitFeatured}>
                             <div className="account mb-0">
                                 <div className="account__block">

@@ -14,7 +14,7 @@ const BannerInfo = (props: IProps) => {
   const { title, description, icon, linkText, linkURL } = props
 
   return (
-    <div className="homepage__banner" >
+    <div className="homepage__banner mt-5 mt-lg-0" >
       <div className="col-auto">
         <div className="icon">
           <SVGIcon src={icon} width={24} height={24} />
