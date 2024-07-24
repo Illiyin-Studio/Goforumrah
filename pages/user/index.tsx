@@ -245,7 +245,7 @@ const MyBooking = () => {
       linkURL: `/user/booking/hotel/${item?.id_hotel_booking}`,
     })),
     ...carBookings.map((item) => ({
-      type: Services.BookTransfer,
+      type: Services.CarHire,
       created_at: item?.created_at,
       image: item?.photo || Images.Placeholder,
       orderId: item?.id_car_booking,
@@ -462,10 +462,10 @@ const MyBooking = () => {
                         linkURL={booking.linkURL}
                       />
                     )) ||
-                    (booking.type === Services.BookTransfer && (
+                    (booking.type === Services.CarHire && (
                       <ManageCard
                         key={index}
-                        type={Services.BookTransfer}
+                        type={Services.CarHire}
                         id_booking={booking.id_booking}
                         image={booking.image}
                         orderId={booking.orderId}
@@ -585,7 +585,7 @@ const MyBooking = () => {
                   {selectedFilter === "Car" && !!carBookings.length && carBookings.map((item, index) => (
                     <ManageCard
                       key={index}
-                      type={Services.BookTransfer}
+                      type={Services.CarHire}
                       image={item?.photo || Images.Placeholder}
                       orderId={item?.id_car_booking}
                       name={{ name: `${item?.car_brand} ${item?.edition}` }}

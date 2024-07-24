@@ -34,6 +34,8 @@ export enum Icons {
   CalendarWithDate = "/images/icons/calendar_icon_with_date.svg",
   Car = "/images/icons/car_icon.svg",
   CarFilled = "/images/icons/icon_car.svg",
+  cityTransfer = "/images/icons/city_transfer_icon.svg",
+  citytransferFilled = "/images/icons/icon_city_transfer.svg",
   Cancel = "/images/icons/cancel_icon.svg",
   Check = "/images/icons/check_icon.svg",
   ChartPie = "/images/icons/chart_pie_icon.svg",
@@ -180,8 +182,9 @@ export enum Images {
 export enum Services {
   Hotel = 'hotel',
   Flights = 'flights',
-  Train = 'trains',
-  BookTransfer = 'book-transfer',
+  Train = 'train',
+  CityTransfer = 'city-transfer',
+  CarHire = 'car-hire',
   TourPackage = 'tour-package',
   Skyscanner = 'skyscanner',
   ziyarah = 'ziyarah',
@@ -191,7 +194,7 @@ export enum Services {
 export enum AgentServices {
   Hotel = 'hotel',
   Flights = 'flights',
-  BookTransfer = 'book-transfer',
+  CarHire = 'car-hire',
   TourPackage = 'tour-package'
 }
 

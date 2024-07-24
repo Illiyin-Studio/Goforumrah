@@ -20,6 +20,7 @@ import headerCoverFlights from "@/assets/images/home_header_cover_flights.png";
 import headerCoverCarRental from "@/assets/images/home_header_cover_car_rental.png";
 import headerCoverTourPackage from "@/assets/images/home_header_cover_tour_package.png";
 import headerCoverTrain from "@/assets/images/home_header_cover_train.png";
+import headerCoverCityTransfer from "@/assets/images/header_cover_city_transfer.jpg";
 import airlinePartner1 from "@/assets/images/airline_partner_emirates.png";
 import airlinePartner2 from "@/assets/images/airline_partner_ia.png";
 import airlinePartner3 from "@/assets/images/airline_partner_etihad.png";
@@ -88,7 +89,13 @@ const header: {
     description: "Search low prices on hotels, homes and much more...",
     cover: headerCoverFlights,
   },
-  [Services.BookTransfer]: {
+  [Services.CityTransfer]: {
+    title: "Book Your City Transfer",
+    description:
+      "Find low prices on transfers between cities and destinations.",
+    cover: headerCoverCityTransfer,
+  },
+  [Services.CarHire]: {
     title: "Find your best ride",
     description: "Search low prices on hotels, homes and much more...",
     cover: headerCoverCarRental,
@@ -203,7 +210,7 @@ const BannerSection = (props: { service: Services }) => {
       linkText: "Learn More",
       linkURL: "https://www.who.int/health-topics/coronavirus#tab=tab_1",
     },
-    [Services.BookTransfer]: {
+    [Services.CarHire]: {
       title: "Clean cars. Flexible bookings. Socially distant rental counters.",
       description:
         "We’re working with our partners to keep you safe and in the driving seat.",
@@ -407,9 +414,7 @@ const AirlinePartnerSection = (props: { service: Services }) => {
 };
 
 const PopularCarBrandsSection = (props: { service: Services }) => {
-  const hasPopularCarBrandsSection = [Services.BookTransfer].includes(
-    props.service
-  );
+  const hasPopularCarBrandsSection = [Services.CarHire].includes(props.service);
 
   const [brands, setBrands] = useState<{ id_car_brands; name_brand; icon }[]>(
     []
@@ -460,7 +465,7 @@ const PopularCarBrandsSection = (props: { service: Services }) => {
 };
 
 const PopularDestinationsSection = (props: { service: Services }) => {
-  const hasPopularDestinationsSection = [Services.BookTransfer].includes(
+  const hasPopularDestinationsSection = [Services.CarHire].includes(
     props.service
   );
   const destinations = [

@@ -37,7 +37,7 @@ export interface HotelPassenger {
   room: number
 }
 
-export interface BookTransfer {
+export interface CarHire {
   id_car_business: number
   id_car_business_fleet: number
   fuel_type: string

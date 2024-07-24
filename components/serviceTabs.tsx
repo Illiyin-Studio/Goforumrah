@@ -10,8 +10,9 @@ interface IProps {
 const icons = {
   [Services.Hotel]: Icons.Hotel,
   [Services.Flights]: Icons.Flight,
-  [Services.BookTransfer]: Icons.Car,
+  [Services.CarHire]: Icons.Car,
   [Services.Train]: Icons.Train,
+  [Services.CityTransfer]: Icons.cityTransfer,
   [Services.TourPackage]: Icons.SunHorizon,
   [Services.ziyarah]: Icons.Ziyarah,
   [Services.Loyalty]: Icons.Money,
@@ -40,6 +41,9 @@ const ServiceTabs = (props: IProps) => {
                   selected === Services.Train &&
                   Services[key] === Services.Train
                     ? Icons.TrainFilled
+                    : selected === Services.CityTransfer &&
+                      Services[key] === Services.CityTransfer
+                    ? Icons.citytransferFilled
                     : selected === Services.ziyarah &&
                       Services[key] === Services.ziyarah
                     ? Icons.ZiyarahFilled

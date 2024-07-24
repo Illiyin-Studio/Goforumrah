@@ -6,6 +6,7 @@
   border-radius: $border-radius-pill;
   overflow: hidden;
 
+  // Enable horizontal scrolling only on mobile devices
   @media (min-width: 320px) {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch; 
@@ -18,6 +19,12 @@
     }
     -ms-overflow-style: none; 
     scrollbar-width: none;  
+  }
+
+  @media (min-width: 1024px) {
+    padding: 8px 0;
+    margin: 12px 0;
+    gap: 0;
   }
 
   &__button {
