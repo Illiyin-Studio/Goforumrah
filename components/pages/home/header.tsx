@@ -1,23 +1,32 @@
-import React from 'react'
-import ServiceTabs from '@/components/serviceTabs'
-import { Services } from '@/types/enums'
-import { HotelSearchBar, FlightSearchBar, BookTransferSearchBar, TourPackageSearchBar, SkyscannerSearchBar, ShoppingSearchBar, LoyaltySearchBar } from './searchBar'
+import React from "react";
+import ServiceTabs from "@/components/serviceTabs";
+import { Services } from "@/types/enums";
+import {
+  HotelSearchBar,
+  FlightSearchBar,
+  BookTransferSearchBar,
+  TourPackageSearchBar,
+  SkyscannerSearchBar,
+  ShoppingSearchBar,
+  LoyaltySearchBar,
+  ZiyarahSearchBar,
+} from "./searchBar";
 
 interface IProps {
-  title: string
-  description?: string
-  coverImage: React.ReactNode  // StaticImageData | string
-  service: Services
-  onServiceChange: (selected: Services) => void
+  title: string;
+  description?: string;
+  coverImage: React.ReactNode; // StaticImageData | string
+  service: Services;
+  onServiceChange: (selected: Services) => void;
 }
 
 const Header = (props: IProps) => {
-  const { title, description, coverImage, service, onServiceChange } = props
+  const { title, description, coverImage, service, onServiceChange } = props;
 
   return (
     <header className={`homepage__header homepage__header--${service}`}>
       <div className="homepage__header-bg">
-        {coverImage}  {/* <Image src={cover} alt={title} width={1440} placeholder="blur" blurDataURL={Images.Placeholder} /> */}
+        {coverImage}
         <div className="homepage__header-bg-overlay-shadow" />
       </div>
       <div className="container">
@@ -35,8 +44,8 @@ const Header = (props: IProps) => {
         </div>
       </div>
     </header>
-  )
-}
+  );
+};
 
 const SearchBar = (props: { service: Services }) => {
   const searchBars = {
@@ -44,12 +53,11 @@ const SearchBar = (props: { service: Services }) => {
     [Services.Flights]: <FlightSearchBar homepage={true} />,
     [Services.BookTransfer]: <BookTransferSearchBar homepage={true} />,
     [Services.TourPackage]: <TourPackageSearchBar homepage={true} />,
-    [Services.Shopping]: <ShoppingSearchBar />,
+    [Services.ziyarah]: <ZiyarahSearchBar />,
     [Services.Loyalty]: <LoyaltySearchBar />,
-  }
+  };
 
-  return searchBars[props.service]
-}
+  return searchBars[props.service];
+};
 
-
-export default Header
+export default Header;

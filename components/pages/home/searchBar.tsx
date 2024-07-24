@@ -2324,3 +2324,26 @@ export const LoyaltySearchBar = () => {
     </div >
   )
 }
+
+export const ZiyarahSearchBar = () => {
+  return (
+    <div className={`search-bar`}>
+      <div className={`search-bar__item search-bar__item--grow `}>
+        <div className={`search-bar__field--text`}>
+          <div className={`search-bar__field`}>
+            <SVGIcon src={Icons.Money} width={20} height={20} />
+            <input
+              type="text"
+              className="search-bar__input"
+              placeholder="What service you need?" />
+          </div>
+        </div>
+      </div>
+      <div className="search-bar__separator"></div>
+
+      <div className="search-bar__item">
+        <button className="btn btn-success rounded-pill search-bar__search-button">Ziyarah</button>
+      </div>
+    </div >
+  )
+}

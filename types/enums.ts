@@ -80,6 +80,10 @@ export enum Icons {
   Heart = "/images/icons/heart_icon.svg",
   HeartFull = "/images/icons/heart_full_icon.svg",
   Hotel = "/images/icons/hotel_icon.svg",
+  Train = "/images/icons/train_icon.svg",
+  TrainFilled = "/images/icons/icon_train.svg",
+  Ziyarah = "/images/icons/ziyarah_icon.svg",
+  ZiyarahFilled = "/images/icons/icon_ziyarah.svg",
   Help = "/images/icons/help_icon.svg",
   Instagram = "/images/icons/instagram_icon.svg",
   Info = "/images/icons/info_icon.svg",
@@ -176,10 +180,11 @@ export enum Images {
 export enum Services {
   Hotel = 'hotel',
   Flights = 'flights',
+  Train = 'trains',
   BookTransfer = 'book-transfer',
   TourPackage = 'tour-package',
   Skyscanner = 'skyscanner',
-  Shopping = 'shopping',
+  ziyarah = 'ziyarah',
   Loyalty = 'loyalty',
 }
 

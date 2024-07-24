@@ -19,6 +19,7 @@ import headerCoverHotel from "@/assets/images/home_header_cover_hotelx8.png";
 import headerCoverFlights from "@/assets/images/home_header_cover_flights.png";
 import headerCoverCarRental from "@/assets/images/home_header_cover_car_rental.png";
 import headerCoverTourPackage from "@/assets/images/home_header_cover_tour_package.png";
+import headerCoverTrain from "@/assets/images/home_header_cover_train.png";
 import airlinePartner1 from "@/assets/images/airline_partner_emirates.png";
 import airlinePartner2 from "@/assets/images/airline_partner_ia.png";
 import airlinePartner3 from "@/assets/images/airline_partner_etihad.png";
@@ -92,6 +93,12 @@ const header: {
     description: "Search low prices on hotels, homes and much more...",
     cover: headerCoverCarRental,
   },
+  [Services.Train]: {
+    title: "Book Your Train Journey",
+    description:
+      "Find the best deals on train tickets and enjoy a comfortable ride to your destination.",
+    cover: headerCoverTrain,
+  },
   [Services.TourPackage]: {
     title: "Find your best Destination",
     description: "Search low prices on hotels, homes and much more...",
@@ -102,10 +109,11 @@ const header: {
     description: "Search low prices on hotels, homes and much more...",
     cover: headerCoverFlights,
   },
-  [Services.Shopping]: {
-    title: "Find your best shopping place",
-    description: "Find low prices on hotels, homes and much more...",
-    cover: headerCoverHotel,
+  [Services.ziyarah]: {
+    title: "Plan Your Ziyarah",
+    description:
+      "Discover the best deals on travel and accommodations for your Ziyarah pilgrimage.",
+    cover: headerCoverFlights,
   },
   [Services.Loyalty]: {
     title: "Get your best services",
@@ -141,7 +149,7 @@ const Home = (props: IProps) => {
           description={header[service]?.description}
           coverImage={
             <BlurPlaceholderImage
-              src={bannerHeroHomepage}
+              src={header[service].cover}
               alt={header[service].title}
             />
           }
@@ -202,14 +210,6 @@ const BannerSection = (props: { service: Services }) => {
       icon: Icons.Car,
       linkText: "Learn More",
       linkURL: "#",
-    },
-    [Services.Shopping]: {
-      title: "Keep calm with health protocol",
-      description:
-        "Get the advice you need. Check the latest COVID-19 restrictions before you shopping.",
-      icon: Icons.FaceMask,
-      linkText: "Learn More",
-      linkURL: "https://www.who.int/health-topics/coronavirus#tab=tab_1",
     },
   };
 
@@ -665,10 +665,11 @@ const HotelRecommendationSection = (props: { service: Services }) => {
 
   useEffect(() => {
     if (!loading && data && ok) {
-      const tabs = {}
-      data.length && data.map(({ city, hotels }) => {
-        tabs[city] = hotels
-      })
+      const tabs = {};
+      data.length &&
+        data.map(({ city, hotels }) => {
+          tabs[city] = hotels;
+        });
 
       setTabs(tabs);
       setSelectedTab(Object.keys(tabs)[0]);
