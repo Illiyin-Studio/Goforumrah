@@ -720,7 +720,7 @@ const HotelRecommendationSection = (props: { service: Services }) => {
                         return (
                           <div
                             key={`featured-hotel-${id_hotel}`}
-                            className="col"
+                            className="col-12 col-md"
                           >
                             <HotelCard
                               title={property_name}

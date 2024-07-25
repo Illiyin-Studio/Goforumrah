@@ -9,6 +9,11 @@
     margin-bottom: toRem(44);
 
     &--hotel{
+      @include media-breakpoint-down(md) {
+        .col-12 {
+          margin-bottom: 16px; // Adjust spacing between cards
+        }
+      }
       @include media-breakpoint-down(lg){
         margin-bottom: toRem(180);
       }
