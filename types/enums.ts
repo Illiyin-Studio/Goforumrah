@@ -173,6 +173,12 @@ export enum Icons {
   USFlag = "/images/flags/US.svg",
   SAFlag = "/images/flags/SA.svg",
   RUFlag = "/images/flags/RU.svg",
+  RoomSize = "/images/icons/room_size.svg",
+  AirConditioning = "/images/icons/air_conditioning.svg",
+  SpaTub = "/images/icons/spa_tub.svg",
+  FlatScreenTV = "/images/icons/flat_screen_tv.svg",
+  Balcony = "/images/icons/balcony.svg",
+  BathTub = "/images/icons/bathtub.svg",
 }
 
 export enum Images {
