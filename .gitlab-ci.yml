@@ -9,10 +9,9 @@ cache:
 
 packndeploy_nextjs:
   tags:
-    - cicd
     - devops
-    - runner
     - goforumrah
+    - runner
   stage: packndeploy
   before_script:
     - source .${CI_COMMIT_REF_NAME}.env
