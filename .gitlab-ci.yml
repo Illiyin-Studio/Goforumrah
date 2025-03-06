@@ -36,5 +36,4 @@ packndeploy_nextjs:
     - ssh -o StrictHostKeyChecking=no $UMARAH_INSTANCE_USER@$UMARAH_INSTANCE_HOST 'sudo rm -f '"$ZIP_FILE"
     - rm -f $ZIP_FILE
   only:
-    - staging
     - production
