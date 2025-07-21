@@ -15,6 +15,7 @@ import PhoneInput from 'react-phone-number-input/input'
 import { getSession, useSession } from "next-auth/react"
 import moment from 'moment'
 import { UseCurrencyConverter } from '@/components/convertCurrency'
+import Link from 'next/link'
 
 interface IProps {
   handleNextStep?: () => void
@@ -482,7 +483,7 @@ const GuestSection = (props: formProps & handleInputChangeProps & handleCheckbox
             <div className="booking-hotel__guest-block">
               <label htmlFor="guest_title">Title</label>
               <select name="guest_title" id="guest_title" value={guestTitle} onChange={props.handleSelectChange} defaultValue={"-"}>
-              <option value="-" disabled>-</option>
+                <option value="-" disabled>-</option>
                 <option value="Mr">Mr</option>
                 <option value="Mrs">Mrs</option>
               </select>
@@ -670,7 +671,7 @@ const AggreementSection = (props: AggreementSectionProps) => {
     <div className="booking-hotel__aggreement form-check">
       <input type="checkbox" name="privacy-policy-tos" className="form-check-input" checked={props.agreementChecked} onChange={props.handleAgreementChange}
       />
-      <p>By clicking the button below, you have agreed to our <a href="#" className="booking-hotel__aggreement-link">Privacy Policy</a> and <a href="#" className="booking-hotel__aggreement-link">Terms & Conditions.</a></p>
+      <p>By clicking the button below, you have agreed to our <Link href="/privacy" className="booking-hotel__aggreement-link">Privacy Policy</Link> and <Link href="/terms" className="booking-hotel__aggreement-link">Terms & Conditions.</Link></p>
     </div>
   )
 }
