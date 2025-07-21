@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { StaticImageData } from "next/image";
-import { Icons, Images, Services } from "@/types/enums";
+import { Icons, Services } from "@/types/enums";
 import { BlurPlaceholderImage } from "@/components/elements/images";
 import SVGIcon from "@/components/elements/icons";
 import Layout from "@/components/layout";
@@ -14,36 +14,10 @@ import PlanTripCategory from "@/components/pages/home/planTrip";
 import ArticleCard from "@/components/cards/articleCard";
 import HotelCard from "@/components/cards/hotelCard";
 import DestinationCard from "@/components/cards/destinationCard";
-import TourCard from "@/components/cards/tourCard";
 import headerCoverHotel from "@/assets/images/home_header_cover_hotelx8.png";
 import headerCoverFlights from "@/assets/images/home_header_cover_flights.png";
 import headerCoverCarRental from "@/assets/images/home_header_cover_car_rental.png";
 import headerCoverTourPackage from "@/assets/images/home_header_cover_tour_package.png";
-import airlinePartner1 from "@/assets/images/airline_partner_emirates.png";
-import airlinePartner2 from "@/assets/images/airline_partner_ia.png";
-import airlinePartner3 from "@/assets/images/airline_partner_etihad.png";
-import airlinePartner4 from "@/assets/images/airline_partner_qatar_airways.png";
-import airlinePartner5 from "@/assets/images/airline_partner_flydubai.png";
-import airlinePartner6 from "@/assets/images/airline_partner_garuda.png";
-import airlinePartner7 from "@/assets/images/airline_partner_malaysia_airlines.png";
-import airlinePartner8 from "@/assets/images/airline_partner_singapore_airlines.png";
-import carBrand1 from "@/assets/images/car_brand_toyota.png";
-import carBrand2 from "@/assets/images/car_brand_nissan.png";
-import carBrand3 from "@/assets/images/car_brand_honda.png";
-import carBrand4 from "@/assets/images/car_brand_bmw.png";
-import planTrip1 from "@/assets/images/plan_trip_al_hawiyah.png";
-import planTrip2 from "@/assets/images/plan_trip_al_huda.png";
-import planTrip3 from "@/assets/images/plan_trip_al_juranah.png";
-import planTrip4 from "@/assets/images/plan_trip_makkah.png";
-import planTrip5 from "@/assets/images/plan_trip_masturah.png";
-import planTrip6 from "@/assets/images/plan_trip_rabigh.png";
-import featuredHotelimg1 from "@/assets/images/featured_hotel_golden_dune.png";
-import featuredHotelimg2 from "@/assets/images/featured_hotel_karim.png";
-import featuredHotelimg3 from "@/assets/images/featured_hotel_aloft.png";
-import featuredHotelimg4 from "@/assets/images/featured_hotel_aloft_2.png";
-import featuredBlog1 from "@/assets/images/featured_blog_1.png";
-import featuredBlog2 from "@/assets/images/featured_blog_2.png";
-import featuredBlog3 from "@/assets/images/featured_blog_3.png";
 import trendingCities1 from "@/assets/images/trending_cities_1.png";
 import trendingCities2 from "@/assets/images/trending_cities_2.png";
 import trendingCities3 from "@/assets/images/trending_cities_3.png";
@@ -51,17 +25,10 @@ import popularDestination1 from "@/assets/images/popular_destinations_1.png";
 import popularDestination2 from "@/assets/images/popular_destinations_2.png";
 import popularDestination3 from "@/assets/images/popular_destinations_3.png";
 import popularDestination4 from "@/assets/images/popular_destinations_4.png";
-import popularTour1 from "@/assets/images/popular_tour_package_1.png";
-import popularTour2 from "@/assets/images/popular_tour_package_2.png";
-import popularTour3 from "@/assets/images/popular_tour_package_3.png";
-import popularTour4 from "@/assets/images/popular_tour_package_4.png";
 import placeholder from "@/assets/images/placeholder.svg";
 import bannerHeroHomepage from "@/assets/images/Banner Image - goforumrah.com.jpg";
-import { getCsrfToken } from "next-auth/react";
-import { callAPI } from "@/lib/axiosHelper";
 import useFetch from "@/hooks/useFetch";
 
-import Currency from "currencies.json";
 import { UseCurrencyConverter } from "@/components/convertCurrency";
 
 interface IProps {
@@ -565,9 +532,9 @@ const PopularTourPackage = (props: { service: Services }) => {
                   )
                     .toString()
                     .padStart(2, "0")}-${currentDate
-                    .getDate()
-                    .toString()
-                    .padStart(2, "0")}`;
+                      .getDate()
+                      .toString()
+                      .padStart(2, "0")}`;
 
                   return (
                     <div key={index} className="col">
@@ -785,9 +752,8 @@ const InspirationTripSection = () => {
         <section>
           <div className="container">
             <div
-              className={`section-heading ${
-                search === "loyalty" ? "mt-8 mt-lg-0 " : "mt-0"
-              }`}
+              className={`section-heading ${search === "loyalty" ? "mt-8 mt-lg-0 " : "mt-0"
+                }`}
             >
               <h3 className="section-heading__title">
                 Get inspiration for your next trip
@@ -801,9 +767,8 @@ const InspirationTripSection = () => {
                 .filter((_, index) => index < 3)
                 .map(({ id_blog, title, title_icon, content }, index) => (
                   <div
-                    className={`${
-                      index % 3 === 0 ? "col col-lg-6" : "col col-lg-3"
-                    }`}
+                    className={`${index % 3 === 0 ? "col col-lg-6" : "col col-lg-3"
+                      }`}
                     key={`featured-blog-${id_blog}`}
                   >
                     <ArticleCard
