@@ -63,7 +63,7 @@ export default function BookingHotelDetails() {
 
           // Call API to get reservation status
           const reservationStatusResponse = await callAPI(
-            `/hotel-booking/detail`, 
+            `/hotel-booking/detail`,
             "POST",
             { id_hotel_booking: id_booking },
             true
@@ -80,7 +80,7 @@ export default function BookingHotelDetails() {
       } catch (error) {
         console.error("Error Fetching Data", error);
       } finally {
-        setIsLoading(false); 
+        setIsLoading(false);
       }
     };
 
@@ -154,10 +154,10 @@ export default function BookingHotelDetails() {
         }}
       />
       <PopupNote note={booking_details?.note} />
-      {isLoading && (               
-       <LoadingOverlay />
-                          
-       )}
+      {isLoading && (
+        <LoadingOverlay />
+
+      )}
     </Layout>
   );
 }
@@ -193,27 +193,19 @@ const HotelBookingDetails = (props) => {
   const timeCheckout = dateCheckoutObj.format("HH:mm");
 
   const duration = moment(checkout).diff(moment(checkin), "days");
-  const formatStayDuration = (checkin, checkout) => {
+  const getNumberOfNights = (checkin, checkout) => {
     const checkinDate = new Date(checkin);
     const checkoutDate = new Date(checkout);
-  
-    const nights = Math.ceil((checkoutDate.getTime() - checkinDate.getTime()) / (1000 * 60 * 60 * 24));
-  
-    const isCheckoutAfterNoon = checkoutDate.getHours() >= 12;
-    const isCheckinBeforeNoon = checkinDate.getHours() < 12;
-  
-    const days = nights + (isCheckinBeforeNoon ? 1 : 0);
-  
-    if (days === 1 && isCheckoutAfterNoon) {
-      return '1 day 1 night';
-    } else if (days === 1 && !isCheckoutAfterNoon) {
-      return '1 night';
-    } else if (nights === 1 && isCheckinBeforeNoon) {
-      return '1 day';
-    } else {
-      return `${days} days ${nights} nights`;
-    }
-  };  
+
+    checkinDate.setHours(0, 0, 0, 0);
+    checkoutDate.setHours(0, 0, 0, 0);
+
+    // Calculate days difference
+    const timeDiff = checkoutDate.getTime() - checkinDate.getTime();
+    const nightCount = Math.round(timeDiff / (1000 * 60 * 60 * 24));
+
+    return Math.max(1, nightCount);
+  }
   console.log("bookingDetails:", bookingDetails);
 
   return (
@@ -251,7 +243,7 @@ const HotelBookingDetails = (props) => {
                 <div className="admin-booking-hotel-details__content-top-desc-info">
                   <SVGIcon src={Icons.Sun} width={20} height={20} />
                   <p className="admin-booking-hotel-details__content-top-desc-info">
-                    {formatStayDuration(checkin, checkout)}
+                    {getNumberOfNights(checkin, checkout) || 0} Nights
                   </p>
                 </div>
               </div>

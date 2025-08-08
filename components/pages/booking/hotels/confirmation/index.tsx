@@ -7,6 +7,8 @@ import Image from 'next/image';
 import logoText from '@/assets/images/logo_text.svg';
 import logoTextDark from '@/assets/images/logo_text_dark.svg';
 import { useReactToPrint } from 'react-to-print';
+import { callAPI } from '@/lib/axiosHelper'
+import { UseCurrencyConverter } from '@/components/convertCurrency'
 
 interface IProps {
   data: any;
@@ -15,7 +17,8 @@ interface IProps {
 }
 const BookingConfirmation = (props: IProps) => {
   const data = props;
-  // console.log("data BookingConfrimation / Completed index : ", data)
+  const [priceCalculation, setPriceCalculation] = useState(null)
+  const { changePrice, currencySymbol } = UseCurrencyConverter()
 
   const pageStyle = `
     @page {
@@ -58,13 +61,13 @@ const BookingConfirmation = (props: IProps) => {
   });
 
   // console.log(facilitiesObj)
-  
+
   // console.log(Object.keys(props.data.hotel_policies))
   // console.log(Object.keys(props.data.hotel_policies).forEach((key) => {
   //   console.log(key + ": " + props.data.hotel_policies[key]);
   // }))
   // console.log(props.data.hotel_policies.cancellation_day);
-  
+
   const facilitiesObj = data?.data?.hotel_facilities;
 
   const starRating = data?.data?.hotel?.star_rating;
@@ -81,24 +84,87 @@ const BookingConfirmation = (props: IProps) => {
   const formatStayDuration = (checkin, checkout) => {
     const checkinDate = new Date(checkin);
     const checkoutDate = new Date(checkout);
-  
-    const nights = Math.ceil((checkoutDate.getTime() - checkinDate.getTime()) / (1000 * 60 * 60 * 24));
-  
-    const isCheckoutAfterNoon = checkoutDate.getHours() >= 12;
-    const isCheckinBeforeNoon = checkinDate.getHours() < 12;
-  
-    const days = nights + (isCheckinBeforeNoon ? 1 : 0);
-  
-    if (days === 1 && isCheckoutAfterNoon) {
-      return '1 day 1 night';
-    } else if (days === 1 && !isCheckoutAfterNoon) {
+
+    // Get just the dates (ignoring time)
+    const checkinDateOnly = new Date(checkinDate.getFullYear(), checkinDate.getMonth(), checkinDate.getDate());
+    const checkoutDateOnly = new Date(checkoutDate.getFullYear(), checkoutDate.getMonth(), checkoutDate.getDate());
+
+    // Calculate nights as the difference between dates in days
+    const nights = Math.round((checkoutDateOnly.getTime() - checkinDateOnly.getTime()) / (1000 * 60 * 60 * 24));
+
+    if (nights === 0) {
+      return 'Same day';
+    } else if (nights === 1) {
       return '1 night';
-    } else if (nights === 1 && isCheckinBeforeNoon) {
-      return '1 day';
     } else {
-      return `${days} days ${nights} nights`;
+      // Use correct grammar (singular/plural)
+      return `${nights} ${nights === 1 ? 'night' : 'nights'}`;
     }
-  };  
+  };
+
+  const fetchMarkupPrice = async () => {
+    try {
+      const { data: priceData, ok } = await callAPI(
+        '/hotel-price-calculation/show',
+        'POST',
+        { id_price_calculation: 1 },
+        true
+      )
+
+      if (ok && priceData) {
+        setPriceCalculation(priceData)
+      }
+    } catch (error) {
+      console.log('Error fetching price details:', error)
+    }
+  }
+
+  useEffect(() => {
+    fetchMarkupPrice()
+  }, [])
+
+  const calculatePrice = () => {
+    if (!priceCalculation || !data) return {
+      components: {},
+      finalPrice: data?.data?.price_amount || 0
+    }
+
+    // Use the wholesale cost (hotel_layout.price) as base price
+    const wholesaleCost = data?.data?.hotel_layout?.price || 0;
+
+    // Get rates from price calculation
+    const commissionRate = priceCalculation.commission_rate || 0;
+    const processingFeeRate = priceCalculation.processing_fee_rate || 0;
+    const salesMarketingRate = priceCalculation.sales_marketing_cost_rate || 0;
+    const profitMarginRate = priceCalculation.profit_margin_rate || 0;
+
+    // Calculate price components
+    const commission = wholesaleCost * (commissionRate / 100);
+    const processingFees = wholesaleCost * (processingFeeRate / 100);
+    const salesMarketingCost = wholesaleCost * (salesMarketingRate / 100);
+    const profitMargin = wholesaleCost * (profitMarginRate / 100);
+
+    // Calculate final prices
+    const totalPrice = wholesaleCost + commission + processingFees + salesMarketingCost + profitMargin;
+
+    // Determine final price based on backend logic
+    let finalPrice;
+    finalPrice = totalPrice;
+
+    return {
+      components: {
+        wholesaleCost,
+        commission,
+        processingFees,
+        salesMarketingCost,
+        profitMargin,
+      },
+      totalPrice,
+      finalPrice
+    };
+  }
+
+  const priceDetails = priceCalculation ? calculatePrice() : null;
 
   return (
     <>
@@ -128,7 +194,7 @@ const BookingConfirmation = (props: IProps) => {
             {/* Booking Invoice */}
             <div className='booking-hotel__invoice-container' id='bookingHotelInvoice' ref={componentRef}>
               <main className='booking-hotel__invoice'>
-                <Image className='d-flex justify-content-center w-100' src={logoTextDark} alt="Logo" width={300} />
+                <Image className='d-flex justify-content-center w-100' src={"/images/logo_text_dark.svg"} width={300} height={50} alt="Logo" />
                 <div className="booking-hotel__invoice-wrapper--top">
                   <div className='booking-hotel__invoice-top-header'>
                     <div className='booking-hotel__invoice-top-header booking-hotel__invoice-top-header--booking'>
@@ -189,7 +255,7 @@ const BookingConfirmation = (props: IProps) => {
                           <td>{data?.data?.email}</td>
                           <td className='booking-hotel__invoice-booking-important'>{data?.data?.hotel_layout?.room_type}</td>
                           <td>{data?.data?.hotel_layout?.guest_count}</td>
-                          <td>${data?.data?.price_amount}</td>
+                          <td>{currencySymbol}{changePrice(String(priceDetails?.finalPrice))}</td>
                         </tr>
                       </tbody>
                     </table>
@@ -201,15 +267,15 @@ const BookingConfirmation = (props: IProps) => {
                       <h4 className='booking-hotel__invoice-header-title'><i>Facilities</i></h4>
                     </div>
                     {/* <h4 className='booking-hotel__invoice-top-header-title'><i>Facilities</i></h4> */}
-                    {data?.data?.hotel?.hotel_facilities ? (
-                      Object.entries(data?.data?.hotel?.hotel_facilities)
+                    {data?.data?.hotel_facilities ? (
+                      Object.entries(data?.data?.hotel_facilities)
                         .filter(([key, value]) => key !== 'breakfast_price') // Filter breakfast_price
                         .map(([key, value], index) => (
                           <div key={index}>
                             {typeof value === 'string' && key !== 'breakfast_price' ? (
                               <ul>
                                 <li style={{ fontSize: '16px', fontWeight: '500' }}>
-                                  {key === 'breakfast' ? `${value} (${data?.data?.hotel?.hotel_facilities?.breakfast_price})` : value}
+                                  {key === 'breakfast' ? `${value} (${data?.data?.hotel_facilities?.breakfast_price})` : value}
                                 </li>
                               </ul>
                             ) : (
@@ -376,12 +442,12 @@ const BookingConfirmation = (props: IProps) => {
                       </thead>
                       <tbody>
                         <tr>
-                          <td className='booking-hotel__invoice-booking-important'>{props?.data?.card_name}</td>
-                          <td>{props?.data?.card_number}</td>
-                          <td className='booking-hotel__invoice-booking-important'>{props?.data?.card_type}</td>
-                          <td>{props?.data?.cvv}</td>
-                          <td>{props?.data?.expired_date}</td>
-                          <td>${data?.data?.price_amount}</td>
+                          <td className='booking-hotel__invoice-booking-important'>{data?.data?.card_name ? data?.data?.card_name : data?.data?.fullname}</td>
+                          <td>{data?.data?.card_number ? data?.data?.card_number : 'xxxx-xxxx-xxxx-xxxx'}</td>
+                          <td className='booking-hotel__invoice-booking-important'>{data?.data?.card_type ? data?.data?.card_type : <h4>-</h4>}</td>
+                          <td>{data?.data?.cvv ? data?.data?.cvv : <h4>-</h4>}</td>
+                          <td>{data?.data?.expired_date ? data?.data?.expired_date : <h4>-</h4>}</td>
+                          <td>${priceDetails?.finalPrice}</td>
                         </tr>
                       </tbody>
                     </table>
@@ -454,7 +520,7 @@ const BookingConfirmation = (props: IProps) => {
                       {countGuest(data?.data?.adult_count, data?.data?.children_count)} people ( {data?.data?.adult_count} Adult {data?.data?.children_count > 0 && (
                         <span>& {data?.data?.children_count} Children</span>
                       )})
-                      </p>
+                    </p>
                   </div>
                 </div>
                 <div className="booking-hotel__confirmation-content__details-schedule">

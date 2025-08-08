@@ -15,6 +15,7 @@ interface Props {
   currentURL: string
   onError: (error: string) => void
   onSuccess: () => void
+  hotelData?: any
 }
 
 export default function StripePaymentElements(props: Props) {
@@ -37,7 +38,7 @@ export default function StripePaymentElements(props: Props) {
   )
 };
 
-const CheckoutForm = ({ hotelBookingID, price, currentURL, onError, onSuccess }: Props) => {
+const CheckoutForm = ({ hotelBookingID, price, currentURL, onError, onSuccess, hotelData }: Props) => {
   const options: StripePaymentElementOptions = {
     fields: {
       billingDetails: {
@@ -50,11 +51,94 @@ const CheckoutForm = ({ hotelBookingID, price, currentURL, onError, onSuccess }:
   const stripe = useStripe();
   const elements = useElements();
   const [origin, setOrigin] = useState('');
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(false);
+  const [priceCalculation, setPriceCalculation] = useState(null);
 
   useEffect(() => {
     setOrigin(window.location.origin || '')
   }, [])
+
+  const fetchMarkupPrice = async () => {
+    try {
+      const { data: priceData, ok } = await callAPI(
+        '/hotel-price-calculation/show',
+        'POST',
+        { id_price_calculation: 1 },
+        true
+      )
+
+      if (ok && priceData) {
+        setPriceCalculation(priceData)
+      }
+    } catch (error) {
+      console.log('Error fetching price details:', error)
+    }
+  }
+
+  useEffect(() => {
+    fetchMarkupPrice()
+  }, [])
+
+  const handlePriceDetailsClick = async (e) => {
+    e.preventDefault()
+
+    if (!priceCalculation) {
+      fetchMarkupPrice()
+    }
+  }
+
+  const calculatePrice = () => {
+    if (!priceCalculation || !hotelData) return {
+      components: {},
+      finalPrice: price || 0
+    }
+
+    // Use the wholesale cost (hotel_layout.price) as base price
+    const wholesaleCost = hotelData?.hotel_layout?.price || 0;
+    const bookingComPrice = hotelData?.bookingdotcom_price || 0;
+
+    // Get rates from price calculation
+    const commissionRate = priceCalculation.commission_rate || 0;
+    const processingFeeRate = priceCalculation.processing_fee_rate || 0;
+    const salesMarketingRate = priceCalculation.sales_marketing_cost_rate || 0;
+    const profitMarginRate = priceCalculation.profit_margin_rate || 0;
+    const sellingRateDiscount = priceCalculation.selling_rate_discount || 0;
+
+    // Calculate price components
+    const commission = wholesaleCost * (commissionRate / 100);
+    const processingFees = wholesaleCost * (processingFeeRate / 100);
+    const salesMarketingCost = wholesaleCost * (salesMarketingRate / 100);
+    const profitMargin = wholesaleCost * (profitMarginRate / 100);
+
+    // Calculate final prices
+    const totalPrice = wholesaleCost + commission + processingFees + salesMarketingCost + profitMargin;
+    const otaSellingPrice = bookingComPrice > 0 ?
+      bookingComPrice - (sellingRateDiscount / 100 * bookingComPrice) : 0;
+
+    // Determine final price based on backend logic
+    let finalPrice;
+    if (bookingComPrice === 0 || bookingComPrice === null) {
+      finalPrice = totalPrice;
+    } else {
+      finalPrice = otaSellingPrice;
+    }
+
+    return {
+      components: {
+        wholesaleCost,
+        commission,
+        processingFees,
+        salesMarketingCost,
+        profitMargin,
+        otaSellingPrice,
+        discount: bookingComPrice > 0 ? (sellingRateDiscount / 100 * bookingComPrice) : 0
+      },
+      totalPrice,
+      finalPrice
+    };
+  }
+
+  const priceDetails = priceCalculation ? calculatePrice() : null;
 
   const handleSubmit = async (event) => {
     // We don't want to let default form submission happen here,
@@ -91,7 +175,12 @@ const CheckoutForm = ({ hotelBookingID, price, currentURL, onError, onSuccess }:
       // methods like iDEAL, your customer will be redirected to an intermediate
       // site first to authorize the payment, then redirected to the `return_url`.
 
-      const { ok } = await callAPI('/hotel-booking/payment', 'POST', { id_hotel_booking: hotelBookingID, payment_intent: result.paymentIntent.id }, true)
+
+
+      const { ok } = await callAPI('/hotel-booking/payment', 'POST', {
+        id_hotel_booking: hotelBookingID,
+        payment_intent: result.paymentIntent.id,
+      }, true)
 
       if (ok) {
         if (result.paymentIntent.status === 'succeeded') {
@@ -136,7 +225,9 @@ const CheckoutForm = ({ hotelBookingID, price, currentURL, onError, onSuccess }:
           <p className="booking-hotel__card-title">Payment Details</p>
         </div>
         <div className="booking-hotel__payment" style={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}>
-          <PaymentElement options={options} />
+          <PaymentElement
+            options={options}
+          />
         </div>
       </div>
       <div className="booking-hotel__card">
@@ -144,15 +235,63 @@ const CheckoutForm = ({ hotelBookingID, price, currentURL, onError, onSuccess }:
           <div className="booking-hotel__footer-total">
             <p>Total :</p>
             <div className="booking-hotel__footer-price">
-              <h5>{currencySymbol}
-                {changePrice(String(price))}</h5>
-              <a href="#" className="booking-hotel__footer-details">See pricing details</a>
+              <h5>{priceDetails?.finalPrice ? currencySymbol + " " + changePrice(priceDetails?.finalPrice) : "Calculating..."}</h5>
+              <a href="#" className="booking-hotel__footer-details" onClick={handlePriceDetailsClick} data-bs-toggle="modal" data-bs-target="#priceModal">See pricing details</a>
             </div>
           </div>
           <button
             disabled={!stripe || !!loading}
             type="submit"
             className="btn btn-lg btn-success">{loading ? 'Please wait...' : 'Complete Booking'}</button>
+        </div>
+      </div>
+
+      {/* Price Details Modal */}
+      <div className="modal fade" id="priceModal" tabIndex={-1} aria-labelledby="priceModalLabel" aria-hidden="true">
+        <div className="modal-dialog admin-blog__modal">
+          <div className="modal-content admin-blog__modal-body">
+            <div className="admin-blog__modal-content">
+              <div className="admin-blog__modal-text">
+                <h3>Price Breakdown</h3>
+              </div>
+              <div className="booking-hotel__summary-price-details">
+                <div className="booking-hotel__summary-price-details-item">
+                  <span>Base Price</span>
+                  <span>{currencySymbol} {changePrice(String(priceDetails?.components?.wholesaleCost || 0))}</span>
+                </div>
+                <div className="booking-hotel__summary-price-details-item">
+                  <span>Commission ({priceCalculation?.commission_rate}%)</span>
+                  <span>{currencySymbol} {changePrice(String(priceDetails?.components?.commission || 0))}</span>
+                </div>
+                <div className="booking-hotel__summary-price-details-item">
+                  <span>Processing Fee ({priceCalculation?.processing_fee_rate}%)</span>
+                  <span>{currencySymbol} {changePrice(String(priceDetails?.components?.processingFees || 0))}</span>
+                </div>
+                <div className="booking-hotel__summary-price-details-item">
+                  <span>Marketing Cost ({priceCalculation?.sales_marketing_cost_rate}%)</span>
+                  <span>{currencySymbol} {changePrice(String(priceDetails?.components?.salesMarketingCost || 0))}</span>
+                </div>
+                <div className="booking-hotel__summary-price-details-item">
+                  <span>Profit Margin ({priceCalculation?.profit_margin_rate}%)</span>
+                  <span>{currencySymbol} {changePrice(String(priceDetails?.components?.profitMargin || 0))}</span>
+                </div>
+                {hotelData?.bookingdotcom_price > 0 && priceCalculation?.selling_rate_discount > 0 && (
+                  <div className="booking-hotel__summary-price-details-item discount">
+                    <span>Discount ({priceCalculation?.selling_rate_discount}%)</span>
+                    <span>-{currencySymbol} {changePrice(String(priceDetails?.components?.discount || 0))}</span>
+                  </div>
+                )}
+                <div className="booking-hotel__summary-separator"></div>
+                <div className="booking-hotel__summary-price-details-item">
+                  <span><strong>Final Price</strong></span>
+                  <span><strong>{currencySymbol} {changePrice(String(priceDetails?.finalPrice || price))}</strong></span>
+                </div>
+              </div>
+            </div>
+            <div className="admin-blog__modal-footer">
+              <button type="button" className="btn btn-success admin-blog__modal-button" data-bs-dismiss="modal">Close</button>
+            </div>
+          </div>
         </div>
       </div>
     </form>
