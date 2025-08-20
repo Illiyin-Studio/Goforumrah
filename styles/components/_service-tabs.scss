@@ -1,22 +1,31 @@
 .service-tabs {
   @include flex(row, center);
-
-
-
   gap: toRem(4);
   padding: 8px;
   background-color: $white;
   border-radius: $border-radius-pill;
+  overflow: hidden;
 
-  @media (max-width: 409px) {
-    @include grid(
-      $grid_template_columns: repeat(3, 1fr),
-      $grid_template_rows: repeat(2, 1fr),
-      $align-items: center,
-    );
-    border-radius: $border-radius-lg;
+  // Enable horizontal scrolling only on mobile devices
+  @media (min-width: 320px) {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; 
+    white-space: nowrap; 
+    padding: 8px; 
+
+    /* Hide scrollbar */
+    &::-webkit-scrollbar {
+      display: none;
+    }
+    -ms-overflow-style: none; 
+    scrollbar-width: none;  
   }
-   
+
+  @media (min-width: 1024px) {
+    padding: 8px;
+    margin: 12px 0;
+    gap: 0;
+  }
 
   &__button {
     @include flex(row, center);
@@ -29,10 +38,7 @@
     border: none;
     outline: none;
     text-transform: capitalize;
-
-    @media (max-width: 376px) {
-      border-radius: $border-radius-lg;
-    }
+    flex-shrink: 0; 
 
     @include media-breakpoint-down(lg) {
       flex-grow: 1;
@@ -47,10 +53,6 @@
 
     .service-tabs__button-text {
       display: block;
-
-      @include media-breakpoint-down(lg) {
-        display: none;
-      }
     }
 
     &.active {
@@ -58,20 +60,8 @@
       color: $white;
 
       .service-tabs__button-text {
-        @include media-breakpoint-down(lg) {
-          display: block;
-        }
-
-        @include media-breakpoint-down(md) {
-          display: none;
-        }
+        display: block; 
       }
-    }
-  }
-
-  .service-tabs__description {
-    @include media-breakpoint-down(sm) {
-      display: none;
     }
   }
 }

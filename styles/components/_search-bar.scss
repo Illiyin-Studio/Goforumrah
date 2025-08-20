@@ -408,7 +408,6 @@
     &:after{
       opacity: 0;
       visibility: hidden;
-      content: 'Enter a destination to start searching...';
       position: absolute;
       bottom: toRem(-24);
       left: 0;
@@ -422,7 +421,7 @@
     &:focus, &:focus-within, &:active{
       &:before, &:after{
         opacity: 1;
-        visibility: visible;
+        // visibility: visible;
       }
     }
   }

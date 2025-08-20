@@ -34,6 +34,8 @@ export enum Icons {
   CalendarWithDate = "/images/icons/calendar_icon_with_date.svg",
   Car = "/images/icons/car_icon.svg",
   CarFilled = "/images/icons/icon_car.svg",
+  cityTransfer = "/images/icons/city_transfer_icon.svg",
+  citytransferFilled = "/images/icons/icon_city_transfer.svg",
   Cancel = "/images/icons/cancel_icon.svg",
   Check = "/images/icons/check_icon.svg",
   ChartPie = "/images/icons/chart_pie_icon.svg",
@@ -80,6 +82,10 @@ export enum Icons {
   Heart = "/images/icons/heart_icon.svg",
   HeartFull = "/images/icons/heart_full_icon.svg",
   Hotel = "/images/icons/hotel_icon.svg",
+  Train = "/images/icons/train_icon.svg",
+  TrainFilled = "/images/icons/icon_train.svg",
+  Ziyarah = "/images/icons/ziyarah_icon.svg",
+  ZiyarahFilled = "/images/icons/icon_ziyarah.svg",
   Help = "/images/icons/help_icon.svg",
   Instagram = "/images/icons/instagram_icon.svg",
   Info = "/images/icons/info_icon.svg",
@@ -167,6 +173,12 @@ export enum Icons {
   USFlag = "/images/flags/US.svg",
   SAFlag = "/images/flags/SA.svg",
   RUFlag = "/images/flags/RU.svg",
+  RoomSize = "/images/icons/room_size.svg",
+  AirConditioning = "/images/icons/air_conditioning.svg",
+  SpaTub = "/images/icons/spa_tub.svg",
+  FlatScreenTV = "/images/icons/flat_screen_tv.svg",
+  Balcony = "/images/icons/balcony.svg",
+  BathTub = "/images/icons/bathtub.svg",
 }
 
 export enum Images {
@@ -176,17 +188,19 @@ export enum Images {
 export enum Services {
   Hotel = 'hotel',
   Flights = 'flights',
-  BookTransfer = 'book-transfer',
+  Train = 'train',
+  CityTransfer = 'city-transfer',
+  CarHire = 'car-hire',
   TourPackage = 'tour-package',
   Skyscanner = 'skyscanner',
-  Shopping = 'shopping',
+  ziyarah = 'ziyarah',
   Loyalty = 'loyalty',
 }
 
 export enum AgentServices {
   Hotel = 'hotel',
   Flights = 'flights',
-  BookTransfer = 'book-transfer',
+  CarHire = 'car-hire',
   TourPackage = 'tour-package'
 }
 
