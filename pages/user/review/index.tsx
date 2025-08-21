@@ -211,9 +211,9 @@ const ManageReview = (props: ManageReviewProps) => {
   const managesHotel = props.hotelData.map(data => ({
     type: Services.Hotel,
     image: data.hotel?.hotel_photo[0]?.photo || Images.Placeholder,
-    name: data.hotel.property_name,
+    name: data.hotel?.property_name,
     status: bookingStatus[data?.status],
-    location: data.hotel.street_address,
+    location: data.hotel?.street_address,
     desc: {
       date: data.checkin, people: data.hotel_layout.guest_count,
       duration: `${Math.ceil(Number(new Date(data?.checkout)) - Number(new Date(data?.checkin))) / (1000 * 60 * 60 * 24)} Day`

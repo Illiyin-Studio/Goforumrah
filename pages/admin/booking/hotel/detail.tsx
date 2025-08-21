@@ -19,6 +19,7 @@ export default function BookingHotelDetails() {
   const [isComplete, setIsComplete] = useState<boolean>(false);
   const [isSuspended, setIsSuspended] = useState<boolean>(false);
   const [isCanceled, setIsCanceled] = useState<boolean>(false);
+  const [isCheckedIn, setIsCheckedIn] = useState<boolean>(false);
   const [isSetActive, setIsActive] = useState<boolean>(false);
 
   const [bookingDetail, setBookingDetail] = useState<any>({
@@ -70,10 +71,15 @@ export default function BookingHotelDetails() {
           );
 
           if (reservationStatusResponse.ok && reservationStatusResponse.data) {
-            const reservationStatus = reservationStatusResponse.data.reservation_status;
+            const reservationStatus =
+              reservationStatusResponse.data.reservation_status;
 
             if (reservationStatus === 2) {
               setIsComplete(true);
+            }
+
+            if (reservationStatus === 1) {
+              setIsCheckedIn(true);
             }
           }
         }
@@ -89,9 +95,8 @@ export default function BookingHotelDetails() {
     }
   }, [id_booking]);
 
-
   const { booking_details, booking_customer, hotel_business } = bookingDetail;
-  const { id_hotel_booking } = booking_details;
+  const { id_hotel_booking, id_customer, id_hotel } = booking_details;
 
   const handleChangeStatus = async (status, note) => {
     const { ok, error, data } = await callAPI(
@@ -117,9 +122,14 @@ export default function BookingHotelDetails() {
           {isComplete && <BannerComplete />}
           {isSuspended && <BannerSuspended />}
           {isCanceled && <BannerCanceled />}
+          {isCheckedIn && !isCanceled && !isSuspended && !isComplete && (
+            <BannerCheckedIn />
+          )}
           <div className="admin-booking-hotel-details">
             <HotelBookingDetails bookingDetails={booking_details} />
             <BookingHotelDetailsSummary
+              id_hotel={id_hotel}
+              id_customer={id_customer}
               isComplete={isComplete}
               isSuspended={isSuspended}
               isCanceled={isCanceled}
@@ -154,10 +164,7 @@ export default function BookingHotelDetails() {
         }}
       />
       <PopupNote note={booking_details?.note} />
-      {isLoading && (
-        <LoadingOverlay />
-
-      )}
+      {isLoading && <LoadingOverlay />}
     </Layout>
   );
 }
@@ -205,14 +212,20 @@ const HotelBookingDetails = (props) => {
     const nightCount = Math.round(timeDiff / (1000 * 60 * 60 * 24));
 
     return Math.max(1, nightCount);
-  }
+  };
   console.log("bookingDetails:", bookingDetails);
 
   return (
     <div className="admin-booking-hotel-details__content-wrapper">
       <div className="admin-booking-hotel-details__content">
         <div className="admin-booking-hotel-details__content-top">
-          <img className="admin-booking-hotel-details__content-top-image" src={bookingDetails?.hotel_photo?.[0]?.photo} alt="Review Image" width={191} height={160} />
+          <img
+            className="admin-booking-hotel-details__content-top-image"
+            src={bookingDetails?.hotel_photo?.[0]?.photo}
+            alt="Review Image"
+            width={191}
+            height={160}
+          />
           <div className="admin-booking-hotel-details__content-top-wrapper">
             <div className="admin-booking-hotel-details__content-top-header">
               <div className="admin-booking-hotel-details__content-top-header-value">
@@ -326,7 +339,12 @@ const HotelBookingDetails = (props) => {
                 </span>
               </div> */}
             </div>
-            <a href={`https://maps.google.com/?q=${hotel_name} ${street_address}`} className="admin-booking-hotel-details__content-location-btn btn btn-sm btn-success" target="_blank" rel="noreferrer">
+            <a
+              href={`https://maps.google.com/?q=${hotel_name} ${street_address}`}
+              className="admin-booking-hotel-details__content-location-btn btn btn-sm btn-success"
+              target="_blank"
+              rel="noreferrer"
+            >
               Open in Google Map
             </a>
           </div>
@@ -363,12 +381,16 @@ const HotelBookingDetails = (props) => {
 };
 
 const BookingHotelDetailsSummary = ({
+  id_customer,
+  id_hotel,
   isComplete,
   isSuspended,
   isCanceled,
   bookingCustomer,
   hotelBusiness,
 }: {
+  id_customer: any;
+  id_hotel: any;
   isComplete: boolean;
   isSuspended: boolean;
   isCanceled: boolean;
@@ -427,16 +449,30 @@ const BookingHotelDetailsSummary = ({
       <div className="admin-booking-hotel-details__summary-box">
         <div className="admin-booking-hotel-details__summary-row">
           <h5>Customer</h5>
-          <a className="admin-booking-hotel-details__summary-row-link">
+          <Link
+            href={`/admin/customer/details?id=${id_customer}`}
+            className="admin-booking-hotel-details__summary-row-link"
+          >
             See details
-          </a>
+          </Link>
         </div>
         <div className="admin-booking-hotel-details__summary-content">
           <div className="admin-booking-hotel-details__summary-content-rounded">
             {profile_photo ? (
-              <img src={profile_photo} alt="Profile" className="img" height={64} width={64} />
+              <img
+                src={profile_photo}
+                alt="Profile"
+                className="img"
+                height={64}
+                width={64}
+              />
             ) : (
-              <SVGIcon src={Icons.User} height={40} width={40} className="admin-booking-hotel-details__summary-content-rounded-content admin-booking-hotel-details__summary-content-rounded--icon" />
+              <SVGIcon
+                src={Icons.User}
+                height={40}
+                width={40}
+                className="admin-booking-hotel-details__summary-content-rounded-content admin-booking-hotel-details__summary-content-rounded--icon"
+              />
             )}
           </div>
           <div className="admin-booking-hotel-details__summary-content-wrapper">
@@ -455,13 +491,21 @@ const BookingHotelDetailsSummary = ({
       <div className="admin-booking-hotel-details__summary-box">
         <div className="admin-booking-hotel-details__summary-row">
           <h5>Business Hotel</h5>
-          <a className="admin-booking-hotel-details__summary-row-link">
+          <Link
+            href={`/admin/partner/hotel/${id_hotel}`}
+            className="admin-booking-hotel-details__summary-row-link"
+          >
             See details
-          </a>
+          </Link>
         </div>
         <div className="admin-booking-hotel-details__summary-content">
           <div className="admin-booking-hotel-details__summary-content-rounded">
-            <SVGIcon src={Icons.User} height={40} width={40} className="admin-booking-hotel-details__summary-content-rounded-content admin-booking-hotel-details__summary-content-rounded--icon" />
+            <SVGIcon
+              src={Icons.User}
+              height={40}
+              width={40}
+              className="admin-booking-hotel-details__summary-content-rounded-content admin-booking-hotel-details__summary-content-rounded--icon"
+            />
           </div>
           <div className="admin-booking-hotel-details__summary-content-wrapper">
             <p className="admin-booking-hotel-details__summary-content-desc admin-booking-hotel-details__summary-content-desc--value">
@@ -756,6 +800,19 @@ const BannerSuspended = () => {
         <SVGIcon src={Icons.CheckRoundedWhite} width={20} height={20} />
         Set Active
       </button>
+    </div>
+  );
+};
+
+const BannerCheckedIn = () => {
+  return (
+    <div className="admin-booking-hotel__content-banner admin-booking-hotel__content-banner--checked-in">
+      <div className="admin-booking-hotel__content-banner-icon admin-booking-hotel__content-banner-icon--checked-in">
+        <SVGIcon src={Icons.CheckRoundedWhite} width={20} height={20} />
+      </div>
+      <p className="admin-booking-hotel__content-banner-desc">
+        The booking has been marked as checked-in
+      </p>
     </div>
   );
 };
