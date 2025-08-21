@@ -43,15 +43,65 @@ const BookingPayment = ({ data, resolvedUrl }: IProps) => {
   const router = useRouter()
 
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(!price ? 'Unknown price' : null);  
+  const [error, setError] = useState(!price ? 'Unknown price' : null);
   // setError("Unknown Error")
 
   // Start::Stripe logic
   const [stripePromise, setStripePromise] = useState<Stripe | null>(null);
   const [stripeClientSecret, setStripeClientSecret] = useState<string | null>(null);
+  const [priceCalculation, setPriceCalculation] = useState(null)
+
+  const fetchMarkupPrice = async () => {
+    try {
+      const { data: priceData, ok } = await callAPI(
+        '/hotel-price-calculation/show',
+        'POST',
+        { id_price_calculation: 1 },
+        true
+      )
+
+      if (ok && priceData) {
+        setPriceCalculation(priceData)
+      }
+    } catch (error) {
+      console.log('Error fetching price details:', error)
+    }
+  }
+
+  useEffect(() => {
+    fetchMarkupPrice()
+  }, [])
+
+  // Calculate the final price with markup
+  const calculateMarkupPrice = () => {
+    // Use the wholesale cost (price) as base price
+    const wholesaleCost = price || 0;
+
+    // Get rates from environment or default values
+    const commissionRate = priceCalculation?.commission_rate || 0;
+    const processingFeeRate = priceCalculation?.processing_fee_rate || 0;
+    const salesMarketingRate = priceCalculation?.sales_marketing_cost_rate || 0;
+    const profitMarginRate = priceCalculation?.profit_margin_rate || 0;
+
+    // Calculate price components
+    const commission = wholesaleCost * (commissionRate / 100);
+    const processingFees = wholesaleCost * (processingFeeRate / 100);
+    const salesMarketingCost = wholesaleCost * (salesMarketingRate / 100);
+    const profitMargin = wholesaleCost * (profitMarginRate / 100);
+
+    // Calculate final price
+    const finalPrice = wholesaleCost + commission + processingFees + salesMarketingCost + profitMargin;
+    return finalPrice;
+  };
+
+  const markupPrice = calculateMarkupPrice();
+
+  console.log(markupPrice)
 
   const initializeStripe = async () => {
     if (!process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY) return;
+
+    // Calculate the markup price
 
     const [stripePromise, stripeClientSecret] = await Promise.all([
       loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY),
@@ -62,7 +112,7 @@ const BookingPayment = ({ data, resolvedUrl }: IProps) => {
             headers: {
               'Content-Type': 'application/json',
             },
-            body: JSON.stringify({ amount: Math.round(price * 100), currency: 'usd', }), // Adjust amount and currency as needed
+            body: JSON.stringify({ amount: Math.round(markupPrice * 100), currency: 'usd', }), // Using markup price
           });
 
           const data = await response.json();
@@ -95,7 +145,7 @@ const BookingPayment = ({ data, resolvedUrl }: IProps) => {
 
       setLoading(false)
     })()
-  }, []); // Trigger the fetch when the currentPage changes
+  }, [markupPrice]); // Trigger the fetch when the currentPage changes
 
   const onCloseErrorOverlay = () => {
     setError(null)
@@ -104,7 +154,7 @@ const BookingPayment = ({ data, resolvedUrl }: IProps) => {
   return (
     <>
       {loading && <LoadingOverlay />}
-      {error && <LoadingOverlay title='An Error Occured' subtitle={error || 'Unknown error'} onClick={onCloseErrorOverlay}/>}
+      {error && <LoadingOverlay title='An Error Occured' subtitle={error || 'Unknown error'} onClick={onCloseErrorOverlay} />}
 
       <Countdown data={data} />
 
@@ -118,10 +168,11 @@ const BookingPayment = ({ data, resolvedUrl }: IProps) => {
                 hotelBookingID={idHotelBooking}
                 stripe={stripePromise}
                 clientSecret={stripeClientSecret}
-                price={price}
+                price={markupPrice}
                 currentURL={resolvedUrl}
                 onError={(error) => setError(error)}
                 onSuccess={() => router.replace(resolvedUrl + '/complete')}
+                hotelData={data}
               />
             )}
           </div>
@@ -135,7 +186,7 @@ const BookingPayment = ({ data, resolvedUrl }: IProps) => {
 const Countdown = (props) => {
   // console.log('Countdown : ', props.data);
 
- const calculateRemainingTime = () => {
+  const calculateRemainingTime = () => {
     const createdAtTimestamp = new Date(props.data.created_at).getTime();
     const currentTime = new Date().getTime();
     const timeDifferenceInSeconds = Math.floor(

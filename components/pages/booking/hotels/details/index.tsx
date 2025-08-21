@@ -680,18 +680,102 @@ const FooterSection = (props: IProps & AggreementCheckedProps & handleSubmitProp
   // console.log("FooterSection props : ", props);
   const { data, status } = useSession()
   // console.log(data, status)
+  const [priceCalculation, setPriceCalculation] = useState(null)
 
   const isAuthenticated = status !== 'loading' && status === 'authenticated' && data.user.role === 'customer'
   const isNotAuthenticated = status !== 'loading' && !(status === 'authenticated' && data.user.role === 'customer')
   const { changePrice, currencySymbol } = UseCurrencyConverter();
+
+  const fetchMarkupPrice = async () => {
+    try {
+      const { data: priceData, ok } = await callAPI(
+        '/hotel-price-calculation/show',
+        'POST',
+        { id_price_calculation: 1 },
+        true
+      )
+
+      if (ok && priceData) {
+        setPriceCalculation(priceData)
+      }
+    } catch (error) {
+      console.log('Error fetching price details:', error)
+    }
+  }
+
+  useEffect(() => {
+    fetchMarkupPrice()
+  }, [])
+
+  const handlePriceDetailsClick = async (e) => {
+    e.preventDefault()
+
+    if (!priceCalculation) {
+      fetchMarkupPrice()
+    }
+  }
+
+  const calculatePrice = () => {
+    if (!priceCalculation || !props.data) return {
+      components: {},
+      finalPrice: props.data?.price || 0
+    }
+
+    // Use the wholesale cost (hotel_layout.price) as base price
+    const wholesaleCost = props.data?.hotel_layout?.price || 0;
+    const bookingComPrice = props.data?.bookingdotcom_price || 0;
+
+    // Get rates from price calculation
+    const commissionRate = priceCalculation.commission_rate || 0;
+    const processingFeeRate = priceCalculation.processing_fee_rate || 0;
+    const salesMarketingRate = priceCalculation.sales_marketing_cost_rate || 0;
+    const profitMarginRate = priceCalculation.profit_margin_rate || 0;
+    const sellingRateDiscount = priceCalculation.selling_rate_discount || 0;
+
+    // Calculate price components
+    const commission = wholesaleCost * (commissionRate / 100);
+    const processingFees = wholesaleCost * (processingFeeRate / 100);
+    const salesMarketingCost = wholesaleCost * (salesMarketingRate / 100);
+    const profitMargin = wholesaleCost * (profitMarginRate / 100);
+
+    // Calculate final prices
+    const totalPrice = wholesaleCost + commission + processingFees + salesMarketingCost + profitMargin;
+    const otaSellingPrice = bookingComPrice > 0 ?
+      bookingComPrice - (sellingRateDiscount / 100 * bookingComPrice) : 0;
+
+    // Determine final price based on backend logic
+    let finalPrice;
+    if (bookingComPrice === 0 || bookingComPrice === null) {
+      finalPrice = totalPrice;
+    } else {
+      finalPrice = otaSellingPrice;
+    }
+
+    return {
+      components: {
+        wholesaleCost,
+        commission,
+        processingFees,
+        salesMarketingCost,
+        profitMargin,
+        otaSellingPrice,
+        discount: bookingComPrice > 0 ? (sellingRateDiscount / 100 * bookingComPrice) : 0
+      },
+      totalPrice,
+      finalPrice
+    };
+  }
+
+  const priceDetails = priceCalculation ? calculatePrice() : null;
+
   return (
     <div className="booking-hotel__card">
       <div className="booking-hotel__footer">
         <div className="booking-hotel__footer-total">
           <p>Total :</p>
           <div className="booking-hotel__footer-price">
-            <h5>{currencySymbol} {changePrice(props.data.hotel_layout.price)}</h5>
-            <a href="#" className="booking-hotel__footer-details">See pricing details</a>
+            <h5>{priceDetails ? currencySymbol + " " + changePrice(priceDetails.finalPrice) : "Calculating..."}</h5>
+            <a href="#" className="booking-hotel__footer-details" onClick={handlePriceDetailsClick} data-bs-toggle="modal" data-bs-target="#priceModal">See pricing details</a>
           </div>
         </div>
         {isAuthenticated && (
@@ -712,6 +796,54 @@ const FooterSection = (props: IProps & AggreementCheckedProps & handleSubmitProp
           <button type="button" className={`btn btn-lg btn-success ${!props.agreementChecked ? 'disabled' : ''}`}
             disabled={!props.agreementChecked} data-bs-toggle="modal" data-bs-target="#auth-modal">Continue to Payment</button>
         )}
+      </div>
+
+      <div className="modal fade" id="priceModal" tabIndex={-1} aria-labelledby="priceModalLabel" aria-hidden="true">
+        <div className="modal-dialog admin-blog__modal">
+          <div className="modal-content admin-blog__modal-body">
+            <div className="admin-blog__modal-content">
+              <div className="admin-blog__modal-text">
+                <h3>Price Breakdown</h3>
+              </div>
+              <div className="booking-hotel__summary-price-details">
+                <div className="booking-hotel__summary-price-details-item">
+                  <span>Base Price</span>
+                  <span>{currencySymbol} {changePrice(priceDetails?.components?.wholesaleCost)}</span>
+                </div>
+                <div className="booking-hotel__summary-price-details-item">
+                  <span>Commission ({priceCalculation?.commission_rate}%)</span>
+                  <span>{currencySymbol} {changePrice(priceDetails?.components?.commission)}</span>
+                </div>
+                <div className="booking-hotel__summary-price-details-item">
+                  <span>Processing Fee ({priceCalculation?.processing_fee_rate}%)</span>
+                  <span>{currencySymbol} {changePrice(priceDetails?.components?.processingFees)}</span>
+                </div>
+                <div className="booking-hotel__summary-price-details-item">
+                  <span>Marketing Cost ({priceCalculation?.sales_marketing_cost_rate}%)</span>
+                  <span>{currencySymbol} {changePrice(priceDetails?.components?.salesMarketingCost)}</span>
+                </div>
+                <div className="booking-hotel__summary-price-details-item">
+                  <span>Profit Margin ({priceCalculation?.profit_margin_rate}%)</span>
+                  <span>{currencySymbol} {changePrice(priceDetails?.components?.profitMargin)}</span>
+                </div>
+                {props.data?.bookingdotcom_price > 0 && priceCalculation?.selling_rate_discount > 0 && (
+                  <div className="booking-hotel__summary-price-details-item discount">
+                    <span>Discount ({priceCalculation?.selling_rate_discount}%)</span>
+                    <span>-{currencySymbol} {changePrice(priceDetails?.components?.discount)}</span>
+                  </div>
+                )}
+                <div className="booking-hotel__summary-separator"></div>
+                <div className="booking-hotel__summary-price-details-item">
+                  <span><strong>Final Price</strong></span>
+                  <span><strong>{priceDetails?.finalPrice ? currencySymbol + " " + changePrice(priceDetails?.finalPrice) : "Calculating..."}</strong></span>
+                </div>
+              </div>
+            </div>
+            <div className="admin-blog__modal-footer">
+              <button type="button" className="btn btn-success admin-blog__modal-button" data-bs-dismiss="modal">Close</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   )

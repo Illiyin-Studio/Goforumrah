@@ -40,7 +40,7 @@ export async function getServerSideProps(context) {
     };
   }
 
-  if(check_in === undefined || check_out === undefined) {
+  if (check_in === undefined || check_out === undefined) {
     return {
       redirect: {
         destination: `/hotel/detail?id=${id_hotel}${!session?.user ? `&status=unauthenticated` : ''}`,
@@ -78,7 +78,7 @@ export async function getServerSideProps(context) {
   };
 
   const { status, data, ok, error } = await callAPI("/hotel/detail", "POST", payload);
-  const { status : statusSelectedRoom, data : dataSelectedRoom, ok : okSelectedRoom, error : errorSelectedRoom } = await callAPI("/hotel/selected-layout", "POST", payloadSelectedRoom);
+  const { status: statusSelectedRoom, data: dataSelectedRoom, ok: okSelectedRoom, error: errorSelectedRoom } = await callAPI("/hotel/selected-layout", "POST", payloadSelectedRoom);
   // console.log(status, data, ok, error);
 
   if (ok && okSelectedRoom) {
@@ -123,10 +123,10 @@ const Booking = (props: IProps) => {
   return (
     <Layout>
       <Navbar showCurrency={true} selectedServiceTab={service} />
-        <main className="booking-hotel booking-flight">
-          <BookingHeader current={'payment'} handlePreviousStep={handlePreviousStep} />
-          <BookingDetails data={data}/>
-        </main>
+      <main className="booking-hotel booking-flight">
+        <BookingHeader current={'payment'} handlePreviousStep={handlePreviousStep} />
+        <BookingDetails data={data} />
+      </main>
       <Footer />
     </Layout>
   )
