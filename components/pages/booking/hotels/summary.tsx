@@ -48,11 +48,28 @@ const HotelBookingSummary = (props: HotelBookingSummaryProps) => {
     setShowPriceDetails(!showPriceDetails)
   }
 
+  const getNumberOfNights = (checkin, checkout) => {
+    const checkinDate = new Date(checkin);
+    const checkoutDate = new Date(checkout);
+
+    checkinDate.setHours(0, 0, 0, 0);
+    checkoutDate.setHours(0, 0, 0, 0);
+
+    // Calculate days difference
+    const timeDiff = checkoutDate.getTime() - checkinDate.getTime();
+    const nightCount = Math.round(timeDiff / (1000 * 60 * 60 * 24));
+
+    return Math.max(1, nightCount);
+  }
+
   const calculatePrice = () => {
     if (!priceCalculation || !data) return {
       components: {},
       finalPrice: data?.price || 0
     }
+
+    // Calculate number of nights
+    const numberOfNights = getNumberOfNights(data?.check_in || data?.checkin, data?.check_out || data?.checkout);
 
     // Use the wholesale cost (hotel_layout.price) as base price
     const wholesaleCost = data?.hotel_layout?.price || 0;
@@ -77,12 +94,15 @@ const HotelBookingSummary = (props: HotelBookingSummaryProps) => {
       bookingComPrice - (sellingRateDiscount / 100 * bookingComPrice) : 0;
 
     // Determine final price based on backend logic
-    let finalPrice;
+    let finalPricePerNight;
     if (bookingComPrice === 0 || bookingComPrice === null) {
-      finalPrice = totalPrice;
+      finalPricePerNight = totalPrice;
     } else {
-      finalPrice = otaSellingPrice;
+      finalPricePerNight = otaSellingPrice;
     }
+
+    // Multiply by number of nights for final total price
+    const finalPrice = finalPricePerNight * numberOfNights;
 
     return {
       components: {
@@ -95,25 +115,13 @@ const HotelBookingSummary = (props: HotelBookingSummaryProps) => {
         discount: bookingComPrice > 0 ? (sellingRateDiscount / 100 * bookingComPrice) : 0
       },
       totalPrice,
-      finalPrice
+      finalPricePerNight,
+      finalPrice,
+      numberOfNights
     };
   }
 
   const priceDetails = priceCalculation ? calculatePrice() : null;
-
-  const getNumberOfNights = (checkin, checkout) => {
-    const checkinDate = new Date(checkin);
-    const checkoutDate = new Date(checkout);
-
-    checkinDate.setHours(0, 0, 0, 0);
-    checkoutDate.setHours(0, 0, 0, 0);
-
-    // Calculate days difference
-    const timeDiff = checkoutDate.getTime() - checkinDate.getTime();
-    const nightCount = Math.round(timeDiff / (1000 * 60 * 60 * 24));
-
-    return Math.max(1, nightCount);
-  }
 
   useEffect(() => {
     fetchMarkupPrice();
@@ -199,7 +207,7 @@ const HotelBookingSummary = (props: HotelBookingSummaryProps) => {
           <div className="booking-hotel__summary-separator"></div>
           <div className="booking-hotel__summary-price-details-title">Price Breakdown</div>
           <div className="booking-hotel__summary-price-details-item">
-            <span>Base Price</span>
+            <span>Base Price (per night)</span>
             <span>{currencySymbol} {changePrice(priceDetails.components.wholesaleCost)}</span>
           </div>
           <div className="booking-hotel__summary-price-details-item">
@@ -226,7 +234,16 @@ const HotelBookingSummary = (props: HotelBookingSummaryProps) => {
           )}
           <div className="booking-hotel__summary-separator"></div>
           <div className="booking-hotel__summary-price-details-item">
-            <span><strong>Final Price</strong></span>
+            <span>Price per night</span>
+            <span>{currencySymbol} {changePrice(priceDetails.finalPricePerNight)}</span>
+          </div>
+          <div className="booking-hotel__summary-price-details-item">
+            <span>Number of nights</span>
+            <span>{priceDetails.numberOfNights}</span>
+          </div>
+          <div className="booking-hotel__summary-separator"></div>
+          <div className="booking-hotel__summary-price-details-item">
+            <span><strong>Total Price ({priceDetails.numberOfNights} nights)</strong></span>
             <span><strong>{currencySymbol} {changePrice(priceDetails.finalPrice)}</strong></span>
           </div>
         </div>

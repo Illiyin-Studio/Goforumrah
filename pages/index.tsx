@@ -30,6 +30,9 @@ import bannerHeroHomepage from "@/assets/images/Banner Image - goforumrah.com.jp
 import useFetch from "@/hooks/useFetch";
 
 import { UseCurrencyConverter } from "@/components/convertCurrency";
+import { HotelPassenger } from "@/types/types";
+import { Range } from 'react-date-range'
+import moment from "moment";
 
 interface IProps {
   query: {
@@ -642,6 +645,16 @@ const HotelRecommendationSection = (props: { service: Services }) => {
     }
   }, [loading, data, ok]);
 
+  const createHotelURL = (id_hotel: string) => {
+    const savedDateRange = localStorage.getItem('search-hotel-date');
+    let initialDateRange: Range = JSON.parse(savedDateRange)
+
+    const savedPassenger = localStorage.getItem('search-hotel-passenger')
+    let initialPassenger: HotelPassenger = JSON.parse(savedPassenger)
+
+    return `/hotel/detail?id=${id_hotel}&checkin=${moment(initialDateRange.startDate).format('YYYY-MM-DD')}&checkout=${moment(initialDateRange.endDate).format('YYYY-MM-DD')}&adult=${initialPassenger.adult}&children=${initialPassenger.children}`
+  }
+
   return (
     hasHotelRecommendationSection && (
       <>
@@ -693,7 +706,7 @@ const HotelRecommendationSection = (props: { service: Services }) => {
                                 )}`,
                                 description: "night",
                               }}
-                              linkURL={`/hotel/detail?id=${id_hotel}`}
+                              linkURL={createHotelURL(id_hotel)}
                             />
                           </div>
                         );

@@ -50,6 +50,7 @@ interface HotelDataProps {
   hotel?: any;
   monthly_overview?: any;
   handleFeaturedStatus?: any;
+  refetchHotelData?: () => Promise<void>;
 }
 
 const PartnerHotelDetail = (props) => {
@@ -62,27 +63,30 @@ const PartnerHotelDetail = (props) => {
   const [hotelLoading, setHotelLoading] = useState(true);
   const [hotelError, setHotelError] = useState(null);
 
+  const fetchHotelData = async () => {
+    if (!id_hotel) return;
+
+    setHotelLoading(true);
+    try {
+      const { status, data, ok, error } = await callAPI(
+        "/admin-hotel-business/hotel-details",
+        "POST",
+        { id_hotel: id_hotel },
+        true
+      );
+      setHotelData(data);
+      setHotelLoading(false);
+    } catch (error) {
+      setHotelError(error);
+      setHotelLoading(false);
+    }
+  };
+
   useEffect(() => {
     if (!id_hotel) return;
 
     // Check if personalData or hotelData is already available
     if (hotelData) return;
-
-    const fetchHotelData = async () => {
-      try {
-        const { status, data, ok, error } = await callAPI(
-          "/admin-hotel-business/hotel-details",
-          "POST",
-          { id_hotel: id_hotel },
-          true
-        );
-        setHotelData(data);
-        setHotelLoading(false);
-      } catch (error) {
-        setHotelError(error);
-        setHotelLoading(false);
-      }
-    };
 
     fetchHotelData();
   }, [id_hotel]);
@@ -123,6 +127,7 @@ const PartnerHotelDetail = (props) => {
             <PartnerHotelDetailContent
               hotelData={hotelData}
               handleFeaturedStatus={handleFeaturedStatus}
+              refetchHotelData={fetchHotelData}
             />
           </div>
         </div>
@@ -142,7 +147,6 @@ const PartnerHotelDetailContent = (props: HotelDataProps) => {
     "More Information": "",
   };
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0]);
-  const hotelStatus = ["Need Review", "Active", "Not Active", "Declined"];
   const hotel = props.hotelData?.hotel;
   const monthly_overview = props.hotelData.monthly_overview;
 
@@ -183,11 +187,18 @@ const PartnerHotelDetailContent = (props: HotelDataProps) => {
                 <p className="admin-partner__detail-hotel__content-label">
                   Status
                 </p>
-                <div
-                  className={`admin-partner__detail-content__header-chips admin-partner__detail-content__header-chips--review`}
-                >
-                  {hotelStatus[hotel?.status]}
-                </div>
+                {(hotel?.status === 0) && (
+                  <div className={`admin-partner__detail-content__header-chips admin-partner__detail-content__header-chips--review`}>Need Review</div>
+                )}
+                {(hotel?.status === 1) && (
+                  <div className={`admin-partner__detail-content__header-chips admin-partner__detail-content__header-chips--active`}>Active</div>
+                )}
+                {(hotel?.status === 2) && (
+                  <div className={`admin-partner__detail-content__header-chips admin-partner__detail-content__header-chips--inactive`}>Not Active</div>
+                )}
+                {(hotel?.status === 3) && (
+                  <div className={`admin-partner__detail-content__header-chips admin-partner__detail-content__header-chips--declined`}>Suspended</div>
+                )}
               </div>
               <div className="admin-partner__detail-hotel__col">
                 <p className="admin-partner__detail-hotel__content-label">
@@ -281,15 +292,31 @@ const PartnerHotelDetailContent = (props: HotelDataProps) => {
       </div>
       <div className="admin-partner__detail-split admin-partner__detail-split--right">
         <div className="admin-partner__detail-hotel__action">
+          {hotel?.status === 3 ? (
+            <Link
+              href="#"
+              data-bs-toggle="modal"
+              data-bs-target="#ReactiveModal"
+              className="admin-partner__detail-hotel__action-button btn btn-md btn-success admin-partner__detail-hotel__content-buttons"
+            >
+              <SVGIcon src={Icons.CheckRoundedWhite} color="#fffff" width={20} height={20} />
+              Reactive
+            </Link>
+          ) : (
+            <Link
+              href="#"
+              data-bs-toggle="modal"
+              data-bs-target="#SuspendModal"
+              className="admin-partner__detail-hotel__action-button btn btn-md btn-warning admin-partner__detail-hotel__content-buttons"
+            >
+              <SVGIcon src={Icons.Disabled} width={20} height={20} />
+              Suspend
+            </Link>
+          )}
           <Link
             href="#"
-            className="admin-partner__detail-hotel__action-button btn btn-md btn-warning admin-partner__detail-hotel__content-buttons"
-          >
-            <SVGIcon src={Icons.Disabled} width={20} height={20} />
-            Suspend
-          </Link>
-          <Link
-            href="#"
+            data-bs-toggle="modal"
+            data-bs-target="#DeleteModal"
             className="admin-partner__detail-hotel__action-button btn btn-md btn-danger admin-partner__detail-hotel__content-buttons"
           >
             <SVGIcon src={Icons.Trash} width={20} height={20} />
@@ -502,6 +529,21 @@ const PartnerHotelDetailContent = (props: HotelDataProps) => {
         </div>
       </div>
       {/* End Modal Unfeatured*/}
+
+      {/* Modal Delete */}
+      <PopupDelete
+        idHotel={hotel?.id_hotel}
+      />
+
+      <PopupSuspend
+        idHotel={hotel?.id_hotel}
+        refetchHotelData={props.refetchHotelData}
+      />
+
+      <PopupReactive
+        idHotel={hotel?.id_hotel}
+        refetchHotelData={props.refetchHotelData}
+      />
     </div>
   );
 };
@@ -700,8 +742,8 @@ const HotelDetailsDescription = (props: HotelDataProps) => {
               {selectedFilter === 1
                 ? "This Week"
                 : selectedFilter === 2
-                ? "This Month"
-                : "This Year"}
+                  ? "This Month"
+                  : "This Year"}
             </div>
             <SVGIcon
               src={Icons.ArrowDown}
@@ -986,8 +1028,8 @@ const HotelDetailsGuestReview = (props: HotelDataProps) => {
             {hotel?.hotel_review_star_average >= 4.8
               ? "Excellent"
               : hotel?.hotel_review_star_average >= 3.5
-              ? "Good"
-              : "Normal"}
+                ? "Good"
+                : "Normal"}
           </p>
           <div className="hotel-details__guest-header-dots"></div>
           <p>{hotel?.hotel_review?.length} reviews</p>
@@ -1172,9 +1214,8 @@ const HotelDetailsGuestReview = (props: HotelDataProps) => {
             </div>
           ))}
           <div
-            className={`hotel-details__guest-pagination ${
-              !hotel?.hotel_review?.length && "d-none"
-            }`}
+            className={`hotel-details__guest-pagination ${!hotel?.hotel_review?.length && "d-none"
+              }`}
           >
             <div className="pagination">
               <button
@@ -1276,4 +1317,241 @@ export async function getServerSideProps(context) {
   };
 }
 
+const PopupDelete = ({
+  idHotel,
+}) => {
+  const router = useRouter();
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    try {
+      const { data, ok, error } = await callAPI(
+        "/hotel/store",
+        "POST",
+        { id_hotel: idHotel, soft_delete: 1 },
+        true
+      );
+
+      if (ok) {
+        router.push("/admin/partner/hotel");
+      } else {
+        console.log("Error: Failed to delete partner");
+      }
+    } catch (error) {
+      console.log("API Error: ", error);
+    }
+  };
+
+  return (
+    <div
+      className="modal fade"
+      id="DeleteModal"
+      tabIndex={-1}
+      aria-labelledby="DeleteModalLabel"
+      aria-hidden="true"
+    >
+      <div className="modal-dialog cancelation__modal admin-reservation__modal">
+        <div className="modal-content admin-reservation__modal-content">
+          <div className="admin-reservation__modal-wrapper">
+            <div className="admin-reservation__notification-icon admin-reservation__notification-icon--danger">
+              <SVGIcon src={Icons.CircleCancel} width={48} height={48} />
+            </div>
+            <div className="company-detail__popup-contents">
+              <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">
+                Delete Partner ?
+              </h3>
+              <p className="company-detail__content-caption--popup">
+                Are you sure you want to delete this partner? This action cannot be undone. Please confirm if you wish to proceed with deleting this hotel partner.
+              </p>
+            </div>
+          </div>
+          <div className="company-detail__button-list-group row">
+            <div className="col-xl-6 col-lg-6 col-md-6 col-sm-6">
+              <button
+                type="button"
+                data-bs-dismiss="modal"
+                className="button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item"
+              >
+                Cancel
+              </button>
+            </div>
+            <div className="col-xl-6 col-lg-6 col-md-6 col-sm-6">
+              <button
+                type="button"
+                data-bs-dismiss="modal"
+                className="button goform-button goform-button--fill-red goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form"
+                onClick={handleSubmit}
+              >
+                Yes, Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const PopupSuspend = ({
+  idHotel,
+  refetchHotelData,
+}: {
+  idHotel: any;
+  refetchHotelData: () => Promise<void>;
+}) => {
+  const router = useRouter();
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    try {
+      const { data, ok, error } = await callAPI(
+        "/hotel/status",
+        "POST",
+        { id_hotel: idHotel, status: 3 },
+        true
+      );
+
+      if (ok) {
+        refetchHotelData();
+      } else {
+        console.log("Error: Failed to suspend partner");
+      }
+    } catch (error) {
+      console.log("API Error: ", error);
+    }
+  };
+
+  return (
+    <div
+      className="modal fade"
+      id="SuspendModal"
+      tabIndex={-1}
+      aria-labelledby="SuspendModalLabel"
+      aria-hidden="true"
+    >
+      <div className="modal-dialog cancelation__modal admin-reservation__modal">
+        <div className="modal-content admin-reservation__modal-content">
+          <div className="admin-reservation__modal-wrapper">
+            <div className="admin-reservation__notification-icon admin-reservation__notification-icon--warning">
+              <SVGIcon src={Icons.Block} color="#eeca32" width={48} height={48} />
+            </div>
+            <div className="company-detail__popup-contents">
+              <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">
+                Suspend Partner
+              </h3>
+              <p className="company-detail__content-caption--popup">
+                Are you sure you want to suspend this partner? This action cannot be undone. Please confirm if you wish to proceed with suspending this hotel partner.
+              </p>
+            </div>
+          </div>
+          <div className="company-detail__button-list-group row">
+            <div className="col-xl-6 col-lg-6 col-md-6 col-sm-6">
+              <button
+                type="button"
+                data-bs-dismiss="modal"
+                className="button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item"
+              >
+                Cancel
+              </button>
+            </div>
+            <div className="col-xl-6 col-lg-6 col-md-6 col-sm-6">
+              <button
+                type="button"
+                data-bs-dismiss="modal"
+                className="button goform-button goform-button--fill-yellow goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form"
+                onClick={handleSubmit}
+              >
+                Yes, Suspend
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const PopupReactive = ({
+  idHotel,
+  refetchHotelData,
+}: {
+  idHotel: any;
+  refetchHotelData: () => Promise<void>;
+}) => {
+  const router = useRouter();
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    try {
+      const { data, ok, error } = await callAPI(
+        "/hotel/status",
+        "POST",
+        { id_hotel: idHotel, status: 1 },
+        true
+      );
+
+      if (ok) {
+        refetchHotelData();
+      } else {
+        console.log("Error: Failed to reactive partner");
+      }
+    } catch (error) {
+      console.log("API Error: ", error);
+    }
+  };
+
+  return (
+    <div
+      className="modal fade"
+      id="ReactiveModal"
+      tabIndex={-1}
+      aria-labelledby="ReactiveModalLabel"
+      aria-hidden="true"
+    >
+      <div className="modal-dialog cancelation__modal admin-reservation__modal">
+        <div className="modal-content admin-reservation__modal-content">
+          <div className="admin-reservation__modal-wrapper">
+            <div className="admin-reservation__notification-icon admin-reservation__notification-icon--success">
+              <SVGIcon src={Icons.CheckRounded} width={48} height={48} />
+            </div>
+            <div className="company-detail__popup-contents">
+              <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">
+                Reactive Partner
+              </h3>
+              <p className="company-detail__content-caption--popup">
+                Are you sure you want to reactive this partner? This action cannot be undone. Please confirm if you wish to proceed with reactivating this hotel partner.
+              </p>
+            </div>
+          </div>
+          <div className="company-detail__button-list-group row">
+            <div className="col-xl-6 col-lg-6 col-md-6 col-sm-6">
+              <button
+                type="button"
+                data-bs-dismiss="modal"
+                className="button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item"
+              >
+                Cancel
+              </button>
+            </div>
+            <div className="col-xl-6 col-lg-6 col-md-6 col-sm-6">
+              <button
+                type="button"
+                data-bs-dismiss="modal"
+                className="button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form"
+                onClick={handleSubmit}
+              >
+                Yes, Reactive
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export default PartnerHotelDetail;
+

@@ -72,16 +72,38 @@ const BookingPayment = ({ data, resolvedUrl }: IProps) => {
     fetchMarkupPrice()
   }, [])
 
+  // Calculate number of nights
+  const getNumberOfNights = (checkin, checkout) => {
+    const checkinDate = new Date(checkin);
+    const checkoutDate = new Date(checkout);
+
+    checkinDate.setHours(0, 0, 0, 0);
+    checkoutDate.setHours(0, 0, 0, 0);
+
+    // Calculate days difference
+    const timeDiff = checkoutDate.getTime() - checkinDate.getTime();
+    const nightCount = Math.round(timeDiff / (1000 * 60 * 60 * 24));
+
+    return Math.max(1, nightCount);
+  }
+
   // Calculate the final price with markup
   const calculateMarkupPrice = () => {
+    if (!priceCalculation) return 0;
+
+    // Calculate number of nights
+    const numberOfNights = getNumberOfNights(data?.check_in || data?.checkin, data?.check_out || data?.checkout);
+
     // Use the wholesale cost (price) as base price
     const wholesaleCost = price || 0;
+    const bookingComPrice = data?.bookingdotcom_price || 0;
 
-    // Get rates from environment or default values
+    // Get rates from price calculation
     const commissionRate = priceCalculation?.commission_rate || 0;
     const processingFeeRate = priceCalculation?.processing_fee_rate || 0;
     const salesMarketingRate = priceCalculation?.sales_marketing_cost_rate || 0;
     const profitMarginRate = priceCalculation?.profit_margin_rate || 0;
+    const sellingRateDiscount = priceCalculation?.selling_rate_discount || 0;
 
     // Calculate price components
     const commission = wholesaleCost * (commissionRate / 100);
@@ -89,14 +111,27 @@ const BookingPayment = ({ data, resolvedUrl }: IProps) => {
     const salesMarketingCost = wholesaleCost * (salesMarketingRate / 100);
     const profitMargin = wholesaleCost * (profitMarginRate / 100);
 
-    // Calculate final price
-    const finalPrice = wholesaleCost + commission + processingFees + salesMarketingCost + profitMargin;
+    // Calculate final prices
+    const totalPrice = wholesaleCost + commission + processingFees + salesMarketingCost + profitMargin;
+    const otaSellingPrice = bookingComPrice > 0 ?
+      bookingComPrice - (sellingRateDiscount / 100 * bookingComPrice) : 0;
+
+    // Determine final price per night based on backend logic
+    let finalPricePerNight;
+    if (bookingComPrice === 0 || bookingComPrice === null) {
+      finalPricePerNight = totalPrice;
+    } else {
+      finalPricePerNight = otaSellingPrice;
+    }
+
+    // Multiply by number of nights for final total price
+    const finalPrice = finalPricePerNight * numberOfNights;
     return finalPrice;
   };
 
   const markupPrice = calculateMarkupPrice();
 
-  console.log(markupPrice)
+  console.log('Total markup price (including nights):', markupPrice)
 
   const initializeStripe = async () => {
     if (!process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY) return;
@@ -139,13 +174,16 @@ const BookingPayment = ({ data, resolvedUrl }: IProps) => {
 
   useEffect(() => {
     (async () => {
+      // Only initialize Stripe when we have price calculation data and a valid markup price
+      if (!priceCalculation || markupPrice <= 0) return;
+
       setLoading(true)
 
       await initializeStripe()
 
       setLoading(false)
     })()
-  }, [markupPrice]); // Trigger the fetch when the currentPage changes
+  }, [markupPrice, priceCalculation]); // Trigger when markup price or price calculation changes
 
   const onCloseErrorOverlay = () => {
     setError(null)

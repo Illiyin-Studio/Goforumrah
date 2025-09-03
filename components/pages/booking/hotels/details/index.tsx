@@ -715,11 +715,28 @@ const FooterSection = (props: IProps & AggreementCheckedProps & handleSubmitProp
     }
   }
 
+  const getNumberOfNights = (checkin, checkout) => {
+    const checkinDate = new Date(checkin);
+    const checkoutDate = new Date(checkout);
+
+    checkinDate.setHours(0, 0, 0, 0);
+    checkoutDate.setHours(0, 0, 0, 0);
+
+    // Calculate days difference
+    const timeDiff = checkoutDate.getTime() - checkinDate.getTime();
+    const nightCount = Math.round(timeDiff / (1000 * 60 * 60 * 24));
+
+    return Math.max(1, nightCount);
+  }
+
   const calculatePrice = () => {
     if (!priceCalculation || !props.data) return {
       components: {},
       finalPrice: props.data?.price || 0
     }
+
+    // Calculate number of nights
+    const numberOfNights = getNumberOfNights(props.data?.check_in || props.data?.checkin, props.data?.check_out || props.data?.checkout);
 
     // Use the wholesale cost (hotel_layout.price) as base price
     const wholesaleCost = props.data?.hotel_layout?.price || 0;
@@ -744,12 +761,15 @@ const FooterSection = (props: IProps & AggreementCheckedProps & handleSubmitProp
       bookingComPrice - (sellingRateDiscount / 100 * bookingComPrice) : 0;
 
     // Determine final price based on backend logic
-    let finalPrice;
+    let finalPricePerNight;
     if (bookingComPrice === 0 || bookingComPrice === null) {
-      finalPrice = totalPrice;
+      finalPricePerNight = totalPrice;
     } else {
-      finalPrice = otaSellingPrice;
+      finalPricePerNight = otaSellingPrice;
     }
+
+    // Multiply by number of nights for final total price
+    const finalPrice = finalPricePerNight * numberOfNights;
 
     return {
       components: {
@@ -762,7 +782,9 @@ const FooterSection = (props: IProps & AggreementCheckedProps & handleSubmitProp
         discount: bookingComPrice > 0 ? (sellingRateDiscount / 100 * bookingComPrice) : 0
       },
       totalPrice,
-      finalPrice
+      finalPricePerNight,
+      finalPrice,
+      numberOfNights
     };
   }
 
@@ -774,7 +796,7 @@ const FooterSection = (props: IProps & AggreementCheckedProps & handleSubmitProp
         <div className="booking-hotel__footer-total">
           <p>Total :</p>
           <div className="booking-hotel__footer-price">
-            <h5>{priceDetails ? currencySymbol + " " + changePrice(priceDetails.finalPrice) : "Calculating..."}</h5>
+            <h5>{priceDetails ? currencySymbol + " " + changePrice(priceDetails?.finalPrice) : "Calculating..."}</h5>
             <a href="#" className="booking-hotel__footer-details" onClick={handlePriceDetailsClick} data-bs-toggle="modal" data-bs-target="#priceModal">See pricing details</a>
           </div>
         </div>
@@ -807,7 +829,7 @@ const FooterSection = (props: IProps & AggreementCheckedProps & handleSubmitProp
               </div>
               <div className="booking-hotel__summary-price-details">
                 <div className="booking-hotel__summary-price-details-item">
-                  <span>Base Price</span>
+                  <span>Base Price (per night)</span>
                   <span>{currencySymbol} {changePrice(priceDetails?.components?.wholesaleCost)}</span>
                 </div>
                 <div className="booking-hotel__summary-price-details-item">
@@ -834,7 +856,16 @@ const FooterSection = (props: IProps & AggreementCheckedProps & handleSubmitProp
                 )}
                 <div className="booking-hotel__summary-separator"></div>
                 <div className="booking-hotel__summary-price-details-item">
-                  <span><strong>Final Price</strong></span>
+                  <span>Price per night</span>
+                  <span>{currencySymbol} {changePrice(priceDetails?.finalPricePerNight)}</span>
+                </div>
+                <div className="booking-hotel__summary-price-details-item">
+                  <span>Number of nights</span>
+                  <span>{priceDetails?.numberOfNights}</span>
+                </div>
+                <div className="booking-hotel__summary-separator"></div>
+                <div className="booking-hotel__summary-price-details-item">
+                  <span><strong>Total Price ({priceDetails?.numberOfNights} nights)</strong></span>
                   <span><strong>{priceDetails?.finalPrice ? currencySymbol + " " + changePrice(priceDetails?.finalPrice) : "Calculating..."}</strong></span>
                 </div>
               </div>

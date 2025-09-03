@@ -52,8 +52,6 @@ label {
   &__caption {
     color: $neutral-subtle;
   }
-
-  
 }
 
 // Group
@@ -154,7 +152,7 @@ label {
     display: flex;
     align-items: center;
 
-    @include media-breakpoint-down (lg) {
+    @include media-breakpoint-down(lg) {
       flex-direction: column;
     }
 
@@ -194,7 +192,7 @@ label {
 
   &__text-title {
     @extend .fs-xl;
-    margin-bottom: .5rem;
+    margin-bottom: 0.5rem;
   }
 
   &__text-caption {
@@ -252,14 +250,14 @@ label {
     @include media-breakpoint-down(md) {
       min-width: toRem(80);
     }
-    @include media-breakpoint-down(sm){
+    @include media-breakpoint-down(sm) {
       min-width: toRem(64);
     }
   }
 }
 
 .goform-input-help {
-  margin-top: .5rem;
+  margin-top: 0.5rem;
 }
 
 .goform-select {
@@ -288,7 +286,7 @@ label {
     background-image: url("../../public/images/icons/calendar_icon.svg") !important;
   }
 
-  &-white{
+  &-white {
     background-color: $white !important;
     color: $neutral-primary;
     font-weight: 500;
@@ -298,11 +296,9 @@ label {
     }
   }
 
-
   &:focus {
     box-shadow: none;
   }
-
 }
 
 .goform-dollar {
@@ -316,14 +312,15 @@ label {
   border-right: 1px solid $neutral-input;
 }
 
-
 .goform-dropdown-phone {
   background-color: $neutral-light;
   border: 1px solid $neutral-input;
   padding: 0.3125rem 0.8rem;
   border-radius: 10px;
 
-  > :not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
+  > :not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(
+      .valid-feedback
+    ):not(.invalid-tooltip):not(.invalid-feedback) {
     margin-left: 0;
   }
 
@@ -364,7 +361,7 @@ label {
   }
 }
 
-// search input 
+// search input
 
 .goform-search {
   padding: toRem(13) toRem(16) !important;
@@ -374,7 +371,7 @@ label {
   @extend .fs-base;
   font-weight: 400;
   border: 1px solid $neutral-input;
-  border-radius: toRem(10)
+  border-radius: toRem(10);
 }
 
 // Buttons
@@ -405,11 +402,21 @@ label {
     }
   }
 
+  &--fill-yellow {
+    background-color: $warning-main;
+    color: $white;
+
+    &:hover {
+      background-color: $warning-hover;
+      color: $white;
+    }
+  }
+
   &--outline-green {
     background-color: $white;
     border-color: $green-01;
     color: $neutral-primary;
-    transition: all .2s ease;
+    transition: all 0.2s ease;
 
     &:hover {
       color: $white;
@@ -458,10 +465,10 @@ label {
 .goform-close {
   padding: toRem(12);
   border-radius: 120px;
-  background-color: #FFF9F9;
+  background-color: #fff9f9;
 }
 
-// live 
+// live
 .goform-live {
   background-color: $white;
   border: 2px solid $green-01;
@@ -470,7 +477,7 @@ label {
   align-items: center;
   gap: toRem(10);
   border-radius: toRem(8);
-  transition: all .2s ease;
+  transition: all 0.2s ease;
   height: fit-content;
   width: fit-content;
 
@@ -542,7 +549,7 @@ label {
     padding: 1rem 1.5rem 1rem 3.5rem;
   }
 
-  &__input:checked+&__label {
+  &__input:checked + &__label {
     border-color: $green-01;
   }
 }
@@ -567,7 +574,7 @@ label {
     @extend .fs-lg;
     font-weight: 600;
     color: $neutral-primary;
-    margin-bottom: .5rem;
+    margin-bottom: 0.5rem;
   }
 
   &__caption {
@@ -580,7 +587,7 @@ label {
   }
 
   &__button-icon {
-    margin-right: .625rem;
+    margin-right: 0.625rem;
   }
 }
 
@@ -649,15 +656,15 @@ label {
   background-size: 12px 12px;
 }
 
-.goform-switches [type="checkbox"]:checked+label span:last-child {
+.goform-switches [type="checkbox"]:checked + label span:last-child {
   background-color: $green-01;
 }
 
-.goform-switches [type="checkbox"]:checked+label span:last-child::before {
+.goform-switches [type="checkbox"]:checked + label span:last-child::before {
   transform: translateX(24px);
 }
 
-.goform-switches [type="checkbox"]:checked+label span:last-child::after {
+.goform-switches [type="checkbox"]:checked + label span:last-child::after {
   width: 14px;
   height: 14px;
   left: 8px;
@@ -665,7 +672,6 @@ label {
   color: $white;
   background-size: 14px 14px;
 }
-
 
 // Phone input style overrides  - react-phone-number-input
 .PhoneInput {
@@ -692,7 +698,7 @@ label {
       -webkit-appearance: none;
       -moz-appearance: none;
       text-indent: 1px;
-      text-overflow: '';
+      text-overflow: "";
       opacity: 0;
 
       &::-ms-expand {
@@ -718,7 +724,7 @@ label {
       }
 
       &::after {
-        content: '';
+        content: "";
         position: absolute;
         top: 50%;
         right: toRem(12);
@@ -743,7 +749,6 @@ label {
     background-color: $neutral-light;
   }
 }
-
 
 // Select and input field
 .form-control-select-and-input {
@@ -776,7 +781,7 @@ label {
       -webkit-appearance: none;
       -moz-appearance: none;
       text-indent: 1px;
-      text-overflow: '';
+      text-overflow: "";
       opacity: 0;
 
       &::-ms-expand {
@@ -800,7 +805,7 @@ label {
       }
 
       &::after {
-        content: '';
+        content: "";
         flex: none;
         display: inline-block;
         width: 20px;

@@ -587,7 +587,7 @@ const Payment = (props: personalAndHotelDataProps) => {
         <div className="cancelation__payment-total">
           <p className="cancelation__payment-total-text">Total payment</p>
           <h5>
-            {currencySymbol} {changePrice(hotelData?.hotel_layout.price)}
+            {currencySymbol} {changePrice(hotelData?.price_amount)}
           </h5>
         </div>
         <div className="cancelation__payment-total">

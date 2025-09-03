@@ -22,6 +22,8 @@ interface HotelBookingItem {
   status: number;
   reservation_status: number;
   total_room: number;
+  onDelete?: (id_hotel_booking: number) => void;
+  onSelectForDelete?: (id_hotel_booking: number) => void;
 }
 
 
@@ -40,6 +42,7 @@ export default function BookingHotel() {
   const [displayFilter, setDisplayFilter] = useState("This Year");
 
   const [loading, setLoading] = useState(true);
+  const [selectedBookingId, setSelectedBookingId] = useState<number | null>(null);
 
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState({});
@@ -150,9 +153,17 @@ export default function BookingHotel() {
     setShowFilterDropdown(false);
   };
 
+  const handleDeleteBooking = async () => {
+    await fetchData(currentPage);
+  };
+
   return (
     <Layout>
       <AdminLayout pageTitle="Hotel Booking">
+        <PopupDelete
+          idHotelBooking={selectedBookingId}
+          onDelete={handleDeleteBooking}
+        />
         <div className="container">
           <div className="admin-booking-hotel">
             <BookingSummary />
@@ -277,7 +288,8 @@ export default function BookingHotel() {
                         tabs[selectedTab].length > 0 &&
                         tabs[selectedTab].map((hotel, index) => (
                           <PartnerList {...hotel} index={index}
-                            key={`table-row-index-${index}`} />
+                            key={`table-row-index-${index}`}
+                            onSelectForDelete={setSelectedBookingId} />
                         ))}
                     </tbody>
 
@@ -563,6 +575,7 @@ const PartnerList = (props: HotelBookingItem) => {
     total_room,
     status,
     reservation_status,
+    onSelectForDelete,
   } = props;
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false);
 
@@ -630,8 +643,8 @@ const PartnerList = (props: HotelBookingItem) => {
             Suspended
           </div>
         )}
-        { (status === 6 || reservation_status === 2) && (
-           <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--paid">
+        {(status === 6 || reservation_status === 2) && (
+          <div className="admin-booking-hotel__table-status admin-booking-hotel__table-status--paid">
             Complete
           </div>
         )}
@@ -667,6 +680,9 @@ const PartnerList = (props: HotelBookingItem) => {
               </Link>
               <Link
                 href="#"
+                data-bs-toggle="modal"
+                data-bs-target="#DeleteModal"
+                onClick={() => onSelectForDelete?.(id_hotel_booking)}
                 className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly"
               >
                 <div className="admin-booking-hotel__dropdown-menu-option-delete">
@@ -684,5 +700,81 @@ const PartnerList = (props: HotelBookingItem) => {
         </div>
       </td>
     </tr>
+  );
+};
+
+const PopupDelete = ({
+  idHotelBooking,
+  onDelete,
+}) => {
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    try {
+      const { data, ok, error } = await callAPI(
+        "/admin-hotel-booking/delete",
+        "POST",
+        { id_hotel_booking: idHotelBooking },
+        true
+      );
+
+      if (ok) {
+        onDelete();
+      } else {
+        console.log("Error: Failed to delete booking");
+      }
+    } catch (error) {
+      console.log("API Error: ", error);
+    }
+  };
+
+  return (
+    <div
+      className="modal fade"
+      id="DeleteModal"
+      tabIndex={-1}
+      aria-labelledby="DeleteModalLabel"
+      aria-hidden="true"
+    >
+      <div className="modal-dialog cancelation__modal admin-reservation__modal">
+        <div className="modal-content admin-reservation__modal-content">
+          <div className="admin-reservation__modal-wrapper">
+            <div className="admin-reservation__notification-icon admin-reservation__notification-icon--success">
+              <SVGIcon src={Icons.CheckRoundedGreen} width={48} height={48} />
+            </div>
+            <div className="company-detail__popup-contents">
+              <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">
+                Delete Booking ?
+              </h3>
+              <p className="company-detail__content-caption--popup">
+                Are you sure you want to delete this booking? This action cannot be undone. Please confirm if you wish to proceed with deleting this hotel booking.
+              </p>
+            </div>
+          </div>
+          <div className="company-detail__button-list-group row">
+            <div className="col-xl-6 col-lg-6 col-md-6 col-sm-6">
+              <button
+                type="button"
+                data-bs-dismiss="modal"
+                className="button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item"
+              >
+                Cancel
+              </button>
+            </div>
+            <div className="col-xl-6 col-lg-6 col-md-6 col-sm-6">
+              <button
+                type="button"
+                data-bs-dismiss="modal"
+                className="button goform-button goform-button--fill-green goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form"
+                onClick={handleSubmit}
+              >
+                Yes, Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 };

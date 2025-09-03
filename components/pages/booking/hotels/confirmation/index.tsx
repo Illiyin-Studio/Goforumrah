@@ -17,6 +17,7 @@ interface IProps {
 }
 const BookingConfirmation = (props: IProps) => {
   const data = props;
+  console.log("fulldata", data)
   const [priceCalculation, setPriceCalculation] = useState(null)
   const { changePrice, currencySymbol } = UseCurrencyConverter()
 
@@ -255,7 +256,7 @@ const BookingConfirmation = (props: IProps) => {
                           <td>{data?.data?.email}</td>
                           <td className='booking-hotel__invoice-booking-important'>{data?.data?.hotel_layout?.room_type}</td>
                           <td>{data?.data?.hotel_layout?.guest_count}</td>
-                          <td>{currencySymbol}{changePrice(String(priceDetails?.finalPrice))}</td>
+                          <td>{currencySymbol}{changePrice(String(data?.data?.price_amount))}</td>
                         </tr>
                       </tbody>
                     </table>
@@ -447,7 +448,7 @@ const BookingConfirmation = (props: IProps) => {
                           <td className='booking-hotel__invoice-booking-important'>{data?.data?.card_type ? data?.data?.card_type : <h4>-</h4>}</td>
                           <td>{data?.data?.cvv ? data?.data?.cvv : <h4>-</h4>}</td>
                           <td>{data?.data?.expired_date ? data?.data?.expired_date : <h4>-</h4>}</td>
-                          <td>${priceDetails?.finalPrice}</td>
+                          <td>{currencySymbol}{changePrice(String(data?.data?.price_amount))}</td>
                         </tr>
                       </tbody>
                     </table>

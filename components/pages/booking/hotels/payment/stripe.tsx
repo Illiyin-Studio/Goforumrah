@@ -87,11 +87,29 @@ const CheckoutForm = ({ hotelBookingID, price, currentURL, onError, onSuccess, h
     }
   }
 
+  // Calculate number of nights
+  const getNumberOfNights = (checkin, checkout) => {
+    const checkinDate = new Date(checkin);
+    const checkoutDate = new Date(checkout);
+
+    checkinDate.setHours(0, 0, 0, 0);
+    checkoutDate.setHours(0, 0, 0, 0);
+
+    // Calculate days difference
+    const timeDiff = checkoutDate.getTime() - checkinDate.getTime();
+    const nightCount = Math.round(timeDiff / (1000 * 60 * 60 * 24));
+
+    return Math.max(1, nightCount);
+  }
+
   const calculatePrice = () => {
     if (!priceCalculation || !hotelData) return {
       components: {},
       finalPrice: price || 0
     }
+
+    // Calculate number of nights
+    const numberOfNights = getNumberOfNights(hotelData?.check_in || hotelData?.checkin, hotelData?.check_out || hotelData?.checkout);
 
     // Use the wholesale cost (hotel_layout.price) as base price
     const wholesaleCost = hotelData?.hotel_layout?.price || 0;
@@ -115,13 +133,16 @@ const CheckoutForm = ({ hotelBookingID, price, currentURL, onError, onSuccess, h
     const otaSellingPrice = bookingComPrice > 0 ?
       bookingComPrice - (sellingRateDiscount / 100 * bookingComPrice) : 0;
 
-    // Determine final price based on backend logic
-    let finalPrice;
+    // Determine final price per night based on backend logic
+    let finalPricePerNight;
     if (bookingComPrice === 0 || bookingComPrice === null) {
-      finalPrice = totalPrice;
+      finalPricePerNight = totalPrice;
     } else {
-      finalPrice = otaSellingPrice;
+      finalPricePerNight = otaSellingPrice;
     }
+
+    // Multiply by number of nights for final total price
+    const finalPrice = finalPricePerNight * numberOfNights;
 
     return {
       components: {
@@ -134,7 +155,9 @@ const CheckoutForm = ({ hotelBookingID, price, currentURL, onError, onSuccess, h
         discount: bookingComPrice > 0 ? (sellingRateDiscount / 100 * bookingComPrice) : 0
       },
       totalPrice,
-      finalPrice
+      finalPricePerNight,
+      finalPrice,
+      numberOfNights
     };
   }
 
@@ -256,7 +279,7 @@ const CheckoutForm = ({ hotelBookingID, price, currentURL, onError, onSuccess, h
               </div>
               <div className="booking-hotel__summary-price-details">
                 <div className="booking-hotel__summary-price-details-item">
-                  <span>Base Price</span>
+                  <span>Base Price (per night)</span>
                   <span>{currencySymbol} {changePrice(String(priceDetails?.components?.wholesaleCost || 0))}</span>
                 </div>
                 <div className="booking-hotel__summary-price-details-item">
@@ -283,7 +306,16 @@ const CheckoutForm = ({ hotelBookingID, price, currentURL, onError, onSuccess, h
                 )}
                 <div className="booking-hotel__summary-separator"></div>
                 <div className="booking-hotel__summary-price-details-item">
-                  <span><strong>Final Price</strong></span>
+                  <span>Price per night</span>
+                  <span>{currencySymbol} {changePrice(String(priceDetails?.finalPricePerNight || 0))}</span>
+                </div>
+                <div className="booking-hotel__summary-price-details-item">
+                  <span>Number of nights</span>
+                  <span>{priceDetails?.numberOfNights || 1}</span>
+                </div>
+                <div className="booking-hotel__summary-separator"></div>
+                <div className="booking-hotel__summary-price-details-item">
+                  <span><strong>Total Price ({priceDetails?.numberOfNights || 1} nights)</strong></span>
                   <span><strong>{currencySymbol} {changePrice(String(priceDetails?.finalPrice || price))}</strong></span>
                 </div>
               </div>

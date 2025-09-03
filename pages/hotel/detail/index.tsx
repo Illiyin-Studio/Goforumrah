@@ -4,7 +4,7 @@ import { callAPI } from "@/lib/axiosHelper";
 import { useRouter } from "next/router";
 import moment from "moment";
 import Link from "next/link";
-import { Icons, Images, Services } from "@/types/enums";
+import { Icons, Images } from "@/types/enums";
 import { useSession } from "next-auth/react";
 
 import Image from "next/image";
@@ -12,7 +12,6 @@ import SVGIcon from "@/components/elements/icons";
 import Layout from "@/components/layout";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
-import BannerInfo from "@/components/pages/home/bannerInfo";
 import { HotelSearchBar } from "@/components/pages/home/searchBar";
 
 import Slider from "react-slick";
@@ -20,16 +19,6 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 import hotelImagery1 from "@/assets/images/hotel_details_imagery_1.png";
-import hotelImagery2 from "@/assets/images/hotel_details_imagery_2.png";
-import hotelImagery3 from "@/assets/images/hotel_details_imagery_3.png";
-import hotelImagery4 from "@/assets/images/hotel_details_imagery_4.png";
-import hotelImagery5 from "@/assets/images/hotel_details_imagery_5.png";
-import reviewerProfile1 from "@/assets/images/reviewer_profile_1.png";
-import reviewerProfile2 from "@/assets/images/reviewer_profile_2.png";
-import reviewerProfile3 from "@/assets/images/reviewer_profile_3.png";
-import defaultProfileImage from '@/assets/images/default_profile_64x64.png'
-import logoText from "@/assets/images/logo_text.svg";
-import logoTextDark from "@/assets/images/logo_text_dark.svg";
 import { UseCurrencyConverter } from "@/components/convertCurrency";
 
 interface DetailProps {
@@ -44,13 +33,7 @@ const HotelDetails = (props: DetailProps) => {
   console.log("hotel detail : ", hotel);
 
   const [buttonReady, setButtonReady] = useState(false);
-  const [fromHomepage, setFromHomepage] = useState(true);
-
-  useEffect(() => {
-    if (search) {
-      setFromHomepage(false);
-    }
-  }, []);
+  const [fromHomepage, setFromHomepage] = useState(search?.length > 0 ? false : true);
 
   useEffect(() => {
     // Check if the button is ready
@@ -85,6 +68,16 @@ const HotelDetails = (props: DetailProps) => {
     }
   };
 
+  const onParamsChange = (params: { search?: string; checkin?: string; checkout?: string; adult?: number; children?: number; room?: number }) => {
+    const nextQuery: Record<string, any> = { ...router.query, ...params };
+    Object.keys(nextQuery).forEach((key) => {
+      if (nextQuery[key] === undefined || nextQuery[key] === null || nextQuery[key] === '') {
+        delete nextQuery[key];
+      }
+    });
+    router.replace({ pathname: router.pathname, query: nextQuery }, undefined, { shallow: true });
+  };
+
   return (
     <Layout>
       <Navbar showCurrency={true} />
@@ -99,14 +92,9 @@ const HotelDetails = (props: DetailProps) => {
         />
         <div className="container">
           <div className="hotel-details__header">
-            {!fromHomepage && (
-              <>
-                <HotelBreadCrumb name={hotel.property_name} />
-                <div className="hotel-details__header-filter">
-                  <HotelSearchBar useVariant={true} search={search as string} />
-                </div>
-              </>
-            )}
+            <div className="hotel-details__header-filter">
+              <HotelSearchBar useVariant={true} search={search as string} onParamsChange={onParamsChange} />
+            </div>
             <div className="hotel-details__content">
               <HotelDetailsImagery hotel_photo={hotel.hotel_photo} />
               <div ref={overviewRef}>
@@ -918,7 +906,7 @@ const HotelDetailsFacility = (props: HotelDetailsFacilityProps) => {
         <div className="hotel-details__facility-content">
           <p className="hotel-details__facility-content-title">Facilities</p>
           <div className="hotel-details__facility-content-list hotel-details__facility-content-list--row hotel-details__facility-content-list--border">
-            {props?.hotel_facilities?.facilities.length > 0 ? (
+            {props?.hotel_facilities?.facilities?.length > 0 ? (
               props.hotel_facilities.facilities
                 .split(",")
                 .map((facility, index) => (

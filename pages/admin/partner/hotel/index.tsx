@@ -78,6 +78,7 @@ export default function PartnerHotel() {
   const [selectedTab, setSelectedTab] = useState<string>(Object.keys(tabs)[0])
   const [showReviewDropdown, setShowReviewDropdown] = useState<boolean>(false)
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
+  const [selectedHotelId, setSelectedHotelId] = useState<number | null>(null);
 
   const [dataHotel, setDataHotel] = useState(null);
   const [filterPage, setfilterPage] = useState(4); // 1 = today, 2 = this week, 3 = this Month, 4 = this year
@@ -200,11 +201,18 @@ export default function PartnerHotel() {
     }
   }
 
+  const handleDeleteHotel = async () => {
+    await fetchData(currentPage);
+  };
 
   return (
 
     <Layout>
       <AdminLayout pageTitle="Hotel Partner">
+        <PopupDelete
+          idHotel={selectedHotelId}
+          onDelete={handleDeleteHotel}
+        />
         <div className="container">
           <div className="admin-partner">
             <PartnerSummary />
@@ -277,7 +285,7 @@ export default function PartnerHotel() {
                     {
                       tabs[selectedTab].length > 0 ? (
                         tabs[selectedTab].map((hotel, index) => (
-                          <PartnerList {...hotel} key={index} />
+                          <PartnerList {...hotel} key={index} onSelectForDelete={setSelectedHotelId} />
                         ))
                       ) : (
                         <tr className="admin-partner__table-list">
@@ -547,9 +555,10 @@ interface PartnerListProps {
   status: number,
   visible: boolean,
   linkURL: string,
+  onSelectForDelete?: (id: string) => void;
 }
 const PartnerList = (props: PartnerListProps) => {
-  const { number, id, businessName, ownerName, location, type, status, visible, lastActive, linkURL } = props
+  const { number, id, businessName, ownerName, location, type, status, visible, lastActive, linkURL, onSelectForDelete } = props
   const [showActionDropdown, setShowActionDropdown] = useState<boolean>(false)
 
   return (
@@ -598,7 +607,7 @@ const PartnerList = (props: PartnerListProps) => {
                 </div>
               </Link>
               <div className="admin-customer__dropdown-separator"></div>
-              <Link href="#" className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
+              <Link href="#" data-bs-toggle="modal" data-bs-target="#DeleteModal" onClick={() => onSelectForDelete?.(id)} className="admin-booking-hotel__dropdown-menu-option custom-dropdown-menu__option custom-dropdown-menu__option--readonly">
                 <div className="admin-booking-hotel__dropdown-menu-option-delete">
                   <SVGIcon src={Icons.Trash} width={20} height={20} className="" />
                   <p>Delete</p>
@@ -611,3 +620,79 @@ const PartnerList = (props: PartnerListProps) => {
     </tr>
   )
 }
+
+const PopupDelete = ({
+  idHotel,
+  onDelete,
+}) => {
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    try {
+      const { data, ok, error } = await callAPI(
+        "/hotel/store",
+        "POST",
+        { id_hotel: idHotel, soft_delete: 1 },
+        true
+      );
+
+      if (ok) {
+        onDelete();
+      } else {
+        console.log("Error: Failed to delete partner");
+      }
+    } catch (error) {
+      console.log("API Error: ", error);
+    }
+  };
+
+  return (
+    <div
+      className="modal fade"
+      id="DeleteModal"
+      tabIndex={-1}
+      aria-labelledby="DeleteModalLabel"
+      aria-hidden="true"
+    >
+      <div className="modal-dialog cancelation__modal admin-reservation__modal">
+        <div className="modal-content admin-reservation__modal-content">
+          <div className="admin-reservation__modal-wrapper">
+            <div className="admin-reservation__notification-icon admin-reservation__notification-icon--danger">
+              <SVGIcon src={Icons.CircleCancel} width={48} height={48} />
+            </div>
+            <div className="company-detail__popup-contents">
+              <h3 className="company-detail__content-title-heading company-detail__content-title-heading--popup">
+                Delete Partner ?
+              </h3>
+              <p className="company-detail__content-caption--popup">
+                Are you sure you want to delete this partner? This action cannot be undone. Please confirm if you wish to proceed with deleting this hotel partner.
+              </p>
+            </div>
+          </div>
+          <div className="company-detail__button-list-group row">
+            <div className="col-xl-6 col-lg-6 col-md-6 col-sm-6">
+              <button
+                type="button"
+                data-bs-dismiss="modal"
+                className="button goform-button goform-button--outline-grey goform-button--large-text company-detail__button-list-item"
+              >
+                Cancel
+              </button>
+            </div>
+            <div className="col-xl-6 col-lg-6 col-md-6 col-sm-6">
+              <button
+                type="button"
+                data-bs-dismiss="modal"
+                className="button goform-button goform-button--fill-red goform-button--large-text company-detail__button-list-item company-detail__button-list-item--form"
+                onClick={handleSubmit}
+              >
+                Yes, Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
