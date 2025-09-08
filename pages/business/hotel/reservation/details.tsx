@@ -1,15 +1,12 @@
-import React, { use, useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/router";
 import { callAPI } from "@/lib/axiosHelper";
 import Layout from "@/components/layout";
 import InnerLayout from "@/components/business/hotel/layout";
-import DropdownMenu from "@/components/elements/dropdownMenu";
 import SVGIcon from "@/components/elements/icons";
 import { BlurPlaceholderImage } from "@/components/elements/images";
 import { Icons, Images } from "@/types/enums";
-import Link from "next/link";
-import iconCheck from "assets/images/icon_check_soft.svg";
-import { getSession, useSession } from "next-auth/react";
+import { getSession } from "next-auth/react";
 import LoadingOverlay from "@/components/loadingOverlay";
 import { useReactToPrint } from "react-to-print";
 
@@ -634,26 +631,6 @@ const ReservationDetails = ({ propertyHotel }) => {
                     <h5 className="">$ {data?.price_amount}</h5>
                   </div>
                 </div>
-                {statusReservation === "Check-In" ||
-                  statusReservation === "No-Show" ||
-                  statusReservation === "Check-Out" ? null : (
-                  <div className="goform-tips--mini goform-tips__properties admin-reservation__form-right">
-                    <div className="goform-tips__icon goform-tips__icon-property">
-                      <SVGIcon src={Icons.Info} width={24} height={24} />
-                    </div>
-                    <div className="goform-tips__text">
-                      <p className="admin-reservation__caption-title">
-                        Guest didn’t show up ?
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      className="admin-reservation__button-info--green"
-                    >
-                      See tips
-                    </button>
-                  </div>
-                )}
               </div>
               <div className=""></div>
             </div>
