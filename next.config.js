@@ -14,46 +14,52 @@ const nextConfig = {
     ],
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: 'api.goforumrah.com',
-        port: '',
-        pathname: '/**',
+        protocol: "https",
+        hostname: "goforumrah-api.illiyin.studio",
+        port: "",
+        pathname: "/**",
       },
       {
-        protocol: 'https',
-        hostname: 'goforumrah.com',
-        port: '',
-        pathname: '/**',
+        protocol: "https",
+        hostname: "api.goforumrah.com",
+        port: "",
+        pathname: "/**",
       },
       {
-        protocol: 'https',
-        hostname: 'logos.skyscnr.com',
-        port: '',
-        pathname: '/**',
+        protocol: "https",
+        hostname: "goforumrah.com",
+        port: "",
+        pathname: "/**",
       },
       {
-        protocol: 'https',
-        hostname: 'logowik.com',
-        port: '',
-        pathname: '/**',
+        protocol: "https",
+        hostname: "logos.skyscnr.com",
+        port: "",
+        pathname: "/**",
       },
       {
-        protocol: 'https',
-        hostname: 'upload.wikimedia.org',
-        port: '',
-        pathname: '/**',
+        protocol: "https",
+        hostname: "logowik.com",
+        port: "",
+        pathname: "/**",
       },
       {
-        protocol: 'https',
-        hostname: 'flightaware.com',
-        port: '',
-        pathname: '/**',
+        protocol: "https",
+        hostname: "upload.wikimedia.org",
+        port: "",
+        pathname: "/**",
       },
       {
-        protocol: 'https',
-        hostname: 'www.flightaware.com',
-        port: '',
-        pathname: '/**',
+        protocol: "https",
+        hostname: "flightaware.com",
+        port: "",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "www.flightaware.com",
+        port: "",
+        pathname: "/**",
       },
       {
         protocol: 'https',
@@ -76,6 +82,6 @@ const nextConfig = {
     // !! WARN !!
     ignoreBuildErrors: true,
   },
-}
+};
 
 module.exports = nextConfig

@@ -12,6 +12,57 @@ import { getName } from 'country-list';
 import { FlightSearchList, HotelPassenger } from '@/types/types';
 import useFetch from '@/hooks/useFetch';
 
+// Helper functions for UTC+0 date handling
+const convertDateToUTC = (date: Date): string => {
+  return new Date(date.getTime() - (date.getTimezoneOffset() * 60000)).toISOString();
+};
+
+const convertUTCToLocalDate = (utcString: string): Date => {
+  const utcDate = new Date(utcString);
+  return new Date(utcDate.getTime() + (utcDate.getTimezoneOffset() * 60000));
+};
+
+const saveDateRangeToStorage = (key: string, dateRange: Range): void => {
+  const utcDateRange = {
+    ...dateRange,
+    startDate: convertDateToUTC(dateRange.startDate),
+    endDate: convertDateToUTC(dateRange.endDate)
+  };
+  localStorage.setItem(key, JSON.stringify(utcDateRange));
+};
+
+const saveDateToStorage = (key: string, date: Date): void => {
+  const utcDate = convertDateToUTC(date);
+  localStorage.setItem(key, utcDate);
+};
+
+const loadDateRangeFromStorage = (key: string): Range | null => {
+  const savedData = localStorage.getItem(key);
+  if (!savedData) return null;
+  
+  try {
+    const parsedData = JSON.parse(savedData);
+    return {
+      ...parsedData,
+      startDate: convertUTCToLocalDate(parsedData.startDate),
+      endDate: convertUTCToLocalDate(parsedData.endDate)
+    };
+  } catch (error) {
+    return null;
+  }
+};
+
+const loadDateFromStorage = (key: string): Date | null => {
+  const savedData = localStorage.getItem(key);
+  if (!savedData) return null;
+  
+  try {
+    return convertUTCToLocalDate(savedData);
+  } catch (error) {
+    return null;
+  }
+};
+
 interface FlightPassenger {
   adult: number
   children: number
@@ -27,13 +78,15 @@ interface HotelSearchBarProps {
   homepage?: boolean
   useVariant?: boolean
   search?: string
+  fromHomepage?: boolean
   onSearchChange?: () => void
+  onParamsChange?: (params: { search?: string; checkin?: string; checkout?: string; adult?: number; children?: number; room?: number }) => void
 }
 
 
 // Start:: Home Page Search Bar & Each Service Header Search Bar
 export const HotelSearchBar = (props: HotelSearchBarProps) => {
-  const { useVariant, homepage, onSearchChange } = props
+  const { useVariant, homepage, onSearchChange, fromHomepage, onParamsChange } = props
   const router = useRouter()
   const [search, setSearch] = useState<string>(props.search || '')
   const [showSearchDropdown, setShowSearchDropdown] = useState<boolean>(false)
@@ -45,6 +98,7 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
   const handleClickLocationOption = (search: string) => {
     setSearch(search)
     setShowSearchDropdown(false)
+    onParamsChange && onParamsChange({ search })
   }
 
   const [showDateDropdown, setShowDateDropdown] = useState<boolean>(false)
@@ -63,15 +117,15 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
   const handleUpdatePassenger = (passenger: HotelPassenger) => {
     setPassenger(passenger)
     setPassengerHasChanged(true)
+    onParamsChange && onParamsChange({ adult: passenger.adult, children: passenger.children, room: passenger.room })
   }
 
   useEffect(() => {
     // Load saved date
-    const savedDateRange = localStorage.getItem('search-hotel-date')
-    let initialDateRange: Range = JSON.parse(savedDateRange)
+    const initialDateRange = loadDateRangeFromStorage('search-hotel-date')
 
     if (initialDateRange) {
-      const startDateInLocal = new Date(initialDateRange.startDate)
+      const startDateInLocal = initialDateRange.startDate
       const today = new Date()
       if (startDateInLocal.getTime() < today.getTime()) {
         initialDateRange.startDate = moment(today).startOf('day').toDate()
@@ -111,7 +165,7 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
   // }, [dateRange])
   useEffect(() => {
     if (isDateRangeHasChanged && dateRange.startDate.getTime() !== dateRange.endDate.getTime()) {
-      localStorage.setItem('search-hotel-date', JSON.stringify(dateRange));
+      saveDateRangeToStorage('search-hotel-date', dateRange);
     }
     
   }, [isDateRangeHasChanged, dateRange]);
@@ -152,6 +206,10 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
     }
     // Jika check-out date valid, update state
     setDateRange(newDateRange);
+    onParamsChange && onParamsChange({
+      checkin: moment(newDateRange.startDate).format('YYYY-MM-DD'),
+      checkout: moment(newDateRange.endDate).format('YYYY-MM-DD')
+    })
   };
 
   return (
@@ -166,7 +224,7 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
             <input
               type="text"
               value={search || ''}
-              onChange={(e) => setSearch(e.currentTarget.value || '')}
+              onChange={(e) => { const val = e.currentTarget.value || ''; setSearch(val); onParamsChange && onParamsChange({ search: val }); }}
               onFocus={() => setShowSearchDropdown(true)}
               onClick={() => setShowSearchDropdown(true)}
               className="search-bar__input"
@@ -458,26 +516,21 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
 
   useEffect(() => {
     // Load saved date
-    const savedDateRange = localStorage.getItem('search-flights-roundtrip-date')
-    let initialDateRange: Range = JSON.parse(savedDateRange)
+    const initialDateRange = loadDateRangeFromStorage('search-flights-roundtrip-date')
 
     if (initialDateRange) {
-      const startDateInLocal = new Date(initialDateRange.startDate)
+      const startDateInLocal = initialDateRange.startDate
       const today = new Date()
       if (startDateInLocal.getTime() < today.getTime()) {
         initialDateRange.startDate = today
-      } else {
-        initialDateRange.startDate = new Date(initialDateRange.startDate)
       }
-      initialDateRange.endDate = new Date(initialDateRange.endDate)
       setDateRange(initialDateRange)
     }
 
-    const savedDepartureDate = localStorage.getItem('search-flights-departure-date')
-    let initialDepartureDate = savedDepartureDate
+    const initialDepartureDate = loadDateFromStorage('search-flights-departure-date')
 
     if (initialDepartureDate) {
-      setDepartureDate(new Date(initialDepartureDate))
+      setDepartureDate(initialDepartureDate)
     }
 
     const savedIsOneWay = localStorage.getItem('search-flights-isoneway')
@@ -488,13 +541,13 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
 
   useEffect(() => {
     if (dateRange.startDate.getTime() !== dateRange.endDate.getTime()) {
-      localStorage.setItem('search-flights-roundtrip-date', JSON.stringify(dateRange))
+      saveDateRangeToStorage('search-flights-roundtrip-date', dateRange)
     }
   }, [dateRange])
 
   useEffect(() => {
     if (departureDate) {
-      localStorage.setItem('search-flights-departure-date', departureDate.toString())
+      saveDateToStorage('search-flights-departure-date', departureDate)
     }
   }, [departureDate])
 
@@ -888,14 +941,14 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
   };
   useEffect(() => {
     // Load saved date
-    const savedDateRange = localStorage.getItem('search-book-transfer-date');
+    const savedDateRange = loadDateRangeFromStorage('search-book-transfer-date');
     let initialDateRange: Range;
 
     if (savedDateRange) {
-      initialDateRange = JSON.parse(savedDateRange);
+      initialDateRange = savedDateRange;
 
-      const startDateInLocal = new Date(initialDateRange.startDate);
-      const endDateInLocal = new Date(initialDateRange.endDate);
+      const startDateInLocal = initialDateRange.startDate;
+      const endDateInLocal = initialDateRange.endDate;
       const today = new Date();
 
       // Adjust start date if it's less than today
@@ -906,7 +959,7 @@ export const BookTransferSearchBar = (props: BookTransferSearchBarProps) => {
     }
 
     if (!savedDateRange) {
-      localStorage.setItem('search-book-transfer-date', JSON.stringify(dateRange));
+      saveDateRangeToStorage('search-book-transfer-date', dateRange);
     }
 
     setDateRange(initialDateRange);
@@ -1620,32 +1673,26 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
 
   useEffect(() => {
     // Load saved date
-    const savedDateRange = localStorage.getItem('search-skyscanner-roundtrip-date')
-    let initialDateRange: Range = JSON.parse(savedDateRange)
+    const initialDateRange = loadDateRangeFromStorage('search-skyscanner-roundtrip-date')
 
     if (initialDateRange) {
-      const startDateInLocal = new Date(initialDateRange.startDate)
+      const startDateInLocal = initialDateRange.startDate
       const today = new Date()
 
       if (startDateInLocal.getTime() < today.getTime()) {
         initialDateRange.startDate = today
-      } else {
-        initialDateRange.startDate = new Date(initialDateRange.startDate)
       }
-      initialDateRange.endDate = new Date(initialDateRange.endDate)
       setDateRange(initialDateRange)
     }
 
-    const savedDepartureDate = localStorage.getItem('search-skyscanner-departure-date')
-    let initialDepartureDate = savedDepartureDate
+    const initialDepartureDate = loadDateFromStorage('search-skyscanner-departure-date')
 
     if (initialDepartureDate) {
-      const departureDateInLocal = new Date(initialDepartureDate)
       const today = new Date()
-      if (departureDateInLocal.getTime() < today.getTime()) {
+      if (initialDepartureDate.getTime() < today.getTime()) {
         setDepartureDate(new Date())
       } else {
-        setDepartureDate(new Date(initialDepartureDate))
+        setDepartureDate(initialDepartureDate)
       }
     }
 
@@ -1657,13 +1704,13 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
 
   useEffect(() => {
     if (dateRange.startDate.getTime() !== dateRange.endDate.getTime()) {
-      localStorage.setItem('search-skyscanner-roundtrip-date', JSON.stringify(dateRange))
+      saveDateRangeToStorage('search-skyscanner-roundtrip-date', dateRange)
     }
   }, [dateRange])
 
   useEffect(() => {
     if (departureDate) {
-      localStorage.setItem('search-skyscanner-departure-date', departureDate.toString())
+      saveDateToStorage('search-skyscanner-departure-date', departureDate)
     }
   }, [departureDate])
 

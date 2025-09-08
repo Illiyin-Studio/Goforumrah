@@ -32,6 +32,12 @@ const Sidebar = () => {
           </Link>
         </div>
         <div>
+          <Link href={'/business/hotel/photos'} className={`admin-sidebar-menu ${pathname.startsWith('/business/hotel/photos') ? 'active' : ''}`}>
+            <SVGIcon className="admin-sidebar-menu-svg" src={Icons.Image} width={20} height={20} />
+            <span>Photos</span>
+          </Link>
+        </div>
+        <div>
           <Link href={'/business/hotel/room'} className={`admin-sidebar-menu ${pathname.startsWith('/business/hotel/room') ? 'active' : ''}`}>
             <SVGIcon className="admin-sidebar-menu-svg" src={Icons.Property} width={20} height={20} />
             <span>Room</span>

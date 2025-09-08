@@ -335,6 +335,11 @@
       background-color: $danger-surface;
     }
 
+    &--warning {
+      border-color: $warning-border;
+      background-color: $warning-surface;
+    }
+
     &-wrapper {
       display: flex;
       gap: toRem(20);
@@ -355,7 +360,10 @@
         background-color: $green-05;
       }
       &--danger {
-        background-color: $white;
+        background-color: $danger-surface;
+      }
+      &--warning {
+        background-color: #fefdf7;
       }
     }
 
