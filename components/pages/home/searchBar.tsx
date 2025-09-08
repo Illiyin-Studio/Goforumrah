@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useRef } from 'react'
 import { CabinClasses, Icons } from '@/types/enums'
 import DropdownMenu from "@/components/elements/dropdownMenu"
 import SVGIcon from "@/components/elements/icons"
@@ -344,7 +344,7 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
                 </div>
                 <div className="search-bar__passenger-option-value">{passenger.adult}</div>
                 <div>
-                  <button onClick={() => handleUpdatePassenger({ ...passenger, adult: passenger.adult + 1 })} type="button" className="search-bar__passenger-option-button" disabled={passenger.adult >= 99}>
+                  <button onClick={() => handleUpdatePassenger({ ...passenger, adult: passenger.adult + 1 })} type="button" className="search-bar__passenger-option-button">
                     <SVGIcon src={Icons.Plus} width={20} height={20} />
                   </button>
                 </div>
@@ -360,7 +360,7 @@ export const HotelSearchBar = (props: HotelSearchBarProps) => {
                 </div>
                 <div className="search-bar__passenger-option-value">{passenger.children}</div>
                 <div>
-                  <button onClick={() => handleUpdatePassenger({ ...passenger, children: passenger.children + 1 })} type="button" className="search-bar__passenger-option-button" disabled={passenger.children >= 99}>
+                  <button onClick={() => handleUpdatePassenger({ ...passenger, children: passenger.children + 1 })} type="button" className="search-bar__passenger-option-button">
                     <SVGIcon src={Icons.Plus} width={20} height={20} />
                   </button>
                 </div>
@@ -460,6 +460,22 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
   const isDateRangeHasChanged = dateRange.startDate.getTime() !== dateRange.endDate.getTime()
 
   const [departureDate, setDepartureDate] = useState<Date | null>(null)
+
+  // Align passenger dropdown with far right of the search bar
+  const searchBarRef = useRef<HTMLDivElement>(null)
+  const passengerItemRef = useRef<HTMLDivElement>(null)
+  const [rightOffsetPx, setRightOffsetPx] = useState<number>(0)
+  useEffect(() => {
+    const computeOffset = () => {
+      const barRight = searchBarRef.current?.getBoundingClientRect().right || 0
+      const itemRight = passengerItemRef.current?.getBoundingClientRect().right || 0
+      const diff = Math.max(0, barRight - itemRight)
+      setRightOffsetPx(diff)
+    }
+    computeOffset()
+    window.addEventListener('resize', computeOffset)
+    return () => window.removeEventListener('resize', computeOffset)
+  }, [])
 
   useEffect(() => {
     const delayDebounceFn = setTimeout(async () => {
@@ -584,7 +600,7 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
   }
 
   return (
-    <div className={`search-bar ${homepage ? 'search-bar--homepage' : ''}`}>
+    <div ref={searchBarRef} className={`search-bar ${homepage ? 'search-bar--homepage' : ''}`}>
       <div className="search-bar__radio-fields">
         <div className="form-check">
           <input checked={!isOneWay} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
@@ -615,7 +631,6 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
               onChange={(e) => setFlightFromSearch(e.currentTarget.value)}
               onFocus={() => setShowFlightFromDropdown(true)}
               onClick={() => setShowFlightFromDropdown(true)}
-              onBlur={() => setFlightFromSearch(flightFrom ? `${flightFrom.cityName || flightFrom.name} (${flightFrom.iataCode || flightFrom?.airportInformation?.iataCode})` : '')}
               className="search-bar__input"
               placeholder="Where from?" />
           </div>
@@ -647,7 +662,6 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
               onChange={(e) => setFlightToSearch(e.currentTarget.value)}
               onFocus={() => setShowFlightToDropdown(true)}
               onClick={() => setShowFlightToDropdown(true)}
-              onBlur={() => setFlightToSearch(flightTo ? `${flightTo.cityName || flightTo.name} (${flightTo?.airportInformation?.iataCode})` : '')}
               className="search-bar__input"
               placeholder="Where to?" />
           </div>
@@ -715,7 +729,7 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
           <div className="search-bar__separator"></div>
         </>
       )}
-      <div className={`search-bar__item ${showPassengerDropdown ? 'search-bar__item--active' : ''}`}>
+      <div className={`search-bar__item ${showPassengerDropdown ? 'search-bar__item--active' : ''}`} ref={passengerItemRef}>
         <div onClick={() => setShowPassengerDropdown(true)} className={`search-bar__field ${passengerHasChanged ? 'has-value' : ''}`} style={{ cursor: 'pointer' }}>
           <SVGIcon src={Icons.Users} width={20} height={20} />
           <div>{passenger.adult} adult</div>
@@ -735,7 +749,7 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
           <div>{passenger.class}</div>
         </div>
 
-        <DropdownMenu show={showPassengerDropdown} setShow={setShowPassengerDropdown} className="search-bar__passenger-dropdown search-bar__passenger-dropdown--flex" style={{ marginTop: 36, width: 578 }}>
+        <DropdownMenu show={showPassengerDropdown} setShow={setShowPassengerDropdown} className="search-bar__passenger-dropdown search-bar__passenger-dropdown--flex custom-dropdown-menu--right custom-dropdown-menu--center-mobile" style={{ marginTop: 36, width: 578, transform: (typeof window !== 'undefined' && window.innerWidth >= 992 && rightOffsetPx) ? `translateX(${rightOffsetPx}px)` : undefined }}>
           <div className="search-bar__passenger-dropdown-column">
             <div className="custom-dropdown-menu__header">
               <div className="custom-dropdown-menu__title">Passenger</div>
@@ -754,7 +768,7 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
                   </div>
                   <div className="search-bar__passenger-option-value">{passenger.adult}</div>
                   <div>
-                    <button onClick={() => handleUpdatePassenger({ ...passenger, adult: passenger.adult + 1 })} type="button" className="search-bar__passenger-option-button" disabled={passenger.adult >= 8}>
+                    <button onClick={() => handleUpdatePassenger({ ...passenger, adult: passenger.adult + 1 })} type="button" className="search-bar__passenger-option-button">
                       <SVGIcon src={Icons.Plus} width={20} height={20} />
                     </button>
                   </div>
@@ -773,7 +787,7 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
                   </div>
                   <div className="search-bar__passenger-option-value">{passenger.children}</div>
                   <div>
-                    <button onClick={() => handleUpdatePassenger({ ...passenger, children: passenger.children + 1 })} type="button" className="search-bar__passenger-option-button" disabled={passenger.children >= 8}>
+                    <button onClick={() => handleUpdatePassenger({ ...passenger, children: passenger.children + 1 })} type="button" className="search-bar__passenger-option-button">
                       <SVGIcon src={Icons.Plus} width={20} height={20} />
                     </button>
                   </div>
@@ -792,7 +806,7 @@ export const FlightSearchBar = (props: FlightSearchBarProps) => {
                   </div>
                   <div className="search-bar__passenger-option-value">{passenger.baby}</div>
                   <div>
-                    <button onClick={() => handleUpdatePassenger({ ...passenger, baby: passenger.baby + 1 })} type="button" className="search-bar__passenger-option-button" disabled={passenger.baby >= 8}>
+                    <button onClick={() => handleUpdatePassenger({ ...passenger, baby: passenger.baby + 1 })} type="button" className="search-bar__passenger-option-button">
                       <SVGIcon src={Icons.Plus} width={20} height={20} />
                     </button>
                   </div>
@@ -1618,6 +1632,22 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
 
   const [departureDate, setDepartureDate] = useState<Date | null>(null)
 
+  // Align passenger dropdown with far right of the search bar
+  const searchBarRef2 = useRef<HTMLDivElement>(null)
+  const passengerItemRef2 = useRef<HTMLDivElement>(null)
+  const [rightOffsetPx2, setRightOffsetPx2] = useState<number>(0)
+  useEffect(() => {
+    const computeOffset = () => {
+      const barRight = searchBarRef2.current?.getBoundingClientRect().right || 0
+      const itemRight = passengerItemRef2.current?.getBoundingClientRect().right || 0
+      const diff = Math.max(0, barRight - itemRight)
+      setRightOffsetPx2(diff)
+    }
+    computeOffset()
+    window.addEventListener('resize', computeOffset)
+    return () => window.removeEventListener('resize', computeOffset)
+  }, [])
+
   useEffect(() => {
     const delayDebounceFn = setTimeout(async () => {
       setFlightFromList([])
@@ -1747,7 +1777,7 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
   }
 
   return (
-    <div className={`search-bar ${homepage ? 'search-bar--homepage' : ''}`}>
+    <div ref={searchBarRef2} className={`search-bar ${homepage ? 'search-bar--homepage' : ''}`}>
       <div className="search-bar__radio-fields">
         <div className="form-check">
           <input checked={!isOneWay} onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
@@ -1778,7 +1808,6 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
               onChange={(e) => setFlightFromSearch(e.currentTarget.value)}
               onFocus={() => setShowFlightFromDropdown(true)}
               onClick={() => setShowFlightFromDropdown(true)}
-              onBlur={() => setFlightFromSearch(flightFrom ? `${flightFrom.cityName || flightFrom.name} (${flightFrom?.airportInformation?.iataCode})` : '')}
               className="search-bar__input"
               placeholder="Where from?" />
           </div>
@@ -1810,7 +1839,6 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
               onChange={(e) => setFlightToSearch(e.currentTarget.value)}
               onFocus={() => setShowFlightToDropdown(true)}
               onClick={() => setShowFlightToDropdown(true)}
-              onBlur={() => setFlightToSearch(flightTo ? `${flightTo.cityName || flightTo.name} (${flightTo?.airportInformation?.iataCode})` : '')}
               className="search-bar__input"
               placeholder="Where to?" />
           </div>
@@ -1878,7 +1906,7 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
           <div className="search-bar__separator"></div>
         </>
       )}
-      <div className={`search-bar__item ${showPassengerDropdown ? 'search-bar__item--active' : ''}`}>
+      <div className={`search-bar__item ${showPassengerDropdown ? 'search-bar__item--active' : ''}`} ref={passengerItemRef2}>
         <div onClick={() => setShowPassengerDropdown(true)} className={`search-bar__field ${passengerHasChanged ? 'has-value' : ''}`} style={{ cursor: 'pointer' }}>
           <SVGIcon src={Icons.Users} width={20} height={20} />
           <div>{passenger.adult} adult</div>
@@ -1898,7 +1926,7 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
           <div>{passenger.class}</div>
         </div>
 
-        <DropdownMenu show={showPassengerDropdown} setShow={setShowPassengerDropdown} className="search-bar__passenger-dropdown search-bar__passenger-dropdown--flex" style={{ marginTop: 36, width: 578 }}>
+        <DropdownMenu show={showPassengerDropdown} setShow={setShowPassengerDropdown} className="search-bar__passenger-dropdown search-bar__passenger-dropdown--flex custom-dropdown-menu--right custom-dropdown-menu--center-mobile" style={{ marginTop: 36, width: 578, transform: (typeof window !== 'undefined' && window.innerWidth >= 992 && rightOffsetPx2) ? `translateX(${rightOffsetPx2}px)` : undefined }}>
           <div className="search-bar__passenger-dropdown-column">
             <div className="custom-dropdown-menu__header">
               <div className="custom-dropdown-menu__title">Passenger</div>
@@ -1917,7 +1945,7 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
                   </div>
                   <div className="search-bar__passenger-option-value">{passenger.adult}</div>
                   <div>
-                    <button onClick={() => handleUpdatePassenger({ ...passenger, adult: passenger.adult + 1 })} type="button" className="search-bar__passenger-option-button" disabled={passenger.adult >= 8}>
+                    <button onClick={() => handleUpdatePassenger({ ...passenger, adult: passenger.adult + 1 })} type="button" className="search-bar__passenger-option-button">
                       <SVGIcon src={Icons.Plus} width={20} height={20} />
                     </button>
                   </div>
@@ -1936,7 +1964,7 @@ export const SkyscannerSearchBar = (props: SkyscannerSearchBarProps) => {
                   </div>
                   <div className="search-bar__passenger-option-value">{passenger.children}</div>
                   <div>
-                    <button onClick={() => handleUpdatePassenger({ ...passenger, children: passenger.children + 1 })} type="button" className="search-bar__passenger-option-button" disabled={passenger.children >= 8}>
+                    <button onClick={() => handleUpdatePassenger({ ...passenger, children: passenger.children + 1 })} type="button" className="search-bar__passenger-option-button">
                       <SVGIcon src={Icons.Plus} width={20} height={20} />
                     </button>
                   </div>
