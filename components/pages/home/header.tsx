@@ -1,7 +1,14 @@
 import React from 'react'
 import ServiceTabs from '@/components/serviceTabs'
 import { Services } from '@/types/enums'
-import { HotelSearchBar, FlightSearchBar, BookTransferSearchBar, TourPackageSearchBar, SkyscannerSearchBar, ShoppingSearchBar, LoyaltySearchBar } from './searchBar'
+import {
+  HotelSearchBar,
+  FlightSearchBar,
+  BookTransferSearchBar,
+  TourPackageSearchBar,
+  ShoppingSearchBar,
+  LoyaltySearchBar,
+} from './searchBar';
 
 interface IProps {
   title: string
