@@ -1,0 +1,42 @@
+name: Pack & Deploy Umarah (GoForumrah)
+
+on:
+  push:
+    branches:
+      - production
+
+jobs:
+  packndeploy_umarah:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Execute Pack & Deploy
+        env:
+          UMARAH_INSTANCE_KEY: ${{ secrets.UMARAH_INSTANCE_KEY }}
+        run: |
+          # 1. Load environment file sesuai nama branch (.production.env)
+          source .${GITHUB_REF_NAME}.env
+
+          # 2. Setup SSH Agent dan tambahkan Private Key
+          eval $(ssh-agent -s)
+          ssh-add <(echo "$UMARAH_INSTANCE_KEY")
+
+          # 3. Jalankan alur deployment
+          echo "Creating ZIP file for $ZIP_FILE..."
+          zip -r $ZIP_FILE *
+          ls -lah
+
+          sftp -o StrictHostKeyChecking=no -o BatchMode=yes $UMARAH_INSTANCE_USER@$UMARAH_INSTANCE_HOST <<< $'put '"$ZIP_FILE"
+          ssh -o StrictHostKeyChecking=no -o BatchMode=yes $UMARAH_INSTANCE_USER@$UMARAH_INSTANCE_HOST 'yes | sudo unzip '"$ZIP_FILE"' -d '"$UMARAH_DEPLOY_TEMP"
+          ssh -o StrictHostKeyChecking=no -o BatchMode=yes $UMARAH_INSTANCE_USER@$UMARAH_INSTANCE_HOST 'sudo rsync -av '"$UMARAH_DEPLOY_TEMP $UMARAH_DEPLOY_DIR"
+          ssh -o StrictHostKeyChecking=no -o BatchMode=yes $UMARAH_INSTANCE_USER@$UMARAH_INSTANCE_HOST 'cd '"$UMARAH_DEPLOY_DIR"' && sudo node --max-old-space-size=250 $(which npm) install'
+          ssh -o StrictHostKeyChecking=no -o BatchMode=yes $UMARAH_INSTANCE_USER@$UMARAH_INSTANCE_HOST 'cd '"$UMARAH_DEPLOY_DIR"' && sudo node --max-old-space-size=250 $(which npm) run '"$UMARAH_BUILD_COMMAND"
+          ssh -o StrictHostKeyChecking=no -o BatchMode=yes $UMARAH_INSTANCE_USER@$UMARAH_INSTANCE_HOST 'sudo chown -R '"$UMARAH_INSTANCE_OWNED"' '"$UMARAH_DEPLOY_DIR"
+          ssh -o StrictHostKeyChecking=no -o BatchMode=yes $UMARAH_INSTANCE_USER@$UMARAH_INSTANCE_HOST 'sudo chmod -R 755 '"$UMARAH_DEPLOY_DIR"
+          ssh -o StrictHostKeyChecking=no -o BatchMode=yes $UMARAH_INSTANCE_USER@$UMARAH_INSTANCE_HOST 'sudo pm2 restart '"$UMARAH_PM2_NAME"
+          ssh -o StrictHostKeyChecking=no -o BatchMode=yes $UMARAH_INSTANCE_USER@$UMARAH_INSTANCE_HOST 'sudo rm -rf '"$UMARAH_DEPLOY_TEMP"
+          ssh -o StrictHostKeyChecking=no -o BatchMode=yes $UMARAH_INSTANCE_USER@$UMARAH_INSTANCE_HOST 'sudo rm -f '"$ZIP_FILE"
+          rm -f $ZIP_FILE
