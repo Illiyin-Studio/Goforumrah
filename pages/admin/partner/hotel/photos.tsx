@@ -116,7 +116,7 @@ export default function PartnerHotelDetail() {
     console.log(status, data, ok, error);
     if (ok) {
       fetchHotelData();
-      window.location.reload()
+
       console.log("success api handle submit admin partner layout photo delete", status, data, ok, error);
     } else {
       console.log("fail to handle submit post api admin partner layout photo delete", status, data, ok, error);
@@ -154,7 +154,6 @@ export default function PartnerHotelDetail() {
                                       <button type="button" className="btn btn-outline-danger"
                                         onClick={() => {
                                           toggleRemoveState(roomName)
-                                          window.location.reload();
                                         }}>Cancel</button>
                                       <button type="button" className="btn btn-outline-success" onClick={() => { toggleRemoveState(roomName); handleSubmitDelete(event); }}>Save</button>
                                     </>
@@ -269,7 +268,6 @@ const PartnerPhotosForm = ({ idHotelLayout, totalPhotos, inputFileRef, onActionF
         console.log("formData submitted ", base64Array);
         // Call onActionForm to refetch hotel data and scroll to the top
         onActionForm();
-        window.location.reload()
       } else {
         console.log("fail to handle submit post api admin partner layout photo store", status, data, ok, error);
       }
@@ -328,7 +326,9 @@ const HotelLayoutPhotos = (props: HotelLayoutPhotosProps) => {
 
   return (
     <div className={`admin-partner__detail-hotel__image ${show ? 'd-none' : ''}`}>
-      <BlurPlaceholderImage src={photos || placeholder} className="admin-partner__detail-hotel__image-src" alt="" width={123} height={123} />
+      <div className="admin-partner__detail-hotel__image-container">
+        <BlurPlaceholderImage quality={100} src={photos || placeholder} className="admin-partner__detail-hotel__image-src" alt="" fill />
+      </div>
       <button className={`admin-partner__detail-hotel__image-button ${remove ? 'show' : ''}`} onClick={handleClick} type="button">
         <SVGIcon src={Icons.Cancel} height={24} width={24} />
       </button>

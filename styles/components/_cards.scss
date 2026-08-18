@@ -6,8 +6,9 @@
 }
 
 %card-image {
+  overflow: hidden;
   width: 100%;
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
   margin-bottom: toRem(24);
 
   & > img {

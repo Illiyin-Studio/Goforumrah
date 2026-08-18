@@ -7,10 +7,21 @@
   background-color: $white;
   border-radius: $border-radius-lg;
   box-shadow: 0px 12px 44px rgba(5, 44, 71, 0.08);
+  max-width: calc(100vw - 24px);
+  overflow-x: hidden;
 
   &--right {
     right: 0;
     left: auto;
+  }
+
+  // Center dropdown on small/mobile screens
+  &--center-mobile {
+    @include media-breakpoint-down(lg) {
+      left: 50% !important;
+      right: auto !important;
+      transform: translateX(-50%) !important;
+    }
   }
 
   &__header {
