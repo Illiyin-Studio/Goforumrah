@@ -439,8 +439,16 @@
     border-radius: toRem(8);
     position: relative;
 
+    &-container {
+      width: toRem(123);
+      height: toRem(123);
+      border-radius: toRem(8);
+      overflow: hidden;
+    }
+
     &-src {
       border-radius: toRem(8);
+      overflow: hidden;
       object-fit: cover;
 
       @include media-breakpoint-down(md) {

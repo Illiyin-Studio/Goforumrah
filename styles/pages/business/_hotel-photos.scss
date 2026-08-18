@@ -1,0 +1,206 @@
+.hotel-photos {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+
+    @include media-breakpoint-down(lg) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include media-breakpoint-down(sm) {
+      grid-template-columns: repeat(1, 1fr);
+    }
+  }
+
+  &__item {
+    width: 100%;
+    border: 1px solid var(--bs-green-01);
+    border-radius: 0.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  &__image {
+    height: 200px;
+    width: 100%;
+  }
+
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 0;
+  }
+
+  &__empty-icon {
+    margin-bottom: 1rem;
+    color: #6c757d;
+  }
+
+  &__empty-title {
+    margin-bottom: 0.5rem;
+  }
+
+  &__empty-text {
+    color: #6c757d;
+  }
+}
+
+// Hotel Photos Management Page Styles
+.hotel-photos-manage {
+  max-width: 793px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+
+  &__button {
+    min-width: 100px;
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  &__header {
+    margin-bottom: 2rem;
+  }
+
+  &__content {
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+
+    &-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+
+      @include media-breakpoint-down(md) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+    }
+  }
+
+  &__title {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  &__actions {
+    gap: 1rem;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  &__dropzone {
+    border: 2px dashed #ced4da;
+    border-radius: 0.5rem;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    background-color: #f8f9fa;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: var(--bs-success);
+      background-color: rgba(28, 183, 141, 0.05);
+    }
+
+    &-icon {
+      margin-bottom: 1rem;
+      color: #6c757d;
+    }
+
+    &-title {
+      margin-bottom: 0.5rem;
+    }
+
+    &-text {
+      color: #6c757d;
+      margin-bottom: 1rem;
+    }
+
+    &-browse {
+      display: inline-block;
+    }
+
+    &-note {
+      font-size: 0.875rem;
+      color: #6c757d;
+      margin-top: 0.75rem;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+
+    @include media-breakpoint-down(lg) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @include media-breakpoint-down(md) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include media-breakpoint-down(sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__item {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    border: 1px solid #e9ecef;
+
+    &-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &-remove {
+      cursor: pointer;
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 50%;
+      border: 1px solid var(--bs-danger-main, #ca3232);
+      background-color: var(--bs-danger-main, #ca3232);
+      color: var(--bs-white, #fff);
+    }
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+}

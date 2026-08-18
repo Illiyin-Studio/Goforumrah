@@ -458,9 +458,9 @@ const PopupEdit = ({ hotelLayout, onActionForm }) => {
     <>
       <div className="modal fade" id="editModal" tabIndex={-1} aria-labelledby="editModalLabel" aria-hidden="true">
         <div className="modal-dialog cancelation__modal admin-partner__add-modal">
-          <div className="modal-content admin-partner__add-modal-content">
-            <div className="admin-partner__popup-edit">
-              <div className="admin-partner__popup-edit-content">
+          <div className="modal-content admin-partner__add-modal-content" style={{ maxHeight: '90vh', display: 'flex', flexDirection: 'column' }}>
+            <div className="admin-partner__popup-edit" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+              <div className="admin-partner__popup-edit-content" style={{ overflowY: 'auto', maxHeight: '70vh' }}>
                 <h5>Edit</h5>
                 <div className="admin-partner__popup-add-label">
                   <label htmlFor="room_name" className="admin-partner__popup-edit-caption">Category Name</label>
@@ -527,7 +527,7 @@ const PopupEdit = ({ hotelLayout, onActionForm }) => {
                   <p className="admin-partner__popup-add-btn-text">Add new room</p>
                 </button>
               </div>
-              <div className="admin-partner__popup-button-bar">
+              <div className="admin-partner__popup-button-bar" style={{ marginTop: 'auto' }}>
                 <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--outline-green">
                   Cancel
                 </button>
@@ -763,9 +763,9 @@ const PopupAdd = ({ onActionForm }) => {
     <>
       <div className="modal fade" id="addModal" tabIndex={-1} aria-labelledby="addModalLabel" aria-hidden="true">
         <div className="modal-dialog cancelation__modal admin-partner__add-modal">
-          <div className="modal-content admin-partner__add-modal-content">
-            <div className="admin-partner__popup-edit">
-              <div className="admin-partner__popup-edit-content">
+          <div className="modal-content admin-partner__add-modal-content" style={{ maxHeight: '90vh', display: 'flex', flexDirection: 'column' }}>
+            <div className="admin-partner__popup-edit" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+              <div className="admin-partner__popup-edit-content" style={{ overflowY: 'auto', maxHeight: '70vh' }}>
                 <h5>Add New</h5>
                 <div className="admin-partner__popup-add-label">
                   <label htmlFor="room_name" className="admin-partner__popup-edit-caption">Category Name</label>
@@ -832,7 +832,7 @@ const PopupAdd = ({ onActionForm }) => {
                   <p className="admin-partner__popup-add-btn-text">Add new room</p>
                 </button>
               </div>
-              <div className="admin-partner__popup-button-bar">
+              <div className="admin-partner__popup-button-bar" style={{ marginTop: 'auto' }}>
                 <button data-bs-dismiss="modal" type="button" className="admin-partner__room-btn--popup btn btn-md goform-button--outline-green">
                   Cancel
                 </button>

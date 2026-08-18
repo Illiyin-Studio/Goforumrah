@@ -78,7 +78,7 @@
     }
   }
 
-&__dropdown-menu-option {
+  &__dropdown-menu-option {
     padding: toRem(12) toRem(16);
 
     &-details {
@@ -807,6 +807,11 @@
           background: var(--warning-main, #eeca32);
           color: $white;
         }
+
+        &--checked-in {
+          background: var(--success-main, #74cc50);
+          color: $success-main;
+        }
       }
 
       &--complete {
@@ -832,6 +837,12 @@
           text-align: center;
           gap: toRem(12);
         }
+      }
+
+      &--checked-in {
+        border-radius: 12px;
+        border: 1px solid var(--success-border, #d0f3c3);
+        background: var(--success-surface, #f9fef8);
       }
 
       &-wrapper {
@@ -892,12 +903,14 @@
       &__content-top-wrapper {
         display: flex;
         flex-direction: column;
+        width: 100%;
         gap: toRem(16);
       }
 
       &__content-top-header {
         display: flex;
         flex-direction: row;
+        justify-content: space-between;
         gap: toRem(16);
 
         &.btn.btn-outline-success {
@@ -1174,7 +1187,7 @@
       }
 
       &__summary-content-rounded {
-        display:flex;
+        display: flex;
         align-items: center;
         justify-content: center;
         width: toRem(64);
@@ -2576,7 +2589,7 @@
     }
 
     &__summary-content-rounded {
-      display:flex;
+      display: flex;
       align-items: center;
       justify-content: center;
       width: toRem(64);
@@ -4122,7 +4135,7 @@
     }
 
     &__summary-content-rounded {
-      display:flex;
+      display: flex;
       align-items: center;
       justify-content: center;
       width: toRem(64);
@@ -5596,7 +5609,7 @@
     }
 
     &__summary-content-rounded {
-      display:flex;
+      display: flex;
       align-items: center;
       justify-content: center;
       width: toRem(64);
@@ -5732,10 +5745,10 @@
   }
 }
 
-.admin-layout{
-  .admin-layout__content{
-    .admin-booking-car-details__container{
-      .admin-booking-car-details{
+.admin-layout {
+  .admin-layout__content {
+    .admin-booking-car-details__container {
+      .admin-booking-car-details {
         display: grid;
         grid-template-columns: 1fr max-content;
         @include media-breakpoint-down(lg) {
@@ -5745,10 +5758,10 @@
     }
   }
 }
-.admin-layout{
-  .admin-layout__content{
-    .admin-booking-tour-details__container{
-      .admin-booking-tour-details{
+.admin-layout {
+  .admin-layout__content {
+    .admin-booking-tour-details__container {
+      .admin-booking-tour-details {
         display: grid;
         grid-template-columns: 1fr max-content;
         @include media-breakpoint-down(lg) {

@@ -143,7 +143,7 @@ const AmnetiesEditModal = ({ hotelAmneties, onActionForm }) => {
   const { id_hotel } = router.query;
   console.log("hotelAmneties : ", hotelAmneties)
 
-  // Initialize formData as an empty array
+  // Initialize formData with id_hotel from router query
   const [formData, setFormData] = useState({
     id_hotel: id_hotel,
     extra_bed: 1,
@@ -162,24 +162,23 @@ const AmnetiesEditModal = ({ hotelAmneties, onActionForm }) => {
     'View',
   ];
 
-  // Use a separate useEffect for fetching initial data
+  // Reset and initialize formData completely when hotelAmneties changes
   useEffect(() => {
-    if (hotelAmneties?.amenities) {
-      // Map firstHotelAmneties.amenities to the amenities format you want
-      const amenitiesArrayFromData = hotelAmneties.amenities.map((amenity) => ({
-        amenities_name: amenity?.amenities_name || "", // Provide a default value if amenities_name is undefined
-        id_hotel_layout: [hotelAmneties?.id_hotel_layout || 0], // Wrap it in an array
-      }));
+    if (hotelAmneties) {
+      // Map amenities to the desired format
+      const amenitiesArrayFromData = hotelAmneties?.amenities?.map((amenity) => ({
+        amenities_name: amenity?.amenities_name || "",
+        id_hotel_layout: [hotelAmneties?.id_hotel_layout || 0],
+      })) || [];
 
-      // Update formData with the new amenities
-      setFormData((prevFormData) => ({
-        ...prevFormData,
+      // Update formData completely with new values
+      setFormData({
+        id_hotel: id_hotel,
+        extra_bed: 1,
         amenities: amenitiesArrayFromData,
-      }));
-
-      console.log("formData : ", formData)
+      });
     }
-  }, [hotelAmneties?.amenities]);
+  }, [hotelAmneties, id_hotel]); // Add hotelAmneties as a dependency, not just hotelAmneties.amenities
 
   // Define a function to handle checkbox changes
   const handleCheckboxChange = (name) => {

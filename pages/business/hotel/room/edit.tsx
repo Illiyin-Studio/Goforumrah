@@ -225,7 +225,6 @@ const Photos = () => {
     if (ok) {
       setLoading(false);
       router.push('/business/hotel/room');
-      alert(`Success updated for ${payload.roomType}`);
     }
   };
 
